@@ -56,8 +56,11 @@ class FaceRecognitionViewModel {
       if (documentNumber == null || documentNumber.isEmpty) {
         return Failure(Exception('Document number is null'));
       }
+
+      final sessionId = const Uuid().v4();
+
       final service = await faceRecognition.execute(
-        sessionId: const Uuid().v4(),
+        sessionId: sessionId,
         documentNumber: documentNumber,
       );
 
@@ -70,7 +73,7 @@ class FaceRecognitionViewModel {
       final saveKeyResult = await onboardingRepository.saveOpeningStepAnswers(
         SaveAnswersRequest(
           currentStep: OpeningStep.userFaceRecognition,
-          faceRecognition: FaceRecon(key: imageKey),
+          faceRecognition: FaceRecon(key: imageKey, sessionId: sessionId),
         ),
       );
 

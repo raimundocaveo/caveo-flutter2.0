@@ -293,6 +293,7 @@ FaceRecon _$FaceReconFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$FaceRecon {
   String get key => throw _privateConstructorUsedError;
+  String get sessionId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -305,7 +306,7 @@ abstract class $FaceReconCopyWith<$Res> {
   factory $FaceReconCopyWith(FaceRecon value, $Res Function(FaceRecon) then) =
       _$FaceReconCopyWithImpl<$Res, FaceRecon>;
   @useResult
-  $Res call({String key});
+  $Res call({String key, String sessionId});
 }
 
 /// @nodoc
@@ -322,11 +323,16 @@ class _$FaceReconCopyWithImpl<$Res, $Val extends FaceRecon>
   @override
   $Res call({
     Object? key = null,
+    Object? sessionId = null,
   }) {
     return _then(_value.copyWith(
       key: null == key
           ? _value.key
           : key // ignore: cast_nullable_to_non_nullable
+              as String,
+      sessionId: null == sessionId
+          ? _value.sessionId
+          : sessionId // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -340,7 +346,7 @@ abstract class _$$FaceReconImplCopyWith<$Res>
       __$$FaceReconImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String key});
+  $Res call({String key, String sessionId});
 }
 
 /// @nodoc
@@ -355,11 +361,16 @@ class __$$FaceReconImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? key = null,
+    Object? sessionId = null,
   }) {
     return _then(_$FaceReconImpl(
       key: null == key
           ? _value.key
           : key // ignore: cast_nullable_to_non_nullable
+              as String,
+      sessionId: null == sessionId
+          ? _value.sessionId
+          : sessionId // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -368,17 +379,19 @@ class __$$FaceReconImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$FaceReconImpl implements _FaceRecon {
-  const _$FaceReconImpl({required this.key});
+  const _$FaceReconImpl({required this.key, required this.sessionId});
 
   factory _$FaceReconImpl.fromJson(Map<String, dynamic> json) =>
       _$$FaceReconImplFromJson(json);
 
   @override
   final String key;
+  @override
+  final String sessionId;
 
   @override
   String toString() {
-    return 'FaceRecon(key: $key)';
+    return 'FaceRecon(key: $key, sessionId: $sessionId)';
   }
 
   @override
@@ -386,12 +399,14 @@ class _$FaceReconImpl implements _FaceRecon {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FaceReconImpl &&
-            (identical(other.key, key) || other.key == key));
+            (identical(other.key, key) || other.key == key) &&
+            (identical(other.sessionId, sessionId) ||
+                other.sessionId == sessionId));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, key);
+  int get hashCode => Object.hash(runtimeType, key, sessionId);
 
   @JsonKey(ignore: true)
   @override
@@ -408,13 +423,17 @@ class _$FaceReconImpl implements _FaceRecon {
 }
 
 abstract class _FaceRecon implements FaceRecon {
-  const factory _FaceRecon({required final String key}) = _$FaceReconImpl;
+  const factory _FaceRecon(
+      {required final String key,
+      required final String sessionId}) = _$FaceReconImpl;
 
   factory _FaceRecon.fromJson(Map<String, dynamic> json) =
       _$FaceReconImpl.fromJson;
 
   @override
   String get key;
+  @override
+  String get sessionId;
   @override
   @JsonKey(ignore: true)
   _$$FaceReconImplCopyWith<_$FaceReconImpl> get copyWith =>

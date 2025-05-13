@@ -46,10 +46,12 @@ const _$OpeningStepEnumMap = {
 _$FaceReconImpl _$$FaceReconImplFromJson(Map<String, dynamic> json) =>
     _$FaceReconImpl(
       key: json['key'] as String,
+      sessionId: json['sessionId'] as String,
     );
 
 Map<String, dynamic> _$$FaceReconImplToJson(_$FaceReconImpl instance) =>
     <String, dynamic>{
+      'sessionId': instance.sessionId,
       'key': instance.key,
     };
 
