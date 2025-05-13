@@ -35,22 +35,24 @@ Map<String, dynamic> _$$SaveAnswersRequestImplToJson(
 
 const _$OpeningStepEnumMap = {
   OpeningStep.userDocumentsCollecting: 'userDocumentsCollecting',
+  OpeningStep.userFaceRecognition: 'userFaceRecognition',
   OpeningStep.companyDocumentsCollecting: 'companyDocumentsCollecting',
   OpeningStep.digitalCertificateNaturalPerson:
       'digitalCertificateNaturalPerson',
   OpeningStep.digitalCertificateNaturalPersonIssued:
       'digitalCertificateNaturalPersonIssued',
-  OpeningStep.userFaceRecognition: 'userFaceRecognition',
 };
 
 _$FaceReconImpl _$$FaceReconImplFromJson(Map<String, dynamic> json) =>
     _$FaceReconImpl(
       key: json['key'] as String,
+      sessionId: json['sessionId'] as String,
     );
 
 Map<String, dynamic> _$$FaceReconImplToJson(_$FaceReconImpl instance) =>
     <String, dynamic>{
       'key': instance.key,
+      'sessionId': instance.sessionId,
     };
 
 _$PersonalInformationImpl _$$PersonalInformationImplFromJson(
@@ -65,6 +67,7 @@ _$PersonalInformationImpl _$$PersonalInformationImplFromJson(
       isPublicServant: json['isPublicServant'] as bool,
       hasMei: json['hasMei'] as bool,
       isPartner: json['isPartner'] as bool,
+      matrimonialRegime: json['matrimonialRegime'] as String?,
     );
 
 Map<String, dynamic> _$$PersonalInformationImplToJson(
@@ -79,6 +82,7 @@ Map<String, dynamic> _$$PersonalInformationImplToJson(
       'isPublicServant': instance.isPublicServant,
       'hasMei': instance.hasMei,
       'isPartner': instance.isPartner,
+      'matrimonialRegime': instance.matrimonialRegime,
     };
 
 _$PlaceOfBirthImpl _$$PlaceOfBirthImplFromJson(Map<String, dynamic> json) =>

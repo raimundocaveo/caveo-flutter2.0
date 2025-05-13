@@ -25,7 +25,8 @@ class SaveAnswersRequest with _$SaveAnswersRequest {
 
 @freezed
 sealed class FaceRecon with _$FaceRecon {
-  const factory FaceRecon({required String key}) = _FaceRecon;
+  const factory FaceRecon({required String key, required String sessionId}) =
+      _FaceRecon;
 
   factory FaceRecon.fromJson(Map<String, dynamic> json) =>
       _$FaceReconFromJson(json);
@@ -43,6 +44,7 @@ class PersonalInformation with _$PersonalInformation {
     required bool isPublicServant,
     required bool hasMei,
     required bool isPartner,
+    required String? matrimonialRegime,
   }) = _PersonalInformation;
 
   factory PersonalInformation.fromJson(Map<String, dynamic> json) =>

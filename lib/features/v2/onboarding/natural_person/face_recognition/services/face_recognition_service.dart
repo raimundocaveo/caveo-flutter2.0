@@ -2,13 +2,18 @@ import 'package:result_dart/result_dart.dart';
 
 class FaceRecognitionServiceImageOutput {
   final String imageKey;
+  final String sessionId;
 
-  FaceRecognitionServiceImageOutput({required this.imageKey});
+  FaceRecognitionServiceImageOutput({
+    required this.imageKey,
+    required this.sessionId,
+  });
 
   factory FaceRecognitionServiceImageOutput.fromJson(
       Map<String, dynamic> json) {
     return FaceRecognitionServiceImageOutput(
       imageKey: json['image_key'] as String,
+      sessionId: json['session_id'] as String,
     );
   }
 }

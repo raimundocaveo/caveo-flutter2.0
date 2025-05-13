@@ -1,8 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as qi_tech;
+import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+
 import 'package:result_dart/result_dart.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../../../../qitech_keys.dart';
 import 'face_recognition_service.dart';
@@ -18,9 +19,20 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
     required String documentNumber,
   }) async {
     try {
+      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+
+      await qitechDeviceScanPlugin.startDeviceScan(
+        mobileToken: QitechApiKeys.deviceScanKey,
+        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
+        sessionId: sessionId,
+        eventType: 'DEVICE_SCAN',
+        eventId: sessionId,
+        documentNumber: documentNumber,
+      );
+
       final response = await qiTechPlugin.startFaceRecon(
         QitechApiKeys.faceReconKeyAccountAuthorization,
-        const Uuid().v4(),
+        sessionId,
         '#1D4ED8',
         '#ffffff',
         QiTechEnvironmentKeys.faceReconEnvironment,
@@ -36,8 +48,11 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
         return Failure(Exception('Response is null'));
       }
 
-      final output = FaceRecognitionServiceOutput.fromJson(
-        jsonDecode(response),
+      final output = FaceRecognitionServiceOutput(
+        imageOutput: FaceRecognitionServiceImageOutput(
+          imageKey: jsonDecode(response)['image_key'],
+          sessionId: sessionId,
+        ),
       );
 
       if (output.error != null) {
