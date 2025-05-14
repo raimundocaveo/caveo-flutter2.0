@@ -1,0 +1,10 @@
+import 'package:result_dart/result_dart.dart';
+
+import '../../../domain/entities/user.entity.dart';
+
+abstract interface class AuthStorage {
+  AsyncResult<LoggedUser> getUser();
+  AsyncResult<LoggedUser> saveUser(LoggedUser user);
+  AsyncResult<Unit> deleteUser();
+  AsyncResult<Unit> saveToken(String token);
+}

@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/auth/services/auth_storage.dart';
+import '../features/auth/services/auth_storage_impl.dart';
+import '../features/splash/view_model/splash_viewmodel.dart';
+import '../features/user/data/repository/user_repository.dart';
+import '../features/user/data/repository/user_repository_impl.dart';
+import '../features/user/services/user_storage.dart';
+import '../features/user/services/user_storage_impl.dart';
 import '../features/v2/onboarding/providers/onboarding_providers.dart';
 import '../features/v2/onboarding/view_models/help_button_viewmodel.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../support/utils/push_notification.dart';
+import '../support/utils/session_manager.dart';
 import 'caveo_app.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
@@ -20,6 +28,7 @@ import 'services/storage_service.dart';
 import 'services/v2/async_http_client.dart';
 import 'services/virtual-office-contract/virtual-office-contract-service-impl.dart';
 import 'services/virtual-office-contract/virtual-office-contract-service.dart';
+import 'use-cases/redirect_page_usecase.dart';
 
 class AppModule extends StatelessWidget {
   const AppModule({super.key});
@@ -28,8 +37,29 @@ class AppModule extends StatelessWidget {
   Widget build(context) {
     return MultiProvider(
       providers: [
+        Provider<SessionManagerProtocol>(
+            create: (_) => SessionManager.instance),
         Provider<ApiClient>(create: (_) => ApiClient()),
         Provider<StorageService>(create: (_) => StorageService()),
+        Provider<AuthStorage>(
+          create: (context) => AuthStorageImpl(context.read<StorageService>(),
+              context.read<SessionManagerProtocol>()),
+        ),
+        Provider<UserStorage>(
+          create: (context) => UserStorageImpl(context.read<StorageService>()),
+        ),
+        Provider<UserRepository>(
+          create: (context) => UserRepositoryImpl(
+            AsyncHttpClient(type: HttpClientType.painelAdmin),
+          ),
+        ),
+        Provider<RedirectPageUseCase>(
+          create: (context) => RedirectPageUseCase(
+            context.read<AuthStorage>(),
+            context.read<UserRepository>(),
+            context.read<UserStorage>(),
+          ),
+        ),
         Provider<PushNotification>(create: (_) => PushNotification()),
         ChangeNotifierProvider(create: (_) => HomeAppProvider()),
         Provider<AuthService>(create: (context) {
@@ -68,6 +98,13 @@ class AppModule extends StatelessWidget {
             create: (context) => TaxSimulatorViewModel()),
         Provider<ContactButtonViewModel>(
             create: (context) => ContactButtonViewModel()),
+        Provider<SplashViewModel>(
+          create: (context) => SplashViewModel(
+            context.read<AuthStorage>(),
+            context.read<RedirectPageUseCase>(),
+            context.read<UserStorage>(),
+          ),
+        ),
         ...OnboardingProviders().execute(),
       ],
       child: const CaveoApp(),

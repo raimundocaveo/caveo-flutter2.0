@@ -32,7 +32,8 @@ import '../../features/scheduling/di/scheduling_factory.dart';
 import '../../features/select_bank/di/select_bank_factory.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
-import '../../features/splash/splash_factory.dart';
+
+import '../../features/splash/ui/splash_screen.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
@@ -52,6 +53,7 @@ import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../features/welcome/ui/welcome_screen.dart';
 import '../../models/client.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
@@ -66,16 +68,16 @@ class MobileRouter {
 
   static final navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = SplashFactory.route;
+  static const String initialRoute = '/splash';
 
   static final removeAllPredicate = ((Route route) => false);
 
   static final Map<String, WidgetBuilder> routes = {
-    //SPLASH
-    SplashFactory.route: (_) => SplashFactory.splash(),
-
     //ONBOARDING
-    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+    // OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+
+    '/splash': (_) => const SplashScreen(),
+    '/welcome': (_) => const WelcomeScreen(),
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;
