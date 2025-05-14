@@ -78,6 +78,7 @@ class MobileRouter {
 
     '/splash': (_) => const SplashScreen(),
     '/welcome': (_) => const WelcomeScreen(),
+    '/login': (context) => const EmailScreen(),
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;

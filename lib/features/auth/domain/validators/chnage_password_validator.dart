@@ -1,0 +1,18 @@
+import 'package:lucid_validation/lucid_validation.dart';
+
+import '../dtos/change_password.dart';
+
+class ChangePasswordValidator extends LucidValidator<ChangePassword> {
+  ChangePasswordValidator() {
+    ruleFor((entity) => entity.newPassword, key: 'newPassword')
+        .notEmpty(message: 'Senha é obrigatória')
+        .minLength(8, message: 'Ter no mínimo 8 caracteres')
+        .mustHaveNumber(message: 'Ter ao menos um número')
+        .mustHaveSpecialCharacter(message: 'Ter ao menos um caracter especial');
+
+    ruleFor((entity) => entity.confirmPassword, key: 'confirmPassword')
+        .notEmpty(message: 'Senha é obrigatória')
+        .equalTo((entity) => entity.newPassword,
+            message: 'As senhas não são iguais');
+  }
+}
