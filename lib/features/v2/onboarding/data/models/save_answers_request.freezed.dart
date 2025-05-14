@@ -962,6 +962,7 @@ mixin _$EnterpriseInformation {
   String? get rentalContractFile => throw _privateConstructorUsedError;
   Address get address => throw _privateConstructorUsedError;
   bool get isVirtualOfficeOptant => throw _privateConstructorUsedError;
+  bool get hasOtherPartners => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -979,7 +980,8 @@ abstract class $EnterpriseInformationCopyWith<$Res> {
       {String? iptuFile,
       String? rentalContractFile,
       Address address,
-      bool isVirtualOfficeOptant});
+      bool isVirtualOfficeOptant,
+      bool hasOtherPartners});
 
   $AddressCopyWith<$Res> get address;
 }
@@ -1002,6 +1004,7 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
     Object? rentalContractFile = freezed,
     Object? address = null,
     Object? isVirtualOfficeOptant = null,
+    Object? hasOtherPartners = null,
   }) {
     return _then(_value.copyWith(
       iptuFile: freezed == iptuFile
@@ -1019,6 +1022,10 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
       isVirtualOfficeOptant: null == isVirtualOfficeOptant
           ? _value.isVirtualOfficeOptant
           : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
+              as bool,
+      hasOtherPartners: null == hasOtherPartners
+          ? _value.hasOtherPartners
+          : hasOtherPartners // ignore: cast_nullable_to_non_nullable
               as bool,
     ) as $Val);
   }
@@ -1045,7 +1052,8 @@ abstract class _$$EnterpriseInformationImplCopyWith<$Res>
       {String? iptuFile,
       String? rentalContractFile,
       Address address,
-      bool isVirtualOfficeOptant});
+      bool isVirtualOfficeOptant,
+      bool hasOtherPartners});
 
   @override
   $AddressCopyWith<$Res> get address;
@@ -1067,6 +1075,7 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
     Object? rentalContractFile = freezed,
     Object? address = null,
     Object? isVirtualOfficeOptant = null,
+    Object? hasOtherPartners = null,
   }) {
     return _then(_$EnterpriseInformationImpl(
       iptuFile: freezed == iptuFile
@@ -1085,6 +1094,10 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
           ? _value.isVirtualOfficeOptant
           : isVirtualOfficeOptant // ignore: cast_nullable_to_non_nullable
               as bool,
+      hasOtherPartners: null == hasOtherPartners
+          ? _value.hasOtherPartners
+          : hasOtherPartners // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -1096,7 +1109,8 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
       {this.iptuFile,
       this.rentalContractFile,
       required this.address,
-      required this.isVirtualOfficeOptant});
+      required this.isVirtualOfficeOptant,
+      required this.hasOtherPartners});
 
   factory _$EnterpriseInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseInformationImplFromJson(json);
@@ -1109,10 +1123,12 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
   final Address address;
   @override
   final bool isVirtualOfficeOptant;
+  @override
+  final bool hasOtherPartners;
 
   @override
   String toString() {
-    return 'EnterpriseInformation(iptuFile: $iptuFile, rentalContractFile: $rentalContractFile, address: $address, isVirtualOfficeOptant: $isVirtualOfficeOptant)';
+    return 'EnterpriseInformation(iptuFile: $iptuFile, rentalContractFile: $rentalContractFile, address: $address, isVirtualOfficeOptant: $isVirtualOfficeOptant, hasOtherPartners: $hasOtherPartners)';
   }
 
   @override
@@ -1126,13 +1142,15 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
                 other.rentalContractFile == rentalContractFile) &&
             (identical(other.address, address) || other.address == address) &&
             (identical(other.isVirtualOfficeOptant, isVirtualOfficeOptant) ||
-                other.isVirtualOfficeOptant == isVirtualOfficeOptant));
+                other.isVirtualOfficeOptant == isVirtualOfficeOptant) &&
+            (identical(other.hasOtherPartners, hasOtherPartners) ||
+                other.hasOtherPartners == hasOtherPartners));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, iptuFile, rentalContractFile,
-      address, isVirtualOfficeOptant);
+      address, isVirtualOfficeOptant, hasOtherPartners);
 
   @JsonKey(ignore: true)
   @override
@@ -1154,7 +1172,8 @@ abstract class _EnterpriseInformation implements EnterpriseInformation {
       {final String? iptuFile,
       final String? rentalContractFile,
       required final Address address,
-      required final bool isVirtualOfficeOptant}) = _$EnterpriseInformationImpl;
+      required final bool isVirtualOfficeOptant,
+      required final bool hasOtherPartners}) = _$EnterpriseInformationImpl;
 
   factory _EnterpriseInformation.fromJson(Map<String, dynamic> json) =
       _$EnterpriseInformationImpl.fromJson;
@@ -1167,6 +1186,8 @@ abstract class _EnterpriseInformation implements EnterpriseInformation {
   Address get address;
   @override
   bool get isVirtualOfficeOptant;
+  @override
+  bool get hasOtherPartners;
   @override
   @JsonKey(ignore: true)
   _$$EnterpriseInformationImplCopyWith<_$EnterpriseInformationImpl>
