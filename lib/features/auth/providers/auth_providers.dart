@@ -7,6 +7,8 @@ import '../data/repositories/auth_repository.dart';
 import '../data/repositories/auth_repository_impl.dart';
 import '../domain/dtos/credentials.dart';
 import '../services/auth_storage.dart';
+import '../view_models/change_password_viewmodel.dart';
+import '../view_models/forgot_password_viewmodel.dart';
 import '../view_models/login_viewmodel.dart';
 
 final authProviders = [
@@ -24,12 +26,12 @@ final authProviders = [
         context.read<RedirectPageUseCase>(),
         context.read<UserStorage>()),
   ),
-  // ChangeNotifierProvider<ForgotPasswordViewModel>(
-  //     create: (context) =>
-  //         ForgotPasswordViewModel(context.read<AuthRepository>())),
-  // ChangeNotifierProvider<ChangePasswordViewModel>(
-  //     create: (context) => ChangePasswordViewModel(
-  //         context.read<AuthRepository>(),
-  //         context.read<RedirectPageUseCase>(),
-  //         context.read<AuthStorage>())),
+  ChangeNotifierProvider<ForgotPasswordViewModel>(
+      create: (context) =>
+          ForgotPasswordViewModel(context.read<AuthRepository>())),
+  ChangeNotifierProvider<ChangePasswordViewModel>(
+      create: (context) => ChangePasswordViewModel(
+          context.read<AuthRepository>(),
+          context.read<RedirectPageUseCase>(),
+          context.read<AuthStorage>())),
 ];

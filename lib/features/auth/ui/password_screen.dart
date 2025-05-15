@@ -37,7 +37,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
   void dispose() {
     _focusNode.dispose();
     super.dispose();
-    loginError.dispose();
+
     viewModel.logginCommand.removeListener(_listenable);
   }
 
@@ -66,6 +66,8 @@ class _PasswordScreenState extends State<PasswordScreen> {
             ValueListenableBuilder(
               valueListenable: loginError,
               builder: (context, value, child) => UnderlineTextInput(
+                errorText: loginError.value,
+                error: loginError.value != null,
                 controller: viewModel.passwordController,
                 onChanged: viewModel.setPassword,
                 validator: viewModel.credentialsValidation

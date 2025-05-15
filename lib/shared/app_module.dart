@@ -51,7 +51,7 @@ class AppModule extends StatelessWidget {
         ),
         Provider<UserRepository>(
           create: (context) => UserRepositoryImpl(
-            AsyncHttpClient(type: HttpClientType.painelAdmin),
+            AsyncHttpClient(),
           ),
         ),
         Provider<RedirectPageUseCase>(

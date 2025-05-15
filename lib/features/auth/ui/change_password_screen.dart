@@ -1,0 +1,230 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../support/styles/application_colors.dart';
+import '../../../../support/utils/constants.dart';
+
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/text_input/outline_text_input.dart';
+import '../view_models/change_password_viewmodel.dart';
+
+class ChangePasswordScreen extends StatefulWidget {
+  const ChangePasswordScreen({super.key});
+
+  @override
+  State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
+}
+
+class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late ChangePasswordViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = Provider.of<ChangePasswordViewModel>(context, listen: false);
+    viewModel.updatePasswordCommand.addListener(() {
+      _listenable();
+    });
+  }
+
+  void _listenable() {
+    final viewModel = context.read<ChangePasswordViewModel>();
+
+    if (viewModel.updatePasswordCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro atualizar senha',
+        iconPath: Constants.icRedClosePath,
+        message:
+            'Ocorreu um erro ao atualizar sua senha. Tente novamente mais tarde.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    viewModel.updatePasswordCommand.removeListener(_listenable);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<ChangePasswordViewModel>();
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: ApplicationColors.white,
+        surfaceTintColor: ApplicationColors.white,
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () {
+            viewModel.logout();
+            Navigator.popUntil(
+                context, (route) => '/login' == route.settings.name);
+          },
+        ),
+      ),
+      body: SafeArea(
+          minimum: const EdgeInsets.symmetric(horizontal: 16),
+          child: SingleChildScrollView(
+            reverse: true,
+            child: Form(
+              key: _formKey,
+              child: Flex(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                direction: Axis.vertical,
+                children: [
+                  const ChangePasswordTitle(),
+                  const SizedBox(height: 24),
+                  const ChangePasswordDescription(),
+                  PasswordSteps(viewModel: viewModel),
+                  const SizedBox(height: 16),
+                  OutlineTextInput(
+                    hintText: 'Nova senha',
+                    onChanged: viewModel.setNewPassword,
+                  ),
+                  const SizedBox(height: 16),
+                  OutlineTextInput(
+                      hintText: 'Confirmar senha',
+                      onChanged: viewModel.setConfirmPassword,
+                      validator: viewModel.validation.byField(
+                          viewModel.changePasswordModel, 'confirmPassword')),
+                  const SizedBox(height: 16),
+                  ListenableBuilder(
+                      listenable: viewModel.updatePasswordCommand,
+                      builder: (context, snapshot) {
+                        return ButtonWidget(
+                          isLoading: viewModel.updatePasswordCommand.isRunning,
+                          onPressed: () async {
+                            if (!_formKey.currentState!.validate()) return;
+                            if (!viewModel.validation
+                                .validate(viewModel.changePasswordModel)
+                                .isValid) return;
+
+                            await viewModel.updatePasswordCommand.execute(
+                                viewModel.changePasswordModel.newPassword!);
+                          },
+                          text: 'Redefinir senha',
+                        );
+                      }),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          )),
+    );
+  }
+}
+
+class PasswordSteps extends StatelessWidget {
+  final ChangePasswordViewModel viewModel;
+
+  const PasswordSteps({
+    super.key,
+    required this.viewModel,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        PasswordStep(
+          title: 'Ter no mínimo 8 caracteres',
+          isCompleted: viewModel.isValidLessThan8,
+        ),
+        PasswordStep(
+          title: 'Ter ao menos um número',
+          isCompleted: viewModel.isValidHaveNumber,
+        ),
+        PasswordStep(
+          title: 'Ter ao menos um caracter especial',
+          isCompleted: viewModel.isValidHaveSpecialCharacter,
+        ),
+      ],
+    );
+  }
+}
+
+class PasswordStep extends StatelessWidget {
+  final String title;
+  final bool isCompleted;
+
+  const PasswordStep({
+    super.key,
+    required this.title,
+    this.isCompleted = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Icon(
+            Icons.check_outlined,
+            color: _iconColor(),
+          ),
+          const SizedBox(width: 8),
+          RichText(
+              text: TextSpan(
+            text: title,
+            style: TextStyle(
+              color: _textColor(),
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
+          ))
+        ],
+      ),
+    );
+  }
+
+  Color _textColor() {
+    return isCompleted
+        ? Tokens.colors.success.s700
+        : Tokens.colors.neutral.s700;
+  }
+
+  Color _iconColor() {
+    return isCompleted
+        ? Tokens.colors.success.s700
+        : Tokens.colors.neutral.s700;
+  }
+}
+
+class ChangePasswordDescription extends StatelessWidget {
+  const ChangePasswordDescription({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+        text: TextSpan(
+      text: 'Sua nova senha precisa:',
+      style: Tokens.typography.paragraph01Regular
+          .copyWith(color: Tokens.colors.neutral.s900),
+    ));
+  }
+}
+
+class ChangePasswordTitle extends StatelessWidget {
+  const ChangePasswordTitle({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+        text: TextSpan(
+      text: 'Redefinir senha',
+      style: Tokens.typography.heading01Regular
+          .copyWith(color: Tokens.colors.neutral.s900),
+    ));
+  }
+}

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/ui/change_password_screen.dart';
 import '../../features/auth/ui/email_screen.dart';
+import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/auth/ui/password_screen.dart';
+import '../../features/auth/ui/reset_password_success_screen.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
@@ -82,6 +85,9 @@ class MobileRouter {
     '/welcome': (_) => const WelcomeScreen(),
     '/login': (context) => const EmailScreen(),
     '/login/password': (context) => const PasswordScreen(),
+    '/forgot-password': (context) => const ForgotPasswordScreen(),
+    '/reset-password/success': (context) => const ResetPasswordSuccessScreen(),
+    '/change_password': (context) => const ChangePasswordScreen(),
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;
@@ -469,7 +475,7 @@ class MobileRouter {
     if (context != null) {
       Navigator.pushNamedAndRemoveUntil(
         context,
-        SessionFactory.signInRoute,
+        '/',
         predicate,
       );
     }
