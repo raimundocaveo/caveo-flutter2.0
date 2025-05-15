@@ -4,25 +4,28 @@ import 'package:flutter/services.dart';
 import 'text_input.dart';
 
 class UnderlineTextInput extends TextInputWidget {
-  UnderlineTextInput({
-    Key? key,
-    String? label,
-    String? hintText,
-    Icon? rightIcon,
-    Icon? leftIcon,
-    bool disabled = false,
-    String? helperText,
-    bool loading = false,
-    bool error = false,
-    String? errorText,
-    TextEditingController? controller,
-    ValueChanged<String>? onChanged,
-    String? Function(String?)? validator,
-    VoidCallback? onTapIcon,
-    VoidCallback? onTap,
-    List<TextInputFormatter>? inputFormatters,
-    bool readonly = false,
-  }) : super(
+  UnderlineTextInput(
+      {Key? key,
+      String? label,
+      String? hintText,
+      Icon? rightIcon,
+      Icon? leftIcon,
+      bool disabled = false,
+      String? helperText,
+      bool loading = false,
+      bool error = false,
+      String? errorText,
+      TextEditingController? controller,
+      ValueChanged<String>? onChanged,
+      String? Function(String?)? validator,
+      VoidCallback? onTapIcon,
+      VoidCallback? onTap,
+      List<TextInputFormatter>? inputFormatters,
+      bool readonly = false,
+      bool obscureText = false,
+      keyboardType = TextInputType.text,
+      bool autocorrect = false})
+      : super(
           key: key,
           label: label,
           hintText: hintText,
@@ -40,6 +43,8 @@ class UnderlineTextInput extends TextInputWidget {
           onTap: onTap,
           readonly: readonly,
           inputFormatters: inputFormatters,
+          autocorrect: autocorrect,
+          obscureText: obscureText,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
@@ -49,6 +54,7 @@ class UnderlineTextInput extends TextInputWidget {
           suffixIconPadding: EdgeInsets.only(
             left: onTapIcon != null ? 0 : 12,
           ),
+          keyboardType: keyboardType,
         );
 
   @override

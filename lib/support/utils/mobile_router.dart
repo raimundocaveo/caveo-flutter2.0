@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/ui/email_screen.dart';
+import '../../features/auth/ui/password_screen.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
@@ -79,6 +81,7 @@ class MobileRouter {
     '/splash': (_) => const SplashScreen(),
     '/welcome': (_) => const WelcomeScreen(),
     '/login': (context) => const EmailScreen(),
+    '/login/password': (context) => const PasswordScreen(),
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;

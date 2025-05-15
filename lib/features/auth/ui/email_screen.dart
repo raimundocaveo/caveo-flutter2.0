@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/text_input/outline_text_input.dart';
+import '../../../design-system/ui/text_input/underline_text_input.dart';
 import '../view_models/login_viewmodel.dart';
 import 'auth_page_scaffold.dart';
+import 'auth_page_title.dart';
 
 class EmailScreen extends StatefulWidget {
   const EmailScreen({super.key});
@@ -32,62 +36,79 @@ class _EmailScreenState extends State<EmailScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<LoginViewModel>();
 
-    return AuthPageScaffold(
-        onBack: () => Navigator.pushReplacementNamed(context, '/welcome'),
+    return Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () =>
+                Navigator.pushReplacementNamed(context, '/welcome'),
+          ),
+        ),
         resizeToAvoidBottomInset: true,
         floatingActionButton: IconButton.filled(
-          color: Tokens.colors.brand.s500,
+          color: Tokens.colors.brand.s700,
           icon: const Icon(Icons.arrow_forward, size: 20, color: Colors.white),
           onPressed: () {
             Navigator.pushNamed(context, '/login/password');
           },
         ),
-        body: Column(
-          children: [
-            const AuthPageTitle(
-              title: 'Digite seu e-mail',
-              description:
-                  'Informe seu e-mail abaixo para que a gente possa prosseguir com o cadastro ou acesso à conta.',
-            ),
-            const SizedBox(height: 24),
-            EmailInput(
-              controller: viewModel.emailController,
-              focusNode: _focusNode,
-              onChanged: viewModel.setEmail,
-              validator: viewModel.credentialsValidation
-                  .byField(viewModel.credentials, 'email'),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: AnimatedOpacity(
-                  opacity: viewModel.isEmailProviderVisible ? 1.0 : 0.0,
-                  duration: const Duration(milliseconds: 300),
-                  child: SizedBox(
-                    height: 32,
-                    width: double.infinity,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const ClampingScrollPhysics(),
-                      children: [
-                        for (final provider in viewModel.emailProviders)
-                          GestureDetector(
-                            behavior: HitTestBehavior.translucent,
-                            child: Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: EmailProviderButton(
-                                label: provider,
-                                onPressed: () {
-                                  viewModel.setEmailProvider(provider);
-                                },
+        body: SafeArea(
+          minimum: const EdgeInsets.symmetric(horizontal: 16),
+          child: SingleChildScrollView(
+            reverse: true,
+            child: Column(
+              children: [
+                const AuthPageTitle(
+                  title: 'Digite seu e-mail',
+                  description:
+                      'Informe seu e-mail abaixo para que a gente possa prosseguir com o cadastro ou acesso à conta.',
+                ),
+                const SizedBox(height: 24),
+                UnderlineTextInput(
+                  controller: viewModel.emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  onChanged: viewModel.setEmail,
+                  validator: viewModel.credentialsValidation
+                      .byField(viewModel.credentials, 'email'),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: AnimatedOpacity(
+                      opacity: viewModel.isEmailProviderVisible ? 1.0 : 0.0,
+                      duration: const Duration(milliseconds: 300),
+                      child: SizedBox(
+                        height: 32,
+                        child: ListView(
+                          padding: const EdgeInsets.only(left: 16),
+                          scrollDirection: Axis.horizontal,
+                          physics: const ClampingScrollPhysics(),
+                          shrinkWrap: true,
+                          children: [
+                            for (final provider in viewModel.emailProviders)
+                              GestureDetector(
+                                behavior: HitTestBehavior.translucent,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: ConstrainedBox(
+                                    constraints:
+                                        const BoxConstraints(maxWidth: 200),
+                                    child: EmailProviderButton(
+                                      label: provider,
+                                      onPressed: () {
+                                        viewModel.setEmailProvider(provider);
+                                      },
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ))
-          ],
+                          ],
+                        ),
+                      ),
+                    ))
+              ],
+            ),
+          ),
         ));
   }
 }
@@ -101,11 +122,10 @@ class EmailProviderButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CaveoButton(
+    return ButtonWidget(
+      variant: ButtonVariant.secondary,
       onPressed: onPressed,
-      label: label,
-      textColor: ApplicationColors.neutral500,
-      backgroundColor: ApplicationColors.neutral100,
+      text: label,
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/auth/providers/auth_providers.dart';
 import '../features/auth/services/auth_storage.dart';
 import '../features/auth/services/auth_storage_impl.dart';
 import '../features/splash/view_model/splash_viewmodel.dart';
@@ -106,6 +107,7 @@ class AppModule extends StatelessWidget {
           ),
         ),
         ...OnboardingProviders().execute(),
+        ...authProviders
       ],
       child: const CaveoApp(),
     );
