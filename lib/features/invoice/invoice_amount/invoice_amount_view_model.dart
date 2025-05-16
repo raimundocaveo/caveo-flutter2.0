@@ -37,7 +37,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
       _invoiceAmount = text.isEmpty ? 0.0 : text.moneyToDouble();
 
       _debounce?.cancel();
-      _debounce = Timer(const Duration(seconds: 1), () {
+      _debounce = Timer(const Duration(milliseconds: 200), () {
         simulateTaxes();
       });
 
@@ -117,5 +117,5 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   }
 
   @override
-  bool get isButtonDisabled => _invoiceAmount == 0;
+  bool get isButtonDisabled => !_shouldShowTaxSimulation;
 }
