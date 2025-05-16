@@ -8,17 +8,17 @@ import '../../user/services/user_storage.dart';
 
 class SplashViewModel {
   final AuthStorage _authStorage;
-  final RedirectPageUseCase _redirectPageUseCase;
+  final RedirectPageUseCase redirectPageUseCase;
   final UserStorage _userStorage;
 
   SplashViewModel(
-      this._authStorage, this._redirectPageUseCase, this._userStorage);
+      this._authStorage, this.redirectPageUseCase, this._userStorage);
 
   late final isAuthenticatedUserCommand = Command0(_handleUser);
 
   AsyncResult<Myself> get myself async => await _userStorage.getMySelfData();
 
-  AsyncResult<Unit> _handleUser() async {
+  AsyncResult<LoggedUser> _handleUser() async {
     final storage = await _authStorage.getUser();
 
     if (storage.isError()) {
@@ -44,14 +44,12 @@ class SplashViewModel {
       return Failure(Exception('Erro ao salvar o usuário'));
     }
 
-    await _authStorage.saveToken(loggedUser.token);
+    final saveResult = await _authStorage.saveToken(loggedUser.token);
 
-    final redirectResult = await _redirectPageUseCase.execute(loggedUser);
-
-    if (redirectResult.isError()) {
+    if (saveResult.isError()) {
       return Failure(Exception('Erro ao redirecionar para a página'));
     }
 
-    return const Success(unit);
+    return Success(loggedUser);
   }
 }

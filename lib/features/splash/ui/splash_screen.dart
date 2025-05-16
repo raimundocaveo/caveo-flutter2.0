@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
+import '../../../domain/entities/user.entity.dart';
 import '../../../support/utils/tracking_handler.dart';
 
 import '../view_model/splash_viewmodel.dart';
@@ -26,22 +28,40 @@ class SplashScreenState extends State<SplashScreen>
 
     viewModel = Provider.of<SplashViewModel>(context, listen: false);
 
-    viewModel.isAuthenticatedUserCommand.execute();
-
     viewModel.isAuthenticatedUserCommand.addListener(() async {
       await Future.delayed(const Duration(milliseconds: 1500));
       await _listenable();
     });
 
     _handleAnimation();
+
+    viewModel.isAuthenticatedUserCommand.execute();
+  }
+
+  Future<void> handleFallbackPage() async {
+    if (ModalRoute.of(context)?.settings.name != '/welcome') {
+      await Navigator.pushReplacementNamed(context, '/welcome');
+    }
   }
 
   Future<void> _listenable() async {
-    await TrackingHandler.initTrackingRequest(context);
-    if (!mounted) return;
+    try {
+      await TrackingHandler.initTrackingRequest(context);
 
-    if (viewModel.isAuthenticatedUserCommand.isFailure) {
-      await Navigator.pushReplacementNamed(context, '/welcome');
+      if (!mounted) return;
+
+      if (viewModel.isAuthenticatedUserCommand.isFailure) {
+        await handleFallbackPage();
+      }
+
+      if (viewModel.isAuthenticatedUserCommand.isSuccess) {
+        final result = viewModel.isAuthenticatedUserCommand.value
+            as SuccessCommand<LoggedUser>;
+        await viewModel.redirectPageUseCase.execute(result.value);
+      }
+    } on Exception catch (_) {
+      if (!mounted) return;
+      await handleFallbackPage();
     }
   }
 
