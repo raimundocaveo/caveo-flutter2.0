@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/app_informations/data/repositories/app_informations_repository.dart';
+import '../features/app_informations/data/repositories/app_informations_repository_impl.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/auth/services/auth_storage.dart';
 import '../features/auth/services/auth_storage_impl.dart';
@@ -100,11 +102,19 @@ class AppModule extends StatelessWidget {
             create: (context) => TaxSimulatorViewModel()),
         Provider<ContactButtonViewModel>(
             create: (context) => ContactButtonViewModel()),
+        Provider<AppInformationsRepository>(
+          create: (context) => AppInformationsRepositoryImpl(
+            client: AsyncHttpClient(
+                type: HttpClientType.painelAdmin,
+                authStorage: context.read<AuthStorage>()),
+          ),
+        ),
         Provider<SplashViewModel>(
           create: (context) => SplashViewModel(
             context.read<AuthStorage>(),
             context.read<RedirectPageUseCase>(),
             context.read<UserStorage>(),
+            context.read<AppInformationsRepository>(),
           ),
         ),
         ...OnboardingProviders().execute(),

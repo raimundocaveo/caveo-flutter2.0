@@ -6,6 +6,9 @@ import 'package:result_command/result_command.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../../support/utils/tracking_handler.dart';
 
+import '../../app_informations/data/model/required_version_response.dart';
+import '../../connection/di/connection_factory.dart';
+import '../../force_update/force_update_factory.dart';
 import '../view_model/splash_viewmodel.dart';
 import 'splash_animation_widget.dart';
 
@@ -33,9 +36,32 @@ class SplashScreenState extends State<SplashScreen>
       await _listenable();
     });
 
-    _handleAnimation();
+    viewModel.isForceUpdateCommand.addListener(_listenableForceUpdate);
 
-    viewModel.isAuthenticatedUserCommand.execute();
+    viewModel.isForceUpdateCommand.execute();
+
+    _handleAnimation();
+  }
+
+  Future<void> _listenableForceUpdate() async {
+    if (viewModel.isForceUpdateCommand.isFailure) {
+      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
+    }
+
+    await _handleForceUpdate();
+  }
+
+  Future<void> _handleForceUpdate() async {
+    if (viewModel.isForceUpdateCommand.isSuccess) {
+      final isForceUpdate =
+          viewModel.isForceUpdateCommand.value as SuccessCommand<bool>;
+
+      if (isForceUpdate.value) {
+        await viewModel.isAuthenticatedUserCommand.execute();
+      } else {
+        await Navigator.pushReplacementNamed(context, ForceUpdateFactory.route);
+      }
+    }
   }
 
   Future<void> handleFallbackPage() async {
@@ -70,6 +96,7 @@ class SplashScreenState extends State<SplashScreen>
     _controller.dispose();
     super.dispose();
     viewModel.isAuthenticatedUserCommand.removeListener(_listenable);
+    viewModel.isForceUpdateCommand.removeListener(_listenableForceUpdate);
   }
 
   void _handleAnimation() {
