@@ -6,6 +6,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../profile/uses_cases/profile_use_case.dart';
 import '../../models/transactions_limits.dart';
@@ -246,9 +247,8 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     try {
       final now = DateTime.now();
       final previousMonthDate =
-          DateTime(now.year, now.month, 1).subtract(Duration(days: 1));
-      final formattedPreviousMonthDate =
-          '${previousMonthDate.year.toString().padLeft(4, '0')}-${previousMonthDate.month.toString().padLeft(2, '0')}-${previousMonthDate.day.toString().padLeft(2, '0')}';
+          DateTime(now.year, now.month).subtract(const Duration(days: 1));
+      final formattedPreviousMonthDate = previousMonthDate.yyyyMMdd();
 
       _totalBilling = await getMonthlyBillingUseCase.execute(
         enterpriseId: enterpriseId,

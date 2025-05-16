@@ -118,7 +118,7 @@ class TransferRequestAmountView extends StatelessWidget {
                                     ),
                                     SizedBox(height: Tokens.spacing.s4),
                                     Text(
-                                      'Transferência máxima sugerida isabella: R\$ ${viewModel.availableBalanceAfterTaxes}',
+                                      'Transferência máxima sugerida: R\$ ${viewModel.availableBalanceAfterTaxes}',
                                       style: Tokens
                                           .typography.paragraph02Regular
                                           .copyWith(
@@ -188,11 +188,11 @@ class TaxSimulator extends StatelessWidget {
         locale: 'pt_BR', decimalDigits: 2, name: '');
     final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
     final tax = viewModel.taxSimulationResult;
-    final totalTaxes = currencyFormatter.format(tax.totalTaxes);
-
     if (tax == null) {
       return const SizedBox.shrink();
     }
+    
+    final totalTaxes = currencyFormatter.format(tax.totalTaxes);
 
     return Container(
       width: double.infinity,

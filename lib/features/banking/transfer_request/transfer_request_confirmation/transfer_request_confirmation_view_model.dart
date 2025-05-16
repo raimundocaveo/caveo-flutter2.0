@@ -3,6 +3,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../api/routes/profile_routes.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/general_extensions.dart';
 import '../../../profile/uses_cases/profile_use_case.dart';
@@ -229,8 +230,7 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
   Future<void> fetchMaxTransfer() async {
     num balance = 0;
     final now = DateTime.now();
-    final formattedDate =
-        '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final formattedDate = now.yyyyMMdd();
     double totalBilling = 0;
     dynamic taxes;
     final profile =
