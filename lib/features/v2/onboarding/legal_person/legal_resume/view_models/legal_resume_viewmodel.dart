@@ -201,6 +201,7 @@ class LegalResumeViewModel extends ChangeNotifier {
       SaveAnswersRequest(
         currentStep: OpeningStep.companyDocumentsCollecting,
         enterpriseInformation: EnterpriseInformation(
+          hasOtherPartners: _legalPerson.hasOtherPartners,
           iptuFile: _legalPerson.iptuFile,
           rentalContractFile: _legalPerson.rentalContractFile,
           address: Address(

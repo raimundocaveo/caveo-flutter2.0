@@ -70,6 +70,7 @@ class EnterpriseInformation with _$EnterpriseInformation {
     String? rentalContractFile,
     required Address address,
     required bool isVirtualOfficeOptant,
+    required bool hasOtherPartners,
   }) = _EnterpriseInformation;
 
   factory EnterpriseInformation.fromJson(Map<String, dynamic> json) =>

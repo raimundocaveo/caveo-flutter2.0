@@ -1,0 +1,94 @@
+# When running locally with nektos/act, use:
+# act --artifact-server-path /tmp/artifacts
+# (Make sure to create the directory first: mkdir -p /tmp/artifacts)
+
+name: CICD - Production
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build iOS Production Development
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.16.9
+      - run: flutter clean
+      - run: flutter pub get
+      - name: Delete existing temporary keychain if it exists
+        run: |
+          KEYCHAIN_PATH="$HOME/Library/Keychains/signing_temp.keychain-db"
+          if [ -f "$KEYCHAIN_PATH" ]; then
+            security delete-keychain "$KEYCHAIN_PATH"
+            echo "Deleted existing temporary keychain."
+          else
+            echo "No existing temporary keychain found."
+          fi
+      - name: Import code-signing certificates
+        uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.APPSTORE_CERTIFICATES_FILE_BASE64 }}
+          p12-password: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
+
+      - name: Build IPA
+        run: |
+          flutter build ipa \
+            --release
+          # Debug - list files to ensure IPA path is correct
+          find $(pwd)/build -name "*.ipa"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa
+          path: build/ios/ipa/*.ipa
+          if-no-files-found: warn
+
+      - name: Find IPA file
+        id: find-ipa
+        run: |
+          IPA_PATH=$(find $(pwd)/build -name "*.ipa" | head -n 1)
+          if [ -n "$IPA_PATH" ]; then
+            echo "Found IPA at: $IPA_PATH"
+            echo "ipa_path=$IPA_PATH" >> $GITHUB_OUTPUT
+          else
+            echo "No IPA file found!"
+            exit 1
+          fi
+
+      - name: Upload iOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-release-app
+          path: ${{ steps.find-ipa.outputs.ipa_path }}
+          if-no-files-found: error
+
+      - name: Install private API key P8
+        env:
+          PRIVATE_API_KEY_BASE64: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+          API_KEY: ${{ secrets.APPSTORE_API_KEY_ID }}
+        run: |
+          mkdir -p ~/private_keys
+          echo -n "$PRIVATE_API_KEY_BASE64" | base64 --decode --output ~/private_keys/AuthKey_$API_KEY.p8
+
+      - name: Upload to TestFlight with Fastlane
+        env:
+          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+          API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APP_BUNDLE_ID: com.yourcompany.yourapp
+        run: |
+          mkdir -p ./fastlane
+          echo -n "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > ./fastlane/AuthKey_$API_KEY_ID.p8
+
+          fastlane pilot upload \
+            --ipa ${{ steps.find-ipa.outputs.ipa_path }} \
+            --api_key_path ./fastlane/AuthKey_$API_KEY_ID.p8 \
+            --api_key_id $API_KEY_ID \
+            --issuer_id $API_ISSUER_ID \
+            --app_identifier $APP_BUNDLE_ID \
+            --groups "Developers"
