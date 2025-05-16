@@ -295,7 +295,7 @@ class TaxesDetails extends StatelessWidget {
     final netIncome = vm.formatCurrency(result.netIncome);
     final totalTaxes = vm.formatCurrency(result.totalTaxes);
     final das = vm.formatCurrency(result.das);
-    final inss = vm.formatCurrency(result.inss);
+    final inss = vm.formatCurrency(result.inss + result.irrf);
     final percentage = (result.taxPercentage * 100).toStringAsFixed(2);
 
     return Column(
