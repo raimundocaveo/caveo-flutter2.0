@@ -4,28 +4,29 @@ import 'package:flutter/services.dart';
 import 'text_input.dart';
 
 class UnderlineTextInput extends TextInputWidget {
-  UnderlineTextInput(
-      {Key? key,
-      String? label,
-      String? hintText,
-      Icon? rightIcon,
-      Icon? leftIcon,
-      bool disabled = false,
-      String? helperText,
-      bool loading = false,
-      bool error = false,
-      String? errorText,
-      TextEditingController? controller,
-      ValueChanged<String>? onChanged,
-      String? Function(String?)? validator,
-      VoidCallback? onTapIcon,
-      VoidCallback? onTap,
-      List<TextInputFormatter>? inputFormatters,
-      bool readonly = false,
-      bool obscureText = false,
-      keyboardType = TextInputType.text,
-      bool autocorrect = false})
-      : super(
+  UnderlineTextInput({
+    Key? key,
+    String? label,
+    String? hintText,
+    Icon? rightIcon,
+    Icon? leftIcon,
+    bool disabled = false,
+    String? helperText,
+    bool loading = false,
+    bool error = false,
+    String? errorText,
+    TextEditingController? controller,
+    ValueChanged<String>? onChanged,
+    String? Function(String?)? validator,
+    VoidCallback? onTapIcon,
+    VoidCallback? onTap,
+    List<TextInputFormatter>? inputFormatters,
+    bool readonly = false,
+    bool obscureText = false,
+    keyboardType = TextInputType.text,
+    bool autocorrect = false,
+    FocusNode? focusNode,
+  }) : super(
           key: key,
           label: label,
           hintText: hintText,
@@ -55,6 +56,7 @@ class UnderlineTextInput extends TextInputWidget {
             left: onTapIcon != null ? 0 : 12,
           ),
           keyboardType: keyboardType,
+          focusNode: focusNode,
         );
 
   @override

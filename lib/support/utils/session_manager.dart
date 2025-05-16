@@ -43,6 +43,8 @@ class SessionManager extends SessionManagerProtocol {
         'token': map['token'],
         'crm': map['crm'],
         'avatar': map['avatar'],
+        'userId': map['id'],
+        'resetPassword': map['resetPassword'] == 'true',
       });
     } on Exception catch (exception, stackTrace) {
       await Sentry.captureException(exception, stackTrace: stackTrace);
@@ -50,7 +52,6 @@ class SessionManager extends SessionManagerProtocol {
       _user = null;
     }
   }
-
 
   @override
   Future<void> removeSession() async {

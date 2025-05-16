@@ -170,7 +170,7 @@ class InstructionModalContent extends StatelessWidget {
                                   ),
                                   SizedBox(height: 16),
                                   Text(
-                                    'Enviamos um e-mail com instruções para você redefinir sua senha.',
+                                    'f um e-mail com instruções para você redefinir sua senha.',
                                   ),
                                 ],
                               ))

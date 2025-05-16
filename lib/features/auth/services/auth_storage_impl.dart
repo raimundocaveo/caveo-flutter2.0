@@ -1,5 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 import '../../../domain/entities/user.entity.dart';
+import '../../../models/user_session.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/utils/session_manager.dart';
 import 'auth_storage.dart';
@@ -44,6 +45,16 @@ class AuthStorageImpl implements AuthStorage {
         await _storageService.setSecureValue(
             key: entry.key, value: entry.value.toString());
       }
+
+      await _sessionManager.saveSession(UserSession.fromMap({
+        'crm': userMap['crm'],
+        'name': userMap['name'],
+        'avatar': userMap['avatar'],
+        'email': userMap['email'],
+        'token': userMap['token'],
+        'id': userMap['id'].toString(),
+        'resetPassword': userMap['resetPassword']
+      }));
 
       return Success(user);
     } on Exception {

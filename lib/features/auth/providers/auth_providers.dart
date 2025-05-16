@@ -15,8 +15,9 @@ final authProviders = [
   Provider<Credentials>.value(value: Credentials()),
   Provider<AuthRepository>(
       create: (context) => AuthRepositoryImpl(
-            painelAdminclient:
-                AsyncHttpClient(type: HttpClientType.painelAdmin),
+            painelAdminclient: AsyncHttpClient(
+                type: HttpClientType.painelAdmin,
+                authStorage: context.read<AuthStorage>()),
             authStorage: context.read<AuthStorage>(),
           )),
   ChangeNotifierProvider<LoginViewModel>(

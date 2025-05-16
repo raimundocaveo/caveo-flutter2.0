@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../design-system/tokens.dart';
-import '../../../design-system/ui/button.dart';
+// import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/button.dart' as buttonwidget;
 import '../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
 import '../view_models/login_viewmodel.dart';
@@ -46,7 +47,14 @@ class _EmailScreenState extends State<EmailScreen> {
         ),
         resizeToAvoidBottomInset: true,
         floatingActionButton: IconButton.filled(
-          color: Tokens.colors.brand.s700,
+          highlightColor: Tokens.colors.brand.s700,
+          focusColor: Tokens.colors.brand.s700,
+          hoverColor: Tokens.colors.brand.s700,
+          style: ButtonStyle(
+            backgroundColor: MaterialStateProperty.all(
+              Tokens.colors.brand.s700,
+            ),
+          ),
           icon: const Icon(Icons.arrow_forward, size: 20, color: Colors.white),
           onPressed: () {
             Navigator.pushNamed(context, '/login/password');
@@ -78,7 +86,7 @@ class _EmailScreenState extends State<EmailScreen> {
                       opacity: viewModel.isEmailProviderVisible ? 1.0 : 0.0,
                       duration: const Duration(milliseconds: 300),
                       child: SizedBox(
-                        height: 32,
+                        height: 40,
                         child: ListView(
                           padding: const EdgeInsets.only(left: 16),
                           scrollDirection: Axis.horizontal,
@@ -122,8 +130,8 @@ class EmailProviderButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ButtonWidget(
-      variant: ButtonVariant.secondary,
+    return buttonwidget.ButtonWidget(
+      variant: buttonwidget.ButtonVariant.secondary,
       onPressed: onPressed,
       text: label,
     );

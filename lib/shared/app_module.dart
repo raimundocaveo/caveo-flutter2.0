@@ -51,7 +51,7 @@ class AppModule extends StatelessWidget {
         ),
         Provider<UserRepository>(
           create: (context) => UserRepositoryImpl(
-            AsyncHttpClient(),
+            AsyncHttpClient(authStorage: context.read<AuthStorage>()),
           ),
         ),
         Provider<RedirectPageUseCase>(
@@ -87,12 +87,13 @@ class AppModule extends StatelessWidget {
         }),
         Provider<VirtualOfficeContractService>(
           create: (context) => VirtualOfficeContractServiceImpl(
-            client: AsyncHttpClient(),
+            client: AsyncHttpClient(authStorage: context.read<AuthStorage>()),
           ),
         ),
         Provider<AddressService>(
           create: (context) => AddressServiceImpl(
-            client: AsyncHttpClient(type: null),
+            client: AsyncHttpClient(
+                type: null, authStorage: context.read<AuthStorage>()),
           ),
         ),
         Provider<TaxSimulatorViewModel>(

@@ -44,8 +44,8 @@ class _ResetPasswordSuccessScreenState
                       const SizedBox(height: 24),
                       ButtonWidget(
                         text: 'Voltar para o acesso a conta',
-                        onPressed: () => Navigator.popUntil(context,
-                            (route) => '/login' == route.settings.name),
+                        onPressed: () =>
+                            Navigator.pushReplacementNamed(context, '/login'),
                       ),
                       const SizedBox(height: 24),
                       const DidntReceive(),
@@ -148,9 +148,9 @@ class SentEmailInstructions extends StatelessWidget {
         textAlign: TextAlign.center,
         text: TextSpan(
           text:
-              'Siga as instruções que enviamos para o e-mail mariana@mail.com, para prosseguir com a redefinição da sua senha.',
+              'Siga as instruções que enviamos para o e-mail com a redefinição da sua senha.',
           style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s50,
+            color: Tokens.colors.neutral.s500,
           ),
         ));
   }

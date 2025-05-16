@@ -31,6 +31,7 @@ abstract class TextInputWidget extends StatefulWidget {
   final TextInputType keyboardType;
   final bool autocorrect;
   final bool obscureText;
+  final FocusNode? focusNode;
 
   /// Returns the default border shape for this variant.
   @protected
@@ -65,6 +66,7 @@ abstract class TextInputWidget extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.autocorrect = false,
     this.obscureText = false,
+    this.focusNode,
   }) : super(key: key);
 
   @override
@@ -168,7 +170,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           onTap: widget.onTap,
           controller: _controller,
           keyboardType: widget.keyboardType,
-          focusNode: _focusNode,
+          focusNode: widget.focusNode ?? _focusNode,
           enabled: !widget.disabled,
           onChanged: widget.onChanged,
           validator: widget.validator,

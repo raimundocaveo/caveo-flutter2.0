@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../domain/entities/user.entity.dart';
+import '../../../../models/user_session.dart';
 import '../../../../shared/services/v2/async_result_client.dart';
+import '../../../../support/utils/session_manager.dart';
 import '../../domain/dtos/credentials.dart';
 import '../../services/auth_storage.dart';
 import '../model/auth_response.dart';
@@ -86,6 +88,7 @@ class AuthRepositoryImpl implements AuthRepository {
     }
 
     await _authStorage.saveToken(loggedUser.token);
+
     return Success(loggedUser);
   }
 

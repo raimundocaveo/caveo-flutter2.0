@@ -1,20 +1,60 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:result_command/result_command.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
+import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../support/utils/constants.dart';
+import '../../../../support/utils/mobile_router.dart';
 import '../../../../support/utils/session_manager.dart';
 import '../view_models/onboarding_viewmodel.dart';
 
-class OnboardingLogoutBottomsheetWidget extends StatelessWidget {
-  late OnboardingViewModel onboardingViewModel;
-
-  OnboardingLogoutBottomsheetWidget({
+class OnboardingLogoutBottomsheetWidget extends StatefulWidget {
+  const OnboardingLogoutBottomsheetWidget({
     super.key,
   });
 
+  @override
+  State<OnboardingLogoutBottomsheetWidget> createState() =>
+      _OnboardingLogoutBottomsheetWidgetState();
+}
+
+class _OnboardingLogoutBottomsheetWidgetState
+    extends State<OnboardingLogoutBottomsheetWidget> {
+  late OnboardingViewModel onboardingViewModel;
+
   final SessionManagerProtocol sessionManager = SessionManager.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    onboardingViewModel = context.read<OnboardingViewModel>();
+    onboardingViewModel.logoutCommand.addListener(_listenableLogout);
+  }
+
+  Future<void> _listenableLogout() async {
+    if (onboardingViewModel.logoutCommand.isSuccess) {
+      await MobileRouter.navigatorKey.currentState
+          ?.pushReplacementNamed('/login');
+    }
+
+    if (onboardingViewModel.logoutCommand.isFailure) {
+      showDefaultBottomSheet(
+        title: 'Erro ao sair da conta',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: () async => await onboardingViewModel.logout(),
+        height: 350,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    onboardingViewModel.logoutCommand.removeListener(_listenableLogout);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

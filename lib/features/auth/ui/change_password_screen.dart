@@ -19,6 +19,8 @@ class ChangePasswordScreen extends StatefulWidget {
 class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late ChangePasswordViewModel viewModel;
+  bool _isObscured = true;
+  bool _isObscuredConfirm = true;
 
   @override
   void initState() {
@@ -86,13 +88,41 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   OutlineTextInput(
                     hintText: 'Nova senha',
                     onChanged: viewModel.setNewPassword,
+                    keyboardType: TextInputType.visiblePassword,
+                    onTapIcon: () => {
+                      setState(() {
+                        _isObscured = !_isObscured;
+                      })
+                    },
+                    rightIcon: Icon(
+                      _isObscured
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: Tokens.colors.neutral.s400,
+                      size: 24,
+                    ),
+                    obscureText: _isObscured,
                   ),
                   const SizedBox(height: 16),
                   OutlineTextInput(
-                      hintText: 'Confirmar senha',
-                      onChanged: viewModel.setConfirmPassword,
-                      validator: viewModel.validation.byField(
-                          viewModel.changePasswordModel, 'confirmPassword')),
+                    hintText: 'Confirmar senha',
+                    onChanged: viewModel.setConfirmPassword,
+                    validator: viewModel.validation.byField(
+                        viewModel.changePasswordModel, 'confirmPassword'),
+                    onTapIcon: () => {
+                      setState(() {
+                        _isObscuredConfirm = !_isObscuredConfirm;
+                      })
+                    },
+                    rightIcon: Icon(
+                      _isObscuredConfirm
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: Tokens.colors.neutral.s400,
+                      size: 24,
+                    ),
+                    obscureText: _isObscuredConfirm,
+                  ),
                   const SizedBox(height: 16),
                   ListenableBuilder(
                       listenable: viewModel.updatePasswordCommand,

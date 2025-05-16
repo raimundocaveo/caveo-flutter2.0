@@ -1,14 +1,17 @@
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
 import '../../../support/utils/session_manager.dart';
 import 'async_result_client.dart';
 
 base class BaseAsyncResultDioClient implements AsyncResultClient {
   final Dio _dio;
+  final AuthStorage authStorage;
 
-  BaseAsyncResultDioClient(BaseOptions options) : _dio = Dio(options) {
+  BaseAsyncResultDioClient(BaseOptions options, this.authStorage)
+      : _dio = Dio(options) {
     _dio.options = options;
 
     _dio.interceptors.add(LogInterceptor(
@@ -20,7 +23,8 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          final token = SessionManager.instance.user?.token;
+          final response = await authStorage.getUser();
+          final token = response.getOrNull()?.token;
           if (token == null) return handler.next(options);
 
           options.headers['Authorization'] = 'Bearer $token';

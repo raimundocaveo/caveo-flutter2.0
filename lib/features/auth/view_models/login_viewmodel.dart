@@ -3,6 +3,7 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../shared/models/myself_model.dart';
 import '../../../../shared/use-cases/redirect_page_usecase.dart';
+import '../../../domain/entities/user.entity.dart';
 import '../../user/services/user_storage.dart';
 import '../data/repositories/auth_repository.dart';
 import '../domain/dtos/credentials.dart';
@@ -13,7 +14,7 @@ class LoginViewModel extends ChangeNotifier {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool isEmailProviderVisible = false;
-  final RedirectPageUseCase _redirectPageUseCase;
+  final RedirectPageUseCase redirectPageUseCase;
   final UserStorage _userStorage;
 
   late final logginCommand = Command1(_login);
@@ -27,7 +28,7 @@ class LoginViewModel extends ChangeNotifier {
   AsyncResult<Myself> get myself async => await _userStorage.getMySelfData();
 
   LoginViewModel(this._authRepository, this._credentials,
-      this._redirectPageUseCase, this._userStorage) {
+      this.redirectPageUseCase, this._userStorage) {
     emailController.addListener(() {
       _credentials = _credentials.copyWith(email: emailController.text);
     });
@@ -87,7 +88,7 @@ class LoginViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  AsyncResult<Unit> _login(Credentials credentials) async {
+  AsyncResult<LoggedUser> _login(Credentials credentials) async {
     final result = await _authRepository.login(credentials);
 
     if (result.isError()) {
@@ -100,9 +101,7 @@ class LoginViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao fazer login'));
     }
 
-    await _redirectPageUseCase.execute(loggedUser);
-
-    return const Success(unit);
+    return Success(loggedUser);
   }
 
   @override

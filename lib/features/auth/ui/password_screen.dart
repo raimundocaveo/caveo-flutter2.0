@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../support/styles/application_colors.dart';
+import 'package:result_command/result_command.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
+import '../../../domain/entities/user.entity.dart';
 import '../view_models/login_viewmodel.dart';
 import 'auth_page_scaffold.dart';
 import 'auth_page_title.dart';
@@ -45,6 +46,12 @@ class _PasswordScreenState extends State<PasswordScreen> {
     if (viewModel.logginCommand.isFailure) {
       loginError.value = 'E-mail ou senha inválidos';
     }
+
+    if (viewModel.logginCommand.isSuccess) {
+      final result =
+          viewModel.logginCommand.value as SuccessCommand<LoggedUser>;
+      await viewModel.redirectPageUseCase.execute(result.value);
+    }
   }
 
   @override
@@ -66,6 +73,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
             ValueListenableBuilder(
               valueListenable: loginError,
               builder: (context, value, child) => UnderlineTextInput(
+                focusNode: _focusNode,
                 errorText: loginError.value,
                 error: loginError.value != null,
                 controller: viewModel.passwordController,
