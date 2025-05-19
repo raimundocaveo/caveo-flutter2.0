@@ -31,10 +31,7 @@ class SplashScreenState extends State<SplashScreen>
 
     viewModel = Provider.of<SplashViewModel>(context, listen: false);
 
-    viewModel.isAuthenticatedUserCommand.addListener(() async {
-      await Future.delayed(const Duration(milliseconds: 1500));
-      await _listenable();
-    });
+    viewModel.isAuthenticatedUserCommand.addListener(_listenable);
 
     viewModel.isForceUpdateCommand.addListener(_listenableForceUpdate);
 
@@ -48,26 +45,24 @@ class SplashScreenState extends State<SplashScreen>
       await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     }
 
-    await _handleForceUpdate();
+    if (viewModel.isForceUpdateCommand.isSuccess) {
+      await _handleForceUpdate();
+    }
   }
 
   Future<void> _handleForceUpdate() async {
-    if (viewModel.isForceUpdateCommand.isSuccess) {
-      final isForceUpdate =
-          viewModel.isForceUpdateCommand.value as SuccessCommand<bool>;
+    final isValidVersion =
+        viewModel.isForceUpdateCommand.value as SuccessCommand<bool>;
 
-      if (isForceUpdate.value) {
-        await viewModel.isAuthenticatedUserCommand.execute();
-      } else {
-        await Navigator.pushReplacementNamed(context, ForceUpdateFactory.route);
-      }
+    if (isValidVersion.value) {
+      await viewModel.isAuthenticatedUserCommand.execute();
+    } else {
+      await Navigator.pushReplacementNamed(context, ForceUpdateFactory.route);
     }
   }
 
   Future<void> handleFallbackPage() async {
-    if (ModalRoute.of(context)?.settings.name != '/welcome') {
-      await Navigator.pushReplacementNamed(context, '/welcome');
-    }
+    await Navigator.pushReplacementNamed(context, '/welcome');
   }
 
   Future<void> _listenable() async {
@@ -86,7 +81,6 @@ class SplashScreenState extends State<SplashScreen>
         await viewModel.redirectPageUseCase.execute(result.value);
       }
     } on Exception catch (_) {
-      if (!mounted) return;
       await handleFallbackPage();
     }
   }

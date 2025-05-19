@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
+import '../../../support/utils/mobile_router.dart';
 import '../../../support/utils/session_manager.dart';
 import 'async_result_client.dart';
 
@@ -22,6 +24,13 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
 
     _dio.interceptors.add(
       InterceptorsWrapper(
+        onError: (error, handler) {
+          debugPrint('Error: ${error.message}');
+          if (error.response?.statusCode == 401) {
+            MobileRouter.redirectToAuthentication();
+          }
+          return handler.next(error);
+        },
         onRequest: (options, handler) async {
           final response = await authStorage.getUser();
           final token = response.getOrNull()?.token;
@@ -51,7 +60,8 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
 
       return Success(response);
     } on DioException catch (exception) {
-      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+      return Failure(AsyncResultException(
+          exception.message ?? 'Ocorreu um erro inesperado'));
     } on Exception catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }

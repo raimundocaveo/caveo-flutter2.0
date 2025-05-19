@@ -65,8 +65,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           icon: const Icon(Icons.close),
           onPressed: () {
             viewModel.logout();
-            Navigator.popUntil(
-                context, (route) => '/login' == route.settings.name);
+            Navigator.popAndPushNamed(context, '/login');
           },
         ),
       ),
