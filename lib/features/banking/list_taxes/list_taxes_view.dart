@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../../../support/components/cupertino_sliding_segemented_control.dart';
 import '../../../support/components/custom_sliding_segemented_control.dart' show CustomSegmentedControl;
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/double_formatter.dart';
@@ -14,6 +13,7 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../models/taxes.dart';
 import '../tax_simulator/FAQ/faq_view.dart';
+import '../tax_simulator/tax_simulator_view.dart';
 import 'screens/tax_overdue_list_view.dart';
 import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
@@ -51,6 +51,10 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   String get totalTaxesPaidAndPending;
   String get monthName;
   bool get userHasActiveBankingAccount;
+  bool get isAutomaticPaymentOn;
+  bool get isTogglingAutomaticPayment;
+  void toggleAutomaticPayment(bool value);
+  VoidCallback? onRedirectToEnableAutomaticPayment;
 
   LoadingNotifier get loadingNotifier;
 
@@ -108,6 +112,10 @@ class ListTaxesView extends StatelessWidget {
                           const SizedBox(height: 4),
                           _renderValueInfoText(),
                           const SizedBox(height: 4),
+                              _renderInfo(),
+                              const SizedBox(height: 4),
+                              const AutomaticPaymentSwitch(),
+                              const SizedBox(height: 4),
                           _renderTotalPaidText(),
                           const SizedBox(height: 8),
                           _renderPaymentAction().visibility(viewModel.userHasActiveBankingAccount),
@@ -334,5 +342,63 @@ Map<TaxesListEnum, Widget> _buildSegmentChildren() {
     if (value == null) return;
 
     viewModel.setSelectedSegment(value);
+  }
+}
+
+class AutomaticPaymentSwitch extends StatelessWidget {
+  const AutomaticPaymentSwitch({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<ListTaxesViewModelProtocol>();
+    final isOn = viewModel.isAutomaticPaymentOn;
+    final isLoading = viewModel.isTogglingAutomaticPayment;
+
+    return Row(
+      children: [
+        Transform.scale(
+          scale: 1,
+          child: Switch(
+            value: isOn,
+            onChanged: (_) => _handleToggle(context),
+            activeColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
+            activeTrackColor:
+                isLoading ? Colors.blueGrey.shade400 : Tokens.colors.brand.s700,
+            inactiveThumbColor:
+                isLoading ? Colors.blueGrey.shade200 : Tokens.colors.brand.s700,
+            inactiveTrackColor:
+                isLoading ? Colors.blueGrey.shade600 : Colors.white,
+            trackOutlineColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.selected)) {
+                return Colors.transparent;
+              }
+              return Tokens.colors.brand.s700;
+            }),
+          ),
+        ),
+        SizedBox(width: Tokens.spacing.s4),
+        Text(
+          isOn ? 'Débito automático ativo' : 'Ativar débito automático',
+          style: Tokens.typography.paragraph01Medium.copyWith(
+            color: Tokens.colors.brand.s700,
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _handleToggle(BuildContext context) {
+    final viewModel = context.read<ListTaxesViewModelProtocol>();
+    if (viewModel.isTogglingAutomaticPayment) return;
+
+    // viewModel.onRedirectToEnableAutomaticPayment = () {
+    //   Navigator.of(context).push(
+    //     MaterialPageRoute(
+    //       builder: (_) => const TaxSimulatorPage(),
+    //     ),
+    //   );
+    // };
+
+    viewModel.toggleAutomaticPayment(!viewModel.isAutomaticPaymentOn);
   }
 }
