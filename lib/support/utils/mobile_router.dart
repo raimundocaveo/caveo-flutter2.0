@@ -469,14 +469,12 @@ class MobileRouter {
   };
 
   static void redirectToAuthentication() {
-    final predicate = ModalRoute.withName('/');
     final context = MobileRouter.navigatorKey.currentContext;
 
     if (context != null) {
-      Navigator.pushNamedAndRemoveUntil(
+      Navigator.pushReplacementNamed(
         context,
-        '/',
-        predicate,
+        '/login',
       );
     }
   }

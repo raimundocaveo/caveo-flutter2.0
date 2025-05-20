@@ -5,7 +5,6 @@ import 'package:result_dart/result_dart.dart';
 import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
 import '../../../support/utils/mobile_router.dart';
-import '../../../support/utils/session_manager.dart';
 import 'async_result_client.dart';
 
 base class BaseAsyncResultDioClient implements AsyncResultClient {
@@ -27,7 +26,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
         onError: (error, handler) {
           debugPrint('Error: ${error.message}');
           if (error.response?.statusCode == 401) {
-            MobileRouter.redirectToAuthentication();
+            return MobileRouter.redirectToAuthentication();
           }
           return handler.next(error);
         },
