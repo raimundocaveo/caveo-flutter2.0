@@ -66,13 +66,12 @@ class _PasswordScreenState extends State<PasswordScreen> {
           children: [
             const AuthPageTitle(
               title: 'Digite sua senha de acesso ao aplicativo',
-              description:
-                  'Senha de 8 caracteres ou mais que você definiu ao criar sua conta.',
             ),
             const SizedBox(height: 24),
             ValueListenableBuilder(
               valueListenable: loginError,
               builder: (context, value, child) => UnderlineTextInput(
+                hintText: 'Senha de acesso',
                 focusNode: _focusNode,
                 errorText: loginError.value,
                 error: loginError.value != null,
@@ -113,6 +112,12 @@ class _PasswordScreenState extends State<PasswordScreen> {
                   );
                 }
               },
+              isDisabled: !viewModel.credentialsValidation
+                  .validate(
+                    viewModel.credentials,
+                  )
+                  .isValid,
+              variant: ButtonVariant.success,
               text: 'Entrar',
             );
           }),

@@ -7,11 +7,11 @@ class AuthPageTitle extends StatelessWidget {
   const AuthPageTitle({
     super.key,
     required this.title,
-    required this.description,
+    this.description,
   });
 
   final String title;
-  final String description;
+  final String? description;
 
   @override
   Widget build(BuildContext context) {

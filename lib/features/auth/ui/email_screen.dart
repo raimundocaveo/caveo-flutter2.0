@@ -51,14 +51,15 @@ class _EmailScreenState extends State<EmailScreen> {
           focusColor: Tokens.colors.brand.s700,
           hoverColor: Tokens.colors.brand.s700,
           style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all(
-              Tokens.colors.brand.s700,
-            ),
+            backgroundColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.disabled)) {
+                return Tokens.colors.neutral.s400;
+              }
+              return Tokens.colors.brand.s700;
+            }),
           ),
           icon: const Icon(Icons.arrow_forward, size: 20, color: Colors.white),
-          onPressed: () {
-            Navigator.pushNamed(context, '/login/password');
-          },
+          onPressed: _validateEmail(viewModel, context),
         ),
         body: SafeArea(
           minimum: const EdgeInsets.symmetric(horizontal: 16),
@@ -73,9 +74,15 @@ class _EmailScreenState extends State<EmailScreen> {
                 ),
                 const SizedBox(height: 24),
                 UnderlineTextInput(
+                  hintText: 'seu-endereco@email.com',
                   controller: viewModel.emailController,
                   keyboardType: TextInputType.emailAddress,
                   onChanged: viewModel.setEmail,
+                  rightIcon: const Icon(Icons.close, size: 20),
+                  onTapIcon: () {
+                    viewModel.emailController.clear();
+                    viewModel.setEmail('');
+                  },
                   validator: viewModel.credentialsValidation
                       .byField(viewModel.credentials, 'email'),
                 ),
@@ -118,6 +125,16 @@ class _EmailScreenState extends State<EmailScreen> {
             ),
           ),
         ));
+  }
+
+  Function()? _validateEmail(LoginViewModel viewModel, BuildContext context) {
+    return viewModel.credentialsValidation
+                .byField(viewModel.credentials, 'email')() !=
+            null
+        ? null
+        : () {
+            Navigator.pushNamed(context, '/login/password');
+          };
   }
 }
 

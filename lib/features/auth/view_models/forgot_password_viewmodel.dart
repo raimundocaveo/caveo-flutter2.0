@@ -6,6 +6,7 @@ import '../data/repositories/auth_repository.dart';
 
 class ForgotPasswordViewModel extends ChangeNotifier {
   final AuthRepository _authRepository;
+
   String email = '';
 
   bool _isShowSuccessModal = false;

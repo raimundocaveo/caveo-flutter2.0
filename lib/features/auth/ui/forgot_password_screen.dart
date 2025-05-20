@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:result_command/result_command.dart';
-
-import '../../../../support/styles/application_colors.dart';
-
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
+import '../../../support/extensions/string_validations.dart';
 import '../view_models/forgot_password_viewmodel.dart';
 import 'auth_page_scaffold.dart';
 import 'auth_page_title.dart';
@@ -41,9 +38,9 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
     if (viewModel.forgotPasswordCommand.isSuccess) {
       await Navigator.pushReplacementNamed(context, '/reset-password/success');
       forgotError.value = null;
-    } else if (viewModel.forgotPasswordCommand.isFailure) {
-      final state = viewModel.forgotPasswordCommand.value as FailureCommand;
-      forgotError.value = state.error.toString();
+    }
+    if (viewModel.forgotPasswordCommand.isFailure) {
+      forgotError.value = 'Ocorreu um erro ao enviar o e-mail';
     }
   }
 
@@ -73,8 +70,12 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
             valueListenable: forgotError,
             builder: (context, value, child) {
               return UnderlineTextInput(
-                onChanged: (email) => viewModel.email = email,
+                onChanged: (email) => setState(() {
+                  viewModel.email = email;
+                  forgotError.value = null;
+                }),
                 errorText: forgotError.value,
+                error: forgotError.value != null,
                 controller: _controller,
               );
             },
@@ -85,6 +86,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
           listenable: viewModel.forgotPasswordCommand,
           builder: (context, snapshot) {
             return ButtonWidget(
+              isDisabled: viewModel.email.isEmail == false,
               isLoading: viewModel.forgotPasswordCommand.isRunning,
               variant: ButtonVariant.success,
               onPressed: () =>
