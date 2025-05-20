@@ -107,6 +107,7 @@ _$EnterpriseInformationImpl _$$EnterpriseInformationImplFromJson(
       address: Address.fromJson(json['address'] as Map<String, dynamic>),
       isVirtualOfficeOptant: json['isVirtualOfficeOptant'] as bool,
       hasOtherPartners: json['hasOtherPartners'] as bool,
+      tradingName: json['tradingName'] as String,
     );
 
 Map<String, dynamic> _$$EnterpriseInformationImplToJson(
@@ -117,6 +118,7 @@ Map<String, dynamic> _$$EnterpriseInformationImplToJson(
       'address': instance.address,
       'isVirtualOfficeOptant': instance.isVirtualOfficeOptant,
       'hasOtherPartners': instance.hasOtherPartners,
+      'tradingName': instance.tradingName,
     };
 
 _$AddressImpl _$$AddressImplFromJson(Map<String, dynamic> json) =>
