@@ -62,6 +62,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
 
       if (currentStep == OpeningStep.onboardingFinished) {
         Navigator.pushNamed(context, '/home');
+        return;
       }
 
       Navigator.pushNamed(context, '/onboarding/legal_person/legal_resume');

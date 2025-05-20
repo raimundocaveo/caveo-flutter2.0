@@ -41,6 +41,7 @@ const _$OpeningStepEnumMap = {
       'digitalCertificateNaturalPerson',
   OpeningStep.digitalCertificateNaturalPersonIssued:
       'digitalCertificateNaturalPersonIssued',
+  OpeningStep.onboardingFinished: 'onboardingFinished',
 };
 
 _$FaceReconImpl _$$FaceReconImplFromJson(Map<String, dynamic> json) =>
