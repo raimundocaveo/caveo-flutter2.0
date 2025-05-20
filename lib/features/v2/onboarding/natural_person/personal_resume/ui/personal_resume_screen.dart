@@ -6,6 +6,7 @@ import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
+import '../../../data/models/onboarding_enums.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/personal_resume.viewmodel.dart';
 import 'personal_complementary_data.dart';
@@ -56,6 +57,13 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     }
 
     if (viewModel.saveResumeCommand.isSuccess) {
+      final currentStep =
+          viewModel.onboardingViewModel.onboardingModel.currentStep;
+
+      if (currentStep == OpeningStep.onboardingFinished) {
+        Navigator.pushNamed(context, '/home');
+      }
+
       Navigator.pushNamed(context, '/onboarding/legal_person/legal_resume');
     }
   }

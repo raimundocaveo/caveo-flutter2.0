@@ -281,6 +281,26 @@ class PersonalResumeViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao salvar informações da empresa'));
     }
 
+    // get current step
+    final currentStep = await onboardingRepository.getCurrentOpeningStep();
+
+    if (currentStep.isError()) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    final data = currentStep.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar informações da empresa'));
+    }
+
+    onboardingViewModel.onboardingModel =
+        onboardingViewModel.onboardingModel.copyWith(
+      currentStep: data.step,
+    );
+
+    notifyListeners();
+
     return const Success(unit);
   }
 
