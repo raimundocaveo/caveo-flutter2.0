@@ -266,6 +266,8 @@ class Constants {
       '$_svgImagesPath/payments_budget.svg';
   static const String percentIcon = '$_svgImagesPath/percent.svg';
   static const String refreshIcon = '$_svgImagesPath/refresh.svg';
+  static const String automaticPaymentMockup =
+      '$_pngImagesPath/automatic_payment_mockup.png';
 
   //Animations
   static const String congratulationsOpenCompanyAnimation =

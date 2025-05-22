@@ -21,6 +21,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final VoidCallback? onTap;
   final bool? autoResize;
   final Widget? goBackButton;
+  final Widget? bottomSheet;
 
   const DefaultNewScaffold({
     super.key,
@@ -37,6 +38,7 @@ class DefaultNewScaffold extends StatelessWidget {
     required this.title,
     required this.body,
     this.goBackButton,
+      this.bottomSheet
   });
 
   @override
@@ -105,6 +107,7 @@ class DefaultNewScaffold extends StatelessWidget {
       ),
       floatingActionButtonLocation: floatingActionButtonLocation ??
           FloatingActionButtonLocation.centerFloat,
+      bottomSheet: bottomSheet ?? const SizedBox.shrink(),
     );
   }
 

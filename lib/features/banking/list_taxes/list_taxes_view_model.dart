@@ -49,7 +49,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   bool _shouldRedirectOnToggle = false;
 
-  VoidCallback? onRedirectToEnableAutomaticPayment;
+  @override
+  bool get shouldRedirectOnToggle => _shouldRedirectOnToggle;
 
   @override
   bool get isAutomaticPaymentOn => _isAutomaticPaymentOn;
@@ -129,12 +130,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       loadingNotifier.getLoadingState(_toggleAutomaticPaymentKey);
 
   @override
-  Future toggleAutomaticPayment(bool value) async {
-    // if (_shouldRedirectOnToggle) {
-    //   onRedirectToEnableAutomaticPayment?.call();
-    //   return;
-    // }
-
+  Future<bool> toggleAutomaticPayment(bool value) async {
+    await Future.delayed(Duration.zero); //verificar
     loadingNotifier.setLoadingState(_toggleAutomaticPaymentKey, true);
     notifyListeners();
 
@@ -142,9 +139,11 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       final response = await setAutomaticPaymentStatusUseCase.execute(value);
       _isAutomaticPaymentOn = response.automaticPayment;
       notifyListeners();
-    } catch (e, stackTrace) {
+      return true;
+    } on Exception catch (e, stackTrace) {
       debugPrint('Erro ao alterar status de pagamento automático: $e');
       await Sentry.captureException(e, stackTrace: stackTrace);
+      return false;
     } finally {
       loadingNotifier.setLoadingState(_toggleAutomaticPaymentKey, false);
       notifyListeners();
@@ -157,7 +156,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       _isAutomaticPaymentOn = _settings.automaticPayment;
       _shouldRedirectOnToggle = _settings.createdAt == _settings.updatedAt;
       notifyListeners();
-    } catch (e, stackTrace) {
+    } on Exception catch (e, stackTrace) {
       debugPrint('Erro ao carregar status de pagamento automático: $e');
       await Sentry.captureException(e, stackTrace: stackTrace);
     }

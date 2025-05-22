@@ -13,7 +13,8 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../models/taxes.dart';
 import '../tax_simulator/FAQ/faq_view.dart';
-import '../tax_simulator/tax_simulator_view.dart';
+import 'screens/automatic_payment_intro_view.dart';
+import 'screens/deactivate_automatic_payment.dart';
 import 'screens/tax_overdue_list_view.dart';
 import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
@@ -53,8 +54,8 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get userHasActiveBankingAccount;
   bool get isAutomaticPaymentOn;
   bool get isTogglingAutomaticPayment;
-  void toggleAutomaticPayment(bool value);
-  VoidCallback? onRedirectToEnableAutomaticPayment;
+  bool get shouldRedirectOnToggle;
+  Future<bool> toggleAutomaticPayment(bool value);
 
   LoadingNotifier get loadingNotifier;
 
@@ -112,9 +113,11 @@ class ListTaxesView extends StatelessWidget {
                           const SizedBox(height: 4),
                           _renderValueInfoText(),
                           const SizedBox(height: 4),
-                              _renderInfo(),
+                              _renderBalanceInfo().visibility(
+                                  viewModel.userHasActiveBankingAccount),
                               const SizedBox(height: 4),
-                              const AutomaticPaymentSwitch(),
+                              const AutomaticPaymentSwitch().visibility(
+                                  viewModel.userHasActiveBankingAccount),
                               const SizedBox(height: 4),
                           _renderTotalPaidText(),
                           const SizedBox(height: 8),
@@ -123,7 +126,7 @@ class ListTaxesView extends StatelessWidget {
                           const Text(
                           'Tributos',
                           style: TextStyle(
-                            fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.bold, 
                             fontSize: 16,
                             color: AppColors.baseGrey,
                           ),
@@ -154,42 +157,49 @@ class ListTaxesView extends StatelessWidget {
   }
 
   Widget faqButton(BuildContext context) {
-    return TextButton(
-      style: TextButton.styleFrom(
-        padding: EdgeInsets.zero,
-        minimumSize: const Size(0, 0),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(Tokens.spacing.s16),
+      decoration: const BoxDecoration(
+        color: AppColors.white,
       ),
-      onPressed: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const FaqPage()),
-        );
-      },
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.help_outline,
-            size: 16,
-            color: Tokens.colors.neutral.s600,
-          ),
-          SizedBox(width: Tokens.spacing.s4),
-          Text(
-            'Entenda seus tributos',
-            style: Tokens.typography.heading02Bold.copyWith(
+      child: TextButton(
+        style: TextButton.styleFrom(
+          padding: EdgeInsets.zero,
+          minimumSize: const Size(0, 0),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        onPressed: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const FaqPage()),
+          );
+        },
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.help_outline,
+              size: 16,
               color: Tokens.colors.neutral.s600,
-              fontWeight: FontWeight.w400,
             ),
-          ),
-        ],
+            SizedBox(width: Tokens.spacing.s4),
+            Text(
+              'Entenda seus tributos',
+              style: Tokens.typography.heading02Bold.copyWith(
+                color: Tokens.colors.neutral.s600,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _renderValueInfoText() {
     if (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) {
-        return SizedBox();
+      return const SizedBox();
     }
     return RichText(
       text: TextSpan(
@@ -209,7 +219,7 @@ class ListTaxesView extends StatelessWidget {
           );
     }
 
-    return SizedBox();
+    return const SizedBox();
   }
 
   Widget _renderPaymentAction() {
@@ -251,10 +261,8 @@ class ListTaxesView extends StatelessWidget {
     );
   }
 
-  Widget _renderInfo() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: RichText(
+  Widget _renderBalanceInfo() {
+    return RichText(
         text: TextSpan(
           text: 'Saldo disponível de ',
           style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
@@ -264,7 +272,6 @@ class ListTaxesView extends StatelessWidget {
               style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
             ),
           ],
-        ),
       ),
     );
   }
@@ -356,24 +363,29 @@ class AutomaticPaymentSwitch extends StatelessWidget {
 
     return Row(
       children: [
-        Transform.scale(
-          scale: 1,
-          child: Switch(
-            value: isOn,
-            onChanged: (_) => _handleToggle(context),
-            activeColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
-            activeTrackColor:
-                isLoading ? Colors.blueGrey.shade400 : Tokens.colors.brand.s700,
-            inactiveThumbColor:
-                isLoading ? Colors.blueGrey.shade200 : Tokens.colors.brand.s700,
-            inactiveTrackColor:
-                isLoading ? Colors.blueGrey.shade600 : Colors.white,
-            trackOutlineColor: MaterialStateProperty.resolveWith((states) {
-              if (states.contains(MaterialState.selected)) {
-                return Colors.transparent;
-              }
-              return Tokens.colors.brand.s700;
-            }),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Transform.scale(
+            scale: 0.8,
+            child: Switch(
+              value: isOn,
+              onChanged: (_) => _handleToggle(context),
+              activeColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
+              activeTrackColor: isLoading
+                  ? Colors.blueGrey.shade400
+                  : Tokens.colors.brand.s700,
+              inactiveThumbColor: isLoading
+                  ? Colors.blueGrey.shade200
+                  : Tokens.colors.brand.s700,
+              inactiveTrackColor:
+                  isLoading ? Colors.blueGrey.shade600 : Colors.white,
+              trackOutlineColor: MaterialStateProperty.resolveWith((states) {
+                if (states.contains(MaterialState.selected)) {
+                  return Colors.transparent;
+                }
+                return Tokens.colors.brand.s700;
+              }),
+            ),
           ),
         ),
         SizedBox(width: Tokens.spacing.s4),
@@ -391,14 +403,112 @@ class AutomaticPaymentSwitch extends StatelessWidget {
     final viewModel = context.read<ListTaxesViewModelProtocol>();
     if (viewModel.isTogglingAutomaticPayment) return;
 
-    // viewModel.onRedirectToEnableAutomaticPayment = () {
-    //   Navigator.of(context).push(
-    //     MaterialPageRoute(
-    //       builder: (_) => const TaxSimulatorPage(),
-    //     ),
-    //   );
-    // };
+    if (viewModel.shouldRedirectOnToggle) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => AutomaticPaymentIntroPage(vm: viewModel),
+        ),
+      );
+      return;
+    }
 
-    viewModel.toggleAutomaticPayment(!viewModel.isAutomaticPaymentOn);
+    final isActive = viewModel.isAutomaticPaymentOn;
+
+    if (isActive) {
+      DeactivateAutomaticPaymentModal.show(context: context, vm: viewModel);
+    } else {
+      viewModel.toggleAutomaticPayment(true);
+    }
+  }
+}
+
+class DeactivateAutomaticPaymentModal {
+  static void show({
+    required BuildContext context,
+    required ListTaxesViewModelProtocol vm,
+  }) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(
+                child: Container(
+                  width: 55,
+                  height: 3,
+                  decoration: BoxDecoration(
+                    color: Tokens.colors.neutral.s300,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+              SizedBox(height: Tokens.spacing.s12),
+              Text(
+                'Você quer desativar o seu débito automático de tributos? ',
+                style: Tokens.typography.paragraph01Bold.copyWith(
+                  fontSize: 16,
+                ),
+              ),
+              SizedBox(height: Tokens.spacing.s8),
+              Text(
+                'O débito automático facilita sua vida como médico, mas se preferir, você pode desativá-lo e reativar a  qualquer momento.',
+                style: Tokens.typography.paragraph01Regular.copyWith(
+                  color: Tokens.colors.neutral.s500,
+                  height: 1.2,
+                ),
+              ),
+              SizedBox(height: Tokens.spacing.s24),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ElevatedButton(
+                      onPressed: () => {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    DeactivateAutomaticPaymentPage(vm: vm),
+                              ),
+                            )
+                          },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Tokens.colors.brand.s700,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      child: const Text('Desativar')),
+                  SizedBox(height: Tokens.spacing.s12),
+                  ElevatedButton(
+                      onPressed: () => Navigator.pop(context),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(100),
+                          side: BorderSide(
+                            color: Tokens.colors.brand.s700,
+                          ),
+                        ),
+                      ),
+                      child: Text(
+                        'Manter débito automático',
+                        style: Tokens.typography.paragraph01Regular.copyWith(
+                          color: Tokens.colors.brand.s700,
+                        ),
+                      )),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
