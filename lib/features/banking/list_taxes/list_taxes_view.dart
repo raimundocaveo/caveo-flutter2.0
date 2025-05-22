@@ -14,7 +14,7 @@ import '../../../support/styles/app_fonts.dart';
 import '../models/taxes.dart';
 import '../tax_simulator/FAQ/faq_view.dart';
 import 'screens/automatic_payment_intro_view.dart';
-import 'screens/deactivate_automatic_payment.dart';
+import 'screens/deactivate_automatic_payment_view.dart';
 import 'screens/tax_overdue_list_view.dart';
 import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
@@ -337,6 +337,7 @@ class AutomaticPaymentSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<ListTaxesViewModelProtocol>();
+    final isFirstTime = viewModel.shouldRedirectOnToggle;
     final isOn = viewModel.isAutomaticPaymentOn;
     final isLoading = viewModel.isTogglingAutomaticPayment;
 
@@ -369,7 +370,11 @@ class AutomaticPaymentSwitch extends StatelessWidget {
         ),
         SizedBox(width: Tokens.spacing.s4),
         Text(
-          isOn ? 'Débito automático ativo' : 'Ativar débito automático',
+          isOn
+              ? 'Débito automático ativo'
+              : isFirstTime
+                  ? 'Ativar débito automático'
+                  : 'Reativar débito automático',
           style: Tokens.typography.paragraph01Medium.copyWith(
             color: Tokens.colors.brand.s700,
           ),

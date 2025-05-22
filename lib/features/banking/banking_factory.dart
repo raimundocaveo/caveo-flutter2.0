@@ -152,6 +152,8 @@ class BankingFactory {
       getBankAccountUseCase: getBankAccountUseCase,
       confirm2faTaxPaymentUseCase: confirm2faTaxPaymentUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      getAutomaticPaymentStatusUseCase:
+          GetAutomaticPaymentStatusUseCase(routes: bankingRoutes),
       updateTaxStatusUseCase: UpdateTaxStatusUseCase(routes: bankingRoutes),
     );
 
