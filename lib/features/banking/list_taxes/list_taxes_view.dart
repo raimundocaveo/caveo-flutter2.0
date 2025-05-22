@@ -227,25 +227,7 @@ class ListTaxesView extends StatelessWidget {
       return SizedBox();
     }
 
-    return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          RichText(
-            text: TextSpan(
-              text: 'Saldo disponível de ',
-              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
-              children: [
-                TextSpan(
-                  text: viewModel.totalBalance,
-                  style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          Align(
+    return Align(
             alignment: Alignment.centerLeft,
             child: IntrinsicWidth(
               child: RoundedButton(
@@ -254,10 +236,7 @@ class ListTaxesView extends StatelessWidget {
                 loading: viewModel.isPayingTaxes,
                 disabled: viewModel.isPayingTaxes,
               ),
-            ),
-          ),
-        ]
-      )
+      ),
     );
   }
 
