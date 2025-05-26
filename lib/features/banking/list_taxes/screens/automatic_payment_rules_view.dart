@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../design-system/tokens.dart';
 import '../list_taxes_view.dart';
 import 'loading_view.dart';
@@ -157,6 +156,7 @@ class AutomaticPaymentRulesBody extends StatelessWidget {
                   ],
                 ),
               ),
+              SizedBox(height: Tokens.spacing.s16),
             ],
           ),
         ),

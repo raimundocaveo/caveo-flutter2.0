@@ -152,6 +152,9 @@ class ListTaxesView extends StatelessWidget {
           ),
         ),
         floatingActionButton: faqButton(context),
+        onTap: () {
+          Navigator.pushNamed(context, '/home');
+        },
       ),
     );
   }
