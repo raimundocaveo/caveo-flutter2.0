@@ -89,30 +89,4 @@ class HomeView extends StatelessWidget {
           );
         });
   }
-
-  Widget _showChartWidget({required double chartWidth}) {
-    if (viewModel.isLoadingChart) {
-      return SizedBox.square(
-        dimension: chartWidth,
-        child: const CircularProgressIndicator(
-          strokeWidth: 8,
-          color: ApplicationColors.lightGrey80,
-        ),
-      );
-    }
-
-    return Column(
-      children: [
-        Expanded(
-            child: PageView(
-          controller: viewModel.pageController,
-          onPageChanged: viewModel.onChartChange,
-          children: [
-            BillingChartView(viewModel: viewModel.billingChartViewModel),
-            BarChartView(viewModel: viewModel.barChartViewModel),
-          ],
-        ))
-      ],
-    );
-  }
 }
