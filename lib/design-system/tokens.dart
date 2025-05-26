@@ -66,6 +66,19 @@ class BaseColors {
   );
 
   final neutral = const ColorScale(
+    s50: Color(0xFFF9FAFB),
+    s100: Color(0xFFF3F4F6),
+    s200: Color(0xFFE5E7EB),
+    s300: Color(0xFFD1D5DB),
+    s400: Color(0xFF9CA3AF),
+    s500: Color(0xFF6B7280),
+    s600: Color(0xFF4B5563),
+    s700: Color(0xFF374151),
+    s800: Color(0xFF1F2937),
+    s900: Color(0xFF111827),
+  );
+
+  final neutralLight = const ColorScale(
     s50: Color(0xFFFFFFFF),
     s100: Color(0xFFFFFFFF),
     s200: Color(0xFFFFFFFF),
