@@ -602,21 +602,7 @@ class HomeViewModel extends HomeProtocol
     final isDigitalCertificateFeatureEnabled =
         validateDigitalCertificateUseCase.enabled();
 
-    if (!isDigitalCertificateFeatureEnabled) return;
-
-    final digitalCertificateDeadline =
-        _profile?.enterprises?.first.digitalCertificateDeadline;
-
-    final digitalCertificateStatus = validateDigitalCertificateUseCase
-        .getDigitalCertificateStatus(digitalCertificateDeadline);
-
-    if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
-      onDigitalCertificateExpired?.call();
-    }
-
-    if (digitalCertificateStatus == DigitalCertificateStatus.expiring) {
-      onDigitalCertificateExpiring?.call();
-    }
+    onDigitalCertificateExpiring?.call();
 
     notifyListeners();
   }

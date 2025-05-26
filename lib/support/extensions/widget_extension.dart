@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../styles/application_colors.dart';
+import 'package:flutter/material.dart';
+
+import '../styles/application_colors.dart';
 
 extension WidgetExtension on Widget {
   Widget placeholder({required bool isLoading, double? height}) {
