@@ -77,9 +77,12 @@ class HomeView extends StatelessWidget {
                   return AnimatedBuilder(
                     animation: viewModel,
                     builder: (_, __) {
-                      return const SingleChildScrollView(
+                      return SingleChildScrollView(
                         child: Column(
-                            children: [HomeHeaderWidget(), HomeMainContent()]),
+                            children: [
+                          const HomeHeaderWidget(),
+                          HomeMainContent(vm: viewModel)
+                        ]),
                       );
                     },
                   );

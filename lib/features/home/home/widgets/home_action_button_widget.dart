@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../support/utils/svg_viewer.dart';
+
+class HomeActionButton extends StatelessWidget {
+  const HomeActionButton({
+    super.key,
+    required this.label,
+    required this.iconAssetPath,
+    required this.onPressed,
+  });
+
+  final String label;
+  final String iconAssetPath;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onPressed,
+      child: SizedBox(
+        width: 74,
+        child: Column(
+          children: [
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: Tokens.colors.neutral.s50,
+                borderRadius: BorderRadius.circular(Tokens.borderRadius.r20),
+              ),
+              child: Center(
+                child: SvgViewer(
+                  assetPath: iconAssetPath,
+                  width: 24,
+                  height: 24,
+                ),
+              ),
+            ),
+            SizedBox(height: Tokens.spacing.s12),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: Tokens.typography.paragraph02Regular.copyWith(
+                color: Tokens.colors.neutral.s800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
