@@ -36,11 +36,11 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 iconAssetPath: Constants.invoiceIcon,
                 onPressed: widget.vm.didTapInvoices,
               ),
-              if (!widget.vm.userHasBankingAccount) 
               HomeActionData(
                 label: pixLabel,
                 iconAssetPath: Constants.pixIcon,
                 onPressed: widget.vm.didTapTransfers,
+                isVisible: widget.vm.userHasBankingAccount,
               ),
               HomeActionData(
                 label: 'Pagar Tributos',
@@ -77,11 +77,11 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 iconAssetPath: Constants.reportsIcon,
                 onPressed: widget.vm.didTapMonthlyReport,
               ),
-              if (!widget.vm.userHasBankingAccount) 
               HomeActionData(
                   label: 'Ver Extrato',
                 iconAssetPath: Constants.statementsIcon,
                 onPressed: widget.vm.didTapStatements,
+                isVisible: widget.vm.userHasBankingAccount,
               ),
             ],
           ),

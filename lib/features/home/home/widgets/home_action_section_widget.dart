@@ -9,11 +9,13 @@ class HomeActionData {
   final String label;
   final String iconAssetPath;
   final VoidCallback onPressed;
+  final bool isVisible;
 
   HomeActionData({
     required this.label,
     required this.iconAssetPath,
     required this.onPressed,
+    this.isVisible = true, 
   });
 }
 

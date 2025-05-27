@@ -8,14 +8,18 @@ class HomeActionButton extends StatelessWidget {
     required this.label,
     required this.iconAssetPath,
     required this.onPressed,
+    this.isVisible = true,
   });
 
   final String label;
   final String iconAssetPath;
   final VoidCallback onPressed;
+  final bool isVisible;
 
   @override
   Widget build(BuildContext context) {
+    if (!isVisible) return const SizedBox.shrink();
+    
     return GestureDetector(
       onTap: onPressed,
       child: SizedBox(
