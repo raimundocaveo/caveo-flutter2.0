@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../../design-system/tokens.dart';
+import 'widgets/header_background_widget.dart';
+import 'widgets/home_account_action_widget.dart';
+import 'widgets/home_account_balance_widget.dart';
+import 'widgets/home_account_details_widget.dart';
+import 'widgets/hone_quick_action_widget.dart';
 
 class HomeHeaderWidget extends StatefulWidget {
   const HomeHeaderWidget({super.key});
@@ -10,8 +16,48 @@ class HomeHeaderWidget extends StatefulWidget {
 class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      children: [],
+    return HeaderBackgroundWidget(
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(left: 20, right: 20, top: 20),
+          child: HeaderQuickActions(),
+        ),
+        SizedBox(height: Tokens.spacing.s40),
+        const Padding(
+          padding: EdgeInsets.only(left: 20, right: 20, top: 20),
+          child: HomeAccountDetailsWidget(),
+        ),
+        SizedBox(height: Tokens.spacing.s12),
+        const Padding(
+          padding: EdgeInsets.only(left: 20, right: 20),
+          child: HomeAccountBalanceWidget(),
+        ),
+        SizedBox(height: Tokens.spacing.s40),
+        Padding(
+            padding: const EdgeInsets.only(left: 20, right: 20),
+            child: Row(
+              children: [
+                Expanded(
+                  child: HomeAccountActionWidget(
+                    onTap: () {},
+                    title: 'Ganhos do mês',
+                    subtitle: 'Notas fiscais emitidas',
+                    amount: 'R\$ 0,00',
+                  ),
+                ),
+                SizedBox(width: Tokens.spacing.s12),
+                Expanded(
+                  child: HomeAccountActionWidget(
+                    onTap: () {},
+                    title: 'Reserve para tributos',
+                    subtitle: 'Vence em 20/Junho',
+                    amount: 'R\$ 0,00',
+                  ),
+                ),
+              ],
+            )),
+        SizedBox(height: Tokens.spacing.s28),
+      ],
     );
   }
 }

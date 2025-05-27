@@ -2,6 +2,7 @@ import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/floating_button_caveo.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/components/custom_painter/rounded_bottom_path.dart';
@@ -69,9 +70,7 @@ class HomeView extends StatelessWidget {
         animation: viewModel,
         builder: (_, __) {
           return Scaffold(
-            appBar: AppBar(
-              title: Text(viewModel.username),
-            ),
+            extendBody: true,
             body: RefreshIndicator(
               onRefresh: () async => viewModel.refreshChart(),
               child: LayoutBuilder(
@@ -79,12 +78,14 @@ class HomeView extends StatelessWidget {
                   return AnimatedBuilder(
                     animation: viewModel,
                     builder: (_, __) {
-                      return SingleChildScrollView(
-                        child: Column(
-                            children: [
-                          const HomeHeaderWidget(),
-                          HomeMainContent(vm: viewModel)
-                        ]),
+                      return SafeArea(
+                        child: SingleChildScrollView(
+                          child: Column(
+                              children: [
+                            const HomeHeaderWidget(),
+                            HomeMainContent(vm: viewModel)
+                          ]),
+                        ),
                       );
                     },
                   );

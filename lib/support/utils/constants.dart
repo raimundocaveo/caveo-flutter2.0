@@ -86,6 +86,8 @@ class Constants {
       '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
 
+  static const String svgBorealDark = '$_svgImagesPath/boreal_dark.svg';
+
   static const String subscriptionPath = '$_svgImagesPath/subscription.svg';
   static const String icCheckPagePath = '$_svgImagesPath/ic_check_page.svg';
   static const String icCheck = '$_svgImagesPath/ic_check.svg';
@@ -118,7 +120,8 @@ class Constants {
   static const String icRecentClock = '$_svgImagesPath/ic_recent_clock.svg';
 
   static const String icDocument = '$_svgImagesPath/ic_document.svg';
-  static const String icDocumentSingle = '$_svgImagesPath/ic_document_single.svg';
+  static const String icDocumentSingle =
+      '$_svgImagesPath/ic_document_single.svg';
   static const String icDocumentsSafePath =
       '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';
