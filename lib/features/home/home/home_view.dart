@@ -1,23 +1,10 @@
-import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-
+import 'package:flutter/services.dart';
 import '../../../design-system/tokens.dart';
-import '../../../shared/components/floating_button_caveo.dart';
 import '../../../shared/models/myself_model.dart';
-import '../../../support/components/custom_painter/rounded_bottom_path.dart';
-import '../../../support/components/large_button.dart';
-import '../../../support/extensions/widget_extension.dart';
-import '../../../support/styles/application_colors.dart';
-import '../../../support/utils/constants.dart';
-import '../../../support/utils/localize.dart';
-import '../../banking/tax_simulator/tax_simulator_view.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
-import '../components/bottom_app_bar_item.dart';
-import '../components/chart_indicator.dart';
-import '../components/menu_outlined_button.dart';
-import '../components/user_resume.dart';
 import 'home_header_widget.dart';
 import 'home_main_content.dart';
 
@@ -66,33 +53,43 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return Scaffold(
-            extendBody: true,
-            body: RefreshIndicator(
-              onRefresh: () async => viewModel.refreshChart(),
-              child: LayoutBuilder(
-                builder: (_, constraints) {
-                  return AnimatedBuilder(
-                    animation: viewModel,
-                    builder: (_, __) {
-                      return SafeArea(
-                        child: SingleChildScrollView(
-                          child: Column(
-                              children: [
-                            const HomeHeaderWidget(),
-                            HomeMainContent(vm: viewModel)
-                          ]),
-                        ),
-                      );
-                    },
-                  );
-                },
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Tokens.colors.darkBackground.s500,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.light,
+      ),
+      child: AnimatedBuilder(
+          animation: viewModel,
+          builder: (_, __) {
+            return Scaffold(
+              extendBody: true,
+              extendBodyBehindAppBar: true,
+              body: RefreshIndicator(
+                onRefresh: () async => viewModel.refreshChart(),
+                child: LayoutBuilder(
+                  builder: (_, constraints) {
+                    if (viewModel.isLoading) {
+                      return const LoadingPlaceholder();
+                    }
+                    return AnimatedBuilder(
+                      animation: viewModel,
+                      builder: (_, __) {
+                        return SafeArea(
+                          child: SingleChildScrollView(
+                            child: Column(children: [
+                              HomeHeaderWidget(viewModel: viewModel),
+                              HomeMainContent(vm: viewModel)
+                            ]),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
-            ),
-          );
-        });
+            );
+          }),
+    );
   }
 }

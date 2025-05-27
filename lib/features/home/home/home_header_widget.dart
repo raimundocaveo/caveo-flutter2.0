@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
+import 'home_view.dart';
 import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
 import 'widgets/home_account_balance_widget.dart';
@@ -7,7 +8,8 @@ import 'widgets/home_account_details_widget.dart';
 import 'widgets/hone_quick_action_widget.dart';
 
 class HomeHeaderWidget extends StatefulWidget {
-  const HomeHeaderWidget({super.key});
+  const HomeHeaderWidget({super.key, required this.viewModel});
+  final HomeViewModelProtocol viewModel;
 
   @override
   State<HomeHeaderWidget> createState() => _HomeHeaderWidgetState();
@@ -18,9 +20,13 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
   Widget build(BuildContext context) {
     return HeaderBackgroundWidget(
       children: [
-        const Padding(
-          padding: EdgeInsets.only(left: 20, right: 20, top: 20),
-          child: HeaderQuickActions(),
+        Padding(
+          padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+          child: HeaderQuickActions(
+            onTapMenu: widget.viewModel.didTapMenu,
+            avatarLink: widget.viewModel.avatarLink,
+            userName: widget.viewModel.username,
+          ),
         ),
         SizedBox(height: Tokens.spacing.s40),
         const Padding(

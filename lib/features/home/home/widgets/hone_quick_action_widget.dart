@@ -5,8 +5,15 @@ import 'home_notifications_widget.dart';
 import 'home_user_profile.dart';
 
 class HeaderQuickActions extends StatelessWidget {
+  final String? userName;
+  final String? avatarLink;
+  final VoidCallback onTapMenu;
+
   const HeaderQuickActions({
     super.key,
+    this.userName,
+    this.avatarLink,
+    required this.onTapMenu,
   });
 
   @override
@@ -15,11 +22,11 @@ class HeaderQuickActions extends StatelessWidget {
       children: [
         Expanded(
           child: HomeUserProfile(
-              title: 'Oi, ',
-              subtitle: 'Ana!',
-              avatarLink: '',
-              isLoading: false,
-              onTap: () => {}),
+            title: 'Oi, ',
+            subtitle: userName,
+            avatarLink: avatarLink,
+            onTap: onTapMenu,
+          ),
         ),
         const Row(
           children: [HomeHideDataWidget(), HomeNotificationsWidget()],

@@ -18,10 +18,11 @@ class HomeAccountActionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      borderRadius: BorderRadius.circular(8),
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(Tokens.spacing.s12),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(Tokens.spacing.s12),
         child: Ink(
           decoration: BoxDecoration(
             gradient: const LinearGradient(
@@ -29,7 +30,7 @@ class HomeAccountActionWidget extends StatelessWidget {
               end: Alignment.bottomCenter,
               colors: [Color(0xFF002557), Color(0xFF002557)],
             ),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(Tokens.spacing.s12),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
           child: Column(
