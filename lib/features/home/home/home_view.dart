@@ -40,6 +40,8 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   String get expirationInvoiceDate;
   bool get userHasBankingAccount;
   bool get userHasActiveBankingAccount;
+  String get enterpriseId;
+  bool get hasPixKey;
 
   void didTapMenu();
   void refreshChart();

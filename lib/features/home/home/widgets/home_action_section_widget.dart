@@ -42,7 +42,7 @@ class HomeActionSection extends StatelessWidget {
         Text(
           title,
           style: Tokens.typography.heading02Medium.copyWith(
-            color: Tokens.colors.brand.s500,
+            color: Tokens.colors.neutralDark.s500,
           ),
         ),
         SizedBox(height: Tokens.spacing.s20),
