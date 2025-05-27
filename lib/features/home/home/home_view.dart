@@ -32,7 +32,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get hasPixKey;
 
   void didTapMenu();
-  void refreshChart();
+  void refreshHome();
   void didTapTaxes();
   void didTapStatements();
   void didTapServices();
@@ -66,7 +66,7 @@ class HomeView extends StatelessWidget {
               extendBody: true,
               extendBodyBehindAppBar: true,
               body: RefreshIndicator(
-                onRefresh: () async => viewModel.refreshChart(),
+                onRefresh: () async => viewModel.refreshHome(),
                 child: LayoutBuilder(
                   builder: (_, constraints) {
                     if (viewModel.isLoading) {
