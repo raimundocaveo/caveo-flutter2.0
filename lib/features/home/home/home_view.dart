@@ -41,6 +41,8 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   String get expirationInvoiceDate;
   bool get userHasBankingAccount;
   bool get userHasActiveBankingAccount;
+  String get enterpriseId;
+  bool get hasPixKey;
 
   void didTapMenu();
   void refreshChart();
@@ -76,12 +78,12 @@ class HomeView extends StatelessWidget {
                   return AnimatedBuilder(
                     animation: viewModel,
                     builder: (_, __) {
-                      return const SafeArea(
-                        maintainBottomViewPadding: true,
+                      return SafeArea(
                         child: SingleChildScrollView(
-                          child: Column(children: [
-                            HomeHeaderWidget(),
-                            HomeMainContent()
+                          child: Column(
+                              children: [
+                            const HomeHeaderWidget(),
+                            HomeMainContent(vm: viewModel)
                           ]),
                         ),
                       );

@@ -269,6 +269,15 @@ class Constants {
       '$_svgImagesPath/payments_budget.svg';
   static const String percentIcon = '$_svgImagesPath/percent.svg';
   static const String refreshIcon = '$_svgImagesPath/refresh.svg';
+  static const String caveoAccent = '$_svgImagesPath/ic_caveo_accent.svg';
+  static const String invoiceIcon = '$_svgImagesPath/invoice_icon.svg';
+  static const String payTaxesIcon = '$_svgImagesPath/pay_taxes_icon.svg';
+  static const String pixIcon = '$_svgImagesPath/pix_icon.svg';
+  static const String servicesIcon = '$_svgImagesPath/services_icon.svg';
+  static const String reportsIcon = '$_svgImagesPath/reports_icon.svg';
+  static const String simulatorIcon = '$_svgImagesPath/simulator_icon.svg';
+  static const String statementsIcon = '$_svgImagesPath/statements_icon.svg';
+  static const String documentsIcon = '$_svgImagesPath/documents_icon.svg';
 
   //Animations
   static const String congratulationsOpenCompanyAnimation =

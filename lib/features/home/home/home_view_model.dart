@@ -116,6 +116,9 @@ class HomeViewModel extends HomeProtocol
   String get crm => _profile?.crm ?? Constants.loadingWidgetKey;
 
   @override
+  String get enterpriseId => _company?.id ?? '';
+
+  @override
   String get username =>
       _profile?.name?.split(' ').first ?? Constants.loadingWidgetKey;
 
