@@ -33,7 +33,9 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                 onSecretTap: widget.viewModel.didTapSecretMoney,
                 isHidden: widget.viewModel.isVisibleMoney,
               ),
-              HomeNotificationsWidget()
+              HomeNotificationsWidget(
+                viewModel: widget.viewModel,
+              )
             ],
           ),
         ),
