@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../support/utils/constants.dart';
 import '../../banking/tax_simulator/tax_simulator_view.dart';
-import '../../onboarding/components/rounded_button.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import 'home_view.dart';
 import 'widgets/home_action_section_widget.dart';
@@ -18,14 +17,9 @@ class HomeMainContent extends StatefulWidget {
 class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
-
-    final statementsLabel =
-        widget.vm.userHasBankingAccount ? 'Ver Extrato' : 'Abrir conta digital';
-    final pixLabel = widget.vm.userHasBankingAccount
-        ? widget.vm.hasPixKey
+    final pixLabel = widget.vm.hasPixKey
             ? 'Cadastrar Pix'
-            : 'Fazer PIX'
-        : 'Abrir conta digital';
+            : 'Fazer PIX';
 
     return Container(
       padding: EdgeInsets.all(
@@ -42,6 +36,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 iconAssetPath: Constants.invoiceIcon,
                 onPressed: widget.vm.didTapInvoices,
               ),
+              if (!widget.vm.userHasBankingAccount) 
               HomeActionData(
                 label: pixLabel,
                 iconAssetPath: Constants.pixIcon,
@@ -82,18 +77,14 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 iconAssetPath: Constants.reportsIcon,
                 onPressed: widget.vm.didTapMonthlyReport,
               ),
+              if (!widget.vm.userHasBankingAccount) 
               HomeActionData(
-                label: statementsLabel,
+                  label: 'Ver Extrato',
                 iconAssetPath: Constants.statementsIcon,
                 onPressed: widget.vm.didTapStatements,
               ),
             ],
           ),
-          // RoundedButton(
-          //   label: 'teste',
-          //   onTap: widget.vm.didTapMenu,
-          //   isDisabled: false,
-          // )
         ],
       ),
     );
