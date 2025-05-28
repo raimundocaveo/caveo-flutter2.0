@@ -38,6 +38,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   BarChartViewModelProtocol get barChartViewModel;
   BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
+  String get accountBalance;
   String get expirationInvoiceDate;
   bool get userHasBankingAccount;
   bool get userHasActiveBankingAccount;
@@ -80,9 +81,10 @@ class HomeView extends StatelessWidget {
                     builder: (_, __) {
                       return SafeArea(
                         child: SingleChildScrollView(
-                          child: Column(
-                              children: [
-                            const HomeHeaderWidget(),
+                          child: Column(children: [
+                            HomeHeaderWidget(
+                              viewModel: viewModel,
+                            ),
                             HomeMainContent(vm: viewModel)
                           ]),
                         ),

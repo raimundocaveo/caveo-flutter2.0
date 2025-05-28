@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
-import '../../../../support/extensions/widget_extension.dart';
 
 class HomeUserProfile extends StatefulWidget {
   final String title;

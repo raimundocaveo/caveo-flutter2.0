@@ -11,6 +11,7 @@ import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
+import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
@@ -155,6 +156,9 @@ class HomeViewModel extends HomeProtocol
 
   @override
   VoidCallback get showDialog => onCompanyIsNotReady ?? () {};
+
+  @override
+  String get accountBalance => _balance.toDouble().toMoney();
 
   double get balance => _balance.toDouble();
 
