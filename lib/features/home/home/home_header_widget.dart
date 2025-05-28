@@ -23,7 +23,11 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
     return HeaderBackgroundWidget(
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+          padding: EdgeInsets.only(
+            left: Tokens.spacing.s20,
+            right: Tokens.spacing.s20,
+            top: Tokens.spacing.s20,
+          ),
           child: HeaderQuickActions(
             onTapMenu: widget.viewModel.didTapMenu,
             avatarLink: widget.viewModel.avatarLink,
@@ -40,18 +44,24 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
           ),
         ),
         SizedBox(height: Tokens.spacing.s40),
-        const Padding(
-          padding: EdgeInsets.only(left: 20, right: 20, top: 20),
-          child: HomeAccountDetailsWidget(),
+        Padding(
+          padding: EdgeInsets.only(
+            left: Tokens.spacing.s20,
+            right: Tokens.spacing.s20,
+            top: Tokens.spacing.s20,
+          ),
+          child: const HomeAccountDetailsWidget(),
         ),
         SizedBox(height: Tokens.spacing.s12),
-        const Padding(
-          padding: EdgeInsets.only(left: 20, right: 20),
-          child: HomeAccountBalanceWidget(),
+        Padding(
+          padding: EdgeInsets.only(
+              left: Tokens.spacing.s20, right: Tokens.spacing.s20),
+          child: const HomeAccountBalanceWidget(),
         ),
         SizedBox(height: Tokens.spacing.s40),
         Padding(
-            padding: const EdgeInsets.only(left: 20, right: 20),
+            padding: EdgeInsets.only(
+                left: Tokens.spacing.s20, right: Tokens.spacing.s20),
             child: Row(
               children: [
                 Expanded(
@@ -67,7 +77,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                   child: HomeAccountActionWidget(
                     onTap: () {},
                     title: 'Reserve para tributos',
-                    subtitle: 'Vence em 20/Junho',
+                    subtitle: 'Vence em Tokens.spacing.s20/Junho',
                     amount: 'R\$ 0,00',
                   ),
                 ),
