@@ -28,11 +28,11 @@ class _HomeUserProfileState extends State<HomeUserProfile> {
         InkWell(
           onTap: widget.onTap,
           child: CircleAvatar(
-            radius: 25,
+            radius: Tokens.borderRadius.r16,
             backgroundImage: renderProfileImage(),
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: Tokens.spacing.s12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

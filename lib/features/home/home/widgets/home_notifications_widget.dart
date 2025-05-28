@@ -28,7 +28,7 @@ class HomeNotificationsWidget extends StatelessWidget {
         onPressed: viewModel.didTapNotifactions,
         icon: SvgPicture.asset(
           Constants.icBellPath,
-          height: 20,
+          height: Tokens.spacing.s20,
         ),
       ),
     );

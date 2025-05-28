@@ -32,7 +32,8 @@ class HomeAccountActionWidget extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(Tokens.spacing.s12),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+          padding: EdgeInsets.symmetric(
+              horizontal: Tokens.spacing.s12, vertical: Tokens.spacing.s20),
           child: Column(
             children: [
               Text(
