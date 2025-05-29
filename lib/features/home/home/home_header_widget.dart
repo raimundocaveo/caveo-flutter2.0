@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
+import '../../../support/extensions/double_formatter.dart';
+import 'home_view.dart';
 import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
 import 'widgets/home_account_balance_widget.dart';
@@ -7,13 +9,18 @@ import 'widgets/home_account_details_widget.dart';
 import 'widgets/hone_quick_action_widget.dart';
 
 class HomeHeaderWidget extends StatefulWidget {
-  const HomeHeaderWidget({super.key});
+  final HomeViewModelProtocol viewModel;
+  const HomeHeaderWidget({super.key, required this.viewModel});
 
   @override
   State<HomeHeaderWidget> createState() => _HomeHeaderWidgetState();
 }
 
 class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
+  String issuedInvoicesLabel() => widget.viewModel.totalIssuedInvoices <= 0
+      ? 'Nenhuma Nota Fiscal emitida'
+      : 'Notas fiscais emitidas';
+
   @override
   Widget build(BuildContext context) {
     return HeaderBackgroundWidget(
@@ -41,8 +48,8 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                   child: HomeAccountActionWidget(
                     onTap: () {},
                     title: 'Ganhos do mês',
-                    subtitle: 'Notas fiscais emitidas',
-                    amount: 'R\$ 0,00',
+                    subtitle: issuedInvoicesLabel(),
+                    amount: widget.viewModel.totalIssuedInvoices.toMoney(),
                   ),
                 ),
                 SizedBox(width: Tokens.spacing.s12),
@@ -51,7 +58,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                     onTap: () {},
                     title: 'Reserve para tributos',
                     subtitle: 'Vence em 20/Junho',
-                    amount: 'R\$ 0,00',
+                    amount: widget.viewModel.totalPendingInvoices.toMoney(),
                   ),
                 ),
               ],
