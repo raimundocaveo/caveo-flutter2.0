@@ -24,16 +24,16 @@ class HeaderBackgroundWidget extends StatelessWidget {
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 60, sigmaY: 0),
                   child: Container(
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       gradient: RadialGradient(
-                        center: Alignment(0, -0.8),
+                        center: const Alignment(0, -0.8),
                         radius: 1.2,
                         colors: [
-                          Color(0xFF0A2540), // azul escuro centro
-                          Color(0xFF0A2540), // azul médio
-                          Color(0xFF005B63), // azul esverdeado
+                          Tokens.colors.darkBackground.s500,
+                          Tokens.colors.darkBackground.s500,
+                          Tokens.colors.digitalBlue.s500,
                         ],
-                        stops: [0.0, 0.6, 1.0],
+                        stops: const [0.0, 0.6, 1.0],
                       ),
                     ),
                   ),

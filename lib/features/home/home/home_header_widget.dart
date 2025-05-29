@@ -77,7 +77,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                   child: HomeAccountActionWidget(
                     onTap: () {},
                     title: 'Reserve para tributos',
-                    subtitle: 'Vence em Tokens.spacing.s20/Junho',
+                    subtitle: 'Vence em 20/Junho',
                     amount: 'R\$ 0,00',
                   ),
                 ),
