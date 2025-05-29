@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../../../support/components/cupertino_sliding_segemented_control.dart';
 import '../../../support/components/custom_sliding_segemented_control.dart' show CustomSegmentedControl;
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/double_formatter.dart';
@@ -74,7 +73,7 @@ class ListTaxesView extends StatelessWidget {
     return ChangeNotifierProvider<ListTaxesViewModelProtocol>.value(
       value: viewModel,
       child: DefaultNewScaffold(
-        title: 'Impostos',
+        title: 'Tributos',
         body: RefreshIndicator(
           onRefresh: viewModel.loadData,
           child: AnimatedBuilder(
@@ -88,7 +87,10 @@ class ListTaxesView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 24, right: 24, top: 24),
+                          padding: EdgeInsets.only(
+                              left: Tokens.spacing.s24,
+                              right: Tokens.spacing.s24,
+                              top: Tokens.spacing.s24),
                         child: 
                         Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,35 +98,41 @@ class ListTaxesView extends StatelessWidget {
                           RichText(
                             text: TextSpan(
                               text: 'Total em aberto',
-                              style: AppFonts.golosTextRegular(16, AppColors.baseGrey),
-                            ),
-                          ),
+                                  style: Tokens.typography.paragraph02Bold
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
+                                  ),
+                                ),
+                              ),
                           RichText(
                             text: TextSpan(
                               text: viewModel.totalTaxesPending,
-                              style: AppFonts.golosTextRegular(32, AppColors.baseGrey),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
+                                  style: Tokens.typography.paragraph02Bold
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
+                                    fontSize: 32,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: Tokens.spacing.s4),
                           _renderValueInfoText(),
-                          const SizedBox(height: 4),
+                              SizedBox(height: Tokens.spacing.s4),
                           _renderTotalPaidText(),
-                          const SizedBox(height: 8),
+                              SizedBox(height: Tokens.spacing.s8),
                           _renderPaymentAction().visibility(viewModel.userHasActiveBankingAccount),
-                          const SizedBox(height: 16),
-                          const Text(
+                              SizedBox(height: Tokens.spacing.s16),
+                              Text(
                           'Tributos',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                            color: AppColors.baseGrey,
-                          ),
+                                style:
+                                    Tokens.typography.paragraph02Bold.copyWith(
+                                  color: Tokens.colors.neutralDark.s700,
+                                ),
                         ),
                         ],
                       )
                       ),
                       SegmentedControls(viewModel: viewModel),   
-                      const SizedBox(height: 16),                   
+                      SizedBox(height: Tokens.spacing.s16),                   
                       Expanded(
                         child: ListView(
                           physics: const AlwaysScrollableScrollPhysics(),
@@ -181,12 +189,15 @@ class ListTaxesView extends StatelessWidget {
 
   Widget _renderValueInfoText() {
     if (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) {
-        return SizedBox();
+      return const SizedBox();
     }
     return RichText(
       text: TextSpan(
         text: '* Este valor não inclui juros e taxas dos tributos vencidos',
-        style: AppFonts.golosTextRegular(10, AppColors.baseGrey),
+        style: Tokens.typography.paragraph02Regular.copyWith(
+          color: Tokens.colors.neutralDark.s400,
+          fontSize: 12,
+        ),
       ),
     );
   }
@@ -196,17 +207,19 @@ class ListTaxesView extends StatelessWidget {
       return RichText(
             text: TextSpan(
               text: '🎉 Você pagou todos seus tributos em aberto',
-              style: AppFonts.golosTextRegular(12, AppColors.green),
+          style: Tokens.typography.paragraph02Regular.copyWith(
+            color: Tokens.colors.brandGreen.s600,
+          ),
             ),
           );
     }
 
-    return SizedBox();
+    return const SizedBox();
   }
 
   Widget _renderPaymentAction() {
     if ((viewModel.totalTaxesPaidAndPending == 0.toDouble().toMoney()) || (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid)) {
-      return SizedBox();
+      return const SizedBox();
     }
 
     return SafeArea(
@@ -216,12 +229,16 @@ class ListTaxesView extends StatelessWidget {
         children: [
           RichText(
             text: TextSpan(
-              text: 'Saldo disponível de ',
-              style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+              text: 'Saldo em conta: ',
+              style: Tokens.typography.paragraph02Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
               children: [
                 TextSpan(
                   text: viewModel.totalBalance,
-                  style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
+                    style: Tokens.typography.paragraph02Regular.copyWith(
+                      color: Tokens.colors.neutralDark.s500,
+                    )
                 ),
               ],
             ),
@@ -249,11 +266,15 @@ class ListTaxesView extends StatelessWidget {
       child: RichText(
         text: TextSpan(
           text: 'Saldo disponível de ',
-          style: AppFonts.golosTextRegular(12, AppColors.baseGrey),
+          style: Tokens.typography.paragraph02Regular.copyWith(
+            color: Tokens.colors.neutralDark.s500,
+          ),
           children: [
             TextSpan(
               text: viewModel.totalBalance,
-              style: AppFonts.golosTextMedium(12, AppColors.baseGrey),
+              style: Tokens.typography.paragraph02Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
             ),
           ],
         ),

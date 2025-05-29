@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
+import '../../../shared/components/rounded_button.dart';
 import '../../../support/utils/constants.dart';
 import '../../banking/tax_simulator/tax_simulator_view.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
@@ -85,6 +86,10 @@ class _HomeMainContentState extends State<HomeMainContent> {
               ),
             ],
           ),
+          RoundedButton(
+            label: 'label',
+            onPressed: widget.vm.didTapMenu,
+          )
         ],
       ),
     );

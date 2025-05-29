@@ -31,7 +31,7 @@ class TransferRequestAmountView extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: viewModel,
       child: DefaultNewScaffold(
-        title: 'Pix',
+        title: 'Transferências',
         body: RefreshIndicator(
           onRefresh: viewModel.loadContent,
           child: LayoutBuilder(

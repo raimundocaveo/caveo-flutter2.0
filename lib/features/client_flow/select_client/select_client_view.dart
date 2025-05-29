@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../models/client.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/client_list/client_list_view.dart';
@@ -38,7 +36,7 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
     return DefaultNewScaffold(
       title: viewModel.appBarTitle,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: ApplicationColors.blueHight,
+        backgroundColor: Tokens.colors.brand.s700,
         onPressed: viewModel.didTapAddClient,
         child: const Icon(FontAwesomeIcons.plus),
       ),
@@ -49,13 +47,13 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
             child: CustomScrollView(
               slivers: [
                 SliverList(
                   delegate: SliverChildListDelegate(
                     [
-                      const SizedBox(height: 16),
+                      SizedBox(height: Tokens.spacing.s16),
                       Row(
                         children: [
                           PersonTypeButton(
@@ -82,7 +80,8 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
                         padding: const EdgeInsets.fromLTRB(0, 30, 0, 12),
                         child: Text(
                           viewModel.currentTypePerson,
-                          style: AppFonts.golosTextMedium(14, AppColors.grey),
+                          style: Tokens.typography.paragraph01Regular
+                              .copyWith(color: Tokens.colors.neutralLight.s800),
                         ),
                       ),
                     ],

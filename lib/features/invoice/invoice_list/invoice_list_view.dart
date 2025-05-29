@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/components/empty_state.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/recent_item.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
 import '../components/invoice_item_view.dart';
 import '../components/invoice_item_view_model.dart';
@@ -46,13 +45,15 @@ class InvoiceListView extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 20),
+              SizedBox(height: Tokens.spacing.s20),
               _recentInvoiceWidget(l10n),
               Padding(
-                padding: const EdgeInsets.all(12),
+                padding: EdgeInsets.all(Tokens.spacing.s12),
                 child: Text(
                   l10n.invoiceLabel,
-                  style: AppFonts.golosTextRegular(14, AppColors.grey),
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutralLight.s800,
+                  ),
                 ),
               ),
               Expanded(
@@ -60,13 +61,14 @@ class InvoiceListView extends StatelessWidget {
                 child: _listOfInvoicesWidget(l10n),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
                 child: RoundedButton(
-                  flatColor: AppColors.green,
                   label: l10n.invoiceInputTitle,
                   loading: viewModel.isButtonLoading,
                   onPressed: viewModel.didTapRegisterInvoice,
-                  textStyle: AppFonts.golosTextMedium(16, AppColors.white),
+                  textStyle: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutralLight.s100,
+                  ),
                 ),
               ),
               const Spacer(),
@@ -87,21 +89,20 @@ class InvoiceListView extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Text(
             l10n.invoiceRecentLabel,
-            style: AppFonts.golosTextRegular(
-              14,
-              AppColors.grey,
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.neutralLight.s800,
             ),
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
           child: RecentItem(
             title: viewModel.recentInvoiceTitle,
             subtitle: viewModel.recentInvoiceSubTitle,
             onTap: viewModel.didTapRecentInvoice,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: Tokens.spacing.s12),
       ],
     );
   }

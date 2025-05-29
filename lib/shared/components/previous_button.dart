@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-
-import '../../support/utils/constants.dart';
+import '../../design-system/tokens.dart';
 
 class PreviousButton extends StatelessWidget {
   final VoidCallback? onTap;
@@ -9,9 +7,12 @@ class PreviousButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap ?? () => Navigator.pop(context),
-      child: SvgPicture.asset(Constants.icAngleLeftPath),
+    return IconButton(
+      icon: Icon(
+        Icons.arrow_back,
+        color: Tokens.colors.darkBackground.s500,
+      ),
+      onPressed: onTap ?? () => Navigator.pop(context),
     );
   }
 }

@@ -93,10 +93,10 @@ class _HomeViewControllerState extends State<HomeViewController>
   @override
   void initState() {
     super.initState();
-    // WidgetsBinding.instance.addObserver(this);
-    // _initializeFirebaseMessaging();
-    // _bind();
-    // widget.viewModel.loadInitialContent();
+    WidgetsBinding.instance.addObserver(this);
+    _initializeFirebaseMessaging();
+    _bind();
+    widget.viewModel.loadInitialContent();
   }
 
   @override

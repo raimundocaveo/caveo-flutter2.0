@@ -201,6 +201,7 @@ class BaseBorderRadius {
 
   final r4 = 4.0;
   final r8 = 8.0;
+  final r12 = 12.0;
   final r16 = 16.0;
   final r20 = 20.0;
 }
