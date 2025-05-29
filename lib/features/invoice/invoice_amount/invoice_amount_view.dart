@@ -146,7 +146,7 @@ class TaxSimulator extends StatelessWidget {
     final netIncome = currencyFormatter.format(data.netIncome);
     final totalTaxes = currencyFormatter.format(data.totalTaxes);
     final now = DateTime.now();
-    final dueDate = DateTime(now.year, now.month, 20);
+    final dueDate = DateTime(now.year, now.month + 1, 20);
     final formattedDueDate = DateFormat('dd/MM/yyyy').format(dueDate);
 
     return Container(
