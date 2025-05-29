@@ -29,7 +29,7 @@ class HomeAccountDetailsWidget extends StatelessWidget {
         Text(
           'Saldo em conta',
           style: Tokens.typography.heading02Regular.copyWith(
-            color: Colors.white,
+            color: Tokens.colors.neutral.s50,
           ),
         ),
         const Spacer(),
@@ -48,13 +48,13 @@ class HomeAccountDetailsWidget extends StatelessWidget {
                     Text(
                       getAccountLabel(),
                       style: Tokens.typography.paragraph02Regular.copyWith(
-                        color: Colors.white,
+                        color: Tokens.colors.neutral.s50,
                       ),
                     ),
                     SizedBox(width: Tokens.spacing.s4),
                     Icon(
-                      Icons.arrow_forward, // substitua pelo ícone desejado
-                      color: Colors.white,
+                      Icons.arrow_forward,
+                      color: Tokens.colors.neutral.s50,
                       size: Tokens.spacing.s16,
                     ),
                   ],
