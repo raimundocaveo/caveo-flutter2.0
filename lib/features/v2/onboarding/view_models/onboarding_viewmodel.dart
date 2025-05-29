@@ -5,6 +5,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../models/user_session.dart';
 import '../../../../support/utils/session_manager.dart';
+import '../../../home/home_factory.dart';
 import '../../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../register_company/di/register_company_factory.dart';
 import '../../../scheduling/di/scheduling_factory.dart';
@@ -72,6 +73,7 @@ class OnboardingViewModel extends ChangeNotifier {
         SchedulingFactory.schedulingHomeRoute,
     OpeningStep.digitalCertificateNaturalPersonIssued:
         RegistrationStepsViewController.route,
+    OpeningStep.onboardingFinished: HomeFactory.route
   };
 
   AsyncResult<String> _handleSendDocuments() async {

@@ -4,6 +4,7 @@ enum OpeningStep {
   companyDocumentsCollecting,
   digitalCertificateNaturalPerson,
   digitalCertificateNaturalPersonIssued,
+  onboardingFinished
 }
 
 enum OpeningQuestion {
@@ -11,4 +12,5 @@ enum OpeningQuestion {
   faceRecognition,
   personalInformation,
   enterpriseInformation,
+  onboardingFinished,
 }
