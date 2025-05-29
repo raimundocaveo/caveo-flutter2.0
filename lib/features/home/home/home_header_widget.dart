@@ -20,27 +20,35 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
   Widget build(BuildContext context) {
     return HeaderBackgroundWidget(
       children: [
-        const Padding(
-          padding: EdgeInsets.only(left: 20, right: 20, top: 20),
-          child: HeaderQuickActions(),
+        Padding(
+          padding: EdgeInsets.only(
+              left: Tokens.spacing.s20,
+              right: Tokens.spacing.s20,
+              top: Tokens.spacing.s20),
+          child: const HeaderQuickActions(),
         ),
         SizedBox(height: Tokens.spacing.s40),
         Padding(
-          padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
+          padding: EdgeInsets.only(
+              left: Tokens.spacing.s20,
+              right: Tokens.spacing.s20,
+              top: Tokens.spacing.s20),
           child: HomeAccountDetailsWidget(
             viewModel: widget.viewModel,
           ),
         ),
         SizedBox(height: Tokens.spacing.s12),
         Padding(
-          padding: const EdgeInsets.only(left: 20, right: 20),
+          padding: EdgeInsets.only(
+              left: Tokens.spacing.s20, right: Tokens.spacing.s20),
           child: HomeAccountBalanceWidget(
             viewModel: widget.viewModel,
           ),
         ),
         SizedBox(height: Tokens.spacing.s40),
         Padding(
-            padding: const EdgeInsets.only(left: 20, right: 20),
+            padding: EdgeInsets.only(
+                left: Tokens.spacing.s20, right: Tokens.spacing.s20),
             child: Row(
               children: [
                 Expanded(

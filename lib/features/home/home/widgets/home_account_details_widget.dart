@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/mobile_router.dart';
 import '../../../banking/banking_factory.dart';
 import '../home_view.dart';
 
@@ -53,11 +51,11 @@ class HomeAccountDetailsWidget extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-                    const SizedBox(width: 4),
-                    const Icon(
+                    SizedBox(width: Tokens.spacing.s4),
+                    Icon(
                       Icons.arrow_forward, // substitua pelo ícone desejado
                       color: Colors.white,
-                      size: 16,
+                      size: Tokens.spacing.s16,
                     ),
                   ],
                 ),
