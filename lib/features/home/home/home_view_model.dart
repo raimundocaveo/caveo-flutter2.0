@@ -1,6 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -16,6 +15,8 @@ import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
+import '../../banking/models/taxes.dart';
+import '../../banking/use_cases/get_all_taxes_use_case.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../banking/use_cases/get_bank_account_use_case.dart';
 import '../../banking/use_cases/get_montly_invoices_data_use_case.dart';
@@ -30,7 +31,6 @@ import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
 import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
-import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
@@ -51,6 +51,7 @@ class HomeViewModel extends HomeProtocol
 
   num _balance = 0;
   num _totalIssuedInvoices = 0;
+  double _totalPendingTaxes = 0;
 
   num _totalNotificationsUnread = 0;
 
@@ -84,6 +85,7 @@ class HomeViewModel extends HomeProtocol
   final GetMontlyInvoicesDatayUseCase getMontlyInvoicesDatayUseCase;
   final GetPixKeyUseCase getPixKeyUseCase;
   final GetNotificationsCountUseCaseProtocol getNotificationsCountUseCase;
+  final GetAllTaxesUseCase getTaxes;
 
   HomeViewModel({
     required this.l10n,
@@ -100,6 +102,7 @@ class HomeViewModel extends HomeProtocol
     required this.getMontlyInvoicesDatayUseCase,
     required this.getPixKeyUseCase,
     required this.getNotificationsCountUseCase,
+    required this.getTaxes,
   }) {
     _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
   }
@@ -162,7 +165,11 @@ class HomeViewModel extends HomeProtocol
 
   double get balance => _balance.toDouble();
 
+  @override
   double get totalIssuedInvoices => _totalIssuedInvoices.toDouble();
+
+  @override
+  double get totalPendingTaxes => _totalPendingTaxes.toDouble();
 
   @override
   bool get userHasBankingAccount => _userHasBankingAccount;
@@ -192,20 +199,20 @@ class HomeViewModel extends HomeProtocol
       Future(() => getProfile()),
       fetchPixKey(),
       verifyIfUserHasBankingAccount(),
-      loadChartData(),
       startPollingForAccountStatus(),
-      startPollingForChartData(),
       getNotificationsCount(),
+      getTaxesUseCase(),
     ];
 
     try {
       await Future.wait(futures);
     } on DioException catch (e) {
+      onHomeError?.call();
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ??
           'Erro ao carregar o status da conta';
       debugPrint('Error: $e');
-      showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
+
       await Sentry.captureException(message);
     } finally {
       _changeChartLoading(false);
@@ -479,6 +486,31 @@ class HomeViewModel extends HomeProtocol
     return true;
   }
 
+  @override
+  String issuedInvoicesLabel() => totalIssuedInvoices <= 0
+      ? 'Nenhuma Nota Fiscal emitida'
+      : 'Notas fiscais emitidas';
+
+  @override
+  String get nextTaxDueDate {
+    final date = DateTime.now();
+
+    if (date.day <= 20) {
+      return '20/${date.toFormattedString(DateFormatType.monthDisplay)}';
+    }
+
+    final nextMonth = DateTime(date.year, date.month + 1, 20);
+
+    return '20/${nextMonth.toFormattedString(DateFormatType.monthDisplay)}';
+  }
+
+  @override
+  String pendingTaxesLabel() {
+    return totalPendingTaxes <= 0
+        ? 'Nenhum tributo a ser pago'
+        : 'Vence em $nextTaxDueDate';
+  }
+
   //Private Methods
   bool get _hasNotCompany => _profile?.enterprises?.isEmpty ?? false;
 
@@ -731,6 +763,18 @@ class HomeViewModel extends HomeProtocol
   Future<void> getNotificationsCount() async {
     final count = await getNotificationsCountUseCase.execute();
     _totalNotificationsUnread = count;
+    notifyListeners();
+  }
+
+  Future<void> getTaxesUseCase() async {
+    final result = await getTaxes.execute();
+
+    final pending =
+        result.where((element) => element.status == BankingTaxStatus.pending);
+
+    _totalPendingTaxes = pending.fold(0,
+        (previousValue, element) => previousValue + element.value.toDouble());
+
     notifyListeners();
   }
 }

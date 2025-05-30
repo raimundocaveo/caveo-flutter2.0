@@ -26,10 +26,8 @@ class HomeNotificationsWidget extends StatelessWidget {
       child: IconButton(
         padding: EdgeInsets.zero,
         onPressed: viewModel.didTapNotifactions,
-        icon: SvgPicture.asset(
-          Constants.icBellPath,
-          height: Tokens.spacing.s20,
-        ),
+        color: Tokens.colors.neutral.s50,
+        icon: const Icon(Icons.notifications_none),
       ),
     );
   }

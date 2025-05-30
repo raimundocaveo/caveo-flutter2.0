@@ -35,6 +35,7 @@ class HomeAccountActionWidget extends StatelessWidget {
           padding: EdgeInsets.symmetric(
               horizontal: Tokens.spacing.s12, vertical: Tokens.spacing.s20),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
@@ -47,6 +48,7 @@ class HomeAccountActionWidget extends StatelessWidget {
                 amount,
                 style: Tokens.typography.heading01Bold.copyWith(
                   color: Colors.white,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               SizedBox(height: Tokens.spacing.s28),

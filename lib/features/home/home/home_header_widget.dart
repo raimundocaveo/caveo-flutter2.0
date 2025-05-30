@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
+import '../../../support/extensions/double_formatter.dart';
+import '../../invoice/invoice_factory.dart';
+import '../../taxes/taxes_factory.dart';
 import 'home_view.dart';
 import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
@@ -69,19 +72,23 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
               children: [
                 Expanded(
                   child: HomeAccountActionWidget(
-                    onTap: () {},
+                    onTap: () => Navigator.of(context).pushNamed(
+                      InvoiceFactory.invoiceListRoute,
+                    ),
                     title: 'Ganhos do mês',
-                    subtitle: 'Notas fiscais emitidas',
-                    amount: 'R\$ 0,00',
+                    subtitle: widget.viewModel.issuedInvoicesLabel(),
+                    amount: widget.viewModel.totalIssuedInvoices.toMoney(),
                   ),
                 ),
                 SizedBox(width: Tokens.spacing.s12),
                 Expanded(
                   child: HomeAccountActionWidget(
-                    onTap: () {},
+                    onTap: () => Navigator.of(context).pushNamed(
+                      MonthTaxesViewController.route,
+                    ),
                     title: 'Reserve para tributos',
-                    subtitle: 'Vence em 20/Junho',
-                    amount: 'R\$ 0,00',
+                    subtitle: widget.viewModel.pendingTaxesLabel(),
+                    amount: widget.viewModel.totalPendingTaxes.toMoney(),
                   ),
                 ),
               ],

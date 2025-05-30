@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../../../design-system/tokens.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -31,6 +30,11 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get userHasActiveBankingAccount;
   String get enterpriseId;
   bool get hasPixKey;
+  double get totalPendingTaxes;
+  double get totalIssuedInvoices;
+  String issuedInvoicesLabel();
+  String get nextTaxDueDate;
+  String pendingTaxesLabel();
 
   void didTapMenu();
   void refreshHome();
@@ -59,7 +63,7 @@ class HomeView extends StatelessWidget {
         builder: (_, __) {
           return Container(
             decoration: BoxDecoration(
-              color: Tokens.colors.darkBackground.s600,
+              color: Tokens.colors.darkBackground.s500,
             ),
             child: Scaffold(
               backgroundColor: Tokens.colors.darkBackground.s500,
