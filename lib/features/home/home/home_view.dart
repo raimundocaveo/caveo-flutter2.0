@@ -63,7 +63,7 @@ class HomeView extends StatelessWidget {
         builder: (_, __) {
           return Container(
             decoration: BoxDecoration(
-              color: Tokens.colors.darkBackground.s600,
+              color: Tokens.colors.darkBackground.s500,
             ),
             child: Scaffold(
               backgroundColor: Tokens.colors.darkBackground.s500,

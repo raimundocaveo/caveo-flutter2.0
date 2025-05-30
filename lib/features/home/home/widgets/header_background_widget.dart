@@ -19,7 +19,7 @@ class HeaderBackgroundWidget extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Transform.scale(
-              scaleX: 2.0, // estica o gradiente horizontalmente
+              scaleX: 2.0,
               child: ClipRect(
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 60, sigmaY: 0),
