@@ -25,6 +25,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   BarChartViewModelProtocol get barChartViewModel;
   BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
+  String get accountBalance;
   String get expirationInvoiceDate;
   bool get userHasBankingAccount;
   bool get userHasActiveBankingAccount;
@@ -53,16 +54,15 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle(
-        statusBarColor: Tokens.colors.darkBackground.s500,
-        statusBarIconBrightness: Brightness.light,
-        statusBarBrightness: Brightness.light,
-      ),
-      child: AnimatedBuilder(
-          animation: viewModel,
-          builder: (_, __) {
-            return Scaffold(
+    return AnimatedBuilder(
+        animation: viewModel,
+        builder: (_, __) {
+          return Container(
+            decoration: BoxDecoration(
+              color: Tokens.colors.darkBackground.s600,
+            ),
+            child: Scaffold(
+              backgroundColor: Tokens.colors.darkBackground.s500,
               extendBody: true,
               extendBodyBehindAppBar: true,
               body: RefreshIndicator(
@@ -76,11 +76,18 @@ class HomeView extends StatelessWidget {
                       animation: viewModel,
                       builder: (_, __) {
                         return SafeArea(
-                          child: SingleChildScrollView(
-                            child: Column(children: [
-                              HomeHeaderWidget(viewModel: viewModel),
-                              HomeMainContent(vm: viewModel)
-                            ]),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Tokens.colors.neutral.s50,
+                            ),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  HomeHeaderWidget(viewModel: viewModel),
+                                  HomeMainContent(vm: viewModel),
+                                ],
+                              ),
+                            ),
                           ),
                         );
                       },
@@ -88,8 +95,8 @@ class HomeView extends StatelessWidget {
                   },
                 ),
               ),
-            );
-          }),
-    );
+            ),
+          );
+        });
   }
 }

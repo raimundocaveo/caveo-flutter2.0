@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../home_view.dart';
 
 class HomeAccountBalanceWidget extends StatelessWidget {
+  final HomeViewModelProtocol viewModel;
   const HomeAccountBalanceWidget({
     super.key,
+    required this.viewModel,
   });
 
   @override
@@ -16,14 +19,7 @@ class HomeAccountBalanceWidget extends StatelessWidget {
           direction: Axis.horizontal,
           children: [
             Text(
-              'R\$',
-              style: Tokens.typography.heading01Bold.copyWith(
-                color: Colors.white,
-              ),
-            ),
-            SizedBox(width: Tokens.spacing.s4),
-            Text(
-              '12121',
+              viewModel.accountBalance,
               style: Tokens.typography.heading01Bold.copyWith(
                 color: Colors.white,
               ),

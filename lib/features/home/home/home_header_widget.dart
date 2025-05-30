@@ -10,8 +10,8 @@ import 'widgets/home_notifications_widget.dart';
 import 'widgets/hone_quick_action_widget.dart';
 
 class HomeHeaderWidget extends StatefulWidget {
-  const HomeHeaderWidget({super.key, required this.viewModel});
   final HomeViewModelProtocol viewModel;
+  const HomeHeaderWidget({super.key, required this.viewModel});
 
   @override
   State<HomeHeaderWidget> createState() => _HomeHeaderWidgetState();
@@ -46,17 +46,20 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
         SizedBox(height: Tokens.spacing.s40),
         Padding(
           padding: EdgeInsets.only(
-            left: Tokens.spacing.s20,
-            right: Tokens.spacing.s20,
-            top: Tokens.spacing.s20,
+              left: Tokens.spacing.s20,
+              right: Tokens.spacing.s20,
+              top: Tokens.spacing.s20),
+          child: HomeAccountDetailsWidget(
+            viewModel: widget.viewModel,
           ),
-          child: const HomeAccountDetailsWidget(),
         ),
         SizedBox(height: Tokens.spacing.s12),
         Padding(
           padding: EdgeInsets.only(
               left: Tokens.spacing.s20, right: Tokens.spacing.s20),
-          child: const HomeAccountBalanceWidget(),
+          child: HomeAccountBalanceWidget(
+            viewModel: widget.viewModel,
+          ),
         ),
         SizedBox(height: Tokens.spacing.s40),
         Padding(

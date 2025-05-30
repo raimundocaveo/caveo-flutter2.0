@@ -17,13 +17,14 @@ class HomeMainContent extends StatefulWidget {
 class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
-    final pixLabel = widget.vm.hasPixKey
-            ? 'Cadastrar Pix'
-            : 'Fazer PIX';
+    final pixLabel = widget.vm.hasPixKey ? 'Cadastrar Pix' : 'Fazer PIX';
 
     return Container(
       padding: EdgeInsets.all(
         Tokens.spacing.s16,
+      ),
+      decoration: BoxDecoration(
+        color: Tokens.colors.neutral.s50,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +79,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: widget.vm.didTapMonthlyReport,
               ),
               HomeActionData(
-                  label: 'Ver Extrato',
+                label: 'Ver Extrato',
                 iconAssetPath: Constants.statementsIcon,
                 onPressed: widget.vm.didTapStatements,
                 isVisible: widget.vm.userHasBankingAccount,
