@@ -188,20 +188,18 @@ class HomeViewModel extends HomeProtocol
 
   @override
   Future<void> loadInitialContent() async {
+    final futures = [
+      Future(() => getProfile()),
+      fetchPixKey(),
+      verifyIfUserHasBankingAccount(),
+      loadChartData(),
+      startPollingForAccountStatus(),
+      startPollingForChartData(),
+      getNotificationsCount(),
+    ];
+
     try {
-      getProfile();
-
-      await fetchPixKey();
-
-      await verifyIfUserHasBankingAccount();
-
-      await loadChartData();
-
-      await startPollingForAccountStatus();
-
-      await startPollingForChartData();
-
-      await getNotificationsCount();
+      await Future.wait(futures);
     } on DioException catch (e) {
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ??
@@ -289,13 +287,10 @@ class HomeViewModel extends HomeProtocol
   }
 
   @override
-  Future<void> refreshChart() async {
+  Future<void> refreshHome() async {
     _changeChartLoading(true);
 
-    await getAccountBalance();
-    await getMontlyInvoicesData();
-    await getNotificationsCount();
-    await verifyIfUserHasBankingAccount();
+    await loadInitialContent();
 
     _changeChartLoading(false);
   }

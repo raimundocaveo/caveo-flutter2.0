@@ -5,6 +5,8 @@ import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
 import 'widgets/home_account_balance_widget.dart';
 import 'widgets/home_account_details_widget.dart';
+import 'widgets/home_hide_data_widget.dart';
+import 'widgets/home_notifications_widget.dart';
 import 'widgets/hone_quick_action_widget.dart';
 
 class HomeHeaderWidget extends StatefulWidget {
@@ -22,10 +24,24 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
       children: [
         Padding(
           padding: EdgeInsets.only(
-              left: Tokens.spacing.s20,
-              right: Tokens.spacing.s20,
-              top: Tokens.spacing.s20),
-          child: const HeaderQuickActions(),
+            left: Tokens.spacing.s20,
+            right: Tokens.spacing.s20,
+            top: Tokens.spacing.s20,
+          ),
+          child: HeaderQuickActions(
+            onTapMenu: widget.viewModel.didTapMenu,
+            avatarLink: widget.viewModel.avatarLink,
+            userName: widget.viewModel.username,
+            actions: [
+              HomeHideDataWidget(
+                onSecretTap: widget.viewModel.didTapSecretMoney,
+                isHidden: widget.viewModel.isVisibleMoney,
+              ),
+              HomeNotificationsWidget(
+                viewModel: widget.viewModel,
+              )
+            ],
+          ),
         ),
         SizedBox(height: Tokens.spacing.s40),
         Padding(
