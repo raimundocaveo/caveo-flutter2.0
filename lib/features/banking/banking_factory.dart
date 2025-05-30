@@ -35,6 +35,7 @@ import 'use_cases/confirm_2fa_pix_use_case.dart';
 import 'use_cases/confirm_2fa_taxes_use_case.dart';
 import 'use_cases/create_outgoing_pix_use_case.dart';
 import 'use_cases/get_all_taxes_use_case.dart';
+import 'use_cases/get_automatic_payment_status_use_case.dart';
 import 'use_cases/get_bank_account_status_use_case.dart';
 import 'use_cases/get_bank_account_use_case.dart';
 import 'use_cases/get_banking_tax_by_id.dart';
@@ -53,6 +54,7 @@ import 'use_cases/get_user_profile_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
 import 'use_cases/tax_simulator_use_case.dart';
+import 'use_cases/set_automatic_payment_status_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 import 'use_cases/update_tax_status_use_case.dart';
 
@@ -82,6 +84,10 @@ class BankingFactory {
     final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: routes);
     final getYearlyTaxesUseCase = GetPaidYearlyTaxesUseCase(routes: routes);
     final getPaidMontlyTaxesUseCase = GetPaidMontlyTaxesUseCase(routes: routes);
+    final getAutomaticPaymentStatusUseCase =
+        GetAutomaticPaymentStatusUseCase(routes: routes);
+    final setAutomaticPaymentStatusUseCase =
+        SetAutomaticPaymentStatusUseCase(routes: routes);
 
     final viewModel = ListTaxexsViewModel(
       getTaxesUseCase: getTaxesUseCase,
@@ -91,6 +97,8 @@ class BankingFactory {
       payBankingTaxesUseCase: payBankingTaxesUseCase,
       getYearlyTaxesUseCase: getYearlyTaxesUseCase,
       getPaidMontlyTaxesUseCase: getPaidMontlyTaxesUseCase,
+      getAutomaticPaymentStatusUseCase: getAutomaticPaymentStatusUseCase,
+      setAutomaticPaymentStatusUseCase: setAutomaticPaymentStatusUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);
@@ -148,6 +156,8 @@ class BankingFactory {
       getBankAccountUseCase: getBankAccountUseCase,
       confirm2faTaxPaymentUseCase: confirm2faTaxPaymentUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      getAutomaticPaymentStatusUseCase:
+          GetAutomaticPaymentStatusUseCase(routes: bankingRoutes),
       updateTaxStatusUseCase: UpdateTaxStatusUseCase(routes: bankingRoutes),
     );
 
