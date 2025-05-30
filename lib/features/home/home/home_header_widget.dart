@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../invoice/invoice_factory.dart';
+import '../../taxes/models/overdue_taxes.dart';
+import '../../taxes/taxes_factory.dart';
 import 'home_view.dart';
 import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
@@ -17,10 +21,6 @@ class HomeHeaderWidget extends StatefulWidget {
 }
 
 class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
-  String issuedInvoicesLabel() => widget.viewModel.totalIssuedInvoices <= 0
-      ? 'Nenhuma Nota Fiscal emitida'
-      : 'Notas fiscais emitidas';
-
   @override
   Widget build(BuildContext context) {
     return HeaderBackgroundWidget(
@@ -46,19 +46,23 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
               children: [
                 Expanded(
                   child: HomeAccountActionWidget(
-                    onTap: () {},
+                    onTap: () => Navigator.of(context).pushNamed(
+                      InvoiceFactory.invoiceListRoute,
+                    ),
                     title: 'Ganhos do mês',
-                    subtitle: issuedInvoicesLabel(),
+                    subtitle: widget.viewModel.issuedInvoicesLabel(),
                     amount: widget.viewModel.totalIssuedInvoices.toMoney(),
                   ),
                 ),
                 SizedBox(width: Tokens.spacing.s12),
                 Expanded(
                   child: HomeAccountActionWidget(
-                    onTap: () {},
+                    onTap: () => Navigator.of(context).pushNamed(
+                      MonthTaxesViewController.route,
+                    ),
                     title: 'Reserve para tributos',
-                    subtitle: 'Vence em 20/Junho',
-                    amount: widget.viewModel.totalPendingInvoices.toMoney(),
+                    subtitle: widget.viewModel.pendingTaxesLabel(),
+                    amount: widget.viewModel.totalPendingTaxes.toMoney(),
                   ),
                 ),
               ],

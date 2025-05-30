@@ -1,18 +1,14 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import '../../../api/routes/banking_routes.dart';
-import '../../../models/date_range.dart';
 import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
-import '../../../shared/utils/datetime_util.dart';
-import '../../../support/enums/invoice_status.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/extensions/string_formatter.dart';
@@ -34,9 +30,7 @@ import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
 import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
-import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
-import '../../invoice/use_cases/get_invoices_use_case.dart';
 import '../../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -493,6 +487,29 @@ class HomeViewModel extends HomeProtocol
     showNps?.call(npsArguments);
 
     return true;
+  }
+
+  @override
+  String issuedInvoicesLabel() => totalIssuedInvoices <= 0
+      ? 'Nenhuma Nota Fiscal emitida'
+      : 'Notas fiscais emitidas';
+
+  @override
+  String get nextTaxDueDate {
+    final date = DateTime.now();
+
+    if (date.day <= 20) {
+      return '20/${date.toFormattedString(DateFormatType.monthDisplay)}';
+    }
+
+    final nextMonth = DateTime(date.year, date.month + 1, 20);
+
+    return '20/${nextMonth.toFormattedString(DateFormatType.monthDisplay)}';
+  }
+
+  @override
+  String pendingTaxesLabel() {
+    return totalPendingTaxes <= 0 ? 'Nenhum tributo a ser pago' : 'Vence em ';
   }
 
   //Private Methods

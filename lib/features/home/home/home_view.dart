@@ -27,8 +27,11 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   bool get userHasActiveBankingAccount;
   String get enterpriseId;
   bool get hasPixKey;
-  double get totalPendingInvoices;
+  double get totalPendingTaxes;
   double get totalIssuedInvoices;
+  String issuedInvoicesLabel();
+  String get nextTaxDueDate;
+  String pendingTaxesLabel();
 
   void didTapMenu();
   void refreshChart();

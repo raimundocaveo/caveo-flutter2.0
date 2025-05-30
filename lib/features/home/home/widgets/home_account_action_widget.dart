@@ -46,6 +46,7 @@ class HomeAccountActionWidget extends StatelessWidget {
                 amount,
                 style: Tokens.typography.heading01Bold.copyWith(
                   color: Colors.white,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               SizedBox(height: Tokens.spacing.s28),
