@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../design-system/tokens.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../support/placeholders/loading_placeholder.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import 'home_header_widget.dart';
@@ -22,6 +24,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   BarChartViewModelProtocol get barChartViewModel;
   BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
+  String get accountBalance;
   String get expirationInvoiceDate;
   bool get userHasBankingAccount;
   bool get userHasActiveBankingAccount;
@@ -34,7 +37,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   String pendingTaxesLabel();
 
   void didTapMenu();
-  void refreshChart();
+  void refreshHome();
   void didTapTaxes();
   void didTapStatements();
   void didTapServices();
@@ -58,28 +61,43 @@ class HomeView extends StatelessWidget {
     return AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
-          return Scaffold(
-            extendBody: true,
-            body: RefreshIndicator(
-              onRefresh: () async => viewModel.refreshChart(),
-              child: LayoutBuilder(
-                builder: (_, constraints) {
-                  return AnimatedBuilder(
-                    animation: viewModel,
-                    builder: (_, __) {
-                      return SafeArea(
-                        child: SingleChildScrollView(
-                          child: Column(children: [
-                            HomeHeaderWidget(
-                              viewModel: viewModel,
+          return Container(
+            decoration: BoxDecoration(
+              color: Tokens.colors.darkBackground.s600,
+            ),
+            child: Scaffold(
+              backgroundColor: Tokens.colors.darkBackground.s500,
+              extendBody: true,
+              extendBodyBehindAppBar: true,
+              body: RefreshIndicator(
+                onRefresh: () async => viewModel.refreshHome(),
+                child: LayoutBuilder(
+                  builder: (_, constraints) {
+                    if (viewModel.isLoading) {
+                      return const LoadingPlaceholder();
+                    }
+                    return AnimatedBuilder(
+                      animation: viewModel,
+                      builder: (_, __) {
+                        return SafeArea(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Tokens.colors.neutral.s50,
                             ),
-                            HomeMainContent(vm: viewModel)
-                          ]),
-                        ),
-                      );
-                    },
-                  );
-                },
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  HomeHeaderWidget(viewModel: viewModel),
+                                  HomeMainContent(vm: viewModel),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
             ),
           );

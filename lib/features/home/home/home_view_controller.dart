@@ -321,15 +321,16 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onOverdueTaxesExpiring = () {
-      showDefaultPopUp(
-        iconPath: Constants.icCalendar3dYellow,
-        message: l10n.overdueTaxesExpiringMessage,
-        confirmButtonLabel: 'Ok!',
-        buttonFontSize: 16,
-        onTapConfirmButton: () {
-          Navigator.pushNamed(context, MonthTaxesViewController.route);
-        },
-      );
+      // removendo por agora, pois vai ser alterado
+      // showDefaultPopUp(
+      //   iconPath: Constants.icCalendar3dYellow,
+      //   message: l10n.overdueTaxesExpiringMessage,
+      //   confirmButtonLabel: 'Ok!',
+      //   buttonFontSize: 16,
+      //   onTapConfirmButton: () {
+      //     Navigator.pushNamed(context, MonthTaxesViewController.route);
+      //   },
+      // );
     };
 
     widget.viewModel.onOverdueTaxesExpired = () {
