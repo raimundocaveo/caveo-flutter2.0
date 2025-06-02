@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
+import '../../../../design-system/tokens.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/svg_viewer.dart';
 
@@ -43,8 +42,8 @@ class NotificationItem extends StatelessWidget {
               child: Checkbox(
                 value: isSelected,
                 onChanged: onCheckboxChanged,
-                side: const BorderSide(color: Colors.blue),
-                activeColor: Colors.blue,
+                side: BorderSide(color: Tokens.colors.neutralDark.s500),
+                activeColor: Tokens.colors.brand.s500,
               ),
             ),
             const SizedBox(width: 4),
@@ -56,9 +55,8 @@ class NotificationItem extends StatelessWidget {
                     children: [
                       Text(
                         DateFormat('dd.MM.yyyy - HH:mm').format(createdAt),
-                        style: AppFonts.golosTextMedium(
-                          12,
-                          AppColors.notificationText,
+                        style: Tokens.typography.paragraph02Medium.copyWith(
+                          color: Tokens.colors.neutralDark.s400,
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -66,12 +64,15 @@ class NotificationItem extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: AppColors.red,
+                            color: Tokens.colors.error.s500,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             'NOVO',
-                            style: AppFonts.golosTextMedium(10, AppColors.white),
+                              style:
+                                  Tokens.typography.paragraph03Regular.copyWith(
+                                color: Tokens.colors.neutralLight.s50,
+                              )
                           ),
                         ),
                     ],
@@ -79,9 +80,8 @@ class NotificationItem extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     title,
-                    style: AppFonts.golosTextMedium(
-                      12,
-                      AppColors.notificationText,
+                    style: Tokens.typography.paragraph01Medium.copyWith(
+                      color: Tokens.colors.neutralDark.s700,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -89,9 +89,8 @@ class NotificationItem extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     description,
-                    style: AppFonts.golosTextMedium(
-                      12,
-                      AppColors.notificationText,
+                    style: Tokens.typography.paragraph01Regular.copyWith(
+                      color: Tokens.colors.neutralDark.s500,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -100,10 +99,10 @@ class NotificationItem extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 28),
-            const SvgViewer(
+            SvgViewer(
               assetPath: Constants.icChevronRight,
               width: 12,
-              color: AppColors.notificationIcon,
+              color: Tokens.colors.neutralDark.s500,
             ),
           ],
         ),

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../api/routes/notification_routes.dart';
+import '../../../design-system/tokens.dart';
 import '../../../shared/caveo_app.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/app_colors.dart';
 import '../notifications_factory.dart';
 import '../use_cases/get_notifications_use_case.dart';
 import '../use_cases/read_notifications_use_case.dart';
@@ -99,12 +99,13 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
                                     onCheckboxChanged: (value) => viewModel.toggleSelection(index),
                                     isRead: notification.read,
                                   ),
-                                  const Padding(
-                                    padding: EdgeInsets.only(left: 20),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        left: Tokens.spacing.s48),
                                     child: Divider(
                                       height: 1,
                                       thickness: 1,
-                                      color: AppColors.baseDivider,
+                                      color: Tokens.colors.neutralLight.s600,
                                     ),
                                   ),
                                 ],
@@ -120,9 +121,9 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
                               child: RoundedButton(
                                 onPressed: viewModel.readNotifications,
                                 label: 'Marcar como lidas',
-                                flatBorderColor: AppColors.green,
-                                flatTextColor: AppColors.green,
-                                flatColor: AppColors.white,
+                                  flatBorderColor: Tokens.colors.brand.s700,
+                                  flatTextColor: Tokens.colors.brand.s700,
+                                  flatColor: Tokens.colors.neutralLight.s50,
                                 disabled: viewModel.isUpdatingNotificationsRead,
                                 loading: viewModel.isUpdatingNotificationsRead,
                               ) 
