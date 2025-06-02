@@ -30,7 +30,7 @@ class HomeActionButton extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: Tokens.colors.neutral.s50,
+                color: Tokens.colors.neutral.s100,
                 borderRadius: BorderRadius.circular(Tokens.borderRadius.r20),
               ),
               child: Center(

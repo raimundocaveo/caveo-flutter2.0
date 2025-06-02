@@ -31,7 +31,9 @@ class HomeActionSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(height: Tokens.spacing.s32),
@@ -59,12 +61,9 @@ class HomeActionSection extends StatelessWidget {
                   ))
               .toList(),
         ),
-        SizedBox(height: Tokens.spacing.s32),
-        Divider(
-          color: Tokens.colors.neutral.s200,
-          thickness: 1,
-        ),
+          SizedBox(height: Tokens.spacing.s32),
       ],
+      ),
     );
   }
 }

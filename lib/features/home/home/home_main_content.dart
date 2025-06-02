@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/utils/constants.dart';
 import '../../banking/tax_simulator/tax_simulator_view.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
@@ -23,14 +22,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
     final statementLabel =
         widget.vm.hasPixKey ? 'Ver Extrato' : 'Abrir conta PJ';
 
-    return Container(
-      padding: EdgeInsets.all(
-        Tokens.spacing.s16,
-      ),
-      decoration: BoxDecoration(
-        color: Tokens.colors.neutral.s50,
-      ),
-      child: Column(
+    return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HomeActionSection(
@@ -59,6 +51,10 @@ class _HomeMainContentState extends State<HomeMainContent> {
               ),
             ],
           ),
+        Divider(
+          color: Tokens.colors.neutral.s200,
+          thickness: 1,
+        ),
           HomeActionSection(
             title: 'Ferramentas de apoio',
             actions: [
@@ -88,14 +84,9 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: widget.vm.didTapStatements,
                 isVisible: widget.vm.userHasBankingAccount,
               ),
-            ],
-          ),
-          RoundedButton(
-            label: 'label',
-            onPressed: widget.vm.didTapMenu,
+          ],
           )
-        ],
-      ),
+      ],
     );
   }
 }

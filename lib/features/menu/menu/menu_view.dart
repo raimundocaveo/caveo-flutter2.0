@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/previous_button.dart';
 import '../../../shared/components/user_profile_widget.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/menu_item.dart';
@@ -45,27 +45,39 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
 
     return Scaffold(
       body: Container(
-        color: ApplicationColors.blueHight,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Tokens.colors.darkBackground.s500,
+              Tokens.colors.darkBackground.s500,
+              Tokens.colors.digitalBlue.s800,
+            ],
+            stops: const [0, 0.8, 1],
+          ),
+        ),
         child: SafeArea(
           child: AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {
               if (viewModel.isLoading) {
-                return const LoadingPlaceholder(
-                  color: ApplicationColors.white,
+                return LoadingPlaceholder(
+                  color: Tokens.colors.neutralLight.s50,
                 );
               }
-
               return CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                    leading: const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: PreviousButton(),
+                    leading: Padding(
+                      padding: EdgeInsets.all(Tokens.spacing.s12),
+                      child: PreviousButton(
+                          color: Tokens.colors.neutralLight.s50,
+                          icon: Icons.close),
                     ),
                     leadingWidth: 90,
                     expandedHeight: 190,
-                    backgroundColor: ApplicationColors.transparent,
+                    backgroundColor: Colors.transparent,
                     flexibleSpace: FlexibleSpaceBar(
                       background: Padding(
                         padding: const EdgeInsets.only(top: 12),
