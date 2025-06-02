@@ -19,8 +19,9 @@ class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
     final pixLabel = widget.vm.hasPixKey
-            ? 'Cadastrar Pix'
-            : 'Fazer PIX';
+            ? 'Fazer PIX' : 'Cadastrar Pix';
+    final statementLabel =
+        widget.vm.hasPixKey ? 'Ver Extrato' : 'Abrir conta PJ';
 
     return Container(
       padding: EdgeInsets.all(
@@ -79,7 +80,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: widget.vm.didTapMonthlyReport,
               ),
               HomeActionData(
-                  label: 'Ver Extrato',
+                label: statementLabel,
                 iconAssetPath: Constants.statementsIcon,
                 onPressed: widget.vm.didTapStatements,
                 isVisible: widget.vm.userHasBankingAccount,

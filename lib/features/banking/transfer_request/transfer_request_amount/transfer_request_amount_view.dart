@@ -7,8 +7,6 @@ import '../../../../design-system/tokens.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get inputValue;
@@ -52,36 +50,35 @@ class TransferRequestAmountView extends StatelessWidget {
                           ListView(
                             physics: const AlwaysScrollableScrollPhysics(),
                             children: [
-                              const SizedBox(height: 26),
-                              const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 24),
+                              SizedBox(height: Tokens.spacing.s24),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: Tokens.spacing.s24),
                                 child: Text(
                                   'Qual é o valor da transferência?',
-                                  style: TextStyle(
-                                    color: AppColors.baseGrey,
-                                    fontSize: 24,
-                                    fontFamily: 'GolosText',
-                                    fontWeight: FontWeight.w400,
+                                  style: Tokens.typography.heading01Medium
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              SizedBox(height: Tokens.spacing.s4),
                               Padding(
                                 padding:
-                                    const EdgeInsets.symmetric(horizontal: 24),
+                                    EdgeInsets.symmetric(
+                                    horizontal: Tokens.spacing.s24),
                                 child: Text(
-                                  'Saldo disponível de ${viewModel.balance}',
-                                  style: const TextStyle(
-                                    color: AppColors.baseGrey,
-                                    fontSize: 14,
-                                    fontFamily: 'GolosText',
-                                    fontWeight: FontWeight.w400,
+                                  'Saldo disponível: ${viewModel.balance}',
+                                  style: Tokens.typography.heading02Regular
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
                                   ),
                                 ),
                               ),
                               Padding(
                                 padding:
-                                    const EdgeInsets.symmetric(horizontal: 24),
+                                    EdgeInsets.symmetric(
+                                    horizontal: Tokens.spacing.s24),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -92,24 +89,30 @@ class TransferRequestAmountView extends StatelessWidget {
                                       ],
                                       controller: viewModel.textController,
                                       onChanged: viewModel.updateInputValue,
-                                      style: AppFonts.golosTextRegular(
-                                          25, AppColors.baseGrey),
+                                      style: Tokens.typography.heading02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s300,
+                                      ),
                                       decoration: InputDecoration(
                                         hintText: viewModel.inputValue,
-                                        hintStyle: AppFonts.golosTextRegular(
-                                            25, AppColors.baseGrey),
+                                        hintStyle: Tokens
+                                            .typography.heading02Regular
+                                            .copyWith(
+                                          color: Tokens.colors.neutralDark.s300,
+                                        ),
                                         border: const OutlineInputBorder(
                                           borderSide: BorderSide.none,
                                         ),
                                         enabledBorder:
-                                            const UnderlineInputBorder(
+                                            UnderlineInputBorder(
                                           borderSide: BorderSide(
-                                              color: AppColors.baseGrey),
+                                              color: Tokens
+                                                  .colors.neutralDark.s300),
                                         ),
                                         focusedBorder:
-                                            const UnderlineInputBorder(
+                                            UnderlineInputBorder(
                                           borderSide: BorderSide(
-                                              color: AppColors.baseGrey),
+                                              color: Tokens.colors.brand.s500),
                                         ),
                                       ),
                                       keyboardType:
@@ -118,12 +121,13 @@ class TransferRequestAmountView extends StatelessWidget {
                                     ),
                                     SizedBox(height: Tokens.spacing.s4),
                                     Text(
-                                      'Transferência máxima sugerida: R\$ ${viewModel.availableBalanceAfterTaxes}',
+                                      'Sugerimos que transfira até ${viewModel.availableBalanceAfterTaxes}',
                                       style: Tokens
                                           .typography.paragraph02Regular
                                           .copyWith(
                                               color:
-                                                  Tokens.colors.neutral.s400),
+                                                  Tokens
+                                                  .colors.neutralDark.s300),
                                     ),
                                     SizedBox(
                                       height: Tokens.spacing.s24,
@@ -132,15 +136,15 @@ class TransferRequestAmountView extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              const SizedBox(height: 24),
+                              SizedBox(height: Tokens.spacing.s24),
                             ],
                           ),
                           AnimatedBuilder(
                             animation: viewModel,
                             builder: (_, __) {
                               return Positioned(
-                                bottom: 36,
-                                right: 24,
+                                bottom: Tokens.spacing.s36,
+                                right: Tokens.spacing.s24,
                                 child: FloatingActionButton(
                                   disabledElevation: 0,
                                   elevation: 0,
@@ -148,18 +152,22 @@ class TransferRequestAmountView extends StatelessWidget {
                                       ? null
                                       : viewModel.onPressContinue,
                                   backgroundColor: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
-                                      ? AppColors.baseGrayWithOpactity
-                                      : AppColors.green,
+                                      ? Tokens.colors.darkBackground.s200
+                                      : Tokens.colors.brandGreen.s600,
                                   child: viewModel.isSubmitting
-                                      ? const SizedBox(
-                                          width: 24,
-                                          height: 24,
+                                      ? SizedBox(
+                                          width: Tokens.spacing.s24,
+                                          height: Tokens.spacing.s24,
                                           child: CircularProgressIndicator(
-                                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                            valueColor: AlwaysStoppedAnimation<
+                                                    Color>(
+                                                Tokens.colors.neutralLight.s50),
                                             strokeWidth: 2,
                                           ),
                                       )
-                                      : const Icon(Icons.arrow_forward, color: Colors.white),
+                                      : Icon(Icons.arrow_forward,
+                                          color:
+                                              Tokens.colors.neutralLight.s50),
 
                                 ),
                               );

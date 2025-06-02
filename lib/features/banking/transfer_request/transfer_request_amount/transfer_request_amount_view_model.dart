@@ -263,7 +263,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
           await taxSimulatorUseCase.execute(value: _totalBilling!);
 
       notifyListeners();
-    } catch (e, stackTrace) {
+    } on Exception catch (e, stackTrace) {
       _billingError = 'Erro ao buscar faturamento ou simular impostos';
       await Sentry.captureException(e, stackTrace: stackTrace);
       showErrorMessage?.call(_billingError ?? 'Erro desconhecido');
