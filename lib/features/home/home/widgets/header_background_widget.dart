@@ -31,7 +31,7 @@ class HeaderBackgroundWidget extends StatelessWidget {
                         colors: [
                           Tokens.colors.darkBackground.s500,
                           Tokens.colors.darkBackground.s500,
-                          Tokens.colors.digitalBlue.s500,
+                          Tokens.colors.digitalBlue.s700,
                         ],
                         stops: const [0.0, 0.6, 1.0],
                       ),

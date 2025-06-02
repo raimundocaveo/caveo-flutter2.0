@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
@@ -132,7 +133,10 @@ class TransferRequestAmountView extends StatelessWidget {
                                     SizedBox(
                                       height: Tokens.spacing.s24,
                                     ),
-                                    const TaxSimulator(),
+                                    SizedBox(
+                                      height: Tokens.spacing.s16,
+                                    ),
+                                    const MaxTransferAlert(),
                                   ],
                                 ),
                               ),
@@ -153,7 +157,7 @@ class TransferRequestAmountView extends StatelessWidget {
                                       : viewModel.onPressContinue,
                                   backgroundColor: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
                                       ? Tokens.colors.darkBackground.s200
-                                      : Tokens.colors.brandGreen.s600,
+                                      : Tokens.colors.brand.s700,
                                   child: viewModel.isSubmitting
                                       ? SizedBox(
                                           width: Tokens.spacing.s24,
@@ -187,8 +191,20 @@ class TransferRequestAmountView extends StatelessWidget {
   }
 }
 
-class TaxSimulator extends StatelessWidget {
-  const TaxSimulator({super.key});
+class MaxTransferAlert extends StatelessWidget {
+  const MaxTransferAlert({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Alert(
+      type: AlertType.success,
+      body: MaxTransferBody(),
+    );
+  }
+}
+
+class MaxTransferBody extends StatelessWidget {
+  const MaxTransferBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -202,16 +218,7 @@ class TaxSimulator extends StatelessWidget {
     
     final totalTaxes = currencyFormatter.format(tax.totalTaxes);
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(Tokens.spacing.s16, Tokens.spacing.s4,
-          Tokens.spacing.s16, Tokens.spacing.s16),
-      decoration: BoxDecoration(
-        color: Colors.transparent,
-        border: Border.all(color: Tokens.colors.success.s500),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
+    return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -219,35 +226,15 @@ class TaxSimulator extends StatelessWidget {
               Text(
                 'Reserve um valor para os tributos',
                 style: Tokens.typography.paragraph01Regular.copyWith(
-                  foreground: Paint()
-                    ..shader = LinearGradient(
-                      colors: [
-                        Tokens.colors.brand.s500,
-                        Tokens.colors.success.s500,
-                      ],
-                    ).createShader(
-                      const Rect.fromLTWH(0, 0, 200, 0),
-                    ),
+                color: Tokens.colors.neutralDark.s500,
                 ),
               ),
               IconButton(
-                icon: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return LinearGradient(
-                      colors: [
-                        Tokens.colors.brand.s500,
-                        Tokens.colors.success.s500
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ).createShader(bounds);
-                  },
-                  child: const Icon(
-                    Icons.error_outline,
+              icon: Icon(
+                Icons.error,
                     size: 18,
-                    color: Colors.white,
-                  ),
-                ),
+                color: Tokens.colors.neutralDark.s500,
+              ),
                 onPressed: () =>
                     BottomSheetHelper.showSimpleBottomSheet(context: context),
               ),
@@ -255,8 +242,8 @@ class TaxSimulator extends StatelessWidget {
           ),
           Text(
             'R\$ $totalTaxes',
-            style: Tokens.typography.paragraph01Regular
-                .copyWith(color: Tokens.colors.neutral.s800),
+          style: Tokens.typography.paragraph01Medium.copyWith(
+              color: Tokens.colors.neutral.s800, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: Tokens.spacing.s8),
           Text(
@@ -264,8 +251,7 @@ class TaxSimulator extends StatelessWidget {
             style: Tokens.typography.paragraph02Regular
                 .copyWith(color: Tokens.colors.neutral.s500),
           ),
-        ],
-      ),
+      ],
     );
   }
 }

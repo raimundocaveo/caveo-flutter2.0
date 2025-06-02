@@ -320,7 +320,7 @@ class SegmentedControls extends StatelessWidget {
         groupValue: viewModel.selectedSegment,
         children: _buildSegmentChildren(),
         onValueChanged: _onValueChanged,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 0),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       ),
     );
   }
@@ -330,15 +330,16 @@ Map<TaxesListEnum, Widget> _buildSegmentChildren() {
         (index, type) => MapEntry(
           type,
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+              padding: EdgeInsets.symmetric(
+                  vertical: 0, horizontal: Tokens.spacing.s8),
             child: Text(
               type.label,
-              style: AppFonts.golosTextRegular(
-                11,
-                viewModel.selectedSegment == type
-                    ? AppColors.blueHight
-                    : AppColors.baseGreySubtitle,
-              ),
+                  style: Tokens.typography.paragraph02Regular.copyWith(
+                    height: 1,
+                    color: viewModel.selectedSegment == type
+                        ? Tokens.colors.brand.s700
+                        : Tokens.colors.neutral.s500,
+                  )
             ),
           ),
         ),

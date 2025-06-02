@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
@@ -11,7 +14,6 @@ import '../../../support/utils/localize.dart';
 import '../components/attachment/attachment_item_view.dart';
 import '../components/invoice_expanded_item/invoice_expanded_item_view.dart';
 import '../components/invoice_item_details.dart';
-import '../components/invoice_scaffold.dart';
 import '../components/invoice_status_item/invoice_status_item_view.dart';
 
 abstract class InvoiceDetailsViewModelProtocol with ChangeNotifier {
@@ -63,19 +65,16 @@ class InvoiceDetailsView extends StatelessWidget {
     return AnimatedBuilder(
       animation: viewModel,
       builder: (_, __) {
-        return InvoiceScaffold(
+        return DefaultNewScaffold(
           title: l10n.invoiceDetailsInvoiceLabel,
-          invoiceStatus: Opacity(
-            opacity: viewModel.opacity,
-            child: InvoiceStatusItemView(
-              isDuplicate: viewModel.isDuplicate,
-              viewModel: viewModel.invoiceStatusViewModel,
-            ),
-          ),
           body: ListView(
             controller: viewModel.scrollController,
             children: [
-              const SizedBox(height: 200),
+              SizedBox(height: Tokens.spacing.s16),
+              InvoiceStatusItemView(
+                isDuplicate: viewModel.isDuplicate,
+                viewModel: viewModel.invoiceStatusViewModel,
+              ),
               Opacity(
                 opacity: _opacity,
                 child: _attachmentSelectWidget(l10n),
@@ -150,15 +149,12 @@ class InvoiceDetailsView extends StatelessWidget {
               const SizedBox(height: 144),
             ],
           ),
-          floatingActionButton: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
+          floatingActionButton: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 _selectCopyInvoiceWidget(l10n),
                 _selectActionButtonWidget(l10n),
               ],
-            ),
           ),
         );
       },
@@ -195,20 +191,18 @@ class InvoiceDetailsView extends StatelessWidget {
 
   Widget _selectActionButtonWidget(Localization l10n) {
     if (viewModel.isNotBillingStatus || viewModel.isDuplicate) {
-      return RoundedButton(
-        loading: viewModel.isLoadingButton,
-        disabled: viewModel.isLoadingButton,
-        label: viewModel.submitInvoice,
+      return ButtonWidget(
+        isLoading: viewModel.isLoadingButton,
+        isDisabled: viewModel.isLoadingButton,
+        text: viewModel.submitInvoice,
         onPressed: viewModel.didTapCreateInvoice,
       );
     }
 
     if (viewModel.isSolicitationStatus || viewModel.isBillingStatus) {
-      return RoundedButton(
-        flatColor: _colorRoundedButtonHelper,
-        flatBorderColor: _colorRoundedButtonHelper,
+      return ButtonWidget(
         onPressed: viewModel.didTapCancelInvoice,
-        label: l10n.cancelRequestInputTitle,
+        text: l10n.cancelRequestInputTitle,
       ).visibility(viewModel.cancelInvoiceVisible);
     }
 
@@ -218,8 +212,9 @@ class InvoiceDetailsView extends StatelessWidget {
   Widget _selectCopyInvoiceWidget(Localization l10n) {
     if (viewModel.isDuplicate) return const SizedBox.shrink();
 
-    if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus)
+    if (!viewModel.isBillingStatus && !viewModel.isSolicitationStatus) {
       return const SizedBox.shrink();
+    }
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -231,12 +226,6 @@ class InvoiceDetailsView extends StatelessWidget {
         leftIcon: const Icon(FontAwesomeIcons.clone, size: 16),
       ),
     );
-  }
-
-  Color get _colorRoundedButtonHelper {
-    return viewModel.isExpired && viewModel.isBillingStatus
-        ? AppColors.lightGrey
-        : AppColors.lightRed;
   }
 
   double get _opacity => viewModel.isDuplicate ? 0.4 : 1;
