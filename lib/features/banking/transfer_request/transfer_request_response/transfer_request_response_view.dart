@@ -5,6 +5,7 @@ import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/utils/constants.dart';
 
@@ -101,7 +102,6 @@ class TransferRequestResponseView extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 24.0),
-                        if (viewModel.hasPendingInvoices)
                           Padding(
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 24.0),
@@ -112,7 +112,7 @@ class TransferRequestResponseView extends StatelessWidget {
                                 color: Tokens.colors.neutralDark.s500,
                               ),
                             ),
-                          ),
+                        ).visibility(viewModel.hasPendingInvoices),
                       ],
                     ),
                   ),
