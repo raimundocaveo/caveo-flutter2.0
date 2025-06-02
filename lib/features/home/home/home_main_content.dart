@@ -27,6 +27,9 @@ class _HomeMainContentState extends State<HomeMainContent> {
       padding: EdgeInsets.all(
         Tokens.spacing.s16,
       ),
+      decoration: BoxDecoration(
+        color: Tokens.colors.neutral.s50,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

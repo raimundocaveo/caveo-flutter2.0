@@ -69,6 +69,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
 
   void Function()? onTapNotifications;
 
+  void Function()? onHomeError;
+
   Future<void> loadContent();
   Future<void> loadInitialContent();
   void verifyNextNps();
@@ -172,6 +174,13 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onTapCompanyRegister = () {
       Navigator.pushNamed(context, CompanyForm.route);
+    };
+
+    widget.viewModel.onHomeError = () {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.pushNamedAndRemoveUntil(
+            context, 'home/error', (route) => false);
+      });
     };
 
     widget.viewModel.onTapTransfers = () async {
@@ -321,15 +330,16 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onOverdueTaxesExpiring = () {
-      showDefaultPopUp(
-        iconPath: Constants.icCalendar3dYellow,
-        message: l10n.overdueTaxesExpiringMessage,
-        confirmButtonLabel: 'Ok!',
-        buttonFontSize: 16,
-        onTapConfirmButton: () {
-          Navigator.pushNamed(context, MonthTaxesViewController.route);
-        },
-      );
+      // removendo por agora, pois vai ser alterado
+      // showDefaultPopUp(
+      //   iconPath: Constants.icCalendar3dYellow,
+      //   message: l10n.overdueTaxesExpiringMessage,
+      //   confirmButtonLabel: 'Ok!',
+      //   buttonFontSize: 16,
+      //   onTapConfirmButton: () {
+      //     Navigator.pushNamed(context, MonthTaxesViewController.route);
+      //   },
+      // );
     };
 
     widget.viewModel.onOverdueTaxesExpired = () {
