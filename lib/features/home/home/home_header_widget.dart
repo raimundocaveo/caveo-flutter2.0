@@ -77,7 +77,9 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                     ),
                     title: 'Ganhos do mês',
                     subtitle: widget.viewModel.issuedInvoicesLabel(),
-                    amount: widget.viewModel.totalIssuedInvoices.toMoney(),
+                    amount: widget.viewModel.isVisibleMoney
+                        ? 'R\$ ....'
+                        : widget.viewModel.totalIssuedInvoices.toMoney(),
                   ),
                 ),
                 SizedBox(width: Tokens.spacing.s12),
@@ -88,7 +90,9 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                     ),
                     title: 'Reserve para tributos',
                     subtitle: widget.viewModel.pendingTaxesLabel(),
-                    amount: widget.viewModel.totalPendingTaxes.toMoney(),
+                    amount: widget.viewModel.isVisibleMoney
+                        ? 'R\$ ....'
+                        : widget.viewModel.totalPendingTaxes.toMoney(),
                   ),
                 ),
               ],

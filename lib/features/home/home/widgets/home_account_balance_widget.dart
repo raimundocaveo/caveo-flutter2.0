@@ -19,7 +19,7 @@ class HomeAccountBalanceWidget extends StatelessWidget {
           direction: Axis.horizontal,
           children: [
             Text(
-              viewModel.accountBalance,
+              viewModel.isVisibleMoney ? 'R\$ ....' : viewModel.accountBalance,
               style: Tokens.typography.heading01Bold.copyWith(
                 color: Colors.white,
               ),

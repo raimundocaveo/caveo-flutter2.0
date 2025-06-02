@@ -82,7 +82,7 @@ class HomeView extends StatelessWidget {
                         return SafeArea(
                           child: Container(
                             decoration: BoxDecoration(
-                              color: Tokens.colors.neutral.s50,
+                              color: Tokens.colors.darkBackground.s500,
                             ),
                             child: SingleChildScrollView(
                               child: Column(
