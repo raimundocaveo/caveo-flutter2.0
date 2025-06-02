@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
+import '../../use_cases/tax_simulator_use_case.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get inputValue;
@@ -16,7 +17,7 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   TextEditingController get textController;
   bool get isLoading;
   String get balance;
-  dynamic get taxSimulationResult;
+  TaxSimulateResponse? get taxSimulationResult;
   String get availableBalanceAfterTaxes;
 
   void updateInputValue(String value);
@@ -208,15 +209,13 @@ class MaxTransferBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currencyFormatter = NumberFormat.simpleCurrency(
-        locale: 'pt_BR', decimalDigits: 2, name: '');
     final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
     final tax = viewModel.taxSimulationResult;
     if (tax == null) {
       return const SizedBox.shrink();
     }
     
-    final totalTaxes = currencyFormatter.format(tax.totalTaxes);
+    final totalTaxes = tax.totalTaxes.toMoney();
 
     return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,7 +240,7 @@ class MaxTransferBody extends StatelessWidget {
             ],
           ),
           Text(
-            'R\$ $totalTaxes',
+          totalTaxes,
           style: Tokens.typography.paragraph01Medium.copyWith(
               color: Tokens.colors.neutral.s800, fontWeight: FontWeight.bold),
           ),
