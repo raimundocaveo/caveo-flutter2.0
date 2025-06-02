@@ -9,6 +9,7 @@ import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart'
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../../../../../scheduling/di/scheduling_factory.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
@@ -40,6 +41,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     viewModel.loadCitiesCommand.addListener(_listenableCities);
     viewModel.saveCommand.addListener(_listenableSave);
     viewModel.loadCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_revisao_dados_empresa);
   }
 
   void _listenable() {
@@ -305,6 +307,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                     return;
                   }
 
+                  EventTrigger.triggerEvent(event: Event.clicou_confirmar_dados_empresa);
                   viewModel.saveCommand.execute();
                 },
                 isLoading: viewModel.loadCommand.isRunning ||

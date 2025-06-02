@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/document_validated_viewmodel.dart';
 import 'document_validated_viewer_widget.dart';
@@ -25,6 +26,7 @@ class _DocumentValidatedSuccessScreenState
     _documentValidatedViewModel =
         Provider.of<DocumentValidatedViewModel>(context, listen: false);
     _documentValidatedViewModel.getDocumentCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_documento_validado);
   }
 
   @override

@@ -6,6 +6,7 @@ import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../../../data/models/onboarding_enums.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/personal_resume.viewmodel.dart';
@@ -31,6 +32,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     viewModel.resumeCommand.addListener(_listenable);
     viewModel.saveResumeCommand.addListener(_listenableSaveResume);
     viewModel.resumeCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_revisao_dados_pessoais);
   }
 
   void _listenable() {
@@ -181,7 +183,10 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                 isLoading: viewModel.resumeCommand.isRunning ||
                     viewModel.saveResumeCommand.isRunning,
                 variant: ButtonVariant.success,
-                onPressed: () => viewModel.saveResumeCommand.execute(),
+                onPressed: () => {
+                  EventTrigger.triggerEvent(event: Event.clicou_confirmar_dados_pessoais),
+                  viewModel.saveResumeCommand.execute(),
+                },
               );
             },
           ),

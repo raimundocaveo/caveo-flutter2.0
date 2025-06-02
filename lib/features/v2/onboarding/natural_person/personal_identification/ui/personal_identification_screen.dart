@@ -4,6 +4,7 @@ import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/utils/constants.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'digital_driver_license_bottom_sheet.dart';
 import 'personal_document_scaffold_widget.dart';
@@ -45,6 +46,7 @@ class _PersonalIdentificationScreenState
     }
 
     if (viewModel.kycCommand.isFailure) {
+      EventTrigger.triggerEvent(event: Event.visualizou_modal_documento_erro);
       showDefaultBottomSheet(
         title: 'Falha ao validar o documento',
         iconPath: Constants.icRedClosePath,
