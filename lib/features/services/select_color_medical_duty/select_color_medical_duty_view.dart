@@ -21,7 +21,7 @@ class SelectColorMedicalDutyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: viewModel.l10n.homeViewServicesLabel,
+      title: 'Agenda de plantões',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

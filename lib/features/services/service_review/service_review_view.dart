@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/tipo_icon_map.dart';
@@ -53,7 +55,7 @@ class ServiceReviewView extends StatelessWidget {
       builder: (_, __) {
         return DefaultNewScaffold(
           autoResize: true,
-          title: viewModel.l10n.homeViewServicesLabel,
+          title: 'Agenda de plantões',
           floatingActionButton: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -164,9 +166,9 @@ class ServiceReviewView extends StatelessWidget {
 
   Color get _statusColor {
     if (viewModel.status == ServicoStatus.NAO_PRESTADO.name) {
-      return AppColors.lightRed;
+      return Tokens.colors.error.s500;
     }
-    return AppColors.baseBlue02;
+    return Tokens.colors.brand.s700;
   }
 
   Widget get _confirmButton {
@@ -174,18 +176,15 @@ class ServiceReviewView extends StatelessWidget {
       return const SizedBox.shrink();
     }
     if (viewModel.isEditable && !viewModel.editMode) {
-      return RoundedButton(
-        loading: viewModel.isLoading,
-        label: viewModel.l10n.serviceEditInputTitle,
-        flatBorderColor: AppColors.green,
+      return ButtonWidget(
+        isLoading: viewModel.isLoading,
+        text: viewModel.l10n.serviceEditInputTitle,
         onPressed: viewModel.enableEditMode,
-        flatTextColor: AppColors.green,
-        flatColor: AppColors.white,
       );
     }
-    return RoundedButton(
-      loading: viewModel.isLoading,
-      label: viewModel.l10n.continueButtonRegisterInputTitle,
+    return ButtonWidget(
+      isLoading: viewModel.isLoading,
+      text: viewModel.l10n.continueButtonRegisterInputTitle,
       onPressed: viewModel.registerService,
     );
   }
@@ -195,13 +194,12 @@ class ServiceReviewView extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return RoundedButton(
-      loading: viewModel.isDeleteLoading,
-      label: viewModel.l10n.serviceDeleteInputTitle,
-      flatColor: AppColors.lightRed,
-      flatBorderColor: AppColors.lightRed,
-      flatTextColor: AppColors.white,
+    return ButtonWidget(
+      isLoading: viewModel.isDeleteLoading,
+      text: viewModel.l10n.serviceDeleteInputTitle,
       onPressed: viewModel.deleteService,
+      isFill: false,
+      variant: ButtonVariant.error,
     );
   }
 
