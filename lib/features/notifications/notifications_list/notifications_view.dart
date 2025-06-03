@@ -115,7 +115,9 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
                         ),
                         SafeArea(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: Tokens.spacing.s20,
+                                vertical: Tokens.spacing.s20),
                             child: SizedBox(
                               width: double.infinity,
                               child: RoundedButton(

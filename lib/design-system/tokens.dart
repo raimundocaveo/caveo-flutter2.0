@@ -204,6 +204,7 @@ class BaseBorderRadius {
   final r12 = 12.0;
   final r16 = 16.0;
   final r20 = 20.0;
+  final r999 = 999.0;
 }
 
 class BaseSpacing {
