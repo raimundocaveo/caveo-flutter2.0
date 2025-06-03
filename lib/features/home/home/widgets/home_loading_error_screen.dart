@@ -35,18 +35,17 @@ class HomeLoadingErrorScreen extends StatelessWidget {
                 scaleX: 2.0,
                 child: ClipRect(
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 100),
+                    filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
                     child: Container(
                       decoration: BoxDecoration(
                         gradient: RadialGradient(
-                          center: const Alignment(0, -0.08),
-                          radius: 1.3,
+                          center: Alignment.bottomCenter,
+                          radius: 0.6,
                           colors: [
+                            Tokens.colors.digitalBlue.s800,
                             Tokens.colors.darkBackground.s500,
-                            Tokens.colors.darkBackground.s500,
-                            Tokens.colors.digitalBlue.s500,
                           ],
-                          stops: const [0.0, 0.66, 1.0],
+                          stops: const [0.0, 0.6],
                         ),
                       ),
                     ),

@@ -63,12 +63,19 @@ class HomeView extends StatelessWidget {
         builder: (_, __) {
           return Container(
             decoration: BoxDecoration(
-              color: Tokens.colors.darkBackground.s500,
+              color: Tokens.colors.darkBackground.s50,
             ),
             child: Scaffold(
               backgroundColor: Tokens.colors.darkBackground.s500,
               extendBody: true,
               extendBodyBehindAppBar: true,
+              appBar: AppBar(
+                backgroundColor: Tokens.colors.darkBackground.s500,
+                automaticallyImplyLeading: false,
+                titleSpacing: 0,
+                toolbarHeight: 0,
+                elevation: 0,
+              ),
               body: RefreshIndicator(
                 onRefresh: () async => viewModel.refreshHome(),
                 child: LayoutBuilder(

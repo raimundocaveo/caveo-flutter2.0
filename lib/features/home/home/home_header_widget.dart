@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../support/extensions/double_formatter.dart';
+import '../../banking/banking_factory.dart';
+import '../../banking/list_taxes/list_taxes_view.dart';
 import '../../invoice/invoice_factory.dart';
 import '../../taxes/taxes_factory.dart';
 import 'home_view.dart';
@@ -78,7 +80,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                     title: 'Ganhos do mês',
                     subtitle: widget.viewModel.issuedInvoicesLabel(),
                     amount: widget.viewModel.isVisibleMoney
-                        ? 'R\$ ....'
+                        ? 'R\$ ••••'
                         : widget.viewModel.totalIssuedInvoices.toMoney(),
                   ),
                 ),
@@ -86,12 +88,12 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                 Expanded(
                   child: HomeAccountActionWidget(
                     onTap: () => Navigator.of(context).pushNamed(
-                      MonthTaxesViewController.route,
+                      BankingFactory.listTaxesRoute,
                     ),
                     title: 'Reserve para tributos',
                     subtitle: widget.viewModel.pendingTaxesLabel(),
                     amount: widget.viewModel.isVisibleMoney
-                        ? 'R\$ ....'
+                        ? '••••'
                         : widget.viewModel.totalPendingTaxes.toMoney(),
                   ),
                 ),

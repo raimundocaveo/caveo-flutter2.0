@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../menu/menu/menu_view.dart';
 
 class HeaderBackgroundWidget extends StatelessWidget {
   final List<Widget> children;
@@ -18,26 +19,21 @@ class HeaderBackgroundWidget extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Transform.scale(
-              scaleX: 2.0,
-              child: ClipRect(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 60, sigmaY: 0),
-                  child: Container(
+            child: ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+                child: Container(
                     decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        center: const Alignment(0, -0.8),
-                        radius: 1.2,
-                        colors: [
-                          Tokens.colors.darkBackground.s500,
-                          Tokens.colors.darkBackground.s500,
-                          Tokens.colors.digitalBlue.s700,
-                        ],
-                        stops: const [0.0, 0.6, 1.0],
-                      ),
-                    ),
-                  ),
-                ),
+                  gradient: RadialGradient(
+                      center: Alignment.bottomCenter,
+                      radius: 1.0,
+                      colors: [
+                        Tokens.colors.digitalBlue.s800.withOpacity(0.7),
+                        Tokens.colors.darkBackground.s500,
+                      ],
+                      stops: const [0.01, 0.35],
+                      transform: const HorizontalStretchTransform(3)),
+                )),
               ),
             ),
           ),

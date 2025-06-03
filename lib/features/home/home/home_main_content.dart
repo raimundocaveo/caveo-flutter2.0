@@ -17,12 +17,15 @@ class HomeMainContent extends StatefulWidget {
 class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
-    final pixLabel = widget.vm.hasPixKey
-            ? 'Fazer PIX' : 'Cadastrar Pix';
+    final pixLabel = widget.vm.hasPixKey ? 'Fazer PIX' : 'Cadastrar Pix';
     final statementLabel =
         widget.vm.hasPixKey ? 'Ver Extrato' : 'Abrir conta PJ';
 
-    return Column(
+    return Container(
+      decoration: BoxDecoration(
+        color: Tokens.colors.neutral.s50,
+      ),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HomeActionSection(
@@ -51,10 +54,10 @@ class _HomeMainContentState extends State<HomeMainContent> {
               ),
             ],
           ),
-        Divider(
-          color: Tokens.colors.neutral.s200,
-          thickness: 1,
-        ),
+          Divider(
+            color: Tokens.colors.neutral.s200,
+            thickness: 1,
+          ),
           HomeActionSection(
             title: 'Ferramentas de apoio',
             actions: [
@@ -84,9 +87,10 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: widget.vm.didTapStatements,
                 isVisible: widget.vm.userHasBankingAccount,
               ),
-          ],
+            ],
           )
-      ],
+        ],
+      ),
     );
   }
 }
