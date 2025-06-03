@@ -44,17 +44,25 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
+      backgroundColor: Tokens.colors.darkBackground.s500,
+      appBar: AppBar(
+        backgroundColor: Tokens.colors.darkBackground.s500,
+        leading: PreviousButton(
+          icon: Icons.close,
+          color: Tokens.colors.neutralLight.s50,
+        ),
+      ),
       body: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+          gradient: RadialGradient(
+              center: Alignment.bottomCenter,
+              radius: 1.0,
             colors: [
-              Tokens.colors.darkBackground.s500,
-              Tokens.colors.darkBackground.s500,
-              Tokens.colors.digitalBlue.s800,
-            ],
-            stops: const [0, 0.8, 1],
+                Tokens.colors.digitalBlue.s800.withOpacity(0.7),
+                Tokens.colors.darkBackground.s500,
+              ],  
+              stops: const [0.01, 0.35],
+              transform: const HorizontalStretchTransform(2)
           ),
         ),
         child: SafeArea(
@@ -66,91 +74,88 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                   color: Tokens.colors.neutralLight.s50,
                 );
               }
-              return CustomScrollView(
-                slivers: [
-                  SliverAppBar(
-                    leading: Padding(
-                      padding: EdgeInsets.all(Tokens.spacing.s12),
-                      child: PreviousButton(
-                          color: Tokens.colors.neutralLight.s50,
-                          icon: Icons.close),
+              return ListView(children: [
+                UserProfileWidget(
+                  photoUrl: viewModel.userPhotoUrl,
+                  userName: viewModel.userName,
+                  crmNumber: viewModel.crmNumber,
+                  cnpjNumber: viewModel.cnpjNumber,
+                ),
+                SizedBox(
+                  height: Tokens.spacing.s32,
+                ),
+                Column(
+                  children: [
+                    MenuItem(
+                      label: l10n.menuMyAccountLabel,
+                      iconPath: Constants.icPersonPath,
+                      onTap: viewModel.didTapMyData,
                     ),
-                    leadingWidth: 90,
-                    expandedHeight: 190,
-                    backgroundColor: Colors.transparent,
-                    flexibleSpace: FlexibleSpaceBar(
-                      background: Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: UserProfileWidget(
-                          expanded: true,
-                          photoUrl: viewModel.userPhotoUrl,
-                          userName: viewModel.userName,
-                          crmNumber: viewModel.crmNumber,
-                          cnpjNumber: viewModel.cnpjNumber,
-                        ),
-                      ),
+                    MenuItem(
+                      label: l10n.menuClientsLabel,
+                      iconPath: Constants.icHospitalPath,
+                      onTap: viewModel.didTapCustomers,
                     ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Column(
-                        children: [
-                          MenuItem(
-                            label: l10n.menuMyAccountLabel,
-                            iconPath: Constants.icPersonPath,
-                            onTap: viewModel.didTapMyData,
-                          ),
-                          MenuItem(
-                            label: l10n.menuClientsLabel,
-                            iconPath: Constants.icHospitalPath,
-                            onTap: viewModel.didTapCustomers,
-                          ),
-                          MenuItem(
-                            label: l10n.signatureTitle,
-                            iconPath: Constants.icDocumentMoneyPath,
-                            onTap: viewModel.didTapSign,
-                          ).visibility(Platform.isAndroid),
-                          MenuItem(
-                            label: l10n.menuDocumentCollectionLabel,
-                            iconPath: Constants.icDocumentEditionPath,
-                            onTap: viewModel.didTapSendDocuments,
-                          ).visibility(viewModel.dontHaveDocumentsCollected),
-                          MenuItem(
-                            label: l10n.menuCadastralStatusLabel,
-                            iconPath: Constants.icBuildingPath,
-                            onTap: viewModel.didTapCompanyRegistration,
-                          ).visibility(viewModel.isCompanyOpening),
-                          MenuItem(
-                            label: l10n.menuDataBankLabel,
-                            iconPath: Constants.icBankMoneyPath,
-                            onTap: viewModel.didTapBank,
-                          ).visibility(viewModel.userHasActiveBankingAccount),
-                          MenuItem(
-                            label: l10n.menuMyFilesLabel,
-                            iconPath: Constants.icDocumentsStackPath,
-                            onTap: viewModel.didTapMyWallet,
-                          ),
-                          MenuItem(
-                            label: l10n.menuHelpMeLabel,
-                            iconPath: Constants.icCircleInterrogationPath,
-                            onTap: viewModel.didTapHelpMe,
-                          ),
-                          MenuItem(
-                            label: l10n.logoutLabel,
-                            iconPath: Constants.icLogoutPath,
-                            onTap: viewModel.didTapSignOut,
-                          ),
-                        ],
-                      ),
+                    MenuItem(
+                      label: l10n.signatureTitle,
+                      iconPath: Constants.icDocumentMoneyPath,
+                      onTap: viewModel.didTapSign,
+                    ).visibility(Platform.isAndroid),
+                    MenuItem(
+                      label: l10n.menuDocumentCollectionLabel,
+                      iconPath: Constants.icDocumentEditionPath,
+                      onTap: viewModel.didTapSendDocuments,
+                    ).visibility(viewModel.dontHaveDocumentsCollected),
+                    MenuItem(
+                      label: l10n.menuCadastralStatusLabel,
+                      iconPath: Constants.icBuildingPath,
+                      onTap: viewModel.didTapCompanyRegistration,
+                    ).visibility(viewModel.isCompanyOpening),
+                    MenuItem(
+                      label: l10n.menuDataBankLabel,
+                      iconPath: Constants.icBankMoneyPath,
+                      onTap: viewModel.didTapBank,
+                    ).visibility(viewModel.userHasActiveBankingAccount),
+                    MenuItem(
+                      label: l10n.menuMyFilesLabel,
+                      iconPath: Constants.icDocumentsStackPath,
+                      onTap: viewModel.didTapMyWallet,
                     ),
-                  ),
-                ],
+                    MenuItem(
+                      label: l10n.menuHelpMeLabel,
+                      iconPath: Constants.icCircleInterrogationPath,
+                      onTap: viewModel.didTapHelpMe,
+                    ),
+                    MenuItem(
+                      label: l10n.logoutLabel,
+                      iconPath: Constants.icLogoutPath,
+                      onTap: viewModel.didTapSignOut,
+                    ),
+                  ],
+                ),
+              ]
               );
             },
           ),
         ),
       ),
     );
+  }
+}
+
+class HorizontalStretchTransform extends GradientTransform {
+  final double scaleX;
+
+  const HorizontalStretchTransform(this.scaleX);
+
+  @override
+  Matrix4 transform(Rect bounds, {TextDirection? textDirection}) {
+    final centerX = bounds.width / 2;
+    final centerY = bounds.height;
+
+    return Matrix4.identity()
+      ..translate(centerX, centerY)
+      ..scale(scaleX, 1.0)
+      ..translate(-centerX, -centerY);
   }
 }
