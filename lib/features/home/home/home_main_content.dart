@@ -19,7 +19,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
   Widget build(BuildContext context) {
     final pixLabel = widget.vm.hasPixKey ? 'Fazer PIX' : 'Cadastrar Pix';
     final statementLabel =
-        widget.vm.hasPixKey ? 'Ver Extrato' : 'Abrir conta PJ';
+        widget.vm.userHasBankingAccount ? 'Ver Extrato' : 'Abrir conta PJ';
 
     return Container(
       decoration: BoxDecoration(

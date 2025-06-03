@@ -197,24 +197,26 @@ class MaxTransferAlert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Alert(
+    final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
+    final tax = viewModel.taxSimulationResult;
+
+    if (tax == null) {
+      return const SizedBox.shrink();
+    }
+
+    return Alert(
       type: AlertType.success,
-      body: MaxTransferBody(),
+      body: MaxTransferBody(tax: tax),
     );
   }
 }
 
 class MaxTransferBody extends StatelessWidget {
-  const MaxTransferBody({super.key});
+  final TaxSimulateResponse tax;
+  const MaxTransferBody({super.key, required this.tax});
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
-    final tax = viewModel.taxSimulationResult;
-    if (tax == null) {
-      return const SizedBox.shrink();
-    }
-    
     final totalTaxes = tax.totalTaxes.toMoney();
 
     return Column(
