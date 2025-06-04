@@ -31,7 +31,8 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
           padding: EdgeInsets.only(
             left: Tokens.spacing.s20,
             right: Tokens.spacing.s20,
-            top: Tokens.spacing.s20,
+            top: Tokens.spacing.s16,
+            bottom: 0,
           ),
           child: HeaderQuickActions(
             onTapMenu: widget.viewModel.didTapMenu,
@@ -48,12 +49,10 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
             ],
           ),
         ),
-        SizedBox(height: Tokens.spacing.s40),
+        SizedBox(height: Tokens.spacing.s32),
         Padding(
           padding: EdgeInsets.only(
-              left: Tokens.spacing.s20,
-              right: Tokens.spacing.s20,
-              top: Tokens.spacing.s20),
+              left: Tokens.spacing.s20, right: Tokens.spacing.s20),
           child: HomeAccountDetailsWidget(
             viewModel: widget.viewModel,
           ),
@@ -93,7 +92,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                     title: 'Reserve para tributos',
                     subtitle: widget.viewModel.pendingTaxesLabel(),
                     amount: widget.viewModel.isVisibleMoney
-                        ? '••••'
+                        ? 'R\$ ••••'
                         : widget.viewModel.totalPendingTaxes.toMoney(),
                   ),
                 ),
