@@ -70,7 +70,8 @@ class HomeView extends StatelessWidget {
               extendBody: true,
               extendBodyBehindAppBar: true,
               appBar: AppBar(
-                backgroundColor: Tokens.colors.darkBackground.s500,
+                forceMaterialTransparency: true,
+                backgroundColor: Tokens.colors.darkBackground.s800,
                 automaticallyImplyLeading: false,
                 titleSpacing: 0,
                 toolbarHeight: 0,
