@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../models/client.dart';
@@ -38,7 +37,10 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
       floatingActionButton: FloatingActionButton(
         backgroundColor: Tokens.colors.brand.s700,
         onPressed: viewModel.didTapAddClient,
-        child: const Icon(FontAwesomeIcons.plus),
+        child: const Icon(
+          Icons.add,
+          size: 34,
+        ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: AnimatedBuilder(

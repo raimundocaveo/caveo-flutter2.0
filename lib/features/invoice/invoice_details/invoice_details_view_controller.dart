@@ -91,12 +91,6 @@ class _InvoiceDetailsViewControllerState
 
       final currentMonth = capitalize(formatMonth);
 
-      final isFirstInvoice = widget.viewModel.isFirstInvoice;
-
-      final title = isFirstInvoice
-          ? l10n.alertFirstInvoiceIssuedTitle
-          : l10n.concurrentFirstInvoiceIssueTitle;
-
       showModalBottomSheet(
         context: context,
         shape: const RoundedRectangleBorder(

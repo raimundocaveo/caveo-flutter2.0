@@ -5,7 +5,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../shared/components/dots_separator.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
@@ -149,12 +148,19 @@ class InvoiceDetailsView extends StatelessWidget {
               const SizedBox(height: 144),
             ],
           ),
-          floatingActionButton: Column(
+          bottomSheet: Container(
+            padding: EdgeInsets.symmetric(
+                vertical: Tokens.spacing.s36, horizontal: Tokens.spacing.s20),
+            decoration: BoxDecoration(
+              color: Tokens.colors.neutralLight.s50,
+            ),
+            child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 _selectCopyInvoiceWidget(l10n),
                 _selectActionButtonWidget(l10n),
               ],
+            ),
           ),
         );
       },
@@ -203,6 +209,8 @@ class InvoiceDetailsView extends StatelessWidget {
       return ButtonWidget(
         onPressed: viewModel.didTapCancelInvoice,
         text: l10n.cancelRequestInputTitle,
+        variant: ButtonVariant.error,
+        isFill: false,
       ).visibility(viewModel.cancelInvoiceVisible);
     }
 
@@ -218,12 +226,10 @@ class InvoiceDetailsView extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: RoundedButton(
-        flatTextColor: AppColors.white,
-        flatBorderColor: AppColors.white,
+      child: ButtonWidget(
         onPressed: viewModel.didTapDuplicateInvoice,
-        label: l10n.invoiceDetailsDuplicateInputTitle,
-        leftIcon: const Icon(FontAwesomeIcons.clone, size: 16),
+        text: l10n.invoiceDetailsDuplicateInputTitle,
+        icon: const Icon(FontAwesomeIcons.clone, size: 16),
       ),
     );
   }

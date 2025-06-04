@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/components/empty_state.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/recent_item.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -62,13 +62,10 @@ class InvoiceListView extends StatelessWidget {
               ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-                child: RoundedButton(
-                  label: l10n.invoiceInputTitle,
-                  loading: viewModel.isButtonLoading,
+                child: ButtonWidget(
+                  text: l10n.invoiceInputTitle,
+                  isLoading: viewModel.isButtonLoading,
                   onPressed: viewModel.didTapRegisterInvoice,
-                  textStyle: Tokens.typography.paragraph01Regular.copyWith(
-                    color: Tokens.colors.neutralLight.s100,
-                  ),
                 ),
               ),
               const Spacer(),

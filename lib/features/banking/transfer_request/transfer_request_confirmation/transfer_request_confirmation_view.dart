@@ -5,9 +5,6 @@ import '../../../../design-system/tokens.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
-
 abstract class TransferRequestConfirmationViewModelProtocol
     with ChangeNotifier {
   void onTapNext();
@@ -55,54 +52,50 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                     const EdgeInsets.symmetric(horizontal: 24),
                                 child: Text(
                                   'Revise os detalhes da sua transferência',
-                                  style: AppFonts.golosTextRegular(
-                                      23, AppColors.baseGrey),
+                                  style: Tokens.typography.heading01Medium
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
+                                ),
                                 ),
                               ),
-                              const SizedBox(height: 4),
+                              SizedBox(height: Tokens.spacing.s4),
                               Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 24),
-                                child: RichText(
-                                  text: TextSpan(
-                                    text: 'Para sua conta ',
-                                    style: AppFonts.golosTextRegular(
-                                        12, AppColors.baseGrey),
-                                    children: [
-                                      TextSpan(
-                                        text: 'Pessoa Física',
-                                        style: AppFonts.golosTextMedium(
-                                            12, AppColors.baseGrey),
-                                      ),
-                                    ],
-                                  ),
+                                child: Text(
+                                  'Para sua conta pessoa física',
+                                  style: Tokens.typography.heading02Regular
+                                      .copyWith(
+                                          color:
+                                              Tokens.colors.neutralDark.s500),
                                 ),
                               ),
+                              
                               const SizedBox(height: 24),
                               _buildText('Banco', viewModel.bankName),
-                              const Divider(
+                              Divider(
                                 height: 32,
                                 thickness: 1,
-                                color: AppColors.baseGrayWithOpactity,
+                                color: Tokens.colors.neutralLight.s600,
                               ),
                               _buildText(
                                   'Valor', viewModel.inputValueFormatted),
-                              const Divider(
+                              Divider(
                                 height: 32,
                                 thickness: 1,
-                                color: AppColors.baseGrayWithOpactity,
+                                color: Tokens.colors.neutralLight.s600,
                               ),
                               _buildText('Nome', viewModel.ownerName),
-                              const Divider(
+                              Divider(
                                 height: 32,
                                 thickness: 1,
-                                color: AppColors.baseGrayWithOpactity,
+                                color: Tokens.colors.neutralLight.s600,
                               ),
                               _buildText('Chave PIX', viewModel.pixKey),
-                              const Divider(
+                              Divider(
                                 height: 32,
                                 thickness: 1,
-                                color: AppColors.baseGrayWithOpactity,
+                                color: Tokens.colors.neutralLight.s600,
                               ),
                               SizedBox(
                                 height: Tokens.spacing.s16,
@@ -149,12 +142,15 @@ class TransferRequestConfirmationView extends StatelessWidget {
           children: [
             Text(
               title,
-              style: AppFonts.golosTextMedium(12, AppColors.baseGrayTitle02),
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: Tokens.spacing.s4),
             Text(
               description,
-              style: AppFonts.golosTextMedium(13, AppColors.baseGreySubtitle02),
+              style: Tokens.typography.heading02Medium
+                  .copyWith(color: Tokens.colors.neutralDark.s500),
             ),
           ],
         ));
