@@ -66,8 +66,7 @@ class TransferRequestAmountView extends StatelessWidget {
                               ),
                               SizedBox(height: Tokens.spacing.s4),
                               Padding(
-                                padding:
-                                    EdgeInsets.symmetric(
+                                padding: EdgeInsets.symmetric(
                                     horizontal: Tokens.spacing.s24),
                                 child: Text(
                                   'Saldo disponível: ${viewModel.balance}',
@@ -78,8 +77,7 @@ class TransferRequestAmountView extends StatelessWidget {
                                 ),
                               ),
                               Padding(
-                                padding:
-                                    EdgeInsets.symmetric(
+                                padding: EdgeInsets.symmetric(
                                     horizontal: Tokens.spacing.s24),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,14 +103,12 @@ class TransferRequestAmountView extends StatelessWidget {
                                         border: const OutlineInputBorder(
                                           borderSide: BorderSide.none,
                                         ),
-                                        enabledBorder:
-                                            UnderlineInputBorder(
+                                        enabledBorder: UnderlineInputBorder(
                                           borderSide: BorderSide(
                                               color: Tokens
                                                   .colors.neutralDark.s300),
                                         ),
-                                        focusedBorder:
-                                            UnderlineInputBorder(
+                                        focusedBorder: UnderlineInputBorder(
                                           borderSide: BorderSide(
                                               color: Tokens.colors.brand.s500),
                                         ),
@@ -127,8 +123,7 @@ class TransferRequestAmountView extends StatelessWidget {
                                       style: Tokens
                                           .typography.paragraph02Regular
                                           .copyWith(
-                                              color:
-                                                  Tokens
+                                              color: Tokens
                                                   .colors.neutralDark.s300),
                                     ),
                                     SizedBox(
@@ -153,10 +148,14 @@ class TransferRequestAmountView extends StatelessWidget {
                                 child: FloatingActionButton(
                                   disabledElevation: 0,
                                   elevation: 0,
-                                  onPressed: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
+                                  onPressed: viewModel.isButtonDisabled ||
+                                          viewModel.isSubmitting ||
+                                          viewModel.isLoading
                                       ? null
                                       : viewModel.onPressContinue,
-                                  backgroundColor: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
+                                  backgroundColor: viewModel.isButtonDisabled ||
+                                          viewModel.isSubmitting ||
+                                          viewModel.isLoading
                                       ? Tokens.colors.darkBackground.s200
                                       : Tokens.colors.brand.s700,
                                   child: viewModel.isSubmitting
@@ -169,11 +168,10 @@ class TransferRequestAmountView extends StatelessWidget {
                                                 Tokens.colors.neutralLight.s50),
                                             strokeWidth: 2,
                                           ),
-                                      )
+                                        )
                                       : Icon(Icons.arrow_forward,
                                           color:
                                               Tokens.colors.neutralLight.s50),
-
                                 ),
                               );
                             },
@@ -220,38 +218,38 @@ class MaxTransferBody extends StatelessWidget {
     final totalTaxes = tax.totalTaxes.toMoney();
 
     return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                'Reserve um valor para os tributos',
-                style: Tokens.typography.paragraph01Regular.copyWith(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              'Reserve um valor para os tributos',
+              style: Tokens.typography.paragraph01Regular.copyWith(
                 color: Tokens.colors.neutralDark.s500,
-                ),
               ),
-              IconButton(
+            ),
+            IconButton(
               icon: Icon(
                 Icons.error,
-                    size: 18,
+                size: 18,
                 color: Tokens.colors.neutralDark.s500,
               ),
-                onPressed: () =>
-                    BottomSheetHelper.showSimpleBottomSheet(context: context),
-              ),
-            ],
-          ),
-          Text(
+              onPressed: () =>
+                  BottomSheetHelper.showSimpleBottomSheet(context: context),
+            ),
+          ],
+        ),
+        Text(
           totalTaxes,
           style: Tokens.typography.paragraph01Medium.copyWith(
               color: Tokens.colors.neutral.s800, fontWeight: FontWeight.bold),
-          ),
-          SizedBox(height: Tokens.spacing.s8),
-          Text(
-            'Com base nos tributos previstos referente as notas fiscais emitidas até o momento sugerimos que mantenha esse saldo em conta.',
-            style: Tokens.typography.paragraph02Regular
-                .copyWith(color: Tokens.colors.neutral.s500),
-          ),
+        ),
+        SizedBox(height: Tokens.spacing.s8),
+        Text(
+          'Com base nos tributos previstos referente as notas fiscais emitidas até o momento sugerimos que mantenha esse saldo em conta.',
+          style: Tokens.typography.paragraph02Regular
+              .copyWith(color: Tokens.colors.neutral.s500),
+        ),
       ],
     );
   }
@@ -303,7 +301,7 @@ class BottomSheetHelperContent extends StatelessWidget {
                 ),
                 TextSpan(
                   text: 'do saldo',
-                  style: TextStyle(color: Tokens.colors.brand.s500),
+                  style: TextStyle(color: Tokens.colors.brand.s700),
                 ),
               ],
             ),

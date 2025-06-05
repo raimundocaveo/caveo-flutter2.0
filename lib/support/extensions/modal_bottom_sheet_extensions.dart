@@ -9,26 +9,25 @@ import '../styles/app_colors.dart';
 import '../utils/localize.dart';
 
 extension StateBottomSheetExtension on State {
-  void showDefaultBottomSheet({
-    double? height = 380,
-    double? svgHeight = 160,
-    double buttonFontSize = 14,
-    double descriptionFontSize = 14,
-    double titleFontSize = 18,
-    double actionSpacingTop = 0,
-    double actionSpacingBottom = 0,
-    String? iconPath,
-    String? message,
-    String? confirmButtonLabel,
+  void showDefaultBottomSheet(
+      {double? height = 380,
+      double? svgHeight = 160,
+      double buttonFontSize = 14,
+      double descriptionFontSize = 14,
+      double titleFontSize = 18,
+      double actionSpacingTop = 0,
+      double actionSpacingBottom = 0,
+      String? iconPath,
+      String? message,
+      String? confirmButtonLabel,
       Color? confirmButtonColor,
-    String? cancelButtonLabel,
-    bool hasDeleteButton = false,
-    bool isDismissible = true,
-    required String title,
-    void Function()? onTapConfirmButton,
-    void Function()? onTapCancelButton,
-    void Function()? onComplete
-  }) {
+      String? cancelButtonLabel,
+      bool hasDeleteButton = false,
+      bool isDismissible = true,
+      required String title,
+      void Function()? onTapConfirmButton,
+      void Function()? onTapCancelButton,
+      void Function()? onComplete}) {
     showModalBottomSheet(
       isDismissible: isDismissible,
       context: context,
@@ -52,7 +51,8 @@ extension StateBottomSheetExtension on State {
           message: message,
           confirmButtonColor: confirmButtonColor,
           cancelButtonLabel: cancelButtonLabel,
-          confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
+          confirmButtonLabel:
+              confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
           onTapCancelButton: onTapCancelButton,
           onTapConfirmButton: onTapConfirmButton,
           title: title,
@@ -63,7 +63,8 @@ extension StateBottomSheetExtension on State {
     );
   }
 
-  void showFilterBottomSheet({required Function(DateTime startDate, DateTime endDate) onSelectDate}) {
+  void showFilterBottomSheet(
+      {required Function(DateTime startDate, DateTime endDate) onSelectDate}) {
     showModalBottomSheet(
       context: context,
       enableDrag: false,
@@ -95,7 +96,7 @@ extension StateBottomSheetExtension on State {
 
     return showModalBottomSheet<DateTime?>(
       isScrollControlled: true,
-      constraints: BoxConstraints.loose(const Size(double.infinity, 400)),
+      constraints: BoxConstraints.loose(const Size(double.infinity, 520)),
       context: context,
       backgroundColor: AppColors.transparent,
       builder: (_) {
@@ -147,7 +148,8 @@ extension StateBottomSheetExtension on State {
           hasDeleteButton: hasDeleteButton,
           hasResendButton: hasResendButton,
           cancelButtonLabel: cancelButtonLabel,
-          confirmButtonLabel: confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
+          confirmButtonLabel:
+              confirmButtonLabel ?? Localize.instance.l10n.confirmInputTitle,
           onTapCancelButton: onTapCancelButton,
           onTapResendButton: onTapResendButton,
           actionSpacingTop: actionSpacingTop,

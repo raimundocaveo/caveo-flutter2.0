@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
-import '../../../../shared/components/rounded_button.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
+
 abstract class TransferRequestConfirmationViewModelProtocol
     with ChangeNotifier {
   void onTapNext();
@@ -55,7 +56,7 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                   style: Tokens.typography.heading01Medium
                                       .copyWith(
                                     color: Tokens.colors.neutralDark.s500,
-                                ),
+                                  ),
                                 ),
                               ),
                               SizedBox(height: Tokens.spacing.s4),
@@ -70,7 +71,6 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                               Tokens.colors.neutralDark.s500),
                                 ),
                               ),
-                              
                               const SizedBox(height: 24),
                               _buildText('Banco', viewModel.bankName),
                               Divider(
@@ -109,13 +109,13 @@ class TransferRequestConfirmationView extends StatelessWidget {
                               const Spacer(),
                               SafeArea(
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric( 
+                                  padding: const EdgeInsets.symmetric(
                                       horizontal: 16.0),
-                                  child: RoundedButton(
+                                  child: ButtonWidget(
                                     onPressed: viewModel.onTapNext,
-                                    label: 'Confirmar Transferência',
-                                    disabled: viewModel.isTransferingPix,
-                                    loading: viewModel.isTransferingPix,
+                                    text: 'Confirmar Transferência',
+                                    isDisabled: viewModel.isTransferingPix,
+                                    isLoading: viewModel.isTransferingPix,
                                   ),
                                 ),
                               ),

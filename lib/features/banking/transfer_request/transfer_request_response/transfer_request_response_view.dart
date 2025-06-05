@@ -3,7 +3,7 @@ import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/alert/alert.dart';
-import '../../../../shared/components/rounded_button.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
@@ -102,16 +102,15 @@ class TransferRequestResponseView extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 24.0),
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 24.0),
-                            child: Text(
-                              'Quer aproveitar e já realizar o pagamento dos impostos disponíveis?',
-                              style:
-                                  Tokens.typography.paragraph01Regular.copyWith(
-                                color: Tokens.colors.neutralDark.s500,
-                              ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                          child: Text(
+                            'Quer aproveitar e já realizar o pagamento dos impostos disponíveis?',
+                            style:
+                                Tokens.typography.paragraph01Regular.copyWith(
+                              color: Tokens.colors.neutralDark.s500,
                             ),
+                          ),
                         ).visibility(viewModel.hasPendingInvoices),
                       ],
                     ),
@@ -149,9 +148,9 @@ class TransferRequestResponseView extends StatelessWidget {
                           Padding(
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 16.0),
-                            child: RoundedButton(
+                            child: ButtonWidget(
                               onPressed: viewModel.onTapNext,
-                              label: 'Concluir',
+                              text: 'Concluir',
                             ),
                           ),
                         ],
