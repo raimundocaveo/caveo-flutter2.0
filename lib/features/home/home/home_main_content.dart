@@ -17,9 +17,9 @@ class HomeMainContent extends StatefulWidget {
 class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
-    final pixLabel = widget.vm.hasPixKey ? 'Fazer PIX' : 'Cadastrar Pix';
+    final pixLabel = widget.vm.hasPixKey ? 'Fazer Pix' : 'Cadastrar Pix';
     final statementLabel =
-        widget.vm.userHasBankingAccount ? 'Ver Extrato' : 'Abrir conta PJ';
+        widget.vm.userHasBankingAccount ? 'Ver extrato' : 'Abrir conta PJ';
 
     return Container(
       decoration: BoxDecoration(
@@ -32,7 +32,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
             title: 'Para o seu dia a dia',
             actions: [
               HomeActionData(
-                label: 'Emitir Nota fiscal',
+                label: 'Emitir nota fiscal',
                 iconAssetPath: Constants.invoiceIcon,
                 onPressed: widget.vm.didTapInvoices,
               ),
@@ -43,7 +43,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 isVisible: widget.vm.userHasBankingAccount,
               ),
               HomeActionData(
-                label: 'Pagar Tributos',
+                label: 'Pagar tributos',
                 iconAssetPath: Constants.payTaxesIcon,
                 onPressed: widget.vm.didTapTaxes,
               ),

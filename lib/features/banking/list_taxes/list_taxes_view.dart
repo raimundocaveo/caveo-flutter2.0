@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 import '../../../design-system/tokens.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../../../support/components/custom_sliding_segemented_control.dart' show CustomSegmentedControl;
+import '../../../support/components/custom_sliding_segemented_control.dart'
+    show CustomSegmentedControl;
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/widget_extension.dart';
@@ -66,7 +67,6 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   Future<void> recalculateTaxes();
   void alertRecalculateTaxes();
   Future<void> payPendingTaxes();
-  
 }
 
 class ListTaxesView extends StatelessWidget {
@@ -97,22 +97,21 @@ class ListTaxesView extends StatelessWidget {
                               left: Tokens.spacing.s24,
                               right: Tokens.spacing.s24,
                               top: Tokens.spacing.s24),
-                        child: 
-                        Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          RichText(
-                            text: TextSpan(
-                              text: 'Total em aberto',
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  text: 'Total em aberto',
                                   style: Tokens.typography.paragraph02Bold
                                       .copyWith(
                                     color: Tokens.colors.neutralDark.s500,
                                   ),
                                 ),
                               ),
-                          RichText(
-                            text: TextSpan(
-                              text: viewModel.totalTaxesPending,
+                              RichText(
+                                text: TextSpan(
+                                  text: viewModel.totalTaxesPending,
                                   style: Tokens.typography.paragraph02Bold
                                       .copyWith(
                                     color: Tokens.colors.neutralDark.s500,
@@ -121,35 +120,35 @@ class ListTaxesView extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(height: Tokens.spacing.s4),
-                          _renderValueInfoText(),
-                          const SizedBox(height: 4),
+                              _renderValueInfoText(),
+                              const SizedBox(height: 4),
                               _renderBalanceInfo().visibility(
                                   viewModel.userHasActiveBankingAccount),
                               const SizedBox(height: 4),
                               const AutomaticPaymentSwitch().visibility(
                                   viewModel.userHasActiveBankingAccount),
                               const SizedBox(height: 4),
-                          _renderTotalPaidText(),
+                              _renderTotalPaidText(),
                               SizedBox(height: Tokens.spacing.s8),
-                          _renderPaymentAction().visibility(viewModel.userHasActiveBankingAccount),
+                              _renderPaymentAction().visibility(
+                                  viewModel.userHasActiveBankingAccount),
                               SizedBox(height: Tokens.spacing.s16),
                               Text(
-                          'Tributos',
+                                'Tributos',
                                 style:
                                     Tokens.typography.paragraph02Bold.copyWith(
                                   color: Tokens.colors.neutralDark.s700,
                                 ),
-                        ),
-                        ],
-                      )
-                      ),
-                      SegmentedControls(viewModel: viewModel),   
-                      SizedBox(height: Tokens.spacing.s16),                   
+                              ),
+                            ],
+                          )),
+                      SegmentedControls(viewModel: viewModel),
+                      SizedBox(height: Tokens.spacing.s16),
                       Expanded(
                         child: ListView(
                           physics: const AlwaysScrollableScrollPhysics(),
                           children: [
-                            _renderContent(viewModel.selectedSegment),                     
+                            _renderContent(viewModel.selectedSegment),
                           ],
                         ),
                       ),
@@ -162,7 +161,7 @@ class ListTaxesView extends StatelessWidget {
         ),
         floatingActionButton: faqButton(context),
         onTap: () {
-          Navigator.pushNamed(context, '/home');
+          Navigator.pop(context);
         },
       ),
     );
@@ -223,55 +222,57 @@ class ListTaxesView extends StatelessWidget {
       ),
     );
   }
-  
+
   Widget _renderTotalPaidText() {
-    if ((viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) && viewModel.totalTaxesPaidAndPending != 0.toDouble().toMoney()) {
+    if ((viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) &&
+        viewModel.totalTaxesPaidAndPending != 0.toDouble().toMoney()) {
       return RichText(
-            text: TextSpan(
-              text: '🎉 Você pagou todos seus tributos em aberto',
+        text: TextSpan(
+          text: '🎉 Você pagou todos seus tributos em aberto',
           style: Tokens.typography.paragraph02Regular.copyWith(
             color: Tokens.colors.brandGreen.s600,
           ),
-            ),
-          );
+        ),
+      );
     }
 
     return const SizedBox();
   }
 
   Widget _renderPaymentAction() {
-    if ((viewModel.totalTaxesPaidAndPending == 0.toDouble().toMoney()) || (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid)) {
+    if ((viewModel.totalTaxesPaidAndPending == 0.toDouble().toMoney()) ||
+        (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid)) {
       return const SizedBox();
     }
 
     return Align(
-            alignment: Alignment.centerLeft,
-            child: IntrinsicWidth(
-              child: RoundedButton(
-                onPressed: viewModel.payPendingTaxes,
-                label: 'Pagar',
-                loading: viewModel.isPayingTaxes,
-                disabled: viewModel.isPayingTaxes,
-              ),
+      alignment: Alignment.centerLeft,
+      child: IntrinsicWidth(
+        child: RoundedButton(
+          onPressed: viewModel.payPendingTaxes,
+          label: 'Pagar',
+          loading: viewModel.isPayingTaxes,
+          disabled: viewModel.isPayingTaxes,
+        ),
       ),
     );
   }
 
   Widget _renderBalanceInfo() {
     return RichText(
-        text: TextSpan(
-          text: 'Saldo disponível de ',
-          style: Tokens.typography.paragraph02Regular.copyWith(
-            color: Tokens.colors.neutralDark.s500,
-          ),
-          children: [
-            TextSpan(
-              text: viewModel.totalBalance,
-              style: Tokens.typography.paragraph02Regular.copyWith(
-                color: Tokens.colors.neutralDark.s500,
-              ),
+      text: TextSpan(
+        text: 'Saldo disponível de ',
+        style: Tokens.typography.paragraph02Regular.copyWith(
+          color: Tokens.colors.neutralDark.s500,
+        ),
+        children: [
+          TextSpan(
+            text: viewModel.totalBalance,
+            style: Tokens.typography.paragraph02Regular.copyWith(
+              color: Tokens.colors.neutralDark.s500,
             ),
-          ],
+          ),
+        ],
       ),
     );
   }
@@ -298,10 +299,9 @@ class ListTaxesView extends StatelessWidget {
       case TaxesListEnum.pagos:
         return viewModel.paidTaxes.isNotEmpty;
       default:
-        throw Exception('Invalid segment');    
+        throw Exception('Invalid segment');
     }
   }
-  
 }
 
 class SegmentedControls extends StatelessWidget {
@@ -325,26 +325,24 @@ class SegmentedControls extends StatelessWidget {
     );
   }
 
-Map<TaxesListEnum, Widget> _buildSegmentChildren() {
-  return TaxesListEnum.values.asMap().map(
-        (index, type) => MapEntry(
-          type,
-          Padding(
+  Map<TaxesListEnum, Widget> _buildSegmentChildren() {
+    return TaxesListEnum.values.asMap().map(
+          (index, type) => MapEntry(
+            type,
+            Padding(
               padding: EdgeInsets.symmetric(
                   vertical: 0, horizontal: Tokens.spacing.s8),
-            child: Text(
-              type.label,
+              child: Text(type.label,
                   style: Tokens.typography.paragraph02Regular.copyWith(
                     height: 1,
                     color: viewModel.selectedSegment == type
                         ? Tokens.colors.brand.s700
                         : Tokens.colors.neutral.s500,
-                  )
+                  )),
             ),
           ),
-        ),
-      );
-}
+        );
+  }
 
   void _onValueChanged(TaxesListEnum? value) {
     if (value == null) return;
