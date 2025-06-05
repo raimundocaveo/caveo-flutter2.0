@@ -3,12 +3,11 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../../../design-system/tokens.dart';
 import '../../../../../features/services/di/service_factory.dart';
 import '../../../../../models/editable_form_arguments.dart';
 import '../../../../../support/components/calendar/calendar_view_model.dart';
 import '../../../../../support/components/calendar/dafault_calendar_view.dart';
-import '../../../../../support/styles/app_colors.dart';
-import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/localize.dart';
 import '../../../../components/rounded_button.dart';
 import '../../../../models/servico_model.dart';
@@ -102,14 +101,15 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 28, 12, 8),
+              padding: EdgeInsets.all(Tokens.spacing.s20),
               child: Text(
                 'Selecione a data de serviço',
-                style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                style: Tokens.typography.heading01Medium
+                    .copyWith(color: Tokens.colors.neutralDark.s500),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
               child: DefaultCalendar<Servico>(viewModel: calendarViewModel),
             ),
             const SizedBox(height: 8.0),
@@ -125,7 +125,8 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
                     return Center(
                       child: Text(
                         'Nenhum serviço aqui',
-                        style: AppFonts.golosTextRegular(14, AppColors.lightGrey),
+                        style: Tokens.typography.paragraph01Regular
+                            .copyWith(color: Tokens.colors.neutralDark.s500),
                       ),
                     );
                   }
@@ -163,10 +164,10 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   Widget? _calendarDayBuilder(BuildContext context, DateTime day, Servico service) {
-    var color = AppColors.darkGrey01;
+    var color = Tokens.colors.neutralDark.s500;
 
     if (day.isAfter(DateTime.now()) && service.status == 'PREVISTO') {
-      color = AppColors.yellow;
+      color = Tokens.colors.warning.s500;
     }
     return Container(
       width: 7.0,
@@ -230,14 +231,17 @@ class ListTileServiceCalendar extends StatelessWidget {
                           Text(
                             localServiceName ?? 'Serviço',
                             overflow: TextOverflow.ellipsis,
-                            style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
+                            style: Tokens.typography.paragraph01Bold.copyWith(
+                                color: Tokens.colors.neutralDark.s500),
                           ),
                           Padding(
                             padding: const EdgeInsets.only(top: 10.0),
                             child: Text(
                               observationService ?? '',
                               overflow: TextOverflow.ellipsis,
-                              style: AppFonts.golosTextRegular(12, AppColors.grey01),
+                              style: Tokens.typography.paragraph01Regular
+                                  .copyWith(
+                                      color: Tokens.colors.neutralDark.s500),
                             ),
                           ),
                         ],
@@ -268,9 +272,9 @@ class ListTileServiceCalendar extends StatelessWidget {
 
   Color _delegateColor(String? color) {
     if (color == null) {
-      return const Color(0xff3b0ab1);
+      return Tokens.colors.brand.s700;
     } else if (color == '') {
-      return const Color(0xffe7e4e4);
+      return Tokens.colors.lightBackground.s600;
     } else {
       return Color(int.parse(color));
     }
@@ -282,7 +286,9 @@ class ListTileServiceCalendar extends StatelessWidget {
     } else {
       return Text(
         CurrencyFormat.money(value) ?? '',
-        style: AppFonts.golosTextSemiBold(14, AppColors.darkGrey),
+        style: Tokens.typography.paragraph01Regular.copyWith(
+          color: Tokens.colors.neutralDark.s500,
+        ),
       );
     }
   }
@@ -306,16 +312,20 @@ class ListTileServiceCalendar extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: statusService == 'FATURADO' ? Colors.green : Colors.blueGrey,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(5),
+        color: statusService == 'FATURADO'
+            ? Tokens.colors.brand.s700
+            : Tokens.colors.neutralDark.s500,
+        borderRadius: BorderRadius.all(
+          Radius.circular(Tokens.borderRadius.r4),
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(5.0),
+        padding: EdgeInsets.all(Tokens.spacing.s4),
         child: Text(
           status,
-          style: AppFonts.golosTextSemiBold(10, AppColors.white),
+            style: Tokens.typography.paragraph03Regular.copyWith(
+              color: Tokens.colors.lightBackground.s50,
+            )
         ),
       ),
     );

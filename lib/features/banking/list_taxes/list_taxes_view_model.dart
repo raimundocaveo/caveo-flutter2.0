@@ -49,6 +49,11 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   bool _shouldRedirectOnToggle = false;
 
+  bool _isPaymentButtonVisible = true;
+
+  @override
+  bool get isPaymentButtonVisible => _isPaymentButtonVisible;
+
   @override
   bool get shouldRedirectOnToggle => _shouldRedirectOnToggle;
 
@@ -162,6 +167,15 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     }
   }
 
+  void setPaymentButtonVisibility() {
+    _isPaymentButtonVisible = userHasActiveBankingAccount &&
+        _totalTaxesPaidAndPending.toDouble().toMoney() !=
+            0.toDouble().toMoney() &&
+        _totalTaxesPaidAndPending.toDouble().toMoney() !=
+            _totalTaxesPaid.toDouble().toMoney();
+    notifyListeners();
+  }
+
   void setRecalculatingTaxesLoadingState(bool isRecalculatingTaxes) {
     _isRecalculatingTaxes = isRecalculatingTaxes;
     notifyListeners();
@@ -202,6 +216,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       await verifyIfUserHasBankingAccount();
       await startPollingForAccountStatus();
       await loadAutomaticPaymentSettings();
+      setPaymentButtonVisibility();
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar os dados da conta';
       debugPrint('Error fetching data: $message');
