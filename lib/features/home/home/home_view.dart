@@ -59,56 +59,60 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return Container(
-            decoration: BoxDecoration(
-              color: Tokens.colors.darkBackground.s50,
-            ),
-            child: Scaffold(
-              backgroundColor: Tokens.colors.darkBackground.s500,
-              extendBody: true,
-              extendBodyBehindAppBar: true,
-              appBar: AppBar(
-                forceMaterialTransparency: true,
-                backgroundColor: Tokens.colors.darkBackground.s800,
-                automaticallyImplyLeading: false,
-                titleSpacing: 0,
-                toolbarHeight: 0,
-                elevation: 0,
-              ),
-              body: RefreshIndicator(
-                onRefresh: () async => viewModel.refreshHome(),
-                child: LayoutBuilder(
-                  builder: (_, constraints) {
-                    if (viewModel.isLoading) {
-                      return const LoadingPlaceholder();
-                    }
-                    return AnimatedBuilder(
-                      animation: viewModel,
-                      builder: (_, __) {
-                        return SafeArea(
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Tokens.colors.darkBackground.s500,
-                            ),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                children: [
-                                  HomeHeaderWidget(viewModel: viewModel),
-                                  HomeMainContent(vm: viewModel),
-                                ],
-                              ),
-                            ),
+      animation: viewModel,
+      builder: (_, __) {
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          extendBody: true,
+          extendBodyBehindAppBar: true,
+          appBar: AppBar(
+            foregroundColor: Tokens.colors.darkBackground.s500,
+            surfaceTintColor: Tokens.colors.darkBackground.s500,
+            backgroundColor: Tokens.colors.darkBackground.s500,
+            automaticallyImplyLeading: false,
+            titleSpacing: 0,
+            toolbarHeight: 0,
+            elevation: 0,
+          ),
+          body: RefreshIndicator(
+            backgroundColor: Tokens.colors.darkBackground.s500,
+            color: Tokens.colors.neutral.s50,
+            onRefresh: () async => viewModel.refreshHome(),
+            child: LayoutBuilder(
+              builder: (_, constraints) {
+                if (viewModel.isLoading) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: Tokens.colors.darkBackground.s500,
+                    ),
+                    child: const LoadingPlaceholder(),
+                  );
+                }
+                return AnimatedBuilder(
+                  animation: viewModel,
+                  builder: (_, __) {
+                    return SafeArea(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Tokens.colors.darkBackground.s500,
+                        ),
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              HomeHeaderWidget(viewModel: viewModel),
+                              HomeMainContent(vm: viewModel),
+                            ],
                           ),
-                        );
-                      },
+                        ),
+                      ),
                     );
                   },
-                ),
-              ),
+                );
+              },
             ),
-          );
-        });
+          ),
+        );
+      },
+    );
   }
 }

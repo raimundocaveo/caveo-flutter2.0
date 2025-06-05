@@ -34,7 +34,8 @@ abstract class MenuViewModelProtocol with ChangeNotifier {
   void didTapCompanyRegistration();
 }
 
-class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget {
+class MenuView<ViewModel extends MenuViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const MenuView({super.key, required this.viewModel});
@@ -57,13 +58,12 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
           gradient: RadialGradient(
               center: Alignment.bottomCenter,
               radius: 1.0,
-            colors: [
-                Tokens.colors.digitalBlue.s800.withOpacity(0.7),
-                Tokens.colors.darkBackground.s500,
-              ],  
-              stops: const [0.01, 0.35],
-              transform: const HorizontalStretchTransform(2)
-          ),
+              colors: [
+                Tokens.colors.digitalBlue.s500.withOpacity(0.15),
+                const Color(0x00004A59),
+              ],
+              stops: const [0.1, 0.60],
+              transform: const HorizontalStretchTransform(1.5)),
         ),
         child: SafeArea(
           child: AnimatedBuilder(
@@ -133,8 +133,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol> extends StatelessWidget 
                     ),
                   ],
                 ),
-              ]
-              );
+              ]);
             },
           ),
         ),

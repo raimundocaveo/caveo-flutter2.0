@@ -128,8 +128,7 @@ class ListTaxesView extends StatelessWidget {
                               SizedBox(height: Tokens.spacing.s16),
                               Text(
                                 'Tributos',
-                                style:
-                                    Tokens.typography.heading02Bold.copyWith(
+                                style: Tokens.typography.heading02Bold.copyWith(
                                   color: Tokens.colors.neutralDark.s700,
                                 ),
                               ),
@@ -174,7 +173,7 @@ class ListTaxesView extends StatelessWidget {
           ),
         ),
         onTap: () {
-          Navigator.pushNamed(context, '/home');
+          Navigator.pop(context);
         },
       ),
     );
@@ -289,8 +288,8 @@ class SegmentedControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomSegmentedControl<TaxesListEnum>(
-        groupValue: viewModel.selectedSegment,
-        children: _buildSegmentChildren(),
+      groupValue: viewModel.selectedSegment,
+      children: _buildSegmentChildren(),
       onValueChanged: _onValueChanged,
     );
   }
