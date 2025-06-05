@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -212,20 +211,18 @@ class ServiceReviewView extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: RoundedButton(
-            label: l10n.serviceNotRealizedInputTitle,
-            flatColor: AppColors.lightRed,
-            flatBorderColor: AppColors.lightRed,
-            flatTextColor: AppColors.white,
+          child: ButtonWidget(
+            text: l10n.serviceNotRealizedInputTitle,
+            variant: ButtonVariant.error,
             onPressed: () {
               viewModel.didTapChangeStatus(ServicoStatus.NAO_PRESTADO);
             },
           ),
         ),
-        const SizedBox(width: 20),
+        SizedBox(width: Tokens.spacing.s8),
         Expanded(
-          child: RoundedButton(
-            label: l10n.serviceRealizedInputTitle,
+          child: ButtonWidget(
+            text: l10n.serviceRealizedInputTitle,
             onPressed: () {
               viewModel.didTapChangeStatus(ServicoStatus.NAO_FATURADO);
             },

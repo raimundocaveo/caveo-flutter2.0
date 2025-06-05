@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../design-system/ui/button.dart';
 import '../../../shared/components/detail_row.dart';
-import '../../../shared/components/gradient_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
@@ -160,15 +159,9 @@ class ProfileAccountView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isEditMode) {
-      return GradientButton(
-        endColor: AppColors.green,
-        startColor: AppColors.green,
+      return ButtonWidget(
         onPressed: viewModel.updateAllData,
-        borderRadius: BorderRadius.circular(32),
-        child: Text(
-          l10n.saveChanges,
-          style: AppFonts.golosTextMedium(16, AppColors.white),
-        ),
+        text: l10n.saveChanges,
       );
     }
     return ButtonWidget(

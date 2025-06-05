@@ -62,7 +62,6 @@ class ButtonWidget extends StatelessWidget {
                 textColor: Tokens.colors.brand.s700,
                 borderSide: BorderSide(
                   color: Tokens.colors.brand.s700,
-                  width: 2,
                 ),
               );
 

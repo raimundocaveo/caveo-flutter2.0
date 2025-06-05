@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../design-system/tokens.dart';
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/custom_sliding_segemented_control.dart'
     show CustomSegmentedControl;
@@ -10,8 +10,6 @@ import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
 import '../models/taxes.dart';
 import '../tax_simulator/FAQ/faq_view.dart';
 import 'screens/automatic_payment_intro_view.dart';
@@ -56,6 +54,7 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
   bool get isAutomaticPaymentOn;
   bool get isTogglingAutomaticPayment;
   bool get shouldRedirectOnToggle;
+  bool get isPaymentButtonVisible;
   Future<bool> toggleAutomaticPayment(bool value);
 
   LoadingNotifier get loadingNotifier;
@@ -76,6 +75,8 @@ class ListTaxesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isOn = viewModel.isAutomaticPaymentOn;
+
     return ChangeNotifierProvider<ListTaxesViewModelProtocol>.value(
       value: viewModel,
       child: DefaultNewScaffold(
@@ -100,28 +101,23 @@ class ListTaxesView extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              RichText(
-                                text: TextSpan(
-                                  text: 'Total em aberto',
-                                  style: Tokens.typography.paragraph02Bold
-                                      .copyWith(
-                                    color: Tokens.colors.neutralDark.s500,
-                                  ),
+                              Text(
+                                'Total em aberto',
+                                style: Tokens.typography.heading02Bold.copyWith(
+                                  color: Tokens.colors.neutralDark.s500,
                                 ),
                               ),
-                              RichText(
-                                text: TextSpan(
-                                  text: viewModel.totalTaxesPending,
-                                  style: Tokens.typography.paragraph02Bold
-                                      .copyWith(
-                                    color: Tokens.colors.neutralDark.s500,
-                                    fontSize: 32,
-                                  ),
+                              SizedBox(height: Tokens.spacing.s8),
+                              Text(
+                                viewModel.totalTaxesPending,
+                                style: Tokens.typography.heading01Bold.copyWith(
+                                  color: Tokens.colors.neutralDark.s500,
+                                  fontSize: 32,
                                 ),
                               ),
-                              SizedBox(height: Tokens.spacing.s4),
+                              SizedBox(height: Tokens.spacing.s8),
                               _renderValueInfoText(),
-                              const SizedBox(height: 4),
+                              SizedBox(height: Tokens.spacing.s8),
                               _renderBalanceInfo().visibility(
                                   viewModel.userHasActiveBankingAccount),
                               const SizedBox(height: 4),
@@ -129,14 +125,10 @@ class ListTaxesView extends StatelessWidget {
                                   viewModel.userHasActiveBankingAccount),
                               const SizedBox(height: 4),
                               _renderTotalPaidText(),
-                              SizedBox(height: Tokens.spacing.s8),
-                              _renderPaymentAction().visibility(
-                                  viewModel.userHasActiveBankingAccount),
                               SizedBox(height: Tokens.spacing.s16),
                               Text(
                                 'Tributos',
-                                style:
-                                    Tokens.typography.paragraph02Bold.copyWith(
+                                style: Tokens.typography.heading02Bold.copyWith(
                                   color: Tokens.colors.neutralDark.s700,
                                 ),
                               ),
@@ -159,7 +151,27 @@ class ListTaxesView extends StatelessWidget {
             },
           ),
         ),
-        floatingActionButton: faqButton(context),
+        bottomSheet: Container(
+          decoration: BoxDecoration(
+            color: Tokens.colors.neutralLight.s50,
+          ),
+          padding: EdgeInsets.fromLTRB(Tokens.spacing.s20, Tokens.spacing.s16,
+              Tokens.spacing.s20, Tokens.spacing.s24),
+          height: 160,
+          width: double.infinity,
+          child: Column(
+            children: [
+              ButtonWidget(
+                onPressed: viewModel.payPendingTaxes,
+                text: isOn ? 'Adiantar pagamentos' : 'Pagar tributos',
+                isLoading: viewModel.isPayingTaxes,
+                isDisabled: viewModel.isPayingTaxes,
+              ).visibility(viewModel.isPaymentButtonVisible),
+              SizedBox(height: Tokens.spacing.s8),
+              faqButton(context),
+            ],
+          ),
+        ),
         onTap: () {
           Navigator.pop(context);
         },
@@ -168,12 +180,8 @@ class ListTaxesView extends StatelessWidget {
   }
 
   Widget faqButton(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(Tokens.spacing.s16),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-      ),
+    return Padding(
+      padding: EdgeInsets.all(Tokens.spacing.s8),
       child: TextButton(
         style: TextButton.styleFrom(
           padding: EdgeInsets.zero,
@@ -212,13 +220,10 @@ class ListTaxesView extends StatelessWidget {
     if (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid) {
       return const SizedBox();
     }
-    return RichText(
-      text: TextSpan(
-        text: '* Este valor não inclui juros e taxas dos tributos vencidos',
-        style: Tokens.typography.paragraph02Regular.copyWith(
-          color: Tokens.colors.neutralDark.s400,
-          fontSize: 12,
-        ),
+    return Text(
+      '*Este valor não inclui juros e taxas dos tributos vencidos',
+      style: Tokens.typography.paragraph02Regular.copyWith(
+        color: Tokens.colors.neutralDark.s400,
       ),
     );
   }
@@ -239,40 +244,11 @@ class ListTaxesView extends StatelessWidget {
     return const SizedBox();
   }
 
-  Widget _renderPaymentAction() {
-    if ((viewModel.totalTaxesPaidAndPending == 0.toDouble().toMoney()) ||
-        (viewModel.totalTaxesPaidAndPending == viewModel.totalTaxesPaid)) {
-      return const SizedBox();
-    }
-
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: IntrinsicWidth(
-        child: RoundedButton(
-          onPressed: viewModel.payPendingTaxes,
-          label: 'Pagar',
-          loading: viewModel.isPayingTaxes,
-          disabled: viewModel.isPayingTaxes,
-        ),
-      ),
-    );
-  }
-
   Widget _renderBalanceInfo() {
-    return RichText(
-      text: TextSpan(
-        text: 'Saldo disponível de ',
-        style: Tokens.typography.paragraph02Regular.copyWith(
-          color: Tokens.colors.neutralDark.s500,
-        ),
-        children: [
-          TextSpan(
-            text: viewModel.totalBalance,
-            style: Tokens.typography.paragraph02Regular.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
-          ),
-        ],
+    return Text(
+      'Saldo em conta: ${viewModel.totalBalance}',
+      style: Tokens.typography.paragraph01Medium.copyWith(
+        color: Tokens.colors.neutralDark.s500,
       ),
     );
   }
@@ -311,17 +287,10 @@ class SegmentedControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: CustomSegmentedControl<TaxesListEnum>(
-        groupValue: viewModel.selectedSegment,
-        children: _buildSegmentChildren(),
-        onValueChanged: _onValueChanged,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      ),
+    return CustomSegmentedControl<TaxesListEnum>(
+      groupValue: viewModel.selectedSegment,
+      children: _buildSegmentChildren(),
+      onValueChanged: _onValueChanged,
     );
   }
 
@@ -329,17 +298,12 @@ class SegmentedControls extends StatelessWidget {
     return TaxesListEnum.values.asMap().map(
           (index, type) => MapEntry(
             type,
-            Padding(
-              padding: EdgeInsets.symmetric(
-                  vertical: 0, horizontal: Tokens.spacing.s8),
-              child: Text(type.label,
-                  style: Tokens.typography.paragraph02Regular.copyWith(
-                    height: 1,
-                    color: viewModel.selectedSegment == type
-                        ? Tokens.colors.brand.s700
-                        : Tokens.colors.neutral.s500,
-                  )),
-            ),
+            Text(type.label,
+                style: Tokens.typography.paragraph01Medium.copyWith(
+                  color: viewModel.selectedSegment == type
+                      ? Tokens.colors.brand.s700
+                      : Tokens.colors.neutral.s500,
+                )),
           ),
         );
   }
@@ -474,7 +438,8 @@ class DeactivateAutomaticPaymentModal {
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ElevatedButton(
+                  ButtonWidget(
+                      text: 'Desativar',
                       onPressed: () => {
                             Navigator.of(context).push(
                               MaterialPageRoute(
@@ -482,31 +447,13 @@ class DeactivateAutomaticPaymentModal {
                                     DeactivateAutomaticPaymentPage(vm: vm),
                               ),
                             )
-                          },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Tokens.colors.brand.s700,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size.fromHeight(48),
-                      ),
-                      child: const Text('Desativar')),
+                          }),
                   SizedBox(height: Tokens.spacing.s12),
-                  ElevatedButton(
-                      onPressed: () => Navigator.pop(context),
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(100),
-                          side: BorderSide(
-                            color: Tokens.colors.brand.s700,
-                          ),
-                        ),
-                      ),
-                      child: Text(
-                        'Manter débito automático',
-                        style: Tokens.typography.paragraph01Regular.copyWith(
-                          color: Tokens.colors.brand.s700,
-                        ),
-                      )),
+                  ButtonWidget(
+                    text: 'Manter débito automático',
+                    onPressed: () => Navigator.pop(context),
+                    isFill: false,
+                  )
                 ],
               ),
             ],

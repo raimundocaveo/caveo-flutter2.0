@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../design-system/tokens.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
@@ -64,7 +65,7 @@ class CardButton extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: AppFonts.golosTextMedium(
           12,
-          subtitleColor ?? AppColors.lightGrey01,
+          subtitleColor ?? Tokens.colors.brand.s700,
         ),
       );
     }
