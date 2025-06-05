@@ -129,3 +129,13 @@ flutter:
           weight: 600
         - asset: assets/fonts/golos_text_bold.ttf
           weight: 700
+    - family: BasierSquare
+      fonts:
+        - asset: assets/fonts/basier_square_regular.otf
+          weight: 400
+        - asset: assets/fonts/basier_square_medium.otf
+          weight: 500
+        - asset: assets/fonts/basier_square-semi_bold.otf
+          weight: 600
+        - asset: assets/fonts/basier_square_bold.otf
+          weight: 700
