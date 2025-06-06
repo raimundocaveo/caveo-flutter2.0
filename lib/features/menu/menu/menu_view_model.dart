@@ -45,11 +45,12 @@ class MenuViewModel extends MenuProtocol {
   bool get hasNotCompany => _profile.enterprises?.isEmpty ?? false;
 
   @override
-  bool get isCompanyOpening => _profile.businessProfile == BusinessProfile.companyOpening;
+  bool get isCompanyOpening =>
+      _profile.businessProfile == BusinessProfile.companyOpening;
 
   @override
   bool get dontHaveDocumentsCollected {
-    return kDebugMode || !(_profile.documentsCollected ?? false);
+    return _profile.cadastralStatus != 6;
   }
 
   bool _userHasActiveBankingAccount = false;
@@ -146,7 +147,8 @@ class MenuViewModel extends MenuProtocol {
 
   //Private Methods
   Empresa? get _company {
-    if (_profile.enterprises?.isNotEmpty ?? false) return _profile.enterprises?.first;
+    if (_profile.enterprises?.isNotEmpty ?? false)
+      return _profile.enterprises?.first;
   }
 
   void _setIsLoading({required bool isLoading}) {
@@ -157,15 +159,18 @@ class MenuViewModel extends MenuProtocol {
   @override
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
-      _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
+      final accountStatusResponse =
+          await getBankAccountStatusUseCase.getBankAccountStatus();
+      _userHasActiveBankingAccount =
+          accountStatusResponse == BankAccountStatusEnum.active;
       notifyListeners();
     } on DioException catch (e, stackTrace) {
       final responseData = e.response?.data;
 
       String? errorMessage;
-      
-      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
+
+      if (responseData is Map<String, dynamic> &&
+          responseData.containsKey('message')) {
         errorMessage = responseData['message'];
       } else {
         errorMessage = 'Unknown error occurred';
