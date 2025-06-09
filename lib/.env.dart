@@ -28,9 +28,9 @@ const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://api.dev.caveo.com.br/painel-a
 
 const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
 
-const BASE_API_ACCOUNTING_STAGING = 'https://api.caveo.com.br/caveo-accounting';
+const BASE_API_ACCOUNTING_STAGING = 'http://localhost:3000/';
 
-const BASE_API_ACCOUNTING_PRODUCTION = 'https://api.caveo.com.br/caveo-accounting';
+const BASE_API_ACCOUNTING_PRODUCTION = 'http://localhost:3000/';
 
 const API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_STAGING = '23feb744-9cfb-4901-99d6-08d7caf88ec2';
 

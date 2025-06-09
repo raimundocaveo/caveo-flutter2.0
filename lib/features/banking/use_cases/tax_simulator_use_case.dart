@@ -37,7 +37,7 @@ class TaxSimulateResponse {
 }
 
 abstract class TaxSimulatorUseCaseProtocol {
-  Future<TaxSimulateResponse> execute({required double value});
+  Future<TaxSimulateResponse> execute({required double value, required String documentNumber});
 }
 
 class TaxSimulatorUseCase extends TaxSimulatorUseCaseProtocol {
@@ -46,11 +46,12 @@ class TaxSimulatorUseCase extends TaxSimulatorUseCaseProtocol {
   TaxSimulatorUseCase({required this.routes});
 
   @override
-  Future<TaxSimulateResponse> execute({required double value}) async {
+  Future<TaxSimulateResponse> execute({required double value, required String documentNumber}) async {
     final completer = Completer<Map<String, dynamic>>();
 
     await routes.simulateTax(
       value: value,
+      documentNumber: documentNumber,
       success: (result) {
         if (result is Map<String, dynamic>) {
           completer.complete(result);

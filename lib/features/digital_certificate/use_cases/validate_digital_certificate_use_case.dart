@@ -15,6 +15,9 @@ class ValidateDigitalCertificateUseCase extends ValidateDigitalCertificateUseCas
 
   @override
   DigitalCertificateStatus getDigitalCertificateStatus(String? deadline) {
+    debugPrint('DEADLINE: ${deadline}');
+    debugPrint('DEADLINE: ${deadline.isNullOrEmpty()}');
+    debugPrint(deadline.isNullOrEmpty());
     if (deadline.isNullOrEmpty()) return DigitalCertificateStatus.notFound;
 
     final deadlineDate = DateTime.parse(deadline!);
