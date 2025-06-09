@@ -35,6 +35,7 @@ import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
 import '../../taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../taxes/overdue_taxes/overdue_taxes_view_controller.dart';
+import 'domain/home_alerts.dart';
 import 'home_view.dart';
 
 abstract class HomeProtocol extends HomeViewModelProtocol {

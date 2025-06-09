@@ -4,6 +4,7 @@ import '../../../shared/models/myself_model.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
+import 'domain/home_alerts.dart';
 import 'home_header_widget.dart';
 import 'home_main_content.dart';
 
@@ -35,6 +36,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   String issuedInvoicesLabel();
   String get nextTaxDueDate;
   String pendingTaxesLabel();
+  ListHomeAlerts get sortedHomeAlerts;
 
   void didTapMenu();
   void refreshHome();

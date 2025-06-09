@@ -1,86 +1,93 @@
+import 'package:caveo/features/banking/models/taxes.dart';
+import 'package:caveo/features/home/home/domain/pending_taxes_alert.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-enum AlertType { pending, paid, overdue, regular }
-
-AlertType _renderAlert({
-  required double pending,
-  required double paid,
-  required double overdue,
-}) {
-  if (overdue > 0) return AlertType.overdue;
-
-  if (pending > 0) return AlertType.pending;
-
-  if (paid > 0) return AlertType.paid;
-
-  return AlertType.regular;
-}
-
-bool _proximoVencimento({
-  required AlertType alert,
-  required DateTime vencimento,
-  required DateTime currentDate,
-}) {
-  if (alert != AlertType.pending) return false;
-
-  final difference = vencimento.difference(currentDate).inDays;
-  return difference <= 5;
-}
 
 void main() {
   final taxesDateLimit =
       DateTime(DateTime.now().year, DateTime.now().month, 20);
 
-  test(
-      'QUANDO TENHO PENDING E não TEM PAGO E não TEM VENCIDO, DEVE EXIBIR ALERTA DE TRIBUTOS Pendentes',
-      () {
-    final alert = _renderAlert(
-      pending: 100.0,
-      paid: 0.0,
-      overdue: 0.0,
+  BankingTaxes createPendingTax() {
+    return BankingTaxes(
+      id: 2,
+      category: 'IR',
+      deadline: taxesDateLimit,
+      status: BankingTaxStatus.pending,
+      value: 200.0,
+      year: DateTime.now().year.toString(),
+      month: DateTime.april,
     );
-    expect(alert, AlertType.pending);
+  }
+
+  BankingTaxes createPaidTax() {
+    return BankingTaxes(
+      id: 3,
+      category: 'FGTS',
+      deadline: taxesDateLimit,
+      status: BankingTaxStatus.paid,
+      value: 300.0,
+      year: DateTime.now().year.toString(),
+      month: DateTime.april,
+    );
+  }
+
+  BankingTaxes createOverdueTax() {
+    return BankingTaxes(
+      id: 4,
+      category: 'ISS',
+      deadline: taxesDateLimit,
+      status: BankingTaxStatus.expired,
+      value: 400.0,
+      year: DateTime.now().year.toString(),
+      month: DateTime.april,
+    );
+  }
+
+  test(
+      'quando tenho pending e não tem pago e não tem vencido, deve exibir alerta de tributos pendentes',
+      () {
+    final taxes = PendingTaxesAlert();
+
+    final alert = taxes.execute(results: [createPendingTax()]);
+    expect(alert, PendingAlertType.pending);
   });
 
   test('Quando tem vencido deve exibir alerta de tributos vencidos', () {
-    final alert = _renderAlert(
-      pending: 0.0,
-      paid: 0.0,
-      overdue: 100.0,
+    final alert = PendingTaxesAlert().execute(
+      results: [createOverdueTax()],
     );
-    expect(alert, AlertType.overdue);
+    expect(alert, PendingAlertType.overdue);
   });
 
   test('Quando tem vencido, pago e pendente, a prioridade é vencido', () {
-    final alert = _renderAlert(
-      pending: 100.0,
-      paid: 100.0,
-      overdue: 100.0,
+    final alert = PendingTaxesAlert().execute(
+      results: [
+        createOverdueTax(),
+        createPaidTax(),
+        createPendingTax(),
+      ],
     );
-    expect(alert, AlertType.overdue);
+    expect(alert, PendingAlertType.overdue);
   });
 
   test(
       'Quando todos estao pagos, não tem pendente e não tem vencido, não deve exibir alerta "Tributos quitados"',
       () {
-    final alert = _renderAlert(
-      pending: 00.0,
-      paid: 100.0,
-      overdue: 00.0,
+    final alert = PendingTaxesAlert().execute(
+      results: [createPaidTax()],
     );
-    expect(alert, AlertType.paid);
+    expect(alert, PendingAlertType.paid);
   });
 
   test(
       'Quando tem pendente e 5 dias para o vencimento, deve exibir alerta de tributos pendentes',
       () {
-    final alert = _renderAlert(
-      pending: 100.0,
-      paid: 0.0,
-      overdue: 0.0,
+    final pendingTax = PendingTaxesAlert();
+
+    final alert = pendingTax.execute(
+      results: [createPendingTax()],
     );
 
-    final checkProximoVencimento = _proximoVencimento(
+    final checkProximoVencimento = pendingTax.proximoVencimento(
       alert: alert,
       vencimento: taxesDateLimit,
       currentDate: DateTime(DateTime.now().year, DateTime.now().month, 10),
@@ -92,15 +99,15 @@ void main() {
   test(
       "Quando tem pendente, porem sao mais de 5 dias para o vencimento, deve exibir o alerta 'Tributos disponiveis' ",
       () {
-    final alert = _renderAlert(
-      pending: 100.0,
-      paid: 0.0,
-      overdue: 0.0,
+    final pendingTax = PendingTaxesAlert();
+
+    final alert = pendingTax.execute(
+      results: [createPendingTax()],
     );
 
     final overdueDate = DateTime(DateTime.now().year, DateTime.now().month, 18);
 
-    final checkProximoVencimento = _proximoVencimento(
+    final checkProximoVencimento = pendingTax.proximoVencimento(
       alert: alert,
       vencimento: taxesDateLimit,
       currentDate: overdueDate,

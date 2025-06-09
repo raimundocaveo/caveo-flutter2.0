@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/alert/alert.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../banking/banking_factory.dart';
-import '../../banking/list_taxes/list_taxes_view.dart';
 import '../../invoice/invoice_factory.dart';
-import '../../taxes/taxes_factory.dart';
 import 'home_view.dart';
 import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
@@ -49,6 +48,12 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                 )
               ],
             ),
+          ),
+          Container(
+            margin: EdgeInsets.only(
+              top: Tokens.spacing.s16,
+            ),
+            child: _renderAlert(),
           ),
           SizedBox(height: Tokens.spacing.s32),
           Padding(
@@ -101,6 +106,27 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
               )),
           SizedBox(height: Tokens.spacing.s28),
         ],
+      ),
+    );
+  }
+
+  SingleChildRenderObjectWidget _renderAlert() {
+    if (widget.viewModel.sortedHomeAlerts.alerts.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+      child: Alert(
+        onTap: widget.viewModel.sortedHomeAlerts.alerts.first.onTap,
+        type: widget.viewModel.sortedHomeAlerts.alerts.first.alertType,
+        body: Text(
+          widget.viewModel.sortedHomeAlerts.alerts.first.message,
+          style: Tokens.typography.paragraph01Regular.copyWith(
+            color: Tokens.colors.neutral.s50,
+          ),
+        ),
+        isDarkMode: true,
       ),
     );
   }
