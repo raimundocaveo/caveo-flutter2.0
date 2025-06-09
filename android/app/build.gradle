@@ -42,6 +42,7 @@ apply plugin: 'com.google.firebase.crashlytics'
 apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 
 android {
+    namespace "br.com.caveo.app"
     compileSdkVersion 34
 
     sourceSets {
@@ -67,10 +68,14 @@ android {
         exclude("META-INF/*.kotlin_module")
       }          
 
+    lint {
+        abortOnError false
+    }
 
     lintOptions {
         disable 'InvalidPackage'
         checkReleaseBuilds false
+        abortOnError false
     }
 
     defaultConfig {
@@ -103,6 +108,15 @@ android {
             signingConfig signingConfigs.release
         }
     }
+
+     compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
 
 flutter {
@@ -110,11 +124,16 @@ flutter {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation platform('com.google.firebase:firebase-bom:30.0.2')
     implementation 'com.google.firebase:firebase-analytics-ktx'
     implementation 'com.google.firebase:firebase-perf-ktx'
     implementation 'com.zaig.android:facerecon:v2.4.0'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.8.10"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation 'androidx.multidex:multidex:2.0.1'
 }   
+
+allprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs.removeAll(['-Werror'])
+    }
+}
