@@ -6,13 +6,17 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../profile/uses_cases/profile_use_case.dart';
 import '../../models/transactions_limits.dart';
 import '../../use_cases/get_bank_account_status_use_case.dart';
 import '../../use_cases/get_bank_account_use_case.dart';
+import '../../use_cases/get_monthly_billing_use_case.dart';
 import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/get_transactions_limits_use_case.dart';
 import '../../use_cases/get_user_profile_use_case.dart';
+import '../../use_cases/tax_simulator_use_case.dart';
 import 'transfer_request_amount_view_controller.dart';
 
 class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
@@ -20,10 +24,16 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
   final GetBankAccountUseCase getBankDetailsUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final GetMonthlyBillingUseCase getMonthlyBillingUseCase;
+  final TaxSimulatorUseCase taxSimulatorUseCase;
+  final ProfileUseCase profileUseCase;
 
   TransferRequestAmountViewModel({
     required this.getBankDetailsUseCase,
     required this.getBankAccountStatusUseCase,
+    required this.getMonthlyBillingUseCase,
+    required this.taxSimulatorUseCase,
+    required this.profileUseCase,
   });
 
   bool _isLoading = false;
@@ -31,6 +41,9 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   String _inputValue = 'R\$ 0,00';
   bool _isButtonDisabled = true;
   num _balance = 0;
+  double? _totalBilling;
+  String? _billingError;
+  TaxSimulateResponse? _taxSimulationResult;
 
   @override
   final TextEditingController textController = TextEditingController();
@@ -49,6 +62,20 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
   @override
   String get balance => _balance.toDouble().toMoney();
+
+  double? get totalBilling => _totalBilling;
+
+  String? get billingError => _billingError;
+
+  @override
+  TaxSimulateResponse? get taxSimulationResult => _taxSimulationResult;
+
+  @override
+  String get availableBalanceAfterTaxes {
+    final totalTaxes = _taxSimulationResult?.totalTaxes ?? 0;
+    final available = _balance - totalTaxes;
+    return available.toDouble().toMoney();
+  }
 
   @override
   void setLoadingState(bool isLoading) {
@@ -161,6 +188,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     setLoadingState(true);
 
     await fetchBankDetails();
+    await fetchBillingAndSimulateTaxes();
 
     setLoadingState(false);
   }
@@ -197,6 +225,50 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
         selfNightlyAmountPercentage: 0,
         selfNightlyAmountUsed: 0,
       );
+    }
+  }
+  
+  Future<void> fetchBillingAndSimulateTaxes() async {
+    setLoadingState(true);
+    _billingError = null;
+    notifyListeners();
+
+    final profile =
+        await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+
+    final enterpriseId = profile.enterprises?[0].id;
+
+    if (enterpriseId == null) {
+      _billingError = 'ID da empresa não encontrado';
+      notifyListeners();
+      return;
+    }
+
+    try {
+      final now = DateTime.now();
+      final previousMonthDate =
+          DateTime(now.year, now.month).subtract(const Duration(days: 1));
+      final formattedPreviousMonthDate = previousMonthDate.yyyyMMdd();
+
+      _totalBilling = await getMonthlyBillingUseCase.execute(
+        enterpriseId: enterpriseId,
+        date: formattedPreviousMonthDate,
+      );
+
+      if (_totalBilling == null) {
+        throw Exception('Faturamento mensal não disponível');
+      }
+
+      _taxSimulationResult =
+          await taxSimulatorUseCase.execute(value: _totalBilling!);
+
+      notifyListeners();
+    } on Exception catch (e, stackTrace) {
+      _billingError = 'Erro ao buscar faturamento ou simular impostos';
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      showErrorMessage?.call(_billingError ?? 'Erro desconhecido');
+    } finally {
+      setLoadingState(false);
     }
   }
 }

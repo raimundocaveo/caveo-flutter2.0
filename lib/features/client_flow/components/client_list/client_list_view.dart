@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../../../models/client.dart';
 import '../../../../shared/components/cliente_button.dart';
 import '../../../../support/placeholders/empty_placeholder.dart';
@@ -33,7 +34,7 @@ class ClientListView<ViewModel extends ClientListViewModelProtocol> extends Stat
       delegate: SliverChildBuilderDelegate(
         (_, index) {
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
+            padding: EdgeInsets.symmetric(vertical: Tokens.spacing.s12),
             child: ClienteButton(
               nome: viewModel.clientName(index),
               descricao: viewModel.formattedDocument(index),

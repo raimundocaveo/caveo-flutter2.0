@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -67,12 +67,9 @@ class ServiceListingView extends StatelessWidget {
                   const SizedBox(height: 20),
                   _serviceItemListWidget(l10n),
                   SafeArea(
-                    child: RoundedButton(
-                      flat: true,
-                      flatColor: AppColors.green,
-                      flatBorderColor: AppColors.green,
+                    child: ButtonWidget(
                       onPressed: viewModel.didTapNextStep,
-                      label: l10n.serviceListingContinueInputTitle,
+                      text: l10n.serviceListingContinueInputTitle,
                     ),
                   ),
                   const SizedBox(height: 20),

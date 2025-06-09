@@ -28,7 +28,7 @@ class _HomeUserProfileState extends State<HomeUserProfile> {
         InkWell(
           onTap: widget.onTap,
           child: CircleAvatar(
-            radius: Tokens.borderRadius.r16,
+            radius: Tokens.spacing.s20,
             backgroundImage: renderProfileImage(),
           ),
         ),

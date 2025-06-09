@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/ui/button.dart';
 import '../../../shared/components/detail_row.dart';
-import '../../../shared/components/gradient_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
@@ -79,7 +79,8 @@ class ProfileAccountView extends StatelessWidget {
                       Text(
                         l10n.personalDataLabel,
                         textAlign: TextAlign.center,
-                        style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey04),
+                        style: AppFonts.golosTextSemiBold(
+                            20, AppColors.darkGrey04),
                       ).placeholder(isLoading: viewModel.isLoading),
                       const SizedBox(height: 12),
                       DetailRow(
@@ -118,7 +119,8 @@ class ProfileAccountView extends StatelessWidget {
                       Text(
                         l10n.legalDataLabel,
                         textAlign: TextAlign.center,
-                        style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey04),
+                        style: AppFonts.golosTextSemiBold(
+                            20, AppColors.darkGrey04),
                       ).placeholder(isLoading: viewModel.isLoading),
                       const SizedBox(height: 28),
                       DetailRow(
@@ -157,29 +159,15 @@ class ProfileAccountView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     if (viewModel.isEditMode) {
-      return GradientButton(
-        endColor: AppColors.green,
-        startColor: AppColors.green,
+      return ButtonWidget(
         onPressed: viewModel.updateAllData,
-        borderRadius: BorderRadius.circular(32),
-        child: Text(
-          l10n.saveChanges,
-          style: AppFonts.golosTextMedium(16, AppColors.white),
-        ),
+        text: l10n.saveChanges,
       );
     }
-    return GradientButton(
-      flat: true,
-      endColor: AppColors.white,
-      flatColor: AppColors.white,
-      startColor: AppColors.white,
-      flatBorderColor: Colors.green,
+    return ButtonWidget(
       onPressed: viewModel.didTapSwitchEditMode,
-      borderRadius: BorderRadius.circular(32),
-      child: Text(
-        l10n.myAccountEditInformationsInputTitle,
-        style: AppFonts.golosTextMedium(14, AppColors.green),
-      ),
+      isFill: false,
+      text: l10n.myAccountEditInformationsInputTitle,
     );
   }
 
@@ -232,7 +220,8 @@ class ProfileAccountView extends StatelessWidget {
                       icon: const Icon(Icons.keyboard_arrow_down),
                       decoration: InputDecoration(
                         labelText: l10n.myAccountFederativeUnitInputLabel,
-                        labelStyle: AppFonts.golosTextRegular(14, AppColors.grey),
+                        labelStyle:
+                            AppFonts.golosTextRegular(14, AppColors.grey),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(32),
                         ),
@@ -244,7 +233,8 @@ class ProfileAccountView extends StatelessWidget {
                           value: states,
                           child: Text(
                             states,
-                            style: AppFonts.golosTextRegular(14, AppColors.grey),
+                            style:
+                                AppFonts.golosTextRegular(14, AppColors.grey),
                           ),
                         );
                       }).toList(),

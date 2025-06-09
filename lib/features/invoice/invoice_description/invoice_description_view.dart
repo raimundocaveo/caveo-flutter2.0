@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/components/default_text_area.dart';
@@ -75,13 +75,10 @@ class InvoiceDescriptionView extends StatelessWidget {
                 const SizedBox(height: 8),
                 const Spacer(),
                 SafeArea(
-                  child: RoundedButton(
-                    flat: true,
-                    disabled: viewModel.isDisabledButton,
-                    flatColor: AppColors.green,
-                    flatBorderColor: AppColors.green,
+                  child: ButtonWidget(
+                    isDisabled: viewModel.isDisabledButton,
                     onPressed: viewModel.didTapNextStep,
-                    label: l10n.invoiceDescriptionContinueInputTitle,
+                    text: l10n.invoiceDescriptionContinueInputTitle,
                   ),
                 ),
                 const SizedBox(height: 20),

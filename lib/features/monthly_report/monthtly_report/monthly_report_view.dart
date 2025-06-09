@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/list_view_item.dart';
 import '../../../support/components/month_selector.dart';
@@ -45,31 +46,29 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      toolbarHeight: 120,
       title: l10n.monthlyReportTitle,
-      appBarButton: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return SizedBox(
-            height: 28,
-            child: MonthSelector(
-              monthName: viewModel.month,
-              onTap: viewModel.didTapSelectMonth,
-            ).placeholder(isLoading: viewModel.isLoading),
-          );
-        },
-      ),
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
           return ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(
+                horizontal: Tokens.spacing.s20, vertical: Tokens.spacing.s8),
             children: [
-              const SizedBox(height: 20),
+              Align(
+                child: MonthSelector(
+                  labelColor: Tokens.colors.neutralDark.s500,
+                  outlineColor: Tokens.colors.neutralDark.s500,
+                  monthName: viewModel.month,
+                  onTap: viewModel.didTapSelectMonth,
+                ).placeholder(isLoading: viewModel.isLoading),
+              ),
+              SizedBox(height: Tokens.spacing.s24),
               Center(
                 child: Text(
                   l10n.monthlyReportTotalLabel,
-                  style: AppFonts.golosTextMedium(12, AppColors.lightGrey02),
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
                 ),
               ).placeholder(isLoading: viewModel.isLoading),
               const SizedBox(height: 4),

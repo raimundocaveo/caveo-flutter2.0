@@ -17,12 +17,11 @@ class HomeMainContent extends StatefulWidget {
 class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
-    final pixLabel = widget.vm.hasPixKey ? 'Cadastrar Pix' : 'Fazer PIX';
+    final pixLabel = widget.vm.hasPixKey ? 'Fazer Pix' : 'Cadastrar Pix';
+    final statementLabel =
+        widget.vm.userHasBankingAccount ? 'Ver extrato' : 'Abrir conta PJ';
 
     return Container(
-      padding: EdgeInsets.all(
-        Tokens.spacing.s16,
-      ),
       decoration: BoxDecoration(
         color: Tokens.colors.neutral.s50,
       ),
@@ -33,7 +32,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
             title: 'Para o seu dia a dia',
             actions: [
               HomeActionData(
-                label: 'Emitir Nota fiscal',
+                label: 'Emitir nota fiscal',
                 iconAssetPath: Constants.invoiceIcon,
                 onPressed: widget.vm.didTapInvoices,
               ),
@@ -44,7 +43,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 isVisible: widget.vm.userHasBankingAccount,
               ),
               HomeActionData(
-                label: 'Pagar Tributos',
+                label: 'Pagar tributos',
                 iconAssetPath: Constants.payTaxesIcon,
                 onPressed: widget.vm.didTapTaxes,
               ),
@@ -54,6 +53,10 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: widget.vm.didTapServices,
               ),
             ],
+          ),
+          Divider(
+            color: Tokens.colors.neutral.s200,
+            thickness: 1,
           ),
           HomeActionSection(
             title: 'Ferramentas de apoio',
@@ -79,13 +82,13 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: widget.vm.didTapMonthlyReport,
               ),
               HomeActionData(
-                label: 'Ver Extrato',
+                label: statementLabel,
                 iconAssetPath: Constants.statementsIcon,
                 onPressed: widget.vm.didTapStatements,
                 isVisible: widget.vm.userHasBankingAccount,
               ),
             ],
-          ),
+          )
         ],
       ),
     );

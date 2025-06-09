@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../design-system/tokens.dart';
 import '../../shared/components/detail_row.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
@@ -76,7 +77,7 @@ class RegisterCompanyView extends StatelessWidget {
                     minHeight: 2,
                     backgroundColor: AppColors.whiteGrey12,
                     value: viewModel.progress,
-                    color: AppColors.green,
+                    color: Tokens.colors.brand.s700,
                   ),
                   Expanded(
                     child: PageView(
@@ -165,8 +166,8 @@ class RegisterCompanyView extends StatelessWidget {
                   OutlinedButton(
                     onPressed: viewModel.didTapNextQuestion,
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.green,
-                      side: const BorderSide(color: AppColors.green),
+                      backgroundColor: Tokens.colors.brand.s700,
+                      side: BorderSide(color: Tokens.colors.brand.s700),
                     ),
                     child: _buildTextInfoWidget(),
                   ),
