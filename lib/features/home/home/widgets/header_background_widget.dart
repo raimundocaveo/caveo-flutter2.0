@@ -2,6 +2,26 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../menu/menu/menu_view.dart';
+
+class BulbTopClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final path = Path();
+    path.moveTo(0, size.height * 0.6); // ponto inicial esquerda, 60% da altura
+    path.quadraticBezierTo(
+      size.width / 2, 0, // controle no centro superior
+      size.width, size.height * 0.6, // ponto final direita, 60% da altura
+    );
+    path.lineTo(size.width, size.height); // desce até o canto inferior direito
+    path.lineTo(0, size.height); // linha até canto inferior esquerdo
+    path.close(); // fecha o caminho
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}
 
 class HeaderBackgroundWidget extends StatelessWidget {
   final List<Widget> children;
@@ -15,32 +35,19 @@ class HeaderBackgroundWidget extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: 300),
       width: double.infinity,
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+            center: Alignment.bottomCenter,
+            radius: 1.0,
+            colors: [
+              Tokens.colors.digitalBlue.s500.withOpacity(0.15),
+              const Color(0x00004A59),
+            ],
+            stops: const [0.1, 0.60],
+            transform: const HorizontalStretchTransform(1.5)),
+      ),
       child: Stack(
         children: [
-          Positioned.fill(
-            child: Transform.scale(
-              scaleX: 2.0,
-              child: ClipRect(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 60, sigmaY: 0),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        center: const Alignment(0, -0.8),
-                        radius: 1.2,
-                        colors: [
-                          Tokens.colors.darkBackground.s500,
-                          Tokens.colors.darkBackground.s500,
-                          Tokens.colors.digitalBlue.s500,
-                        ],
-                        stops: const [0.0, 0.6, 1.0],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
           Column(children: children),
         ],
       ),

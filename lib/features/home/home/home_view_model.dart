@@ -202,17 +202,17 @@ class HomeViewModel extends HomeProtocol
       startPollingForAccountStatus(),
       getNotificationsCount(),
       getTaxesUseCase(),
+      loadContent()
     ];
 
     try {
       await Future.wait(futures);
     } on DioException catch (e) {
-      onHomeError?.call();
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ??
           'Erro ao carregar o status da conta';
       debugPrint('Error: $e');
-
+      showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
       await Sentry.captureException(message);
     } finally {
       _changeChartLoading(false);
@@ -221,16 +221,16 @@ class HomeViewModel extends HomeProtocol
 
   @override
   Future<void> loadContent() async {
+    final futures = [
+      verifyIfUserHasBankingAccount(),
+      loadChartData(),
+      startPollingForAccountStatus(),
+      startPollingForChartData(),
+      getNotificationsCount(),
+    ];
+
     try {
-      await verifyIfUserHasBankingAccount();
-
-      await loadChartData();
-
-      await startPollingForAccountStatus();
-
-      await startPollingForChartData();
-
-      await getNotificationsCount();
+      await Future.wait(futures);
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ??
           'Erro ao carregar o status da conta';

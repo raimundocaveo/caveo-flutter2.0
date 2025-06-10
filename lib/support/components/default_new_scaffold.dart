@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../design-system/tokens.dart';
 import '../../shared/components/previous_button.dart';
-import '../extensions/widget_extension.dart';
-import '../styles/app_colors.dart';
-import '../styles/app_fonts.dart';
-import '../styles/application_colors.dart';
-import 'custom_painter/rounded_bottom_path.dart';
 
 class DefaultNewScaffold extends StatelessWidget {
   final Object title;
@@ -21,6 +17,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final VoidCallback? onTap;
   final bool? autoResize;
   final Widget? goBackButton;
+  final Widget? bottomSheet;
 
   const DefaultNewScaffold({
     super.key,
@@ -37,6 +34,7 @@ class DefaultNewScaffold extends StatelessWidget {
     required this.title,
     required this.body,
     this.goBackButton,
+      this.bottomSheet
   });
 
   @override
@@ -47,56 +45,9 @@ class DefaultNewScaffold extends StatelessWidget {
       resizeToAvoidBottomInset: autoResize ?? true,
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
       appBar: AppBar(
-        backgroundColor: AppColors.transparent,
-        toolbarHeight: toolbarHeight ?? 92,
         automaticallyImplyLeading: false,
-        flexibleSpace: ClipPath(
-          clipper: RoundedBottomPath(curve: curveAppBar ?? 20),
-          child: Container(
-            color: ApplicationColors.blueHight,
-            child: Stack(
-              alignment: Alignment.centerRight,
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(height: 32),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          canGoBack ? PreviousButton(onTap: onTap) : goBackButton ?? const SizedBox.square(dimension: 30),
-                          Column(                        
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Container(
-                                constraints: BoxConstraints(
-                                maxWidth: MediaQuery.of(context).size.width * 0.78),
-                                child: title is String ? Text(
-                                  title as String,
-                                  softWrap: true,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppFonts.golosTextMedium(16, AppColors.white),
-                                ) : title as Widget,
-                              ),
-                              const SizedBox(height: 12).visibility(subtitle != null),
-                              _subtitleWidget()
-                            ],
-                           ),
-                          _actionWidget() ?? const SizedBox.square(dimension: 30)
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    appBarButton ?? const SizedBox.shrink()
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
+        flexibleSpace: _buildFlexibleAppBar(context, canGoBack),
+        toolbarHeight: 50,
       ),
       body: body,
       floatingActionButton: Padding(
@@ -105,27 +56,71 @@ class DefaultNewScaffold extends StatelessWidget {
       ),
       floatingActionButtonLocation: floatingActionButtonLocation ??
           FloatingActionButtonLocation.centerFloat,
+      bottomSheet: bottomSheet ?? const SizedBox.shrink(),
     );
   }
 
-  Widget _subtitleWidget() {
-    final subtitleText = subtitle;
-    if (subtitleText == null) return const SizedBox.shrink();
-
-    return Text(
-      subtitleText,
-      style: AppFonts.golosTextMedium(12, AppColors.transparentWhite),
+  Widget _buildFlexibleAppBar(BuildContext context, bool canGoBack) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        _buildAppBarContent(context, canGoBack),
+        appBarButton ?? const SizedBox.shrink(),
+      ],
     );
   }
 
-  Widget? _actionWidget() {
-    final hasAction = actions?.isNotEmpty ?? false;
+  Widget _buildAppBarContent(BuildContext context, bool canGoBack) {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 16),
+            child: canGoBack
+                ? PreviousButton(onTap: onTap)
+                : goBackButton ?? const SizedBox.square(dimension: 30),
+          ),
+        ),
 
-    if (hasAction) {
+        Center(
+          child: _buildTitle(context),
+        ),
+        if (actions != null && actions!.isNotEmpty)
+          Align(
+            alignment: Alignment.centerRight,
+            child: _buildAction(),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildTitle(BuildContext context) {
+    return Container(
+      constraints:
+          BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.78),
+      child: title is String
+          ? Text(
+              title as String,
+              softWrap: true,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Tokens.typography.heading02Medium.copyWith(
+                color: Tokens.colors.darkBackground.s500,
+              ),
+            )
+          : title as Widget,
+    );
+  }
+
+  Widget? _buildAction() {
+    if (actions != null && actions!.isNotEmpty) {
       return Padding(
         padding: const EdgeInsets.all(0),
-        child: actions?.first ?? const SizedBox.shrink(),
+        child: actions!.first,
       );
     }
+    return null;
   }
 }

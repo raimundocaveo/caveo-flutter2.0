@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../../design-system/tokens.dart';
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/ui/alert/alert.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../shared/utils/currency _input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
@@ -111,16 +112,11 @@ class InvoiceAmountView extends StatelessWidget {
                   ),
                   const Spacer(),
                   SafeArea(
-                    child: RoundedButton(
-                      flat: true,
-                      flatColor: AppColors.green,
-                      flatBorderColor: viewModel.isButtonDisabled
-                          ? AppColors.transparent
-                          : AppColors.green,
-                      disabled: viewModel.isButtonDisabled,
+                      child: ButtonWidget(
                       onPressed: viewModel.didTapNextStep,
-                      label: l10n.invoiceAmountContinueInputTitle,
-                    ),
+                    text: l10n.invoiceAmountContinueInputTitle,
+                    isDisabled: viewModel.isButtonDisabled,
+                  )
                   ),
                   const SizedBox(height: 20),
                 ],
@@ -149,29 +145,15 @@ class TaxSimulator extends StatelessWidget {
     final dueDate = DateTime(now.year, now.month, 20);
     final formattedDueDate = DateFormat('dd/MM/yyyy').format(dueDate);
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(Tokens.spacing.s16),
-      decoration: BoxDecoration(
-        color: Colors.transparent,
-        border: Border.all(color: Tokens.colors.success.s500),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
+    return Alert(
+      type: AlertType.success,
+      body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Simulação de tributos',
             style: Tokens.typography.paragraph01Bold.copyWith(
-              foreground: Paint()
-                ..shader = LinearGradient(
-                  colors: [
-                    Tokens.colors.brand.s500,
-                    Tokens.colors.success.s500,
-                  ],
-                ).createShader(
-                  const Rect.fromLTWH(0, 0, 200, 0),
-                ),
+              color: Tokens.colors.neutralDark.s700,
             ),
           ),
           const SizedBox(height: 8),

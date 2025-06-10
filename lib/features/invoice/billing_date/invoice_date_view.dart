@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -77,12 +77,9 @@ class InvoiceDateView<ViewModel extends InvoiceDateViewModelProtocol> extends St
             ),
             const Spacer(),
             SafeArea(
-              child: RoundedButton(
-                flat: true,
-                flatColor: AppColors.green,
-                flatBorderColor: AppColors.green,
+              child: ButtonWidget(
                 onPressed: viewModel.didTapNextStep,
-                label: l10n.invoiceDateContinueInputTitle,
+                text: l10n.invoiceDateContinueInputTitle,
               ),
             ),
             const SizedBox(height: 20),

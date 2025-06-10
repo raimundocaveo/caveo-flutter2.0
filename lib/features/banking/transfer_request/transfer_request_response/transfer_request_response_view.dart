@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 
-import '../../../../shared/components/rounded_button.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/alert/alert.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
 
 abstract class TransferRequestResponseViewModelProtocol with ChangeNotifier {
@@ -26,70 +26,79 @@ class TransferRequestResponseView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: 'Pix',
+      title: 'Transferências',
       body: RefreshIndicator(
         onRefresh: viewModel.reloadData,
         child: LayoutBuilder(builder: (_, constraints) {
           return AnimatedBuilder(
-              animation: viewModel,
-              builder: (_, __) {
-                if (viewModel.isLoading) return const LoadingPlaceholder();
+            animation: viewModel,
+            builder: (_, __) {
+              if (viewModel.isLoading) return const LoadingPlaceholder();
 
-                return Stack(
-                  children: [
-                    ListView(
+              return Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 140),
+                    child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       children: [
-                        const SizedBox(height: 26),
+                        SizedBox(height: Tokens.spacing.s24),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: Text(
-                            'Oba! Sua transferência foi concluída com sucesso 💰',
-                            style: AppFonts.golosTextRegular(
-                                23, AppColors.baseGrey),
+                            'Oba! Sua transferência foi concluída com sucesso.',
+                            style: Tokens.typography.heading01Medium.copyWith(
+                              color: Tokens.colors.neutralDark.s500,
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 24.0),
-                        Container(
-                          padding: const EdgeInsets.all(16.0),
-                          margin: const EdgeInsets.symmetric(horizontal: 22.0),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8.0),
-                            border: Border.all(
-                                color: AppColors.baseGrayWithOpactity),
-                          ),
-                          child: Row(
-                            children: [
-                              const SvgIcon(
-                                icon: SvgIconData(Constants.icMoneyBagPath),
-                                size: 40.0,
-                                color: AppColors.baseGrayWithOpactity,
-                              ),
-                              const SizedBox(width: 16.0),
-                              Expanded(
-                                child: RichText(
-                                  text: TextSpan(
-                                    style: AppFonts.golosTextRegular(
-                                        14, AppColors.baseGrey),
-                                    children: [
-                                      const TextSpan(
-                                        text: 'Você transferiu ',
+                        SizedBox(height: Tokens.spacing.s24),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: Tokens.spacing.s16),
+                          child: Alert(
+                            type: AlertType.success,
+                            body: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SvgIcon(
+                                  icon: const SvgIconData(
+                                      Constants.icMoneyBagPath),
+                                  size: Tokens.spacing.s40,
+                                  color: Tokens.colors.neutralDark.s500,
+                                ),
+                                SizedBox(width: Tokens.spacing.s16),
+                                Flexible(
+                                  child: RichText(
+                                    text: TextSpan(
+                                      style: Tokens
+                                          .typography.paragraph01Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
                                       ),
-                                      TextSpan(
-                                        text: viewModel.formattedTotalValue,
-                                        style: AppFonts.golosTextMedium(
-                                            14, AppColors.greyHight),
-                                      ),
-                                      const TextSpan(
-                                        text: ' para sua conta Pessoa Física.',
-                                      ),
-                                    ],
+                                      children: [
+                                        const TextSpan(
+                                            text: 'Você transferiu '),
+                                        TextSpan(
+                                          text: viewModel.formattedTotalValue,
+                                          style: Tokens
+                                              .typography.paragraph01Regular
+                                              .copyWith(
+                                            color:
+                                                Tokens.colors.neutralDark.s500,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const TextSpan(
+                                          text:
+                                              ' para sua conta Pessoa Física.',
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 8.0),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 24.0),
@@ -97,49 +106,61 @@ class TransferRequestResponseView extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 24.0),
                           child: Text(
                             'Quer aproveitar e já realizar o pagamento dos impostos disponíveis?',
-                            style: AppFonts.golosTextMedium(
-                                16, AppColors.baseGrey),
-                          ).visibility(viewModel.hasPendingInvoices),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        const Spacer(),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0, vertical: 8.0),
-                          child: SizedBox(
-                            width: double.infinity,
-                            child: OutlinedButton(
-                              onPressed: viewModel.onTapViewInvoices,
-                              style: OutlinedButton.styleFrom(
-                                backgroundColor: AppColors.white,
-                                side: const BorderSide(color: AppColors.green),
-                              ),
-                              child: Text(
-                                'Ver impostos disponíveis',
-                                style: AppFonts.golosTextRegular(
-                                    16, AppColors.green),
-                              ),
+                            style:
+                                Tokens.typography.paragraph01Regular.copyWith(
+                              color: Tokens.colors.neutralDark.s500,
                             ),
                           ),
                         ).visibility(viewModel.hasPendingInvoices),
-                        SafeArea(
-                          child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 16.0),
-                            child: RoundedButton(
-                              onPressed: viewModel.onTapNext,
-                              label: 'Concluir',
-                            ),
-                          ),
-                        ),
                       ],
                     ),
-                  ],
-                );
-              });
+                  ),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: SafeArea(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (viewModel.hasPendingInvoices)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16.0, vertical: 8.0),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: OutlinedButton(
+                                  onPressed: viewModel.onTapViewInvoices,
+                                  style: OutlinedButton.styleFrom(
+                                    backgroundColor:
+                                        Tokens.colors.neutralLight.s50,
+                                    side: BorderSide(
+                                        color: Tokens.colors.brand.s700),
+                                  ),
+                                  child: Text(
+                                    'Ver tributos em aberto',
+                                    style: Tokens.typography.heading02Medium
+                                        .copyWith(
+                                      color: Tokens.colors.brand.s700,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: ButtonWidget(
+                              onPressed: viewModel.onTapNext,
+                              text: 'Concluir',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          );
         }),
       ),
     );

@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
+import '../../api/routes/taxes_routes.dart';
+import '../profile/uses_cases/profile_use_case.dart';
 import '../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import 'account_details/account_details_view.dart';
 import 'list_taxes/list_taxes_view_controller.dart';
@@ -33,9 +35,11 @@ import 'use_cases/confirm_2fa_pix_use_case.dart';
 import 'use_cases/confirm_2fa_taxes_use_case.dart';
 import 'use_cases/create_outgoing_pix_use_case.dart';
 import 'use_cases/get_all_taxes_use_case.dart';
+import 'use_cases/get_automatic_payment_status_use_case.dart';
 import 'use_cases/get_bank_account_status_use_case.dart';
 import 'use_cases/get_bank_account_use_case.dart';
 import 'use_cases/get_banking_tax_by_id.dart';
+import 'use_cases/get_monthly_billing_use_case.dart';
 import 'use_cases/get_paid_early_taxes_use_case.dart';
 import 'use_cases/get_paid_payments_summary_use_case.dart';
 import 'use_cases/get_paid_taxes_montly_use_case.dart';
@@ -49,6 +53,8 @@ import 'use_cases/get_transactions_limits_use_case.dart';
 import 'use_cases/get_user_profile_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
+import 'use_cases/tax_simulator_use_case.dart';
+import 'use_cases/set_automatic_payment_status_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 import 'use_cases/update_tax_status_use_case.dart';
 
@@ -78,6 +84,10 @@ class BankingFactory {
     final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: routes);
     final getYearlyTaxesUseCase = GetPaidYearlyTaxesUseCase(routes: routes);
     final getPaidMontlyTaxesUseCase = GetPaidMontlyTaxesUseCase(routes: routes);
+    final getAutomaticPaymentStatusUseCase =
+        GetAutomaticPaymentStatusUseCase(routes: routes);
+    final setAutomaticPaymentStatusUseCase =
+        SetAutomaticPaymentStatusUseCase(routes: routes);
 
     final viewModel = ListTaxexsViewModel(
       getTaxesUseCase: getTaxesUseCase,
@@ -87,6 +97,8 @@ class BankingFactory {
       payBankingTaxesUseCase: payBankingTaxesUseCase,
       getYearlyTaxesUseCase: getYearlyTaxesUseCase,
       getPaidMontlyTaxesUseCase: getPaidMontlyTaxesUseCase,
+      getAutomaticPaymentStatusUseCase: getAutomaticPaymentStatusUseCase,
+      setAutomaticPaymentStatusUseCase: setAutomaticPaymentStatusUseCase,
     );
 
     return ListTaxesViewController(viewModel: viewModel);
@@ -144,6 +156,8 @@ class BankingFactory {
       getBankAccountUseCase: getBankAccountUseCase,
       confirm2faTaxPaymentUseCase: confirm2faTaxPaymentUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      getAutomaticPaymentStatusUseCase:
+          GetAutomaticPaymentStatusUseCase(routes: bankingRoutes),
       updateTaxStatusUseCase: UpdateTaxStatusUseCase(routes: bankingRoutes),
     );
 
@@ -172,6 +186,8 @@ class BankingFactory {
 
   static StatefulWidget transferRequestAmount() {
     final bankingRoutes = BankingRoutes();
+    final taxesRoutes = TaxesRoutes();
+    final profileRoutes = ProfileRoutes();
 
     final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
     final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
@@ -179,6 +195,9 @@ class BankingFactory {
     final viewModel = TransferRequestAmountViewModel(
       getBankDetailsUseCase: getBankDetailsUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      getMonthlyBillingUseCase: GetMonthlyBillingUseCase(routes: bankingRoutes),
+      taxSimulatorUseCase: TaxSimulatorUseCase(routes: taxesRoutes),
+      profileUseCase: ProfileUseCase(routes: profileRoutes),
     );
 
     return TransferRequestAmountViewController(viewModel: viewModel);
@@ -186,6 +205,8 @@ class BankingFactory {
 
   static StatefulWidget transferRequestConfirmation(num value, String pixKey, String documentNumber) {
     final bankingRoutes = BankingRoutes();
+    final taxesRoutes = TaxesRoutes();
+    final profileRoutes = ProfileRoutes();
 
     final getPixKeyInfoUseCase = GetPixKeyInfoUseCase(routes: bankingRoutes);
     final transferPixUseCase = TransferPixUseCase(routes: bankingRoutes);
@@ -206,6 +227,11 @@ class BankingFactory {
       createOutgoingPixUseCase: createOutgoingPixUseCase,
       getPixKeyUseCase: getPixKeyUseCase,
       getTransactionsLimitsUseCase: getTransactionsLimitsUseCase,
+      getBankAccountStatusUseCase:
+          GetBankAccountStatusUseCase(routes: bankingRoutes),
+      getMonthlyBillingUseCase: GetMonthlyBillingUseCase(routes: bankingRoutes),
+      taxSimulatorUseCase: TaxSimulatorUseCase(routes: taxesRoutes),
+      profileUseCase: ProfileUseCase(routes: profileRoutes),
     );
 
     return TransferRequestConfirmationViewController(viewModel: viewModel);

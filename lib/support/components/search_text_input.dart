@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../styles/app_colors.dart';
-import '../styles/app_fonts.dart';
+import '../../design-system/tokens.dart';
 
 class SearchTextInput extends StatelessWidget {
   final String hintText;
@@ -17,21 +16,23 @@ class SearchTextInput extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       onChanged: onChanged,
-      style: AppFonts.golosTextRegular(14, AppColors.grey),
+      style: Tokens.typography.paragraph01Regular.copyWith(
+        color: Tokens.colors.neutral.s900,
+      ),
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(32),
-          borderSide: const BorderSide(color: AppColors.lightGrey),
+          borderRadius: BorderRadius.circular(Tokens.borderRadius.r8),
+          borderSide: BorderSide(color: Tokens.colors.neutralLight.s800),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(32),
-          borderSide: const BorderSide(color: AppColors.blueHight, width: 2),
+          borderRadius: BorderRadius.circular(Tokens.borderRadius.r8),
+          borderSide: BorderSide(color: Tokens.colors.brand.s700, width: 2),
         ),
-        contentPadding: const EdgeInsets.all(20),
+        contentPadding: EdgeInsets.all(Tokens.spacing.s20),
         hintText: hintText,
-        prefixIcon: const Icon(
+        prefixIcon: Icon(
           Icons.search,
-          color: AppColors.grey,
+          color: Tokens.colors.neutralLight.s800,
         ),
       ),
     );

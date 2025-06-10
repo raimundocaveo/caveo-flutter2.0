@@ -201,8 +201,10 @@ class BaseBorderRadius {
 
   final r4 = 4.0;
   final r8 = 8.0;
+  final r12 = 12.0;
   final r16 = 16.0;
   final r20 = 20.0;
+  final r999 = 999.0;
 }
 
 class BaseSpacing {
@@ -235,21 +237,21 @@ class BaseTypography {
 
   // Display 01
   final display01Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 24,
     letterSpacing: 0,
   );
 
   final display01Medium = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,
     fontSize: 24,
     letterSpacing: 0,
   );
 
   final display01Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 24,
     letterSpacing: 0,
@@ -257,42 +259,42 @@ class BaseTypography {
 
   // Heading 01
   final heading01Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 20,
     letterSpacing: 0,
   );
 
   final heading02Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 16,
     letterSpacing: 0,
   );
 
   final heading01Medium = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,
     fontSize: 20,
     letterSpacing: 0,
   );
 
   final heading02Medium = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,
     fontSize: 16,
     letterSpacing: 0,
   );
 
   final heading01Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 20,
     letterSpacing: 0,
   );
 
   final heading02Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 16,
     letterSpacing: 0,
@@ -300,21 +302,21 @@ class BaseTypography {
 
   // Subheading 01
   final subheading01Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 9,
     letterSpacing: 0,
   );
 
   final subheading01Medium = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,
     fontSize: 9,
     letterSpacing: 0,
   );
 
   final subheading01Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 9,
     letterSpacing: 0,
@@ -322,21 +324,21 @@ class BaseTypography {
 
   // Paragraph 01
   final paragraph01Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 14,
     letterSpacing: 0,
   );
 
   final paragraph01Medium = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,
     fontSize: 14,
     letterSpacing: 0,
   );
 
   final paragraph01Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 14,
     letterSpacing: 0,
@@ -344,21 +346,21 @@ class BaseTypography {
 
   // Paragraph 02
   final paragraph02Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 12,
     letterSpacing: 0,
   );
 
   final paragraph02Medium = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,
     fontSize: 12,
     letterSpacing: 0,
   );
 
   final paragraph02Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 12,
     letterSpacing: 0,
@@ -366,14 +368,14 @@ class BaseTypography {
 
   // Paragraph 03
   final paragraph03Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 10,
     letterSpacing: 0,
   );
 
   final paragraph03Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 10,
     letterSpacing: 0,
@@ -381,21 +383,21 @@ class BaseTypography {
 
   // Caption 01
   final caption01Regular = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w400,
     fontSize: 8,
     letterSpacing: 0,
   );
 
   final caption01Medium = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,
     fontSize: 8,
     letterSpacing: 0,
   );
 
   final caption01Bold = const TextStyle(
-    fontFamily: 'Golos Text',
+    fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w700,
     fontSize: 8,
     letterSpacing: 0,

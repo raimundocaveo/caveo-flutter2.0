@@ -24,6 +24,7 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   bool get userHasActiveBankingAccount;
   bool get isUpdatingTaxStatus;
   bool get isUpdateVisible;
+  bool get isAutomaticPaymentOn;
 
   String get amount;
   String get issuer;
@@ -86,8 +87,9 @@ class _TaxDetailViewState extends State<TaxDetailView> {
               return AnimatedBuilder(
                 animation: widget.viewModel,
                 builder: (_, __) {
-                  if (widget.viewModel.isLoading)
+                  if (widget.viewModel.isLoading) {
                     return const LoadingPlaceholder();
+                  }
 
                   return Consumer<TaxDetailViewModelProtocol>(
                     builder: (context, viewModel, _) {
@@ -277,7 +279,13 @@ class _TaxDetailViewState extends State<TaxDetailView> {
   }
 
   Color _badgeColor() {
-    switch (widget.viewModel.status) {
+    final status = widget.viewModel.status;
+
+    if (status == TaxStatus.pending && widget.viewModel.isAutomaticPaymentOn) {
+      return AppColors.blueHight;
+    }
+
+    switch (status) {
       case TaxStatus.expired:
         return AppColors.red;
       case TaxStatus.pending:
@@ -292,7 +300,12 @@ class _TaxDetailViewState extends State<TaxDetailView> {
   }
 
   String badgeStatus() {
-    switch (widget.viewModel.status) {
+    final status = widget.viewModel.status;
+
+    if (status == TaxStatus.pending && widget.viewModel.isAutomaticPaymentOn) {
+      return 'Débito automático';
+    }
+    switch (status) {
       case TaxStatus.expired:
         return 'Vencido';
       case TaxStatus.pending:

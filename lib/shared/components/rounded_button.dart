@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../design-system/tokens.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
@@ -19,7 +20,7 @@ class RoundedButton extends StatelessWidget {
   final double? height;
   final TextStyle? textStyle;
 
-  const RoundedButton({
+  RoundedButton({
     super.key,
     required this.label,
     this.onPressed,
@@ -29,10 +30,10 @@ class RoundedButton extends StatelessWidget {
     this.disabled = false,
     this.flatBorderColor,
     this.flatTextColor,
-    this.flatColor = AppColors.green,
     this.height,
     this.textStyle,
-  });
+    Color? flatColor,
+  }) : flatColor = flatColor ?? Tokens.colors.brand.s600;
 
   Widget buildLoading() {
     return FittedBox(

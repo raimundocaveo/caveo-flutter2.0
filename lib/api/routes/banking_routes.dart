@@ -72,8 +72,14 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> getPixClaimStatus();
   Future<dynamic> startCnpjPixClaim({ required String pixCnpjKey });
   Future<dynamic> getUnsignedTerms();
+  Future<dynamic> getAutomaticPaymentStatus();
+  Future<dynamic> setAutomaticPaymentStatus({required bool automaticPayment});
   Future<dynamic> updateTaxStatus({
     required double taxId,
+  });
+  Future<dynamic> getMonthlyBilling({
+    required String enterpriseId,
+    required String date,
   });
 }
 
@@ -252,6 +258,21 @@ class BankingRoutes extends BankingRoutesProtocol {
       data: {
         'taxId': taxId,
       },
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getMonthlyBilling({
+    required String enterpriseId,
+    required String date,
+  }) async {
+    final endpoint = Endpoint(
+      path:
+          '${ApiHost.painelAdminApiBaseUrl}/enterprise/$enterpriseId/billing/$date',
+      method: Method.get,
+      external: true,
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
@@ -567,6 +588,30 @@ class BankingRoutes extends BankingRoutesProtocol {
       method: Method.get,
       path: '${ApiHost.painelAdminApiBaseUrl}/unsigned-terms',
       external: true,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getAutomaticPaymentStatus() async {
+    final endpoint = Endpoint(
+      method: Method.get,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/get-configs',
+      external: true,
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> setAutomaticPaymentStatus(
+      {required bool automaticPayment}) async {
+    final endpoint = Endpoint(
+      method: Method.patch,
+      path: '${ApiHost.bankingAccountsBaseURL}/accounts/update-configs',
+      external: true,
+      data: {'automatic_payment': automaticPayment},
     );
 
     return await _provider.requestAsync(endpoint: endpoint);

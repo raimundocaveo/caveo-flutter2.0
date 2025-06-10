@@ -19,7 +19,7 @@ class HomeActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isVisible) return const SizedBox.shrink();
-    
+
     return GestureDetector(
       onTap: onPressed,
       child: SizedBox(
@@ -30,14 +30,14 @@ class HomeActionButton extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: Tokens.colors.neutral.s50,
+                color: Tokens.colors.neutral.s100,
                 borderRadius: BorderRadius.circular(Tokens.borderRadius.r20),
               ),
               child: Center(
                 child: SvgViewer(
                   assetPath: iconAssetPath,
-                  width: 24,
-                  height: 24,
+                  width: Tokens.spacing.s24,
+                  height: Tokens.spacing.s24,
                 ),
               ),
             ),

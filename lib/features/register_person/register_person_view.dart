@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../design-system/tokens.dart';
+import '../../design-system/ui/button.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
-import '../../support/components/loading_button_placeholder.dart';
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/utils/localize.dart';
@@ -68,7 +69,7 @@ class RegisterPersonView extends StatelessWidget {
                   LinearProgressIndicator(
                     backgroundColor: AppColors.whiteGrey12,
                     value: viewModel.progress,
-                    color: AppColors.green,
+                    color: Tokens.colors.brand.s700,
                   ),
                   Expanded(
                     child: PageView(
@@ -77,7 +78,8 @@ class RegisterPersonView extends StatelessWidget {
                       children: [
                         DefaultTextFormField(
                           onChange: viewModel.updateCpf,
-                          initialText: l10n.registerPersonPhysicalPersonInputTitle,
+                          initialText:
+                              l10n.registerPersonPhysicalPersonInputTitle,
                           initialValue: viewModel.cpf,
                           hintText: l10n.registerPersonTypeCpfInputHint,
                           errorText: viewModel.errorTextField,
@@ -86,14 +88,16 @@ class RegisterPersonView extends StatelessWidget {
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateZipCode,
-                          initialText: l10n.registerPersonTypeZipCodeClientInputTitle,
+                          initialText:
+                              l10n.registerPersonTypeZipCodeClientInputTitle,
                           initialValue: viewModel.zipCode,
                           hintText: l10n.registerPersonZipCodeInputHint,
                           errorText: viewModel.errorTextField,
                           inputFormaters: [MaskFormatters.zipCodeMask],
                           keyboardType: TextInputType.number,
                         ),
-                        AddressFormView(viewModel: viewModel.addressFormViewModel),
+                        AddressFormView(
+                            viewModel: viewModel.addressFormViewModel),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressNumber,
                           maxLength: 10,
@@ -105,10 +109,12 @@ class RegisterPersonView extends StatelessWidget {
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressComplement,
                           maxLength: 10,
-                          initialText: l10n.registerPersonTypeComplementInputTitle,
+                          initialText:
+                              l10n.registerPersonTypeComplementInputTitle,
                           initialValue: viewModel.addressComplement,
                           errorText: viewModel.errorTextField,
-                          hintText: l10n.registerPersonAddressComplementInputHint,
+                          hintText:
+                              l10n.registerPersonAddressComplementInputHint,
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateClientName,
@@ -129,15 +135,16 @@ class RegisterPersonView extends StatelessWidget {
                       ],
                     ),
                   ),
-                  OutlinedButton(
-                    onPressed: viewModel.isFinalStep ? viewModel.didTapSubmitForm : viewModel.didTapNextQuestion,
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.green,
-                      side: const BorderSide(color: AppColors.green),
-                    ),
-                    child: _buildTextInfo(),
+                  ButtonWidget(
+                    onPressed: viewModel.isFinalStep
+                        ? viewModel.didTapSubmitForm
+                        : viewModel.didTapNextQuestion,
+                    text: viewModel.isFinalStep
+                        ? l10n.registerPersonFinalizeInputTitle
+                        : l10n.registerPersonContinueInputTitle,
+                    isLoading: viewModel.isLoading,
                   ),
-                  const SizedBox(height: 20)
+                  SizedBox(height: Tokens.spacing.s32)
                 ],
               );
             },
@@ -207,16 +214,6 @@ class RegisterPersonView extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildTextInfo() {
-    if (viewModel.isLoading) {
-      return const LoadingButtonPlaceholder();
-    }
-    return Text(
-      (viewModel.isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle),
-      style: AppFonts.golosTextMedium(16, AppColors.white),
     );
   }
 }

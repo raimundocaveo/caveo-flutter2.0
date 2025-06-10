@@ -15,7 +15,7 @@ class HomeActionData {
     required this.label,
     required this.iconAssetPath,
     required this.onPressed,
-    this.isVisible = true, 
+    this.isVisible = true,
   });
 }
 
@@ -31,40 +31,39 @@ class HomeActionSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(height: Tokens.spacing.s32),
-        const SvgViewer(
-          assetPath: Constants.caveoAccent,
-          width: 20,
-          height: 7,
-        ),
-        SizedBox(height: Tokens.spacing.s8),
-        Text(
-          title,
-          style: Tokens.typography.heading02Medium.copyWith(
-            color: Tokens.colors.neutralDark.s500,
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: Tokens.spacing.s32),
+          const SvgViewer(
+            assetPath: Constants.caveoAccent,
+            width: 20,
+            height: 7,
           ),
-        ),
-        SizedBox(height: Tokens.spacing.s20),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: actions
-              .map((action) => HomeActionButton(
-                    label: action.label,
-                    iconAssetPath: action.iconAssetPath,
-                    onPressed: action.onPressed,
-                  ))
-              .toList(),
-        ),
-        SizedBox(height: Tokens.spacing.s32),
-        Divider(
-          color: Tokens.colors.neutral.s200,
-          thickness: 1,
-        ),
-      ],
+          SizedBox(height: Tokens.spacing.s8),
+          Text(
+            title,
+            style: Tokens.typography.heading02Medium.copyWith(
+              color: Tokens.colors.neutralDark.s500,
+            ),
+          ),
+          SizedBox(height: Tokens.spacing.s20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: actions
+                .map((action) => HomeActionButton(
+                      label: action.label,
+                      iconAssetPath: action.iconAssetPath,
+                      onPressed: action.onPressed,
+                    ))
+                .toList(),
+          ),
+          SizedBox(height: Tokens.spacing.s32),
+        ],
+      ),
     );
   }
 }

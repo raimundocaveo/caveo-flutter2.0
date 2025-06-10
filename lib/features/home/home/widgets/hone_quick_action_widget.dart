@@ -21,7 +21,7 @@ class HeaderQuickActions extends StatelessWidget {
       children: [
         Expanded(
           child: HomeUserProfile(
-            title: 'Oi, ',
+            title: 'Oi,',
             subtitle: userName,
             avatarLink: avatarLink,
             onTap: onTapMenu,
