@@ -96,10 +96,12 @@ class RegisterCompanyView extends StatelessWidget {
                         ListView(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(top: 20, bottom: 24),
+                              padding:
+                                  const EdgeInsets.only(top: 20, bottom: 24),
                               child: Text(
                                 l10n.registerCompanyConfirmDataTitle,
-                                style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                                style: AppFonts.golosTextSemiBold(
+                                    16, AppColors.black),
                               ),
                             ),
                             DetailRow(
@@ -111,7 +113,9 @@ class RegisterCompanyView extends StatelessWidget {
                               title: l10n.registerCompanyActivityTitle,
                               body: viewModel.activityDescription ?? '',
                               iconPath: Constants.icCompanyActivityPath,
-                            ).visibility(viewModel.activityDescription?.isNotEmpty ?? false),
+                            ).visibility(
+                                viewModel.activityDescription?.isNotEmpty ??
+                                    false),
                             const SizedBox(height: 8),
                             DetailRow(
                               title: l10n.registerCompanyAddressTitle,
@@ -124,7 +128,8 @@ class RegisterCompanyView extends StatelessWidget {
                           onChange: viewModel.updateAddress,
                           maxLength: 60,
                           errorText: viewModel.errorTextField,
-                          initialText: l10n.registerPersonCompleteInfoAddressInputTitle,
+                          initialText:
+                              l10n.registerPersonCompleteInfoAddressInputTitle,
                           initialValue: viewModel.address,
                           hintText: l10n.registerPersonAddressInputHint,
                         ),
@@ -139,15 +144,18 @@ class RegisterCompanyView extends StatelessWidget {
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressComplement,
                           maxLength: 10,
-                          initialText: l10n.registerPersonTypeComplementInputTitle,
+                          initialText:
+                              l10n.registerPersonTypeComplementInputTitle,
                           initialValue: viewModel.addressComplement,
                           errorText: viewModel.errorTextField,
-                          hintText: l10n.registerPersonAddressComplementInputHint,
+                          hintText:
+                              l10n.registerPersonAddressComplementInputHint,
                         ),
                         DefaultTextFormField(
                           onChange: viewModel.updateFinancialContact,
                           errorText: viewModel.errorTextField,
-                          initialText: l10n.registerCompanyFinancialContactInputTitle,
+                          initialText:
+                              l10n.registerCompanyFinancialContactInputTitle,
                           initialValue: viewModel.financialContact,
                           hintText: l10n.registerPersonClientNameInputHint,
                         ),
@@ -171,7 +179,7 @@ class RegisterCompanyView extends StatelessWidget {
                     ),
                     child: _buildTextInfoWidget(),
                   ),
-                  const SizedBox(height: 20)
+                  SizedBox(height: Tokens.spacing.s32)
                 ],
               );
             },
