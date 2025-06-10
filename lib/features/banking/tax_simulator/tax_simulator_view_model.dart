@@ -94,7 +94,7 @@ class TaxSimulatorViewModel extends ChangeNotifier {
       if(documentNumber == null) {
         return;
       }
-      final result = await _useCase.execute(value: value, documentNumber: documentNumber); // Replace with actual document number
+      final result = await _useCase.execute(value: value, documentNumber: documentNumber);
       _response = result;
       shouldShowResult = true;
     } catch (e) {
