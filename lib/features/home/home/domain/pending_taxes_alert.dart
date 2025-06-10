@@ -44,14 +44,14 @@ class PendingTaxesAlert {
     return results.first.deadline;
   }
 
-  bool proximoVencimento({
+  bool isClosingOverdue({
     required PendingAlertType alert,
-    required DateTime vencimento,
+    required DateTime deadline,
     required DateTime currentDate,
   }) {
     if (alert != PendingAlertType.pending) return false;
 
-    final difference = vencimento.difference(currentDate).inDays;
+    final difference = deadline.difference(currentDate).inDays;
     return difference <= 5;
   }
 

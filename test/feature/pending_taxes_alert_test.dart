@@ -87,9 +87,9 @@ void main() {
       results: [createPendingTax()],
     );
 
-    final checkProximoVencimento = pendingTax.proximoVencimento(
+    final checkProximoVencimento = pendingTax.isClosingOverdue(
       alert: alert,
-      vencimento: taxesDateLimit,
+      deadline: taxesDateLimit,
       currentDate: DateTime(DateTime.now().year, DateTime.now().month, 10),
     );
 
@@ -107,9 +107,9 @@ void main() {
 
     final overdueDate = DateTime(DateTime.now().year, DateTime.now().month, 18);
 
-    final checkProximoVencimento = pendingTax.proximoVencimento(
+    final checkProximoVencimento = pendingTax.isClosingOverdue(
       alert: alert,
-      vencimento: taxesDateLimit,
+      deadline: taxesDateLimit,
       currentDate: overdueDate,
     );
 

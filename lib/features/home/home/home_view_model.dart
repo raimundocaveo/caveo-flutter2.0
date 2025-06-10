@@ -783,9 +783,9 @@ class HomeViewModel extends HomeProtocol
 
     final deadline = firstDeadline ?? PendingTaxesAlert.taxesDateLimit;
 
-    final isProximoVencimento = pendingTaxes.proximoVencimento(
+    final isProximoVencimento = pendingTaxes.isClosingOverdue(
       alert: result,
-      vencimento: deadline,
+      deadline: deadline,
       currentDate: DateTime.now(),
     );
 
