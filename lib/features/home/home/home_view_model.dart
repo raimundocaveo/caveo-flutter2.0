@@ -771,20 +771,26 @@ class HomeViewModel extends HomeProtocol
     final pendingTaxes = PendingTaxesAlert();
     final result = pendingTaxes.execute(results: taxes);
 
-    // final teste = taxes.where((tax) => tax.deadline)
+    final firstDeadline = taxes.isEmpty
+        ? null
+        : taxes
+            .reduce((a, b) => a.deadline.isBefore(b.deadline) ? a : b)
+            .deadline;
 
     if (result == PendingAlertType.regular) _homeAlerts.addPaidTax();
     if (result == PendingAlertType.paid) _homeAlerts.addPaidTax();
     if (result == PendingAlertType.overdue) _homeAlerts.addOverdueTax();
 
+    final deadline = firstDeadline ?? PendingTaxesAlert.taxesDateLimit;
+
     final isProximoVencimento = pendingTaxes.proximoVencimento(
       alert: result,
-      vencimento: PendingTaxesAlert.taxesDateLimit,
+      vencimento: deadline,
       currentDate: DateTime.now(),
     );
 
     if (isProximoVencimento) {
-      _homeAlerts.addPendingClosingAlert(taxDueDate: nextTaxDueDate);
+      _homeAlerts.addPendingClosingAlert(taxDueDate: deadline.mmmDD());
     } else {
       _homeAlerts.addPendingAlert();
     }
