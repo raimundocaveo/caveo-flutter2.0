@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/modal.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/components/toast.dart';
@@ -197,72 +198,77 @@ class _InvoiceDetailsViewControllerState
       );
     };
 
-    widget.viewModel.onTapCreateInvoice = () async {
-      await showModalBottomSheet(
+    widget.viewModel.onTapCreateInvoice = () {
+      showModal(
         context: context,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-        ),
-        backgroundColor: Colors.white,
-        isScrollControlled: true,
-        builder: (context) {
-          return Padding(
-            padding: const EdgeInsets.fromLTRB(28, 16, 28, 40),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Tokens.colors.neutral.s300,
-                      borderRadius: BorderRadius.all(
-                          Radius.circular(Tokens.borderRadius.r20)),
-                    ),
-                    height: Tokens.spacing.s4,
-                    width: Tokens.spacing.s56,
-                  ),
-                ),
-                SizedBox(height: Tokens.spacing.s16),
-                Text(
-                  'Criar Nota Fiscal',
-                  style: Tokens.typography.heading02Bold.copyWith(
-                    color: Tokens.colors.neutralDark.s700,
-                  ),
-                ),
-                SizedBox(height: Tokens.spacing.s8),
-                Text(
-                  'Se você tiver alguma duvida sobre o cancelamento de nota fiscal entre em contato o nosso suporte.',
-                  style: Tokens.typography.paragraph01Regular.copyWith(
-                    color: Tokens.colors.neutralDark.s500,
-                  ),
-                ),
-                SizedBox(height: Tokens.spacing.s24),
-                ButtonWidget(
-                    text: 'Continuar',
-                    onPressed: () async {
-                      Navigator.pop(context);
-                      await widget.viewModel.createInvoice();
-                    })
-              ],
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Criar Nota Fiscal',
+              style: Tokens.typography.heading02Bold.copyWith(
+                color: Tokens.colors.neutralDark.s700,
+              ),
             ),
-          );
-        },
+            SizedBox(height: Tokens.spacing.s8),
+            Text(
+              'Se você tiver alguma dúvida sobre o cancelamento de nota fiscal entre em contato com o nosso suporte.',
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
+            ),
+            SizedBox(height: Tokens.spacing.s24),
+            ButtonWidget(
+              text: 'Continuar',
+              onPressed: () async {
+                Navigator.pop(context);
+                await widget.viewModel.createInvoice();
+              },
+            ),
+          ],
+        ),
       );
     };
 
     widget.viewModel.onTapCancelInvoice = () {
-      showDefaultBottomSheet(
-        height: 300,
-        title: l10n.invoiceDetailsInvoiceCancelLabel,
-        message: l10n.invoiceDetailsQuestionAboutCancellationLabel,
-        cancelButtonLabel: l10n.invoiceDetailsIWantInputTitle,
-        confirmButtonLabel: l10n.invoiceDetailsIDontWantInputTitle,
-        onTapConfirmButton: Navigator.of(context).pop,
-        onTapCancelButton: () {
-          widget.viewModel.deleteInvoice();
-          Navigator.pop(context);
-        },
+      showModal(
+        context: context,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              l10n.invoiceDetailsInvoiceCancelLabel,
+              style: Tokens.typography.heading02Bold.copyWith(
+                color: Tokens.colors.neutralDark.s700,
+              ),
+            ),
+            SizedBox(height: Tokens.spacing.s8),
+            Text(
+              l10n.invoiceDetailsQuestionAboutCancellationLabel,
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
+            ),
+            SizedBox(height: Tokens.spacing.s24),
+            ButtonWidget(
+              text: l10n.invoiceDetailsIWantInputTitle,
+              onPressed: () {
+                widget.viewModel.deleteInvoice();
+                Navigator.pop(context);
+              },
+            ),
+            SizedBox(height: Tokens.spacing.s8),
+            ButtonWidget(
+              text: l10n.invoiceDetailsIDontWantInputTitle,
+              isFill: false,
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
       );
     };
 

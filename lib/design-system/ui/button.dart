@@ -93,9 +93,9 @@ class ButtonWidget extends StatelessWidget {
                 textColor: Tokens.colors.neutral.s800,
                 borderSide: BorderSide(
                   color: Tokens.colors.neutral.s800,
-                  width: 2,
+                  width: 1,
                 ),
-              ); 
+              );
 
       case ButtonVariant.error:
         return isFill
@@ -109,9 +109,8 @@ class ButtonWidget extends StatelessWidget {
                 textColor: Tokens.colors.error.s500,
                 borderSide: BorderSide(
                   color: Tokens.colors.error.s500,
-                  width: 2,
                 ),
-              ); 
+              );
     }
   }
 
