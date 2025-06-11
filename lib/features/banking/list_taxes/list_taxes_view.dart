@@ -75,7 +75,6 @@ class ListTaxesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isOn = viewModel.isAutomaticPaymentOn;
 
     return ChangeNotifierProvider<ListTaxesViewModelProtocol>.value(
       value: viewModel,
@@ -159,26 +158,31 @@ class ListTaxesView extends StatelessWidget {
             },
           ),
         ),
-        bottomSheet: Container(
-          decoration: BoxDecoration(
-            color: Tokens.colors.neutralLight.s50,
-          ),
-          padding: EdgeInsets.fromLTRB(Tokens.spacing.s20, Tokens.spacing.s16,
-              Tokens.spacing.s20, Tokens.spacing.s24),
-          height: 160,
-          width: double.infinity,
-          child: Column(
-            children: [
-              ButtonWidget(
-                onPressed: viewModel.payPendingTaxes,
-                text: isOn ? 'Adiantar pagamentos' : 'Pagar tributos',
-                isLoading: viewModel.isPayingTaxes,
-                isDisabled: viewModel.isPayingTaxes,
-              ).visibility(viewModel.isPaymentButtonVisible),
-              SizedBox(height: Tokens.spacing.s8),
-              faqButton(context),
-            ],
-          ),
+        bottomSheet: Consumer<ListTaxesViewModelProtocol>(
+            builder: (context, viewModel, _) {
+          final isOn = viewModel.isAutomaticPaymentOn;
+          return Container(
+            decoration: BoxDecoration(
+              color: Tokens.colors.neutralLight.s50,
+            ),
+            padding: EdgeInsets.fromLTRB(Tokens.spacing.s20, Tokens.spacing.s16,
+                Tokens.spacing.s20, Tokens.spacing.s24),
+            height: 160,
+            width: double.infinity,
+            child: Column(
+              children: [
+                ButtonWidget(
+                  onPressed: viewModel.payPendingTaxes,
+                  text: isOn ? 'Adiantar pagamentos' : 'Pagar tributos',
+                  isLoading: viewModel.isPayingTaxes || viewModel.isLoading,
+                  isDisabled: viewModel.isPayingTaxes || viewModel.isLoading,
+                ).visibility(viewModel.isPaymentButtonVisible),
+                SizedBox(height: Tokens.spacing.s8),
+                faqButton(context),
+              ],
+            ),
+          );
+        }
         ),
         onTap: () {
           Navigator.pop(context);
