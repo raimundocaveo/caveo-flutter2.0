@@ -95,9 +95,9 @@ class ListTaxesView extends StatelessWidget {
                     children: [
                       Padding(
                           padding: EdgeInsets.only(
-                              left: Tokens.spacing.s24,
-                              right: Tokens.spacing.s24,
-                              top: Tokens.spacing.s24),
+                              left: Tokens.spacing.s20,
+                              right: Tokens.spacing.s20,
+                              top: Tokens.spacing.s20),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -107,7 +107,7 @@ class ListTaxesView extends StatelessWidget {
                                   color: Tokens.colors.neutralDark.s500,
                                 ),
                               ),
-                              SizedBox(height: Tokens.spacing.s8),
+                              SizedBox(height: Tokens.spacing.s4),
                               Text(
                                 viewModel.totalTaxesPending,
                                 style: Tokens.typography.heading01Bold.copyWith(
@@ -115,14 +115,18 @@ class ListTaxesView extends StatelessWidget {
                                   fontSize: 32,
                                 ),
                               ),
-                              SizedBox(height: Tokens.spacing.s8),
+                              SizedBox(height: Tokens.spacing.s4),
                               _renderValueInfoText(),
                               SizedBox(height: Tokens.spacing.s8),
                               _renderBalanceInfo().visibility(
                                   viewModel.userHasActiveBankingAccount),
                               const SizedBox(height: 4),
-                              const AutomaticPaymentSwitch().visibility(
-                                  viewModel.userHasActiveBankingAccount),
+                              Transform.translate(
+                                offset: const Offset(-11, 0),
+                                child: const AutomaticPaymentSwitch()
+                                    .visibility(
+                                        viewModel.userHasActiveBankingAccount),
+                              ),
                               const SizedBox(height: 4),
                               _renderTotalPaidText(),
                               SizedBox(height: Tokens.spacing.s16),
@@ -132,10 +136,14 @@ class ListTaxesView extends StatelessWidget {
                                   color: Tokens.colors.neutralDark.s700,
                                 ),
                               ),
+                              SizedBox(height: Tokens.spacing.s8),
+                              Transform.translate(
+                                offset: const Offset(-8, 0),
+                                child: SegmentedControls(viewModel: viewModel),
+                              ),
+                              SizedBox(height: Tokens.spacing.s16),
                             ],
                           )),
-                      SegmentedControls(viewModel: viewModel),
-                      SizedBox(height: Tokens.spacing.s16),
                       Expanded(
                         child: ListView(
                           physics: const AlwaysScrollableScrollPhysics(),
@@ -327,29 +335,24 @@ class AutomaticPaymentSwitch extends StatelessWidget {
 
     return Row(
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Transform.scale(
-            scale: 0.8,
-            child: Switch(
-              value: isOn,
-              onChanged: (_) => _handleToggle(context),
-              activeColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
-              activeTrackColor: isLoading
-                  ? Colors.blueGrey.shade400
-                  : Tokens.colors.brand.s700,
-              inactiveThumbColor: isLoading
-                  ? Colors.blueGrey.shade200
-                  : Tokens.colors.brand.s700,
-              inactiveTrackColor:
-                  isLoading ? Colors.blueGrey.shade600 : Colors.white,
-              trackOutlineColor: MaterialStateProperty.resolveWith((states) {
-                if (states.contains(MaterialState.selected)) {
-                  return Colors.transparent;
-                }
-                return Tokens.colors.brand.s700;
-              }),
-            ),
+        Transform.scale(
+          scale: 0.8,
+          child: Switch(
+            value: isOn,
+            onChanged: (_) => _handleToggle(context),
+            activeColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
+            activeTrackColor:
+                isLoading ? Colors.blueGrey.shade400 : Tokens.colors.brand.s700,
+            inactiveThumbColor:
+                isLoading ? Colors.blueGrey.shade200 : Tokens.colors.brand.s700,
+            inactiveTrackColor:
+                isLoading ? Colors.blueGrey.shade600 : Colors.white,
+            trackOutlineColor: MaterialStateProperty.resolveWith((states) {
+              if (states.contains(MaterialState.selected)) {
+                return Colors.transparent;
+              }
+              return Tokens.colors.brand.s700;
+            }),
           ),
         ),
         SizedBox(width: Tokens.spacing.s4),
