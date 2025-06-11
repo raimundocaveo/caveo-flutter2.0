@@ -86,7 +86,7 @@ class TransferRequestResponseView extends StatelessWidget {
                                               .copyWith(
                                             color:
                                                 Tokens.colors.neutralDark.s500,
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                         const TextSpan(

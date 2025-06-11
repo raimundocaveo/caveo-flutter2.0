@@ -107,7 +107,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   @override
   Future<void> onPressContinue() async {
     setSubmittingState(true);
-    
+
     final parsedValue = _inputValue
         .replaceAll('.', '')
         .replaceAll(',', '.')
@@ -121,14 +121,19 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     final hourNowInBrazil = DateTime.now().toUtc().hour - 3;
     final isNightly = hourNowInBrazil >= 20 || hourNowInBrazil < 6;
 
-    final dailyAmountLimit = isNightly ? transactionsLimits.nightlyAmountLimit : transactionsLimits.dailyAmountLimit;
-    final dailyAmountUsed = isNightly ? transactionsLimits.nightlyAmountUsed : transactionsLimits.dailyAmountUsed;
+    final dailyAmountLimit = isNightly
+        ? transactionsLimits.nightlyAmountLimit
+        : transactionsLimits.dailyAmountLimit;
+    final dailyAmountUsed = isNightly
+        ? transactionsLimits.nightlyAmountUsed
+        : transactionsLimits.dailyAmountUsed;
     final limitTitle = isNightly ? 'noturno' : 'diurno';
 
     if (parseNum > _balance) {
       showBalanceError?.call();
-    } else if (parseNum > (dailyAmountLimit ?? 0) - (dailyAmountUsed?? 0)) {
-      showErrorMessage?.call('Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
+    } else if (parseNum > (dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)) {
+      showErrorMessage?.call(
+          'Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
       return;
     } else {
       await handleContinueButton(parseNum);
@@ -146,7 +151,8 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       didTapNext?.call(total, pixKey, documentNumber);
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
-      showErrorMessage?.call('Erro ao carregar informações da transferência, tente novamente mais tarde');
+      showErrorMessage?.call(
+          'Erro ao carregar informações da transferência, tente novamente mais tarde');
     }
   }
 
@@ -156,9 +162,10 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   }
 
   Future<String> getDocumentNumber() async {
-    final profile = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+    final profile =
+        await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
 
-    if(profile.cpf == null) {
+    if (profile.cpf == null) {
       throw Exception('CPF not found');
     }
 
@@ -195,20 +202,23 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
   Future<void> fetchBankDetails() async {
     try {
-     final balance = await getBankAccountStatusUseCase.getAccountBalance();
+      final balance = await getBankAccountStatusUseCase.getAccountBalance();
       _balance = balance;
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
 
-      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
+      await Sentry.captureException(
+          errorMessage ?? 'Error getting account balance',
+          stackTrace: stackTrace);
     }
   }
 
   Future<TransactionsLimits> getTransactionsLimits() async {
     try {
-      return await GetTransactionsLimitsUseCase(routes: BankingRoutes()).execute();
+      return await GetTransactionsLimitsUseCase(routes: BankingRoutes())
+          .execute();
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
       return TransactionsLimits(
@@ -227,7 +237,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       );
     }
   }
-  
+
   Future<void> fetchBillingAndSimulateTaxes() async {
     setLoadingState(true);
     _billingError = null;
