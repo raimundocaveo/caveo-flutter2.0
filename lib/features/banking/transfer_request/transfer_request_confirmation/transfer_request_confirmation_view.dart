@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
@@ -15,6 +16,7 @@ abstract class TransferRequestConfirmationViewModelProtocol
   String get ownerName;
   String get bankName;
   String get pixKey;
+  bool get shouldShowWarning;
   bool get isTransferingPix;
   void setLoadingState(bool isLoading);
   Future<void> loadContent();
@@ -102,6 +104,11 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                 thickness: 1,
                                 color: AppColors.baseGrayWithOpactity,
                               ),
+                              SizedBox(
+                                height: Tokens.spacing.s16,
+                              ),
+                              if (viewModel.shouldShowWarning)
+                                warningMaxTransfer(),
                             ],
                           ),
                           Column(
@@ -109,7 +116,7 @@ class TransferRequestConfirmationView extends StatelessWidget {
                               const Spacer(),
                               SafeArea(
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(
+                                  padding: const EdgeInsets.symmetric( 
                                       horizontal: 16.0),
                                   child: RoundedButton(
                                     onPressed: viewModel.onTapNext,
@@ -152,4 +159,34 @@ class TransferRequestConfirmationView extends StatelessWidget {
           ],
         ));
   }
+}
+
+Widget warningMaxTransfer() {
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s24),
+    child: Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(Tokens.spacing.s16),
+      decoration: BoxDecoration(
+        color: Tokens.colors.warning.s50,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Este valor excede a sugestão máxima de transferência.',
+            style: Tokens.typography.paragraph01Regular
+                .copyWith(color: Tokens.colors.neutral.s600),
+          ),
+          SizedBox(height: Tokens.spacing.s8),
+          Text(
+            'Você ultrapassou o valor sugerido para manter na conta. Essa sugestão serve para reservar o saldo necessário para o pagamento de tributos.',
+            style: Tokens.typography.paragraph02Regular
+                .copyWith(color: Tokens.colors.neutral.s400),
+          ),
+        ],
+      ),
+    ),
+  );
 }
