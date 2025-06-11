@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:dio/dio.dart';
 
 import '../../../api/routes/taxes_routes.dart';
 import '../use_cases/tax_simulator_use_case.dart';
+import '../../../api/routes/profile_routes.dart';
+import '../use_cases/get_user_profile_use_case.dart';
 
 class TaxSimulatorViewModel extends ChangeNotifier {
   final TextEditingController incomeController = TextEditingController();
@@ -31,6 +35,16 @@ class TaxSimulatorViewModel extends ChangeNotifier {
   set shouldShowResult(bool value) {
     _shouldShowResult = value;
     notifyListeners();
+  }
+
+  Future<String?> getDocumentNumber() async {
+    try {
+      final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      return userInfo.enterprises?.first.documentNumber;
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      return null;
+    }
   }
 
   void _onIncomeChanged() {
@@ -76,7 +90,11 @@ class TaxSimulatorViewModel extends ChangeNotifier {
 
     try {
       final value = getParsedIncome();
-      final result = await _useCase.execute(value: value);
+      final documentNumber = await getDocumentNumber();
+      if(documentNumber == null) {
+        return;
+      }
+      final result = await _useCase.execute(value: value, documentNumber: documentNumber);
       _response = result;
       shouldShowResult = true;
     } catch (e) {

@@ -1,11 +1,16 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:dio/dio.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:flutter/material.dart';
 
 import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../banking/use_cases/tax_simulator_use_case.dart';
 import '../../client_flow/use_cases/update_client_use_case.dart';
+import '../../banking/use_cases/get_user_profile_use_case.dart';
+import '../../../api/routes/profile_routes.dart';
 import 'invoice_amount_view_controller.dart';
 
 class InvoiceAmountViewModel extends InvoiceAmountProtocol {
@@ -45,6 +50,16 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     });
   }
 
+  Future<String?> getDocumentNumber() async {
+    try {
+      final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      return userInfo.enterprises?.first.documentNumber;
+    } on DioError catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      return null;
+    }
+  }
+
   Future<void> simulateTaxes() async {
     if (_invoiceAmount == 0) {
       _shouldShowTaxSimulation = false;
@@ -53,7 +68,13 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     }
 
     try {
-      final result = await taxSimulatorUseCase.execute(value: _invoiceAmount);
+      final documentNumber = await getDocumentNumber();
+      if (documentNumber == null) {
+        _shouldShowTaxSimulation = false;
+        notifyListeners();
+        return;
+      }
+      final result = await taxSimulatorUseCase.execute(value: _invoiceAmount, documentNumber: documentNumber );
       taxSimulationResult = result;
       _shouldShowTaxSimulation = true;
       notifyListeners();
