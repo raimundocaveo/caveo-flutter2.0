@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
@@ -69,11 +69,11 @@ class PayTaxesView extends StatelessWidget {
                             bottom: 32.0,
                             left: 16.0,
                             right: 16.0,
-                            child: RoundedButton(
+                            child: ButtonWidget(
                               onPressed: viewModel.confirmPayment,
-                              label: 'Confirmar Pagamentos',
-                              disabled: viewModel.isConfirmingPayment,
-                              loading: viewModel.isConfirmingPayment,
+                              text: 'Confirmar Pagamentos',
+                              isDisabled: viewModel.isConfirmingPayment,
+                              isLoading: viewModel.isConfirmingPayment,
                             ),
                           ),
                         ],

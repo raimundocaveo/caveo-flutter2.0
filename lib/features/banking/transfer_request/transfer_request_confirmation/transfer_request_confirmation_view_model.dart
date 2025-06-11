@@ -21,7 +21,8 @@ import '../../use_cases/tax_simulator_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
 
-class TransferRequestConfirmationViewModel extends TransferRequestConfirmationProtocol {
+class TransferRequestConfirmationViewModel
+    extends TransferRequestConfirmationProtocol {
   @override
   late final num inputValue;
 
@@ -116,11 +117,12 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
 
   Future<void> fetchPixInfo() async {
     try {
-      final response = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      final response =
+          await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
 
       _bankName = response?.financialInstitution ?? '';
       _ownerName = response?.ownerName ?? '';
-    }  on DioException catch (e, stackTrace) {
+    } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
@@ -128,24 +130,31 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
   Future<void> transferPix() async {
     try {
       const uuid = Uuid();
-      final pixKeyInfo = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      final pixKeyInfo =
+          await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
       final bankInfo = await getBankAccountUseCase.execute();
 
-      if(bankInfo == null) {
+      if (bankInfo == null) {
         throw Exception('Bank account not found');
       }
 
       final transactionsLimits = await getTransactionsLimits();
-      
+
       final hourNowInBrazil = DateTime.now().toUtc().hour - 3;
       final isNightly = hourNowInBrazil >= 20 || hourNowInBrazil < 6;
 
-      final dailyAmountLimit = isNightly ? transactionsLimits.nightlyAmountLimit : transactionsLimits.dailyAmountLimit;
-      final dailyAmountUsed = isNightly ? transactionsLimits.nightlyAmountUsed : transactionsLimits.dailyAmountUsed;
+      final dailyAmountLimit = isNightly
+          ? transactionsLimits.nightlyAmountLimit
+          : transactionsLimits.dailyAmountLimit;
+      final dailyAmountUsed = isNightly
+          ? transactionsLimits.nightlyAmountUsed
+          : transactionsLimits.dailyAmountUsed;
       final limitTitle = isNightly ? 'noturno' : 'diurno';
 
-      if (inputValue.toDouble() > (dailyAmountLimit ?? 0) - (dailyAmountUsed?? 0)) {
-        showErrorMessage?.call('Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
+      if (inputValue.toDouble() >
+          (dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)) {
+        showErrorMessage?.call(
+            'Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
         return;
       }
 
@@ -162,16 +171,18 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
         },
       );
 
-      if(response.pixTransferKey == null) {
+      if (response.pixTransferKey == null) {
         throw Exception('Pix transfer key not found');
       }
 
       if (response.pixTransferStatus == 'pending_2fa_approval') {
-        return onTwoFaRequested?.call(pixTransferKey: response.pixTransferKey!, accountKey: bankInfo.accountKey);
-      } 
+        return onTwoFaRequested?.call(
+            pixTransferKey: response.pixTransferKey!,
+            accountKey: bankInfo.accountKey);
+      }
 
       final totalValue = inputValue.toDouble();
-      
+
       onTransferCompleted?.call(totalValue);
 
       await createOutgoingPixUseCase.execute(pixKey);
@@ -181,25 +192,29 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
   }
 
   @override
-  Future<void> confirmTwoFaTransfer(String accountKey, String pixTransferKey, String token) async {
+  Future<void> confirmTwoFaTransfer(
+      String accountKey, String pixTransferKey, String token) async {
     try {
-      await confirm2faPixPaymentUseCase.execute(accountKey, pixTransferKey, token);
-      
+      await confirm2faPixPaymentUseCase.execute(
+          accountKey, pixTransferKey, token);
+
       try {
         final response = await getPixKeyUseCase.execute();
-      
-        if(response.isNull() || response.key.isNull()) {
+
+        if (response.isNull() || response.key.isNull()) {
           await createOutgoingPixUseCase.execute(pixKey);
         }
-      }  on DioException catch (e, stackTrace) {
+      } on DioException catch (e, stackTrace) {
         await Sentry.captureException(e, stackTrace: stackTrace);
-      }   
+      }
     } on Exception catch (e) {
       final error = e as DioException;
 
       final errorResponse = error.response?.data;
-      
-      final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar transferência PIX';
+
+      final message = errorResponse != null
+          ? errorResponse['message']
+          : 'Erro ao confirmar transferência PIX';
 
       throw Exception(message);
     }
