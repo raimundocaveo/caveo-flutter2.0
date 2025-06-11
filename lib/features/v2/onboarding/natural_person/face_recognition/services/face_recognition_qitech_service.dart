@@ -31,7 +31,7 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
       );
 
       final response = await qiTechPlugin.startFaceRecon(
-        QitechApiKeys.faceReconKeyAccountAuthorization,
+        QitechApiKeys.faceReconKey,
         sessionId,
         '#1D4ED8',
         '#ffffff',
