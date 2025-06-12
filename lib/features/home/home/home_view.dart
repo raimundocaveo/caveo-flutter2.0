@@ -64,17 +64,14 @@ class HomeView extends StatelessWidget {
       animation: viewModel,
       builder: (_, __) {
         return Scaffold(
-          backgroundColor: Colors.transparent,
-          extendBody: true,
-          extendBodyBehindAppBar: true,
+          backgroundColor: Tokens.colors.neutral.s50,
           appBar: AppBar(
             foregroundColor: Tokens.colors.darkBackground.s500,
             surfaceTintColor: Tokens.colors.darkBackground.s500,
             backgroundColor: Tokens.colors.darkBackground.s500,
             automaticallyImplyLeading: false,
-            titleSpacing: 0,
-            toolbarHeight: 0,
             elevation: 0,
+            toolbarHeight: 0,
           ),
           body: RefreshIndicator(
             backgroundColor: Tokens.colors.darkBackground.s500,
@@ -84,31 +81,32 @@ class HomeView extends StatelessWidget {
               builder: (_, constraints) {
                 if (viewModel.isLoading) {
                   return Container(
-                    decoration: BoxDecoration(
-                      color: Tokens.colors.darkBackground.s500,
-                    ),
+                    color: Tokens.colors.darkBackground.s500,
                     child: const LoadingPlaceholder(),
                   );
                 }
-                return AnimatedBuilder(
-                  animation: viewModel,
-                  builder: (_, __) {
-                    return SafeArea(
+
+                return Stack(
+                  children: [
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: MediaQuery.of(context).size.height * 0.3,
                       child: Container(
-                        decoration: BoxDecoration(
-                          color: Tokens.colors.darkBackground.s500,
-                        ),
-                        child: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              HomeHeaderWidget(viewModel: viewModel),
-                              HomeMainContent(vm: viewModel),
-                            ],
-                          ),
-                        ),
+                        color: Tokens.colors.darkBackground.s500,
                       ),
-                    );
-                  },
+                    ),
+                    // Conteúdo rolável por cima
+                    SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          HomeHeaderWidget(viewModel: viewModel),
+                          HomeMainContent(vm: viewModel),
+                        ],
+                      ),
+                    ),
+                  ],
                 );
               },
             ),

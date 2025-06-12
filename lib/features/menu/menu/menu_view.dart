@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../shared/components/previous_button.dart';
 import '../../../shared/components/user_profile_widget.dart';
 import '../../../support/extensions/widget_extension.dart';
@@ -53,18 +54,7 @@ class MenuView<ViewModel extends MenuViewModelProtocol>
           color: Tokens.colors.neutralLight.s50,
         ),
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-              center: Alignment.bottomCenter,
-              radius: 1.0,
-              colors: [
-                Tokens.colors.digitalBlue.s500.withOpacity(0.15),
-                const Color(0x00004A59),
-              ],
-              stops: const [0.1, 0.60],
-              transform: const HorizontalStretchTransform(1.5)),
-        ),
+      body: GradientBackground(
         child: SafeArea(
           child: AnimatedBuilder(
             animation: viewModel,
@@ -139,22 +129,5 @@ class MenuView<ViewModel extends MenuViewModelProtocol>
         ),
       ),
     );
-  }
-}
-
-class HorizontalStretchTransform extends GradientTransform {
-  final double scaleX;
-
-  const HorizontalStretchTransform(this.scaleX);
-
-  @override
-  Matrix4 transform(Rect bounds, {TextDirection? textDirection}) {
-    final centerX = bounds.width / 2;
-    final centerY = bounds.height;
-
-    return Matrix4.identity()
-      ..translate(centerX, centerY)
-      ..scale(scaleX, 1.0)
-      ..translate(-centerX, -centerY);
   }
 }

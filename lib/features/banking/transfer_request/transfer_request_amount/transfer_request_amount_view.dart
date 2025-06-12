@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/modal.dart';
 import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
@@ -229,20 +230,21 @@ class MaxTransferBody extends StatelessWidget {
               ),
             ),
             IconButton(
-              icon: Icon(
-                Icons.error,
-                size: 18,
-                color: Tokens.colors.neutralDark.s500,
-              ),
-              onPressed: () =>
-                  BottomSheetHelper.showSimpleBottomSheet(context: context),
-            ),
+                icon: Icon(
+                  Icons.error,
+                  size: 18,
+                  color: Tokens.colors.neutralDark.s500,
+                ),
+                onPressed: () => showModal(
+                      context: context,
+                      body: const ModalContent(),
+                    )),
           ],
         ),
         Text(
           totalTaxes,
           style: Tokens.typography.paragraph01Medium.copyWith(
-              color: Tokens.colors.neutral.s800, fontWeight: FontWeight.bold),
+              color: Tokens.colors.neutral.s800, fontWeight: FontWeight.w500),
         ),
         SizedBox(height: Tokens.spacing.s8),
         Text(
@@ -255,85 +257,51 @@ class MaxTransferBody extends StatelessWidget {
   }
 }
 
-class BottomSheetHelper {
-  static Future<bool> showSimpleBottomSheet({
-    required BuildContext context,
-  }) async {
-    return await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (_) {
-        return const BottomSheetHelperContent();
-      },
-    ).then((value) => value ?? false);
-  }
-}
-
-class BottomSheetHelperContent extends StatelessWidget {
-  const BottomSheetHelperContent({super.key});
+class ModalContent extends StatelessWidget {
+  const ModalContent({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Align(
-            alignment: Alignment.topRight,
-            child: IconButton(
-              icon: const Icon(Icons.close, size: 20),
-              onPressed: () => Navigator.of(context).pop(false),
-            ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Transferência sugerida do saldo',
+          style: Tokens.typography.heading02Bold.copyWith(
+            color: Tokens.colors.neutral.s500,
           ),
-          RichText(
-            text: TextSpan(
-              style: Tokens.typography.heading02Bold,
-              children: [
-                const TextSpan(
-                  text: 'Transferência sugerida ',
-                  style: TextStyle(color: Colors.black),
-                ),
-                TextSpan(
-                  text: 'do saldo',
-                  style: TextStyle(color: Tokens.colors.brand.s700),
-                ),
-              ],
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        RichText(
+          text: TextSpan(
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.neutral.s500,
             ),
+            children: [
+              const TextSpan(text: 'A Transferência Sugerida '),
+              TextSpan(
+                  text:
+                      'é uma recomendação para que você deixe, em sua conta, o valor estimado dos tributos ',
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
+              const TextSpan(text: 'que serão pagos futuramente. '),
+              TextSpan(
+                  text: 'Ela não é obrigatória, ',
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
+              const TextSpan(
+                  text:
+                      'mas ajuda a garantir que os recursos estejam disponíveis no momento do pagamento. '),
+              TextSpan(
+                  text:
+                      'Essa sugestão tem como objetivo apoiar o controle financeiro e evitar imprevistos com as obrigações fiscais.',
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
+            ],
           ),
-          SizedBox(height: Tokens.spacing.s16),
-          RichText(
-            text: TextSpan(
-              style: Tokens.typography.paragraph01Regular.copyWith(
-                color: Tokens.colors.neutral.s500,
-              ),
-              children: [
-                const TextSpan(text: 'A Transferência Sugerida '),
-                TextSpan(
-                    text:
-                        'é uma recomendação para que você deixe, em sua conta, o valor estimado dos tributos ',
-                    style: Tokens.typography.paragraph01Bold),
-                const TextSpan(text: 'que serão pagos futuramente. '),
-                TextSpan(
-                    text: 'Ela não é obrigatória, ',
-                    style: Tokens.typography.paragraph01Bold),
-                const TextSpan(
-                    text:
-                        'mas ajuda a garantir que os recursos estejam disponíveis no momento do pagamento. '),
-                TextSpan(
-                    text:
-                        'Essa sugestão tem como objetivo apoiar o controle financeiro e evitar imprevistos com as obrigações fiscais.',
-                    style: Tokens.typography.paragraph01Bold),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

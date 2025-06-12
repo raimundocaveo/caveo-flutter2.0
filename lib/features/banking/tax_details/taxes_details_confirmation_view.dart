@@ -4,8 +4,8 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../models/tax.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/widget_extension.dart';
@@ -62,12 +62,16 @@ class _TaxDetailViewState extends State<TaxDetailView> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SvgViewer(assetPath: Constants.icDownloadPath),
+        Transform.translate(
+          offset: const Offset(0, 3),
+          child: Icon(Icons.download, color: Tokens.colors.brand.s600),
+        ),
         TextButton(
           onPressed: widget.viewModel.didTapGenerateBill,
           child: Text(
             'Download do boleto',
-            style: AppFonts.golosTextMedium(16, AppColors.green),
+            style: Tokens.typography.paragraph01Regular
+                .copyWith(color: Tokens.colors.brand.s600),
           ),
         )
       ],
@@ -128,13 +132,13 @@ class _TaxDetailViewState extends State<TaxDetailView> {
                                   .visibility(viewModel.isPaymentDateAvailable),
                               Padding(
                                 padding:
-                                    const EdgeInsets.fromLTRB(24, 24, 24, 8),
+                                    const EdgeInsets.fromLTRB(20, 20, 20, 8),
                                 child: _renderAction(),
                               ),
                               _renderBillcodeRow()
                                   .visibility(viewModel.isBillcodeVisible),
-                              _billDownload().visibility(viewModel.status !=
-                                  TaxStatus.paid),
+                              _billDownload().visibility(
+                                  viewModel.status != TaxStatus.paid),
                             ],
                           )
                         ],
@@ -161,13 +165,10 @@ class _TaxDetailViewState extends State<TaxDetailView> {
           padding: const EdgeInsets.all(20.0),
           child: Row(
             children: [
-              SizedBox(
-                width: 40,
-                child: SvgViewer(
-                  height: 24,
-                  assetPath: icon,
-                  color: AppColors.grey,
-                ),
+              SvgViewer(
+                height: 24,
+                assetPath: icon,
+                color: AppColors.grey,
               ),
               const SizedBox(width: 12.0),
               Text(
@@ -200,16 +201,13 @@ class _TaxDetailViewState extends State<TaxDetailView> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: const EdgeInsets.all(24.0),
           child: Row(
             children: [
-              SizedBox(
-                width: 40,
-                child: SvgViewer(
-                  height: 24,
-                  assetPath: icon,
-                  color: AppColors.grey,
-                ),
+              SvgViewer(
+                height: 24,
+                assetPath: icon,
+                color: AppColors.grey,
               ),
               const SizedBox(width: 12.0),
               Text(
@@ -242,7 +240,7 @@ class _TaxDetailViewState extends State<TaxDetailView> {
 
   Widget _renderBillcodeRow() {
     return Padding(
-      padding: const EdgeInsets.all(24.0),
+      padding: EdgeInsets.all(Tokens.spacing.s20),
       child: DottedBorder(
         color: AppColors.blue01,
         borderType: BorderType.RRect,
@@ -322,18 +320,18 @@ class _TaxDetailViewState extends State<TaxDetailView> {
   Widget _renderAction() {
     switch (widget.viewModel.status) {
       case TaxStatus.expired:
-        return RoundedButton(
+        return ButtonWidget(
           onPressed: widget.viewModel.alertRecalculate,
-          label: 'Recalcular imposto',
-          disabled: widget.viewModel.isRecalculatingTaxes,
-          loading: widget.viewModel.isRecalculatingTaxes,
+          text: 'Recalcular imposto',
+          isDisabled: widget.viewModel.isRecalculatingTaxes,
+          isLoading: widget.viewModel.isRecalculatingTaxes,
         );
       case TaxStatus.pending:
-        return RoundedButton(
+        return ButtonWidget(
           onPressed: widget.viewModel.payTax,
-          label: 'Pagar com saldo da conta',
-          disabled: widget.viewModel.isPayingTax,
-          loading: widget.viewModel.isPayingTax,
+          text: 'Pagar com saldo da conta',
+          isDisabled: widget.viewModel.isPayingTax,
+          isLoading: widget.viewModel.isPayingTax,
         ).visibility(widget.viewModel.userHasActiveBankingAccount);
       default:
         return const SizedBox();
@@ -440,8 +438,7 @@ class _SelectableInputTileState extends State<SelectableInputTile>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: Tokens.colors.neutral.s500),
-              color:
-                  widget.isSelected
+              color: widget.isSelected
                   ? Tokens.colors.neutral.s500
                   : Colors.transparent,
             ),
@@ -451,8 +448,7 @@ class _SelectableInputTileState extends State<SelectableInputTile>
     }
 
     return Padding(
-      padding: EdgeInsets.symmetric(
-          horizontal: Tokens.spacing.s16, vertical: Tokens.spacing.s32),
+      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
       child: InkWell(
         onTap: _handleTap,
         child: Container(
@@ -544,10 +540,10 @@ class _ConfirmPaymentBottomSheetContentState
             style: TextStyle(fontSize: 16, color: Color(0xFF6B7280)),
           ),
           const SizedBox(height: 16),
-          RoundedButton(
-            label: 'Sim, confirmar pagamento',
-            loading: viewModel.isUpdatingTaxStatus,
-            disabled: viewModel.isUpdatingTaxStatus,
+          ButtonWidget(
+            text: 'Sim, confirmar pagamento',
+            isLoading: viewModel.isUpdatingTaxStatus,
+            isDisabled: viewModel.isUpdatingTaxStatus,
             onPressed: () async {
               final wasSuccessful = await viewModel.updateTaxStatus();
 

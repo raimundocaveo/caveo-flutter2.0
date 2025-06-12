@@ -1,4 +1,3 @@
-import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 import 'package:flutter/material.dart';
 
 import '../../design-system/tokens.dart';
@@ -34,48 +33,41 @@ class CustomSegmentedControl<T> extends StatelessWidget {
     this.decoration,
   });
 
-@override
-Widget build(BuildContext context) {
-    return Theme(
-      data: ThemeData(
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-      ),
-      child: CustomSlidingSegmentedControl<T>(
-        initialValue: groupValue,
-        children: children.map((key, child) {
-          return MapEntry(
-            key,
-            Container(
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: padding,
+      child: Row(
+        children: children.entries.map((entry) {
+          final isActive = entry.key == groupValue;
+          return GestureDetector(
+            onTap: () => onValueChanged(entry.key),
+            child: Container(
               height: 30,
+              margin: EdgeInsets.symmetric(horizontal: Tokens.spacing.s8),
               padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s12),
               decoration: BoxDecoration(
+                color: defaultBackgroundColor,
                 border: Border.all(
-                  color: groupValue == key
+                  color: isActive
                       ? AppColors.blueHight
                       : AppColors.baseGreySubtitle,
                 ),
-              
                 borderRadius: BorderRadius.circular(Tokens.borderRadius.r999),
               ),
               child: Center(
-                child: child,
+                child: DefaultTextStyle(
+                  style: TextStyle(
+                    color: isActive ? activeTextColor : defaultTextColor,
+                  ),
+                  child: entry.value,
+                ),
               ),
             ),
           );
-        }),
-        decoration: decoration ??
-            BoxDecoration(
-              color: controlBackgroundColor,
-              borderRadius: BorderRadius.circular(8),
-            ),
-        thumbDecoration: thumbDecoration ??
-            BoxDecoration(
-              color: AppColors.transparent,
-              borderRadius: BorderRadius.circular(40),
-            ),
-        onValueChanged: onValueChanged,
+        }).toList(),
       ),
     );
-}
+  }
 }

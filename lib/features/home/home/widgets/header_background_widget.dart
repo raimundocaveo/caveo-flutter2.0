@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../menu/menu/menu_view.dart';
 
 class BulbTopClipper extends CustomClipper<Path> {
@@ -35,21 +36,12 @@ class HeaderBackgroundWidget extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: 300),
       width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-            center: Alignment.bottomCenter,
-            radius: 1.0,
-            colors: [
-              Tokens.colors.digitalBlue.s500.withOpacity(0.15),
-              const Color(0x00004A59),
-            ],
-            stops: const [0.1, 0.60],
-            transform: const HorizontalStretchTransform(1.5)),
-      ),
-      child: Stack(
-        children: [
-          Column(children: children),
-        ],
+      child: GradientBackground(
+        child: Stack(
+          children: [
+            Column(children: children),
+          ],
+        ),
       ),
     );
   }
