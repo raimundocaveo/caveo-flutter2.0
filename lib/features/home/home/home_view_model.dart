@@ -769,8 +769,9 @@ class HomeViewModel extends HomeProtocol
   Future<void> getTaxesUseCase() async {
     final result = await getTaxes.execute();
 
-    final pending =
-        result.where((element) => element.status == BankingTaxStatus.pending);
+    final pending = result.where((element) =>
+        element.status == BankingTaxStatus.pending ||
+        element.status == BankingTaxStatus.expired);
 
     _totalPendingTaxes = pending.fold(0,
         (previousValue, element) => previousValue + element.value.toDouble());

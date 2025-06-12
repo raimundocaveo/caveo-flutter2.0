@@ -66,37 +66,38 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
           ),
           SizedBox(height: Tokens.spacing.s40),
           Padding(
-              padding: EdgeInsets.only(
-                  left: Tokens.spacing.s20, right: Tokens.spacing.s20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: HomeAccountActionWidget(
-                      onTap: () => Navigator.of(context).pushNamed(
-                        InvoiceFactory.invoiceListRoute,
-                      ),
-                      title: 'Ganhos do mês',
-                      subtitle: widget.viewModel.issuedInvoicesLabel(),
-                      amount: widget.viewModel.isVisibleMoney
-                          ? 'R\$ ••••'
-                          : widget.viewModel.totalIssuedInvoices.toMoney(),
+            padding: EdgeInsets.only(
+                left: Tokens.spacing.s20, right: Tokens.spacing.s20),
+            child: Row(
+              children: [
+                Expanded(
+                  child: HomeAccountActionWidget(
+                    onTap: () => Navigator.of(context).pushNamed(
+                      InvoiceFactory.invoiceListRoute,
                     ),
+                    title: 'Ganhos do mês',
+                    subtitle: widget.viewModel.issuedInvoicesLabel(),
+                    amount: widget.viewModel.isVisibleMoney
+                        ? 'R\$ ••••'
+                        : widget.viewModel.totalIssuedInvoices.toMoney(),
                   ),
-                  SizedBox(width: Tokens.spacing.s12),
-                  Expanded(
-                    child: HomeAccountActionWidget(
-                      onTap: () => Navigator.of(context).pushNamed(
-                        BankingFactory.listTaxesRoute,
-                      ),
-                      title: 'Reserve para tributos',
-                      subtitle: widget.viewModel.pendingTaxesLabel(),
-                      amount: widget.viewModel.isVisibleMoney
-                          ? 'R\$ ••••'
-                          : widget.viewModel.totalPendingTaxes.toMoney(),
+                ),
+                SizedBox(width: Tokens.spacing.s12),
+                Expanded(
+                  child: HomeAccountActionWidget(
+                    onTap: () => Navigator.of(context).pushNamed(
+                      BankingFactory.listTaxesRoute,
                     ),
+                    title: 'Reserve para tributos',
+                    subtitle: widget.viewModel.pendingTaxesLabel(),
+                    amount: widget.viewModel.isVisibleMoney
+                        ? 'R\$ ••••'
+                        : widget.viewModel.totalPendingTaxes.toMoney(),
                   ),
-                ],
-              )),
+                ),
+              ],
+            ),
+          ),
           SizedBox(height: Tokens.spacing.s28),
         ],
       ),
