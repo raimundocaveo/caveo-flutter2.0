@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/alert/alert.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../banking/banking_factory.dart';
 import '../../invoice/invoice_factory.dart';
@@ -48,6 +49,12 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
               ],
             ),
           ),
+          Container(
+            margin: EdgeInsets.only(
+              top: Tokens.spacing.s16,
+            ),
+            child: _renderAlert(),
+          ),
           SizedBox(height: Tokens.spacing.s32),
           Padding(
             padding: EdgeInsets.only(
@@ -66,39 +73,61 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
           ),
           SizedBox(height: Tokens.spacing.s40),
           Padding(
-              padding: EdgeInsets.only(
-                  left: Tokens.spacing.s20, right: Tokens.spacing.s20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: HomeAccountActionWidget(
-                      onTap: () => Navigator.of(context).pushNamed(
-                        InvoiceFactory.invoiceListRoute,
-                      ),
-                      title: 'Ganhos do mês',
-                      subtitle: widget.viewModel.issuedInvoicesLabel(),
-                      amount: widget.viewModel.isVisibleMoney
-                          ? 'R\$ ••••'
-                          : widget.viewModel.totalIssuedInvoices.toMoney(),
+            padding: EdgeInsets.only(
+                left: Tokens.spacing.s20, right: Tokens.spacing.s20),
+            child: Row(
+              children: [
+                Expanded(
+                  child: HomeAccountActionWidget(
+                    onTap: () => Navigator.of(context).pushNamed(
+                      InvoiceFactory.invoiceListRoute,
                     ),
+                    title: 'Ganhos do mês',
+                    subtitle: widget.viewModel.issuedInvoicesLabel(),
+                    amount: widget.viewModel.isVisibleMoney
+                        ? 'R\$ ••••'
+                        : widget.viewModel.totalIssuedInvoices.toMoney(),
                   ),
-                  SizedBox(width: Tokens.spacing.s12),
-                  Expanded(
-                    child: HomeAccountActionWidget(
-                      onTap: () => Navigator.of(context).pushNamed(
-                        BankingFactory.listTaxesRoute,
-                      ),
-                      title: 'Reserve para tributos',
-                      subtitle: widget.viewModel.pendingTaxesLabel(),
-                      amount: widget.viewModel.isVisibleMoney
-                          ? 'R\$ ••••'
-                          : widget.viewModel.totalPendingTaxes.toMoney(),
+                ),
+                SizedBox(width: Tokens.spacing.s12),
+                Expanded(
+                  child: HomeAccountActionWidget(
+                    onTap: () => Navigator.of(context).pushNamed(
+                      BankingFactory.listTaxesRoute,
                     ),
+                    title: 'Reserve para tributos',
+                    subtitle: widget.viewModel.pendingTaxesLabel(),
+                    amount: widget.viewModel.isVisibleMoney
+                        ? 'R\$ ••••'
+                        : widget.viewModel.totalPendingTaxes.toMoney(),
                   ),
-                ],
-              )),
+                ),
+              ],
+            ),
+          ),
           SizedBox(height: Tokens.spacing.s28),
         ],
+      ),
+    );
+  }
+
+  SingleChildRenderObjectWidget _renderAlert() {
+    if (widget.viewModel.sortedHomeAlerts.alerts.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+      child: Alert(
+        onTap: widget.viewModel.sortedHomeAlerts.alerts.first.onTap,
+        type: widget.viewModel.sortedHomeAlerts.alerts.first.alertType,
+        body: Text(
+          widget.viewModel.sortedHomeAlerts.alerts.first.message,
+          style: Tokens.typography.paragraph01Regular.copyWith(
+            color: Tokens.colors.neutral.s50,
+          ),
+        ),
+        isDarkMode: true,
       ),
     );
   }

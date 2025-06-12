@@ -37,6 +37,8 @@ import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
+import 'domain/home_alerts.dart';
+import 'domain/pending_taxes_alert.dart';
 import 'home_view_controller.dart';
 
 class HomeViewModel extends HomeProtocol
@@ -44,6 +46,7 @@ class HomeViewModel extends HomeProtocol
   int _currentChart = 0;
   late int _currentSectionBillingChart;
   List<bool> _isSelectedCharts = [true, false];
+  final ListHomeAlerts _homeAlerts = ListHomeAlerts(alerts: []);
 
   bool? _isVisibleMoney;
   bool? _isLoading;
@@ -504,11 +507,15 @@ class HomeViewModel extends HomeProtocol
     return '20/${nextMonth.toFormattedString(DateFormatType.monthDisplay)}';
   }
 
+  bool hasPendingTaxes() {
+    return totalPendingTaxes > 0;
+  }
+
   @override
   String pendingTaxesLabel() {
-    return totalPendingTaxes <= 0
-        ? 'Nenhum tributo a ser pago'
-        : 'Vence em $nextTaxDueDate';
+    return hasPendingTaxes()
+        ? 'Vence em $nextTaxDueDate'
+        : 'Nenhum tributo a ser pago';
   }
 
   //Private Methods
@@ -760,6 +767,37 @@ class HomeViewModel extends HomeProtocol
     notifyListeners();
   }
 
+  void _checkTaxesAlert({required List<BankingTaxes> taxes}) {
+    final pendingTaxes = PendingTaxesAlert();
+    final result = pendingTaxes.execute(results: taxes);
+
+    final firstDeadline = taxes.isEmpty
+        ? null
+        : taxes
+            .reduce((a, b) => a.deadline.isBefore(b.deadline) ? a : b)
+            .deadline;
+
+    if (result == PendingAlertType.regular) _homeAlerts.addPaidTax();
+    if (result == PendingAlertType.paid) _homeAlerts.addPaidTax();
+    if (result == PendingAlertType.overdue) _homeAlerts.addOverdueTax();
+
+    final deadline = firstDeadline ?? PendingTaxesAlert.taxesDateLimit;
+
+    final isProximoVencimento = pendingTaxes.isClosingOverdue(
+      alert: result,
+      deadline: deadline,
+      currentDate: DateTime.now(),
+    );
+
+    if (isProximoVencimento) {
+      _homeAlerts.addPendingClosingAlert(taxDueDate: deadline.mmmDD());
+    } else {
+      _homeAlerts.addPendingAlert();
+    }
+
+    notifyListeners();
+  }
+
   Future<void> getNotificationsCount() async {
     final count = await getNotificationsCountUseCase.execute();
     _totalNotificationsUnread = count;
@@ -769,12 +807,18 @@ class HomeViewModel extends HomeProtocol
   Future<void> getTaxesUseCase() async {
     final result = await getTaxes.execute();
 
-    final pending =
-        result.where((element) => element.status == BankingTaxStatus.pending);
+    final pending = result.where((element) =>
+        element.status == BankingTaxStatus.pending ||
+        element.status == BankingTaxStatus.expired);
 
     _totalPendingTaxes = pending.fold(0,
         (previousValue, element) => previousValue + element.value.toDouble());
 
+    _checkTaxesAlert(taxes: result);
+
     notifyListeners();
   }
+
+  @override
+  ListHomeAlerts get sortedHomeAlerts => _homeAlerts;
 }

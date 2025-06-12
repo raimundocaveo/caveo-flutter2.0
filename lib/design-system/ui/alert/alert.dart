@@ -12,12 +12,14 @@ class Alert extends StatelessWidget {
   final AlertType type;
   final Widget body;
   final bool isDarkMode;
+  final VoidCallback? onTap;
 
   const Alert({
     super.key,
     required this.type,
     required this.body,
     this.isDarkMode = false,
+    this.onTap,
   });
 
   @override
@@ -32,14 +34,22 @@ class Alert extends StatelessWidget {
       borderRadius: borderRadius,
       child: Stack(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: backgroundColor,
-              borderRadius: borderRadius,
+          Material(
+            color: Colors.transparent,
+            child: Ink(
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                borderRadius: borderRadius,
+              ),
+              child: InkWell(
+                borderRadius: borderRadius,
+                onTap: onTap,
+                child: Padding(
+                  padding: EdgeInsets.all(Tokens.spacing.s16),
+                  child: body,
+                ),
+              ),
             ),
-            width: double.infinity,
-            padding: EdgeInsets.all(Tokens.spacing.s16),
-            child: body,
           ),
           Positioned(
             left: 0,
@@ -70,13 +80,13 @@ class Alert extends StatelessWidget {
         ];
       case AlertType.warning:
         return [
-          Tokens.colors.warning.s400,
-          Tokens.colors.warning.s700,
+          Tokens.colors.warning.s500,
+          Tokens.colors.warning.s500,
         ];
       case AlertType.error:
         return [
-          Tokens.colors.error.s400,
-          Tokens.colors.error.s700,
+          Tokens.colors.error.s500,
+          Tokens.colors.error.s500,
         ];
     }
   }
