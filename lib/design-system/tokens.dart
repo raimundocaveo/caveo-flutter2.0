@@ -252,7 +252,7 @@ class BaseTypography {
 
   final display01Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 24,
     letterSpacing: 0,
   );
@@ -288,14 +288,14 @@ class BaseTypography {
 
   final heading01Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
     fontSize: 20,
     letterSpacing: 0,
   );
 
   final heading02Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 16,
     letterSpacing: 0,
   );
@@ -317,7 +317,7 @@ class BaseTypography {
 
   final subheading01Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 9,
     letterSpacing: 0,
   );
@@ -339,7 +339,7 @@ class BaseTypography {
 
   final paragraph01Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 14,
     letterSpacing: 0,
   );
@@ -361,7 +361,7 @@ class BaseTypography {
 
   final paragraph02Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 12,
     letterSpacing: 0,
   );
@@ -376,7 +376,7 @@ class BaseTypography {
 
   final paragraph03Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 10,
     letterSpacing: 0,
   );
@@ -398,7 +398,7 @@ class BaseTypography {
 
   final caption01Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w500,
     fontSize: 8,
     letterSpacing: 0,
   );
