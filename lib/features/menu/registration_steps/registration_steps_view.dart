@@ -4,6 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../support/components/shadow_separator.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
@@ -78,18 +79,7 @@ class RegistrationStepsView extends StatelessWidget {
             onTapStep: (index) =>
                 viewModel.pageScrollController?.jumpToPage(index),
           ),
-          body: Container(
-            decoration: BoxDecoration(
-              gradient: RadialGradient(
-                  center: Alignment.bottomCenter,
-                  radius: 1.0,
-                  colors: [
-                    Tokens.colors.digitalBlue.s500.withOpacity(0.15),
-                    const Color(0x00004A59),
-                  ],
-                  stops: const [0.1, 0.60],
-                  transform: const HorizontalStretchTransform(1.5)),
-            ),
+          body: GradientBackground(
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -151,21 +141,16 @@ class RegistrationStepsView extends StatelessWidget {
                                       );
                                     },
                                     separatorBuilder: (_, __) {
-                                      return const SizedBox(
+                                      return SizedBox(
                                         width: 56,
                                         child: Divider(
                                             thickness: 2,
-                                            color: AppColors.white15),
+                                            color: Tokens
+                                                .colors.darkBackground.s100),
                                       );
                                     },
                                   ),
                                 ),
-                                // const ShadowSeparator(
-                                //   width: 16,
-                                //   height: 40,
-                                //   color: AppColors.blue01,
-                                //   vertical: true,
-                                // ),
                               ],
                             ),
                           ),

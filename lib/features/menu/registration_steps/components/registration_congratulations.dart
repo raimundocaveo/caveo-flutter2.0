@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
+import '../../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -24,10 +27,12 @@ class RegistrationCongratulations extends StatefulWidget {
   final bool isConcludeButtonVisible;
 
   @override
-  State<RegistrationCongratulations> createState() => _RegistrationPageViewState();
+  State<RegistrationCongratulations> createState() =>
+      _RegistrationPageViewState();
 }
 
-class _RegistrationPageViewState extends State<RegistrationCongratulations> with SingleTickerProviderStateMixin {
+class _RegistrationPageViewState extends State<RegistrationCongratulations>
+    with SingleTickerProviderStateMixin {
   var _imageScale = 0.0;
   var _circleScale = 0.0;
   var _confettiOpacity = 0.0;
@@ -64,8 +69,7 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Container(
-        color: AppColors.blue01,
+      child: GradientBackground(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -81,9 +85,9 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                     child: AspectRatio(
                       aspectRatio: 1.0,
                       child: Container(
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.blueLightGrey,
+                          color: Tokens.colors.brand.s700,
                         ),
                       ),
                     ),
@@ -122,33 +126,33 @@ class _RegistrationPageViewState extends State<RegistrationCongratulations> with
                 ),
               ],
             ),
-            Text(
-              widget.step.name,
-              style: AppFonts.golosTextMedium(16, widget.step.status.color),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              widget.step.title,
-              style: AppFonts.golosTextBold(40, AppColors.white),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            Visibility(
-              visible: widget.step.description?.isNotEmpty ?? false,
-              child: Text(
-                widget.step.description ?? '',
-                style: AppFonts.golosTextRegular(16, AppColors.white07),
-                textAlign: TextAlign.center,
-              ),
-            ),
+            Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(widget.step.name,
+                      style: Tokens.typography.paragraph01Medium
+                          .copyWith(color: widget.step.status.color)),
+                  const SizedBox(height: 8),
+                  Text(widget.step.title,
+                      style: Tokens.typography.display01Bold
+                          .copyWith(color: Tokens.colors.brandWhite.s50)),
+                  const SizedBox(height: 12),
+                  Visibility(
+                    visible: widget.step.description?.isNotEmpty ?? false,
+                    child: Text(widget.step.description ?? '',
+                        style: Tokens.typography.paragraph01Regular
+                            .copyWith(color: AppColors.white07)),
+                  ),
+                ]),
             Visibility(
               visible: widget.isConcludeButtonVisible,
               child: Padding(
                 padding: const EdgeInsets.only(top: 32),
-                child: RoundedButton(
-                  label: l10n.registrationStepsConcludeInputTitle,
+                child: ButtonWidget(
+                  text: l10n.registrationStepsConcludeInputTitle,
                   onPressed: widget.didTapConclude,
+                  variant: ButtonVariant.secondary,
                 ),
               ),
             ),

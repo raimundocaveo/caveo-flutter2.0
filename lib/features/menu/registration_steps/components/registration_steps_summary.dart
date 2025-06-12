@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
@@ -27,21 +28,23 @@ class RegistrationStepsSummary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          title,
-          style: AppFonts.golosTextMedium(20, AppColors.white),
-        ),
+        Text(title,
+            style: Tokens.typography.display01Medium
+                .copyWith(color: Tokens.colors.brandWhite.s50)),
         const SizedBox(height: 12),
         Text(
-          l10n.registrationStepsCompletesLabel(steps.countCompleteRegistrations, steps.length),
-          style: AppFonts.golosTextRegular(16, AppColors.white07),
+          l10n.registrationStepsCompletesLabel(
+              steps.countCompleteRegistrations, steps.length),
+          style: Tokens.typography.heading02Regular
+              .copyWith(color: AppColors.white07),
         ),
         const SizedBox(height: 24),
         Wrap(
           spacing: 16,
           runSpacing: 8,
           children: RegistrationStatusEnum.values.reversed.map((status) {
-            return RegistrationStatusChip(title: status.title, color: status.color);
+            return RegistrationStatusChip(
+                title: status.title, color: status.color);
           }).toList(),
         ),
         const SizedBox(height: 24),

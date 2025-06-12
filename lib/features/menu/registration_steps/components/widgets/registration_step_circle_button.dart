@@ -30,11 +30,15 @@ class RegistrationStepCircleButton extends StatelessWidget {
               shape: const CircleBorder(),
               side: BorderSide(
                 width: 2,
-                color: step.status == RegistrationStatusEnum.progress ? AppColors.white : AppColors.transparent,
+                color: step.status == RegistrationStatusEnum.progress
+                    ? AppColors.white
+                    : AppColors.transparent,
               ),
               backgroundColor: switch (step.status) {
-                RegistrationStatusEnum.complete => AppColors.green,
-                RegistrationStatusEnum.incomplete => AppColors.white15,
+                RegistrationStatusEnum.complete =>
+                  Tokens.colors.brandGreen.s500,
+                RegistrationStatusEnum.incomplete =>
+                  Tokens.colors.darkBackground.s100,
                 RegistrationStatusEnum.progress => AppColors.transparent,
               },
               foregroundColor: AppColors.transparent,
@@ -42,9 +46,10 @@ class RegistrationStepCircleButton extends StatelessWidget {
             child: Text(
               step.stepIndex.toString(),
               textAlign: TextAlign.center,
-              style: AppFonts.golosTextMedium(
-                16,
-                step.status == RegistrationStatusEnum.incomplete ? AppColors.blue01 : AppColors.white,
+              style: Tokens.typography.paragraph01Medium.copyWith(
+                color: step.status == RegistrationStatusEnum.incomplete
+                    ? Tokens.colors.darkBackground.s500
+                    : Tokens.colors.brandWhite.s50,
               ),
             ),
           ),
@@ -53,7 +58,7 @@ class RegistrationStepCircleButton extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(100),
-                color: AppColors.white,
+                color: Tokens.colors.brandWhite.s50,
               ),
               child: Icon(
                 Icons.check_rounded,

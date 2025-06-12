@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
-import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -88,19 +87,22 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
             children: [
               Text(
                 widget.step.name,
-                style: AppFonts.golosTextMedium(16, widget.step.status.color),
+                style: Tokens.typography.paragraph01Regular
+                    .copyWith(color: widget.step.status.color),
               ),
               const SizedBox(height: 12),
               Text(
                 widget.step.title,
-                style: AppFonts.golosTextBold(20, Tokens.colors.brandWhite.s50),
+                style: Tokens.typography.display01Bold
+                    .copyWith(color: Tokens.colors.brandWhite.s50),
               ),
               const SizedBox(height: 12),
               Visibility(
                 visible: widget.step.description?.isNotEmpty ?? false,
                 child: Text(
                   widget.step.description ?? '',
-                  style: AppFonts.golosTextRegular(16, AppColors.white07),
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: AppColors.white07),
                 ),
               ),
               switch (widget.step.stepIndex) {
@@ -109,6 +111,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                     child: ButtonWidget(
                       text: l10n.registrationStepsEmitCertificateInputTitle,
                       onPressed: widget.onTapEmitCertificate,
+                      variant: ButtonVariant.secondary,
                     ),
                   ),
                 stepFour => Column(
@@ -120,6 +123,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                               .registrationStepsSeeDocumentsWalletInputTitle,
                           onPressed: widget.onTapMyWallet,
                           icon: const Icon(Icons.article_outlined),
+                          variant: ButtonVariant.secondary,
                         ),
                       ),
                       Visibility(
@@ -129,6 +133,7 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                           child: ButtonWidget(
                             text: widget.stepFourCustomButtonLabel,
                             onPressed: widget.onTapStepFourCustomButton,
+                            variant: ButtonVariant.secondary,
                           ),
                         ),
                       ),
