@@ -87,13 +87,13 @@ void main() {
       results: [createPendingTax()],
     );
 
-    final checkProximoVencimento = pendingTax.isClosingOverdue(
+    final isClosingToOverdue = pendingTax.isClosingOverdue(
       alert: alert,
       deadline: taxesDateLimit,
       currentDate: DateTime(DateTime.now().year, DateTime.now().month, 10),
     );
 
-    expect(checkProximoVencimento, false);
+    expect(isClosingToOverdue, false);
   });
 
   test(
@@ -107,12 +107,12 @@ void main() {
 
     final overdueDate = DateTime(DateTime.now().year, DateTime.now().month, 18);
 
-    final checkProximoVencimento = pendingTax.isClosingOverdue(
+    final isClosingToOverdue = pendingTax.isClosingOverdue(
       alert: alert,
       deadline: taxesDateLimit,
       currentDate: overdueDate,
     );
 
-    expect(checkProximoVencimento, true);
+    expect(isClosingToOverdue, true);
   });
 }
