@@ -5,6 +5,7 @@ import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../design-system/tokens.dart';
 import '../../../../../../qitech_keys.dart';
 import 'face_recognition_service.dart';
 
@@ -30,10 +31,14 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
         documentNumber: documentNumber,
       );
 
+      final brandColor = Tokens.colors.brand.s700;
+      final brandColorString =
+          '#${brandColor.value.toRadixString(16).substring(2)}';
+
       final response = await qiTechPlugin.startFaceRecon(
         QitechApiKeys.faceReconKeyAccountAuthorization,
         sessionId,
-        '#1D4ED8',
+        brandColorString,
         '#ffffff',
         QiTechEnvironmentKeys.faceReconEnvironment,
         qi_tech.FaceReconAudioConfiguration.disable,

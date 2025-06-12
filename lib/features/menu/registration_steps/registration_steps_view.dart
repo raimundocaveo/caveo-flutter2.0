@@ -198,7 +198,6 @@ class RegistrationStepsView extends StatelessWidget {
                                 );
                               },
                             ),
-                            // const ShadowSeparator(color: AppColors.blue01),
                           ],
                         ),
                       ),

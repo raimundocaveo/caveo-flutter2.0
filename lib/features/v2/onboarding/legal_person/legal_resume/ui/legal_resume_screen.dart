@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
+import '../../../../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
@@ -104,12 +105,12 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     final viewModel = context.watch<LegalResumeViewModel>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Tokens.colors.darkBackground.s500,
       appBar: OnboardingHeaderWidget(
-        backgroundColor: Tokens.colors.neutral.s50,
+        backgroundColor: Tokens.colors.darkBackground.s500,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          color: Tokens.colors.brand.s800,
+          color: Tokens.colors.lightBackground.s500,
           onPressed: () {
             Navigator.pop(context);
           },
@@ -143,32 +144,34 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                     direction: Axis.vertical,
                     children: [
                       Container(
-                        padding: EdgeInsets.fromLTRB(
-                          Tokens.spacing.s16,
-                          Tokens.spacing.s16,
-                          Tokens.spacing.s16,
-                          Tokens.spacing.s24,
-                        ),
-                        color: Tokens.colors.neutral.s50,
-                        child: Column(
-                          children: [
-                            Text(
-                              'Aqui estão os dados para abertura da sua empresa',
-                              style: Tokens.typography.display01Bold.copyWith(
-                                color: Tokens.colors.brand.s900,
-                              ),
+                          padding: EdgeInsets.fromLTRB(
+                            Tokens.spacing.s16,
+                            Tokens.spacing.s16,
+                            Tokens.spacing.s16,
+                            Tokens.spacing.s24,
+                          ),
+                          color: Tokens.colors.neutral.s50,
+                          child: GradientBackground(
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Aqui estão os dados para abertura da sua empresa',
+                                  style:
+                                      Tokens.typography.display01Bold.copyWith(
+                                    color: Tokens.colors.neutralLight.s500,
+                                  ),
+                                ),
+                                SizedBox(height: Tokens.spacing.s4),
+                                Text(
+                                  'É só revisar e confirmar se está tudo certo para solicitarmos a abertura da sua empresa.',
+                                  style: Tokens.typography.paragraph01Regular
+                                      .copyWith(
+                                    color: Tokens.colors.neutralLight.s600,
+                                  ),
+                                ),
+                              ],
                             ),
-                            SizedBox(height: Tokens.spacing.s4),
-                            Text(
-                              'É só revisar e confirmar se está tudo certo para solicitarmos a abertura da sua empresa.',
-                              style:
-                                  Tokens.typography.paragraph01Regular.copyWith(
-                                color: Tokens.colors.neutral.s600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                          )),
                       Container(
                         padding: EdgeInsets.symmetric(
                           horizontal: Tokens.spacing.s16,

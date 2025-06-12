@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
+import '../../../../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
@@ -72,9 +73,16 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     final viewModel = context.watch<PersonalResumeViewModel>();
 
     return Scaffold(
-      backgroundColor: Tokens.colors.neutral.s50,
+      backgroundColor: Tokens.colors.darkBackground.s500,
       appBar: OnboardingHeaderWidget(
-        backgroundColor: Tokens.colors.neutral.s50,
+        backgroundColor: Tokens.colors.darkBackground.s500,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          color: Tokens.colors.lightBackground.s500,
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
       ),
       extendBodyBehindAppBar: true,
       extendBody: true,
@@ -98,18 +106,19 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                     direction: Axis.vertical,
                     children: [
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: Tokens.spacing.s16,
-                        ),
-                        child: Column(
-                          children: [
-                            const PersonResumeTitle(),
-                            SizedBox(
-                              height: Tokens.spacing.s24,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: Tokens.spacing.s16,
+                          ),
+                          child: GradientBackground(
+                            child: Column(
+                              children: [
+                                const PersonResumeTitle(),
+                                SizedBox(
+                                  height: Tokens.spacing.s24,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
+                          )),
                       Container(
                         decoration: const BoxDecoration(
                           color: Colors.white,

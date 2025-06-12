@@ -17,14 +17,14 @@ class PersonResumeTitle extends StatelessWidget {
           Text(
             'Aqui estão seus dados pessoais',
             style: Tokens.typography.display01Bold.copyWith(
-              color: Tokens.colors.brand.s900,
+              color: Tokens.colors.neutralLight.s500,
             ),
           ),
           SizedBox(height: Tokens.spacing.s8),
           Text(
             'Verifique se suas informações estão certas. Informe também as que estão faltando.',
             style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutral.s600,
+              color: Tokens.colors.neutralLight.s600,
             ),
           ),
         ],

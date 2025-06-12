@@ -130,23 +130,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Olá, ${viewModel.user?.name ?? '-'}',
-                        style: AppFonts.golosTextRegular(
-                          18,
-                          Tokens.colors.neutral.s500,
-                        ),
-                      ),
+                      Text('Olá, ${viewModel.user?.name ?? '-'}',
+                          style: Tokens.typography.heading02Regular
+                              .copyWith(color: Tokens.colors.neutralDark.s400)),
                       SizedBox(height: Tokens.spacing.s4),
                       Text(
-                        'Vamos começar a abrir a sua\n'
-                        'empresa? Tudo acontece por aqui! É\n'
-                        'só seguir os passos abaixo.',
-                        style: AppFonts.golosTextBold(
-                          18,
-                          Tokens.colors.neutral.s900,
-                        ),
-                      ),
+                          'Vamos começar a abrir a sua\n'
+                          'empresa? Tudo acontece por aqui! É\n'
+                          'só seguir os passos abaixo.',
+                          style: Tokens.typography.heading01Bold
+                              .copyWith(color: Tokens.colors.neutralDark.s500)),
                       SizedBox(height: Tokens.spacing.s24),
                       OnboardingTimelineWidget(
                         currentStep: viewModel.onboardingModel.currentStep,
