@@ -32,10 +32,6 @@ class HomeActionSection extends StatelessWidget {
   });
 
   List<Widget> _buildBody() {
-    if (child != null) {
-      return [child!];
-    }
-
     if (actions == null || actions!.isEmpty) {
       return <Widget>[];
     }
@@ -73,11 +69,13 @@ class HomeActionSection extends StatelessWidget {
             ),
           ),
           SizedBox(height: Tokens.spacing.s20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: _buildBody(),
-          ),
+          child == null
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: _buildBody(),
+                )
+              : child!,
           SizedBox(height: Tokens.spacing.s32),
         ],
       ),

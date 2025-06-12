@@ -13,6 +13,7 @@ class Alert extends StatelessWidget {
   final Widget body;
   final bool isDarkMode;
   final VoidCallback? onTap;
+  final EdgeInsets? padding;
 
   const Alert({
     super.key,
@@ -20,6 +21,7 @@ class Alert extends StatelessWidget {
     required this.body,
     this.isDarkMode = false,
     this.onTap,
+    this.padding,
   });
 
   @override
@@ -45,7 +47,7 @@ class Alert extends StatelessWidget {
                 borderRadius: borderRadius,
                 onTap: onTap,
                 child: Padding(
-                  padding: EdgeInsets.all(Tokens.spacing.s16),
+                  padding: padding ?? EdgeInsets.all(Tokens.spacing.s16),
                   child: body,
                 ),
               ),
@@ -60,8 +62,6 @@ class Alert extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: gradientColors,
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
                 ),
               ),
             ),

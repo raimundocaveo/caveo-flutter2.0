@@ -344,25 +344,25 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onOverdueTaxesExpired = () {
-      showDefaultBottomSheet(
-        title: 'Tributo vencido',
-        iconPath: Constants.icAttention3dYellow,
-        message:
-            'Opa, você tem tributo(s) vencido(s). Que tal recalcular e pagar agora mesmo?',
-        confirmButtonLabel: 'Ver tributos vencidos',
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        onTapConfirmButton: () {
-          Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
-        },
-        actionSpacingBottom: 16,
-        confirmButtonColor: Tokens.colors.error.s500,
-        cancelButtonLabel: 'Fechar',
-        onTapCancelButton: () {
-          Navigator.of(context).pop();
-        },
-        height: 420,
-      );
+      // showDefaultBottomSheet(
+      //   title: 'Tributo vencido',
+      //   iconPath: Constants.icAttention3dYellow,
+      //   message:
+      //       'Opa, você tem tributo(s) vencido(s). Que tal recalcular e pagar agora mesmo?',
+      //   confirmButtonLabel: 'Ver tributos vencidos',
+      //   buttonFontSize: 16,
+      //   titleFontSize: 20,
+      //   onTapConfirmButton: () {
+      //     Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
+      //   },
+      //   actionSpacingBottom: 16,
+      //   confirmButtonColor: Tokens.colors.error.s500,
+      //   cancelButtonLabel: 'Fechar',
+      //   onTapCancelButton: () {
+      //     Navigator.of(context).pop();
+      //   },
+      //   height: 420,
+      // );
     };
 
     widget.viewModel.onTapStatements = () {
