@@ -21,13 +21,36 @@ class HomeActionData {
 
 class HomeActionSection extends StatelessWidget {
   final String title;
-  final List<HomeActionData> actions;
+  final List<HomeActionData>? actions;
+  final Widget? child;
 
   const HomeActionSection({
     super.key,
     required this.title,
-    required this.actions,
+    this.actions,
+    this.child,
   });
+
+  List<Widget> _buildBody() {
+    if (child != null) {
+      return [child!];
+    }
+
+    if (actions == null || actions!.isEmpty) {
+      return <Widget>[];
+    }
+
+    return actions!
+        .where((action) => action.isVisible)
+        .map(
+          (action) => HomeActionButton(
+            label: action.label,
+            iconAssetPath: action.iconAssetPath,
+            onPressed: action.onPressed,
+          ),
+        )
+        .toList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +76,7 @@ class HomeActionSection extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: actions
-                .map((action) => HomeActionButton(
-                      label: action.label,
-                      iconAssetPath: action.iconAssetPath,
-                      onPressed: action.onPressed,
-                    ))
-                .toList(),
+            children: _buildBody(),
           ),
           SizedBox(height: Tokens.spacing.s32),
         ],
