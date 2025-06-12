@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/components/skip_button.dart';
 import '../../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../../support/styles/application_colors.dart';
@@ -28,14 +29,14 @@ class OnboardingView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-      backgroundColor: ApplicationColors.lightGrey03,
+      backgroundColor: Tokens.colors.neutralDark.s50,
       body: Stack(
         children: [
           ClipPath(
             clipper: RoundedBottomPath(),
             child: Container(
               height: 500,
-              color: ApplicationColors.white,
+              color: Tokens.colors.neutralDark.s50,
             ),
           ),
           Padding(

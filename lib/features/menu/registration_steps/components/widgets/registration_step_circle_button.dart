@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../design-system/tokens.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../models/registration_status_enum.dart';
@@ -54,10 +55,10 @@ class RegistrationStepCircleButton extends StatelessWidget {
                 borderRadius: BorderRadius.circular(100),
                 color: AppColors.white,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.check_rounded,
                 size: 16,
-                color: AppColors.green,
+                color: Tokens.colors.brandGreen.s500,
               ),
             ),
           ),
