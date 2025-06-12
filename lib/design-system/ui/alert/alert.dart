@@ -80,13 +80,13 @@ class Alert extends StatelessWidget {
         ];
       case AlertType.warning:
         return [
-          Tokens.colors.warning.s400,
-          Tokens.colors.warning.s700,
+          Tokens.colors.warning.s500,
+          Tokens.colors.warning.s500,
         ];
       case AlertType.error:
         return [
-          Tokens.colors.error.s400,
-          Tokens.colors.error.s700,
+          Tokens.colors.error.s500,
+          Tokens.colors.error.s500,
         ];
     }
   }
