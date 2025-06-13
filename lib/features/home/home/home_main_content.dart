@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/utils/constants.dart';
+import '../../../support/utils/svg_viewer.dart';
 import '../../banking/tax_simulator/tax_simulator_view.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import 'home_view.dart';
@@ -57,7 +59,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 label: pixLabel,
                 iconAssetPath: Constants.pixIcon,
                 onPressed: widget.vm.didTapTransfers,
-                isVisible: widget.vm.userHasBankingAccount,
+                isVisible: widget.vm.userHasActiveBankingAccount,
               ),
               HomeActionData(
                 label: 'Pagar tributos',
@@ -69,6 +71,11 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 iconAssetPath: Constants.servicesIcon,
                 onPressed: widget.vm.didTapServices,
               ),
+              HomeActionData(
+                  label: 'Ver relatórios',
+                  iconAssetPath: Constants.reportsIcon,
+                  onPressed: widget.vm.didTapMonthlyReport,
+                  isVisible: !widget.vm.userHasActiveBankingAccount),
             ],
           ),
           Divider(
@@ -85,6 +92,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                   Navigator.pushNamed(context, WalletViewController.route,
                       arguments: widget.vm.enterpriseId);
                 },
+                isVisible: widget.vm.userHasActiveBankingAccount,
               ),
               HomeActionData(
                 label: 'Simulador de tributos',
@@ -105,6 +113,35 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 isVisible: widget.vm.userHasBankingAccount,
               ),
             ],
+          ).visibility(widget.vm.userHasActiveBankingAccount),
+          HomeActionSection(
+            title: 'Ferramentas de apoio',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _ExpandedButton(
+                  title: 'Meus documentos',
+                  icon: Constants.documentsIcon,
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    WalletViewController.route,
+                    arguments: widget.vm.enterpriseId,
+                  ),
+                ),
+                SizedBox(height: Tokens.spacing.s12),
+                _ExpandedButton(
+                  title: 'Simulador de tributos',
+                  icon: Constants.simulatorIcon,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
+                  ),
+                ),
+              ],
+            ),
+          ).visibility(!widget.vm.userHasActiveBankingAccount),
+          Divider(
+            color: Tokens.colors.neutral.s200,
+            thickness: 1,
           ),
           HomeActionSection(
             title: 'Descubra mais',
@@ -130,6 +167,54 @@ class _HomeMainContentState extends State<HomeMainContent> {
           ),
           SizedBox(height: Tokens.spacing.s80),
         ],
+      ),
+    );
+  }
+}
+
+class _ExpandedButton extends StatelessWidget {
+  final String title;
+  final String icon;
+  final VoidCallback? onTap;
+
+  const _ExpandedButton({
+    required this.title,
+    required this.icon,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Tokens.borderRadius.r20),
+        onTap: onTap,
+        child: Ink(
+          decoration: BoxDecoration(
+            color: Tokens.colors.neutral.s100,
+            borderRadius: BorderRadius.circular(Tokens.borderRadius.r20),
+          ),
+          padding: EdgeInsets.all(Tokens.spacing.s20),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: Tokens.typography.paragraph01Medium.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
+                ),
+              ),
+              SizedBox(width: Tokens.spacing.s12),
+              SvgViewer(
+                assetPath: icon,
+                width: Tokens.spacing.s24,
+                height: Tokens.spacing.s24,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
