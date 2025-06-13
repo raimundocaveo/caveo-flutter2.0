@@ -14,6 +14,7 @@ class Alert extends StatelessWidget {
   final bool isDarkMode;
   final VoidCallback? onTap;
   final EdgeInsets? padding;
+  final Color? backgroundColor;
 
   const Alert({
     super.key,
@@ -22,13 +23,14 @@ class Alert extends StatelessWidget {
     this.isDarkMode = false,
     this.onTap,
     this.padding,
+    this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     final gradientColors = _getGradientColors(type);
     final borderRadius = BorderRadius.circular(Tokens.borderRadius.r12);
-    final backgroundColor = isDarkMode
+    final backgroundColorMode = isDarkMode
         ? Tokens.colors.brand.s800
         : Tokens.colors.lightBackground.s500;
 
@@ -40,7 +42,7 @@ class Alert extends StatelessWidget {
             color: Colors.transparent,
             child: Ink(
               decoration: BoxDecoration(
-                color: backgroundColor,
+                color: backgroundColor ?? backgroundColorMode,
                 borderRadius: borderRadius,
               ),
               child: InkWell(

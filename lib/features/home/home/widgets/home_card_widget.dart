@@ -20,17 +20,16 @@ class HomeCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Tokens.colors.neutral.s100,
         borderRadius: BorderRadius.circular(Tokens.spacing.s12),
       ),
       child: Alert(
+        backgroundColor: Tokens.colors.neutral.s100,
         onTap: onTap,
         padding: EdgeInsets.zero,
         type: AlertType.success,
         body: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // força o texto a ocupar só o espaço restante
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(
@@ -41,7 +40,6 @@ class HomeCardWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // título + subtítulo
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -63,7 +61,6 @@ class HomeCardWidget extends StatelessWidget {
                         ),
                       ],
                     ),
-                    // "Acessar" + ícone
                     Row(
                       children: [
                         Text(
