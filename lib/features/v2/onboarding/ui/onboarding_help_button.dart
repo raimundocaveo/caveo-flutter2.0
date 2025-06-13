@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../view_models/help_button_viewmodel.dart';
 
 class OnboardingHelpButton extends StatefulWidget {
@@ -58,32 +59,27 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            'Ajuda',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF6B7280),
-            ),
-          ),
+          Text('Ajuda',
+              style: Tokens.typography.paragraph01Medium
+                  .copyWith(color: Tokens.colors.lightBackground.s500)),
           const SizedBox(width: 8),
           ListenableBuilder(
               listenable: viewModel.helpCommand,
               builder: (context, snapshot) {
                 if (viewModel.helpCommand.isRunning) {
-                  return const SizedBox(
+                  return SizedBox(
                     height: 16,
                     width: 16,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Color(0xFF6B7280),
+                      color: Tokens.colors.lightBackground.s500,
                     ),
                   );
                 }
 
-                return const Icon(
+                return Icon(
                   Icons.help_outline,
-                  color: Color(0xFF6B7280),
+                  color: Tokens.colors.lightBackground.s500,
                 );
               }),
         ],

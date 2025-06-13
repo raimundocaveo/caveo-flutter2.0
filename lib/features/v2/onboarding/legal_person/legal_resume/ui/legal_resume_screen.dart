@@ -105,7 +105,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     final viewModel = context.watch<LegalResumeViewModel>();
 
     return Scaffold(
-      backgroundColor: Tokens.colors.darkBackground.s500,
+      backgroundColor: Tokens.colors.neutralDark.s50,
       appBar: OnboardingHeaderWidget(
         backgroundColor: Tokens.colors.darkBackground.s500,
         leading: IconButton(
@@ -150,7 +150,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                             Tokens.spacing.s16,
                             Tokens.spacing.s24,
                           ),
-                          color: Tokens.colors.neutral.s50,
+                          color: Tokens.colors.darkBackground.s500,
                           child: GradientBackground(
                             child: Column(
                               children: [
