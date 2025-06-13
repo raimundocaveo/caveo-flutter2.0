@@ -83,12 +83,14 @@ class HomeCardWidget extends StatelessWidget {
             ),
             // imagem com largura fixa
             ClipRRect(
-              borderRadius: BorderRadius.circular(Tokens.spacing.s12),
+              borderRadius: BorderRadius.only(
+                topRight: Radius.circular(Tokens.spacing.s12),
+                bottomRight: Radius.circular(Tokens.spacing.s12),
+              ),
               child: Image.asset(
                 imageUrl,
                 width: 100,
                 height: 146,
-                fit: BoxFit.cover,
               ),
             ),
           ],
