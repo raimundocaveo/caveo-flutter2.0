@@ -385,7 +385,6 @@ class HomeViewModel extends HomeProtocol
 
         _expirationInvoiceDate = overdueDate;
 
-        onOverdueTaxesExpired?.call();
         break;
       case TaxesStatus.expiring:
         onOverdueTaxesExpiring?.call();

@@ -55,7 +55,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(Myself? profile)? showDocumentCollector;
   void Function()? onDigitalCertificateExpiring;
   void Function()? onDigitalCertificateExpired;
-  void Function()? onOverdueTaxesExpired;
+
   void Function(String description)? showErrorMessage;
   void Function()? onOverdueTaxesExpiring;
   Future<void> Function(void Function()? onCompleted, void Function()? onFalse)?
@@ -340,28 +340,6 @@ class _HomeViewControllerState extends State<HomeViewController>
       //   onTapConfirmButton: () {
       //     Navigator.pushNamed(context, MonthTaxesViewController.route);
       //   },
-      // );
-    };
-
-    widget.viewModel.onOverdueTaxesExpired = () {
-      // showDefaultBottomSheet(
-      //   title: 'Tributo vencido',
-      //   iconPath: Constants.icAttention3dYellow,
-      //   message:
-      //       'Opa, você tem tributo(s) vencido(s). Que tal recalcular e pagar agora mesmo?',
-      //   confirmButtonLabel: 'Ver tributos vencidos',
-      //   buttonFontSize: 16,
-      //   titleFontSize: 20,
-      //   onTapConfirmButton: () {
-      //     Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
-      //   },
-      //   actionSpacingBottom: 16,
-      //   confirmButtonColor: Tokens.colors.error.s500,
-      //   cancelButtonLabel: 'Fechar',
-      //   onTapCancelButton: () {
-      //     Navigator.of(context).pop();
-      //   },
-      //   height: 420,
       // );
     };
 
