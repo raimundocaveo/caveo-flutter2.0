@@ -16,6 +16,21 @@ class HomeMainContent extends StatefulWidget {
   State<HomeMainContent> createState() => _HomeMainContentState();
 }
 
+final items = [
+  {
+    'title': 'Fechamento mensal',
+    'subtitle': 'Acompanhe o fechamento do mês',
+    'imageUrl':
+        'https://images.pexels.com/photos/5697260/pexels-photo-5697260.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+  },
+  {
+    'title': 'Projeção anual',
+    'subtitle': 'Veja a previsão do ano',
+    'imageUrl':
+        'https://images.pexels.com/photos/4386396/pexels-photo-4386396.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+  },
+];
+
 class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
@@ -98,16 +113,15 @@ class _HomeMainContentState extends State<HomeMainContent> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 physics: const ClampingScrollPhysics(),
-                itemCount: 2,
+                itemCount: items.length,
                 separatorBuilder: (_, __) =>
                     SizedBox(width: Tokens.spacing.s12),
-                itemBuilder: (_, __) => SizedBox(
+                itemBuilder: (_, index) => SizedBox(
                   width: 353,
                   child: HomeCardWidget(
-                    title: 'Fechamento mensal',
-                    subtitle: 'Acompanhe o fechamento do mês',
-                    imageUrl:
-                        'https://images.pexels.com/photos/5697260/pexels-photo-5697260.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+                    title: items[index]['title']!,
+                    subtitle: items[index]['subtitle']!,
+                    imageUrl: items[index]['imageUrl']!,
                     onTap: () => {},
                   ),
                 ),
