@@ -51,6 +51,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   void didTapBankStatement();
   void onChartChange(int page);
   void didTapNotifactions();
+  Future<void> didTapDiscoverMore(String link);
 }
 
 class HomeView extends StatelessWidget {

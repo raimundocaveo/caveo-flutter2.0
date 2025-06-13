@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../api/routes/banking_routes.dart';
 import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
@@ -293,6 +294,15 @@ class HomeViewModel extends HomeProtocol
       _isSelectedCharts[index] = true;
 
       notifyListeners();
+    }
+  }
+
+  @override
+  Future<void> didTapDiscoverMore(String link) async {
+    if (await canLaunchUrl(Uri.parse(link))) {
+      await launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication);
+    } else {
+      showErrorMessage?.call('Não foi possível abrir o link');
     }
   }
 

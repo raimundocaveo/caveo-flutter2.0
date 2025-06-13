@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
-import '../../../design-system/ui/alert/alert.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
@@ -18,19 +17,33 @@ class HomeMainContent extends StatefulWidget {
   State<HomeMainContent> createState() => _HomeMainContentState();
 }
 
-final items = [
-  {
-    'title': 'Fechamento mensal',
-    'subtitle': 'Acompanhe o fechamento do mês',
-    'imageUrl':
-        'https://images.pexels.com/photos/5697260/pexels-photo-5697260.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-  },
-  {
-    'title': 'Projeção anual',
-    'subtitle': 'Veja a previsão do ano',
-    'imageUrl':
-        'https://images.pexels.com/photos/4386396/pexels-photo-4386396.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-  },
+class HomeItems {
+  final String title;
+  final String subtitle;
+  final String imageUrl;
+  final String link;
+  HomeItems({
+    required this.title,
+    required this.subtitle,
+    required this.imageUrl,
+    required this.link,
+  });
+}
+
+final List<HomeItems> items = [
+  HomeItems(
+    title: 'Indique e ganhe!',
+    subtitle: 'Na Caveo sua indicação se transforma em benefícios exclusivos.',
+    imageUrl: Constants.icPersonUsingPhone,
+    link: 'https://caveo.ac-page.com/landing-mgm-app?test=true',
+  ),
+  HomeItems(
+    title: 'Comunidade Caveo',
+    subtitle:
+        'Acesse sua plataforma de conteúdo exclusiva para clientes Caveo.',
+    imageUrl: Constants.icCaveoCommunity,
+    link: 'https://caveo.themembers.com.br',
+  )
 ];
 
 class _HomeMainContentState extends State<HomeMainContent> {
@@ -154,12 +167,16 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 separatorBuilder: (_, __) =>
                     SizedBox(width: Tokens.spacing.s12),
                 itemBuilder: (_, index) => SizedBox(
-                  width: 353,
+                  width: 330,
                   child: HomeCardWidget(
-                    title: items[index]['title']!,
-                    subtitle: items[index]['subtitle']!,
-                    imageUrl: items[index]['imageUrl']!,
-                    onTap: () => {},
+                    title: items[index].title,
+                    subtitle: items[index].subtitle,
+                    imageUrl: items[index].imageUrl,
+                    onTap: () => {
+                      widget.vm.didTapDiscoverMore(
+                        items[index].link,
+                      )
+                    },
                   ),
                 ),
               ),
