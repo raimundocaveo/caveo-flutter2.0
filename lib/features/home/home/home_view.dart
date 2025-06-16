@@ -98,7 +98,6 @@ class HomeView extends StatelessWidget {
                         color: Tokens.colors.darkBackground.s500,
                       ),
                     ),
-                    // Conteúdo rolável por cima
                     SingleChildScrollView(
                       child: Column(
                         children: [
