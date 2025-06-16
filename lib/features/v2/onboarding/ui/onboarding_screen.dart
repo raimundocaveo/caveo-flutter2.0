@@ -4,7 +4,6 @@ import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 import '../../../../design-system/ui/button.dart';
@@ -95,18 +94,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final viewModel = context.watch<OnboardingViewModel>();
 
     return Scaffold(
-      appBar: const OnboardingHeaderWidget(
-        leading: Padding(
+      appBar: OnboardingHeaderWidget(
+        leading: const Padding(
           padding: EdgeInsets.only(left: 16, top: 8, bottom: 8),
           child: OnboardingProfileButton(),
         ),
-        title: SvgViewer(
-          assetPath: Constants.icCaveoLogoPath,
-          color: Color(0xFF65E07C),
-          height: 35,
-          width: 35,
+        title: ShaderMask(
+          shaderCallback: (Rect bounds) {
+            return LinearGradient(
+              colors: [
+                Tokens.colors.digitalBlue.s500,
+                Tokens.colors.brandGreen.s500,
+              ],
+            ).createShader(bounds);
+          },
+          blendMode: BlendMode.srcIn,
+          child: const SvgViewer(
+            assetPath: Constants.icCaveoLogoPath,
+            color: Colors.white, // necessário para o shader funcionar
+            height: 35,
+            width: 35,
+          ),
         ),
-        actions: [
+        actions: const [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(),
