@@ -59,19 +59,27 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
           Padding(
             padding: EdgeInsets.only(
                 left: Tokens.spacing.s20, right: Tokens.spacing.s20),
-            child: HomeAccountDetailsWidget(
-              viewModel: widget.viewModel,
-            ),
+            child: widget.viewModel.userHasActiveBankingAccount
+                ? HomeAccountDetailsWidget(
+                    viewModel: widget.viewModel,
+                  )
+                : const SizedBox.shrink(),
           ),
-          SizedBox(height: Tokens.spacing.s12),
+          widget.viewModel.userHasActiveBankingAccount
+              ? SizedBox(height: Tokens.spacing.s12)
+              : const SizedBox.shrink(),
           Padding(
             padding: EdgeInsets.only(
                 left: Tokens.spacing.s20, right: Tokens.spacing.s20),
-            child: HomeAccountBalanceWidget(
-              viewModel: widget.viewModel,
-            ),
+            child: widget.viewModel.userHasActiveBankingAccount
+                ? HomeAccountBalanceWidget(
+                    viewModel: widget.viewModel,
+                  )
+                : const SizedBox(),
           ),
-          SizedBox(height: Tokens.spacing.s40),
+          widget.viewModel.userHasActiveBankingAccount
+              ? SizedBox(height: Tokens.spacing.s40)
+              : const SizedBox.shrink(),
           Padding(
             padding: EdgeInsets.only(
                 left: Tokens.spacing.s20, right: Tokens.spacing.s20),

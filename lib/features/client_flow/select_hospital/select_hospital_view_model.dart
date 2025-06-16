@@ -7,7 +7,8 @@ import '../components/client_item/client_item_view_model.dart';
 import '../use_cases/get_all_hospitals_use_case.dart';
 import 'select_hospital_view_controller.dart';
 
-class SelectHospitalViewModel extends SelectHospitalProtocol implements ClientItemViewModelDelegate {
+class SelectHospitalViewModel extends SelectHospitalProtocol
+    implements ClientItemViewModelDelegate {
   bool _isLoading = false;
   String _searchedtext = '';
   final _hospitals = List<Client>.empty(growable: true);
