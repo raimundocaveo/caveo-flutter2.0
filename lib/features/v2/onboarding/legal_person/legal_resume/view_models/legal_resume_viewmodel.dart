@@ -181,22 +181,6 @@ class LegalResumeViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _saveCommand() async {
-    debugPrint(
-      'Address: ${_legalPerson.enterpriseOpeningAddress.city}, ${_legalPerson.enterpriseOpeningAddress.state}',
-    );
-    debugPrint(
-      'Address Type: ${_legalPerson.enterpriseAddressType}',
-    );
-    debugPrint(
-      'Trading Name: ${_legalPerson.enterpriseTradingName}',
-    );
-    debugPrint(
-      'Legal Name: ${_legalPerson.enterpriseLegalName}',
-    );
-    debugPrint(
-      'Has Other Partners: ${_legalPerson.hasOtherPartners}',
-    );
-
     final response = await _onboardingRepository.saveOpeningStepAnswers(
       SaveAnswersRequest(
         currentStep: OpeningStep.companyDocumentsCollecting,
@@ -204,6 +188,7 @@ class LegalResumeViewModel extends ChangeNotifier {
           hasOtherPartners: _legalPerson.hasOtherPartners,
           iptuFile: _legalPerson.iptuFile,
           rentalContractFile: _legalPerson.rentalContractFile,
+          tradingName: _legalPerson.enterpriseTradingName,
           address: Address(
             street: _legalPerson.enterpriseOpeningAddress.street,
             number: _legalPerson.enterpriseOpeningAddress.number,

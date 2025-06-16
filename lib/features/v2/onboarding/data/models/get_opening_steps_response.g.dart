@@ -29,6 +29,7 @@ const _$OpeningStepEnumMap = {
       'digitalCertificateNaturalPerson',
   OpeningStep.digitalCertificateNaturalPersonIssued:
       'digitalCertificateNaturalPersonIssued',
+  OpeningStep.onboardingFinished: 'onboardingFinished',
 };
 
 const _$OpeningQuestionEnumMap = {
@@ -36,4 +37,5 @@ const _$OpeningQuestionEnumMap = {
   OpeningQuestion.faceRecognition: 'faceRecognition',
   OpeningQuestion.personalInformation: 'personalInformation',
   OpeningQuestion.enterpriseInformation: 'enterpriseInformation',
+  OpeningQuestion.onboardingFinished: 'onboardingFinished',
 };
