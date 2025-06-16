@@ -65,7 +65,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           children: [
             FaceRecognitionInfo(),
             SizedBox(height: 24),
-            FaceRecognitionStepsWidget()
+            FaceRecognitionStepsWidget(),
           ],
         ),
         bottomNavigation: SafeArea(

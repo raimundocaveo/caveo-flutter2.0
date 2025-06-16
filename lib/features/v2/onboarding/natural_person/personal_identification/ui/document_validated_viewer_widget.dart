@@ -55,7 +55,7 @@ class DocumentValidatedViewerWidget extends StatelessWidget {
             Text(
               title,
               style: Tokens.typography.heading01Bold.copyWith(
-                color: Tokens.colors.neutral.s900,
+                color: Tokens.colors.neutralDark.s500,
               ),
               textAlign: TextAlign.center,
             ),
@@ -65,7 +65,7 @@ class DocumentValidatedViewerWidget extends StatelessWidget {
         Text(
           description,
           style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s500,
+            color: Tokens.colors.neutralDark.s500,
           ),
           textAlign: TextAlign.center,
         ),

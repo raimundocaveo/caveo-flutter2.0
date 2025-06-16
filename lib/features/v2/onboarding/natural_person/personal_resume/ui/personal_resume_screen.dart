@@ -8,6 +8,7 @@ import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart'
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
+import '../../../ui/onboarding_help_button.dart';
 import '../view_models/personal_resume.viewmodel.dart';
 import 'personal_complementary_data.dart';
 import 'personal_personal_documents_widget.dart';
@@ -83,6 +84,14 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
             Navigator.pop(context);
           },
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OnboardingHelpButton(
+                textColor: Tokens.colors.lightBackground.s500,
+                iconColor: Tokens.colors.lightBackground.s500),
+          )
+        ],
       ),
       extendBodyBehindAppBar: true,
       extendBody: true,
@@ -180,7 +189,6 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                 isDisabled: _handleValidateForm(viewModel),
                 isLoading: viewModel.resumeCommand.isRunning ||
                     viewModel.saveResumeCommand.isRunning,
-                variant: ButtonVariant.success,
                 onPressed: () => viewModel.saveResumeCommand.execute(),
               );
             },

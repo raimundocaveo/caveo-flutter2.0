@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../support/utils/constants.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/document_validated_viewmodel.dart';
 import 'document_validated_viewer_widget.dart';
@@ -30,7 +32,6 @@ class _DocumentValidatedSuccessScreenState
   @override
   void dispose() {
     super.dispose();
-    _documentValidatedViewModel.getDocumentCommand.dispose();
   }
 
   @override
@@ -38,13 +39,19 @@ class _DocumentValidatedSuccessScreenState
     final documentValidatedViewModel =
         context.watch<DocumentValidatedViewModel>();
 
-    return PopScope(
-      onPopInvoked: (didPop) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
+    void sendBackToPersonalDocuments() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) {
           Navigator.of(context).popUntil(
             (route) => route.settings.name == '/onboarding/personal_document',
           );
-        });
+        }
+      });
+    }
+
+    return PopScope(
+      onPopInvoked: (didPop) {
+        sendBackToPersonalDocuments();
       },
       child: Scaffold(
         backgroundColor: Colors.white,
@@ -52,12 +59,7 @@ class _DocumentValidatedSuccessScreenState
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.of(context).popUntil(
-                  (route) =>
-                      route.settings.name == '/onboarding/personal_document',
-                );
-              });
+              sendBackToPersonalDocuments();
             },
             color: Tokens.colors.brand.s900,
           ),
@@ -72,14 +74,23 @@ class _DocumentValidatedSuccessScreenState
             }
 
             return SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
-                child: DocumentValidatedViewerWidget(
-                  front: documentValidatedViewModel.frontImageUrl(),
-                  back: documentValidatedViewModel.backImageUrl(),
-                  title: 'Documento validado',
-                  description:
-                      'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                    minHeight: MediaQuery.of(context).size.height),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: Tokens.spacing.s80),
+                  child: Column(
+                    children: [
+                      SvgPicture.asset(Constants.icUploadedFileSuccess),
+                      DocumentValidatedViewerWidget(
+                        front: documentValidatedViewModel.frontImageUrl(),
+                        back: documentValidatedViewModel.backImageUrl(),
+                        title: 'Documento validado',
+                        description:
+                            'Seu documento foi validado com sucesso. Você pode continuar o processo de abertura de conta.',
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );

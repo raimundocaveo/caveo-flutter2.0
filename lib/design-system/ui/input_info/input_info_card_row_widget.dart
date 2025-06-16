@@ -68,14 +68,14 @@ class InputInfoCardRowWidget extends StatelessWidget {
         Text(
           label,
           style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s500,
+            color: Tokens.colors.neutralDark.s500,
           ),
         ),
         Text(
           value ?? 'Não informado',
           style: Tokens.typography.paragraph01Medium.copyWith(
             color: value != null
-                ? Tokens.colors.neutral.s900
+                ? Tokens.colors.neutralDark.s500
                 : Tokens.colors.neutralDark.s100,
           ),
         ),

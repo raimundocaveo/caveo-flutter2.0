@@ -40,8 +40,8 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<HelpButtonViewModel>();
-    final textColor = widget.textColor ?? Tokens.colors.neutral.s500;
-    final iconColor = widget.textColor ?? Tokens.colors.neutral.s500;
+    final textColor = widget.textColor ?? Tokens.colors.neutralDark.s500;
+    final iconColor = widget.textColor ?? Tokens.colors.neutralDark.s500;
 
     return OutlinedButton(
       style: ButtonStyle(
@@ -76,7 +76,7 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
                     width: 16,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Tokens.colors.lightBackground.s500,
+                      color: Tokens.colors.neutralDark.s500,
                     ),
                   );
                 }

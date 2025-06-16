@@ -98,10 +98,8 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
                 Expanded(
                   child: Text(
                     widget.text,
-                    style: Tokens.typography.paragraph01Regular.copyWith(
-                      color: Tokens.colors.neutral.s900
-                          .withOpacity(widget.disabled ? 0.3 : 1),
-                    ),
+                    style: Tokens.typography.paragraph01Medium
+                        .copyWith(color: Tokens.colors.neutralDark.s500),
                   ),
                 ),
                 if (widget.side == CheckboxSide.right)

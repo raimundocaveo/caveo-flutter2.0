@@ -281,7 +281,10 @@ class Constants {
   static const String automaticPaymentMockup =
       '$_pngImagesPath/automatic_payment_mockup.png';
   static const String borealBackground = '$_pngImagesPath/boreal.png';
-
+  static const String icUploadedFileSuccess =
+      '$_svgImagesPath/ic_file_uploaded_success.svg';
+  static const String icUploadedFileError =
+      '$_svgImagesPath/ic_file_uploaded_error.svg';
   //Animations
   static const String congratulationsOpenCompanyAnimation =
       '$_imagesPath/congratulations_open_company_animation.json';
