@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../support/utils/svg_viewer.dart';
 import '../../tokens.dart';
 
 enum AlertType {
@@ -34,10 +35,35 @@ class Alert extends StatelessWidget {
         ? Tokens.colors.brand.s800
         : Tokens.colors.lightBackground.s500;
 
-    return ClipRRect(
-      borderRadius: borderRadius,
+    return Container(
+      decoration: BoxDecoration(
+        color: backgroundColor ?? backgroundColorMode,
+        borderRadius: borderRadius,
+      ),
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: -4, // Leve sobreposição
+            child: Container(
+              height: 8,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(8),
+                  bottomRight: Radius.circular(8),
+                ),
+                gradient: LinearGradient(
+                  colors: [
+                    Tokens.colors.brandGreen.s500,
+                    Tokens.colors.digitalBlue.s500,
+                  ],
+                ),
+              ),
+            ),
+          ),
           Material(
             color: Colors.transparent,
             child: Ink(
@@ -51,19 +77,6 @@ class Alert extends StatelessWidget {
                 child: Padding(
                   padding: padding ?? EdgeInsets.all(Tokens.spacing.s16),
                   child: body,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              height: 4,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: gradientColors,
                 ),
               ),
             ),

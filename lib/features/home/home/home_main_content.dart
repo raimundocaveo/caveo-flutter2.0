@@ -157,14 +157,20 @@ class _HomeMainContentState extends State<HomeMainContent> {
             thickness: 1,
           ),
           HomeActionSection(
-            padding: EdgeInsets.zero,
+            padding: EdgeInsets.only(
+              bottom: Tokens.spacing.s20,
+            ),
             title: 'Descubra mais',
-            child: SizedBox(
-              height: 146,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxHeight: 170,
+              ),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.symmetric(
-                  horizontal: Tokens.spacing.s20,
+                padding: EdgeInsets.only(
+                  left: Tokens.spacing.s20,
+                  right: Tokens.spacing.s20,
+                  bottom: Tokens.spacing.s20,
                 ),
                 physics: const ClampingScrollPhysics(),
                 itemCount: items.length,
