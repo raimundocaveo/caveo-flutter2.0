@@ -113,10 +113,12 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
             Navigator.pop(context);
           },
         ),
-        actions: const [
+        actions: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: OnboardingHelpButton(),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OnboardingHelpButton(
+                textColor: Tokens.colors.lightBackground.s500,
+                iconColor: Tokens.colors.lightBackground.s500),
           )
         ],
       ),

@@ -86,6 +86,8 @@ dependencies:
   build_runner: ^2.4.9
   json_annotation: ^4.9.0
   timelines_plus: ^1.0.6
+  flutter_native_splash: ^2.3.10
+  
 
 dependency_overrides:
   ffi: 2.0.1

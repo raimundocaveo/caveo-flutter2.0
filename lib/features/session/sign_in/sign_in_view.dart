@@ -3,6 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';
@@ -47,7 +48,9 @@ class SignInView extends StatelessWidget {
                       ClipPath(
                         clipper: RoundedBottomPath(),
                         child: AnimatedContainer(
-                          height: viewModel.hasKeyboard ? constraints.maxHeight * 0.35 : constraints.maxHeight * 0.5,
+                          height: viewModel.hasKeyboard
+                              ? constraints.maxHeight * 0.35
+                              : constraints.maxHeight * 0.5,
                           duration: const Duration(milliseconds: 200),
                           child: _selectAnimatedContainerChild(),
                         ),
@@ -76,7 +79,8 @@ class SignInView extends StatelessWidget {
                             const Spacer(),
                             Text(
                               l10n.signInEmailTitle,
-                              style: AppFonts.golosTextMedium(14, AppColors.greyMiddle),
+                              style: AppFonts.golosTextMedium(
+                                  14, AppColors.greyMiddle),
                             ),
                             const SizedBox(height: 8),
                             RoundedTextInput(
@@ -93,7 +97,8 @@ class SignInView extends StatelessWidget {
                             const Spacer(),
                             Text(
                               l10n.signInPasswordLabel,
-                              style: AppFonts.golosTextMedium(14, AppColors.greyMiddle),
+                              style: AppFonts.golosTextMedium(
+                                  14, AppColors.greyMiddle),
                             ),
                             const SizedBox(height: 8),
                             RoundedTextInput(
@@ -117,7 +122,8 @@ class SignInView extends StatelessWidget {
                             InkWell(
                               onTap: viewModel.didTapSignIn,
                               child: Container(
-                                constraints: const BoxConstraints(minHeight: 52),
+                                constraints:
+                                    const BoxConstraints(minHeight: 52),
                                 width: double.maxFinite,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
@@ -173,7 +179,23 @@ class SignInView extends StatelessWidget {
   Widget _selectCaveoIconWidget() {
     if (viewModel.hasKeyboard) return const SizedBox.shrink();
 
-    return SvgPicture.asset(Constants.icShortCaveoPath);
+    return ShaderMask(
+      shaderCallback: (Rect bounds) {
+        return LinearGradient(
+          colors: [
+            Tokens.colors.digitalBlue.s500,
+            Tokens.colors.brandGreen.s500
+          ],
+        ).createShader(bounds);
+      },
+      blendMode: BlendMode.srcIn,
+      child: SvgPicture.asset(
+        Constants.icCaveoLogoPath, // ignore: deprecated_member_use
+        // ignore: deprecated_member_use
+        color: Colors
+            .white, // necessário para permitir o shader funcionar corretamente
+      ),
+    );
   }
 
   Widget _selectAnimatedContainerChild() {

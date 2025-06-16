@@ -67,15 +67,9 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
               padding: const EdgeInsets.symmetric(horizontal: 56),
               child: AspectRatio(
                 aspectRatio: 1.0,
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Tokens.colors.brand.s700,
-                  ),
-                  child: ImageViewer(
-                    assetPath: widget.step.icon,
-                    assetErrorPath: Constants.imgCompanyRegularization,
-                  ),
+                child: ImageViewer(
+                  assetPath: widget.step.icon,
+                  assetErrorPath: Constants.imgCompanyRegularization,
                 ),
               ),
             ),
@@ -116,25 +110,25 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
                   ),
                 stepFour => Column(
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 32),
-                        child: ButtonWidget(
-                          text: l10n
-                              .registrationStepsSeeDocumentsWalletInputTitle,
-                          onPressed: widget.onTapMyWallet,
-                          icon: const Icon(Icons.article_outlined),
-                          variant: ButtonVariant.secondary,
-                        ),
-                      ),
                       Visibility(
                         visible: widget.stepFourCustomButtonLabel.isNotEmpty,
                         child: Padding(
-                          padding: const EdgeInsets.only(top: 20),
+                          padding: const EdgeInsets.only(top: 32),
                           child: ButtonWidget(
                             text: widget.stepFourCustomButtonLabel,
                             onPressed: widget.onTapStepFourCustomButton,
                             variant: ButtonVariant.secondary,
                           ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 20),
+                        child: ButtonWidget(
+                          text: l10n
+                              .registrationStepsSeeDocumentsWalletInputTitle,
+                          onPressed: widget.onTapMyWallet,
+                          icon: const Icon(Icons.article_outlined),
+                          variant: ButtonVariant.transparent,
                         ),
                       ),
                     ],

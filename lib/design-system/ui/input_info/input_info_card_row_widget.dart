@@ -76,7 +76,7 @@ class InputInfoCardRowWidget extends StatelessWidget {
           style: Tokens.typography.paragraph01Medium.copyWith(
             color: value != null
                 ? Tokens.colors.neutral.s900
-                : Tokens.colors.neutral.s300,
+                : Tokens.colors.neutralDark.s100,
           ),
         ),
         if (tag != null)

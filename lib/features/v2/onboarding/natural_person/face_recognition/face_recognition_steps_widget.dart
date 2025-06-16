@@ -14,7 +14,7 @@ class FaceRecognitionStepsWidget extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Tokens.colors.neutral.s50,
+        color: Tokens.colors.lightBackground.s500,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Flex(
@@ -24,7 +24,7 @@ class FaceRecognitionStepsWidget extends StatelessWidget {
           Text(
             'Para garantir que o reconhecimento vai dar certo:',
             style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutral.s500,
+              color: Tokens.colors.neutralDark.s700,
             ),
           ),
           const SizedBox(height: 12),

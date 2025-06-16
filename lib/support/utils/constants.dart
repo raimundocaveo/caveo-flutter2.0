@@ -280,6 +280,7 @@ class Constants {
   static const String documentsIcon = '$_svgImagesPath/documents_icon.svg';
   static const String automaticPaymentMockup =
       '$_pngImagesPath/automatic_payment_mockup.png';
+  static const String borealBackground = '$_pngImagesPath/boreal.png';
 
   //Animations
   static const String congratulationsOpenCompanyAnimation =

@@ -22,7 +22,7 @@ class RegistrationDrawer extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return Scaffold(
-        backgroundColor: Tokens.colors.brand.s800,
+        backgroundColor: Tokens.colors.darkBackground.s500,
         body: GradientBackground(
           child: SafeArea(
             child: SingleChildScrollView(

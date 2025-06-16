@@ -99,7 +99,6 @@ class _DocumentValidatedSuccessScreenState
                       documentValidatedViewModel.getDocumentCommand.isRunning,
                   isLoading:
                       documentValidatedViewModel.getDocumentCommand.isRunning,
-                  variant: ButtonVariant.success,
                   onPressed: () {
                     Navigator.of(context).pushNamed(
                       '/onboarding/personal_document/face_recognition',

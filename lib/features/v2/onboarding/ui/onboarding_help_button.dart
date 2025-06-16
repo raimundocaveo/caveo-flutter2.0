@@ -5,7 +5,9 @@ import '../../../../design-system/tokens.dart';
 import '../view_models/help_button_viewmodel.dart';
 
 class OnboardingHelpButton extends StatefulWidget {
-  const OnboardingHelpButton({super.key});
+  final Color? textColor;
+  final Color? iconColor;
+  const OnboardingHelpButton({super.key, this.textColor, this.iconColor});
 
   @override
   State<OnboardingHelpButton> createState() => _OnboardingHelpButtonState();
@@ -38,6 +40,8 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<HelpButtonViewModel>();
+    final textColor = widget.textColor ?? Tokens.colors.neutral.s500;
+    final iconColor = widget.textColor ?? Tokens.colors.neutral.s500;
 
     return OutlinedButton(
       style: ButtonStyle(
@@ -61,7 +65,7 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
         children: [
           Text('Ajuda',
               style: Tokens.typography.paragraph01Medium
-                  .copyWith(color: Tokens.colors.lightBackground.s500)),
+                  .copyWith(color: textColor)),
           const SizedBox(width: 8),
           ListenableBuilder(
               listenable: viewModel.helpCommand,
@@ -79,7 +83,7 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
 
                 return Icon(
                   Icons.help_outline,
-                  color: Tokens.colors.lightBackground.s500,
+                  color: iconColor,
                 );
               }),
         ],
