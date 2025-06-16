@@ -65,7 +65,7 @@ class ListHomeAlerts {
   void addOverdueTax() {
     _addHomeAlert(
       alertType: AlertType.error,
-      'Você tem tributos em aberto da sua empresa. Que tal recalcular agora e regularizar a situação?',
+      'Você tem tributos vencidos da sua empresa. Que tal recalcular agora e regularizar a situação?',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),
