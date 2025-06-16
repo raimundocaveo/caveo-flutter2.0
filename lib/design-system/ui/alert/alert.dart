@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/utils/svg_viewer.dart';
 import '../../tokens.dart';
 
 enum AlertType {
@@ -46,7 +45,7 @@ class Alert extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
-            bottom: -4, // Leve sobreposição
+            bottom: -4,
             child: Container(
               height: 8,
               width: double.infinity,
@@ -56,10 +55,7 @@ class Alert extends StatelessWidget {
                   bottomRight: Radius.circular(8),
                 ),
                 gradient: LinearGradient(
-                  colors: [
-                    Tokens.colors.brandGreen.s500,
-                    Tokens.colors.digitalBlue.s500,
-                  ],
+                  colors: gradientColors,
                 ),
               ),
             ),
