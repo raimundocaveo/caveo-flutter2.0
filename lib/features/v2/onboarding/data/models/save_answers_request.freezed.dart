@@ -963,6 +963,7 @@ mixin _$EnterpriseInformation {
   Address get address => throw _privateConstructorUsedError;
   bool get isVirtualOfficeOptant => throw _privateConstructorUsedError;
   bool get hasOtherPartners => throw _privateConstructorUsedError;
+  String get tradingName => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -981,7 +982,8 @@ abstract class $EnterpriseInformationCopyWith<$Res> {
       String? rentalContractFile,
       Address address,
       bool isVirtualOfficeOptant,
-      bool hasOtherPartners});
+      bool hasOtherPartners,
+      String tradingName});
 
   $AddressCopyWith<$Res> get address;
 }
@@ -1005,6 +1007,7 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
     Object? address = null,
     Object? isVirtualOfficeOptant = null,
     Object? hasOtherPartners = null,
+    Object? tradingName = null,
   }) {
     return _then(_value.copyWith(
       iptuFile: freezed == iptuFile
@@ -1027,6 +1030,10 @@ class _$EnterpriseInformationCopyWithImpl<$Res,
           ? _value.hasOtherPartners
           : hasOtherPartners // ignore: cast_nullable_to_non_nullable
               as bool,
+      tradingName: null == tradingName
+          ? _value.tradingName
+          : tradingName // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 
@@ -1053,7 +1060,8 @@ abstract class _$$EnterpriseInformationImplCopyWith<$Res>
       String? rentalContractFile,
       Address address,
       bool isVirtualOfficeOptant,
-      bool hasOtherPartners});
+      bool hasOtherPartners,
+      String tradingName});
 
   @override
   $AddressCopyWith<$Res> get address;
@@ -1076,6 +1084,7 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
     Object? address = null,
     Object? isVirtualOfficeOptant = null,
     Object? hasOtherPartners = null,
+    Object? tradingName = null,
   }) {
     return _then(_$EnterpriseInformationImpl(
       iptuFile: freezed == iptuFile
@@ -1098,6 +1107,10 @@ class __$$EnterpriseInformationImplCopyWithImpl<$Res>
           ? _value.hasOtherPartners
           : hasOtherPartners // ignore: cast_nullable_to_non_nullable
               as bool,
+      tradingName: null == tradingName
+          ? _value.tradingName
+          : tradingName // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -1110,7 +1123,8 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
       this.rentalContractFile,
       required this.address,
       required this.isVirtualOfficeOptant,
-      required this.hasOtherPartners});
+      required this.hasOtherPartners,
+      required this.tradingName});
 
   factory _$EnterpriseInformationImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseInformationImplFromJson(json);
@@ -1125,10 +1139,12 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
   final bool isVirtualOfficeOptant;
   @override
   final bool hasOtherPartners;
+  @override
+  final String tradingName;
 
   @override
   String toString() {
-    return 'EnterpriseInformation(iptuFile: $iptuFile, rentalContractFile: $rentalContractFile, address: $address, isVirtualOfficeOptant: $isVirtualOfficeOptant, hasOtherPartners: $hasOtherPartners)';
+    return 'EnterpriseInformation(iptuFile: $iptuFile, rentalContractFile: $rentalContractFile, address: $address, isVirtualOfficeOptant: $isVirtualOfficeOptant, hasOtherPartners: $hasOtherPartners, tradingName: $tradingName)';
   }
 
   @override
@@ -1144,13 +1160,15 @@ class _$EnterpriseInformationImpl implements _EnterpriseInformation {
             (identical(other.isVirtualOfficeOptant, isVirtualOfficeOptant) ||
                 other.isVirtualOfficeOptant == isVirtualOfficeOptant) &&
             (identical(other.hasOtherPartners, hasOtherPartners) ||
-                other.hasOtherPartners == hasOtherPartners));
+                other.hasOtherPartners == hasOtherPartners) &&
+            (identical(other.tradingName, tradingName) ||
+                other.tradingName == tradingName));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, iptuFile, rentalContractFile,
-      address, isVirtualOfficeOptant, hasOtherPartners);
+      address, isVirtualOfficeOptant, hasOtherPartners, tradingName);
 
   @JsonKey(ignore: true)
   @override
@@ -1173,7 +1191,8 @@ abstract class _EnterpriseInformation implements EnterpriseInformation {
       final String? rentalContractFile,
       required final Address address,
       required final bool isVirtualOfficeOptant,
-      required final bool hasOtherPartners}) = _$EnterpriseInformationImpl;
+      required final bool hasOtherPartners,
+      required final String tradingName}) = _$EnterpriseInformationImpl;
 
   factory _EnterpriseInformation.fromJson(Map<String, dynamic> json) =
       _$EnterpriseInformationImpl.fromJson;
@@ -1188,6 +1207,8 @@ abstract class _EnterpriseInformation implements EnterpriseInformation {
   bool get isVirtualOfficeOptant;
   @override
   bool get hasOtherPartners;
+  @override
+  String get tradingName;
   @override
   @JsonKey(ignore: true)
   _$$EnterpriseInformationImplCopyWith<_$EnterpriseInformationImpl>
