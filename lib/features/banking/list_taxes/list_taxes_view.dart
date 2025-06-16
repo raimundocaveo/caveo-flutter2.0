@@ -75,7 +75,6 @@ class ListTaxesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return ChangeNotifierProvider<ListTaxesViewModelProtocol>.value(
       value: viewModel,
       child: DefaultNewScaffold(
@@ -121,8 +120,7 @@ class ListTaxesView extends StatelessWidget {
                               Transform.translate(
                                 offset: const Offset(-11, 0),
                                 child: const AutomaticPaymentSwitch()
-                                    .visibility(
-                                        viewModel.userHasActiveBankingAccount),
+                                    .visibility(false),
                               ),
                               const SizedBox(height: 4),
                               _renderTotalPaidText(),
@@ -180,8 +178,7 @@ class ListTaxesView extends StatelessWidget {
               ],
             ),
           );
-        }
-        ),
+        }),
         onTap: () {
           Navigator.pop(context);
         },

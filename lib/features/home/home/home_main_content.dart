@@ -192,7 +192,6 @@ class _HomeMainContentState extends State<HomeMainContent> {
               ),
             ),
           ),
-          SizedBox(height: Tokens.spacing.s80),
         ],
       ),
     );
