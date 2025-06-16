@@ -14,10 +14,6 @@ class PersonalDocumentVerificationStepWidget extends StatelessWidget {
     return Flex(direction: Axis.horizontal, children: [
       Container(
         padding: const EdgeInsets.all(4),
-        decoration: const BoxDecoration(
-          color: Color(0xFFF3F4F6),
-          shape: BoxShape.circle,
-        ),
         child: Icon(iconPath, color: const Color(0xFF6B7280)),
       ),
       const SizedBox(width: 16),
@@ -26,7 +22,7 @@ class PersonalDocumentVerificationStepWidget extends StatelessWidget {
           softWrap: true,
           title,
           style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s900,
+            color: Tokens.colors.neutralDark.s500,
           ),
         ),
       )

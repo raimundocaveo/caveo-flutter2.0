@@ -103,8 +103,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           shaderCallback: (Rect bounds) {
             return LinearGradient(
               colors: [
-                Tokens.colors.digitalBlue.s500,
                 Tokens.colors.brandGreen.s500,
+                Tokens.colors.digitalBlue.s500,
               ],
             ).createShader(bounds);
           },
