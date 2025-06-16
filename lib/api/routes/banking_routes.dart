@@ -75,6 +75,10 @@ abstract class BankingRoutesProtocol {
   Future<dynamic> updateTaxStatus({
     required double taxId,
   });
+  Future<dynamic> getMonthlyBilling({
+    required String enterpriseId,
+    required String date,
+  });
 }
 
 class BankingRoutes extends BankingRoutesProtocol {
@@ -252,6 +256,21 @@ class BankingRoutes extends BankingRoutesProtocol {
       data: {
         'taxId': taxId,
       },
+    );
+
+    return await _provider.requestAsync(endpoint: endpoint);
+  }
+
+  @override
+  Future<dynamic> getMonthlyBilling({
+    required String enterpriseId,
+    required String date,
+  }) async {
+    final endpoint = Endpoint(
+      path:
+          '${ApiHost.painelAdminApiBaseUrl}/enterprise/$enterpriseId/billing/$date',
+      method: Method.get,
+      external: true,
     );
 
     return await _provider.requestAsync(endpoint: endpoint);
