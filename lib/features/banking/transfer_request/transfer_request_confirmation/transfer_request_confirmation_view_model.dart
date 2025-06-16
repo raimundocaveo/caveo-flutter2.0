@@ -227,6 +227,16 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
     }
   }
 
+  Future<String> getEnterpriseDocumentNumber() async {
+    final profile = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+
+    if(profile.enterprises?.first.documentNumber == null) {
+      throw Exception('Enterprise not found');
+    }
+
+    return profile.enterprises?.first.documentNumber ?? '';
+  }
+
   Future<void> fetchMaxTransfer() async {
     num balance = 0;
     final now = DateTime.now();
@@ -265,7 +275,8 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
     }
 
     try {
-      taxes = await taxSimulatorUseCase.execute(value: totalBilling);
+      final enterpriseDocumentNumber = await getEnterpriseDocumentNumber();
+      taxes = await taxSimulatorUseCase.execute(value: totalBilling, documentNumber: enterpriseDocumentNumber);
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {

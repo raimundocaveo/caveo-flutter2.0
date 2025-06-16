@@ -118,7 +118,7 @@ class TransferRequestAmountView extends StatelessWidget {
                                     ),
                                     SizedBox(height: Tokens.spacing.s4),
                                     Text(
-                                      'Transferência máxima sugerida: R\$ ${viewModel.availableBalanceAfterTaxes}',
+                                      'Transferência máxima sugerida: ${viewModel.availableBalanceAfterTaxes}',
                                       style: Tokens
                                           .typography.paragraph02Regular
                                           .copyWith(
