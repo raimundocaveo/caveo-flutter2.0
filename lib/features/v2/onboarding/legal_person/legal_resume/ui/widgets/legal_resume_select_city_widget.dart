@@ -30,7 +30,7 @@ class LegalResumeSelectCityWidget extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Tokens.colors.brand.s700,
+                color: Tokens.colors.neutralDark.s500,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -44,7 +44,7 @@ class LegalResumeSelectCityWidget extends StatelessWidget {
               child: Text(
                 title,
                 style: Tokens.typography.heading02Medium.copyWith(
-                  color: Tokens.colors.brand.s700,
+                  color: Tokens.colors.neutralDark.s500,
                 ),
               ),
             ),

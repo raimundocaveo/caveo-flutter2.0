@@ -138,9 +138,12 @@ class VirtualAddressOption extends StatelessWidget {
       highlightColor: Colors.green.withOpacity(0.05),
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(
-            color: isSelected ? Colors.green : Colors.grey.shade300,
-            width: 2,
+          border: Border(
+            bottom: BorderSide(
+                color: isSelected
+                    ? Colors.red
+                    : Tokens.colors.lightBackground.s500,
+                width: 2),
           ),
           borderRadius: BorderRadius.circular(16),
         ),
@@ -170,7 +173,7 @@ class VirtualAddressOption extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.green,
+                          color: Tokens.colors.brandGreen.s600,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
@@ -190,7 +193,7 @@ class VirtualAddressOption extends StatelessWidget {
                     height: 24,
                     child: Checkbox(
                       value: isSelected,
-                      activeColor: Colors.green,
+                      activeColor: Tokens.colors.brandGreen.s600,
                       shape: const CircleBorder(),
                       onChanged: (_) => onSelect(),
                     ),
@@ -201,10 +204,10 @@ class VirtualAddressOption extends StatelessWidget {
             const SizedBox(height: 8),
             GradientText(
               'Grátis por 1 ano',
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [
-                  Color(0xFF3B82F6),
-                  Color(0xFF00B050),
+                  Tokens.colors.brandGreen.s500,
+                  Tokens.colors.digitalBlue.s500,
                 ],
               ),
               style: Tokens.typography.heading02Medium.copyWith(

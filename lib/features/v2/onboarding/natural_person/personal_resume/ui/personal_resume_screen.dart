@@ -165,34 +165,45 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        width: double.infinity,
-        padding: EdgeInsets.zero,
-        child: SafeArea(
-          minimum: EdgeInsets.only(
-            left: Tokens.spacing.s16,
-            right: Tokens.spacing.s16,
-            top: Tokens.spacing.s16,
-            bottom: Tokens.spacing.s24,
-          ),
-          child: ListenableBuilder(
-            listenable: Listenable.merge([
-              viewModel.resumeCommand,
-              viewModel.hasRead,
-              viewModel.personalResumeModelNotifier,
-              viewModel.saveResumeCommand
-            ]),
-            builder: (context, child) {
-              return ButtonWidget(
-                text: 'Continuar',
-                isDisabled: _handleValidateForm(viewModel),
-                isLoading: viewModel.resumeCommand.isRunning ||
-                    viewModel.saveResumeCommand.isRunning,
-                onPressed: () => viewModel.saveResumeCommand.execute(),
-              );
-            },
-          ),
+      bottomNavigationBar: AnimatedBuilder(
+        animation: viewModel.resumeCommand,
+        builder: (context, child) {
+          return viewModel.resumeCommand.isRunning
+              ? const SizedBox.shrink()
+              : _buildBottomBar(viewModel);
+        },
+      ),
+    );
+  }
+
+  Widget _buildBottomBar(PersonalResumeViewModel viewModel) {
+    return Container(
+      color: Colors.white,
+      width: double.infinity,
+      padding: EdgeInsets.zero,
+      child: SafeArea(
+        minimum: EdgeInsets.only(
+          left: Tokens.spacing.s16,
+          right: Tokens.spacing.s16,
+          top: Tokens.spacing.s16,
+          bottom: Tokens.spacing.s24,
+        ),
+        child: ListenableBuilder(
+          listenable: Listenable.merge([
+            viewModel.resumeCommand,
+            viewModel.hasRead,
+            viewModel.personalResumeModelNotifier,
+            viewModel.saveResumeCommand,
+          ]),
+          builder: (context, child) {
+            return ButtonWidget(
+              text: 'Continuar',
+              isDisabled: _handleValidateForm(viewModel),
+              isLoading: viewModel.resumeCommand.isRunning ||
+                  viewModel.saveResumeCommand.isRunning,
+              onPressed: () => viewModel.saveResumeCommand.execute(),
+            );
+          },
         ),
       ),
     );

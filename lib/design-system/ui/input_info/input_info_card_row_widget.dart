@@ -87,7 +87,7 @@ class InputInfoCardRowWidget extends StatelessWidget {
               vertical: Tokens.spacing.s4,
             ),
             decoration: BoxDecoration(
-              color: Tokens.colors.brand.s700,
+              color: Tokens.colors.brandGreen.s700,
               borderRadius: const BorderRadius.all(
                 Radius.circular(99999),
               ),
