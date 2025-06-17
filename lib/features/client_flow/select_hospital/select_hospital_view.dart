@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../design-system/tokens.dart';
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -96,12 +96,9 @@ class SelectHospitalView extends StatelessWidget {
             ),
             const Spacer(),
             SafeArea(
-              child: RoundedButton(
-                flat: true,
-                label: l10n.selectHospitalRegisterNewClientInputTitle,
+              child: ButtonWidget(
+                text: l10n.selectHospitalRegisterNewClientInputTitle,
                 onPressed: viewModel.didTapSkipStep,
-                flatBorderColor: AppColors.green,
-                flatColor: AppColors.green,
               ),
             ),
             const SizedBox(height: 20),

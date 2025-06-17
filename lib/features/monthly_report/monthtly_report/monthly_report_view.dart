@@ -8,7 +8,6 @@ import '../../../support/components/row_bottom.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../componets/row_card_item.dart';
@@ -110,7 +109,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     iconPath: Constants.icPaperMoneyPath,
                     title: l10n.avenueLabel,
                     value: viewModel.totalLiquid,
-                    colorValue: ApplicationColors.green,
+                    colorValue: Tokens.colors.success.s600,
                     tooltipMessage: l10n.monthlyReportBillIssuedMessage,
                   ),
                   const SizedBox(width: 20),
@@ -121,7 +120,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     title: l10n.totalTaxes,
                     value: viewModel.totalTaxes,
                     iconPath: Constants.icDocumentPath,
-                    colorValue: ApplicationColors.baseBlue02,
+                    colorValue: Tokens.colors.brand.s700,
                   ),
                   const SizedBox(width: 20),
                   RowCardItem(
@@ -131,7 +130,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     title: l10n.expensesLabel,
                     value: viewModel.totalExpenses,
                     iconPath: Constants.icExpensesPath,
-                    colorValue: ApplicationColors.lightRed,
+                    colorValue: Tokens.colors.error.s500,
                     tooltipMessage: l10n.monthlyReportTaxMessage,
                   )
                 ],

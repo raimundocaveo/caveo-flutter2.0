@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/alert/alert.dart';
+import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/svg_viewer.dart';
 import '../tax_simulator_view.dart';
@@ -14,25 +16,9 @@ class FaqPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: Tokens.colors.brand.s800,
-          ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        title: Text(
-          'Dúvidas frequentes',
-          style: Tokens.typography.heading02Bold.copyWith(
-            color: Colors.black,
-          ),
-        ),
-      ),
-      body: const FaqBody(),
+    return const DefaultNewScaffold(
+      title: 'Dúvidas frequentes',
+      body: FaqBody(),
     );
   }
 }
@@ -45,14 +31,13 @@ class FaqBody extends StatelessWidget {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        padding: const EdgeInsets.symmetric(vertical: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SimulatorButton(),
-            SizedBox(height: Tokens.spacing.s24),
-            Text('Principais dúvidas',
-                style: Tokens.typography.paragraph01Medium),
+            SizedBox(height: Tokens.spacing.s32),
+            const Title(),
             SizedBox(height: Tokens.spacing.s12),
             const QuestionList(),
           ],
@@ -67,48 +52,67 @@ class SimulatorButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          side: BorderSide(color: Tokens.colors.brand.s800),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          backgroundColor: Colors.transparent,
-          minimumSize: Size.fromHeight(Tokens.spacing.s52),
-          padding: EdgeInsets.zero,
-        ),
-        onPressed: () {
-          Navigator.of(context).push(
+    return Padding(
+        padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+        child: GestureDetector(
+          onTap: () {
+            Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
           );
-        },
-        child: Row(
-          children: [
-            SizedBox(width: Tokens.spacing.s24),
+          },
+          child: Alert(
+            type: AlertType.success,
+            body: Row(
+              children: [
             SvgViewer(
               assetPath: Constants.calculatorIcon,
-              color: Tokens.colors.brand.s800,
+                  color: Tokens.colors.neutralDark.s500,
               width: 25,
               height: 25,
             ),
             SizedBox(width: Tokens.spacing.s12),
             Text(
-              'Ir para Simulador de Tributos',
-              style: Tokens.typography.paragraph01Regular.copyWith(
-                color: Tokens.colors.brand.s800,
+                  'Ir para simulador de tributos',
+                  style: Tokens.typography.paragraph01Medium.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
               ),
             ),
             const Spacer(),
-            Icon(
-              Icons.arrow_forward_ios,
-              size: 16,
-              color: Tokens.colors.brand.s800,
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16, 
+                  color: Tokens.colors.neutralDark.s500,
+                ), 
+              ],
+            ), 
+          ),
+        ));
+  }
+}
+
+class Title extends StatelessWidget {
+  const Title({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SvgViewer(
+            assetPath: Constants.caveoAccent,
+            width: 20,
+            height: 7,
+          ),
+          SizedBox(height: Tokens.spacing.s8),
+          Text(
+            'Principais dúvidas',
+            style: Tokens.typography.heading02Medium.copyWith(
+              color: Tokens.colors.neutralDark.s500,
             ),
-            SizedBox(width: Tokens.spacing.s24)
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -179,11 +183,12 @@ class _QuestionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
+    return Padding(
+        padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+        child: ListTile(
       contentPadding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s8),
       leading: SvgViewer(
-        assetPath: icon,
-        color: Tokens.colors.brand.s800,
+            assetPath: icon,
         width: 25,
         height: 25,
       ),
@@ -194,6 +199,6 @@ class _QuestionItem extends StatelessWidget {
         color: Tokens.colors.neutral.s400,
       ),
       onTap: onTap,
-    );
+        ));
   }
 }
