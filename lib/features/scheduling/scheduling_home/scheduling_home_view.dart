@@ -45,18 +45,15 @@ class SchedulingHomeView extends StatelessWidget {
                         const Icon(Icons.schedule,
                             size: 52, color: AppColors.green),
                         const SizedBox(height: 32),
-                        Text(
-                          l10n.defaultHelloLabel(viewModel.username),
-                          style:
-                              AppFonts.golosTextSemiBold(24, AppColors.white),
-                        ),
+                        Text(l10n.defaultHelloLabel(viewModel.username),
+                            style: Tokens.typography.display01Regular.copyWith(
+                              color: Tokens.colors.neutralLight.s500,
+                            )),
                         const SizedBox(height: 26),
-                        Text(
-                          l10n.schedulingHomeAwaitingDocumentationLabel,
-                          textAlign: TextAlign.left,
-                          style: AppFonts.golosTextSemiBold(
-                              16, AppColors.blueCircleAvatar),
-                        ),
+                        Text(l10n.schedulingHomeAwaitingDocumentationLabel,
+                            textAlign: TextAlign.left,
+                            style: Tokens.typography.heading02Medium.copyWith(
+                                color: Tokens.colors.neutralLight.s600)),
                         const SizedBox(height: 100),
                         RoundedButton(
                           flatColor: AppColors.waterGrey,
