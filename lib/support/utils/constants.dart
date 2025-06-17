@@ -109,8 +109,7 @@ class Constants {
   static const String icUserPlaceholderPath = '$_svgImagesPath/ic_user.svg';
   static const String icLockerPath = '$_svgImagesPath/ic_locker.svg';
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';
-  static const String icPersonUsingPhone =
-      '$_pngImagesPath/person_using_phone.png';
+  static const String icAmandaPath = '$_pngImagesPath/amanda.png';
   static const String icCaveoCommunity = '$_pngImagesPath/caveo_community.png';
   static const String icOutlinedSheetPath =
       '$_svgImagesPath/outlined_sheet.svg';
