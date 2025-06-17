@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/alert/alert.dart';
+import '../../../../support/components/default_new_scaffold.dart';
 import 'components/contact_button.dart';
 
 class TaxesExplanationScreen extends StatelessWidget {
@@ -7,25 +9,9 @@ class TaxesExplanationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: Tokens.colors.brand.s800,
-          ),
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
-        title: Text(
-          'Dúvidas frequentes',
-          style: Tokens.typography.heading02Bold.copyWith(
-            color: Colors.black,
-          ),
-        ),
-      ),
-      body: const TaxesExplanationScreenBody(),
+    return const DefaultNewScaffold(
+      title: 'Dúvidas frequentes',
+      body: TaxesExplanationScreenBody(),
     );
   }
 }
@@ -38,165 +24,151 @@ class TaxesExplanationScreenBody extends StatelessWidget {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          padding: EdgeInsets.symmetric(
+              horizontal: Tokens.spacing.s20, vertical: Tokens.spacing.s24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                   'Como funcionam os impostos que devo pagar usando a minha empresa?',
-                  style: Tokens.typography.heading01Bold),
+                  style: Tokens.typography.heading01Bold.copyWith(
+                    color: Tokens.colors.neutralDark.s700,
+                  )),
               SizedBox(height: Tokens.spacing.s16),
               const QuickAnswer(),
-              SizedBox(height: Tokens.spacing.s24),
+              SizedBox(height: Tokens.spacing.s32),
               Text(
                 'Como você tem uma empresa, é preciso pagar impostos federais, estaduais e municipais. Eles garantem que sua PJ está legalizada e podendo atuar sem problemas',
                 style: Tokens.typography.paragraph01Regular.copyWith(
-                  color: Tokens.colors.neutral.s500,
+                  color: Tokens.colors.neutralDark.s500,
                 ),
               ),
               SizedBox(height: Tokens.spacing.s24),
               Text(
                 'O que são os impostos?',
-                style: Tokens.typography.paragraph01Bold.copyWith(
-                  color: Tokens.colors.neutral.s900,
+                style: Tokens.typography.heading02Medium.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
                 ),
               ),
-              RichText(
-                text: TextSpan(
-                  style: Tokens.typography.paragraph01Regular.copyWith(
-                    color: Tokens.colors.neutral.s500,
-                  ),
-                  children: [
-                    const TextSpan(
-                        text:
-                            'Se você tem uma empresa enquadrada no Simples Nacional, os tributos são reunidos em um único pagamento chamado '),
-                    TextSpan(
-                        text:
-                            'DAS (Documento de Arrercadação do Simples Nacional).',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(
-                        text:
-                            'Ele inclui impostos federais, estaduais e municipais, como '),
-                    TextSpan(
-                      text: 'IRPJ, PIS, COFINS, ICMS e ISS.',
-                      style: Tokens.typography.paragraph01Bold,
-                    ),
-                    const TextSpan(text: 'Já o '),
-                    TextSpan(
-                      text:
-                          'pró-labore é a remuneração dos sócios que atuam na administração da empresa. ',
-                      style: Tokens.typography.paragraph01Bold,
-                    ),
-                    const TextSpan(
-                        text: 'Sobre ele incidem dois tributos principais:\n'),
-                    TextSpan(
-                      text: '- INSS (11%), ',
-                      style: Tokens.typography.paragraph01Bold,
-                    ),
-                    const TextSpan(
-                        text:
-                            'para garantir direitos como aposentadoria e licença;\n'),
-                    TextSpan(
-                      text: '- IRRF, ',
-                      style: Tokens.typography.paragraph01Bold,
-                    ),
-                    const TextSpan(text: 'conforme a faixa de rendimento.'),
-                  ],
+              Text(
+                'Se você tem uma empresa enquadrada no Simples Nacional, os tributos são reunidos em um único pagamento chamado DAS (Documento de Arrecadação do Simples Nacional). Ele inclui impostos federais, estaduais e municipais, como IRPJ, PIS, COFINS, ICMS e ISS.',
+                style: Tokens.typography.paragraph01Regular.copyWith(
+                  color: Tokens.colors.neutralDark.s500,
                 ),
+              ),
+              SizedBox(height: Tokens.spacing.s8),
+              Text(
+                'Já o pró-labore é a remuneração dos sócios que atuam na administração da empresa. Sobre ele incidem dois tributos principais:',
+                style: Tokens.typography.paragraph01Regular.copyWith(
+                  color: Tokens.colors.neutralDark.s500,
+                ),
+              ),
+              SizedBox(height: Tokens.spacing.s8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 16,
+                    child: Transform.translate(
+                      offset: Offset(2, -4),
+                      child: Text(
+                        '•',
+                        style: Tokens.typography.paragraph01Regular.copyWith(
+                          color: Tokens.colors.neutralDark.s500,
+                          fontSize: 20,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      'INSS (11%), para garantir direitos como aposentadoria e licença;',
+                      style: Tokens.typography.paragraph01Regular.copyWith(
+                        color: Tokens.colors.neutralDark.s500,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 16,
+                    child: Transform.translate(
+                      offset: Offset(2, -4),
+                      child: Text(
+                        '•',
+                        style: Tokens.typography.paragraph01Regular.copyWith(
+                          color: Tokens.colors.neutralDark.s500,
+                          fontSize: 20,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      'IRRF, conforme a faixa de rendimento.',
+                      style: Tokens.typography.paragraph01Regular.copyWith(
+                        color: Tokens.colors.neutralDark.s500,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               SizedBox(height: Tokens.spacing.s24),
               Text(
                 'Por que isso importa?',
-                style: Tokens.typography.paragraph01Bold.copyWith(
-                  color: Tokens.colors.neutral.s900,
+                style: Tokens.typography.heading02Medium.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
                 ),
               ),
-              RichText(
-                text: TextSpan(
+              Text(
+                  'Esses pagamentos mantêm sua empresa regularizada com o Fisco e podem impactar diretamente na carga tributária total — especialmente se o faturamento estiver alto ou se o enquadramento no anexo for feito de forma incorreta.',
                   style: Tokens.typography.paragraph01Regular.copyWith(
-                    color: Tokens.colors.neutral.s500,
-                  ),
-                  children: [
-                    const TextSpan(text: 'Esses pagamentos mantêm sua '),
-                    TextSpan(
-                        text: 'empresa regularizada com o Fisco ',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(
-                        text:
-                            'e podem impactar diretamente na carga tributária total — especialmente se o faturamento estiver alto ou se o enquadramento no anexo for feito de forma incorreta.'),
-                  ],
-                ),
-              ),
+                    color: Tokens.colors.neutralDark.s500,
+                  )),
               SizedBox(height: Tokens.spacing.s24),
               Text(
                 'Facilidade aqui no App',
-                style: Tokens.typography.paragraph01Bold.copyWith(
-                  color: Tokens.colors.neutral.s900,
+                style: Tokens.typography.heading02Medium.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
                 ),
               ),
-              RichText(
-                text: TextSpan(
+              SizedBox(height: Tokens.spacing.s12),
+              Text(
+                  'Você realiza o pagamento das guias disponíveis no app da Caveo. E não se preocupe, disponibilizamos tudo certinho para que não haja problema em nenhum momento.',
                   style: Tokens.typography.paragraph01Regular.copyWith(
-                    color: Tokens.colors.neutral.s500,
-                  ),
-                  children: [
-                    const TextSpan(text: 'Você realiza o pagamento das '),
-                    TextSpan(
-                        text: 'guias disponíveis no app da Caveo. ',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(
-                        text:
-                            'E não se preocupe, disponibilizamos tudo certinho para que não haja problema em nenhum momento.\n\nAs guias ficam disponíveis no app entre os dias 13 e 17 de cada mês, '),
-                    TextSpan(
-                        text: 'com vencimento no dia 20.',
-                        style: Tokens.typography.paragraph01Bold),
-                  ],
-                ),
-              ),
+                    color: Tokens.colors.neutralDark.s500,
+                  )),
+              SizedBox(height: Tokens.spacing.s8),
+              Text(
+                  'As guias ficam disponíveis no app entre os dias 13 e 17 de cada mês, com vencimento no dia 20.',
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  )),
               SizedBox(height: Tokens.spacing.s24),
               Text(
                 'Na prática:',
-                style: Tokens.typography.paragraph01Bold.copyWith(
-                  color: Tokens.colors.neutral.s900,
+                style: Tokens.typography.heading02Medium.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
                 ),
               ),
-              RichText(
-                text: TextSpan(
+              SizedBox(height: Tokens.spacing.s12),
+              Text(
+                  'Para empresas da área médica, o enquadramento inicial é no anexo V (alíquota de 15,5%). Porém, com o pagamento de pró-labore com base em 28% do faturamento, é possível se enquadrar no anexo III (com alíquota a partir de 6%). Esse ajuste é feito automaticamente com base no Fator R.',
                   style: Tokens.typography.paragraph01Regular.copyWith(
-                    color: Tokens.colors.neutral.s500,
-                  ),
-                  children: [
-                    const TextSpan(text: 'Para empresas da área médica, '),
-                    TextSpan(
-                        text:
-                            'o enquadramento inicial é no anexo V (alíquota de 15,5%).',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(text: 'Porém, '),
-                    TextSpan(
-                        text:
-                            ' com o pagamento de pró-labore com base em 28% do faturamento, é possível se enquadrar no anexo III (com alíquota a partir de 6%). ',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(
-                        text:
-                            'Esse ajuste é feito automaticamente com base no Fator R.\n\n'),
-                    TextSpan(
-                        text: 'DAS: ',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(text: 'A partir de '),
-                    TextSpan(
-                        text: '6% sobre o faturamento.\nINSS: ',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(text: 'a '),
-                    TextSpan(
-                        text: 'alíquota deste imposto será sempre 11%, ',
-                        style: Tokens.typography.paragraph01Bold),
-                    const TextSpan(
-                        text:
-                            'porém, haverá o IRRF conforme o quanto você faturar.'),
-                  ],
-                ),
-              ),
-              SizedBox(height: Tokens.spacing.s24),
+                    color: Tokens.colors.neutralDark.s500,
+                  )),
+              SizedBox(height: Tokens.spacing.s8),
+              Text(
+                  'DAS: A partir de 6% sobre o faturamento. INSS: a alíquota deste imposto será sempre 11%, porém, haverá o IRRF conforme o quanto você faturar.',
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  )),
+              SizedBox(height: Tokens.spacing.s32),
               const ContactButton(),
               SizedBox(height: Tokens.spacing.s24),
             ],
@@ -210,21 +182,15 @@ class QuickAnswer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.transparent,
-        border: Border.all(color: Tokens.colors.success.s500),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
+    return Alert(
+      type: AlertType.success,
+      body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExpansionTile(
             initiallyExpanded: true,
             tilePadding: EdgeInsets.zero,
-            iconColor: Tokens.colors.brand.s500,
+            iconColor: Tokens.colors.brandGreen.s600,
             collapsedIconColor: Tokens.colors.success.s500,
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,18 +201,20 @@ class QuickAnswer extends StatelessWidget {
                     foreground: Paint()
                       ..shader = LinearGradient(
                         colors: [
-                          Tokens.colors.brand.s500,
-                          Tokens.colors.success.s500,
+                          Tokens.colors.brandGreen.s500,
+                          Tokens.colors.digitalBlue.s500,
                         ],
                       ).createShader(
                         const Rect.fromLTWH(0, 0, 200, 0),
                       ),
                   ),
                 ),
-                SizedBox(height: Tokens.spacing.s4),
+                SizedBox(height: Tokens.spacing.s12),
                 Text(
                   'No Simples Nacional, seu regime tributário, você paga DAS e INSS.',
-                  style: Tokens.typography.paragraph02Regular,
+                  style: Tokens.typography.paragraph02Regular.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
                 ),
               ],
             ),
@@ -282,9 +250,9 @@ class QuickAnswer extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: Tokens.spacing.s4,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 8,
+            vertical: 2,
           ),
           decoration: BoxDecoration(
             border: Border.all(color: Tokens.colors.brand.s800),
@@ -304,15 +272,15 @@ class QuickAnswer extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: Tokens.typography.paragraph02Regular.copyWith(
-                  fontWeight: FontWeight.w700,
+                style: Tokens.typography.paragraph02Medium
+                    .copyWith(color: Tokens.colors.neutralDark.s700
                 ),
               ),
               SizedBox(height: Tokens.spacing.s4),
               Text(
                 description,
                 style: Tokens.typography.paragraph02Regular.copyWith(
-                  color: Tokens.colors.neutral.s500,
+                  color: Tokens.colors.neutralDark.s500,
                 ),
               ),
             ],

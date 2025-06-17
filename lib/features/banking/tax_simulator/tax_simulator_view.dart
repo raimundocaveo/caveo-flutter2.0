@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
 import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/modal.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../use_cases/tax_simulator_use_case.dart';
 import './tax_simulator_view_model.dart';
@@ -391,8 +392,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
                 'DAS',
                 widget.das,
                 const IconHelper(
-                  titleBlack: 'Atrasar o pagamento do DAS ',
-                  titleColored: 'aumenta seus tributos!',
+                  title: 'Atrasar o pagamento do DAS aumenta seus tributos!',
                   message:
                       'O DAS reúne vários impostos do Simples Nacional em um só. Se não for pago dentro do vencimento, a alíquota pode aumentar e o valor também. Pague seu DAS em dia para garantir a regularidade da sua empresa.',
                 ),
@@ -401,8 +401,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
                 'INSS',
                 widget.inss,
                 const IconHelper(
-                  titleBlack: 'Se não pagar INSS, ',
-                  titleColored: 'você perde dinheiro!',
+                  title: 'Se não pagar INSS, você perde dinheiro!',
                   message:
                       'O INSS garante benefícios como a aposentadoria. Sem o seu pagamento, o DAS aumenta e você vai pagar um valor bem maior por mês sem ter nenhum benefício.',
                 ),
@@ -411,8 +410,8 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
                 'Carga tributária',
                 '${widget.percentage}%',
                 const IconHelper(
-                  titleBlack: 'Atraso no pagamento pode ',
-                  titleColored: 'aumentar sua carga tributária!',
+                  title:
+                      'Atraso no pagamento pode aumentar sua carga tributária!',
                   message:
                       'Seus tributos em dia garantem que sua empresa esteja regular e que você não leve sustos com juros e multas.',
                 ),
@@ -452,14 +451,12 @@ Widget _buildDetailRow(String label, String value, Widget iconHelper) {
 }
 
 class IconHelper extends StatelessWidget {
-  final String titleBlack;
-  final String titleColored;
+  final String title;
   final String message;
 
   const IconHelper({
     super.key,
-    required this.titleBlack,
-    required this.titleColored,
+    required this.title,
     required this.message,
   });
 
@@ -471,22 +468,20 @@ class IconHelper extends StatelessWidget {
         color: Tokens.colors.neutral.s500,
       ),
       onPressed: () {
-        BottomSheetHelper.showSimpleBottomSheet(
+        showModal( 
           context: context,
-          titleSpan: TextSpan(
-            style: Tokens.typography.heading02Bold,
-            children: [
-              TextSpan(
-                text: titleBlack,
-                style: const TextStyle(color: Colors.black),
-              ),
-              TextSpan(
-                text: titleColored,
-                style: TextStyle(color: Tokens.colors.brand.s500),
-              ),
-            ],
-          ),
-          message: message,
+            body: Column(
+              children: [
+                Text(title,
+                    style: Tokens.typography.heading02Medium.copyWith(
+                      color: Tokens.colors.neutral.s700,
+                    )),
+                Text(message,
+                    style: Tokens.typography.paragraph01Regular.copyWith(
+                      color: Tokens.colors.neutral.s500,
+                    )),
+              ],
+            )
         );
       },
     );

@@ -15,7 +15,7 @@ class ContactButton extends StatelessWidget {
       width: double.infinity,
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          side: BorderSide(color: Tokens.colors.brand.s800),
+          side: BorderSide(color: Tokens.colors.lightBackground.s600),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(25),
           ),
@@ -28,8 +28,8 @@ class ContactButton extends StatelessWidget {
         },
         child: Text(
           'Falar com atendimento',
-          style: Tokens.typography.heading02Bold.copyWith(
-            color: Tokens.colors.brand.s800,
+          style: Tokens.typography.heading02Medium.copyWith(
+            color: Tokens.colors.neutralDark.s500,
             fontWeight: FontWeight.w400,
           ),
         ),

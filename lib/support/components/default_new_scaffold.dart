@@ -45,6 +45,9 @@ class DefaultNewScaffold extends StatelessWidget {
       resizeToAvoidBottomInset: autoResize ?? true,
       extendBodyBehindAppBar: extendBodyBehindAppBar ?? false,
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        surfaceTintColor: Colors.white, 
         automaticallyImplyLeading: false,
         flexibleSpace: _buildFlexibleAppBar(context, canGoBack),
         toolbarHeight: 50,
