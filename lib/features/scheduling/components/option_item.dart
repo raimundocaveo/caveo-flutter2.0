@@ -40,7 +40,7 @@ class OptionItem extends StatelessWidget {
               flex: 5,
               child: Text(resultLabel.isNull() ? label : resultLabel ?? '',
                   style: Tokens.typography.paragraph01Regular
-                      .copyWith(color: Tokens.colors.lightBackground.s500)),
+                      .copyWith(color: Tokens.colors.neutralDark.s500)),
             ),
             const Spacer(),
             child != null ? child! : _selectResultLabel(),
