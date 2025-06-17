@@ -76,6 +76,9 @@ class ListHomeAlerts {
     _addHomeAlert(
       alertType: AlertType.success,
       'Tudo certo! Os tributos foram quitados com sucesso. Agora é só ficar tranquilo(a).',
+      onTap: () => MobileRouter.pushNamed(
+        BankingFactory.listTaxesRoute,
+      ),
     );
   }
 }

@@ -34,7 +34,7 @@ final List<HomeItems> items = [
   HomeItems(
     title: 'Indique e ganhe!',
     subtitle: 'Na Caveo sua indicação se transforma em benefícios exclusivos.',
-    imageUrl: Constants.icPersonUsingPhone,
+    imageUrl: Constants.icAmandaPath,
     link: 'https://caveo.ac-page.com/landing-mgm-app?test=true',
   ),
   HomeItems(
@@ -170,7 +170,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 padding: EdgeInsets.only(
                   left: Tokens.spacing.s20,
                   right: Tokens.spacing.s20,
-                  bottom: Tokens.spacing.s20,
+                  bottom: Tokens.spacing.s4,
                 ),
                 physics: const ClampingScrollPhysics(),
                 itemCount: items.length,
