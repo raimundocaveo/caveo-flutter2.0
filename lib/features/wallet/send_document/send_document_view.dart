@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../../../shared/components/gradient_button.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/upload_file_field.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/localize.dart';
 import '../../onboarding/components/form_text_field.dart';
 import '../../onboarding/components/selectable_anwser.dart';
@@ -101,14 +99,11 @@ class SendDocumentView extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 SafeArea(
-                  child: GradientButton(
+                  child: ButtonWidget(
                       onPressed: viewModel.didTapAddDocument,
-                      borderRadius: BorderRadius.circular(32),
-                      startColor: ApplicationColors.baseBlue01,
-                      endColor: ApplicationColors.baseBlue02,
-                      disabled: viewModel.isDisabledButton,
-                      height: textScale > 1 ? 100 : 48,
-                      child: _selectChildWidget(),
+                    text: Localize.instance.l10n.addLabel,
+                    isDisabled: viewModel.isDisabledButton,
+                    isLoading: viewModel.isLoadingButton,
                     ),
                 ),
                 const SizedBox(height: 16),
@@ -120,20 +115,4 @@ class SendDocumentView extends StatelessWidget {
     );
   }
 
-  Widget _selectChildWidget() {
-    if (viewModel.isLoadingButton) {
-      return FittedBox(
-        child: SpinKitThreeBounce(
-            size: 28, color: ApplicationColors.white.withAlpha(100)),
-      );
-    }
-
-    return Text(
-      Localize.instance.l10n.addLabel,
-      style: AppFonts.golosTextSemiBold(
-        18,
-        AppColors.white,
-      ),
-    );
-  }
 }

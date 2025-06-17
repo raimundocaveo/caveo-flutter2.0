@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/components/rounded_button.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -66,15 +67,9 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
               padding: const EdgeInsets.symmetric(horizontal: 56),
               child: AspectRatio(
                 aspectRatio: 1.0,
-                child: Container(
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.blueLightGrey,
-                  ),
-                  child: ImageViewer(
-                    assetPath: widget.step.icon,
-                    assetErrorPath: Constants.imgCompanyRegularization,
-                  ),
+                child: ImageViewer(
+                  assetPath: widget.step.icon,
+                  assetErrorPath: Constants.imgCompanyRegularization,
                 ),
               ),
             ),
@@ -86,51 +81,55 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
             children: [
               Text(
                 widget.step.name,
-                style: AppFonts.golosTextMedium(16, widget.step.status.color),
+                style: Tokens.typography.paragraph01Regular
+                    .copyWith(color: widget.step.status.color),
               ),
               const SizedBox(height: 12),
               Text(
                 widget.step.title,
-                style: AppFonts.golosTextBold(20, AppColors.white),
+                style: Tokens.typography.display01Bold
+                    .copyWith(color: Tokens.colors.brandWhite.s50),
               ),
               const SizedBox(height: 12),
               Visibility(
                 visible: widget.step.description?.isNotEmpty ?? false,
                 child: Text(
                   widget.step.description ?? '',
-                  style: AppFonts.golosTextRegular(16, AppColors.white07),
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: AppColors.white07),
                 ),
               ),
               switch (widget.step.stepIndex) {
                 stepOne || stepTwo => Padding(
                     padding: const EdgeInsets.only(top: 32),
-                    child: RoundedButton(
-                      label: l10n.registrationStepsEmitCertificateInputTitle,
+                    child: ButtonWidget(
+                      text: l10n.registrationStepsEmitCertificateInputTitle,
                       onPressed: widget.onTapEmitCertificate,
+                      variant: ButtonVariant.secondary,
                     ),
                   ),
                 stepFour => Column(
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 32),
-                        child: RoundedButton(
-                          label: l10n
-                              .registrationStepsSeeDocumentsWalletInputTitle,
-                          flatColor: AppColors.white15,
-                          flatTextColor: AppColors.white,
-                          onPressed: widget.onTapMyWallet,
-                          leftIcon: const Icon(Icons.article_outlined),
-                          height: textScale > 1 ? textScale * 32 : 60,
-                        ),
-                      ),
                       Visibility(
                         visible: widget.stepFourCustomButtonLabel.isNotEmpty,
                         child: Padding(
-                          padding: const EdgeInsets.only(top: 20),
-                          child: RoundedButton(
-                              label: widget.stepFourCustomButtonLabel,
-                              onPressed: widget.onTapStepFourCustomButton,
-                              height: textScale > 1 ? textScale * 32 : 60),
+                          padding: const EdgeInsets.only(top: 32),
+                          child: ButtonWidget(
+                            text: widget.stepFourCustomButtonLabel,
+                            onPressed: widget.onTapStepFourCustomButton,
+                            variant: ButtonVariant.secondary,
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 20),
+                        child: ButtonWidget(
+                          text: l10n
+                              .registrationStepsSeeDocumentsWalletInputTitle,
+                          onPressed: widget.onTapMyWallet,
+                          icon: const Icon(Icons.article_outlined),
+                          variant: ButtonVariant.secondary,
+                          isFill: false,
                         ),
                       ),
                     ],

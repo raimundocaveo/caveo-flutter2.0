@@ -3,11 +3,13 @@ import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
+import '../../../../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../../../data/models/onboarding_enums.dart';
 import '../../../ui/onboarding_header_widget.dart';
+import '../../../ui/onboarding_help_button.dart';
 import '../view_models/personal_resume.viewmodel.dart';
 import 'personal_complementary_data.dart';
 import 'personal_personal_documents_widget.dart';
@@ -81,9 +83,24 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     final viewModel = context.watch<PersonalResumeViewModel>();
 
     return Scaffold(
-      backgroundColor: Tokens.colors.neutral.s50,
+      backgroundColor: Tokens.colors.darkBackground.s500,
       appBar: OnboardingHeaderWidget(
-        backgroundColor: Tokens.colors.neutral.s50,
+        backgroundColor: Tokens.colors.darkBackground.s500,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          color: Tokens.colors.lightBackground.s500,
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OnboardingHelpButton(
+                textColor: Tokens.colors.lightBackground.s500,
+                iconColor: Tokens.colors.lightBackground.s500),
+          )
+        ],
       ),
       extendBodyBehindAppBar: true,
       extendBody: true,
@@ -107,18 +124,19 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
                     direction: Axis.vertical,
                     children: [
                       Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: Tokens.spacing.s16,
-                        ),
-                        child: Column(
-                          children: [
-                            const PersonResumeTitle(),
-                            SizedBox(
-                              height: Tokens.spacing.s24,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: Tokens.spacing.s16,
+                          ),
+                          child: GradientBackground(
+                            child: Column(
+                              children: [
+                                const PersonResumeTitle(),
+                                SizedBox(
+                                  height: Tokens.spacing.s24,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
+                          )),
                       Container(
                         decoration: const BoxDecoration(
                           color: Colors.white,
@@ -156,35 +174,45 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        width: double.infinity,
-        padding: EdgeInsets.zero,
-        child: SafeArea(
-          minimum: EdgeInsets.only(
-            left: Tokens.spacing.s16,
-            right: Tokens.spacing.s16,
-            top: Tokens.spacing.s16,
-            bottom: Tokens.spacing.s24,
-          ),
-          child: ListenableBuilder(
-            listenable: Listenable.merge([
-              viewModel.resumeCommand,
-              viewModel.hasRead,
-              viewModel.personalResumeModelNotifier,
-              viewModel.saveResumeCommand
-            ]),
-            builder: (context, child) {
-              return ButtonWidget(
-                text: 'Continuar',
-                isDisabled: _handleValidateForm(viewModel),
-                isLoading: viewModel.resumeCommand.isRunning ||
-                    viewModel.saveResumeCommand.isRunning,
-                variant: ButtonVariant.success,
-                onPressed: () => viewModel.saveResumeCommand.execute(),
-              );
-            },
-          ),
+      bottomNavigationBar: AnimatedBuilder(
+        animation: viewModel.resumeCommand,
+        builder: (context, child) {
+          return viewModel.resumeCommand.isRunning
+              ? const SizedBox.shrink()
+              : _buildBottomBar(viewModel);
+        },
+      ),
+    );
+  }
+
+  Widget _buildBottomBar(PersonalResumeViewModel viewModel) {
+    return Container(
+      color: Colors.white,
+      width: double.infinity,
+      padding: EdgeInsets.zero,
+      child: SafeArea(
+        minimum: EdgeInsets.only(
+          left: Tokens.spacing.s16,
+          right: Tokens.spacing.s16,
+          top: Tokens.spacing.s16,
+          bottom: Tokens.spacing.s24,
+        ),
+        child: ListenableBuilder(
+          listenable: Listenable.merge([
+            viewModel.resumeCommand,
+            viewModel.hasRead,
+            viewModel.personalResumeModelNotifier,
+            viewModel.saveResumeCommand,
+          ]),
+          builder: (context, child) {
+            return ButtonWidget(
+              text: 'Continuar',
+              isDisabled: _handleValidateForm(viewModel),
+              isLoading: viewModel.resumeCommand.isRunning ||
+                  viewModel.saveResumeCommand.isRunning,
+              onPressed: () => viewModel.saveResumeCommand.execute(),
+            );
+          },
         ),
       ),
     );

@@ -8,6 +8,7 @@ import '../../api/routes/profile_routes.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../banking/use_cases/get_all_taxes_use_case.dart';
 import '../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../banking/use_cases/get_bank_account_use_case.dart';
 import '../banking/use_cases/get_montly_invoices_data_use_case.dart';
@@ -38,37 +39,44 @@ class HomeFactory {
     final barChartUseCase = BarChartUseCase(routes: billingChartRoutes);
     final billingChartUseCase = BillingChartUseCase(routes: billingChartRoutes);
     final remoteConfig = RemoteConfigProvider.instance;
-    final validateDigitalCertificateUseCase = ValidateDigitalCertificateUseCase(remoteConfig);
+    final validateDigitalCertificateUseCase =
+        ValidateDigitalCertificateUseCase(remoteConfig);
     final getOverdueTaxesUseCase = GetOverdueTaxesUseCase(
       routes: paymentRoutes,
       remoteConfig: remoteConfig,
     );
 
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
-    final sendFaceRecognitionKeysUseCase = SendFaceRecognitionKeysUseCase(routes: bankingRoutes);
+    final getBankAccountStatusUseCase =
+        GetBankAccountStatusUseCase(routes: bankingRoutes);
+    final sendFaceRecognitionKeysUseCase =
+        SendFaceRecognitionKeysUseCase(routes: bankingRoutes);
     final getProfileUseCase = GetUserProfileUseCase(routes: routes);
     final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
-    final getMontlyInvoicesDatayUseCase = GetMontlyInvoicesDatayUseCase(routes: bankingRoutes);
+    final getMontlyInvoicesDatayUseCase =
+        GetMontlyInvoicesDatayUseCase(routes: bankingRoutes);
     final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
-    final getNotificationsCountUseCase = GetNotificationsCountUseCase(routes: notificationRoutes);
+    final getNotificationsCountUseCase =
+        GetNotificationsCountUseCase(routes: notificationRoutes);
+    final getTaxes = GetAllTaxesUseCase(routes: bankingRoutes);
 
     final viewModel = HomeViewModel(
-      l10n: l10n,
-      pageController: pageController,
-      barChartUseCase: barChartUseCase,
-      billingChartUseCase: billingChartUseCase,
-      profileAccountUseCase: profileAccountUseCase,
-      validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
-      getOverdueTaxesUseCase: getOverdueTaxesUseCase,
-      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
-      sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
-      getProfileUseCase: getProfileUseCase,
-      getBankAccountUseCase: getBankAccountUseCase,
-      getMontlyInvoicesDatayUseCase: getMontlyInvoicesDatayUseCase,
-      getPixKeyUseCase: getPixKeyUseCase,
-      getNotificationsCountUseCase: getNotificationsCountUseCase
-    );
+        l10n: l10n,
+        pageController: pageController,
+        barChartUseCase: barChartUseCase,
+        billingChartUseCase: billingChartUseCase,
+        profileAccountUseCase: profileAccountUseCase,
+        validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
+        getOverdueTaxesUseCase: getOverdueTaxesUseCase,
+        getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+        sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
+        getProfileUseCase: getProfileUseCase,
+        getBankAccountUseCase: getBankAccountUseCase,
+        getMontlyInvoicesDatayUseCase: getMontlyInvoicesDatayUseCase,
+        getPixKeyUseCase: getPixKeyUseCase,
+        getNotificationsCountUseCase: getNotificationsCountUseCase,
+        getTaxes: getTaxes);
 
-    return HomeViewController(key: Constants.debugUniqueKey, viewModel: viewModel);
+    return HomeViewController(
+        key: Constants.debugUniqueKey, viewModel: viewModel);
   }
 }

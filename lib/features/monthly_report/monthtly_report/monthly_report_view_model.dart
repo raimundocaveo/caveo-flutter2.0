@@ -2,11 +2,11 @@ import 'dart:ui';
 
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/enums/state_report.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
-import '../../../support/styles/application_colors.dart';
 import '../models/monthly_report.dart';
 import '../uses_case/monthly_report_use_case.dart';
 import 'monthly_report_view_controller.dart';
@@ -76,14 +76,14 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   @override
   Color get accentColor {
     if (_reportDescriptionType == StateReport.revenue) {
-      return ApplicationColors.green;
+      return Tokens.colors.success.s600;
     }
 
     if (_reportDescriptionType == StateReport.taxes) {
-      return ApplicationColors.baseBlue02;
+      return Tokens.colors.brand.s700;
     }
 
-    return ApplicationColors.lightRed;
+    return Tokens.colors.error.s500;
   }
 
   @override

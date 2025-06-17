@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
+import '../../../design-system/tokens.dart';
 import '../../../support/utils/svg_viewer.dart';
 
 class PersonTypeButton extends StatelessWidget {
@@ -22,16 +21,19 @@ class PersonTypeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Flexible(
       child: Container(
-        height: 72,
+        height: Tokens.spacing.s72,
         decoration: BoxDecoration(
-          color: label != groupLabel ? AppColors.white : AppColors.blue.withOpacity(0.1),
+          color: label != groupLabel
+              ? Tokens.colors.lightBackground.s100
+              : Tokens.colors.brand.s700.withOpacity(0.1),
           border: Border.all(color: _selectColor()),
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          borderRadius:
+              BorderRadius.all(Radius.circular(Tokens.borderRadius.r12)),
         ),
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s12),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,10 +45,14 @@ class PersonTypeButton extends StatelessWidget {
                     color: _selectColor(),
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: Tokens.spacing.s4),
                 Text(
                   label,
-                  style: AppFonts.golosTextMedium(16, _selectColor()),
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: label != groupLabel
+                        ? Tokens.colors.lightBackground.s700
+                        : Tokens.colors.brand.s700,
+                  ),
                 ),
               ],
             ),
@@ -57,6 +63,8 @@ class PersonTypeButton extends StatelessWidget {
   }
 
   Color _selectColor() {
-    return label != groupLabel ? AppColors.lightGrey : AppColors.blueHight;
+    return label != groupLabel
+        ? Tokens.colors.lightBackground.s700
+        : Tokens.colors.brand.s700;
   }
 }

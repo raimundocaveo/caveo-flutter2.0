@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../design-system/tokens.dart';
+import '../../../ui/onboarding_help_button.dart';
 
 class PersonalDocumentScaffoldWidget extends StatelessWidget {
   const PersonalDocumentScaffoldWidget({
@@ -31,6 +32,12 @@ class PersonalDocumentScaffoldWidget extends StatelessWidget {
             ),
             onPressed: () => Navigator.of(context).pop(),
           ),
+          actions: const [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: OnboardingHelpButton(),
+            )
+          ],
         ),
         body: SafeArea(
           minimum: const EdgeInsets.symmetric(horizontal: 16),

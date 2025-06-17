@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../design-system/tokens.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 import '../../models/registration_status_enum.dart';
@@ -37,16 +38,24 @@ class RegistrationStepItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: AppFonts.golosTextMedium(14, status.color)),
+                  Text(name,
+                      style: Tokens.typography.paragraph01Regular
+                          .copyWith(color: status.color)),
                   const SizedBox(height: 8),
-                  Text(title, style: AppFonts.golosTextMedium(14, AppColors.white)),
+                  Text(title,
+                      style: Tokens.typography.paragraph01Medium
+                          .copyWith(color: Tokens.colors.brandWhite.s50)),
                 ],
               ),
             ),
             const SizedBox(width: 8),
             RegistrationStatusCircle(
-              borderColor: status == RegistrationStatusEnum.complete ? AppColors.transparent : status.color,
-              backgroundColor: status == RegistrationStatusEnum.complete ? status.color : AppColors.transparent,
+              borderColor: status == RegistrationStatusEnum.complete
+                  ? AppColors.transparent
+                  : status.color,
+              backgroundColor: status == RegistrationStatusEnum.complete
+                  ? status.color
+                  : AppColors.transparent,
               isChecked: status == RegistrationStatusEnum.complete,
             ),
           ],
@@ -59,7 +68,7 @@ class RegistrationStepItem extends StatelessWidget {
     if (status == RegistrationStatusEnum.progress) {
       return AppColors.blueHighlight;
     }
-    return AppColors.blueLight;
+    return Tokens.colors.brand.s800;
   }
 
   Border get _border {

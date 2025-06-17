@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../styles/app_colors.dart';
+import '../../design-system/tokens.dart';
 import '../styles/app_fonts.dart';
 import '../utils/constants.dart';
 
@@ -10,12 +10,13 @@ class EmptyPlaceholder extends StatelessWidget {
   final bool isSubscription;
   final Color textColor;
 
-  const EmptyPlaceholder({
+  EmptyPlaceholder(
+      {
     super.key,
     required this.message,
     this.isSubscription = false,
-    this.textColor = AppColors.lightGrey01,
-  });
+      Color? textColor})
+      : textColor = textColor ?? Tokens.colors.neutralLight.s600;
 
   @override
   Widget build(BuildContext context) {

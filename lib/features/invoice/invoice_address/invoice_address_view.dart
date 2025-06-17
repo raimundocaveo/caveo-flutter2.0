@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/enums/address_mode.dart';
@@ -48,13 +49,17 @@ class InvoiceAddressView extends StatelessWidget {
                 const SizedBox(height: 32),
                 Text(
                   l10n.invoiceAddressLabel,
-                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                  style: Tokens.typography.heading01Medium.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Text(
                     l10n.invoiceAddressServiceLocationLabel,
-                    style: AppFonts.golosTextRegular(14, AppColors.grey),
+                    style: Tokens.typography.heading02Regular.copyWith(
+                      color: Tokens.colors.neutralDark.s500,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 32),
@@ -69,13 +74,13 @@ class InvoiceAddressView extends StatelessWidget {
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
-                          color: AppColors.blueHight.withOpacity(0.05),
+                          color: Tokens.colors.brand.s50,
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Icon(
                             FontAwesomeIcons.locationDot,
-                            color: AppColors.blueHight,
+                            color: Tokens.colors.brand.s700,
                             size: 16,
                           ),
                         ),
@@ -86,11 +91,15 @@ class InvoiceAddressView extends StatelessWidget {
                         children: [
                           Text(
                             viewModel.clientCity,
-                            style: AppFonts.golosTextMedium(14, AppColors.black),
+                            style: Tokens.typography.paragraph01Medium.copyWith(
+                              color: Tokens.colors.neutralDark.s700,
+                            ),
                           ),
                           Text(
                             l10n.invoiceAddressCurrentLocationLabel,
-                            style: AppFonts.golosTextRegular(13, AppColors.grey),
+                            style: Tokens.typography.paragraph02Medium.copyWith(
+                              color: Tokens.colors.brand.s700,
+                            ),
                           ),
                         ],
                       )
@@ -129,13 +138,13 @@ class InvoiceAddressView extends StatelessWidget {
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
                           l10n.invoiceAddressAddNewLocationLabel,
-                          style: AppFonts.golosTextRegular(
-                              14,
-                              viewModel.isForbiddenToChangeInvoiceAddress
-                                  ? AppColors.lightGrey
-                                  : AppColors.black),
+                          style: Tokens.typography.paragraph01Medium.copyWith(
+                            color: viewModel.isForbiddenToChangeInvoiceAddress
+                                ? Tokens.colors.neutralDark.s200
+                                : Tokens.colors.brand.s700,
                         ),
                       ),
+                      )
                     ],
                   ),
                 ),
@@ -149,11 +158,10 @@ class InvoiceAddressView extends StatelessWidget {
                   child: AnimatedBuilder(
                     animation: viewModel,
                     builder: (_, __) {
-                      return RoundedButton(
-                        flatBorderColor: AppColors.green,
-                        disabled: viewModel.isButtonDisabled,
+                      return ButtonWidget(
+                        isDisabled: viewModel.isButtonDisabled,
                         onPressed: viewModel.didTapNextStep,
-                        label: l10n.invoiceAddressNextInputTitle,
+                        text: l10n.invoiceAddressNextInputTitle,
                       );
                     },
                   ),

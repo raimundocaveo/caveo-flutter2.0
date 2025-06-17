@@ -2,19 +2,27 @@ import 'package:dio/dio.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../api/routes/profile_routes.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/general_extensions.dart';
+import '../../../profile/uses_cases/profile_use_case.dart';
 import '../../models/transactions_limits.dart';
 import '../../use_cases/confirm_2fa_pix_use_case.dart';
 import '../../use_cases/create_outgoing_pix_use_case.dart';
+import '../../use_cases/get_bank_account_status_use_case.dart';
 import '../../use_cases/get_bank_account_use_case.dart';
+import '../../use_cases/get_monthly_billing_use_case.dart';
 import '../../use_cases/get_pix_key_info_use_case.dart';
 import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/get_transactions_limits_use_case.dart';
+import '../../use_cases/get_user_profile_use_case.dart';
+import '../../use_cases/tax_simulator_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
 
-class TransferRequestConfirmationViewModel extends TransferRequestConfirmationProtocol {
+class TransferRequestConfirmationViewModel
+    extends TransferRequestConfirmationProtocol {
   @override
   late final num inputValue;
 
@@ -27,6 +35,7 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
 
   bool _isLoading = false;
   bool _isTransferingPix = false;
+  bool _shouldShowWarning = false;
 
   final GetPixKeyInfoUseCase getPixKeyInfoUseCase;
   final TransferPixUseCase transferPixUseCase;
@@ -35,6 +44,10 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
   final CreateOutgoingPixUseCase createOutgoingPixUseCase;
   final GetPixKeyUseCase getPixKeyUseCase;
   final GetTransactionsLimitsUseCase getTransactionsLimitsUseCase;
+  final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final GetMonthlyBillingUseCase getMonthlyBillingUseCase;
+  final TaxSimulatorUseCase taxSimulatorUseCase;
+  final ProfileUseCase profileUseCase;
 
   TransferRequestConfirmationViewModel({
     required this.inputValue,
@@ -47,6 +60,10 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
     required this.createOutgoingPixUseCase,
     required this.getPixKeyUseCase,
     required this.getTransactionsLimitsUseCase,
+    required this.getBankAccountStatusUseCase,
+    required this.getMonthlyBillingUseCase,
+    required this.taxSimulatorUseCase,
+    required this.profileUseCase,
   });
 
   @override
@@ -65,6 +82,9 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
   String get bankName => _bankName;
 
   @override
+  bool get shouldShowWarning => _shouldShowWarning;
+
+  @override
   void setLoadingState(bool isLoading) {
     _isLoading = isLoading;
     notifyListeners();
@@ -72,6 +92,11 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
 
   void setTransferingPixState(bool isTransferingPix) {
     _isTransferingPix = isTransferingPix;
+    notifyListeners();
+  }
+
+  void setShouldShowWarning(bool value) {
+    _shouldShowWarning = value;
     notifyListeners();
   }
 
@@ -87,15 +112,17 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
     setLoadingState(true);
     await fetchPixInfo();
     setLoadingState(false);
+    await fetchMaxTransfer();
   }
 
   Future<void> fetchPixInfo() async {
     try {
-      final response = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      final response =
+          await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
 
       _bankName = response?.financialInstitution ?? '';
       _ownerName = response?.ownerName ?? '';
-    }  on DioException catch (e, stackTrace) {
+    } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
@@ -103,24 +130,31 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
   Future<void> transferPix() async {
     try {
       const uuid = Uuid();
-      final pixKeyInfo = await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
+      final pixKeyInfo =
+          await getPixKeyInfoUseCase.execute(pixKey, documentNumber);
       final bankInfo = await getBankAccountUseCase.execute();
 
-      if(bankInfo == null) {
+      if (bankInfo == null) {
         throw Exception('Bank account not found');
       }
 
       final transactionsLimits = await getTransactionsLimits();
-      
+
       final hourNowInBrazil = DateTime.now().toUtc().hour - 3;
       final isNightly = hourNowInBrazil >= 20 || hourNowInBrazil < 6;
 
-      final dailyAmountLimit = isNightly ? transactionsLimits.nightlyAmountLimit : transactionsLimits.dailyAmountLimit;
-      final dailyAmountUsed = isNightly ? transactionsLimits.nightlyAmountUsed : transactionsLimits.dailyAmountUsed;
+      final dailyAmountLimit = isNightly
+          ? transactionsLimits.nightlyAmountLimit
+          : transactionsLimits.dailyAmountLimit;
+      final dailyAmountUsed = isNightly
+          ? transactionsLimits.nightlyAmountUsed
+          : transactionsLimits.dailyAmountUsed;
       final limitTitle = isNightly ? 'noturno' : 'diurno';
 
-      if (inputValue.toDouble() > (dailyAmountLimit ?? 0) - (dailyAmountUsed?? 0)) {
-        showErrorMessage?.call('Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
+      if (inputValue.toDouble() >
+          (dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)) {
+        showErrorMessage?.call(
+            'Esta transferência excede o limite $limitTitle disponível de ${dailyAmountLimit?.toMoney()}, você ainda pode transferir ${((dailyAmountLimit ?? 0) - (dailyAmountUsed ?? 0)).toMoney()}');
         return;
       }
 
@@ -137,44 +171,51 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
         },
       );
 
-      if(response.pixTransferKey == null) {
+      if (response.pixTransferKey == null) {
         throw Exception('Pix transfer key not found');
       }
 
       if (response.pixTransferStatus == 'pending_2fa_approval') {
-        return onTwoFaRequested?.call(pixTransferKey: response.pixTransferKey!, accountKey: bankInfo.accountKey);
-      } 
+        return onTwoFaRequested?.call(
+            pixTransferKey: response.pixTransferKey!,
+            accountKey: bankInfo.accountKey);
+      }
 
       final totalValue = inputValue.toDouble();
-      
+
       onTransferCompleted?.call(totalValue);
 
       await createOutgoingPixUseCase.execute(pixKey);
     } on DioException catch (e, stackTrace) {
+      showErrorMessage?.call('Erro ao realizar transferência PIX');
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
   @override
-  Future<void> confirmTwoFaTransfer(String accountKey, String pixTransferKey, String token) async {
+  Future<void> confirmTwoFaTransfer(
+      String accountKey, String pixTransferKey, String token) async {
     try {
-      await confirm2faPixPaymentUseCase.execute(accountKey, pixTransferKey, token);
-      
+      await confirm2faPixPaymentUseCase.execute(
+          accountKey, pixTransferKey, token);
+
       try {
         final response = await getPixKeyUseCase.execute();
-      
-        if(response.isNull() || response.key.isNull()) {
+
+        if (response.isNull() || response.key.isNull()) {
           await createOutgoingPixUseCase.execute(pixKey);
         }
-      }  on DioException catch (e, stackTrace) {
+      } on DioException catch (e, stackTrace) {
         await Sentry.captureException(e, stackTrace: stackTrace);
-      }   
+      }
     } on Exception catch (e) {
       final error = e as DioException;
 
       final errorResponse = error.response?.data;
-      
-      final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar transferência PIX';
+
+      final message = errorResponse != null
+          ? errorResponse['message']
+          : 'Erro ao confirmar transferência PIX';
 
       throw Exception(message);
     }
@@ -200,5 +241,71 @@ class TransferRequestConfirmationViewModel extends TransferRequestConfirmationPr
         selfNightlyAmountUsed: 0,
       );
     }
+  }
+
+  Future<String> getEnterpriseDocumentNumber() async {
+    final profile =
+        await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+
+    if (profile.enterprises?.first.documentNumber == null) {
+      throw Exception('Enterprise not found');
+    }
+
+    return profile.enterprises?.first.documentNumber ?? '';
+  }
+
+  Future<void> fetchMaxTransfer() async {
+    num balance = 0;
+    final now = DateTime.now();
+    final formattedDate = now.yyyyMMdd();
+    double totalBilling = 0;
+    dynamic taxes;
+    final profile =
+        await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+    final enterpriseId = profile.enterprises?[0].id;
+
+    if (enterpriseId == null) {
+      return;
+    }
+
+    try {
+      balance = await getBankAccountStatusUseCase.getAccountBalance();
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      final errorMessage = e.response?.data['message'];
+      await Sentry.captureException(
+          errorMessage ?? 'Error getting account balance',
+          stackTrace: stackTrace);
+    }
+
+    try {
+      totalBilling = await getMonthlyBillingUseCase.execute(
+          enterpriseId: enterpriseId, date: formattedDate);
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      final errorMessage = e.response?.data['message'];
+      await Sentry.captureException(
+          errorMessage ?? 'Error getting monthly billing',
+          stackTrace: stackTrace);
+    }
+
+    try {
+      final enterpriseDocumentNumber = await getEnterpriseDocumentNumber();
+      taxes = await taxSimulatorUseCase.execute(
+          value: totalBilling, documentNumber: enterpriseDocumentNumber);
+    } on Error catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      final errorMessage = e.response?.data['message'];
+      await Sentry.captureException(errorMessage ?? 'Error getting taxes',
+          stackTrace: stackTrace);
+    }
+
+    final transfMax =
+        double.parse((balance - (taxes?.totalTaxes ?? 0)).toStringAsFixed(2));
+
+    setShouldShowWarning(inputValue > transfMax);
   }
 }

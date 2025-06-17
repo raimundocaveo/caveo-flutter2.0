@@ -23,7 +23,7 @@ class ServiceDutyTypeView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: l10n.homeViewServicesLabel,
+      title: 'Agenda de plantões',
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {

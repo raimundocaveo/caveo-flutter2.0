@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../support/styles/application_colors.dart';
+import '../../design-system/tokens.dart';
 
 class PageIndicator extends StatelessWidget {
   final int? positionIndex;
@@ -13,7 +13,9 @@ class PageIndicator extends StatelessWidget {
       height: 6,
       width: positionIndex == currentIndex ? 28 : 8,
       decoration: BoxDecoration(
-        color: positionIndex == currentIndex ? ApplicationColors.lightGrey02 : ApplicationColors.lightGrey80,
+        color: positionIndex == currentIndex
+            ? Tokens.colors.lightBackground.s500
+            : Tokens.colors.darkBackground.s300,
         borderRadius: BorderRadius.circular(100),
       ),
     );

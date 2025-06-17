@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../../design-system/tokens.dart';
 import 'personal_document_verification_step_widget.dart';
 
 class PersonalDocumentVerificationStepListWidget extends StatelessWidget {
@@ -7,12 +8,16 @@ class PersonalDocumentVerificationStepListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Não esqueça de verificar se:'),
-        SizedBox(height: 12),
-        Column(
+        Text(
+          'Não esqueça de verificar se:',
+          style: Tokens.typography.paragraph01Regular
+              .copyWith(color: Tokens.colors.neutralDark.s500),
+        ),
+        const SizedBox(height: 12),
+        const Column(
           children: [
             PersonalDocumentVerificationStepWidget(
                 iconPath: Icons.person_outline,
