@@ -73,7 +73,8 @@ class Constants {
   static const String imgHandReportPath = '$_svgImagesPath/img_hand_report.svg';
   static const String imgReportDataPath = '$_svgImagesPath/img_report_data.svg';
   static const String imgDoctorAndPhonePath =
-      '$_svgImagesPath/img_doctor_and_phone.svg';
+      '$_pngImagesPath/img_doctor_and_phone.png';
+
   static const String imgDoctorPath = '$_svgImagesPath/medico.svg';
   static const String imgNotificationPath =
       '$_svgImagesPath/img_notification.svg';

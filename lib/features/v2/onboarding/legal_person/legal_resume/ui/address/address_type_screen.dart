@@ -5,6 +5,7 @@ import '../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../support/components/gradient_text.dart';
 import '../../../../../../../../support/extensions/router_page_up_transition_extension.dart';
+import '../../../../../../../design-system/ui/alert/alert.dart';
 import '../../../domain/models/legal_person.dart';
 import '../../view_models/legal_resume_viewmodel.dart';
 import '../widgets/legal_resume_edit_scaffold_widget.dart';
@@ -132,105 +133,287 @@ class VirtualAddressOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onSelect,
-      borderRadius: BorderRadius.circular(16),
-      splashColor: Colors.green.withOpacity(0.1),
-      highlightColor: Colors.green.withOpacity(0.05),
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-                color: isSelected
-                    ? Colors.red
-                    : Tokens.colors.lightBackground.s500,
-                width: 2),
-          ),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          'Endereço Virtual Caveo',
-                          style: Tokens.typography.paragraph01Medium.copyWith(
-                            color: Tokens.colors.neutral.s900,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Tokens.colors.brandGreen.s600,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          'MAIS ESCOLHIDO',
-                          style: Tokens.typography.paragraph02Medium.copyWith(
-                            color: Tokens.colors.neutral.s50,
+        onTap: onSelect,
+        borderRadius: BorderRadius.circular(16),
+        splashColor: Colors.green.withOpacity(0.1),
+        highlightColor: Colors.green.withOpacity(0.05),
+        child: isSelected
+            ? Alert(
+                type: AlertType.success,
+                body: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          child: Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  'Endereço Virtual Caveo',
+                                  style: Tokens.typography.paragraph01Medium
+                                      .copyWith(
+                                    color: Tokens.colors.neutral.s900,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Tokens.colors.brandGreen.s600,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  'MAIS ESCOLHIDO',
+                                  style: Tokens.typography.paragraph02Medium
+                                      .copyWith(
+                                    color: Tokens.colors.neutral.s50,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                Transform.scale(
-                  scale: 1,
-                  child: SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: Checkbox(
-                      value: isSelected,
-                      activeColor: Tokens.colors.brandGreen.s600,
-                      shape: const CircleBorder(),
-                      onChanged: (_) => onSelect(),
+                        Transform.scale(
+                          scale: 1,
+                          child: SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: Checkbox(
+                              value: isSelected,
+                              activeColor: Tokens.colors.brandGreen.s600,
+                              shape: const CircleBorder(),
+                              onChanged: (_) => onSelect(),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
+                    const SizedBox(height: 8),
+                    GradientText(
+                      'Grátis por 1 ano',
+                      gradient: LinearGradient(
+                        colors: [
+                          Tokens.colors.brandGreen.s500,
+                          Tokens.colors.digitalBlue.s500,
+                        ],
+                      ),
+                      style: Tokens.typography.heading02Medium.copyWith(
+                        color: Tokens.colors.neutral.s900,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'R\$ 73,00/mês após o período de 1 ano',
+                      style: Tokens.typography.paragraph02Regular.copyWith(
+                        color: Tokens.colors.neutral.s500,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const SizedBox(height: 18),
+                    _buildBenefitItem('Não tenha seu endereço pessoal exposto'),
+                    _buildBenefitItem('Garantia de aprovação pela prefeitura'),
+                    _buildBenefitItem('Não é necessário envio de documentos'),
+                    _buildBenefitItem(
+                        'Ativação imediata e sem dores de cabeça'),
+                  ],
                 ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            GradientText(
-              'Grátis por 1 ano',
-              gradient: LinearGradient(
-                colors: [
-                  Tokens.colors.brandGreen.s500,
-                  Tokens.colors.digitalBlue.s500,
-                ],
-              ),
-              style: Tokens.typography.heading02Medium.copyWith(
-                color: Tokens.colors.neutral.s900,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'R\$ 73,00/mês após o período de 1 ano',
-              style: Tokens.typography.paragraph02Regular.copyWith(
-                color: Tokens.colors.neutral.s500,
-              ),
-            ),
-            const SizedBox(height: 4),
-            const SizedBox(height: 18),
-            _buildBenefitItem('Não tenha seu endereço pessoal exposto'),
-            _buildBenefitItem('Garantia de aprovação pela prefeitura'),
-            _buildBenefitItem('Não é necessário envio de documentos'),
-            _buildBenefitItem('Ativação imediata e sem dores de cabeça'),
-          ],
-        ),
-      ),
-    );
+              )
+            : Container(
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                        color: Tokens.colors.lightBackground.s500, width: 2),
+                  ),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          child: Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  'Endereço Virtual Caveo',
+                                  style: Tokens.typography.paragraph01Medium
+                                      .copyWith(
+                                    color: Tokens.colors.neutral.s900,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Tokens.colors.brandGreen.s600,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  'MAIS ESCOLHIDO',
+                                  style: Tokens.typography.paragraph02Medium
+                                      .copyWith(
+                                    color: Tokens.colors.neutral.s50,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Transform.scale(
+                          scale: 1,
+                          child: SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: Checkbox(
+                              value: isSelected,
+                              activeColor: Tokens.colors.brandGreen.s600,
+                              shape: const CircleBorder(),
+                              onChanged: (_) => onSelect(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    GradientText(
+                      'Grátis por 1 ano',
+                      gradient: LinearGradient(
+                        colors: [
+                          Tokens.colors.brandGreen.s500,
+                          Tokens.colors.digitalBlue.s500,
+                        ],
+                      ),
+                      style: Tokens.typography.heading02Medium.copyWith(
+                        color: Tokens.colors.neutral.s900,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'R\$ 73,00/mês após o período de 1 ano',
+                      style: Tokens.typography.paragraph02Regular.copyWith(
+                        color: Tokens.colors.neutral.s500,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const SizedBox(height: 18),
+                    _buildBenefitItem('Não tenha seu endereço pessoal exposto'),
+                    _buildBenefitItem('Garantia de aprovação pela prefeitura'),
+                    _buildBenefitItem('Não é necessário envio de documentos'),
+                    _buildBenefitItem(
+                        'Ativação imediata e sem dores de cabeça'),
+                  ],
+                ),
+              )
+        // child: Container(
+        //   decoration: BoxDecoration(
+        //     border: Border(
+        //       bottom: BorderSide(
+        //           color: isSelected
+        //               ? Colors.red
+        //               : Tokens.colors.lightBackground.s500,
+        //           width: 2),
+        //     ),
+        //     borderRadius: BorderRadius.circular(16),
+        //   ),
+        //   padding: const EdgeInsets.all(16),
+        //   child: Column(
+        //     crossAxisAlignment: CrossAxisAlignment.start,
+        //     children: [
+        //       Row(
+        //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //         children: [
+        //           Flexible(
+        //             child: Row(
+        //               children: [
+        //                 Flexible(
+        //                   child: Text(
+        //                     'Endereço Virtual Caveo',
+        //                     style: Tokens.typography.paragraph01Medium.copyWith(
+        //                       color: Tokens.colors.neutral.s900,
+        //                     ),
+        //                     overflow: TextOverflow.ellipsis,
+        //                   ),
+        //                 ),
+        //                 const SizedBox(width: 16),
+        //                 Container(
+        //                   padding: const EdgeInsets.symmetric(
+        //                     horizontal: 8,
+        //                     vertical: 4,
+        //                   ),
+        //                   decoration: BoxDecoration(
+        //                     color: Tokens.colors.brandGreen.s600,
+        //                     borderRadius: BorderRadius.circular(20),
+        //                   ),
+        //                   child: Text(
+        //                     'MAIS ESCOLHIDO',
+        //                     style: Tokens.typography.paragraph02Medium.copyWith(
+        //                       color: Tokens.colors.neutral.s50,
+        //                     ),
+        //                   ),
+        //                 ),
+        //               ],
+        //             ),
+        //           ),
+        //           Transform.scale(
+        //             scale: 1,
+        //             child: SizedBox(
+        //               width: 24,
+        //               height: 24,
+        //               child: Checkbox(
+        //                 value: isSelected,
+        //                 activeColor: Tokens.colors.brandGreen.s600,
+        //                 shape: const CircleBorder(),
+        //                 onChanged: (_) => onSelect(),
+        //               ),
+        //             ),
+        //           ),
+        //         ],
+        //       ),
+        //       const SizedBox(height: 8),
+        //       GradientText(
+        //         'Grátis por 1 ano',
+        //         gradient: LinearGradient(
+        //           colors: [
+        //             Tokens.colors.brandGreen.s500,
+        //             Tokens.colors.digitalBlue.s500,
+        //           ],
+        //         ),
+        //         style: Tokens.typography.heading02Medium.copyWith(
+        //           color: Tokens.colors.neutral.s900,
+        //         ),
+        //       ),
+        //       const SizedBox(height: 4),
+        //       Text(
+        //         'R\$ 73,00/mês após o período de 1 ano',
+        //         style: Tokens.typography.paragraph02Regular.copyWith(
+        //           color: Tokens.colors.neutral.s500,
+        //         ),
+        //       ),
+        //       const SizedBox(height: 4),
+        //       const SizedBox(height: 18),
+        //       _buildBenefitItem('Não tenha seu endereço pessoal exposto'),
+        //       _buildBenefitItem('Garantia de aprovação pela prefeitura'),
+        //       _buildBenefitItem('Não é necessário envio de documentos'),
+        //       _buildBenefitItem('Ativação imediata e sem dores de cabeça'),
+        //     ],
+        //   ),
+        // ),
+        );
   }
 
   Widget _buildBenefitItem(String text) {
