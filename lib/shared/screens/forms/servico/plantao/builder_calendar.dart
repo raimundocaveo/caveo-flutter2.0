@@ -109,7 +109,7 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
               child: Text(
                 'Selecione a data de serviço',
                 style: Tokens.typography.heading01Medium
-                    .copyWith(color: Tokens.colors.neutralDark.s500),
+                    .copyWith(color: Tokens.colors.neutralDark.s700),
               ),
             ),
             Padding(

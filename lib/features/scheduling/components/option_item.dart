@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -37,13 +38,9 @@ class OptionItem extends StatelessWidget {
             const SizedBox(width: 20),
             Expanded(
               flex: 5,
-              child: Text(
-                resultLabel.isNull() ? label : resultLabel ?? '',
-                style: AppFonts.golosTextMedium(
-                  14,
-                  AppColors.darkGrey,
-                ),
-              ),
+              child: Text(resultLabel.isNull() ? label : resultLabel ?? '',
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: Tokens.colors.lightBackground.s500)),
             ),
             const Spacer(),
             child != null ? child! : _selectResultLabel(),
