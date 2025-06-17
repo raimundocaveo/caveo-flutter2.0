@@ -109,8 +109,10 @@ class TransferRequestConfirmationView extends StatelessWidget {
                               const Spacer(),
                               SafeArea(
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 16.0),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: Tokens.spacing.s16,
+                                    vertical: Tokens.spacing.s16,
+                                  ),
                                   child: ButtonWidget(
                                     onPressed: viewModel.onTapNext,
                                     text: 'Confirmar Transferência',

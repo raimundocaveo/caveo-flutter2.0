@@ -187,6 +187,7 @@ class TransferRequestConfirmationViewModel
 
       await createOutgoingPixUseCase.execute(pixKey);
     } on DioException catch (e, stackTrace) {
+      showErrorMessage?.call('Erro ao realizar transferência PIX');
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
@@ -243,9 +244,10 @@ class TransferRequestConfirmationViewModel
   }
 
   Future<String> getEnterpriseDocumentNumber() async {
-    final profile = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+    final profile =
+        await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
 
-    if(profile.enterprises?.first.documentNumber == null) {
+    if (profile.enterprises?.first.documentNumber == null) {
       throw Exception('Enterprise not found');
     }
 
@@ -291,7 +293,8 @@ class TransferRequestConfirmationViewModel
 
     try {
       final enterpriseDocumentNumber = await getEnterpriseDocumentNumber();
-      taxes = await taxSimulatorUseCase.execute(value: totalBilling, documentNumber: enterpriseDocumentNumber);
+      taxes = await taxSimulatorUseCase.execute(
+          value: totalBilling, documentNumber: enterpriseDocumentNumber);
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
