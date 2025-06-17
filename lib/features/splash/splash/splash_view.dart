@@ -4,43 +4,46 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../support/utils/constants.dart';
+import '../widgets/splash_animation_widget.dart';
 
 abstract class SplashViewModelProtocol {}
 
-class SplashView extends StatelessWidget {
+class SplashView extends StatefulWidget {
   final SplashViewModelProtocol viewModel;
 
   const SplashView({super.key, required this.viewModel});
 
   @override
-  Widget build(BuildContext context) {
-    precacheImage(const AssetImage(Constants.borealBackground), context);
+  State<SplashView> createState() => _SplashViewState();
+}
 
-    return Scaffold(
-        backgroundColor: Tokens.colors.darkBackground.s500,
-        body: Container(
-            decoration: const BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(Constants.borealBackground),
-                    fit: BoxFit.cover)),
-            child: Center(
-              child: ShaderMask(
-                shaderCallback: (Rect bounds) {
-                  return LinearGradient(
-                    colors: [
-                      Tokens.colors.digitalBlue.s500,
-                      Tokens.colors.brandGreen.s500
-                    ],
-                  ).createShader(bounds);
-                },
-                blendMode: BlendMode.srcIn,
-                child: SvgPicture.asset(
-                  Constants.icCaveoLogoPath, // ignore: deprecated_member_use
-                  // ignore: deprecated_member_use
-                  color: Colors
-                      .white, // necessário para permitir o shader funcionar corretamente
-                ),
-              ),
-            )));
+class _SplashViewState extends State<SplashView>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _handleAnimation();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _handleAnimation() {
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+
+    _controller.forward();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(body: SplashAnimationWidget());
   }
 }
