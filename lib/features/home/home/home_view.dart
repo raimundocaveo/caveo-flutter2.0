@@ -51,6 +51,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   void didTapBankStatement();
   void onChartChange(int page);
   void didTapNotifactions();
+  Future<void> didTapDiscoverMore(String link);
 }
 
 class HomeView extends StatelessWidget {
@@ -97,7 +98,6 @@ class HomeView extends StatelessWidget {
                         color: Tokens.colors.darkBackground.s500,
                       ),
                     ),
-                    // Conteúdo rolável por cima
                     SingleChildScrollView(
                       child: Column(
                         children: [

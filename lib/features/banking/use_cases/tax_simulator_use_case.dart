@@ -24,21 +24,28 @@ class TaxSimulateResponse {
       required this.netIncome});
 
   factory TaxSimulateResponse.fromJson(Map<String, dynamic> json) {
+    double parseDouble(dynamic value) {
+      if (value is num) return value.toDouble();
+      if (value is String) return double.tryParse(value) ?? 0.0;
+      return 0.0;
+    }
+
     return TaxSimulateResponse(
-      value: (json['value'] as num).toDouble(),
-      prolabore: (json['prolabore'] as num).toDouble(),
-      das: (json['das'] as num).toDouble(),
-      inss: (json['inss'] as num).toDouble(),
-      irrf: (json['irrf'] as num).toDouble(),
-      totalTaxes: (json['totalTaxes'] as num).toDouble(),
-      taxPercentage: (json['taxPercentage'] as num).toDouble(),
-      netIncome: (json['netIncome'] as num).toDouble(),
+      value: parseDouble(json['value']),
+      prolabore: parseDouble(json['prolabore']),
+      das: parseDouble(json['das']),
+      inss: parseDouble(json['inss']),
+      irrf: parseDouble(json['irrf']),
+      totalTaxes: parseDouble(json['totalTaxes']),
+      taxPercentage: parseDouble(json['taxPercentage']),
+      netIncome: parseDouble(json['netIncome']),
     );
   }
 }
 
 abstract class TaxSimulatorUseCaseProtocol {
-  Future<TaxSimulateResponse> execute({required double value, required String documentNumber});
+  Future<TaxSimulateResponse> execute(
+      {required double value, required String documentNumber});
 }
 
 class TaxSimulatorUseCase extends TaxSimulatorUseCaseProtocol {
@@ -47,7 +54,8 @@ class TaxSimulatorUseCase extends TaxSimulatorUseCaseProtocol {
   TaxSimulatorUseCase({required this.routes});
 
   @override
-  Future<TaxSimulateResponse> execute({required double value, required String documentNumber}) async {
+  Future<TaxSimulateResponse> execute(
+      {required double value, required String documentNumber}) async {
     final completer = Completer<Map<String, dynamic>>();
 
     await routes.simulateTax(

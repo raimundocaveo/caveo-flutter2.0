@@ -13,6 +13,8 @@ class Alert extends StatelessWidget {
   final Widget body;
   final bool isDarkMode;
   final VoidCallback? onTap;
+  final EdgeInsets? padding;
+  final Color? backgroundColor;
 
   const Alert({
     super.key,
@@ -20,48 +22,57 @@ class Alert extends StatelessWidget {
     required this.body,
     this.isDarkMode = false,
     this.onTap,
+    this.padding,
+    this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     final gradientColors = _getGradientColors(type);
     final borderRadius = BorderRadius.circular(Tokens.borderRadius.r12);
-    final backgroundColor = isDarkMode
+    final backgroundColorMode = isDarkMode
         ? Tokens.colors.brand.s800
         : Tokens.colors.lightBackground.s500;
 
-    return ClipRRect(
-      borderRadius: borderRadius,
+    return Container(
+      decoration: BoxDecoration(
+        color: backgroundColor ?? backgroundColorMode,
+        borderRadius: borderRadius,
+      ),
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: -4,
+            child: Container(
+              height: 8,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(8),
+                  bottomRight: Radius.circular(8),
+                ),
+                gradient: LinearGradient(
+                  colors: gradientColors,
+                ),
+              ),
+            ),
+          ),
           Material(
             color: Colors.transparent,
             child: Ink(
               decoration: BoxDecoration(
-                color: backgroundColor,
+                color: backgroundColor ?? backgroundColorMode,
                 borderRadius: borderRadius,
               ),
               child: InkWell(
                 borderRadius: borderRadius,
                 onTap: onTap,
                 child: Padding(
-                  padding: EdgeInsets.all(Tokens.spacing.s16),
+                  padding: padding ?? EdgeInsets.all(Tokens.spacing.s16),
                   child: body,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              height: 4,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: gradientColors,
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
                 ),
               ),
             ),
