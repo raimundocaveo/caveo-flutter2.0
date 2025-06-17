@@ -101,7 +101,7 @@ dev_dependencies:
 
 flutter_launcher_icons:
   android: "ic_launcher"
-  ios: false
+  ios: true
   image_path: "assets/icon_caveo.png"
   adaptive_icon_background: "assets/bg_icon_caveo.png"
   adaptive_icon_foreground: "assets/fg_icon_caveo.png"
