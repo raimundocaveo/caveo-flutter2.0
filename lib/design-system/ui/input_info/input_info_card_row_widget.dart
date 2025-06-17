@@ -45,7 +45,7 @@ class InputInfoCardRowWidget extends StatelessWidget {
               child: Text(
                 'Alterar',
                 style: Tokens.typography.paragraph01Medium.copyWith(
-                  color: Tokens.colors.brand.s500,
+                  color: Tokens.colors.brandGreen.s600,
                 ),
               ),
             ),
@@ -68,15 +68,15 @@ class InputInfoCardRowWidget extends StatelessWidget {
         Text(
           label,
           style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s500,
+            color: Tokens.colors.neutralDark.s500,
           ),
         ),
         Text(
           value ?? 'Não informado',
           style: Tokens.typography.paragraph01Medium.copyWith(
             color: value != null
-                ? Tokens.colors.neutral.s900
-                : Tokens.colors.neutral.s300,
+                ? Tokens.colors.neutralDark.s500
+                : Tokens.colors.neutralDark.s100,
           ),
         ),
         if (tag != null)
@@ -87,7 +87,7 @@ class InputInfoCardRowWidget extends StatelessWidget {
               vertical: Tokens.spacing.s4,
             ),
             decoration: BoxDecoration(
-              color: Tokens.colors.brand.s700,
+              color: Tokens.colors.brandGreen.s700,
               borderRadius: const BorderRadius.all(
                 Radius.circular(99999),
               ),

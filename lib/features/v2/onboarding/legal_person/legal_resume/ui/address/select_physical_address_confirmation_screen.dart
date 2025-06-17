@@ -4,6 +4,7 @@ import '../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../../../support/components/gradient_text.dart';
+import '../../../../../../../design-system/ui/alert/alert.dart';
 import '../../../domain/models/legal_person.dart';
 import '../../view_models/legal_resume_viewmodel.dart';
 import '../widgets/legal_resume_edit_scaffold_widget.dart';
@@ -38,7 +39,7 @@ class _SelectPhysicalAddressConfirmationScreenState
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 16),
             decoration: BoxDecoration(
-              color: Tokens.colors.neutral.s50,
+              color: Tokens.colors.lightBackground.s500,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Column(
@@ -147,76 +148,71 @@ class _SelectPhysicalAddressConfirmationScreenState
           ),
           const SizedBox(height: 16),
           InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () {
-              viewModel.updateEnterpriseAddressType(
-                EnterpriseAddressType.virtualCaveo,
-              );
+              borderRadius: BorderRadius.circular(16),
+              onTap: () {
+                viewModel.updateEnterpriseAddressType(
+                  EnterpriseAddressType.virtualCaveo,
+                );
 
-              Navigator.popUntil(
-                context,
-                ModalRoute.withName('/onboarding/legal_person/legal_resume'),
-              );
-            },
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: Tokens.colors.neutral.s200,
+                Navigator.popUntil(
+                  context,
+                  ModalRoute.withName('/onboarding/legal_person/legal_resume'),
+                );
+              },
+              child: Alert(
+                padding: const EdgeInsets.all(16),
+                type: AlertType.success,
+                body: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Endereço Virtual Caveo',
+                      style: Tokens.typography.paragraph01Medium.copyWith(
+                        color: Tokens.colors.neutral.s900,
+                      ),
+                    ),
+                    const SizedBox(height: 9),
+                    Row(
+                      children: [
+                        GradientText(
+                          'Grátis por 1 ano',
+                          style: Tokens.typography.heading02Medium.copyWith(
+                            color: Tokens.colors.neutral.s900,
+                          ),
+                          gradient: LinearGradient(
+                            colors: [
+                              Tokens.colors.brandGreen.s500,
+                              Tokens.colors.digitalBlue.s500
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          'depois R\$73,00/mês',
+                          style: Tokens.typography.paragraph02Regular.copyWith(
+                            color: Tokens.colors.neutral.s500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    _buildBenefitItem('Não tenha seu endereço pessoal exposto'),
+                    _buildBenefitItem('Garantia de aprovação pela prefeitura'),
+                    _buildBenefitItem('Não é necessário envio de documentos'),
+                    _buildBenefitItem(
+                        'Ativação imediata e sem dores de cabeça'),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Quero continuar com Endereço Virtual',
+                      style: Tokens.typography.paragraph01Medium.copyWith(
+                        color: Tokens.colors.brandGreen.s600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                 ),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Endereço Virtual Caveo',
-                    style: Tokens.typography.paragraph01Medium.copyWith(
-                      color: Tokens.colors.neutral.s900,
-                    ),
-                  ),
-                  const SizedBox(height: 9),
-                  Row(
-                    children: [
-                      GradientText(
-                        'Grátis por 1 ano',
-                        style: Tokens.typography.heading02Medium.copyWith(
-                          color: Tokens.colors.neutral.s900,
-                        ),
-                        gradient: const LinearGradient(
-                          colors: [
-                            Color(0xFF3B82F6),
-                            Color(0xFF00B050),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        'depois R\$73,00/mês',
-                        style: Tokens.typography.paragraph02Regular.copyWith(
-                          color: Tokens.colors.neutral.s500,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  _buildBenefitItem('Não tenha seu endereço pessoal exposto'),
-                  _buildBenefitItem('Garantia de aprovação pela prefeitura'),
-                  _buildBenefitItem('Não é necessário envio de documentos'),
-                  _buildBenefitItem('Ativação imediata e sem dores de cabeça'),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Quero continuar com Endereço Virtual',
-                    style: Tokens.typography.paragraph01Medium.copyWith(
-                      color: Tokens.colors.brand.s500,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
-              ),
-            ),
-          )
+              )),
+          const SizedBox(height: 112)
         ],
       ),
     );
@@ -258,7 +254,7 @@ class _SelectPhysicalAddressConfirmationScreenState
         children: [
           Icon(
             Icons.check,
-            color: Tokens.colors.brand.s500,
+            color: Tokens.colors.neutralDark.s500,
             size: 24,
           ),
           const SizedBox(width: 8),

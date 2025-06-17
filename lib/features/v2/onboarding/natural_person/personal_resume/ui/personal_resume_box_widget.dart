@@ -26,8 +26,8 @@ class _PersonResumeBoxWidgetState extends State<PersonResumeBoxWidget> {
         ),
         Text(
           widget.title,
-          style: Tokens.typography.heading01Bold.copyWith(
-            color: Tokens.colors.neutral.s900,
+          style: Tokens.typography.heading02Medium.copyWith(
+            color: Tokens.colors.neutralDark.s500,
           ),
         ),
         SizedBox(

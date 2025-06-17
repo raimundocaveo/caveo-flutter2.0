@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../design-system/tokens.dart';
 import '../../../../../support/styles/app_colors.dart';
 import '../../../../../support/styles/app_fonts.dart';
 
@@ -20,7 +21,9 @@ class RegistrationStatusChip extends StatelessWidget {
       children: [
         Icon(Icons.circle, size: 12, color: color),
         const SizedBox(width: 8),
-        Text(title, style: AppFonts.golosTextMedium(12, AppColors.white)),
+        Text(title,
+            style: Tokens.typography.paragraph02Regular
+                .copyWith(color: Tokens.colors.brandWhite.s50))
       ],
     );
   }

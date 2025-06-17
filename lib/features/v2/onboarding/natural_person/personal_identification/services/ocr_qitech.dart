@@ -1,9 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../design-system/tokens.dart';
 import '../../../../../../qitech_keys.dart';
 import '../domain/entities/document_model.dart';
 import 'ocr_service.dart';
@@ -62,11 +64,15 @@ class OCRQitechImpl implements OCRService {
     required String sessionId,
   }) async {
     try {
+      final brandColor = Tokens.colors.brand.s700;
+      final brandColorString =
+          '#${brandColor.value.toRadixString(16).substring(2)}';
+
       final result = await kycPlugin.startOcr(
         QitechApiKeys.ocrKey,
         getDocumentType(type),
         sessionId,
-        '#1D4ED8',
+        brandColorString,
         '#ffffff',
         kReleaseMode
             ? kyc.CaaSEnvironment.production

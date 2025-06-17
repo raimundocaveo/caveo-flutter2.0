@@ -11,7 +11,8 @@ import '../../scheduling/di/scheduling_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import 'registration_steps_view.dart';
 
-abstract class RegistrationStepsProtocol extends RegistrationStepsViewModelProtocol {
+abstract class RegistrationStepsProtocol
+    extends RegistrationStepsViewModelProtocol {
   void loadContent();
   void didTapAgreeWarning();
   void didTapSupport();
@@ -38,10 +39,12 @@ class RegistrationStepsViewController extends StatefulWidget {
   final RegistrationStepsProtocol viewModel;
 
   @override
-  State<RegistrationStepsViewController> createState() => _RegistrationStepsViewControllerState();
+  State<RegistrationStepsViewController> createState() =>
+      _RegistrationStepsViewControllerState();
 }
 
-class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewController>
+class _RegistrationStepsViewControllerState
+    extends State<RegistrationStepsViewController>
     with SingleTickerProviderStateMixin {
   @override
   void initState() {
@@ -79,7 +82,8 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
     widget.viewModel.goToMyWallet = (enterpriseId) {
       EventTrigger.triggerEvent(event: Event.visualizou_documentos);
 
-      Navigator.pushNamed(context, WalletViewController.route, arguments: enterpriseId);
+      Navigator.pushNamed(context, WalletViewController.route,
+          arguments: enterpriseId);
     };
 
     widget.viewModel.goToExternalLink = (link) {
@@ -98,6 +102,20 @@ class _RegistrationStepsViewControllerState extends State<RegistrationStepsViewC
           );
         },
       );
+
+      /*showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        elevation: 0,
+        builder: (_) {
+          return DefaultDialog(
+            title: l10n.alertStepsCertificateEmittedMessage,
+            description: l10n.alertStepsCertificateEmittedDescription,
+            textConfirm: l10n.defaultUnderstoodInputTitle,
+            onConfirm: () => Navigator.of(context).pop(),
+          );
+        },
+      );*/
     };
 
     widget.viewModel.showAgreementDialog = () {

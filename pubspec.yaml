@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 2.71.2+159
+version: 2.74.0+176
 description: A new Flutter project.
 
 environment:
@@ -86,6 +86,8 @@ dependencies:
   build_runner: ^2.4.9
   json_annotation: ^4.9.0
   timelines_plus: ^1.0.6
+  flutter_native_splash: ^2.3.10
+  
 
 dependency_overrides:
   ffi: 2.0.1
@@ -101,7 +103,7 @@ dev_dependencies:
 
 flutter_launcher_icons:
   android: "ic_launcher"
-  ios: false
+  ios: true
   image_path: "assets/icon_caveo.png"
   adaptive_icon_background: "assets/bg_icon_caveo.png"
   adaptive_icon_foreground: "assets/fg_icon_caveo.png"
@@ -128,4 +130,14 @@ flutter:
         - asset: assets/fonts/golos_text_semi_bold.ttf
           weight: 600
         - asset: assets/fonts/golos_text_bold.ttf
+          weight: 700
+    - family: BasierSquare
+      fonts:
+        - asset: assets/fonts/basier_square_regular.otf
+          weight: 400
+        - asset: assets/fonts/basier_square_medium.otf
+          weight: 500
+        - asset: assets/fonts/basier_square-semi_bold.otf
+          weight: 600
+        - asset: assets/fonts/basier_square_bold.otf
           weight: 700

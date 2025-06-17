@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -50,7 +51,7 @@ class SelectHospitalView extends StatelessWidget {
                 const SizedBox(height: 24),
                 Text(
                   l10n.selectHospitalChooseClientLabel,
-                  style: AppFonts.golosTextSemiBold(16, AppColors.black),
+                  style: Tokens.typography.paragraph01Medium,
                 ),
                 const SizedBox(height: 32),
                 SearchTextInput(
@@ -59,7 +60,8 @@ class SelectHospitalView extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  l10n.selectHospitaClientsLabel(viewModel.clientItemViewModels.length),
+                  l10n.selectHospitaClientsLabel(
+                      viewModel.clientItemViewModels.length),
                   style: AppFonts.golosTextMedium(14, AppColors.lightGrey),
                 ),
                 const SizedBox(height: 16),
@@ -94,12 +96,9 @@ class SelectHospitalView extends StatelessWidget {
             ),
             const Spacer(),
             SafeArea(
-              child: RoundedButton(
-                flat: true,
-                label: l10n.selectHospitalRegisterNewClientInputTitle,
+              child: ButtonWidget(
+                text: l10n.selectHospitalRegisterNewClientInputTitle,
                 onPressed: viewModel.didTapSkipStep,
-                flatBorderColor: AppColors.green,
-                flatColor: AppColors.green,
               ),
             ),
             const SizedBox(height: 20),

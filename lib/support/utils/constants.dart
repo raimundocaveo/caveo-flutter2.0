@@ -73,7 +73,8 @@ class Constants {
   static const String imgHandReportPath = '$_svgImagesPath/img_hand_report.svg';
   static const String imgReportDataPath = '$_svgImagesPath/img_report_data.svg';
   static const String imgDoctorAndPhonePath =
-      '$_svgImagesPath/img_doctor_and_phone.svg';
+      '$_pngImagesPath/img_doctor_and_phone.png';
+
   static const String imgDoctorPath = '$_svgImagesPath/medico.svg';
   static const String imgNotificationPath =
       '$_svgImagesPath/img_notification.svg';
@@ -85,6 +86,8 @@ class Constants {
   static const String imgStatusPaymentPath =
       '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
+
+  static const String svgBorealDark = '$_svgImagesPath/boreal_dark.svg';
 
   static const String subscriptionPath = '$_svgImagesPath/subscription.svg';
   static const String icCheckPagePath = '$_svgImagesPath/ic_check_page.svg';
@@ -106,6 +109,8 @@ class Constants {
   static const String icUserPlaceholderPath = '$_svgImagesPath/ic_user.svg';
   static const String icLockerPath = '$_svgImagesPath/ic_locker.svg';
   static const String icRedClosePath = '$_svgImagesPath/ic_red_close.svg';
+  static const String icAmandaPath = '$_pngImagesPath/amanda.png';
+  static const String icCaveoCommunity = '$_pngImagesPath/caveo_community.png';
   static const String icOutlinedSheetPath =
       '$_svgImagesPath/outlined_sheet.svg';
   static const String icClockPath = '$_svgImagesPath/ic_clock.svg';
@@ -118,7 +123,8 @@ class Constants {
   static const String icRecentClock = '$_svgImagesPath/ic_recent_clock.svg';
 
   static const String icDocument = '$_svgImagesPath/ic_document.svg';
-  static const String icDocumentSingle = '$_svgImagesPath/ic_document_single.svg';
+  static const String icDocumentSingle =
+      '$_svgImagesPath/ic_document_single.svg';
   static const String icDocumentsSafePath =
       '$_svgImagesPath/ic_documents_safe.svg';
   static const String imCardPath = '$_pngImagesPath/ic_credit_card.png';
@@ -266,7 +272,22 @@ class Constants {
       '$_svgImagesPath/payments_budget.svg';
   static const String percentIcon = '$_svgImagesPath/percent.svg';
   static const String refreshIcon = '$_svgImagesPath/refresh.svg';
-
+  static const String caveoAccent = '$_svgImagesPath/ic_caveo_accent.svg';
+  static const String invoiceIcon = '$_svgImagesPath/invoice_icon.svg';
+  static const String payTaxesIcon = '$_svgImagesPath/pay_taxes_icon.svg';
+  static const String pixIcon = '$_svgImagesPath/pix_icon.svg';
+  static const String servicesIcon = '$_svgImagesPath/services_icon.svg';
+  static const String reportsIcon = '$_svgImagesPath/reports_icon.svg';
+  static const String simulatorIcon = '$_svgImagesPath/simulator_icon.svg';
+  static const String statementsIcon = '$_svgImagesPath/statements_icon.svg';
+  static const String documentsIcon = '$_svgImagesPath/documents_icon.svg';
+  static const String automaticPaymentMockup =
+      '$_pngImagesPath/automatic_payment_mockup.png';
+  static const String borealBackground = '$_pngImagesPath/boreal.png';
+  static const String icUploadedFileSuccess =
+      '$_svgImagesPath/ic_file_uploaded_success.svg';
+  static const String icUploadedFileError =
+      '$_svgImagesPath/ic_file_uploaded_error.svg';
   //Animations
   static const String congratulationsOpenCompanyAnimation =
       '$_imagesPath/congratulations_open_company_animation.json';

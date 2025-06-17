@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/ui/button.dart';
 import '../../../models/client.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/utils/localize.dart';
@@ -68,9 +68,9 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
       floatingActionButton: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
-          return RoundedButton(
-            label: l10n.saveChanges,
-            loading: viewModel.isLoading,
+          return ButtonWidget(
+            text: l10n.saveChanges,
+            isLoading: viewModel.isLoading,
             onPressed: viewModel.didTapUpdate,
           );
         },

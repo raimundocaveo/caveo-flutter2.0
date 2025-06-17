@@ -9,6 +9,7 @@ import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../use_cases/confirm_2fa_taxes_use_case.dart';
+import '../use_cases/get_automatic_payment_status_use_case.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_banking_tax_by_id.dart';
@@ -88,6 +89,11 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   bool get isUpdateVisible => _isUpdateVisible;
 
+  bool _isAutomaticPaymentOn = false;
+
+  @override
+  bool get isAutomaticPaymentOn => _isAutomaticPaymentOn;
+
   final GetTaxesByIdUseCase getTaxesByIdUseCase;
   final ReissueTaxesUseCase reissueTaxesUseCase;
   final PayBankingTaxesUseCase payBankingTaxesUseCase;
@@ -95,6 +101,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   final GetBankAccountUseCase getBankAccountUseCase;
   final Confirm2faTaxPaymentUseCase confirm2faTaxPaymentUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
+  final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
 
   TaxDetailViewModel({ 
     required String taxId,
@@ -104,7 +111,8 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       required this.updateTaxStatusUseCase,
     required this.getBankAccountUseCase,
     required this.confirm2faTaxPaymentUseCase,
-    required this.getBankAccountStatusUseCase
+    required this.getBankAccountStatusUseCase,
+    required this.getAutomaticPaymentStatusUseCase,
   }) {
     _taxId = taxId;
   }
@@ -140,6 +148,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     
     try {
       await verifyIfUserHasBankingAccount();
+      await loadAutomaticPaymentSettings();
       await getTaxDetails();
     } on Exception {
       onFailToLoadData?.call();
@@ -315,6 +324,16 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       }
 
       await Sentry.captureException(errorMessage);
+    }
+  }
+
+  Future<void> loadAutomaticPaymentSettings() async {
+    try {
+      final result = await getAutomaticPaymentStatusUseCase.execute();
+      _isAutomaticPaymentOn = result.automaticPayment;
+      notifyListeners();
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 }

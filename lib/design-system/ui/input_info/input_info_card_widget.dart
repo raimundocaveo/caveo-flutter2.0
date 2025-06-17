@@ -35,9 +35,10 @@ class InputInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
+      color: Tokens.colors.lightBackground.s500,
       clipBehavior: Clip.hardEdge,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: Tokens.colors.neutral.s300),
+        side: BorderSide(color: Tokens.colors.lightBackground.s500),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(

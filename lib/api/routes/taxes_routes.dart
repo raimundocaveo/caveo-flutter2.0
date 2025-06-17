@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 import '../setup/api_host.dart';
 import '../setup/api_provider.dart';
@@ -38,6 +39,7 @@ abstract class TaxesRoutesProtocol {
     void Function(DioException)? failure,
     void Function(dynamic)? success,
     required double value,
+    required String documentNumber,
   });
 }
 
@@ -75,10 +77,11 @@ class TaxesRoutes extends TaxesRoutesProtocol {
     void Function(DioException)? failure,
     void Function(dynamic)? success,
     required double value,
+    required String documentNumber,
   }) async {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '${ApiHost.accountingBaseURL}/accounting/tax/simulate',
+      path: '${ApiHost.accountingBaseURL}/accounting/tax/${documentNumber}/simulate',
       external: true,
       data: {
         'value': value,

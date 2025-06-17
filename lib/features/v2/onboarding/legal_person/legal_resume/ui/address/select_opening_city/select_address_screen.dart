@@ -262,7 +262,6 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
             builder: (context, child) {
               return ButtonWidget(
                 text: 'Confirmar dados e enviar',
-                variant: ButtonVariant.success,
                 onPressed: () {
                   viewModel.editOpeningAddressCommand
                       .execute(selectedCity.cityId);

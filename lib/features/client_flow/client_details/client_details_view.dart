@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/ui/button.dart';
 import '../../../models/client.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -19,7 +20,8 @@ abstract class ClientDetailsViewModelProtocol extends ChangeNotifier {
   void didTapDeleteClient();
 }
 
-class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extends StatelessWidget {
+class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const ClientDetailsView({super.key, required this.viewModel});
@@ -54,13 +56,9 @@ class ClientDetailsView<ViewModel extends ClientDetailsViewModelProtocol> extend
           },
         ),
       ],
-      floatingActionButton: RoundedButton(
-        label: l10n.clientFlowEditDataInputTitle,
-        flatBorderColor: AppColors.green,
+      floatingActionButton: ButtonWidget(
+        text: l10n.clientFlowEditDataInputTitle,
         onPressed: viewModel.didTapEditClient,
-        flatTextColor: AppColors.green,
-        flat: true,
-        flatColor: AppColors.white,
       ),
       body: DefaultScrollView(
         child: Padding(

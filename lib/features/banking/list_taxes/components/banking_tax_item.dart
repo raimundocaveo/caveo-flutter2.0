@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 import 'package:intl/intl.dart';
+import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -10,12 +11,14 @@ import '../../models/taxes.dart';
 
 class BankingTaxItem extends StatefulWidget {
   final BankingTaxes tax;
+  final bool isAutomaticPaymentOn;
   final void Function(int taxId)? onPressed;
 
   const BankingTaxItem({
     super.key,
     required this.tax,
     this.onPressed,
+    this.isAutomaticPaymentOn = false,
   });
 
   @override
@@ -97,9 +100,9 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          _renderDescriptionText(),
-                          style: widget.tax.status == BankingTaxStatus.expired ? AppFonts.golosTextRegular(12, AppColors.error) : AppFonts.golosTextRegular(12, AppColors.baseGrayTitle),
-                        ),
+                              _renderDescriptionText(),
+                              style: _getDescriptionTextStyle(),
+                            ),
                       ],
                     ),
                     const Spacer(),
@@ -115,16 +118,38 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
     );
   }
 
-  String _renderDescriptionText() {
+  TextStyle _getDescriptionTextStyle() {
+    switch (widget.tax.status) {
+      case BankingTaxStatus.expired:
+        return Tokens.typography.paragraph02Regular
+            .copyWith(color: Tokens.colors.error.s800);
+      case BankingTaxStatus.pending:
+        if (widget.isAutomaticPaymentOn) {
+          return Tokens.typography.paragraph02Regular
+              .copyWith(color: Tokens.colors.success.s600);
+        } else {
+          return Tokens.typography.paragraph02Regular
+              .copyWith(color: Tokens.colors.brand.s500);
+        }
+      default:
+        return AppFonts.golosTextRegular(12, AppColors.baseGrayTitle);
+    }
+  }
+
+String _renderDescriptionText() {
+    final formattedDate = DateFormat('dd/MM/yyyy').format(widget.tax.deadline);
     switch (widget.tax.status) {
       case BankingTaxStatus.paid:
-        return 'Pago em ${widget.tax.paymentDate != null ? DateFormat('dd/MM/yyyy').format(widget.tax.paymentDate!) : ''}';
+        final paymentDate = widget.tax.paymentDate != null
+            ? DateFormat('dd/MM/yyyy').format(widget.tax.paymentDate!)
+            : '';
+        return 'Pago em $paymentDate';
       case BankingTaxStatus.pending:
-        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
+        return 'Vencimento em $formattedDate';
       case BankingTaxStatus.expired:
-        return 'Venceu em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
+        return 'Venceu em $formattedDate';
       default:
-        return 'Vencimento em ${DateFormat('dd/MM/yyyy').format(widget.tax.deadline)}';
+        return 'Vencimento em $formattedDate';
     }
   }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
@@ -33,14 +34,16 @@ class OnboardingContent extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: AppFonts.golosTextSemiBold(20, AppColors.darkGrey),
+                  style: Tokens.typography.heading01Medium
+                      .copyWith(color: Tokens.colors.neutralLight.s500),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 Text(
                   description,
                   textAlign: TextAlign.center,
-                  style: AppFonts.golosTextMedium(14, AppColors.grey02),
+                  style: Tokens.typography.paragraph01Medium
+                      .copyWith(color: Tokens.colors.neutralLight.s600),
                 ),
               ],
             ),
