@@ -20,6 +20,12 @@ extension DateTimeFormatter on DateTime {
     final formatter = DateFormat.yMd('pt-BR');
     return formatter.format(this);
   }
+
+  String mmmDD() {
+    final month = DateFormat('MMM', 'pt_BR').format(this).replaceAll('.', '');
+    final day = DateFormat('dd', 'pt_BR').format(this);
+    return '$month/$day';
+  }
 }
 
 enum DateFormatType {
@@ -30,6 +36,7 @@ enum DateFormatType {
   monthDayDisplay,
   dayOfWeekDisplay,
   fullMonthAndYearDisplay,
+  shortMonthDayDisplay
 }
 
 extension DateFormatExtension on DateFormatType {
@@ -49,6 +56,8 @@ extension DateFormatExtension on DateFormatType {
         return 'MMM dd';
       case DateFormatType.fullMonthAndYearDisplay:
         return 'yMMMM';
+      case DateFormatType.shortMonthDayDisplay:
+        return 'LL/dd';
     }
   }
 }

@@ -471,6 +471,14 @@ class MobileRouter {
     }
   }
 
+  static void pushNamed(String route) {
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context != null) {
+      Navigator.pushNamed(context, route);
+    }
+  }
+
   static void forceUpdate({required bool isRequiredVersion}) {
     final predicate = ModalRoute.withName('/');
     final context = MobileRouter.navigatorKey.currentContext;

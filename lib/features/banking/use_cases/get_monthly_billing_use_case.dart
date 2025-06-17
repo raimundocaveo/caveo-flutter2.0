@@ -30,6 +30,9 @@ class GetMonthlyBillingUseCase extends GetMonthlyBillingUseCaseProtocol {
               throw TimeoutException('Timeout while getting monthly billing'),
         );
 
-    return (response['currentBilling'] as num).toDouble();
+    final currentBilling =
+        double.tryParse(response['currentBilling'] ?? '0') ?? 0.0;
+
+    return currentBilling.toDouble();
   }
 }

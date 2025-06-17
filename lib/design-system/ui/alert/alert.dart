@@ -12,46 +12,67 @@ class Alert extends StatelessWidget {
   final AlertType type;
   final Widget body;
   final bool isDarkMode;
+  final VoidCallback? onTap;
+  final EdgeInsets? padding;
+  final Color? backgroundColor;
 
   const Alert({
     super.key,
     required this.type,
     required this.body,
     this.isDarkMode = false,
+    this.onTap,
+    this.padding,
+    this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     final gradientColors = _getGradientColors(type);
     final borderRadius = BorderRadius.circular(Tokens.borderRadius.r12);
-    final backgroundColor = isDarkMode
+    final backgroundColorMode = isDarkMode
         ? Tokens.colors.brand.s800
         : Tokens.colors.lightBackground.s500;
 
-    return ClipRRect(
-      borderRadius: borderRadius,
+    return Container(
+      decoration: BoxDecoration(
+        color: backgroundColor ?? backgroundColorMode,
+        borderRadius: borderRadius,
+      ),
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: backgroundColor,
-              borderRadius: borderRadius,
-            ),
-            width: double.infinity,
-            padding: EdgeInsets.all(Tokens.spacing.s16),
-            child: body,
-          ),
           Positioned(
             left: 0,
             right: 0,
-            bottom: 0,
+            bottom: -4,
             child: Container(
-              height: 4,
+              height: 8,
+              width: double.infinity,
               decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(8),
+                  bottomRight: Radius.circular(8),
+                ),
                 gradient: LinearGradient(
                   colors: gradientColors,
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
+                ),
+              ),
+            ),
+          ),
+          Material(
+            color: Colors.transparent,
+            child: Ink(
+              decoration: BoxDecoration(
+                color: backgroundColor ?? backgroundColorMode,
+                borderRadius: borderRadius,
+              ),
+              child: InkWell(
+                borderRadius: borderRadius,
+                onTap: onTap,
+                child: Padding(
+                  padding: padding ?? EdgeInsets.all(Tokens.spacing.s16),
+                  child: body,
                 ),
               ),
             ),
@@ -70,13 +91,13 @@ class Alert extends StatelessWidget {
         ];
       case AlertType.warning:
         return [
-          Tokens.colors.warning.s400,
-          Tokens.colors.warning.s700,
+          Tokens.colors.warning.s500,
+          Tokens.colors.warning.s500,
         ];
       case AlertType.error:
         return [
-          Tokens.colors.error.s400,
-          Tokens.colors.error.s700,
+          Tokens.colors.error.s500,
+          Tokens.colors.error.s500,
         ];
     }
   }

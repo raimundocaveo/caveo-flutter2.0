@@ -36,7 +36,7 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
           '#${brandColor.value.toRadixString(16).substring(2)}';
 
       final response = await qiTechPlugin.startFaceRecon(
-        QitechApiKeys.faceReconKeyAccountAuthorization,
+        QitechApiKeys.faceReconKey,
         sessionId,
         brandColorString,
         '#ffffff',

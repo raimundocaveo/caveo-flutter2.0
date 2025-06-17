@@ -75,7 +75,6 @@ class ListTaxesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return ChangeNotifierProvider<ListTaxesViewModelProtocol>.value(
       value: viewModel,
       child: DefaultNewScaffold(
@@ -106,15 +105,13 @@ class ListTaxesView extends StatelessWidget {
                                   color: Tokens.colors.neutralDark.s500,
                                 ),
                               ),
-                              SizedBox(height: Tokens.spacing.s4),
                               Text(
                                 viewModel.totalTaxesPending,
                                 style: Tokens.typography.heading01Bold.copyWith(
-                                  color: Tokens.colors.neutralDark.s500,
+                                  color: Tokens.colors.neutralDark.s700,
                                   fontSize: 32,
                                 ),
                               ),
-                              SizedBox(height: Tokens.spacing.s4),
                               _renderValueInfoText(),
                               SizedBox(height: Tokens.spacing.s8),
                               _renderBalanceInfo().visibility(
@@ -123,8 +120,7 @@ class ListTaxesView extends StatelessWidget {
                               Transform.translate(
                                 offset: const Offset(-11, 0),
                                 child: const AutomaticPaymentSwitch()
-                                    .visibility(
-                                        viewModel.userHasActiveBankingAccount),
+                                    .visibility(false),
                               ),
                               const SizedBox(height: 4),
                               _renderTotalPaidText(),
@@ -182,8 +178,7 @@ class ListTaxesView extends StatelessWidget {
               ],
             ),
           );
-        }
-        ),
+        }),
         onTap: () {
           Navigator.pop(context);
         },
