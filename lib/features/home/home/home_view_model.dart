@@ -32,6 +32,7 @@ import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
 import '../../billing_chart/models/bar_chart_billing.dart';
 import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
+import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
@@ -649,10 +650,19 @@ class HomeViewModel extends HomeProtocol
   }
 
   void _verifyCompanyDigitalCertificate() {
-    final isDigitalCertificateFeatureEnabled =
-        validateDigitalCertificateUseCase.enabled();
+    final digitalCertificateDeadline =
+        _profile?.enterprises?.first.digitalCertificateDeadline;
 
-    onDigitalCertificateExpiring?.call();
+    final digitalCertificateStatus = validateDigitalCertificateUseCase
+        .getDigitalCertificateStatus(digitalCertificateDeadline);
+
+    if (digitalCertificateStatus == DigitalCertificateStatus.expired) {
+      onDigitalCertificateExpired?.call();
+    }
+
+    if (digitalCertificateStatus == DigitalCertificateStatus.expiring) {
+      onDigitalCertificateExpiring?.call();
+    }
 
     notifyListeners();
   }
