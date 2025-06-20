@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_scroll_view.dart';
@@ -55,14 +56,9 @@ class SchedulingHomeView extends StatelessWidget {
                             style: Tokens.typography.heading02Medium.copyWith(
                                 color: Tokens.colors.neutralLight.s600)),
                         const SizedBox(height: 100),
-                        RoundedButton(
-                          flatColor: AppColors.waterGrey,
+                        ButtonWidget(
+                          text: l10n.defaultContinueInputTitle,
                           onPressed: viewModel.didTapNext,
-                          label: l10n.defaultContinueInputTitle,
-                          flatTextColor: AppColors.baseBlue03,
-                          textStyle: AppFonts.golosTextSemiBold(
-                              18, AppColors.baseBlue03),
-                          height: textScale > 1 ? textScale * 20 : null,
                         ),
                         const SizedBox(height: 80),
                       ],

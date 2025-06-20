@@ -169,22 +169,8 @@ class SignInView extends StatelessWidget {
   Widget _selectCaveoIconWidget() {
     if (viewModel.hasKeyboard) return const SizedBox.shrink();
 
-    return ShaderMask(
-      shaderCallback: (Rect bounds) {
-        return LinearGradient(
-          colors: [
-            Tokens.colors.brandGreen.s500,
-            Tokens.colors.digitalBlue.s500,
-          ],
-        ).createShader(bounds);
-      },
-      blendMode: BlendMode.srcIn,
-      child: SvgPicture.asset(
-        Constants.icCaveoLogoPath, // ignore: deprecated_member_use
-        // ignore: deprecated_member_use
-        color: Colors
-            .white, // necessário para permitir o shader funcionar corretamente
-      ),
+    return SvgPicture.asset(
+      Constants.icCaveoLogoPathGradient,
     );
   }
 
