@@ -26,7 +26,7 @@ class TaxSimulateResponse {
   factory TaxSimulateResponse.fromJson(Map<String, dynamic> json) {
     double parseDouble(dynamic value) {
       if (value is num) return value.toDouble();
-      if (value is String) return double.tryParse(value) ?? 0.0;
+      if (value is String) return double.tryParse(value.toString()) ?? 0.0;
       return 0.0;
     }
 
