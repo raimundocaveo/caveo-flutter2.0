@@ -4,6 +4,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../shared/use-cases/redirect_page_usecase.dart';
 import '../../../domain/entities/user.entity.dart';
+import '../../../support/utils/session_manager.dart';
 import '../data/repositories/auth_repository.dart';
 import '../domain/dtos/change_password.dart';
 import '../domain/validators/chnage_password_validator.dart';
@@ -71,12 +72,14 @@ class ChangePasswordViewModel extends ChangeNotifier {
       return Failure(Exception('Falha ao atualizar a senha'));
     }
     final loggedUser = LoggedUser(
-        id: storage.id,
-        name: storage.name,
-        email: storage.email,
-        token: storage.token,
-        avatar: storage.avatar,
-        resetPassword: false);
+      id: storage.id,
+      name: storage.name,
+      email: storage.email,
+      token: storage.token,
+      avatar: storage.avatar,
+      resetPassword: false,
+      refreshToken: storage.refreshToken,
+    );
 
     await _authStorage.saveUser(loggedUser);
 
@@ -86,6 +89,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    await SessionManager.instance.deleteSessionWithoutRedirect();
     await _authStorage.deleteUser();
   }
 }

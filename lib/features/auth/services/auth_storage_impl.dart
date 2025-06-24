@@ -29,6 +29,7 @@ class AuthStorageImpl implements AuthStorage {
         crm: result.crm!,
         avatar: result.avatar!,
         resetPassword: result.resetPassword,
+        refreshToken: result.refreshToken,
       );
 
       return Success(user);
@@ -79,7 +80,8 @@ class AuthStorageImpl implements AuthStorage {
   }
 
   @override
-  AsyncResult<Unit> saveToken(String token) async {
+  AsyncResult<Unit> saveToken(
+      {required String token, required String refreshToken}) async {
     try {
       await _storageService.setSecureValue(key: 'token', value: token);
       return const Success(unit);

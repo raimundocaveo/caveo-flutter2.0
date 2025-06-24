@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/utils/constants.dart';
 
 class SplashAnimationWidget extends StatefulWidget {
@@ -53,15 +54,7 @@ class SplashAnimationWidgetState extends State<SplashAnimationWidget>
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment.topRight,
-          radius: 1.835,
-          colors: [
-            widget.backgroundOnTop,
-            widget.backgroundOnBottom,
-          ],
-          stops: const [0.5, 1.0],
-        ),
+        color: Tokens.colors.darkBackground.s500,
       ),
       child: Stack(
         children: [
@@ -71,10 +64,23 @@ class SplashAnimationWidgetState extends State<SplashAnimationWidget>
               return SlideTransition(
                 position: _positionAnimation,
                 child: Center(
-                  child: SvgPicture.asset(
-                    Constants.icCaveoLogoPath,
-                    colorFilter: const ColorFilter.mode(
-                        Color(0xFF65E07C), BlendMode.srcIn),
+                  child: ShaderMask(
+                    shaderCallback: (Rect bounds) {
+                      return LinearGradient(
+                        colors: [
+                          Tokens.colors.brandGreen.s500,
+                          Tokens.colors.digitalBlue.s500,
+                        ],
+                      ).createShader(bounds);
+                    },
+                    blendMode: BlendMode.srcIn,
+                    child: SvgPicture.asset(
+                      Constants
+                          .icCaveoLogoPath, // ignore: deprecated_member_use
+                      // ignore: deprecated_member_use
+                      color: Colors
+                          .white, // necessário para permitir o shader funcionar corretamente
+                    ),
                   ),
                 ),
               );

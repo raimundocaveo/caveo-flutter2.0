@@ -25,6 +25,7 @@ base class NotLoggedUser extends User {
 base class LoggedUser extends User {
   final String id;
   final String token;
+  final String refreshToken;
   final String avatar;
   final String crm;
   final bool resetPassword;
@@ -36,19 +37,20 @@ base class LoggedUser extends User {
     required this.token,
     required this.avatar,
     required this.resetPassword,
+    required this.refreshToken,
     this.crm = '',
   }) : super(name: name, email: email);
 
   factory LoggedUser.fromJson(Map<String, dynamic> json) {
     return LoggedUser(
-      id: json['id'],
-      name: json['name'],
-      email: json['email'],
-      token: json['token'],
-      avatar: json['avatar'] ?? '',
-      crm: json['crm'] ?? '',
-      resetPassword: json['resetPassword'] ?? false,
-    );
+        id: json['id'],
+        name: json['name'],
+        email: json['email'],
+        token: json['token'],
+        avatar: json['avatar'] ?? '',
+        crm: json['crm'] ?? '',
+        resetPassword: json['resetPassword'] ?? false,
+        refreshToken: json['refreshToken']);
   }
 
   Map<String, dynamic> toJson() {

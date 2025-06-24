@@ -20,25 +20,28 @@ class AuthResponse {
   final String avatar;
   final String crm;
   final bool resetPassword;
+  final String refreshToken;
 
-  const AuthResponse({
-    required this.token,
-    required this.email,
-    required this.name,
-    required this.id,
-    required this.avatar,
-    required this.crm,
-    required this.resetPassword,
-  });
+  const AuthResponse(
+      {required this.token,
+      required this.email,
+      required this.name,
+      required this.id,
+      required this.avatar,
+      required this.crm,
+      required this.resetPassword,
+      required this.refreshToken});
 
   factory AuthResponse.fromJson(Map<String, dynamic> json) {
     return AuthResponse(
-        token: json['token'],
-        email: json['email'],
-        name: json['name'],
-        avatar: json['avatar'] ?? '',
-        crm: json['crm'] ?? '',
-        resetPassword: json['resetPassword'] ?? false,
-        id: json['id'].toString());
+      token: json['token'],
+      email: json['email'],
+      name: json['name'],
+      avatar: json['avatar'] ?? '',
+      crm: json['crm'] ?? '',
+      resetPassword: json['resetPassword'] ?? false,
+      id: json['id'].toString(),
+      refreshToken: json['refreshToken'],
+    );
   }
 }

@@ -88,6 +88,7 @@ dependencies:
   timelines_plus: ^1.0.6
   flutter_native_splash: ^2.3.10
   carousel_slider: ^5.0.0
+  amazon_cognito_identity_dart_2: ^3.8.1
 
 dependency_overrides:
   ffi: 2.0.1

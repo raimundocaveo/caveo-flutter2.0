@@ -22,8 +22,10 @@ final class ChangePasswordRedirectHandler extends AbstractRedirectHandler
     }
 
     if (resetPassword) {
-      await MobileRouter.navigatorKey.currentState
-          ?.pushReplacementNamed('/change_password');
+      await MobileRouter.navigatorKey.currentState?.pushNamedAndRemoveUntil(
+        '/change_password',
+        (route) => false,
+      );
     }
 
     await super.handle(data);

@@ -63,9 +63,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         surfaceTintColor: ApplicationColors.white,
         leading: IconButton(
           icon: const Icon(Icons.close),
-          onPressed: () {
-            viewModel.logout();
-            Navigator.popAndPushNamed(context, '/login');
+          onPressed: () async {
+            await viewModel.logout();
+            if (!mounted) return;
+            await Navigator.pushNamedAndRemoveUntil(
+              context,
+              '/login',
+              (route) => false,
+            );
           },
         ),
       ),

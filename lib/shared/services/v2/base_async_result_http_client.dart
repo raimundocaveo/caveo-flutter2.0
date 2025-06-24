@@ -7,6 +7,62 @@ import '../../../support/extensions/async_result_exception.dart';
 import '../../../support/utils/mobile_router.dart';
 import 'async_result_client.dart';
 
+class TokenExpiredDioException {
+  final Dio _dio;
+  final AuthStorage authStorage;
+
+  TokenExpiredDioException(this._dio, this.authStorage) {
+    _dio.interceptors.add(
+      InterceptorsWrapper(
+        onError: (error, handler) {
+          if (error.response?.statusCode == 401) {
+            handleUnauthorizedError();
+          }
+          return handler.next(error);
+        },
+      ),
+    );
+  }
+
+  AsyncResult<Unit> handleUnauthorizedError() async {
+    try {
+      final storageResult = await authStorage.getUser();
+
+      if (storageResult.isError()) {
+        MobileRouter.redirectToAuthentication();
+        return const Success(unit);
+      }
+
+      final refreshToken = storageResult.getOrNull()?.refreshToken;
+
+      if (refreshToken == null) {
+        MobileRouter.redirectToAuthentication();
+        return const Success(unit);
+      }
+
+      final requestResult = await _dio.post(
+        'refresh',
+        data: {'refreshToken': refreshToken},
+      );
+
+      final saveStorageResult = await authStorage.saveToken(
+        refreshToken: requestResult.data['refreshToken'],
+        token: requestResult.data['token'],
+      );
+
+      if (saveStorageResult.isError()) {
+        MobileRouter.redirectToAuthentication();
+        return const Success(unit);
+      }
+
+      return const Success(unit);
+    } on Exception {
+      MobileRouter.redirectToAuthentication();
+      return const Success(unit);
+    }
+  }
+}
+
 base class BaseAsyncResultDioClient implements AsyncResultClient {
   final Dio _dio;
   final AuthStorage authStorage;
@@ -21,15 +77,13 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       responseHeader: false,
     ));
 
+    TokenExpiredDioException(
+      _dio,
+      authStorage,
+    );
+
     _dio.interceptors.add(
       InterceptorsWrapper(
-        onError: (error, handler) {
-          debugPrint('Error: ${error.message}');
-          if (error.response?.statusCode == 401) {
-            return MobileRouter.redirectToAuthentication();
-          }
-          return handler.next(error);
-        },
         onRequest: (options, handler) async {
           final response = await authStorage.getUser();
           final token = response.getOrNull()?.token;

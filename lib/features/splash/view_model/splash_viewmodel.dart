@@ -80,6 +80,7 @@ class SplashViewModel {
       crm: user.crm,
       token: user.token,
       resetPassword: user.resetPassword,
+      refreshToken: user.refreshToken,
     );
     final savedUserResult = await _authStorage.saveUser(loggedUser);
 
@@ -87,7 +88,10 @@ class SplashViewModel {
       return Failure(Exception('Erro ao salvar o usuário'));
     }
 
-    final saveResult = await _authStorage.saveToken(loggedUser.token);
+    final saveResult = await _authStorage.saveToken(
+      token: loggedUser.token,
+      refreshToken: user.refreshToken,
+    );
 
     if (saveResult.isError()) {
       return Failure(Exception('Erro ao redirecionar para a página'));

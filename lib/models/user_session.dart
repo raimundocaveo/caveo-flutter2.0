@@ -6,6 +6,7 @@ class UserSession {
   String? crm;
   String token;
   bool resetPassword;
+  String refreshToken;
 
   UserSession.fromMap(Map<String, dynamic> map)
       : crm = map['crm'],
@@ -14,6 +15,7 @@ class UserSession {
         email = map['email'],
         token = map['token'],
         userId = map['id'].toString(),
+        refreshToken = map['refreshToken'],
         resetPassword = map['resetPassword'] ?? false;
 
   Map<String, dynamic> toMap() {
@@ -24,6 +26,8 @@ class UserSession {
       'token': token,
       'userId': userId,
       'avatar': avatar,
+      'resetPassword': resetPassword,
+      'refreshToken': refreshToken,
     };
   }
 }

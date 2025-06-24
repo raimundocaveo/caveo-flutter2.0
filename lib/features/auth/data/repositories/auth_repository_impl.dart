@@ -79,6 +79,7 @@ class AuthRepositoryImpl implements AuthRepository {
       crm: authResult.crm,
       resetPassword: authResult.resetPassword,
       token: authResult.token,
+      refreshToken: authResult.refreshToken,
     );
 
     final storage = await _authStorage.saveUser(loggedUser);
@@ -87,7 +88,10 @@ class AuthRepositoryImpl implements AuthRepository {
       return Failure(Exception('Error saving user'));
     }
 
-    await _authStorage.saveToken(loggedUser.token);
+    await _authStorage.saveToken(
+      refreshToken: loggedUser.refreshToken,
+      token: loggedUser.token,
+    );
 
     return Success(loggedUser);
   }
