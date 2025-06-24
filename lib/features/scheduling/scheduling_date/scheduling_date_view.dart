@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
@@ -166,7 +164,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                 width: double.maxFinite,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
-                  color: ApplicationColors.lightBlue,
+                  color: Tokens.colors.lightBackground.s500,
                 ),
                 child: Row(
                   children: [
@@ -189,9 +187,10 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                               ),
                             ),
                             icon: widget.viewModel.period.isNull()
-                                ? const Icon(
+                                ? Icon(
                                     Icons.arrow_forward_ios_rounded,
                                     size: 18,
+                                    color: Tokens.colors.neutralDark.s500,
                                   )
                                 : const Padding(
                                     padding: EdgeInsets.only(left: 4),
@@ -209,8 +208,10 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                                 alignment: Alignment.centerLeft,
                                 child: Text(
                                   value,
-                                  style: AppFonts.golosTextMedium(
-                                      14, AppColors.darkGrey),
+                                  style: Tokens.typography.paragraph01Regular
+                                      .copyWith(
+                                          color:
+                                              Tokens.colors.neutralDark.s500),
                                   softWrap: true,
                                 ),
                               );

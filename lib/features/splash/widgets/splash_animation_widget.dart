@@ -64,24 +64,7 @@ class SplashAnimationWidgetState extends State<SplashAnimationWidget>
               return SlideTransition(
                 position: _positionAnimation,
                 child: Center(
-                  child: ShaderMask(
-                    shaderCallback: (Rect bounds) {
-                      return LinearGradient(
-                        colors: [
-                          Tokens.colors.brandGreen.s500,
-                          Tokens.colors.digitalBlue.s500,
-                        ],
-                      ).createShader(bounds);
-                    },
-                    blendMode: BlendMode.srcIn,
-                    child: SvgPicture.asset(
-                      Constants
-                          .icCaveoLogoPath, // ignore: deprecated_member_use
-                      // ignore: deprecated_member_use
-                      color: Colors
-                          .white, // necessário para permitir o shader funcionar corretamente
-                    ),
-                  ),
+                  child: SvgPicture.asset(Constants.icCaveoLogoPathGradient),
                 ),
               );
             },
