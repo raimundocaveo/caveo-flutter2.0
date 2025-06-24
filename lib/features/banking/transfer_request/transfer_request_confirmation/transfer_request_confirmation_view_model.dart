@@ -18,6 +18,7 @@ import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/get_transactions_limits_use_case.dart';
 import '../../use_cases/get_user_profile_use_case.dart';
 import '../../use_cases/tax_simulator_use_case.dart';
+import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
 
