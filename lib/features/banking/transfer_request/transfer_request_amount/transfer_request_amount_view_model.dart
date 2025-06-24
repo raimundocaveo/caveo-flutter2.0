@@ -17,6 +17,7 @@ import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/get_transactions_limits_use_case.dart';
 import '../../use_cases/get_user_profile_use_case.dart';
 import '../../use_cases/tax_simulator_use_case.dart';
+import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 import 'transfer_request_amount_view_controller.dart';
 
 class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
@@ -26,6 +27,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
   final GetMonthlyBillingUseCase getMonthlyBillingUseCase;
   final TaxSimulatorUseCase taxSimulatorUseCase;
+  final TaxSimulatorWithoutBillingUseCase taxSimulatorWithoutBillingUseCase;
   final ProfileUseCase profileUseCase;
 
   TransferRequestAmountViewModel({
@@ -34,6 +36,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     required this.getMonthlyBillingUseCase,
     required this.taxSimulatorUseCase,
     required this.profileUseCase,
+    required this.taxSimulatorWithoutBillingUseCase,
   });
 
   bool _isLoading = false;
