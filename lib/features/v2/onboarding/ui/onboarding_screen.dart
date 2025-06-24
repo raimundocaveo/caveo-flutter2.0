@@ -87,6 +87,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
     viewModel.loadCommand.removeListener(_listenable);
     viewModel.sendDocumentsCommand.removeListener(_listenableSendDocuments);
+    viewModel.getUserDataCommand.removeListener(_listenableGetUserData);
   }
 
   @override

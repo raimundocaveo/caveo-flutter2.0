@@ -1,0 +1,16 @@
+import 'dart:async';
+
+import 'package:result_dart/result_dart.dart';
+
+import '../../../../domain/entities/user.entity.dart';
+import '../../domain/dtos/credentials.dart';
+
+abstract interface class AuthRepository {
+  AsyncResult<LoggedUser> login(Credentials credentials);
+  AsyncResult<Unit> logout();
+  AsyncResult<LoggedUser> getUser();
+  AsyncResult<Unit> recoveryPassword(String email);
+  Stream<User> userObserver();
+  AsyncResult<Unit> updateUserPassword(String email, String password);
+  void dispose();
+}

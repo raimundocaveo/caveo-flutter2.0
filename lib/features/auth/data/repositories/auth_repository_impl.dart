@@ -1,0 +1,143 @@
+import 'dart:async';
+
+import 'package:result_dart/result_dart.dart';
+
+import '../../../../domain/entities/user.entity.dart';
+import '../../../../models/user_session.dart';
+import '../../../../shared/services/v2/async_result_client.dart';
+import '../../../../support/utils/session_manager.dart';
+import '../../domain/dtos/credentials.dart';
+import '../../services/auth_storage.dart';
+import '../model/auth_response.dart';
+import 'auth_repository.dart';
+
+class AuthRepositoryImpl implements AuthRepository {
+  final _streamController = StreamController<User>.broadcast();
+
+  final AsyncResultClient _painelAdminclient;
+  final AuthStorage _authStorage;
+
+  AuthRepositoryImpl({
+    required AsyncResultClient painelAdminclient,
+    required AuthStorage authStorage,
+  })  : _painelAdminclient = painelAdminclient,
+        _authStorage = authStorage;
+
+  @override
+  AsyncResult<LoggedUser> getUser() {
+    throw UnimplementedError();
+  }
+
+  AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
+    final response = await _painelAdminclient.post('/v3/auth/login', body: {
+      'email': credentials.email,
+      'password': credentials.password,
+    }, headers: {});
+
+    if (response.isError()) {
+      return Failure(response.exceptionOrNull()!);
+    }
+
+    final data = response.getOrNull();
+    if (data == null) {
+      return Failure(Exception('Resposta vazia'));
+    }
+
+    return Success(AuthResponse.fromJson(data.data.values.first));
+  }
+
+  AsyncResult<bool> _recoveryPasswordRequest(String email) async {
+    final response =
+        await _painelAdminclient.post('/v3/user/reset-password', body: {
+      'email': email,
+    });
+
+    if (response.isError()) {
+      return Failure(response.exceptionOrNull()!);
+    }
+
+    return const Success(true);
+  }
+
+  @override
+  AsyncResult<LoggedUser> login(Credentials credentials) async {
+    final response = await _loginRequest(credentials);
+
+    if (response.isError()) {
+      final errorMessage = response.exceptionOrNull().toString();
+
+      return Failure(Exception(errorMessage));
+    }
+
+    final authResult = response.getOrNull()!;
+
+    final loggedUser = LoggedUser(
+      id: authResult.id,
+      name: authResult.name,
+      email: authResult.email,
+      avatar: authResult.avatar,
+      crm: authResult.crm,
+      resetPassword: authResult.resetPassword,
+      token: authResult.token,
+    );
+
+    final storage = await _authStorage.saveUser(loggedUser);
+
+    if (storage.isError()) {
+      return Failure(Exception('Error saving user'));
+    }
+
+    await _authStorage.saveToken(loggedUser.token);
+
+    return Success(loggedUser);
+  }
+
+  @override
+  AsyncResult<Unit> logout() async {
+    final deletedUser = await _authStorage.deleteUser();
+
+    if (deletedUser is Success) {
+      _streamController.add(NotLoggedUser(name: '', email: ''));
+
+      return const Success(unit);
+    }
+
+    return Failure(Exception('Error deleting user'));
+  }
+
+  @override
+  AsyncResult<Unit> recoveryPassword(String email) async {
+    final response = await _recoveryPasswordRequest(email);
+
+    if (response.isError()) {
+      return Failure(response.exceptionOrNull()!);
+    }
+
+    return const Success(unit);
+  }
+
+  @override
+  AsyncResult<Unit> updateUserPassword(String email, String password) async {
+    final response =
+        await _painelAdminclient.put('/v3/auth/change-password', body: {
+      'password': password,
+      'email': email,
+    });
+
+    if (response.isError()) {
+      return Failure(response.exceptionOrNull()!);
+    }
+
+    return const Success(unit);
+  }
+
+  @override
+  Stream<User> userObserver() {
+    return _streamController.stream;
+  }
+
+  @override
+  void dispose() {
+    _streamController.close();
+  }
+}

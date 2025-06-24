@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../api/setup/api_host.dart';
+import '../../../features/auth/services/auth_storage.dart';
 import 'base_async_result_http_client.dart';
 
 enum HttpClientType {
@@ -14,7 +15,8 @@ enum HttpClientType {
 final class AsyncHttpClient extends BaseAsyncResultDioClient {
   AsyncHttpClient({
     HttpClientType? type = HttpClientType.apiProd,
-  }) : super(AsyncHttpClient._createBaseOptions(type));
+    required authStorage,
+  }) : super(AsyncHttpClient._createBaseOptions(type), authStorage);
 
   static Map<HttpClientType, String> get baseUrl => {
         HttpClientType.apiProd: ApiHost.baseURL,

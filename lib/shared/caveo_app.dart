@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
-import '../features/splash/splash_factory.dart';
+import '../features/splash/ui/splash_screen.dart';
 import '../support/styles/application_themes.dart';
 import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
@@ -18,7 +18,7 @@ class CaveoApp extends StatelessWidget {
       routes: MobileRouter.routes,
       theme: ApplicationThemes.theme,
       debugShowCheckedModeBanner: false,
-      home: SplashFactory.splash(),
+      home: const SplashScreen(),
       navigatorKey: MobileRouter.navigatorKey,
       supportedLocales: Localization.supportedLocales,
       localizationsDelegates: Localization.localizationsDelegates,
