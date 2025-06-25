@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../home/home_factory.dart';
 import '../../models/taxes.dart';
 import '../list_taxes_view.dart';
 import 'loading_view.dart';
@@ -100,11 +101,12 @@ class BottomSheet extends StatelessWidget {
       MaterialPageRoute(
         builder: (_) => LoadingPage(
           future: vm.toggleAutomaticPayment(false),
-          onSuccess: () => Navigator.pushReplacement(
+          onSuccess: () => Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
               builder: (_) => ListTaxesView(viewModel: vm),
             ),
+            (route) => route.settings.name == HomeFactory.route,
           ),
           onError: () {
             Navigator.pop(context);
