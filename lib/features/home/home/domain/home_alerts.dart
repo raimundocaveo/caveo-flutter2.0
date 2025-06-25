@@ -55,7 +55,7 @@ class ListHomeAlerts {
   void addPendingAlert() {
     _addHomeAlert(
       alertType: AlertType.success,
-      'Seus tributos já estão disponíveis para pagamento. Pode ficar tranquila!',
+      'Seus tributos já estão disponíveis para pagamento. Pode ficar tranquilo(a)!',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),
