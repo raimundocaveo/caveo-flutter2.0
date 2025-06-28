@@ -24,7 +24,7 @@ extension DateTimeFormatter on DateTime {
   String mmmDD() {
     final month = DateFormat('MMM', 'pt_BR').format(this).replaceAll('.', '');
     final day = DateFormat('dd', 'pt_BR').format(this);
-    return '$month/$day';
+    return '$day/$month';
   }
 }
 

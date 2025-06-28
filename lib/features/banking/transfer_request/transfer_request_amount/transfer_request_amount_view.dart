@@ -10,6 +10,7 @@ import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../use_cases/tax_simulator_use_case.dart';
+import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get inputValue;
