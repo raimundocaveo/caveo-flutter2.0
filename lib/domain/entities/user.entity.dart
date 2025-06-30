@@ -25,7 +25,7 @@ base class NotLoggedUser extends User {
 base class LoggedUser extends User {
   final String id;
   final String token;
-  final String refreshToken;
+  final String? refreshToken;
   final String avatar;
   final String crm;
   final bool resetPassword;

@@ -1,12 +1,14 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../domain/entities/user.entity.dart';
-import '../../../../models/user_session.dart';
 import '../../../../shared/services/v2/async_result_client.dart';
-import '../../../../support/utils/session_manager.dart';
 import '../../domain/dtos/credentials.dart';
+import '../../services/auth_provider_cognito.dart';
 import '../../services/auth_storage.dart';
 import '../model/auth_response.dart';
 import 'auth_repository.dart';
@@ -14,13 +16,13 @@ import 'auth_repository.dart';
 class AuthRepositoryImpl implements AuthRepository {
   final _streamController = StreamController<User>.broadcast();
 
-  final AsyncResultClient _painelAdminclient;
+  final Dio _dio;
   final AuthStorage _authStorage;
 
   AuthRepositoryImpl({
-    required AsyncResultClient painelAdminclient,
+    required Dio dio,
     required AuthStorage authStorage,
-  })  : _painelAdminclient = painelAdminclient,
+  })  : _dio = dio,
         _authStorage = authStorage;
 
   @override
@@ -29,32 +31,44 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
-    final response = await _painelAdminclient.post('/v3/auth/login', body: {
-      'email': credentials.email,
-      'password': credentials.password,
-    }, headers: {});
+    try {
+      final provider = AuthProviderCognito(dio: _dio);
 
-    if (response.isError()) {
-      return Failure(response.exceptionOrNull()!);
+      final response = await provider.authenticate(
+        email: credentials.email,
+        password: credentials.password,
+      );
+
+      final token = response.getOrNull()?.accessToken;
+      final refreshToken = response.getOrNull()?.refreshToken;
+
+      if (token == null || refreshToken == null) {
+        return Failure(Exception('Authentication failed'));
+      }
+
+      return Success(AuthResponse(
+          avatar: '',
+          crm: '',
+          email: credentials.email,
+          id: '',
+          name: '',
+          resetPassword: false,
+          token: token,
+          refreshToken: refreshToken));
+    } on Exception catch (e) {
+      return Failure(e);
     }
-
-    final data = response.getOrNull();
-    if (data == null) {
-      return Failure(Exception('Resposta vazia'));
-    }
-
-    return Success(AuthResponse.fromJson(data.data.values.first));
   }
 
   AsyncResult<bool> _recoveryPasswordRequest(String email) async {
-    final response =
-        await _painelAdminclient.post('/v3/user/reset-password', body: {
-      'email': email,
-    });
+    // final response =
+    //     await _painelAdminclient.post('/v3/user/reset-password', body: {
+    //   'email': email,
+    // });
 
-    if (response.isError()) {
-      return Failure(response.exceptionOrNull()!);
-    }
+    // if (response.isError()) {
+    //   return Failure(response.exceptionOrNull()!);
+    // }
 
     return const Success(true);
   }
@@ -122,15 +136,15 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   AsyncResult<Unit> updateUserPassword(String email, String password) async {
-    final response =
-        await _painelAdminclient.put('/v3/auth/change-password', body: {
-      'password': password,
-      'email': email,
-    });
+    // final response =
+    //     await _painelAdminclient.put('/v3/auth/change-password', body: {
+    //   'password': password,
+    //   'email': email,
+    // });
 
-    if (response.isError()) {
-      return Failure(response.exceptionOrNull()!);
-    }
+    // if (response.isError()) {
+    //   return Failure(response.exceptionOrNull()!);
+    // }
 
     return const Success(unit);
   }

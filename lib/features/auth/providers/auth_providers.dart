@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/services/v2/async_http_client.dart';
@@ -14,12 +15,11 @@ import '../view_models/login_viewmodel.dart';
 final authProviders = [
   Provider<Credentials>.value(value: Credentials()),
   Provider<AuthRepository>(
-      create: (context) => AuthRepositoryImpl(
-            painelAdminclient: AsyncHttpClient(
-                type: HttpClientType.painelAdmin,
-                authStorage: context.read<AuthStorage>()),
-            authStorage: context.read<AuthStorage>(),
-          )),
+    create: (context) => AuthRepositoryImpl(
+      dio: Dio(),
+      authStorage: context.read<AuthStorage>(),
+    ),
+  ),
   ChangeNotifierProvider<LoginViewModel>(
     create: (context) => LoginViewModel(
         context.read<AuthRepository>(),

@@ -20,7 +20,7 @@ class AuthResponse {
   final String avatar;
   final String crm;
   final bool resetPassword;
-  final String refreshToken;
+  final String? refreshToken;
 
   const AuthResponse(
       {required this.token,

@@ -81,7 +81,7 @@ class AuthStorageImpl implements AuthStorage {
 
   @override
   AsyncResult<Unit> saveToken(
-      {required String token, required String refreshToken}) async {
+      {required String token, required String? refreshToken, r}) async {
     try {
       await _storageService.setSecureValue(key: 'token', value: token);
       return const Success(unit);
