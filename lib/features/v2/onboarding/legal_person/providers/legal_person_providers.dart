@@ -20,6 +20,7 @@ class LegalPersonProviders {
         create: (_) => LegalPerson(
           enterprisePropertyType: EnterprisePropertyType.commercial,
           enterpriseOpeningAddress: EnterpriseAddress(
+            addressType: EnterprisePropertyType.virtualOffice,
             isResidentialAvailable: false,
             street: '',
             number: '',

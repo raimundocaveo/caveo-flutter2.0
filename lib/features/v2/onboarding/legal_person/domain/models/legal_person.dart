@@ -13,6 +13,9 @@ enum EnterprisePropertyType {
   @JsonValue('COMMERCIAL')
   commercial,
 
+  @JsonValue('VIRTUAL_OFFICE')
+  virtualOffice,
+
   @JsonValue('RESIDENTIAL')
   residential,
 }
@@ -38,6 +41,7 @@ class LegalPerson with _$LegalPerson {
 @unfreezed
 class EnterpriseAddress with _$EnterpriseAddress {
   factory EnterpriseAddress({
+    required EnterprisePropertyType addressType,
     required bool isResidentialAvailable,
     required String? street,
     required String? number,

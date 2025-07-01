@@ -80,6 +80,8 @@ class LegalResumeViewModel extends ChangeNotifier {
 
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
+        addressType: data.enterpriseInformation.address?.addressType ??
+            EnterprisePropertyType.virtualOffice,
         isResidentialAvailable: false,
         city: data.enterpriseInformation.address?.city ?? '',
         state: data.enterpriseInformation.address?.state ?? '',
@@ -197,7 +199,7 @@ class LegalResumeViewModel extends ChangeNotifier {
             state: _legalPerson.enterpriseOpeningAddress.state,
             zipCode: _legalPerson.enterpriseOpeningAddress.zipCode,
             complement: _legalPerson.enterpriseOpeningAddress.complement,
-            addressType: _legalPerson.enterprisePropertyType,
+            addressType: _legalPerson.enterpriseOpeningAddress.addressType,
           ),
           isVirtualOfficeOptant: _legalPerson.enterpriseAddressType ==
               EnterpriseAddressType.virtualCaveo,

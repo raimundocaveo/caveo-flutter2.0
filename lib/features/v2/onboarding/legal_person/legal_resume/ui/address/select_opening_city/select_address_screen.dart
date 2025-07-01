@@ -74,6 +74,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
   void _listenable() {
     if (viewModel.editOpeningAddressCommand.isSuccess) {
       viewModel.updateEnterpriseOpeningAddress(EnterpriseAddress(
+        addressType: EnterprisePropertyType.virtualOffice,
         isResidentialAvailable:
             selectedCity.propertyType != PropertyType.coworking,
         city: selectedCity.city,
