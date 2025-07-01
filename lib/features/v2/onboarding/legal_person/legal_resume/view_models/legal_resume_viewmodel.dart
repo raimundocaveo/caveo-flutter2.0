@@ -182,7 +182,8 @@ class LegalResumeViewModel extends ChangeNotifier {
 
   void updateEnterpriseAddressType(EnterpriseAddressType addressType) {
     _legalPerson = _legalPerson.copyWith(enterpriseAddressType: addressType);
-    if (addressType == EnterpriseAddressType.virtualCaveo) {
+    if (_legalPerson.enterpriseOpeningAddress.addressType ==
+        EnterprisePropertyType.virtualOffice) {
       setNullEnterpriseOpeningAddressVirtualFields();
     }
     notifyListeners();
