@@ -18,6 +18,10 @@ final authProviders = [
     create: (context) => AuthRepositoryImpl(
       dio: Dio(),
       authStorage: context.read<AuthStorage>(),
+      painelAdminclient: AsyncHttpClient(
+        type: HttpClientType.painelAdmin,
+        authStorage: context.read<AuthStorage>(),
+      ),
     ),
   ),
   ChangeNotifierProvider<LoginViewModel>(

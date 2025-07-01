@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../features/auth/services/auth_provider_cognito.dart';
 import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
 import '../../../support/utils/mobile_router.dart';
@@ -26,7 +27,7 @@ class TokenExpiredDioException {
 
   AsyncResult<Unit> handleUnauthorizedError() async {
     try {
-      final storageResult = await authStorage.getUser();
+      final storageResult = await authStorage.getTokens();
 
       if (storageResult.isError()) {
         MobileRouter.redirectToAuthentication();
@@ -40,14 +41,19 @@ class TokenExpiredDioException {
         return const Success(unit);
       }
 
-      final requestResult = await _dio.post(
-        'refresh',
-        data: {'refreshToken': refreshToken},
-      );
+      final requestResult = await AuthProviderCognito(dio: Dio())
+          .refreshToken(refreshToken: refreshToken);
+
+      final refreshData = requestResult.getOrNull();
+
+      if (requestResult.isError() || refreshData == null) {
+        MobileRouter.redirectToAuthentication();
+        return const Success(unit);
+      }
 
       final saveStorageResult = await authStorage.saveToken(
-        refreshToken: requestResult.data['refreshToken'],
-        token: requestResult.data['token'],
+        refreshToken: refreshData.refreshToken,
+        token: refreshData.accessToken,
       );
 
       if (saveStorageResult.isError()) {
@@ -85,7 +91,11 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          final response = await authStorage.getUser();
+          final response = await authStorage.getTokens();
+          if (response.isError()) {
+            return handler.next(options);
+          }
+
           final token = response.getOrNull()?.token;
           if (token == null) return handler.next(options);
 

@@ -65,7 +65,7 @@ class SessionManager extends SessionManagerProtocol {
 
   @override
   Future<void> removeSession() async {
-   await deleteSessionWithoutRedirect();
+    await deleteSessionWithoutRedirect();
 
     MobileRouter.redirectToAuthentication();
   }
@@ -75,7 +75,7 @@ class SessionManager extends SessionManagerProtocol {
     _user = user;
 
     user.toMap().forEach((key, value) async {
-      await _secureStorage.write(key: key, value: value);
+      await _secureStorage.write(key: key, value: value.toString());
     });
   }
 }

@@ -135,10 +135,36 @@ final class AuthProviderCognito implements AuthProvider {
   }
 
   @override
-  AsyncResult<AuthProviderResponse> refreshToken(
-      {required String refreshToken}) {
-    // TODO: implement refreshToken
-    throw UnimplementedError();
+  AsyncResult<AuthProviderResponse> refreshToken({
+    required String refreshToken,
+  }) async {
+    try {
+      final response = await dio.post(
+        '$_url/oauth2/token',
+        data: json.encode({
+          'refreshToken': refreshToken,
+        }),
+        options: Options(
+          headers: _CognitoHeaders.headersInitiateAuth,
+        ),
+      );
+
+      final jsonResponse = jsonDecode(response.data);
+
+      final responseData = CognitoResponse.fromJson(jsonResponse);
+
+      return Success(
+        AuthProviderResponse(
+          accessToken: responseData.cognitoauthenticationResult?.accessToken,
+          idToken: responseData.cognitoauthenticationResult?.idToken,
+          refreshToken: responseData.cognitoauthenticationResult?.refreshToken,
+          expiresIn: responseData.cognitoauthenticationResult?.expiresIn ?? 0,
+          tokenType: responseData.cognitoauthenticationResult?.tokenType,
+        ),
+      );
+    } on Exception catch (e) {
+      return Failure(e);
+    }
   }
 
   @override

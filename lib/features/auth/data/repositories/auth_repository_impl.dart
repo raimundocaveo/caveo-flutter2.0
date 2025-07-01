@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../domain/entities/user.entity.dart';
+import '../../../../shared/services/v2/async_result_client.dart';
 import '../../../../support/utils/mobile_router.dart';
 import '../../domain/dtos/credentials.dart';
 import '../../services/auth_provider.dart';
@@ -15,16 +16,41 @@ class AuthRepositoryImpl implements AuthRepository {
 
   final Dio _dio;
   final AuthStorage _authStorage;
+  final AsyncResultClient _painelAdminclient;
 
   AuthRepositoryImpl({
     required Dio dio,
     required AuthStorage authStorage,
+    required AsyncResultClient painelAdminclient,
   })  : _dio = dio,
+        _painelAdminclient = painelAdminclient,
         _authStorage = authStorage;
 
   @override
   AsyncResult<LoggedUser> getUser() {
     throw UnimplementedError();
+  }
+
+  bool _isChangePasswordError(
+      ResultDart<AuthProviderResponse, Exception> response) {
+    return response.isError() &&
+        response.exceptionOrNull() is ChangePasswordException;
+  }
+
+  bool _isInvalidCredentialsError(
+      ResultDart<AuthProviderResponse, Exception> response) {
+    return response.isError() &&
+        response.exceptionOrNull() is InvalidCredentialsException;
+  }
+
+  void redirectToChangePassword(
+    String email,
+    String? session,
+  ) {
+    MobileRouter.pushNamed('/change-password', arguments: {
+      'email': email,
+      'session': session,
+    });
   }
 
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
@@ -36,39 +62,60 @@ class AuthRepositoryImpl implements AuthRepository {
         password: credentials.password,
       );
 
-      if (response.isError() &&
-          response.exceptionOrNull() is ChangePasswordException) {
-        MobileRouter.pushNamed('/change-password', arguments: {
-          'email': credentials.email,
-          'session':
-              (response.exceptionOrNull() as ChangePasswordException).session,
-        });
+      if (_isChangePasswordError(response)) {
+        redirectToChangePassword(
+          credentials.email,
+          (response.exceptionOrNull() as ChangePasswordException).session,
+        );
+
         return Failure(response.exceptionOrNull()!);
       }
 
-      if (response.isError() &&
-          response.exceptionOrNull() is InvalidCredentialsException) {
+      if (_isInvalidCredentialsError(response)) {
         return Failure(response.exceptionOrNull()!);
       }
 
-      final token = response.getOrNull()?.accessToken;
+      final accessToken = response.getOrNull()?.accessToken;
       final refreshToken = response.getOrNull()?.refreshToken;
 
-      if (token == null || refreshToken == null) {
+      await _authStorage.saveToken(
+        refreshToken: refreshToken,
+        token: accessToken,
+      );
+
+      if (accessToken == null || refreshToken == null) {
         return Failure(Exception('Authentication failed'));
       }
 
+      final authResponse = await _painelAdminclient.post(
+        '/v3/auth/login',
+        body: {
+          'email': credentials.email,
+          'password': credentials.password,
+        },
+      );
+
+      final authResponseData = authResponse.getOrNull();
+
+      if (authResponseData == null || authResponse.isError()) {
+        return Failure(
+          Exception(authResponse.exceptionOrNull()),
+        );
+      }
+
+      final authDTO = AuthResponse(
+        avatar: authResponseData.data['data']['avatar'] ?? '',
+        crm: authResponseData.data['data']['crm'] ?? '',
+        email: credentials.email,
+        id: authResponseData.data['data']['id'].toString(),
+        name: authResponseData.data['data']['name'] ?? '',
+        resetPassword: authResponseData.data['data']['resetPassword'] ?? false,
+        token: accessToken,
+        refreshToken: refreshToken,
+      );
+
       return Success(
-        AuthResponse(
-          avatar: '',
-          crm: '',
-          email: credentials.email,
-          id: '',
-          name: '',
-          resetPassword: false,
-          token: token,
-          refreshToken: refreshToken,
-        ),
+        authDTO,
       );
     } on Exception catch (e) {
       return Failure(e);
@@ -117,11 +164,6 @@ class AuthRepositoryImpl implements AuthRepository {
       return Failure(Exception('Error saving user'));
     }
 
-    await _authStorage.saveToken(
-      refreshToken: loggedUser.refreshToken,
-      token: loggedUser.token,
-    );
-
     return Success(loggedUser);
   }
 
@@ -150,7 +192,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  AsyncResult<Unit> updateUserPassword(
+  AsyncResult<LoggedUser> updateUserPassword(
     String session,
     String email,
     String password,
@@ -178,7 +220,20 @@ class AuthRepositoryImpl implements AuthRepository {
       token: authResponse.accessToken,
     );
 
-    return const Success(unit);
+    final loginResponse = await login(
+      Credentials(
+        email: email,
+        password: password,
+      ),
+    );
+
+    final loginData = loginResponse.getOrNull();
+
+    if (loginResponse.isError() || loginData == null) {
+      return Failure(loginResponse.exceptionOrNull()!);
+    }
+
+    return Success(loginData);
   }
 
   @override

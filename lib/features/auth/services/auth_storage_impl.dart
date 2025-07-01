@@ -21,6 +21,15 @@ class AuthStorageImpl implements AuthStorage {
         return Failure(Exception('User not found'));
       }
 
+      if (result.userId == null ||
+          result.name == null ||
+          result.email == null ||
+          result.token == null ||
+          result.crm == null ||
+          result.avatar == null) {
+        return Failure(Exception('Incomplete user data'));
+      }
+
       final user = LoggedUser(
         id: result.userId!,
         name: result.name!,
@@ -53,6 +62,7 @@ class AuthStorageImpl implements AuthStorage {
         'avatar': userMap['avatar'],
         'email': userMap['email'],
         'token': userMap['token'],
+        'refreshToken': userMap['refreshToken'],
         'id': userMap['id'].toString(),
         'resetPassword': userMap['resetPassword']
       }));
@@ -86,9 +96,35 @@ class AuthStorageImpl implements AuthStorage {
   }) async {
     try {
       await _storageService.setSecureValue(key: 'token', value: token);
+      await _storageService.setSecureValue(
+        key: 'refreshToken',
+        value: refreshToken,
+      );
       return const Success(unit);
     } on Exception {
       return Failure(Exception('Error saving token'));
+    }
+  }
+
+  @override
+  AsyncResult<TokenPair> getTokens() async {
+    try {
+      final accessToken = await _storageService.getSecureValue(key: 'token');
+      final refreshToken =
+          await _storageService.getSecureValue(key: 'refreshToken');
+
+      if (accessToken == null || refreshToken == null) {
+        return Failure(Exception('Tokens not found'));
+      }
+
+      return Success(
+        TokenPair(
+          token: accessToken,
+          refreshToken: refreshToken,
+        ),
+      );
+    } on Exception {
+      return Failure(Exception('Error getting tokens'));
     }
   }
 }

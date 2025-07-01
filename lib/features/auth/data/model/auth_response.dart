@@ -40,7 +40,7 @@ class AuthResponse {
       avatar: json['avatar'] ?? '',
       crm: json['crm'] ?? '',
       resetPassword: json['resetPassword'] ?? false,
-      id: json['id'].toString(),
+      id: json['id'],
       refreshToken: json['refreshToken'],
     );
   }

@@ -94,22 +94,22 @@ class ChangePasswordViewModel extends ChangeNotifier {
     final updatedResult =
         await _authRepository.updateUserPassword(session, email, password);
 
-    if (updatedResult is Failure) {
+    final updatedResultData = updatedResult.getOrNull();
+
+    if (updatedResult is Failure || updatedResultData == null) {
       return Failure(Exception('Falha ao atualizar a senha'));
     }
-    // final loggedUser = LoggedUser(
-    //   id: storage.id,
-    //   name: storage.name,
-    //   email: storage.email,
-    //   token: storage.token,
-    //   avatar: storage.avatar,
-    //   resetPassword: false,
-    //   refreshToken: storage.refreshToken,
-    // );
+    final loggedUser = LoggedUser(
+      id: updatedResultData.id,
+      name: updatedResultData.name,
+      email: updatedResultData.email,
+      token: updatedResultData.token,
+      avatar: updatedResultData.avatar,
+      resetPassword: false,
+      refreshToken: updatedResultData.refreshToken,
+    );
 
-    // await _authStorage.saveUser(loggedUser);
-
-    // await _redirectPageUseCase.execute(loggedUser);
+    await _redirectPageUseCase.execute(loggedUser);
 
     return const Success(unit);
   }

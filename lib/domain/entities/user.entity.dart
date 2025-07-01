@@ -65,3 +65,25 @@ base class LoggedUser extends User {
     };
   }
 }
+
+class TokenPair {
+  final String? token;
+  final String? refreshToken;
+
+  const TokenPair({
+    required this.token,
+    required this.refreshToken,
+  });
+
+  factory TokenPair.fromLoggedUser(LoggedUser user) => TokenPair(
+        token: user.token,
+        refreshToken: user.refreshToken,
+      );
+}
+
+extension LoggedUserExtension on LoggedUser {
+  TokenPair get tokenPair => TokenPair(
+        token: token,
+        refreshToken: refreshToken,
+      );
+}
