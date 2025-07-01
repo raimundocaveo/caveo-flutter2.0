@@ -1,13 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
-
 import '../../../../domain/entities/user.entity.dart';
-import '../../../../shared/services/v2/async_result_client.dart';
+import '../../../../support/utils/mobile_router.dart';
 import '../../domain/dtos/credentials.dart';
+import '../../services/auth_provider.dart';
 import '../../services/auth_provider_cognito.dart';
 import '../../services/auth_storage.dart';
 import '../model/auth_response.dart';
@@ -34,10 +31,25 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final provider = AuthProviderCognito(dio: _dio);
 
-      final response = await provider.authenticate(
+      final response = await provider.initiateAuth(
         email: credentials.email,
         password: credentials.password,
       );
+
+      if (response.isError() &&
+          response.exceptionOrNull() is ChangePasswordException) {
+        MobileRouter.pushNamed('/change-password', arguments: {
+          'email': credentials.email,
+          'session':
+              (response.exceptionOrNull() as ChangePasswordException).session,
+        });
+        return Failure(response.exceptionOrNull()!);
+      }
+
+      if (response.isError() &&
+          response.exceptionOrNull() is InvalidCredentialsException) {
+        return Failure(response.exceptionOrNull()!);
+      }
 
       final token = response.getOrNull()?.accessToken;
       final refreshToken = response.getOrNull()?.refreshToken;
@@ -46,7 +58,8 @@ class AuthRepositoryImpl implements AuthRepository {
         return Failure(Exception('Authentication failed'));
       }
 
-      return Success(AuthResponse(
+      return Success(
+        AuthResponse(
           avatar: '',
           crm: '',
           email: credentials.email,
@@ -54,7 +67,9 @@ class AuthRepositoryImpl implements AuthRepository {
           name: '',
           resetPassword: false,
           token: token,
-          refreshToken: refreshToken));
+          refreshToken: refreshToken,
+        ),
+      );
     } on Exception catch (e) {
       return Failure(e);
     }
@@ -135,16 +150,33 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  AsyncResult<Unit> updateUserPassword(String email, String password) async {
-    // final response =
-    //     await _painelAdminclient.put('/v3/auth/change-password', body: {
-    //   'password': password,
-    //   'email': email,
-    // });
+  AsyncResult<Unit> updateUserPassword(
+    String session,
+    String email,
+    String password,
+  ) async {
+    final provider = AuthProviderCognito(dio: _dio);
 
-    // if (response.isError()) {
-    //   return Failure(response.exceptionOrNull()!);
-    // }
+    final response = await provider.respondToAuthChallenge(
+      email: email,
+      password: password,
+      session: session,
+    );
+
+    if (response.isError()) {
+      return Failure(response.exceptionOrNull()!);
+    }
+
+    final authResponse = response.getOrNull();
+
+    if (authResponse == null) {
+      return Failure(Exception('Error updating password'));
+    }
+
+    await _authStorage.saveToken(
+      refreshToken: authResponse.refreshToken,
+      token: authResponse.accessToken,
+    );
 
     return const Success(unit);
   }

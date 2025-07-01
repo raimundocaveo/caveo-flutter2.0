@@ -11,6 +11,10 @@ abstract interface class AuthRepository {
   AsyncResult<LoggedUser> getUser();
   AsyncResult<Unit> recoveryPassword(String email);
   Stream<User> userObserver();
-  AsyncResult<Unit> updateUserPassword(String email, String password);
+  AsyncResult<Unit> updateUserPassword(
+    String session,
+    String email,
+    String password,
+  );
   void dispose();
 }

@@ -10,6 +10,18 @@ import '../domain/dtos/change_password.dart';
 import '../domain/validators/chnage_password_validator.dart';
 import '../services/auth_storage.dart';
 
+final class UpdatePasswordParams {
+  final String? email;
+  final String password;
+  final String? session;
+
+  UpdatePasswordParams({
+    required this.email,
+    required this.password,
+    required this.session,
+  });
+}
+
 class ChangePasswordViewModel extends ChangeNotifier {
   final _changePassword = ChangePassword();
   final _validation = ChangePasswordValidator();
@@ -40,6 +52,14 @@ class ChangePasswordViewModel extends ChangeNotifier {
     return _validate('mustHaveSpecialCharacter');
   }
 
+  bool get isValidHaveUppercase {
+    return _validate('mustHaveUppercase');
+  }
+
+  bool get isValidHaveLowercase {
+    return _validate('mustHaveLowercase');
+  }
+
   ChangePasswordViewModel(
       this._authRepository, this._redirectPageUseCase, this._authStorage) {
     _changePassword.newPassword = '';
@@ -56,34 +76,40 @@ class ChangePasswordViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  AsyncResult<Unit> _updatePassword(String password) async {
-    final storageResult = await _authStorage.getUser();
+  AsyncResult<Unit> _updatePassword(
+    UpdatePasswordParams params,
+  ) async {
+    final email = params.email;
+    final password = params.password;
+    final session = params.session;
 
-    final storage = storageResult.getOrNull();
-
-    if (storage is Failure || storage == null) {
+    if (email == null || email.isEmpty) {
       return Failure(Exception('Erro ao buscar o usuário'));
     }
 
+    if (session == null || session.isEmpty) {
+      return Failure(Exception('Erro ao buscar a sessão'));
+    }
+
     final updatedResult =
-        await _authRepository.updateUserPassword(storage.email, password);
+        await _authRepository.updateUserPassword(session, email, password);
 
     if (updatedResult is Failure) {
       return Failure(Exception('Falha ao atualizar a senha'));
     }
-    final loggedUser = LoggedUser(
-      id: storage.id,
-      name: storage.name,
-      email: storage.email,
-      token: storage.token,
-      avatar: storage.avatar,
-      resetPassword: false,
-      refreshToken: storage.refreshToken,
-    );
+    // final loggedUser = LoggedUser(
+    //   id: storage.id,
+    //   name: storage.name,
+    //   email: storage.email,
+    //   token: storage.token,
+    //   avatar: storage.avatar,
+    //   resetPassword: false,
+    //   refreshToken: storage.refreshToken,
+    // );
 
-    await _authStorage.saveUser(loggedUser);
+    // await _authStorage.saveUser(loggedUser);
 
-    await _redirectPageUseCase.execute(loggedUser);
+    // await _redirectPageUseCase.execute(loggedUser);
 
     return const Success(unit);
   }

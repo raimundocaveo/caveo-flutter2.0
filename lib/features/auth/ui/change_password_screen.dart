@@ -10,7 +10,13 @@ import '../../../design-system/ui/text_input/outline_text_input.dart';
 import '../view_models/change_password_viewmodel.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
-  const ChangePasswordScreen({super.key});
+  final String? email;
+  final String? session;
+  const ChangePasswordScreen({
+    super.key,
+    required this.email,
+    required this.session,
+  });
 
   @override
   State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
@@ -25,9 +31,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   void initState() {
     super.initState();
-    viewModel = Provider.of<ChangePasswordViewModel>(context, listen: false);
-    viewModel.updatePasswordCommand.addListener(() {
-      _listenable();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      viewModel = Provider.of<ChangePasswordViewModel>(context, listen: false);
+      viewModel.updatePasswordCommand.addListener(_listenable);
     });
   }
 
@@ -35,22 +41,27 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     final viewModel = context.read<ChangePasswordViewModel>();
 
     if (viewModel.updatePasswordCommand.isFailure) {
-      showDefaultBottomSheet(
-        title: 'Erro atualizar senha',
-        iconPath: Constants.icRedClosePath,
-        message:
-            'Ocorreu um erro ao atualizar sua senha. Tente novamente mais tarde.',
-        cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
-        height: 350,
-      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        showDefaultBottomSheet(
+          title: 'Erro atualizar senha',
+          iconPath: Constants.icRedClosePath,
+          message:
+              'Ocorreu um erro ao atualizar sua senha. Tente novamente mais tarde.',
+          cancelButtonLabel: 'Fechar',
+          onTapCancelButton: Navigator.of(context).pop,
+          height: 350,
+        );
+      });
     }
   }
 
   @override
   void dispose() {
-    super.dispose();
+    viewModel.setNewPassword('');
+    viewModel.setConfirmPassword('');
     viewModel.updatePasswordCommand.removeListener(_listenable);
+    super.dispose();
   }
 
   @override
@@ -140,7 +151,13 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                                 .isValid) return;
 
                             await viewModel.updatePasswordCommand.execute(
-                                viewModel.changePasswordModel.newPassword!);
+                              UpdatePasswordParams(
+                                email: widget.email,
+                                password:
+                                    viewModel.changePasswordModel.newPassword!,
+                                session: widget.session,
+                              ),
+                            );
                           },
                           text: 'Redefinir senha',
                         );
@@ -177,6 +194,14 @@ class PasswordSteps extends StatelessWidget {
         PasswordStep(
           title: 'Ter ao menos um caracter especial',
           isCompleted: viewModel.isValidHaveSpecialCharacter,
+        ),
+        PasswordStep(
+          title: 'Ter ao menos uma letra maiúscula',
+          isCompleted: viewModel.isValidHaveUppercase,
+        ),
+        PasswordStep(
+          title: 'Ter ao menos uma letra minúscula',
+          isCompleted: viewModel.isValidHaveLowercase,
         ),
       ],
     );

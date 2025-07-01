@@ -88,7 +88,17 @@ class MobileRouter {
     '/login/password': (context) => const PasswordScreen(),
     '/forgot-password': (context) => const ForgotPasswordScreen(),
     '/reset-password/success': (context) => const ResetPasswordSuccessScreen(),
-    '/change_password': (context) => const ChangePasswordScreen(),
+    '/change-password': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+      final email = arguments != null ? arguments['email'] as String? : null;
+      final session =
+          arguments != null ? arguments['session'] as String? : null;
+      return ChangePasswordScreen(
+        email: email,
+        session: session,
+      );
+    },
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;
@@ -481,11 +491,11 @@ class MobileRouter {
     }
   }
 
-  static void pushNamed(String route) {
+  static void pushNamed(String route, {Object? arguments}) {
     final context = MobileRouter.navigatorKey.currentContext;
 
     if (context != null) {
-      Navigator.pushNamed(context, route);
+      Navigator.pushNamed(context, route, arguments: arguments);
     }
   }
 

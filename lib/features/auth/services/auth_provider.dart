@@ -1,5 +1,18 @@
 import 'package:result_dart/result_dart.dart';
 
+final class ChangePasswordException implements Exception {
+  final String message;
+  final String? session;
+
+  ChangePasswordException(this.message, this.session);
+}
+
+final class InvalidCredentialsException implements Exception {
+  final String message;
+
+  InvalidCredentialsException(this.message);
+}
+
 class AuthProviderResponse {
   final String? accessToken;
   final String? idToken;
@@ -26,11 +39,34 @@ class AuthProviderResponse {
   }
 }
 
+class InitiateAuthResponse {
+  final String? challengeName;
+  final String? session;
+
+  InitiateAuthResponse({
+    required this.challengeName,
+    required this.session,
+  });
+
+  factory InitiateAuthResponse.fromJson(Map<String, dynamic> json) {
+    return InitiateAuthResponse(
+      challengeName: json['ChallengeName'],
+      session: json['Session'],
+    );
+  }
+}
+
 abstract class AuthProvider {
-  AsyncResult<AuthProviderResponse> authenticate({
+  AsyncResult<AuthProviderResponse> initiateAuth({
     required String email,
     required String password,
   });
+  AsyncResult<AuthProviderResponse> respondToAuthChallenge({
+    required String email,
+    required String password,
+    required String session,
+  });
+
   AsyncResult<AuthProviderResponse> refreshToken({
     required String refreshToken,
   });

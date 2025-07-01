@@ -7,7 +7,7 @@ abstract interface class AuthStorage {
   AsyncResult<LoggedUser> saveUser(LoggedUser user);
   AsyncResult<Unit> deleteUser();
   AsyncResult<Unit> saveToken({
-    required String token,
+    required String? token,
     required String? refreshToken,
   });
 }

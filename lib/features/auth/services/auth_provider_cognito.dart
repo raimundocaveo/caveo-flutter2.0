@@ -1,58 +1,82 @@
 import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
-import 'package:result_dart/src/types.dart';
-
 import 'auth_provider.dart';
 
 final class _CognitoHeaders {
   static const String contentType = 'application/x-amz-json-1.1';
-  static const String target = 'AWSCognitoIdentityProviderService.InitiateAuth';
+  static const String targetInitiateAuth =
+      'AWSCognitoIdentityProviderService.InitiateAuth';
+  static const String respondToAuthChallenge =
+      'AWSCognitoIdentityProviderService.RespondToAuthChallenge';
+
   static const String userAgent = 'aws-amplify/0.1.x js';
 
-  static Map<String, String> get headers => {
+  static Map<String, String> get headersInitiateAuth => {
         'Content-Type': contentType,
-        'X-Amz-Target': target,
+        'X-Amz-Target': targetInitiateAuth,
+        'X-Amz-User-Agent': userAgent,
+      };
+
+  static Map<String, String> get headersRespondToAuthChallenge => {
+        'Content-Type': contentType,
+        'X-Amz-Target': respondToAuthChallenge,
         'X-Amz-User-Agent': userAgent,
       };
 }
 
+class CognitoPasswordChallengeResponse {
+  String challengeName;
+  String session;
+
+  CognitoPasswordChallengeResponse({
+    required this.challengeName,
+    required this.session,
+  });
+
+  factory CognitoPasswordChallengeResponse.fromJson(Map<String, dynamic> json) {
+    return CognitoPasswordChallengeResponse(
+      challengeName: json['ChallengeName'],
+      session: json['Session'] as String,
+    );
+  }
+}
+
 class CognitoAuthenticationResult {
-  final String? AccessToken;
-  final String? ExpiresIn;
-  final String? IdToken;
-  final String? RefreshToken;
-  final String? TokenType;
+  final String? accessToken;
+  final int? expiresIn;
+  final String? idToken;
+  final String? refreshToken;
+  final String? tokenType;
 
   const CognitoAuthenticationResult({
-    required this.AccessToken,
-    required this.ExpiresIn,
-    required this.IdToken,
-    required this.RefreshToken,
-    required this.TokenType,
+    required this.accessToken,
+    required this.expiresIn,
+    required this.idToken,
+    required this.refreshToken,
+    required this.tokenType,
   });
 
   factory CognitoAuthenticationResult.fromJson(Map<String, dynamic> json) {
     return CognitoAuthenticationResult(
-      AccessToken: json['AccessToken'],
-      ExpiresIn: json['ExpiresIn']?.toString(),
-      IdToken: json['IdToken'],
-      RefreshToken: json['RefreshToken'],
-      TokenType: json['TokenType'],
+      accessToken: json['AccessToken'],
+      expiresIn: json['ExpiresIn'],
+      idToken: json['IdToken'],
+      refreshToken: json['RefreshToken'],
+      tokenType: json['TokenType'],
     );
   }
 }
 
 class CognitoResponse {
-  CognitoAuthenticationResult? CognitoauthenticationResult;
+  CognitoAuthenticationResult? cognitoauthenticationResult;
   CognitoResponse({
-    required this.CognitoauthenticationResult,
+    required this.cognitoauthenticationResult,
   });
 
   factory CognitoResponse.fromJson(Map<String, dynamic> json) {
     return CognitoResponse(
-      CognitoauthenticationResult: CognitoAuthenticationResult.fromJson(
+      cognitoauthenticationResult: CognitoAuthenticationResult.fromJson(
         json['AuthenticationResult'],
       ),
     );
@@ -62,22 +86,25 @@ class CognitoResponse {
 final class AuthProviderCognito implements AuthProvider {
   final Dio dio;
   final String _url = 'https://cognito-idp.us-east-1.amazonaws.com/';
+  final String _clientId = '1nqkehivamfntd42se16qnhl3n';
 
   AuthProviderCognito({
     required this.dio,
   });
 
   @override
-  AsyncResult<AuthProviderResponse> authenticate({
+  AsyncResult<AuthProviderResponse> respondToAuthChallenge({
     required String email,
     required String password,
+    required String session,
   }) async {
     final data = {
-      'AuthFlow': 'USER_PASSWORD_AUTH',
-      'ClientId': '1nqkehivamfntd42se16qnhl3n',
-      'AuthParameters': {
+      'ChallengeName': 'NEW_PASSWORD_REQUIRED',
+      'ClientId': _clientId,
+      'Session': session,
+      'ChallengeResponses': {
         'USERNAME': email,
-        'PASSWORD': password,
+        'NEW_PASSWORD': password,
       }
     };
 
@@ -86,19 +113,19 @@ final class AuthProviderCognito implements AuthProvider {
         _url,
         data: json.encode(data),
         options: Options(
-          headers: _CognitoHeaders.headers,
+          headers: _CognitoHeaders.headersRespondToAuthChallenge,
         ),
       );
 
-      final cognitoResponse =
-          CognitoResponse.fromJson(jsonDecode(response.data));
+      final cognitoResponse = CognitoResponse.fromJson(
+        jsonDecode(response.data),
+      );
       final authResponse = AuthProviderResponse(
-        accessToken: cognitoResponse.CognitoauthenticationResult?.AccessToken,
-        idToken: cognitoResponse.CognitoauthenticationResult?.IdToken,
-        refreshToken: cognitoResponse.CognitoauthenticationResult?.RefreshToken,
-        expiresIn: int.tryParse(
-            cognitoResponse.CognitoauthenticationResult?.ExpiresIn ?? ''),
-        tokenType: cognitoResponse.CognitoauthenticationResult?.TokenType,
+        accessToken: cognitoResponse.cognitoauthenticationResult?.accessToken,
+        idToken: cognitoResponse.cognitoauthenticationResult?.idToken,
+        refreshToken: cognitoResponse.cognitoauthenticationResult?.refreshToken,
+        expiresIn: cognitoResponse.cognitoauthenticationResult?.expiresIn ?? 0,
+        tokenType: cognitoResponse.cognitoauthenticationResult?.tokenType,
       );
 
       return Success(authResponse);
@@ -112,5 +139,50 @@ final class AuthProviderCognito implements AuthProvider {
       {required String refreshToken}) {
     // TODO: implement refreshToken
     throw UnimplementedError();
+  }
+
+  @override
+  AsyncResult<AuthProviderResponse> initiateAuth({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final data = {
+        'AuthFlow': 'USER_PASSWORD_AUTH',
+        'ClientId': _clientId,
+        'AuthParameters': {'USERNAME': email, 'PASSWORD': password}
+      };
+
+      final response = await dio.post(
+        _url,
+        data: json.encode(data),
+        options: Options(
+          headers: _CognitoHeaders.headersInitiateAuth,
+        ),
+      );
+
+      final jsonResponse = jsonDecode(response.data);
+
+      if (jsonResponse['ChallengeName'] != null) {
+        return Failure(ChangePasswordException(
+          'Change password required',
+          jsonResponse['Session'],
+        ));
+      }
+
+      final responseData = CognitoResponse.fromJson(jsonDecode(response.data));
+
+      return Success(
+        AuthProviderResponse(
+          accessToken: responseData.cognitoauthenticationResult?.accessToken,
+          idToken: responseData.cognitoauthenticationResult?.idToken,
+          refreshToken: responseData.cognitoauthenticationResult?.refreshToken,
+          expiresIn: responseData.cognitoauthenticationResult?.expiresIn ?? 0,
+          tokenType: responseData.cognitoauthenticationResult?.tokenType,
+        ),
+      );
+    } on Exception catch (_) {
+      return Failure(InvalidCredentialsException('E-mail ou senha inválidos'));
+    }
   }
 }
