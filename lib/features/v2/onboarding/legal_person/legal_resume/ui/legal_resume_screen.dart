@@ -189,56 +189,13 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        color: Colors.white,
-        width: double.infinity,
-        padding: EdgeInsets.zero,
-        child: SafeArea(
-          minimum: EdgeInsets.only(
-            left: Tokens.spacing.s16,
-            right: Tokens.spacing.s16,
-            top: Tokens.spacing.s16,
-            bottom: Tokens.spacing.s24,
-          ),
-          child: ListenableBuilder(
-            listenable: Listenable.merge(
-              [
-                viewModel.loadCommand,
-                viewModel.saveCommand,
-              ],
-            ),
-            builder: (context, child) {
-              return ButtonWidget(
-                text: 'Confirmar dados e enviar',
-                variant: ButtonVariant.success,
-                onPressed: () {
-                  final hasPendingVirtualContract =
-                      !viewModel.legalPerson.hasAcceptedVirtualAddressCaveo &&
-                          viewModel.enterpriseAddressType ==
-                              EnterpriseAddressType.virtualCaveo;
-
-                  if (hasPendingVirtualContract) {
-                    Navigator.of(context).push(
-                      context.createPageUpTransition(
-                        const SelectVirtualAddressConfirmationScreen(),
-                      ),
-                    );
-
-                    return;
-                  }
-
-                  EventTrigger.triggerEvent(event: Event.clicou_confirmar_dados_empresa);
-                  viewModel.saveCommand.execute();
-                },
-                isLoading: viewModel.loadCommand.isRunning ||
-                    viewModel.saveCommand.isRunning,
-                isDisabled: viewModel.loadCommand.isRunning ||
-                    viewModel.saveCommand.isRunning ||
-                    hasAcceptedTerms == false,
-              );
-            },
-          ),
-        ),
+      bottomNavigationBar: AnimatedBuilder(
+        animation: viewModel.loadCommand,
+        builder: (context, child) {
+          return viewModel.loadCommand.isRunning
+              ? const SizedBox.shrink()
+              : _buildBottomBar(viewModel);
+        },
       ),
     );
   }
