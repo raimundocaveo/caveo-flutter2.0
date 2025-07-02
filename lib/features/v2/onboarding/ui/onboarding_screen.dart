@@ -5,6 +5,7 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../support/utils/constants.dart';
+import '../../../../../support/utils/event_trigger.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/extensions/widget_extension.dart';
@@ -33,6 +34,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     viewModel.getUserDataCommand.addListener(_listenableGetUserData);
     viewModel.getUserDataCommand.execute();
     viewModel.loadCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_etapas_processo_inicio);
   }
 
   Future<void> _listenableGetUserData() async {

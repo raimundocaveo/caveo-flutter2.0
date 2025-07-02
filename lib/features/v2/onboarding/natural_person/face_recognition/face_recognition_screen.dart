@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../support/utils/event_trigger.dart';
 import '../personal_identification/domain/entities/personal_identification_model.dart';
 
 import 'face_recognition_scaffold.dart';
@@ -29,6 +30,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     personalIdentificationModel =
         Provider.of<PersonalIdentificationModel>(context, listen: false);
     viewModel.faceRecognitionCommand.addListener(_listenable);
+    EventTrigger.triggerEvent(event: Event.visualizou_enviar_reconhecimento_facial);
   }
 
   void _listenable() {
@@ -79,6 +81,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                 child: ButtonWidget(
                   isLoading: viewModel.faceRecognitionCommand.isRunning,
                   onPressed: () {
+                    EventTrigger.triggerEvent(event: Event.clicou_enviar_reconhecimento_facial);
                     viewModel.faceRecognitionCommand.execute();
                   },
                   text: 'Continuar',
