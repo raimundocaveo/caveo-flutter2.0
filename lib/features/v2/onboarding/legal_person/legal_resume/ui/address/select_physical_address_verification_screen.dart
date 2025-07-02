@@ -407,7 +407,10 @@ class _SelectPhysicalAddressScreenVerificationState
                   onPressed: () {
                     Navigator.of(context).push(
                       context.createPageUpTransition(
-                        const PhysicalAddressScreen(),
+                        PhysicalAddressScreen(
+                          enterprisePropertyType:
+                              viewModel.legalPerson.enterprisePropertyType,
+                        ),
                       ),
                     );
                   }),
