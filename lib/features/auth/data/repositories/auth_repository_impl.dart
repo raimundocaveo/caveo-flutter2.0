@@ -43,6 +43,12 @@ class AuthRepositoryImpl implements AuthRepository {
         response.exceptionOrNull() is InvalidCredentialsException;
   }
 
+  bool _isPasswordResetRequiredError(
+      ResultDart<AuthProviderResponse, Exception> response) {
+    return response.isError() &&
+        response.exceptionOrNull() is PasswordResetRequiredException;
+  }
+
   void redirectToChangePassword(
     String email,
     String? session,
@@ -63,15 +69,34 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       if (_isChangePasswordError(response)) {
-        redirectToChangePassword(
-          credentials.email,
-          (response.exceptionOrNull() as ChangePasswordException).session,
-        );
+        final exception = response.exceptionOrNull() as ChangePasswordException;
+        MobileRouter.pushNamed('/change-password', arguments: {
+          'email': credentials.email,
+          'session': exception.session,
+        });
 
         return Failure(response.exceptionOrNull()!);
       }
 
       if (_isInvalidCredentialsError(response)) {
+        return Failure(response.exceptionOrNull()!);
+      }
+
+      if (_isPasswordResetRequiredError(response)) {
+        final responseForgotPassowrd =
+            await provider.forgotPassword(email: credentials.email);
+
+        if (responseForgotPassowrd.isError()) {
+          return Failure(responseForgotPassowrd.exceptionOrNull()!);
+        }
+
+        MobileRouter.pushNamed(
+          '/change-password',
+          arguments: {
+            'email': credentials.email,
+            'otp': true,
+          },
+        );
         return Failure(response.exceptionOrNull()!);
       }
 
@@ -244,5 +269,50 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   void dispose() {
     _streamController.close();
+  }
+
+  @override
+  AsyncResult<LoggedUser> updateUserPasswordByAccessToken({
+    required String otpCode,
+    required String password,
+    required String email,
+  }) async {
+    final provider = AuthProviderCognito(dio: _dio);
+
+    final response = await provider.confirmForgotPassword(
+      otpCode: otpCode,
+      newPassword: password,
+      email: email,
+    );
+
+    if (response.isError()) {
+      return Failure(response.exceptionOrNull()!);
+    }
+
+    final authResponse = response.getOrNull();
+
+    if (authResponse == null) {
+      return Failure(Exception('Error updating password'));
+    }
+
+    await _authStorage.saveToken(
+      refreshToken: authResponse.refreshToken,
+      token: authResponse.accessToken,
+    );
+
+    final loginResponse = await login(
+      Credentials(
+        email: email,
+        password: password,
+      ),
+    );
+
+    final loginData = loginResponse.getOrNull();
+
+    if (loginResponse.isError() || loginData == null) {
+      return Failure(loginResponse.exceptionOrNull()!);
+    }
+
+    return Success(loginData);
   }
 }

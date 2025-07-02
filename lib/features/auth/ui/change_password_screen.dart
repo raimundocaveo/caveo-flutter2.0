@@ -7,15 +7,19 @@ import '../../../../support/utils/constants.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/outline_text_input.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../view_models/change_password_viewmodel.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   final String? email;
   final String? session;
+  final bool? otp;
+
   const ChangePasswordScreen({
     super.key,
     required this.email,
     required this.session,
+    required this.otp,
   });
 
   @override
@@ -27,6 +31,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   late ChangePasswordViewModel viewModel;
   bool _isObscured = true;
   bool _isObscuredConfirm = true;
+  bool _isObscuredOld = true;
 
   @override
   void initState() {
@@ -99,6 +104,25 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   const SizedBox(height: 24),
                   const ChangePasswordDescription(),
                   PasswordSteps(viewModel: viewModel),
+                  const SizedBox(height: 16),
+                  OutlineTextInput(
+                    hintText: 'Senha temporária',
+                    onChanged: viewModel.setOTPCode,
+                    keyboardType: TextInputType.visiblePassword,
+                    onTapIcon: () => {
+                      setState(() {
+                        _isObscuredOld = !_isObscuredOld;
+                      })
+                    },
+                    rightIcon: Icon(
+                      _isObscuredOld
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: Tokens.colors.neutral.s400,
+                      size: 24,
+                    ),
+                    obscureText: _isObscuredOld,
+                  ).visibility(widget.otp ?? false),
                   const SizedBox(height: 16),
                   OutlineTextInput(
                     hintText: 'Nova senha',

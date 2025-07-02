@@ -13,6 +13,12 @@ final class InvalidCredentialsException implements Exception {
   InvalidCredentialsException(this.message);
 }
 
+final class PasswordResetRequiredException implements Exception {
+  final String message;
+
+  PasswordResetRequiredException(this.message);
+}
+
 class AuthProviderResponse {
   final String? accessToken;
   final String? idToken;
@@ -69,5 +75,15 @@ abstract class AuthProvider {
 
   AsyncResult<AuthProviderResponse> refreshToken({
     required String refreshToken,
+  });
+
+  AsyncResult<AuthProviderResponse> confirmForgotPassword({
+    required String otpCode,
+    required String newPassword,
+    required String email,
+  });
+
+  AsyncResult<Unit> forgotPassword({
+    required String email,
   });
 }

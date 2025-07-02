@@ -94,9 +94,13 @@ class MobileRouter {
       final email = arguments != null ? arguments['email'] as String? : null;
       final session =
           arguments != null ? arguments['session'] as String? : null;
+
+      final otp = arguments != null ? arguments['otp'] as bool? : false;
+
       return ChangePasswordScreen(
         email: email,
         session: session,
+        otp: otp,
       );
     },
 

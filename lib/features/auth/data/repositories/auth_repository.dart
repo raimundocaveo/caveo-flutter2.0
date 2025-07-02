@@ -16,5 +16,10 @@ abstract interface class AuthRepository {
     String email,
     String password,
   );
+  AsyncResult<LoggedUser> updateUserPasswordByAccessToken({
+    required String otpCode,
+    required String password,
+    required String email,
+  });
   void dispose();
 }

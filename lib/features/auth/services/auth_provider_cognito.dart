@@ -9,6 +9,10 @@ final class _CognitoHeaders {
       'AWSCognitoIdentityProviderService.InitiateAuth';
   static const String respondToAuthChallenge =
       'AWSCognitoIdentityProviderService.RespondToAuthChallenge';
+  static const String confirmForgotPassword =
+      'AWSCognitoIdentityProviderService.ConfirmForgotPassword';
+  static const String forgotPassword =
+      'AWSCognitoIdentityProviderService.ForgotPassword';
 
   static const String userAgent = 'aws-amplify/0.1.x js';
 
@@ -21,6 +25,17 @@ final class _CognitoHeaders {
   static Map<String, String> get headersRespondToAuthChallenge => {
         'Content-Type': contentType,
         'X-Amz-Target': respondToAuthChallenge,
+        'X-Amz-User-Agent': userAgent,
+      };
+  static Map<String, String> get headersConfirmForgotPassword => {
+        'Content-Type': contentType,
+        'X-Amz-Target': confirmForgotPassword,
+        'X-Amz-User-Agent': userAgent,
+      };
+
+  static Map<String, String> get headersForgotPassword => {
+        'Content-Type': contentType,
+        'X-Amz-Target': forgotPassword,
         'X-Amz-User-Agent': userAgent,
       };
 }
@@ -167,6 +182,14 @@ final class AuthProviderCognito implements AuthProvider {
     }
   }
 
+  String _decodeJwtPayload(String token) {
+    final parts = token.split('.');
+    if (parts.length != 3) throw FormatException('Invalid JWT');
+
+    final normalized = base64Url.normalize(parts[1]);
+    return utf8.decode(base64Url.decode(normalized));
+  }
+
   @override
   AsyncResult<AuthProviderResponse> initiateAuth({
     required String email,
@@ -190,25 +213,125 @@ final class AuthProviderCognito implements AuthProvider {
       final jsonResponse = jsonDecode(response.data);
 
       if (jsonResponse['ChallengeName'] != null) {
-        return Failure(ChangePasswordException(
-          'Change password required',
-          jsonResponse['Session'],
-        ));
+        return Failure(
+          ChangePasswordException(
+            'Change password required',
+            jsonResponse['Session'],
+          ),
+        );
       }
 
       final responseData = CognitoResponse.fromJson(jsonDecode(response.data));
 
-      return Success(
-        AuthProviderResponse(
-          accessToken: responseData.cognitoauthenticationResult?.accessToken,
-          idToken: responseData.cognitoauthenticationResult?.idToken,
-          refreshToken: responseData.cognitoauthenticationResult?.refreshToken,
-          expiresIn: responseData.cognitoauthenticationResult?.expiresIn ?? 0,
-          tokenType: responseData.cognitoauthenticationResult?.tokenType,
+      final authProviderDTO = AuthProviderResponse(
+        accessToken: responseData.cognitoauthenticationResult?.accessToken,
+        idToken: responseData.cognitoauthenticationResult?.idToken,
+        refreshToken: responseData.cognitoauthenticationResult?.refreshToken,
+        expiresIn: responseData.cognitoauthenticationResult?.expiresIn ?? 0,
+        tokenType: responseData.cognitoauthenticationResult?.tokenType,
+      );
+
+      return Success(authProviderDTO);
+    } on DioException catch (error) {
+      final response = jsonDecode(error.response?.data);
+      if (response['__type'] == 'PasswordResetRequiredException') {
+        return Failure(
+          PasswordResetRequiredException('E-mail ou senha inválidos'),
+        );
+      }
+
+      return Failure(InvalidCredentialsException('E-mail ou senha inválidos'));
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  AsyncResult<AuthProviderResponse> _auth({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await initiateAuth(
+        email: email,
+        password: password,
+      );
+
+      final authResponse = response.getOrNull();
+
+      if (response.isError() || authResponse == null) {
+        return Failure(response.exceptionOrNull()!);
+      }
+      return Success(authResponse);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  @override
+  AsyncResult<AuthProviderResponse> confirmForgotPassword({
+    required String otpCode,
+    required String newPassword,
+    required String email,
+  }) async {
+    try {
+      await dio.post(
+        _url,
+        data: json.encode({
+          'ClientId': _clientId,
+          'Username': email,
+          'ConfirmationCode': otpCode,
+          'Password': newPassword,
+        }),
+        options: Options(
+          headers: _CognitoHeaders.headersConfirmForgotPassword,
         ),
       );
-    } on Exception catch (_) {
-      return Failure(InvalidCredentialsException('E-mail ou senha inválidos'));
+
+      final authResponse = await _auth(
+        email: email,
+        password: newPassword,
+      );
+
+      final authDTO = authResponse.getOrNull();
+
+      if (authResponse.isError() || authDTO == null) {
+        return Failure(authResponse.exceptionOrNull()!);
+      }
+
+      return Success(
+        AuthProviderResponse(
+          accessToken: authDTO.accessToken,
+          idToken: authDTO.idToken,
+          refreshToken: authDTO.refreshToken,
+          expiresIn: authDTO.expiresIn ?? 0,
+          tokenType: authDTO.tokenType,
+        ),
+      );
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  @override
+  AsyncResult<Unit> forgotPassword({
+    required String email,
+  }) async {
+    try {
+      final data = {
+        'ClientId': _clientId,
+        'Username': email,
+      };
+
+      await dio.post(
+        _url,
+        data: json.encode(data),
+        options: Options(
+          headers: _CognitoHeaders.headersForgotPassword,
+        ),
+      );
+      return const Success(unit);
+    } on Exception catch (e) {
+      return Failure(e);
     }
   }
 }

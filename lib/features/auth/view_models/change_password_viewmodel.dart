@@ -64,6 +64,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       this._authRepository, this._redirectPageUseCase, this._authStorage) {
     _changePassword.newPassword = '';
     _changePassword.confirmPassword = '';
+    _changePassword.otpCode = '';
   }
 
   void setNewPassword(String password) {
@@ -71,9 +72,32 @@ class ChangePasswordViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setOTPCode(String otpCode) {
+    _changePassword.otpCode = otpCode;
+    notifyListeners();
+  }
+
   void setConfirmPassword(String confirmPassword) {
     _changePassword.confirmPassword = confirmPassword;
     notifyListeners();
+  }
+
+  AsyncResult<LoggedUser> _handleChangePasswordByOTP({
+    required ChangePassword changePasswordModel,
+    required String password,
+    required String email,
+  }) async {
+    if (_changePassword.otpCode == null || _changePassword.otpCode!.isEmpty) {
+      return Failure(Exception('Senha temporária não informada'));
+    }
+
+    final response = await _authRepository.updateUserPasswordByAccessToken(
+      otpCode: changePasswordModel.otpCode!,
+      password: password,
+      email: email,
+    );
+
+    return response;
   }
 
   AsyncResult<Unit> _updatePassword(
@@ -83,18 +107,30 @@ class ChangePasswordViewModel extends ChangeNotifier {
     final password = params.password;
     final session = params.session;
 
+    ResultDart<LoggedUser, Exception>? updatedResult;
+
     if (email == null || email.isEmpty) {
       return Failure(Exception('Erro ao buscar o usuário'));
     }
 
-    if (session == null || session.isEmpty) {
-      return Failure(Exception('Erro ao buscar a sessão'));
+    if (_changePassword.otpCode != null &&
+        _changePassword.otpCode!.isNotEmpty) {
+      updatedResult = await _handleChangePasswordByOTP(
+        changePasswordModel: _changePassword,
+        password: password,
+        email: email,
+      );
     }
 
-    final updatedResult =
-        await _authRepository.updateUserPassword(session, email, password);
+    if (session != null) {
+      updatedResult = await _authRepository.updateUserPassword(
+        session,
+        email,
+        password,
+      );
+    }
 
-    final updatedResultData = updatedResult.getOrNull();
+    final updatedResultData = updatedResult?.getOrNull();
 
     if (updatedResult is Failure || updatedResultData == null) {
       return Failure(Exception('Falha ao atualizar a senha'));
