@@ -5,6 +5,7 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../support/utils/constants.dart';
+import '../../../../../support/utils/event_trigger.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/extensions/widget_extension.dart';
@@ -33,6 +34,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     viewModel.getUserDataCommand.addListener(_listenableGetUserData);
     viewModel.getUserDataCommand.execute();
     viewModel.loadCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_etapas_processo_inicio);
   }
 
   Future<void> _listenableGetUserData() async {
@@ -94,29 +96,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final viewModel = context.watch<OnboardingViewModel>();
 
     return Scaffold(
-      appBar: OnboardingHeaderWidget(
-        leading: const Padding(
+      appBar: const OnboardingHeaderWidget(
+        leading: Padding(
           padding: EdgeInsets.only(left: 16, top: 8, bottom: 8),
           child: OnboardingProfileButton(),
         ),
-        title: ShaderMask(
-          shaderCallback: (Rect bounds) {
-            return LinearGradient(
-              colors: [
-                Tokens.colors.brandGreen.s500,
-                Tokens.colors.digitalBlue.s500,
-              ],
-            ).createShader(bounds);
-          },
-          blendMode: BlendMode.srcIn,
-          child: const SvgViewer(
-            assetPath: Constants.icCaveoLogoPath,
-            color: Colors.white, // necessário para o shader funcionar
-            height: 35,
-            width: 35,
-          ),
+        title: SvgViewer(
+          assetPath: Constants.icCaveoLogoPathGradient,
+          height: 35,
+          width: 35,
         ),
-        actions: const [
+        actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(),

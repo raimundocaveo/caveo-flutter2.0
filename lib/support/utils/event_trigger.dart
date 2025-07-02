@@ -84,6 +84,27 @@ enum Event {
   enviou_resposta_nps,
   // CERTIFICADO DIGITAL
   clicou_em_emitir_certificado_digital,
+
+  // ONBOARDING
+  visualizou_etapas_processo_inicio,
+  clicou_enviar_documentacao,
+  visualizou_enviar_documentacao,
+  selecionou_rg,
+  selecionou_cnh,
+  clicou_tirar_foto_cnh,
+  clicou_selecionar_arquivo_cnh,
+  clicou_modal_selecionar_arquivo_cnh,
+  clicou_tirar_foto_rg,
+  visualizou_pagina_documento_erro,
+  visualizou_modal_documento_erro,
+  visualizou_documento_validado,
+  visualizou_enviar_reconhecimento_facial,
+  clicou_enviar_reconhecimento_facial,
+  visualizou_revisao_dados_pessoais,
+  clicou_confirmar_dados_pessoais,
+  visualizou_revisao_dados_empresa,
+  clicou_confirmar_dados_empresa,
+  clicou_confirmar_condicao_ev
 }
 
 class EventTrigger {

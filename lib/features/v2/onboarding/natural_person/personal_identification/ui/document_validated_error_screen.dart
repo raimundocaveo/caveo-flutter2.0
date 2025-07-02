@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/utils/constants.dart';
-import '../../../../../../support/utils/svg_viewer.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/document_validated_viewmodel.dart';
 import 'document_validated_viewer_widget.dart';
@@ -28,6 +28,7 @@ class _DocumentValidatedErrorScreenState
     _documentValidatedViewModel =
         Provider.of<DocumentValidatedViewModel>(context, listen: false);
     _documentValidatedViewModel.getDocumentCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_pagina_documento_erro);
   }
 
   @override
