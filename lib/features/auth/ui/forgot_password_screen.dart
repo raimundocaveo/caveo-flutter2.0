@@ -8,7 +8,11 @@ import 'auth_page_scaffold.dart';
 import 'auth_page_title.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({Key? key}) : super(key: key);
+  final String? email;
+  const ForgotPasswordScreen({
+    Key? key,
+    required this.email,
+  }) : super(key: key);
 
   @override
   State<ForgotPasswordScreen> createState() => _ForgotPasswordState();
@@ -36,7 +40,13 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
 
   Future<void> _listenable() async {
     if (viewModel.forgotPasswordCommand.isSuccess) {
-      await Navigator.pushReplacementNamed(context, '/reset-password/success');
+      await Navigator.pushReplacementNamed(
+        context,
+        '/reset-password/success',
+        arguments: {
+          'email': viewModel.email,
+        },
+      );
       forgotError.value = null;
     }
     if (viewModel.forgotPasswordCommand.isFailure) {

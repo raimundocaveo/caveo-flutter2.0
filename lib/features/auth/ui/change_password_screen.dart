@@ -65,6 +65,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   void dispose() {
     viewModel.setNewPassword('');
     viewModel.setConfirmPassword('');
+    viewModel.setOTPCode(null);
     viewModel.updatePasswordCommand.removeListener(_listenable);
     super.dispose();
   }
@@ -106,7 +107,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   PasswordSteps(viewModel: viewModel),
                   const SizedBox(height: 16),
                   OutlineTextInput(
-                    hintText: 'Senha temporária',
+                    hintText: 'Código de verificação',
                     onChanged: viewModel.setOTPCode,
                     keyboardType: TextInputType.visiblePassword,
                     onTapIcon: () => {

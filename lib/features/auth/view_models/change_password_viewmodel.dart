@@ -72,7 +72,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setOTPCode(String otpCode) {
+  void setOTPCode(String? otpCode) {
     _changePassword.otpCode = otpCode;
     notifyListeners();
   }

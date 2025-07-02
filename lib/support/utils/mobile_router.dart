@@ -86,8 +86,25 @@ class MobileRouter {
     '/welcome': (_) => const WelcomeScreen(),
     '/login': (context) => const EmailScreen(),
     '/login/password': (context) => const PasswordScreen(),
-    '/forgot-password': (context) => const ForgotPasswordScreen(),
-    '/reset-password/success': (context) => const ResetPasswordSuccessScreen(),
+    '/forgot-password': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      final email = arguments != null ? arguments['email'] as String? : null;
+      return ForgotPasswordScreen(
+        email: email,
+      );
+    },
+    '/reset-password/success': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      final email = arguments != null ? arguments['email'] as String? : null;
+
+      return ResetPasswordSuccessScreen(
+        email: email,
+      );
+    },
     '/change-password': (context) {
       final arguments =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;

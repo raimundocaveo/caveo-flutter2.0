@@ -132,7 +132,9 @@ class _ForgotPassword extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Navigator.pushNamed(context, '/forgot-password');
+        Navigator.pushNamed(context, '/forgot-password', arguments: {
+          'email': context.read<LoginViewModel>().credentials.email,
+        });
       },
       child: RichText(
         text: TextSpan(

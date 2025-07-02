@@ -4,7 +4,9 @@ import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 
 class ResetPasswordSuccessScreen extends StatefulWidget {
-  const ResetPasswordSuccessScreen({Key? key}) : super(key: key);
+  final String? email;
+  const ResetPasswordSuccessScreen({Key? key, required this.email})
+      : super(key: key);
 
   @override
   _ResetPasswordSuccessScreenState createState() =>
@@ -43,9 +45,15 @@ class _ResetPasswordSuccessScreenState
                       const SentEmailInstructions(),
                       const SizedBox(height: 24),
                       ButtonWidget(
-                        text: 'Voltar para o acesso a conta',
-                        onPressed: () =>
-                            Navigator.pushReplacementNamed(context, '/login'),
+                        text: 'Estou pronto para alterar minha senha',
+                        onPressed: () => Navigator.pushReplacementNamed(
+                          context,
+                          '/change-password',
+                          arguments: {
+                            'otp': true,
+                            'email': widget.email,
+                          },
+                        ),
                       ),
                       const SizedBox(height: 24),
                       const DidntReceive(),

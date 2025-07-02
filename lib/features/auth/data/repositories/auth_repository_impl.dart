@@ -207,7 +207,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   AsyncResult<Unit> recoveryPassword(String email) async {
-    final response = await _recoveryPasswordRequest(email);
+    final provider = AuthProviderCognito(dio: Dio());
+    final response = await provider.forgotPassword(email: email);
 
     if (response.isError()) {
       return Failure(response.exceptionOrNull()!);
