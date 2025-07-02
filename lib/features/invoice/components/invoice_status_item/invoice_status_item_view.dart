@@ -32,7 +32,6 @@ class InvoiceStatusItemView extends StatelessWidget {
 
     return Column(
       children: [
-        const SizedBox(height: 68),
         _selectIconWidget(),
         Text(
           isDuplicate ? l10n.invoiceStatusCopyInvoiceLabel : viewModel.invoiceStatus,

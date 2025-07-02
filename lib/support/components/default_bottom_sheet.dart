@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../design-system/ui/button.dart';
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
@@ -128,10 +129,9 @@ class DefaultBottomSheet extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(top: 16),
-      child: RoundedButton(
+      child: ButtonWidget(
         onPressed: onTapConfirmButton,
-        label: confirmButtonLabel ?? l10n.confirmInputTitle,
-        flatColor: confirmButtonColor ?? ApplicationColors.greenMainButton01,
+        text: confirmButtonLabel ?? l10n.confirmInputTitle,
       ),
     );
   }

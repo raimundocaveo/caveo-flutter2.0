@@ -4,7 +4,6 @@ import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../../support/styles/app_fonts.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../../../support/utils/event_trigger.dart';
 import '../../../../../support/utils/svg_viewer.dart';
@@ -103,8 +102,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: OnboardingProfileButton(),
         ),
         title: SvgViewer(
-          assetPath: Constants.icCaveoLogoPath,
-          color: Color(0xFF65E07C),
+          assetPath: Constants.icCaveoLogoPathGradient,
           height: 35,
           width: 35,
         ),
@@ -132,23 +130,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Olá, ${viewModel.user?.name ?? '-'}',
-                        style: AppFonts.golosTextRegular(
-                          18,
-                          Tokens.colors.neutral.s500,
-                        ),
-                      ),
+                      Text('Olá, ${viewModel.user?.name ?? '-'}',
+                          style: Tokens.typography.heading02Regular
+                              .copyWith(color: Tokens.colors.neutralDark.s400)),
                       SizedBox(height: Tokens.spacing.s4),
                       Text(
-                        'Vamos começar a abrir a sua\n'
-                        'empresa? Tudo acontece por aqui! É\n'
-                        'só seguir os passos abaixo.',
-                        style: AppFonts.golosTextBold(
-                          18,
-                          Tokens.colors.neutral.s900,
-                        ),
-                      ),
+                          'Vamos começar a abrir a sua\n'
+                          'empresa? Tudo acontece por aqui! É\n'
+                          'só seguir os passos abaixo.',
+                          style: Tokens.typography.heading01Bold
+                              .copyWith(color: Tokens.colors.neutralDark.s500)),
                       SizedBox(height: Tokens.spacing.s24),
                       OnboardingTimelineWidget(
                         currentStep: viewModel.onboardingModel.currentStep,

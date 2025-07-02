@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../shared/components/rounded_button.dart';
+import '../../design-system/ui/button.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';
 import '../styles/decorations/box_decorations.dart';
@@ -12,7 +12,7 @@ class DialogConfirmMessage extends StatelessWidget {
   final String? textButtonCancel;
   final String? textButtonConfirm;
   final void Function()? onPressed;
-  final bool? isCancelButtonDisabled;
+  final bool? isCancelButtonDisabled; 
 
   const DialogConfirmMessage({
     super.key,
@@ -61,7 +61,8 @@ class DialogConfirmMessage extends StatelessWidget {
             ),
             Column(
               children: [
-                RoundedButton(label: textButtonConfirm ?? '', onPressed: onPressed),
+                ButtonWidget(
+                    text: textButtonConfirm ?? '', onPressed: onPressed),
                 const SizedBox(height: 16),
                 _cancelButtonWidget(context)
               ],

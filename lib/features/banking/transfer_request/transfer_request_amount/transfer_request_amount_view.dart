@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/modal.dart';
+import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
+import '../../use_cases/tax_simulator_use_case.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get inputValue;
@@ -15,6 +18,8 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   TextEditingController get textController;
   bool get isLoading;
   String get balance;
+  TaxSimulateResponse? get taxSimulationResult;
+  String get availableBalanceAfterTaxes;
 
   void updateInputValue(String value);
   void onPressContinue();
@@ -31,7 +36,7 @@ class TransferRequestAmountView extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: viewModel,
       child: DefaultNewScaffold(
-        title: 'Pix',
+        title: 'Transferências',
         body: RefreshIndicator(
           onRefresh: viewModel.loadContent,
           child: LayoutBuilder(
@@ -48,36 +53,33 @@ class TransferRequestAmountView extends StatelessWidget {
                           ListView(
                             physics: const AlwaysScrollableScrollPhysics(),
                             children: [
-                              const SizedBox(height: 26),
-                              const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 24),
+                              SizedBox(height: Tokens.spacing.s24),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: Tokens.spacing.s24),
                                 child: Text(
                                   'Qual é o valor da transferência?',
-                                  style: TextStyle(
-                                    color: AppColors.baseGrey,
-                                    fontSize: 24,
-                                    fontFamily: 'GolosText',
-                                    fontWeight: FontWeight.w400,
+                                  style: Tokens.typography.heading01Medium
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              SizedBox(height: Tokens.spacing.s4),
                               Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 24),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: Tokens.spacing.s24),
                                 child: Text(
-                                  'Saldo disponível de ${viewModel.balance}',
-                                  style: const TextStyle(
-                                    color: AppColors.baseGrey,
-                                    fontSize: 14,
-                                    fontFamily: 'GolosText',
-                                    fontWeight: FontWeight.w400,
+                                  'Saldo disponível: ${viewModel.balance}',
+                                  style: Tokens.typography.heading02Regular
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
                                   ),
                                 ),
                               ),
                               Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 24),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: Tokens.spacing.s24),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -88,62 +90,89 @@ class TransferRequestAmountView extends StatelessWidget {
                                       ],
                                       controller: viewModel.textController,
                                       onChanged: viewModel.updateInputValue,
-                                      style: AppFonts.golosTextRegular(
-                                          25, AppColors.baseGrey),
+                                      style: Tokens.typography.heading02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s300,
+                                      ),
                                       decoration: InputDecoration(
                                         hintText: viewModel.inputValue,
-                                        hintStyle: AppFonts.golosTextRegular(
-                                            25, AppColors.baseGrey),
+                                        hintStyle: Tokens
+                                            .typography.heading02Regular
+                                            .copyWith(
+                                          color: Tokens.colors.neutralDark.s300,
+                                        ),
                                         border: const OutlineInputBorder(
                                           borderSide: BorderSide.none,
                                         ),
-                                        enabledBorder:
-                                            const UnderlineInputBorder(
+                                        enabledBorder: UnderlineInputBorder(
                                           borderSide: BorderSide(
-                                              color: AppColors.baseGrey),
+                                              color: Tokens
+                                                  .colors.neutralDark.s300),
                                         ),
-                                        focusedBorder:
-                                            const UnderlineInputBorder(
+                                        focusedBorder: UnderlineInputBorder(
                                           borderSide: BorderSide(
-                                              color: AppColors.baseGrey),
+                                              color: Tokens.colors.brand.s500),
                                         ),
                                       ),
                                       keyboardType:
                                           const TextInputType.numberWithOptions(
                                               decimal: true),
                                     ),
+                                    SizedBox(height: Tokens.spacing.s4),
+                                    Text(
+                                      'Sugerimos que transfira até ${viewModel.availableBalanceAfterTaxes}',
+                                      style: Tokens
+                                          .typography.paragraph02Regular
+                                          .copyWith(
+                                              color: Tokens
+                                                  .colors.neutralDark.s300),
+                                    ),
+                                    SizedBox(
+                                      height: Tokens.spacing.s24,
+                                    ),
+                                    SizedBox(
+                                      height: Tokens.spacing.s16,
+                                    ),
+                                    const MaxTransferAlert(),
                                   ],
                                 ),
                               ),
-                              const SizedBox(height: 24),
+                              SizedBox(height: Tokens.spacing.s24),
                             ],
                           ),
                           AnimatedBuilder(
                             animation: viewModel,
                             builder: (_, __) {
                               return Positioned(
-                                bottom: 36,
-                                right: 24,
+                                bottom: Tokens.spacing.s36,
+                                right: Tokens.spacing.s24,
                                 child: FloatingActionButton(
                                   disabledElevation: 0,
                                   elevation: 0,
-                                  onPressed: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
+                                  onPressed: viewModel.isButtonDisabled ||
+                                          viewModel.isSubmitting ||
+                                          viewModel.isLoading
                                       ? null
                                       : viewModel.onPressContinue,
-                                  backgroundColor: viewModel.isButtonDisabled || viewModel.isSubmitting || viewModel.isLoading
-                                      ? AppColors.baseGrayWithOpactity
-                                      : AppColors.green,
+                                  backgroundColor: viewModel.isButtonDisabled ||
+                                          viewModel.isSubmitting ||
+                                          viewModel.isLoading
+                                      ? Tokens.colors.darkBackground.s200
+                                      : Tokens.colors.brand.s700,
                                   child: viewModel.isSubmitting
-                                      ? const SizedBox(
-                                          width: 24,
-                                          height: 24,
+                                      ? SizedBox(
+                                          width: Tokens.spacing.s24,
+                                          height: Tokens.spacing.s24,
                                           child: CircularProgressIndicator(
-                                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                            valueColor: AlwaysStoppedAnimation<
+                                                    Color>(
+                                                Tokens.colors.neutralLight.s50),
                                             strokeWidth: 2,
                                           ),
-                                      )
-                                      : const Icon(Icons.arrow_forward, color: Colors.white),
-
+                                        )
+                                      : Icon(Icons.arrow_forward,
+                                          color:
+                                              Tokens.colors.neutralLight.s50),
                                 ),
                               );
                             },
@@ -158,6 +187,121 @@ class TransferRequestAmountView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class MaxTransferAlert extends StatelessWidget {
+  const MaxTransferAlert({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
+    final tax = viewModel.taxSimulationResult;
+
+    if (tax == null) {
+      return const SizedBox.shrink();
+    }
+
+    return Alert(
+      type: AlertType.success,
+      body: MaxTransferBody(tax: tax),
+    );
+  }
+}
+
+class MaxTransferBody extends StatelessWidget {
+  final TaxSimulateResponse tax;
+  const MaxTransferBody({super.key, required this.tax});
+
+  @override
+  Widget build(BuildContext context) {
+    final totalTaxes = tax.totalTaxes.toMoney();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              'Reserve um valor para os tributos',
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
+            ),
+            IconButton(
+                icon: Icon(
+                  Icons.error,
+                  size: 18,
+                  color: Tokens.colors.neutralDark.s500,
+                ),
+                onPressed: () => showModal(
+                      context: context,
+                      body: const ModalContent(),
+                    )),
+          ],
+        ),
+        Text(
+          totalTaxes,
+          style: Tokens.typography.paragraph01Medium.copyWith(
+              color: Tokens.colors.neutral.s800, fontWeight: FontWeight.w500),
+        ),
+        SizedBox(height: Tokens.spacing.s8),
+        Text(
+          'Com base nos tributos previstos referente as notas fiscais emitidas até o momento sugerimos que mantenha esse saldo em conta.',
+          style: Tokens.typography.paragraph02Regular
+              .copyWith(color: Tokens.colors.neutral.s500),
+        ),
+      ],
+    );
+  }
+}
+
+class ModalContent extends StatelessWidget {
+  const ModalContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Transferência sugerida do saldo',
+          style: Tokens.typography.heading02Bold.copyWith(
+            color: Tokens.colors.neutral.s500,
+          ),
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        RichText(
+          text: TextSpan(
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.neutral.s500,
+            ),
+            children: [
+              const TextSpan(text: 'A Transferência Sugerida '),
+              TextSpan(
+                  text:
+                      'é uma recomendação para que você deixe, em sua conta, o valor estimado dos tributos ',
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
+              const TextSpan(text: 'que serão pagos futuramente. '),
+              TextSpan(
+                  text: 'Ela não é obrigatória, ',
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
+              const TextSpan(
+                  text:
+                      'mas ajuda a garantir que os recursos estejam disponíveis no momento do pagamento. '),
+              TextSpan(
+                  text:
+                      'Essa sugestão tem como objetivo apoiar o controle financeiro e evitar imprevistos com as obrigações fiscais.',
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

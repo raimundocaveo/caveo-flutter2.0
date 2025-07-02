@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../support/utils/constants.dart';
 import '../../../../../../support/utils/event_trigger.dart';
-import '../../../../../../support/utils/svg_viewer.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../view_models/document_validated_viewmodel.dart';
 import 'document_validated_viewer_widget.dart';
@@ -67,22 +68,23 @@ class _DocumentValidatedErrorScreenState
                 );
               }
               return SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s16),
-                  child: const Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgViewer(
-                        assetPath: 'assets/file-upload-error.svg',
-                      ),
-                      DocumentValidatedViewerWidget(
-                        isSuccess: false,
-                        front: null,
-                        title: 'Erro no documento',
-                        description:
-                            'Houve um erro na leitura do seu documento e não foi possível processá-lo. Por favor, envie novamente.',
-                      ),
-                    ],
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                      minHeight: MediaQuery.of(context).size.height),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: Tokens.spacing.s80),
+                    child: Column(
+                      children: [
+                        SvgPicture.asset(Constants.icUploadedFileError),
+                        const DocumentValidatedViewerWidget(
+                          isSuccess: false,
+                          front: null,
+                          title: 'Erro no documento',
+                          description:
+                              'Houve um erro na leitura do seu documento e não foi possível processá-lo. Por favor, envie novamente.',
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );

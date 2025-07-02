@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../shared/screens/forms/servico/plantao/calendar_controller.dart';
 import '../../styles/app_colors.dart';
 import '../../styles/app_fonts.dart';
@@ -11,7 +12,8 @@ abstract class CalendarViewModelProtocol<T> with ChangeNotifier {
   DateTime get focusedDay;
 
   List<T> Function(DateTime date)? get eventLoader;
-  Widget? Function(BuildContext context, DateTime day, T data)? get singleMarkerBuilder;
+  Widget? Function(BuildContext context, DateTime day, T data)?
+      get singleMarkerBuilder;
 
   void didTapSelectDay(DateTime selectedDay, DateTime focusedDay);
   void onPageChanged(focusedDay);
@@ -48,7 +50,8 @@ class DefaultCalendar<T> extends StatelessWidget {
             defaultTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
             todayTextStyle: AppFonts.golosTextRegular(14, AppColors.blue),
             weekendTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
-            outsideTextStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey80),
+            outsideTextStyle:
+                AppFonts.golosTextRegular(14, AppColors.lightGrey80),
             disabledTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
             weekNumberTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
             selectedTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
@@ -56,8 +59,8 @@ class DefaultCalendar<T> extends StatelessWidget {
               color: AppColors.blue.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            selectedDecoration: const BoxDecoration(
-              color: AppColors.baseBlue01,
+            selectedDecoration: BoxDecoration(
+              color: Tokens.colors.brand.s700,
               shape: BoxShape.circle,
             ),
           ),
@@ -69,13 +72,22 @@ class DefaultCalendar<T> extends StatelessWidget {
             titleTextStyle: AppFonts.golosTextMedium(16, AppColors.grey01),
             titleCentered: true,
             formatButtonVisible: false,
+            leftChevronIcon: Icon(
+              Icons.chevron_left,
+              color: Tokens.colors.neutralLight.s600,
+            ),
+            rightChevronIcon: Icon(
+              Icons.chevron_right,
+              color: Tokens.colors.neutralLight.s600,
+            ),
           ),
         );
       },
     );
   }
 
-  Widget _disabledDateBuilder(BuildContext context, DateTime date, DateTime focusedDay) {
+  Widget _disabledDateBuilder(
+      BuildContext context, DateTime date, DateTime focusedDay) {
     return Center(
       child: Text(
         date.day.toString(),

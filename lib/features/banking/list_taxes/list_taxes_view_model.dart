@@ -10,12 +10,14 @@ import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
+import '../use_cases/get_automatic_payment_status_use_case.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_paid_early_taxes_use_case.dart';
 import '../use_cases/get_paid_taxes_montly_use_case.dart';
 import '../use_cases/pay_banking_taxes_use_case.dart';
 import '../use_cases/reissue_taxes_use_case.dart';
+import '../use_cases/set_automatic_payment_status_use_case.dart';
 import 'list_taxes_view.dart';
 import 'list_taxes_view_controller.dart';
 
@@ -43,6 +45,23 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   bool _userHasActiveBankingAccount = false;
 
+  bool _isAutomaticPaymentOn = false;
+
+  bool _shouldRedirectOnToggle = false;
+
+  bool _isPaymentButtonVisible = true;
+
+  @override
+  bool get isPaymentButtonVisible => _isPaymentButtonVisible;
+
+  @override
+  bool get shouldRedirectOnToggle => _shouldRedirectOnToggle;
+
+  @override
+  bool get isAutomaticPaymentOn => _isAutomaticPaymentOn;
+
+  late AutomaticPaymentResponse _settings;
+
   TaxesListEnum _selectedSegment = TaxesListEnum.em_aberto;
 
   List<BankingTaxes?> _pendingTaxes = [];
@@ -52,7 +71,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   List<BankingTaxes?> _paidTaxes = [];
 
   Timer? _pollingTimerAccountStatus;
-  final int _poolingIntervalForAccountStatus = 60; // #TODO: Get it from a websocket
+  final int _poolingIntervalForAccountStatus =
+      60; // #TODO: Get it from a websocket
 
   @override
   bool get userHasActiveBankingAccount => _userHasActiveBankingAccount;
@@ -64,6 +84,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
   final GetPaidYearlyTaxesUseCase getYearlyTaxesUseCase;
   final GetPaidMontlyTaxesUseCase getPaidMontlyTaxesUseCase;
+  final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
+  final SetAutomaticPaymentStatusUseCase setAutomaticPaymentStatusUseCase;
 
   ListTaxexsViewModel({
     required this.getTaxesUseCase,
@@ -73,6 +95,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     required this.payBankingTaxesUseCase,
     required this.getYearlyTaxesUseCase,
     required this.getPaidMontlyTaxesUseCase,
+    required this.getAutomaticPaymentStatusUseCase,
+    required this.setAutomaticPaymentStatusUseCase,
   });
 
   @override
@@ -88,7 +112,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   String get totalTaxesPending => _totalTaxesPending.toDouble().toMoney();
 
   @override
-  String get totalTaxesPaidAndPending => _totalTaxesPaidAndPending.toDouble().toMoney();
+  String get totalTaxesPaidAndPending =>
+      _totalTaxesPaidAndPending.toDouble().toMoney();
 
   @override
   String get totalBalance => _totalBalance.toDouble().toMoney();
@@ -104,6 +129,54 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   List<BankingTaxes?> get paidTaxes => _paidTaxes;
+
+  final String _toggleAutomaticPaymentKey = 'toggle_automatic_payment';
+
+  @override
+  bool get isTogglingAutomaticPayment =>
+      loadingNotifier.getLoadingState(_toggleAutomaticPaymentKey);
+
+  @override
+  Future<bool> toggleAutomaticPayment(bool value) async {
+    await Future.delayed(Duration.zero); //verificar
+    loadingNotifier.setLoadingState(_toggleAutomaticPaymentKey, true);
+    notifyListeners();
+
+    try {
+      final response = await setAutomaticPaymentStatusUseCase.execute(value);
+      _isAutomaticPaymentOn = response.automaticPayment;
+      notifyListeners();
+      return true;
+    } on Exception catch (e, stackTrace) {
+      debugPrint('Erro ao alterar status de pagamento automático: $e');
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      return false;
+    } finally {
+      loadingNotifier.setLoadingState(_toggleAutomaticPaymentKey, false);
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadAutomaticPaymentSettings() async {
+    try {
+      _settings = await getAutomaticPaymentStatusUseCase.execute();
+      _isAutomaticPaymentOn = _settings.automaticPayment;
+      _shouldRedirectOnToggle = _settings.createdAt == _settings.updatedAt;
+      notifyListeners();
+    } on Exception catch (e, stackTrace) {
+      debugPrint('Erro ao carregar status de pagamento automático: $e');
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    }
+  }
+
+  void setPaymentButtonVisibility() {
+    _isPaymentButtonVisible = userHasActiveBankingAccount &&
+        _totalTaxesPaidAndPending.toDouble().toMoney() !=
+            0.toDouble().toMoney() &&
+        _totalTaxesPaidAndPending.toDouble().toMoney() !=
+            _totalTaxesPaid.toDouble().toMoney();
+    notifyListeners();
+  }
 
   void setRecalculatingTaxesLoadingState(bool isRecalculatingTaxes) {
     _isRecalculatingTaxes = isRecalculatingTaxes;
@@ -137,15 +210,23 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   Future<void> loadData() async {
     loadingNotifier.setLoadingState('page_loader', true);
-    
+
+    final futures = [
+      getTaxes(),
+      getYearlyTaxes(),
+      getAccountBalance(),
+      verifyIfUserHasBankingAccount(),
+      startPollingForAccountStatus(),
+      loadAutomaticPaymentSettings(),
+    ];
+
     try {
-      await getTaxes();
-      await getYearlyTaxes();
-      await getAccountBalance();
-      await verifyIfUserHasBankingAccount();
-      await startPollingForAccountStatus();
+      await Future.wait(futures);
+
+      setPaymentButtonVisibility();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar os dados da conta';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao carregar os dados da conta';
       debugPrint('Error fetching data: $message');
       await Sentry.captureException(e, stackTrace: stackTrace);
     } finally {
@@ -157,24 +238,28 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     try {
       final response = await getTaxesUseCase.execute();
 
-    _pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.expired]);
-    _overdueTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.expired]);
-
+      _pendingTaxes = _filterTaxesByStatus(
+          response, [BankingTaxStatus.pending, BankingTaxStatus.expired]);
+      _overdueTaxes =
+          _filterTaxesByStatus(response, [BankingTaxStatus.expired]);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar os impostos';
-      debugPrint('Error fetching taxes: $message');
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao carregar os impostos';
+      debugPrint('Error fetching taxes:  $message');
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
 
     try {
       final currentlyMonthPaid = await getPaidMontlyTaxesUseCase.execute();
 
-      _totalTaxesPaid = currentlyMonthPaid
-      .fold(0, (previousValue, tax) => previousValue + tax.value);
+      _totalTaxesPaid = currentlyMonthPaid.fold(
+          0, (previousValue, tax) => previousValue + tax.value);
 
-      _totalTaxesPending = _pendingTaxes.fold(0, (previousValue, tax) => previousValue + tax!.value);
+      _totalTaxesPending = _pendingTaxes.fold(
+          0, (previousValue, tax) => previousValue + tax!.value);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar os impostos do mês';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao carregar os impostos do mês';
       debugPrint('Error fetching monthly taxes: $message');
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
@@ -187,7 +272,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   Future<void> getYearlyTaxes() async {
     try {
       debugPrint('Month selected: $_month');
-      final response = await getYearlyTaxesUseCase.execute(paymentDate: _month.toString());
+      final response =
+          await getYearlyTaxesUseCase.execute(paymentDate: _month.toString());
 
       _paidTaxes = response;
 
@@ -195,10 +281,13 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar os impostos do ano';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao carregar os impostos do ano';
       debugPrint('Error fetching yearly taxes: $message');
       final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(errorMessage ?? 'Error getting yearly taxes', stackTrace: stackTrace);
+      await Sentry.captureException(
+          errorMessage ?? 'Error getting yearly taxes',
+          stackTrace: stackTrace);
     }
   }
 
@@ -210,10 +299,13 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar o balance da conta';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao carregar o balance da conta';
       debugPrint('Error fetching account balance: $message');
       final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
+      await Sentry.captureException(
+          errorMessage ?? 'Error getting account balance',
+          stackTrace: stackTrace);
     }
   }
 
@@ -229,7 +321,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     try {
       await reissueTaxesUseCase.execute();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao recalcular os impostos';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao recalcular os impostos';
       debugPrint('Error recalculating tributes: $message');
       await Sentry.captureException(e, stackTrace: stackTrace);
       onFailToRecalculate?.call();
@@ -240,24 +333,27 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
-      
-      if(bankAccountStatus == BankAccountStatusEnum.notFound) {
+      final bankAccountStatus =
+          await getBankAccountStatusUseCase.getBankAccountStatus();
+
+      if (bankAccountStatus == BankAccountStatusEnum.notFound) {
         return;
       }
 
-      _userHasActiveBankingAccount = bankAccountStatus == BankAccountStatusEnum.active;  
+      _userHasActiveBankingAccount =
+          bankAccountStatus == BankAccountStatusEnum.active;
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao carregar o status da conta';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao carregar o status da conta';
       debugPrint('Error fetching account status: $message');
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
-
-  List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
+  List<BankingTaxes> _filterTaxesByStatus(
+      List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
     return taxes.where((tax) => status.contains(tax.status)).toList();
   }
 
@@ -268,12 +364,13 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     try {
       onTapPayTaxes?.call();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao pagar os impostos';
+      final message = e.response?.data?['message'] as String? ??
+          'Erro ao pagar os impostos';
       debugPrint('Error paying taxes: $message');
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      await Sentry.captureException(e, stackTrace: stackTrace);
       onPaymentError?.call();
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      await Sentry.captureException(e, stackTrace: stackTrace);
       onPaymentError?.call();
     } finally {
       loadingNotifier.setLoadingState('paying_taxes', false);
@@ -281,7 +378,8 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   }
 
   Future<void> startPollingForAccountStatus() async {
-    _pollingTimerAccountStatus = Timer.periodic(Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
+    _pollingTimerAccountStatus = Timer.periodic(
+        Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
       await verifyIfUserHasBankingAccount();
 
       notifyListeners();

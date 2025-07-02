@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 
-import '../../../../support/extensions/widget_extension.dart';
+import '../../../../design-system/tokens.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
@@ -36,6 +36,7 @@ class TaxPendingListView extends StatelessWidget {
     map.putIfAbsent(tax.status, () => []).add(tax);
     return map;
   });
+    final isOn = viewModel.isAutomaticPaymentOn;
 
     return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,16 +46,14 @@ class TaxPendingListView extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-            child: Text(
-              _getStatusLabel(entry.key),
-              style: AppFonts.golosTextMedium(14, AppColors.baseGrey),
-            ),
+              child: buildStatusText(entry.key),
           ),
           Column(
             children: entry.value
                 .map((tax) => BankingTaxItem(
                       tax: tax,
                       onPressed: (taxId) => viewModel.onPressTax(taxId),
+                        isAutomaticPaymentOn: isOn,
                     ))
                 .toList(),
           ),
@@ -64,12 +63,48 @@ class TaxPendingListView extends StatelessWidget {
   );
 }
 
+Widget buildStatusText(BankingTaxStatus status) {
+    final isOn = viewModel.isAutomaticPaymentOn;
+
+    if (status == BankingTaxStatus.pending && isOn) {
+      return Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: 'A vencer',
+              style: Tokens.typography.paragraph02Regular.copyWith(
+                color: Tokens.colors.neutral.s500,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            TextSpan(
+              text: ' ⦁ Em débito automático',
+              style: Tokens.typography.paragraph02Regular.copyWith(
+                color: Tokens.colors.success.s600,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Text(
+      _getStatusLabel(status),
+      style: Tokens.typography.paragraph02Regular.copyWith(
+        color: Tokens.colors.neutral.s500,
+      ),
+    );
+  }
+
   String _getStatusLabel(BankingTaxStatus status) {
+    final isOn = viewModel.isAutomaticPaymentOn;
+
     switch (status) {
       case BankingTaxStatus.paid:
         return 'Pagos';
       case BankingTaxStatus.pending:
-        return 'A vencer';
+        return isOn ? 'A vencer ⦁ Em débito automático' : 'A vencer';
       case BankingTaxStatus.expired:
         return 'Vencidos';
       default:

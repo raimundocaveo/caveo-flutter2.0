@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';

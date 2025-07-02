@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../../../design-system/tokens.dart';
+import '../../../../../../support/styles/app_colors.dart';
 import '../../../../../../support/utils/svg_viewer.dart';
 
 class PersonalDocumentSelectWidget extends StatelessWidget {
@@ -20,10 +21,12 @@ class PersonalDocumentSelectWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
+        color:
+            isSelected ? Tokens.colors.brandGreen.s50 : AppColors.transparent,
         border: Border.all(
             color: isSelected
-                ? Tokens.colors.success.s500
-                : Tokens.colors.neutral.s500),
+                ? Tokens.colors.brandGreen.s500
+                : Tokens.colors.neutralLight.s600),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -35,13 +38,12 @@ class PersonalDocumentSelectWidget extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
-            textAlign: TextAlign.center,
-            description,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          )
+              textAlign: TextAlign.center,
+              description,
+              style: Tokens.typography.heading02Medium.copyWith(
+                  color: isSelected
+                      ? Tokens.colors.brandGreen.s700
+                      : Tokens.colors.neutralDark.s500))
         ],
       ),
     );

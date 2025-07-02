@@ -448,10 +448,12 @@ class _SelectPhysicalAddressScreenVerificationState
           ),
         ),
         const SizedBox(width: 12),
-        Text(
-          text,
-          style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s900,
+        Flexible(
+          child: Text(
+            text,
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.neutral.s900,
+            ),
           ),
         ),
       ],

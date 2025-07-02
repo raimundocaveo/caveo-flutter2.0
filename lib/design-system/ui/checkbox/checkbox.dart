@@ -36,7 +36,7 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
     }
 
     return widget.isChecked
-        ? Tokens.colors.success.s500
+        ? Tokens.colors.brandGreen.s600
         : Tokens.colors.neutral.s200;
   }
 
@@ -50,7 +50,7 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
           visualDensity: VisualDensity.compact,
           value: widget.disabled ? false : widget.isChecked,
           onChanged: widget.disabled ? null : widget.onChanged,
-          activeColor: Tokens.colors.success.s500,
+          activeColor: Tokens.colors.brandGreen.s600,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(999),
           ),
@@ -98,10 +98,8 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
                 Expanded(
                   child: Text(
                     widget.text,
-                    style: Tokens.typography.paragraph01Regular.copyWith(
-                      color: Tokens.colors.neutral.s900
-                          .withOpacity(widget.disabled ? 0.3 : 1),
-                    ),
+                    style: Tokens.typography.paragraph01Medium
+                        .copyWith(color: Tokens.colors.neutralDark.s500),
                   ),
                 ),
                 if (widget.side == CheckboxSide.right)

@@ -9,6 +9,7 @@ import '../../features/client_flow/select_client/select_client_view_controller.d
 import '../../features/connection/di/connection_factory.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
+import '../../features/home/home/widgets/home_loading_error_screen.dart';
 import '../../features/home/home_factory.dart';
 import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
 import '../../features/invoice/invoice_factory.dart';
@@ -101,6 +102,7 @@ class MobileRouter {
 
     //HOME
     HomeFactory.route: (_) => HomeFactory.home(),
+    'home/error': (_) => const HomeLoadingErrorScreen(),
 
     //SERVICE
     ServiceFactory.serviceListRoute: (context) => ServiceFactory.serviceList(),
@@ -466,6 +468,14 @@ class MobileRouter {
         SessionFactory.signInRoute,
         predicate,
       );
+    }
+  }
+
+  static void pushNamed(String route) {
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context != null) {
+      Navigator.pushNamed(context, route);
     }
   }
 

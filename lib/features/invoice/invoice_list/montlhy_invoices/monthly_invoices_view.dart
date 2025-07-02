@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/enums/invoice_status.dart';
@@ -43,11 +44,14 @@ class MonthlyInvoicesView extends StatelessWidget {
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12.0),
         child: FloatingActionButton(
-          backgroundColor: Theme.of(context).primaryColor,
+          backgroundColor: Tokens.colors.brand.s700,
           onPressed: () {
             viewModel.onTapNewInvoice?.call();
           },
-          child: const Icon(Icons.add),
+          child: const Icon(
+            Icons.add,
+            size: 34,
+          ),
         ),
       ),
       body: Column(
@@ -57,7 +61,10 @@ class MonthlyInvoicesView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             isScrollable: true,
             controller: tabController,
-            tabs: viewModel.tabs.map((tab) => Text(tab.name)).toList(),
+            labelColor: Tokens.colors.brand.s700,
+            unselectedLabelColor: Tokens.colors.neutralDark.s500,
+            indicatorColor: Tokens.colors.brand.s700,
+            tabs: viewModel.tabs.map((tab) => Tab(text: tab.name)).toList(),
           ),
           const SizedBox(height: 32),
           Expanded(

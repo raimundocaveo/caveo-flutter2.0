@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/utils/localize.dart';
 
@@ -24,7 +25,7 @@ enum RegistrationStatusEnum {
 
   Color get color {
     return switch (this) {
-      RegistrationStatusEnum.complete => AppColors.green,
+      RegistrationStatusEnum.complete => Tokens.colors.brandGreen.s500,
       RegistrationStatusEnum.progress => AppColors.white07,
       RegistrationStatusEnum.incomplete => AppColors.yellow,
     };

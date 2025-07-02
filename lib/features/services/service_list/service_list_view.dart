@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../models/date_range.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/recent_item.dart';
@@ -30,12 +31,12 @@ class ServiceListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-      title: viewModel.l10n.homeViewServicesLabel,
+      title: 'Agenda de Plantões',
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
         padding: const EdgeInsets.only(top: 12),
         child: FloatingActionButton(
-          backgroundColor: AppColors.blue01,
+          backgroundColor: Tokens.colors.brand.s700,
           onPressed: viewModel.didTapServiceType,
           child: const Icon(Icons.add),
         ),

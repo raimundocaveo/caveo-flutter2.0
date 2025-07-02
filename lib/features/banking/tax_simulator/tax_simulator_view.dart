@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/alert/alert.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/modal.dart';
+import '../../../support/components/default_new_scaffold.dart';
 import '../use_cases/tax_simulator_use_case.dart';
 import './tax_simulator_view_model.dart';
 import 'FAQ/faq_view.dart';
@@ -13,29 +17,10 @@ class TaxSimulatorPage extends StatelessWidget {
     return ChangeNotifierProvider<TaxSimulatorViewModel>(
         create: (context) => TaxSimulatorViewModel(),
         builder: (context, child) {
-          return Scaffold(
-            appBar: AppBar(
-              leading: IconButton(
-                icon: Icon(
-                  Icons.arrow_back,
-                  color: Tokens.colors.brand.s800,
-                ),
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-              ),
-              title: Text(
-                'Simulador de Impostos',
-                style: Tokens.typography.heading02Bold.copyWith(
-                  color: Colors.black,
-                ),
-              ),
-            ),
-            body: const TaxSimulatorBody(),
-            floatingActionButton: Padding(
-              padding: EdgeInsets.only(left: Tokens.spacing.s32),
-              child: const SimulatorButton(),
-            ),
+          return const DefaultNewScaffold(
+            title: 'Simulador de Tributos',
+            body: TaxSimulatorBody(),
+            floatingActionButton: SimulatorButton(),
           );
         });
   }
@@ -52,7 +37,8 @@ class TaxSimulatorBody extends StatelessWidget {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        padding: EdgeInsets.symmetric(
+            horizontal: Tokens.spacing.s20, vertical: Tokens.spacing.s24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -61,10 +47,8 @@ class TaxSimulatorBody extends StatelessWidget {
             if (result != null && vm.shouldShowResult)
               TaxesDetails(result: result),
             SizedBox(height: Tokens.spacing.s24),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: SimulatorHelper(),
-            ),
+            const SimulatorHelper(),
+            const SizedBox(height: 100),
           ],
         ),
       ),
@@ -79,54 +63,54 @@ class SimulatorHelper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Esta é apenas uma simulação!',
-          style: Tokens.typography.paragraph01Medium,
-          textAlign: TextAlign.left,
-        ),
-        Text(
-          'Esta é apenas uma estimativa dos valores a pagar. O cálculo é aproximado e nenhuma informação é enviada para terceiros.',
-          style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutral.s500,
-          ),
-          textAlign: TextAlign.left,
-        ),
-        SizedBox(
-          height: Tokens.spacing.s24,
-        ),
-        Center(
-            child: TextButton(
-          onPressed: () {
-            Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const FaqPage()),
-            );
-          },
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.help_outline,
-                size: 16,
-                color: Tokens.colors.neutral.s600,
+    return Alert(
+        type: AlertType.success,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Esta é apenas uma simulação!',
+              style: Tokens.typography.paragraph01Medium,
+              textAlign: TextAlign.left,
+            ),
+            Text(
+              'Esta é apenas uma estimativa dos valores a pagar. O cálculo é aproximado e nenhuma informação é enviada para terceiros.',
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutral.s500,
               ),
-              SizedBox(width: Tokens.spacing.s4),
-              Text(
-                'Dúvidas frequentes',
-                style: Tokens.typography.paragraph01Regular.copyWith(
-                  color: Tokens.colors.neutral.s600,
-                ),
+              textAlign: TextAlign.left,
+            ),
+            SizedBox(
+              height: Tokens.spacing.s8,
+            ),
+            Center(
+                child: TextButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const FaqPage()),
+                );
+              },
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.help_outline,
+                    size: 16,
+                    color: Tokens.colors.neutral.s600,
+                  ),
+                  SizedBox(width: Tokens.spacing.s4),
+                  Text(
+                    'Dúvidas frequentes',
+                    style: Tokens.typography.paragraph01Regular.copyWith(
+                      color: Tokens.colors.neutral.s600,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-)
-          ),
-        const SizedBox(height: 100),
-      ],
-    );
+            )),
+          ],
+        ));
   }
 }
 
@@ -136,31 +120,12 @@ class SimulatorButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<TaxSimulatorViewModel>();
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: vm.isButtonEnabled
-            ? () {
-                vm.simulateTax();
-              }
-            : null,
-        style: ElevatedButton.styleFrom(
-          padding: EdgeInsets.all(Tokens.spacing.s16),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(999),
-          ),
-          elevation: vm.isButtonEnabled ? 2 : 0,
-          backgroundColor: Tokens.colors.brand.s700,
-          foregroundColor: Colors.white,
-          disabledBackgroundColor: Tokens.colors.neutral.s200,
-        ),
-        child: vm.isLoading
-            ? const CircularProgressIndicator()
-            : const Text(
-          'Fazer simulação',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ),
+
+    return ButtonWidget(
+      onPressed: vm.simulateTax,
+      text: 'Fazer simulação',
+      isLoading: vm.isLoading,
+      isDisabled: !vm.isButtonEnabled,
     );
   }
 }
@@ -216,14 +181,13 @@ class IncomeInputSection extends StatelessWidget {
             ),
           )
         else
-        Text(
-          'É só informar a previsão de qual será o seu faturamento.',
+          Text(
+            'É só informar a previsão de qual será o seu faturamento.',
             style: Tokens.typography.paragraph01Regular.copyWith(
               color: Tokens.colors.neutral.s600,
             ),
-        ),
+          ),
         SizedBox(height: Tokens.spacing.s8),
-        
       ],
     );
   }
@@ -310,7 +274,7 @@ class TaxesDetails extends StatelessWidget {
         ),
         Container(
           decoration: BoxDecoration(
-            color: Tokens.colors.neutral.s50,
+            color: Tokens.colors.lightBackground.s500,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(
@@ -428,8 +392,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
                 'DAS',
                 widget.das,
                 const IconHelper(
-                  titleBlack: 'Atrasar o pagamento do DAS ',
-                  titleColored: 'aumenta seus tributos!',
+                  title: 'Atrasar o pagamento do DAS aumenta seus tributos!',
                   message:
                       'O DAS reúne vários impostos do Simples Nacional em um só. Se não for pago dentro do vencimento, a alíquota pode aumentar e o valor também. Pague seu DAS em dia para garantir a regularidade da sua empresa.',
                 ),
@@ -438,8 +401,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
                 'INSS',
                 widget.inss,
                 const IconHelper(
-                  titleBlack: 'Se não pagar INSS, ',
-                  titleColored: 'você perde dinheiro!',
+                  title: 'Se não pagar INSS, você perde dinheiro!',
                   message:
                       'O INSS garante benefícios como a aposentadoria. Sem o seu pagamento, o DAS aumenta e você vai pagar um valor bem maior por mês sem ter nenhum benefício.',
                 ),
@@ -448,8 +410,8 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> {
                 'Carga tributária',
                 '${widget.percentage}%',
                 const IconHelper(
-                  titleBlack: 'Atraso no pagamento pode ',
-                  titleColored: 'aumentar sua carga tributária!',
+                  title:
+                      'Atraso no pagamento pode aumentar sua carga tributária!',
                   message:
                       'Seus tributos em dia garantem que sua empresa esteja regular e que você não leve sustos com juros e multas.',
                 ),
@@ -489,14 +451,12 @@ Widget _buildDetailRow(String label, String value, Widget iconHelper) {
 }
 
 class IconHelper extends StatelessWidget {
-  final String titleBlack;
-  final String titleColored;
+  final String title;
   final String message;
 
   const IconHelper({
     super.key,
-    required this.titleBlack,
-    required this.titleColored,
+    required this.title,
     required this.message,
   });
 
@@ -508,22 +468,20 @@ class IconHelper extends StatelessWidget {
         color: Tokens.colors.neutral.s500,
       ),
       onPressed: () {
-        BottomSheetHelper.showSimpleBottomSheet(
+        showModal( 
           context: context,
-          titleSpan: TextSpan(
-            style: Tokens.typography.heading02Bold,
-            children: [
-              TextSpan(
-                text: titleBlack,
-                style: const TextStyle(color: Colors.black),
-              ),
-              TextSpan(
-                text: titleColored,
-                style: TextStyle(color: Tokens.colors.brand.s500),
-              ),
-            ],
-          ),
-          message: message,
+            body: Column(
+              children: [
+                Text(title,
+                    style: Tokens.typography.heading02Medium.copyWith(
+                      color: Tokens.colors.neutral.s700,
+                    )),
+                Text(message,
+                    style: Tokens.typography.paragraph01Regular.copyWith(
+                      color: Tokens.colors.neutral.s500,
+                    )),
+              ],
+            )
         );
       },
     );

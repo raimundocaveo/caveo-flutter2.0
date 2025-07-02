@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../design-system/tokens.dart';
 import '../styles/app_colors.dart';
-import '../styles/app_fonts.dart';
 import '../utils/constants.dart';
 import '../utils/svg_viewer.dart';
 
@@ -23,31 +23,42 @@ class MonthSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        backgroundColor: backgroundColor ?? AppColors.transparent,
-        side: BorderSide(color: outlineColor ?? AppColors.whiteGrey12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SvgViewer(
-            height: 16,
-            assetPath: Constants.icCalendarPath,
-            color: labelColor ?? AppColors.white,
-          ),
-          const SizedBox(width: 8),
-          Text(
-            monthName,
-            overflow: TextOverflow.ellipsis,
-            style: AppFonts.golosTextMedium(10, labelColor ?? AppColors.white),
-          ),
-          const SizedBox(width: 8),
-          SvgViewer(
+    final borderAndTextColor = outlineColor ?? AppColors.whiteGrey12;
+    final textColor = labelColor ?? borderAndTextColor;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+            horizontal: Tokens.spacing.s12, vertical: Tokens.spacing.s8),
+        decoration: BoxDecoration(
+          color: backgroundColor ?? Colors.transparent,
+          border: Border.all(color: borderAndTextColor),
+          borderRadius: BorderRadius.circular(Tokens.borderRadius.r999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SvgViewer(
+              height: Tokens.spacing.s16,
+              assetPath: Constants.icCalendarPath,
+              color: Tokens.colors.neutralDark.s500,
+            ),
+            SizedBox(width: Tokens.spacing.s8),
+            Text(
+              monthName,
+              overflow: TextOverflow.ellipsis,
+              style: Tokens.typography.paragraph02Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
+            ),
+            SizedBox(width: Tokens.spacing.s8),
+            SvgViewer(
               assetPath: Constants.icAngleDownPath,
-              color: labelColor ?? AppColors.white),
-        ],
+              color: textColor,
+            ),
+          ],
+        ),
       ),
     );
   }

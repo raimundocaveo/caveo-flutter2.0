@@ -41,7 +41,7 @@ class _PersonalDataListWidgetState extends State<PersonalDataListWidget> {
           child: Text(
             'Alterar',
             style: Tokens.typography.paragraph01Medium.copyWith(
-              color: Tokens.colors.brand.s500,
+              color: Tokens.colors.brandGreen.s600,
             ),
           ),
         ),

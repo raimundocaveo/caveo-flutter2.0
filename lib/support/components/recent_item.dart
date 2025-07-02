@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../design-system/tokens.dart';
 import '../../shared/components/card_button.dart';
-import '../styles/app_colors.dart';
 import '../utils/constants.dart';
 import '../utils/svg_viewer.dart';
 
@@ -23,13 +23,13 @@ class RecentItem extends StatelessWidget {
       onPressed: onTap,
       labelText: title,
       subtitleText: subtitle,
-      trailing: const Icon(
+      trailing: Icon(
         Icons.chevron_right,
-        color: AppColors.lightGrey04,
+        color: Tokens.colors.neutralDark.s300,
       ),
-      icon: const SvgViewer(
+      icon: SvgViewer(
         assetPath: Constants.icRecentClock,
-        color: AppColors.baseBlue01,
+        color: Tokens.colors.brand.s700,
       ),
     );
   }

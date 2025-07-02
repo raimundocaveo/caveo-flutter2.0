@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/list_view_item.dart';
 import '../../../support/components/month_selector.dart';
@@ -7,7 +8,6 @@ import '../../../support/components/row_bottom.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../componets/row_card_item.dart';
@@ -45,31 +45,29 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      toolbarHeight: 120,
       title: l10n.monthlyReportTitle,
-      appBarButton: AnimatedBuilder(
-        animation: viewModel,
-        builder: (_, __) {
-          return SizedBox(
-            height: 28,
-            child: MonthSelector(
-              monthName: viewModel.month,
-              onTap: viewModel.didTapSelectMonth,
-            ).placeholder(isLoading: viewModel.isLoading),
-          );
-        },
-      ),
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
           return ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(
+                horizontal: Tokens.spacing.s20, vertical: Tokens.spacing.s8),
             children: [
-              const SizedBox(height: 20),
+              Align(
+                child: MonthSelector(
+                  labelColor: Tokens.colors.neutralDark.s500,
+                  outlineColor: Tokens.colors.neutralDark.s500,
+                  monthName: viewModel.month,
+                  onTap: viewModel.didTapSelectMonth,
+                ).placeholder(isLoading: viewModel.isLoading),
+              ),
+              SizedBox(height: Tokens.spacing.s24),
               Center(
                 child: Text(
                   l10n.monthlyReportTotalLabel,
-                  style: AppFonts.golosTextMedium(12, AppColors.lightGrey02),
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
                 ),
               ).placeholder(isLoading: viewModel.isLoading),
               const SizedBox(height: 4),
@@ -111,7 +109,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     iconPath: Constants.icPaperMoneyPath,
                     title: l10n.avenueLabel,
                     value: viewModel.totalLiquid,
-                    colorValue: ApplicationColors.green,
+                    colorValue: Tokens.colors.success.s600,
                     tooltipMessage: l10n.monthlyReportBillIssuedMessage,
                   ),
                   const SizedBox(width: 20),
@@ -122,7 +120,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     title: l10n.totalTaxes,
                     value: viewModel.totalTaxes,
                     iconPath: Constants.icDocumentPath,
-                    colorValue: ApplicationColors.baseBlue02,
+                    colorValue: Tokens.colors.brand.s700,
                   ),
                   const SizedBox(width: 20),
                   RowCardItem(
@@ -132,7 +130,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     title: l10n.expensesLabel,
                     value: viewModel.totalExpenses,
                     iconPath: Constants.icExpensesPath,
-                    colorValue: ApplicationColors.lightRed,
+                    colorValue: Tokens.colors.error.s500,
                     tooltipMessage: l10n.monthlyReportTaxMessage,
                   )
                 ],

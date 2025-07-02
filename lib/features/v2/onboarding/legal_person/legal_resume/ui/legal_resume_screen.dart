@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
-import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
+import '../../../../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
@@ -15,11 +15,10 @@ import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
 import '../../domain/models/legal_person.dart';
 import '../view_models/legal_resume_viewmodel.dart';
-import 'address/address_type_screen.dart';
 import 'address/select_virtual_address_confirmation_screen.dart';
-import 'trading_name_screen.dart';
-import 'widgets/legal_resume_select_city_widget.dart';
-import 'partners_screen.dart';
+import 'widgets/legal_resume_enterprise_data_widget.dart';
+import 'widgets/legal_resume_enterprise_opening_address_widget.dart';
+import 'widgets/legal_resume_title_widget.dart';
 
 class LegalResumeScreen extends StatefulWidget {
   const LegalResumeScreen({super.key});
@@ -106,20 +105,22 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     final viewModel = context.watch<LegalResumeViewModel>();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Tokens.colors.darkBackground.s500,
       appBar: OnboardingHeaderWidget(
-        backgroundColor: Tokens.colors.neutral.s50,
+        backgroundColor: Tokens.colors.darkBackground.s500,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          color: Tokens.colors.brand.s800,
+          color: Tokens.colors.lightBackground.s500,
           onPressed: () {
             Navigator.pop(context);
           },
         ),
-        actions: const [
+        actions: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: OnboardingHelpButton(),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OnboardingHelpButton(
+                textColor: Tokens.colors.lightBackground.s500,
+                iconColor: Tokens.colors.lightBackground.s500),
           )
         ],
       ),
@@ -138,133 +139,52 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                 return const LoadingPlaceholder();
               }
 
-              return ListView(
-                children: [
-                  Flex(
+              return ListView(children: [
+                Flex(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     direction: Axis.vertical,
                     children: [
-                      Container(
-                        padding: EdgeInsets.fromLTRB(
-                          Tokens.spacing.s16,
-                          Tokens.spacing.s16,
-                          Tokens.spacing.s16,
-                          Tokens.spacing.s24,
-                        ),
-                        color: Tokens.colors.neutral.s50,
-                        child: Column(
-                          children: [
-                            Text(
-                              'Aqui estão os dados para abertura da sua empresa',
-                              style: Tokens.typography.display01Bold.copyWith(
-                                color: Tokens.colors.brand.s900,
-                              ),
-                            ),
-                            SizedBox(height: Tokens.spacing.s4),
-                            Text(
-                              'É só revisar e confirmar se está tudo certo para solicitarmos a abertura da sua empresa.',
-                              style:
-                                  Tokens.typography.paragraph01Regular.copyWith(
-                                color: Tokens.colors.neutral.s600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: Tokens.spacing.s16,
-                          vertical: Tokens.spacing.s20,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Local de abertura da empresa',
-                              style: Tokens.typography.heading02Medium.copyWith(
-                                color: Tokens.colors.neutral.s900,
-                              ),
-                            ),
-                            SizedBox(height: Tokens.spacing.s12),
-                            InputInfoCard(
+                      Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: Tokens.spacing.s16,
+                          ),
+                          child: GradientBackground(
+                            child: Column(
                               children: [
-                                LegalResumeSelectCityWidget(
-                                  title: viewModel.enterpriseOpeningAddress,
-                                  onTap: () {
-                                    Navigator.pushNamed(
-                                      context,
-                                      '/onboarding/legal_person/legal_resume/edit_enterprise_address',
-                                    );
-                                  },
+                                const LegalResumeTitle(),
+                                SizedBox(
+                                  height: Tokens.spacing.s24,
                                 ),
                               ],
                             ),
-                            SizedBox(height: Tokens.spacing.s24),
-                            Text(
-                              'Dados da empresa',
-                              style: Tokens.typography.heading02Medium.copyWith(
-                                color: Tokens.colors.neutral.s900,
-                              ),
-                            ),
-                            SizedBox(height: Tokens.spacing.s12),
-                            InputInfoCard(
-                              rows: [
-                                InputInfoRow(
-                                  label: 'Nome fantasia',
-                                  value: viewModel.enterpriseTradingName,
-                                  onTap: () {
-                                    Navigator.of(context).push(
-                                      context.createPageUpTransition(
-                                        const TradingNameScreen(),
-                                      ),
-                                    );
-                                  },
-                                  subText:
-                                      'Nome empresarial: ${viewModel.enterpriseLegalName}',
-                                ),
-                                _renderAddressTypeTag(
-                                  viewModel.enterpriseAddressType,
-                                  () {
-                                    Navigator.of(context).push(
-                                      context.createPageUpTransition(
-                                        const AddressTypeScreen(),
-                                      ),
-                                    );
-                                  },
-                                ),
-                                InputInfoRow(
-                                  label: 'Sócios',
-                                  value: _renderPartnersTag(
-                                    viewModel.hasOtherPartners,
-                                  ),
-                                  onTap: () {
-                                    Navigator.of(context).push(
-                                      context.createPageUpTransition(
-                                        const PartnersScreen(),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: Tokens.spacing.s24),
-                            CheckboxWidget(
-                              isChecked: hasAcceptedTerms,
-                              text:
-                                  'Declaro que li e confirmo que os dados de abertura da empresa informados acima estão corretos.',
-                              onChanged: (value) {
-                                setState(() {
-                                  hasAcceptedTerms = !hasAcceptedTerms;
-                                });
-                              },
-                            )
-                          ],
+                          )),
+                      Container(
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
                         ),
+                        child: Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: Column(children: [
+                              const EnterpriseOpeningAddress(),
+                              const EnterpriseData(),
+                              SizedBox(
+                                height: Tokens.spacing.s24,
+                              ),
+                              CheckboxWidget(
+                                isChecked: hasAcceptedTerms,
+                                text:
+                                    'Declaro que li e confirmo que os dados de abertura da empresa informados acima estão corretos.',
+                                onChanged: (value) {
+                                  setState(() {
+                                    hasAcceptedTerms = !hasAcceptedTerms;
+                                  });
+                                },
+                              ),
+                            ])),
                       )
-                    ],
-                  )
-                ],
-              );
+                    ]),
+              ]);
             },
           ),
         ),
@@ -323,34 +243,55 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     );
   }
 
-  InputInfoRow _renderAddressTypeTag(
-    EnterpriseAddressType enterpriseAddressType,
-    void Function() onTap,
-  ) {
-    switch (enterpriseAddressType) {
-      case EnterpriseAddressType.virtualCaveo:
-        return InputInfoRow(
-          label: 'Tipo de endereço',
-          value: 'Endereço Virtual Caveo',
-          onTap: onTap,
-          tag: 'GRÁTIS POR 1 ANO',
-          subText: 'R\$ 73,00/mês após período de 1 ano',
-        );
-      case EnterpriseAddressType.physical:
-        return InputInfoRow(
-          label: 'Tipo de endereço',
-          value: 'Endereço próprio',
-          onTap: onTap,
-        );
-    }
-  }
+  Widget _buildBottomBar(LegalResumeViewModel viewModel) {
+    return Container(
+      color: Colors.white,
+      width: double.infinity,
+      padding: EdgeInsets.zero,
+      child: SafeArea(
+        minimum: EdgeInsets.only(
+          left: Tokens.spacing.s16,
+          right: Tokens.spacing.s16,
+          top: Tokens.spacing.s16,
+          bottom: Tokens.spacing.s24,
+        ),
+        child: ListenableBuilder(
+          listenable: Listenable.merge(
+            [
+              viewModel.loadCommand,
+              viewModel.saveCommand,
+            ],
+          ),
+          builder: (context, child) {
+            return ButtonWidget(
+              text: 'Confirmar dados e enviar',
+              onPressed: () {
+                final hasPendingVirtualContract =
+                    !viewModel.legalPerson.hasAcceptedVirtualAddressCaveo &&
+                        viewModel.enterpriseAddressType ==
+                            EnterpriseAddressType.virtualCaveo;
 
-  String _renderPartnersTag(bool hasOtherPartners) {
-    switch (hasOtherPartners) {
-      case true:
-        return 'Mais de um sócio';
-      case false:
-        return 'Não há outros sócios';
-    }
+                if (hasPendingVirtualContract) {
+                  Navigator.of(context).push(
+                    context.createPageUpTransition(
+                      const SelectVirtualAddressConfirmationScreen(),
+                    ),
+                  );
+
+                  return;
+                }
+
+                viewModel.saveCommand.execute();
+              },
+              isLoading: viewModel.loadCommand.isRunning ||
+                  viewModel.saveCommand.isRunning,
+              isDisabled: viewModel.loadCommand.isRunning ||
+                  viewModel.saveCommand.isRunning ||
+                  hasAcceptedTerms == false,
+            );
+          },
+        ),
+      ),
+    );
   }
 }

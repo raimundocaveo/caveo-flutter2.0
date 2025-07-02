@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -236,14 +237,15 @@ class TransferRequestKeyView extends StatelessWidget {
                 : viewModel.onTapNext,
             backgroundColor:
                 viewModel.isButtonDisabled || viewModel.isValidatingKey
-                    ? AppColors.baseGrayWithOpactity
-                    : AppColors.green,
+                    ? Tokens.colors.neutralDark.s500
+                    : Tokens.colors.brand.s700,
             child: viewModel.isValidatingKey
-                ? const SizedBox(
-                    width: 24,
-                    height: 24,
+                ? SizedBox(
+                    width: Tokens.spacing.s24,
+                    height: Tokens.spacing.s24,
                     child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            Tokens.colors.neutralLight.s50),
                         strokeWidth: 2),
                   )
                 : const Icon(Icons.arrow_forward),

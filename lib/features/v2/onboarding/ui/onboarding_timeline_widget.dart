@@ -219,14 +219,16 @@ class _TimelineContentItem extends StatelessWidget {
       children: [
         Text(
           title,
-          style: Tokens.typography.heading02Bold,
+          style: Tokens.typography.heading02Bold
+              .copyWith(color: Tokens.colors.neutralDark.s500),
         ),
         if (description != null)
           Padding(
             padding: const EdgeInsets.only(top: 4.0),
             child: Text(
               description!,
-              style: Tokens.typography.paragraph02Regular,
+              style: Tokens.typography.paragraph02Regular
+                  .copyWith(color: Tokens.colors.neutralDark.s500),
             ),
           ),
       ],

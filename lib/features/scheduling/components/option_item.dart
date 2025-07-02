@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 
 class OptionItem extends StatelessWidget {
   final String label;
@@ -30,20 +29,16 @@ class OptionItem extends StatelessWidget {
         width: double.maxFinite,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
-          color: ApplicationColors.lightBlue,
+          color: Tokens.colors.lightBackground.s500,
         ),
         child: Row(
           children: [
             const SizedBox(width: 20),
             Expanded(
               flex: 5,
-              child: Text(
-                resultLabel.isNull() ? label : resultLabel ?? '',
-                style: AppFonts.golosTextMedium(
-                  14,
-                  AppColors.darkGrey,
-                ),
-              ),
+              child: Text(resultLabel.isNull() ? label : resultLabel ?? '',
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: Tokens.colors.neutralDark.s500)),
             ),
             const Spacer(),
             child != null ? child! : _selectResultLabel(),
@@ -56,9 +51,10 @@ class OptionItem extends StatelessWidget {
 
   Widget _selectResultLabel() {
     if (resultLabel == null) {
-      return const Icon(
+      return Icon(
         Icons.arrow_forward_ios_rounded,
         size: 18,
+        color: Tokens.colors.neutralDark.s500,
       );
     }
 

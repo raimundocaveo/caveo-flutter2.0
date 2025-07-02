@@ -22,7 +22,7 @@ class ServiceTypeView extends StatelessWidget {
     final l10n = Localize.instance.l10n;
 
     return DefaultNewScaffold(
-      title: l10n.homeViewServicesLabel,
+      title: 'Agenda de plantões',
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
         child: AnimatedBuilder(

@@ -37,7 +37,7 @@ class _SelectVirtualAddressConfirmationScreenState
             width: double.infinity,
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             decoration: BoxDecoration(
-              color: Tokens.colors.neutral.s50,
+              color: Tokens.colors.lightBackground.s500,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Column(
@@ -63,7 +63,7 @@ class _SelectVirtualAddressConfirmationScreenState
                         TextSpan(
                           text: '1 ano grátis ',
                           style: Tokens.typography.paragraph01Medium.copyWith(
-                            color: Tokens.colors.success.s500,
+                            color: Tokens.colors.brandGreen.s600,
                           ),
                         ),
                         TextSpan(
@@ -163,7 +163,7 @@ class _SelectVirtualAddressConfirmationScreenState
                           child: Text(
                             'Ver detalhes das condições',
                             style: Tokens.typography.paragraph01Medium.copyWith(
-                              color: Tokens.colors.brand.s500,
+                              color: Tokens.colors.brandGreen.s600,
                             ),
                           ),
                         );
@@ -185,6 +185,7 @@ class _SelectVirtualAddressConfirmationScreenState
               viewModel.updateHasAcceptedVirtualAddressCaveo(value ?? false);
             },
           ),
+          const SizedBox(height: 144)
         ],
       ),
       footer: ButtonWidget(

@@ -3,6 +3,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';
@@ -47,7 +50,9 @@ class SignInView extends StatelessWidget {
                       ClipPath(
                         clipper: RoundedBottomPath(),
                         child: AnimatedContainer(
-                          height: viewModel.hasKeyboard ? constraints.maxHeight * 0.35 : constraints.maxHeight * 0.5,
+                          height: viewModel.hasKeyboard
+                              ? constraints.maxHeight * 0.35
+                              : constraints.maxHeight * 0.5,
                           duration: const Duration(milliseconds: 200),
                           child: _selectAnimatedContainerChild(),
                         ),
@@ -76,7 +81,9 @@ class SignInView extends StatelessWidget {
                             const Spacer(),
                             Text(
                               l10n.signInEmailTitle,
-                              style: AppFonts.golosTextMedium(14, AppColors.greyMiddle),
+                              style: Tokens.typography.paragraph01Medium
+                                  .copyWith(
+                                      color: Tokens.colors.neutralDark.s400),
                             ),
                             const SizedBox(height: 8),
                             RoundedTextInput(
@@ -91,10 +98,10 @@ class SignInView extends StatelessWidget {
                             ),
                             const SizedBox(height: 16),
                             const Spacer(),
-                            Text(
-                              l10n.signInPasswordLabel,
-                              style: AppFonts.golosTextMedium(14, AppColors.greyMiddle),
-                            ),
+                            Text(l10n.signInPasswordLabel,
+                                style: Tokens.typography.paragraph01Medium
+                                    .copyWith(
+                                        color: Tokens.colors.neutralDark.s400)),
                             const SizedBox(height: 8),
                             RoundedTextInput(
                               errorText: viewModel.passwordErrorText,
@@ -114,29 +121,18 @@ class SignInView extends StatelessWidget {
                             ),
                             const SizedBox(height: 8),
                             const Spacer(),
-                            InkWell(
-                              onTap: viewModel.didTapSignIn,
-                              child: Container(
-                                constraints: const BoxConstraints(minHeight: 52),
-                                width: double.maxFinite,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: ApplicationColors.greenMainButton01,
-                                  borderRadius: BorderRadius.circular(32),
-                                ),
-                                child: _textChild(),
-                              ),
-                            ),
+                            ButtonWidget(
+                                text: (Localize.instance.l10n.signInEnterLabel),
+                                onPressed: viewModel.didTapSignIn),
                             const SizedBox(height: 4),
                             TextButton(
                               onPressed: viewModel.didTapPasswordRecovery,
                               child: Text(
-                                l10n.signInForgotYourPasswordInputTitle,
-                                style: AppFonts.golosTextSemiBold(
-                                  12,
-                                  AppColors.lightGrey01,
-                                ),
-                              ),
+                                  l10n.signInForgotYourPasswordInputTitle,
+                                  style: Tokens.typography.paragraph02Medium
+                                      .copyWith(
+                                          color:
+                                              Tokens.colors.neutralDark.s400)),
                             ),
                             const SizedBox(height: 4),
                             const Spacer(),
@@ -173,14 +169,16 @@ class SignInView extends StatelessWidget {
   Widget _selectCaveoIconWidget() {
     if (viewModel.hasKeyboard) return const SizedBox.shrink();
 
-    return SvgPicture.asset(Constants.icShortCaveoPath);
+    return SvgPicture.asset(
+      Constants.icCaveoLogoPathGradient,
+    );
   }
 
   Widget _selectAnimatedContainerChild() {
     if (!viewModel.hasKeyboard) {
       return SizedBox(
         width: double.maxFinite,
-        child: SvgPicture.asset(
+        child: Image.asset(
           Constants.imgDoctorAndPhonePath,
           fit: BoxFit.fitWidth,
         ),
@@ -188,20 +186,21 @@ class SignInView extends StatelessWidget {
     }
 
     return Container(
-      width: double.maxFinite,
-      color: ApplicationColors.lightGrey03,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const SizedBox(height: 28),
-          SizedBox(
-            child: SvgPicture.asset(
-              Constants.icOriginalCaveoPath,
-            ),
+        width: double.maxFinite,
+        color: Tokens.colors.darkBackground.s500,
+        child: GradientBackground(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(height: 28),
+              SizedBox(
+                child: SvgPicture.asset(
+                  Constants.icCaveoPath,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
+        ));
   }
 }

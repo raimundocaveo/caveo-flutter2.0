@@ -1,6 +1,6 @@
-import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 import 'package:flutter/material.dart';
 
+import '../../design-system/tokens.dart';
 import '../styles/app_colors.dart';
 
 class CustomSegmentedControl<T> extends StatelessWidget {
@@ -22,7 +22,7 @@ class CustomSegmentedControl<T> extends StatelessWidget {
     required this.groupValue,
     required this.onValueChanged,
     required this.children,
-    this.padding = const EdgeInsets.all(16.0),
+    this.padding = const EdgeInsets.all(0),
     this.activeBackgroundColor = AppColors.blueHight,
     this.defaultBackgroundColor = AppColors.white,
     this.controlBackgroundColor = AppColors.transparent,
@@ -33,60 +33,41 @@ class CustomSegmentedControl<T> extends StatelessWidget {
     this.decoration,
   });
 
-@override
-Widget build(BuildContext context) {
-  return Padding(
-    padding: padding,
-    child: SizedBox(
-      child: Theme(
-        data: ThemeData(
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-        ),
-        child: CustomSlidingSegmentedControl<T>(
-          initialValue: groupValue,
-          children: children.map((key, child) {
-            return MapEntry(
-              key,
-              Container(
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 0),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: groupValue == key
-                          ? AppColors.blueHight
-                          : AppColors.baseGreySubtitle,
-                    width: 1,
-                  ),
-                  borderRadius: BorderRadius.circular(40),
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: padding,
+      child: Row(
+        children: children.entries.map((entry) {
+          final isActive = entry.key == groupValue;
+          return GestureDetector(
+            onTap: () => onValueChanged(entry.key),
+            child: Container(
+              height: 30,
+              margin: EdgeInsets.symmetric(horizontal: Tokens.spacing.s8),
+              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s12),
+              decoration: BoxDecoration(
+                color: defaultBackgroundColor,
+                border: Border.all(
+                  color: isActive
+                      ? AppColors.blueHight
+                      : AppColors.baseGreySubtitle,
                 ),
-                child: Center(
-                  child: DefaultTextStyle(
-                    style: TextStyle(
-                      color: groupValue == key
-                          ? AppColors.blueHight
-                          : AppColors.baseGreySubtitle,
-                    ),
-                    child: child,
+                borderRadius: BorderRadius.circular(Tokens.borderRadius.r999),
+              ),
+              child: Center(
+                child: DefaultTextStyle(
+                  style: TextStyle(
+                    color: isActive ? activeTextColor : defaultTextColor,
                   ),
+                  child: entry.value,
                 ),
               ),
-            );
-          }),
-          decoration: decoration ??
-              BoxDecoration(
-                color: controlBackgroundColor,
-                borderRadius: BorderRadius.circular(8),
-              ),
-          thumbDecoration: thumbDecoration ??
-              BoxDecoration(
-                color: AppColors.transparent,
-                borderRadius: BorderRadius.circular(40),
-              ),
-          onValueChanged: onValueChanged,
-        ),
+            ),
+          );
+        }).toList(),
       ),
-    ),
-  );
-}
+    );
+  }
 }

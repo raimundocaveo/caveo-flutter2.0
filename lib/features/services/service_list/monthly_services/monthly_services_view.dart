@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../../../support/utils/localize.dart';
 import 'components/monthly_service_item.dart';
 import 'components/monthly_service_list/monthly_service_list.dart';
 
@@ -24,12 +24,11 @@ class MonthlyServicesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = Localize.instance.l10n;
     return DefaultNewScaffold(
-      title: l10n.homeViewServicesLabel,
+      title: 'Agenda de plantões',
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Theme.of(context).primaryColor,
+        backgroundColor: Tokens.colors.brand.s700,
         onPressed: () {
           viewModel.onTapNewService?.call();
         },
@@ -39,12 +38,14 @@ class MonthlyServicesView extends StatelessWidget {
         children: [
           const SizedBox(height: 32),
           TabBar(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
             isScrollable: true,
             controller: tabController,
+            labelColor: Tokens.colors.brand.s700,
+            unselectedLabelColor: Tokens.colors.neutralDark.s500,
+            indicatorColor: Tokens.colors.brand.s700,
             tabs: viewModel.tabs.map((tab) {
               final (title, _) = tab;
-              return Text(title);
+              return Tab(text: title);
             }).toList(),
           ),
           const SizedBox(height: 32),

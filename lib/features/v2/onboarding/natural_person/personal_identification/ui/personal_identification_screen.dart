@@ -71,6 +71,7 @@ class _PersonalIdentificationScreenState
       title: Text(
         'Envie uma foto do seu RG ou CNH para podermos confirmar sua identidade',
         style: Tokens.typography.heading01Bold.copyWith(
+          color: Tokens.colors.neutralDark.s500,
           height: 1.2,
           letterSpacing: -0.6,
         ),
@@ -78,7 +79,7 @@ class _PersonalIdentificationScreenState
       description: Text(
         'Selecione qual documento deseja utilizar:',
         style: Tokens.typography.paragraph01Regular.copyWith(
-          color: Tokens.colors.neutral.s500,
+          color: Tokens.colors.neutralDark.s500,
         ),
       ),
       body: const Column(
@@ -127,7 +128,7 @@ class _BottomNavigation extends StatelessWidget {
                       width: double.infinity,
                       child: ButtonWidget(
                         isLoading: viewModel.selectFileCommand.isRunning,
-                        variant: ButtonVariant.secondary,
+                        isFill: false,
                         onPressed: () {
                           showModalBottomSheet(
                             context: context,

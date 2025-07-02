@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/components/portrait_video_player.dart';
@@ -26,15 +29,9 @@ class SchedulingInfoView extends StatelessWidget {
     final textScale = MediaQuery.of(context).textScaleFactor;
 
     return Scaffold(
+      backgroundColor: Tokens.colors.darkBackground.s500,
       body: DefaultScrollView(
-        child: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomRight,
-              colors: [AppColors.blue, AppColors.baseBlue03],
-            ),
-          ),
+        child: GradientBackground(
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -49,10 +46,9 @@ class SchedulingInfoView extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        l10n.schedulingInfoLabel,
-                        style: AppFonts.golosTextSemiBold(14, AppColors.white),
-                      ),
+                      Text(l10n.schedulingInfoLabel,
+                          style: Tokens.typography.paragraph01Bold
+                              .copyWith(color: Tokens.colors.brandWhite.s50)),
                       Padding(
                         padding: const EdgeInsets.all(24),
                         child: Center(
@@ -64,14 +60,10 @@ class SchedulingInfoView extends StatelessWidget {
                     ],
                   ),
                   const Spacer(),
-                  RoundedButton(
-                    flatColor: AppColors.waterGrey,
+                  ButtonWidget(
+                    text: l10n.defaultContinueInputTitle,
                     onPressed: viewModel.didTapNext,
-                    label: l10n.defaultContinueInputTitle,
-                    flatTextColor: AppColors.baseBlue03,
-                    textStyle:
-                        AppFonts.golosTextSemiBold(18, AppColors.baseBlue03),
-                    height: textScale > 1 ? textScale * 20 : null,
+                    variant: ButtonVariant.secondary,
                   ),
                   const SizedBox(height: 20),
                 ],

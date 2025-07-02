@@ -59,14 +59,16 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       child: FaceRecognitionScaffoldWidget(
         title: Text(
           'Vamos fazer o reconhecimento facial para confirmar sua identidade',
-          style: Tokens.typography.heading01Bold,
+          style: Tokens.typography.heading01Bold
+              .copyWith(color: Tokens.colors.neutralDark.s500),
         ),
         body: const Flex(
           direction: Axis.vertical,
           children: [
             FaceRecognitionInfo(),
             SizedBox(height: 24),
-            FaceRecognitionStepsWidget()
+            FaceRecognitionStepsWidget(),
+            SizedBox(height: 62)
           ],
         ),
         bottomNavigation: SafeArea(
@@ -102,7 +104,7 @@ class FaceRecognitionInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Tokens.colors.brand.s300,
+        color: Tokens.colors.darkBackground.s500,
         borderRadius: BorderRadius.circular(20),
       ),
       child: SizedBox(

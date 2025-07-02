@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../design-system/tokens.dart';
 import '../../../support/enums/address_mode.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
@@ -40,7 +41,9 @@ class AddressRadioButton extends StatelessWidget {
               value: radioValue,
               groupValue: radioGroup,
               onChanged: disabled ? null : onTap,
-              activeColor: disabled ? AppColors.lightGrey : AppColors.blue,
+              activeColor: disabled
+                  ? Tokens.colors.neutralDark.s100
+                  : Tokens.colors.brand.s700,
             ).visibility(!disabled),
           ],
         ),
@@ -52,7 +55,7 @@ class AddressRadioButton extends StatelessWidget {
     if (disabled) return AppColors.lightGrey.withOpacity(0.3);
     
     return radioValue == radioGroup
-        ? AppColors.blue.withOpacity(0.7)
-        : AppColors.lightGrey.withOpacity(0.3);
+        ? Tokens.colors.brand.s700
+        : Tokens.colors.neutralDark.s100;
   }
 }

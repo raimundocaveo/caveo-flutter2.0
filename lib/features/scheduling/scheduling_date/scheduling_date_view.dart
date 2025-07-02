@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/components/rounded_button.dart';
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
@@ -58,13 +58,9 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
             width: 52,
             margin: const EdgeInsets.only(top: 8, left: 24),
             padding: const EdgeInsets.all(12),
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.whiteGrey,
-            ),
-            child: const SvgViewer(
+            child: SvgViewer(
               assetPath: Constants.icArrowBack,
-              color: AppColors.darkGrey01,
+              color: Tokens.colors.darkBackground.s500,
             ),
           ),
         ),
@@ -90,14 +86,10 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
         child: ListenableBuilder(
           listenable: widget.viewModel,
           builder: (_, __) {
-            return RoundedButton(
-              label: widget.viewModel.buttonLabel,
-              loading: widget.viewModel.isLoading,
-              disabled: widget.viewModel.isDisabled,
-              onPressed: widget.viewModel.didTapNextStep,
-              textStyle: AppFonts.golosTextSemiBold(18, AppColors.white),
-              height: textScale > 1 ? textScale * 15 : null,
-            );
+            return ButtonWidget(
+                text: widget.viewModel.buttonLabel,
+                onPressed: widget.viewModel.didTapNextStep,
+                isDisabled: widget.viewModel.isDisabled);
           },
         ),
       ),
@@ -154,7 +146,8 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
             const SizedBox(height: 20),
             Text(
               l10n.schedulingDateSelectDateLabel,
-              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+              style: Tokens.typography.heading01Medium
+                  .copyWith(color: Tokens.colors.neutralDark.s700),
             ),
             const SizedBox(height: 24),
             OptionItem(
@@ -171,7 +164,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                 width: double.maxFinite,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
-                  color: ApplicationColors.lightBlue,
+                  color: Tokens.colors.lightBackground.s500,
                 ),
                 child: Row(
                   children: [
@@ -186,16 +179,18 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                               width: double.infinity,
                               child: Text(
                                 l10n.schedulingDateInformPeriodInputTitle,
-                                style: AppFonts.golosTextMedium(
-                                    14, AppColors.darkGrey),
+                                style: Tokens.typography.paragraph01Regular
+                                    .copyWith(
+                                        color: Tokens.colors.neutralDark.s500),
                                 softWrap: true,
                                 overflow: TextOverflow.visible,
                               ),
                             ),
                             icon: widget.viewModel.period.isNull()
-                                ? const Icon(
+                                ? Icon(
                                     Icons.arrow_forward_ios_rounded,
                                     size: 18,
+                                    color: Tokens.colors.neutralDark.s500,
                                   )
                                 : const Padding(
                                     padding: EdgeInsets.only(left: 4),
@@ -213,8 +208,10 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                                 alignment: Alignment.centerLeft,
                                 child: Text(
                                   value,
-                                  style: AppFonts.golosTextMedium(
-                                      14, AppColors.darkGrey),
+                                  style: Tokens.typography.paragraph01Regular
+                                      .copyWith(
+                                          color:
+                                              Tokens.colors.neutralDark.s500),
                                   softWrap: true,
                                 ),
                               );

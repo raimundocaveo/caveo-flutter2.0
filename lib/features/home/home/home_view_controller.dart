@@ -35,6 +35,7 @@ import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
 import '../../taxes/month_taxes/month_taxes_view_controller.dart';
 import '../../taxes/overdue_taxes/overdue_taxes_view_controller.dart';
+import 'domain/home_alerts.dart';
 import 'home_view.dart';
 
 abstract class HomeProtocol extends HomeViewModelProtocol {
@@ -54,7 +55,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(Myself? profile)? showDocumentCollector;
   void Function()? onDigitalCertificateExpiring;
   void Function()? onDigitalCertificateExpired;
-  void Function()? onOverdueTaxesExpired;
+
   void Function(String description)? showErrorMessage;
   void Function()? onOverdueTaxesExpiring;
   Future<void> Function(void Function()? onCompleted, void Function()? onFalse)?
@@ -68,6 +69,8 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapBankAccountOpening;
 
   void Function()? onTapNotifications;
+
+  void Function()? onHomeError;
 
   Future<void> loadContent();
   Future<void> loadInitialContent();
@@ -172,6 +175,13 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onTapCompanyRegister = () {
       Navigator.pushNamed(context, CompanyForm.route);
+    };
+
+    widget.viewModel.onHomeError = () {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.pushNamedAndRemoveUntil(
+            context, 'home/error', (route) => false);
+      });
     };
 
     widget.viewModel.onTapTransfers = () async {
@@ -321,37 +331,16 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onOverdueTaxesExpiring = () {
-      showDefaultPopUp(
-        iconPath: Constants.icCalendar3dYellow,
-        message: l10n.overdueTaxesExpiringMessage,
-        confirmButtonLabel: 'Ok!',
-        buttonFontSize: 16,
-        onTapConfirmButton: () {
-          Navigator.pushNamed(context, MonthTaxesViewController.route);
-        },
-      );
-    };
-
-    widget.viewModel.onOverdueTaxesExpired = () {
-      showDefaultBottomSheet(
-        title: 'Tributo vencido',
-        iconPath: Constants.icAttention3dYellow,
-        message:
-            'Opa, você tem tributo(s) vencido(s). Que tal recalcular e pagar agora mesmo?',
-        confirmButtonLabel: 'Ver tributos vencidos',
-        buttonFontSize: 16,
-        titleFontSize: 20,
-        onTapConfirmButton: () {
-          Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
-        },
-        actionSpacingBottom: 16,
-        confirmButtonColor: Tokens.colors.error.s500,
-        cancelButtonLabel: 'Fechar',
-        onTapCancelButton: () {
-          Navigator.of(context).pop();
-        },
-        height: 420,
-      );
+      // removendo por agora, pois vai ser alterado
+      // showDefaultPopUp(
+      //   iconPath: Constants.icCalendar3dYellow,
+      //   message: l10n.overdueTaxesExpiringMessage,
+      //   confirmButtonLabel: 'Ok!',
+      //   buttonFontSize: 16,
+      //   onTapConfirmButton: () {
+      //     Navigator.pushNamed(context, MonthTaxesViewController.route);
+      //   },
+      // );
     };
 
     widget.viewModel.onTapStatements = () {
