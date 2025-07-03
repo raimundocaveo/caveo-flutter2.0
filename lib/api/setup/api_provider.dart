@@ -26,12 +26,13 @@ class ApiProvider {
     TokenExpiredDioException(
       _dio,
       AuthStorageImpl(
-        StorageService(),
+        StorageService(SessionManager.instance.secureStorage),
         SessionManager.instance,
       ),
     );
 
-    // _dio.interceptors.add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
+    // _dio.interceptors
+    //     .add(TokenExpiredInterceptor(sessionManager: SessionManager.instance));
   }
 
   Future<void> request({

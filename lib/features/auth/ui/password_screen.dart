@@ -22,6 +22,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
   bool _isObscured = true;
   late LoginViewModel viewModel;
   final ValueNotifier<String?> loginError = ValueNotifier<String?>(null);
+  late VoidCallback _loginListener;
 
   @override
   void initState() {
@@ -29,28 +30,37 @@ class _PasswordScreenState extends State<PasswordScreen> {
     _focusNode.requestFocus();
     viewModel = Provider.of<LoginViewModel>(context, listen: false);
 
-    viewModel.logginCommand.addListener(() {
+    _loginListener = () {
+      debugPrint('PasswordScreen: logginCommand changed');
       _listenable();
-    });
+    };
+    viewModel.logginCommand.addListener(_loginListener);
   }
 
   @override
   void dispose() {
+    viewModel.logginCommand.removeListener(_loginListener);
     _focusNode.dispose();
     super.dispose();
-
-    viewModel.logginCommand.removeListener(_listenable);
   }
 
+  bool _hasRedirected = false;
+
   Future<void> _listenable() async {
+    if (_hasRedirected) return;
+
     if (viewModel.logginCommand.isFailure) {
       loginError.value = 'E-mail ou senha inválidos';
     }
 
     if (viewModel.logginCommand.isSuccess) {
+      _hasRedirected = true;
+      debugPrint('Login successful');
       final result =
           viewModel.logginCommand.value as SuccessCommand<LoggedUser>;
+
       await viewModel.redirectPageUseCase.execute(result.value);
+      viewModel.logginCommand.reset();
     }
   }
 

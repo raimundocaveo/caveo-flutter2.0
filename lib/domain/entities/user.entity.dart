@@ -56,6 +56,7 @@ base class LoggedUser extends User {
   Map<String, dynamic> toJson() {
     return {
       'token': token,
+      'refreshToken': refreshToken,
       'email': email,
       'name': name,
       'id': id,

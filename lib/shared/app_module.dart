@@ -43,7 +43,9 @@ class AppModule extends StatelessWidget {
         Provider<SessionManagerProtocol>(
             create: (_) => SessionManager.instance),
         Provider<ApiClient>(create: (_) => ApiClient()),
-        Provider<StorageService>(create: (_) => StorageService()),
+        Provider<StorageService>(
+            create: (_) =>
+                StorageService(SessionManager.instance.secureStorage)),
         Provider<AuthStorage>(
           create: (context) => AuthStorageImpl(context.read<StorageService>(),
               context.read<SessionManagerProtocol>()),

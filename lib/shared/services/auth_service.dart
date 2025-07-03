@@ -12,7 +12,12 @@ import '../repositories/apiclient.dart';
 import '../repositories/request.dart';
 import 'storage_service.dart';
 
-enum AuthenticationStatus { connected, never_connected, not_authorized, unknown }
+enum AuthenticationStatus {
+  connected,
+  never_connected,
+  not_authorized,
+  unknown
+}
 
 abstract class AuthServiceProtocol {
   Future<String> whatsAppNumber();
@@ -27,14 +32,15 @@ abstract class AuthServiceProtocol {
   Future<void> saveFirebasePushNotificationToken(String token);
   Future<String> photoUploud(String id, String imageBase64);
   Future<void> saveCredentials(String email, String password);
-  Future<String> updateAccount({required String phoneNumber, required String crm});
+  Future<String> updateAccount(
+      {required String phoneNumber, required String crm});
 }
 
 class AuthService extends AuthServiceProtocol {
   ApiClient? client;
   final ApiProvider _provider = ApiProvider();
   Myself? _myselfCache;
-  final storageService = StorageService();
+  final storageService = StorageService(SessionManager.instance.secureStorage);
 
   AuthService({this.client});
 
@@ -56,7 +62,8 @@ class AuthService extends AuthServiceProtocol {
   Future<String> whatsAppNumber() async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
-    final request = Request(resource: 'app-informacoes', headers: {'Authorization': accessToken});
+    final request = Request(
+        resource: 'app-informacoes', headers: {'Authorization': accessToken});
     final response = await client!.getSimple(request);
 
     return response.data['informacoes']['numero_whatsapp'];
@@ -65,7 +72,8 @@ class AuthService extends AuthServiceProtocol {
   @override
   Future<bool> verifyEmail(String email) async {
     try {
-      final request = Request(resource: 'auth/verify-email', body: {'email': email});
+      final request =
+          Request(resource: 'auth/verify-email', body: {'email': email});
       final Response response = await client!.post(request);
       return response.statusCode == 200;
     } catch (e) {
@@ -78,7 +86,8 @@ class AuthService extends AuthServiceProtocol {
     if (_myselfCache != null && !force) return _myselfCache!;
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
-    final request = Request(resource: 'auth/myself', headers: {'Authorization': accessToken});
+    final request = Request(
+        resource: 'auth/myself', headers: {'Authorization': accessToken});
     final response = await client!.getSimple(request);
 
     if (response.statusCode == 200) {
@@ -111,7 +120,8 @@ class AuthService extends AuthServiceProtocol {
   }
 
   @override
-  Future<String> updateAccount({required String phoneNumber, required String crm}) async {
+  Future<String> updateAccount(
+      {required String phoneNumber, required String crm}) async {
     final token = SessionManager.instance.user?.token;
     final accessToken = 'Bearer $token';
     final request = Request(
@@ -127,7 +137,8 @@ class AuthService extends AuthServiceProtocol {
   @override
   Future<bool> passwordReset(String email) async {
     try {
-      final request = Request(resource: 'auth/password-reset', body: {'email': email});
+      final request =
+          Request(resource: 'auth/password-reset', body: {'email': email});
       final Response response = await client!.post(request);
       return response.statusCode == 200;
     } catch (e) {
@@ -150,8 +161,10 @@ class AuthService extends AuthServiceProtocol {
 
   @override
   Future<void> saveCredentials(String email, String password) async {
-    await storageService.setSecureValue(key: Constants.emailKeyStorage, value: email);
-    await storageService.setSecureValue(key: Constants.passwordKeyStorage, value: password);
+    await storageService.setSecureValue(
+        key: Constants.emailKeyStorage, value: email);
+    await storageService.setSecureValue(
+        key: Constants.passwordKeyStorage, value: password);
   }
 
   @override
@@ -185,18 +198,16 @@ class AuthService extends AuthServiceProtocol {
       await Sentry.captureMessage(message);
     }
 
-    if(ipAddress.isEmpty) {
-      throw PlatformException(code: 'IP_ADDRESS_NOT_FOUND', message: 'IP address not found');
+    if (ipAddress.isEmpty) {
+      throw PlatformException(
+          code: 'IP_ADDRESS_NOT_FOUND', message: 'IP address not found');
     }
 
     final endpoint = Endpoint(
-      path: '${ApiHost.bankingAccountsBaseURL}/accounts/signed-contract',
-      method: Method.post,
-      external: true,
-      data: {
-        'ip_address': ipAddress
-      }
-    );
+        path: '${ApiHost.bankingAccountsBaseURL}/accounts/signed-contract',
+        method: Method.post,
+        external: true,
+        data: {'ip_address': ipAddress});
 
     return await _provider.requestAsync(endpoint: endpoint);
   }
@@ -204,7 +215,8 @@ class AuthService extends AuthServiceProtocol {
   @override
   Future<void> saveFirebasePushNotificationToken(String token) async {
     final endpoint = Endpoint(
-      path: '${ApiHost.communicationServiceBaseUrl}/push-notification/subscribe',
+      path:
+          '${ApiHost.communicationServiceBaseUrl}/push-notification/subscribe',
       method: Method.post,
       external: true,
       data: {'token': token},

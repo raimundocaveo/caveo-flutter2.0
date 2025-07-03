@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../../models/user_session.dart';
@@ -51,21 +52,23 @@ class AuthStorageImpl implements AuthStorage {
   AsyncResult<LoggedUser> saveUser(LoggedUser user) async {
     try {
       final userMap = user.toJson();
+
       for (final entry in userMap.entries) {
+        debugPrint('Saving entry: $entry');
         await _storageService.setSecureValue(
             key: entry.key, value: entry.value.toString());
       }
 
-      await _sessionManager.saveSession(UserSession.fromMap({
-        'crm': userMap['crm'],
-        'name': userMap['name'],
-        'avatar': userMap['avatar'],
-        'email': userMap['email'],
-        'token': userMap['token'],
-        'refreshToken': userMap['refreshToken'],
-        'id': userMap['id'].toString(),
-        'resetPassword': userMap['resetPassword']
-      }));
+      // await _sessionManager.saveSession(UserSession.fromMap({
+      //   'crm': userMap['crm'],
+      //   'name': userMap['name'],
+      //   'avatar': userMap['avatar'],
+      //   'email': userMap['email'],
+      //   'token': userMap['token'],
+      //   'refreshToken': userMap['refreshToken'],
+      //   'id': userMap['id'].toString(),
+      //   'resetPassword': userMap['resetPassword']
+      // }));
 
       return Success(user);
     } on Exception {
@@ -77,6 +80,7 @@ class AuthStorageImpl implements AuthStorage {
   AsyncResult<Unit> deleteUser() async {
     try {
       await _storageService.deleteSecureValue(key: 'token');
+      await _storageService.deleteSecureValue(key: 'refreshToken');
       await _storageService.deleteSecureValue(key: 'id');
       await _storageService.deleteSecureValue(key: 'name');
       await _storageService.deleteSecureValue(key: 'email');
@@ -96,6 +100,7 @@ class AuthStorageImpl implements AuthStorage {
   }) async {
     try {
       await _storageService.setSecureValue(key: 'token', value: token);
+      debugPrint('savedrefreshToken: $refreshToken');
       await _storageService.setSecureValue(
         key: 'refreshToken',
         value: refreshToken,
@@ -112,10 +117,6 @@ class AuthStorageImpl implements AuthStorage {
       final accessToken = await _storageService.getSecureValue(key: 'token');
       final refreshToken =
           await _storageService.getSecureValue(key: 'refreshToken');
-
-      if (accessToken == null || refreshToken == null) {
-        return Failure(Exception('Tokens not found'));
-      }
 
       return Success(
         TokenPair(

@@ -12,6 +12,7 @@ abstract class SessionManagerProtocol {
   Future<void> removeSession();
   Future<void> deleteSessionWithoutRedirect();
   Future<void> saveSession(UserSession user);
+  FlutterSecureStorage get secureStorage;
 }
 
 class SessionManager extends SessionManagerProtocol {
@@ -24,6 +25,9 @@ class SessionManager extends SessionManagerProtocol {
   );
 
   SessionManager._();
+
+  @override
+  FlutterSecureStorage get secureStorage => _secureStorage;
 
   @override
   UserSession? get user => _user;

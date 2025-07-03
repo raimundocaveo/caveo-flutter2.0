@@ -100,7 +100,7 @@ class CognitoResponse {
 
 final class AuthProviderCognito implements AuthProvider {
   final Dio dio;
-  final String _url = 'https://cognito-idp.us-east-1.amazonaws.com/';
+  final String _url = 'https://cognito-idp.us-east-1.amazonaws.com';
   final String _clientId = '1nqkehivamfntd42se16qnhl3n';
 
   AuthProviderCognito({
@@ -153,12 +153,17 @@ final class AuthProviderCognito implements AuthProvider {
   AsyncResult<AuthProviderResponse> refreshToken({
     required String refreshToken,
   }) async {
+    final data = {
+      'AuthFlow': 'REFRESH_TOKEN_AUTH',
+      'ClientId': _clientId,
+      'AuthParameters': {
+        'REFRESH_TOKEN': refreshToken,
+      },
+    };
     try {
       final response = await dio.post(
-        '$_url/oauth2/token',
-        data: json.encode({
-          'refreshToken': refreshToken,
-        }),
+        _url,
+        data: json.encode(data),
         options: Options(
           headers: _CognitoHeaders.headersInitiateAuth,
         ),

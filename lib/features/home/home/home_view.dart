@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/utils/session_manager.dart';
 import '../../billing_chart/bar_chart/bar_chart_view.dart';
 import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import 'domain/home_alerts.dart';
@@ -101,6 +104,35 @@ class HomeView extends StatelessWidget {
                     SingleChildScrollView(
                       child: Column(
                         children: [
+                          ButtonWidget(
+                            text: 'Deletar token',
+                            onPressed: () async {
+                              final beforeToken = await SessionManager
+                                  .instance.secureStorage
+                                  .read(key: 'token');
+                              debugPrint(
+                                  'Token antes de deletar: $beforeToken');
+
+                              final beforeRefreshToken = await SessionManager
+                                  .instance.secureStorage
+                                  .read(key: 'refreshToken');
+                              debugPrint(
+                                  'refresh token antes de deletar: $beforeRefreshToken');
+
+                              await SessionManager.instance.secureStorage
+                                  .delete(key: 'token');
+                              final token = await SessionManager
+                                  .instance.secureStorage
+                                  .read(key: 'token');
+                              debugPrint('Token deletado: $token');
+
+                              final refreshToken = await SessionManager
+                                  .instance.secureStorage
+                                  .read(key: 'refreshToken');
+                              debugPrint(
+                                  'refresh token deletado: $refreshToken');
+                            },
+                          ),
                           HomeHeaderWidget(viewModel: viewModel),
                           HomeMainContent(vm: viewModel),
                         ],

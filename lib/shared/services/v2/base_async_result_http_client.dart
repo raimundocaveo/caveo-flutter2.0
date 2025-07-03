@@ -12,12 +12,14 @@ class TokenExpiredDioException {
   final Dio _dio;
   final AuthStorage authStorage;
 
+  bool _isLoggingOut = false;
+
   TokenExpiredDioException(this._dio, this.authStorage) {
     _dio.interceptors.add(
       InterceptorsWrapper(
-        onError: (error, handler) {
+        onError: (error, handler) async {
           if (error.response?.statusCode == 401) {
-            handleUnauthorizedError();
+            await handleUnauthorizedError();
           }
           return handler.next(error);
         },
@@ -25,20 +27,42 @@ class TokenExpiredDioException {
     );
   }
 
+  AsyncResult<Unit> _handleUnauthorizedError() async {
+    try {
+      if (_isLoggingOut) {
+        return const Success(unit);
+      }
+
+      _isLoggingOut = true;
+
+      await MobileRouter.asyncRedirectToAuthentication();
+      return const Success(unit);
+    } on Exception {
+      _isLoggingOut = false;
+      return Failure(
+        AsyncResultException(
+          'Por favor, tente novamente.',
+        ),
+      );
+    }
+  }
+
   AsyncResult<Unit> handleUnauthorizedError() async {
     try {
       final storageResult = await authStorage.getTokens();
 
       if (storageResult.isError()) {
-        MobileRouter.redirectToAuthentication();
-        return const Success(unit);
+        return await _handleUnauthorizedError();
       }
 
       final refreshToken = storageResult.getOrNull()?.refreshToken;
 
+      debugPrint(
+        'TokenExpiredDioException: refreshToken: $refreshToken',
+      );
+
       if (refreshToken == null) {
-        MobileRouter.redirectToAuthentication();
-        return const Success(unit);
+        return await _handleUnauthorizedError();
       }
 
       final requestResult = await AuthProviderCognito(dio: Dio())
@@ -46,9 +70,12 @@ class TokenExpiredDioException {
 
       final refreshData = requestResult.getOrNull();
 
+      debugPrint(
+        'TokenExpiredDioException: refreshData: $refreshData',
+      );
+
       if (requestResult.isError() || refreshData == null) {
-        MobileRouter.redirectToAuthentication();
-        return const Success(unit);
+        return await _handleUnauthorizedError();
       }
 
       final saveStorageResult = await authStorage.saveToken(
@@ -57,14 +84,12 @@ class TokenExpiredDioException {
       );
 
       if (saveStorageResult.isError()) {
-        MobileRouter.redirectToAuthentication();
-        return const Success(unit);
+        return await _handleUnauthorizedError();
       }
 
       return const Success(unit);
     } on Exception {
-      MobileRouter.redirectToAuthentication();
-      return const Success(unit);
+      return await _handleUnauthorizedError();
     }
   }
 }
@@ -92,6 +117,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           final response = await authStorage.getTokens();
+
           if (response.isError()) {
             return handler.next(options);
           }
