@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../../design-system/tokens.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
+import '../../../domain/models/digital_certificate_personal_model.dart';
 import '../../../view_models/digital_certificate_personal_viewmodel.dart';
+import '../digital_certificate_in_person_form/digital_certificate_in_person_form_widget.dart';
+import '../digital_certificate_online_schedule_form/digital_certificate_online_schedule_form.dart';
 import '../digital_certificate_scheduler_type_select/digital_certificate_scheduler_type_select_widget.dart';
 
 class DigitalCertificatePersonalContent extends StatelessWidget {
@@ -19,15 +22,15 @@ class DigitalCertificatePersonalContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheduleType = viewModel.digitalCertificatePersonalModel.scheduleType;
+
     return ValueListenableBuilder(
       valueListenable: viewModel.loadCommand,
-      builder: (context, _, __) {
+      builder: (_, __, ___) {
         if (viewModel.loadCommand.isRunning) {
           return SizedBox(
             height: mediaQuery.size.height * 0.5,
-            child: const Center(
-              child: LoadingPlaceholder(),
-            ),
+            child: const Center(child: LoadingPlaceholder()),
           );
         }
 
@@ -44,16 +47,27 @@ class DigitalCertificatePersonalContent extends StatelessWidget {
                 color: Tokens.colors.neutralDark.s700,
               ),
             ),
-
             SizedBox(height: Tokens.spacing.s12),
-
             DigitalCertificateSchedulerTypeSelectWidget(
-              selectedType: viewModel.digitalCertificatePersonalModel.scheduleType,
+              selectedType: scheduleType,
               onPressed: onOptionsPressed,
             ),
+            SizedBox(height: Tokens.spacing.s20),
+            _buildScheduleForm(scheduleType),
           ],
         );
       },
     );
+  }
+
+  Widget _buildScheduleForm(DigitalCertificateScheduleType scheduleType) {
+    switch (scheduleType) {
+      case DigitalCertificateScheduleType.inPerson:
+        return DigitalCertificateInPersonFormWidget(viewModel: viewModel);
+      case DigitalCertificateScheduleType.onlineSchedule:
+        return DigitalCertificateOnlineScheduleFormWidget(viewModel: viewModel);
+      default:
+        return const SizedBox.shrink();
+    }
   }
 }

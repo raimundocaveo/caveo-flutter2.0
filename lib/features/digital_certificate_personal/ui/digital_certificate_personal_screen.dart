@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../design-system/elements/bottomsheets/fail_to_load_bottomsheet.dart';
 import '../../../design-system/tokens.dart';
-import '../../../support/extensions/widget_extension.dart';
 import '../view_models/digital_certificate_personal_viewmodel.dart';
 import 'digital_certificate_personal_options_screen.dart';
 import 'widgets/digital_certificate_personal/digital_certificate_personal_bottom_bar/digital_certificate_personal_bottom_bar.dart';

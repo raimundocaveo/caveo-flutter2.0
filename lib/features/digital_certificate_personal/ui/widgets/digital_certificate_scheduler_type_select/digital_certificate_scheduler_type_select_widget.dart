@@ -20,6 +20,8 @@ class DigitalCertificateSchedulerTypeSelectWidget extends StatelessWidget {
       borderRadius: BorderRadius.circular(Tokens.borderRadius.r16),
       child: InkWell(
         borderRadius: BorderRadius.circular(Tokens.borderRadius.r16),
+        splashColor: Tokens.colors.brand.s100,
+        highlightColor: Colors.transparent,
         onTap: onPressed,
         child: Padding(
           padding: EdgeInsets.all(Tokens.spacing.s16),
