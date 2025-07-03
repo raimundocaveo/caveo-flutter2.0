@@ -22,5 +22,6 @@ Map<String, dynamic> _$$DigitalCertificatePersonalModelImplToJson(
 
 const _$DigitalCertificateScheduleTypeEnumMap = {
   DigitalCertificateScheduleType.inPerson: 'IN_PERSON',
+  DigitalCertificateScheduleType.onlineSchedule: 'ONLINE_SCHEDULE',
   DigitalCertificateScheduleType.onlineQueue: 'ONLINE_QUEUE',
 };

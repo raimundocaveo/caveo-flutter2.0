@@ -3,12 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../../../design-system/elements/bottomsheets/fail_to_load_bottomsheet.dart';
 import '../../../design-system/tokens.dart';
-import '../../../design-system/ui/button.dart';
-import '../../../support/placeholders/loading_placeholder.dart';
-import '../domain/models/digital_certificate_personal_model.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../view_models/digital_certificate_personal_viewmodel.dart';
 import 'digital_certificate_personal_options_screen.dart';
 import 'widgets/digital_certificate_personal/digital_certificate_personal_bottom_bar.dart';
+import 'widgets/digital_certificate_personal/digital_certificate_personal_content.dart';
 import 'widgets/digital_certificate_personal/digital_certificate_personal_top_bar.dart';
 
 class DigitalCertificatePersonalScreen extends StatefulWidget {
@@ -19,7 +18,8 @@ class DigitalCertificatePersonalScreen extends StatefulWidget {
 }
 
 class _DigitalCertificatePersonalScreenState extends State<DigitalCertificatePersonalScreen> {
-  late DigitalCertificatePersonalViewModel _viewModel;
+  late final DigitalCertificatePersonalViewModel _viewModel;
+  bool _listenerAttached = false;
 
   @override
   void initState() {
@@ -27,14 +27,19 @@ class _DigitalCertificatePersonalScreenState extends State<DigitalCertificatePer
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _viewModel = context.read<DigitalCertificatePersonalViewModel>();
-      _viewModel.loadCommand.addListener(_listenableLoad);
+      if (!_listenerAttached) {
+        _viewModel.loadCommand.addListener(_listenableLoad);
+        _listenerAttached = true;
+      }
       _viewModel.loadCommand.execute();
     });
   }
 
   @override
   void dispose() {
-    _viewModel.loadCommand.removeListener(_listenableLoad);
+    if (_listenerAttached) {
+      _viewModel.loadCommand.removeListener(_listenableLoad);
+    }
     super.dispose();
   }
 
@@ -45,18 +50,24 @@ class _DigitalCertificatePersonalScreenState extends State<DigitalCertificatePer
         isScrollControlled: true,
         isDismissible: false,
         elevation: 0,
-        builder: (_) {
-          return FailToLoadBottomsheetWidget(
-            onTapTryAgain: _viewModel.loadCommand.execute,
-          );
-        },
+        builder: (_) => FailToLoadBottomsheetWidget(
+          onTapTryAgain: _viewModel.loadCommand.execute,
+        ),
       );
     }
+  }
+
+  Future<void> _handlePushOptionsScreen() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const DigitalCertificatePersonalOptionsScreen()),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<DigitalCertificatePersonalViewModel>();
+    final mediaQuery = MediaQuery.of(context);
 
     return Scaffold(
       backgroundColor: Tokens.colors.lightBackground.s500,
@@ -74,56 +85,13 @@ class _DigitalCertificatePersonalScreenState extends State<DigitalCertificatePer
             const DigitalCertificatePersonalTopBar(),
             Expanded(
               child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: Tokens.spacing.s20,
-                  vertical: Tokens.spacing.s32,
-                ),
-                decoration: BoxDecoration(
-                  color: Tokens.colors.neutralLight.s500,
-                ),
+                color: Tokens.colors.lightBackground.s100,
                 child: RefreshIndicator(
                   onRefresh: viewModel.loadCommand.execute,
-                  child: ListView(
-                    children: [
-                      ValueListenableBuilder(
-                        valueListenable: viewModel.loadCommand,
-                        builder: (context, _, __) {
-                          final mediaQuery = MediaQuery.of(context);
-
-                          if (viewModel.loadCommand.isRunning) {
-                            return SizedBox(
-                              height: mediaQuery.size.height * 0.5,
-                              child: const Center(
-                                child: LoadingPlaceholder(),
-                              ),
-                            );
-                          }
-
-                          return Column(
-                            children: [
-                              Text(
-                                'A ${viewModel.digitalCertificatePersonalModel.scheduleType.translated}',
-                                style: Tokens.typography.paragraph01Regular.copyWith(
-                                  color: Tokens.colors.neutralDark.s500,
-                                ),
-                              ),
-                              SizedBox(height: Tokens.spacing.s12),
-                              ButtonWidget(
-                                text: 'Entrar na fila',
-                                onPressed: () async {
-                                  await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => const DigitalCertificatePersonalOptionsScreen(),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          );
-                        },
-                      )
-                    ],
+                  child: DigitalCertificatePersonalContent(
+                    viewModel: viewModel,
+                    mediaQuery: mediaQuery,
+                    onOptionsPressed: _handlePushOptionsScreen,
                   ),
                 ),
               ),
@@ -133,7 +101,8 @@ class _DigitalCertificatePersonalScreenState extends State<DigitalCertificatePer
       ),
       bottomNavigationBar: DigitalCertificatePersonalBottomBar(
         viewModel: viewModel,
-      ),
+      ).visibility(viewModel.isExpressTypeAvailable),
     );
   }
 }
+

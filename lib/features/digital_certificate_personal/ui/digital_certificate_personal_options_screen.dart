@@ -64,14 +64,13 @@ class _DigitalCertificatePersonalOptionsScreenState extends State<DigitalCertifi
   final options = [
     ScheduleOption(
       type: DigitalCertificateScheduleType.onlineQueue,
-      title: 'Fila de atendimento',
-      description: 'O agendamento acontece agora por videoconferência por dentro do aplicativo Caveo.',
       isRecommended: true,
     ),
     ScheduleOption(
+      type: DigitalCertificateScheduleType.onlineSchedule,
+    ),
+    ScheduleOption(
       type: DigitalCertificateScheduleType.inPerson,
-      title: 'Presencial',
-      description: 'O agendamento ocorrerá na data agendada no local selecionado.',
     ),
   ];
 

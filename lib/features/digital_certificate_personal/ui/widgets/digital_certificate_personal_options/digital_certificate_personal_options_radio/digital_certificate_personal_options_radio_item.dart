@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../../design-system/tokens.dart';
+import '../../../../domain/models/digital_certificate_personal_model.dart';
 import 'digital_certificate_personal_options.dart';
 
 class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
@@ -74,7 +75,7 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  option.title,
+                                  option.type.translated,
                                   style: Tokens.typography.paragraph01Medium.copyWith(
                                     color: titleColor,
                                   ),
@@ -104,7 +105,7 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
                             ),
                             SizedBox(height: Tokens.spacing.s12),
                             Text(
-                              option.description,
+                              option.type.description,
                               style: Tokens.typography.paragraph02Regular.copyWith(
                                 color: Tokens.colors.neutralDark.s500,
                               ),

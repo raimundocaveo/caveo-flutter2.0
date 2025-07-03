@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
@@ -10,6 +12,8 @@ class DigitalCertificatePersonalViewModel extends ChangeNotifier {
 
   DigitalCertificateScheduleType get scheduleType => digitalCertificatePersonalModel.scheduleType;
 
+  bool isExpressTypeAvailable = false;
+
   late final Command0 loadCommand = Command0(_handleLoad);
 
   DigitalCertificatePersonalViewModel({
@@ -18,6 +22,8 @@ class DigitalCertificatePersonalViewModel extends ChangeNotifier {
 
   AsyncResult<Unit> _handleLoad() async {
     try {
+      await _handleGetExpressRouteAvailability();
+
       return const Success(unit);
     } on DioException catch (e) {
       return Failure(e);
@@ -26,8 +32,18 @@ class DigitalCertificatePersonalViewModel extends ChangeNotifier {
     }
   }
 
-  void refresh() {
-    notifyListeners();
+  AsyncResult<Unit> _handleGetExpressRouteAvailability() async {
+    try {
+      final isExpressTypeAvailable = Random().nextBool();
+      this.isExpressTypeAvailable = isExpressTypeAvailable;
+
+      notifyListeners();
+      return const Success(unit);
+    } on DioException catch (e) {
+      return Failure(e);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
   }
 
   void updateScheduleType(DigitalCertificateScheduleType scheduleType) {

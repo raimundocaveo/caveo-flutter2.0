@@ -8,6 +8,9 @@ enum DigitalCertificateScheduleType {
   @JsonValue('IN_PERSON')
   inPerson,
 
+  @JsonValue('ONLINE_SCHEDULE')
+  onlineSchedule,
+
   @JsonValue('ONLINE_QUEUE')
   onlineQueue,
 }
@@ -16,9 +19,22 @@ extension DigitalCertificateScheduleTypeX on DigitalCertificateScheduleType {
   String get translated {
     switch (this) {
       case DigitalCertificateScheduleType.inPerson:
-        return 'Presencial';
+        return 'Agendamento Presencial';
+      case DigitalCertificateScheduleType.onlineSchedule:
+        return 'Agendamento Online';
       case DigitalCertificateScheduleType.onlineQueue:
         return 'Fila de atendimento';
+    }
+  }
+
+  String get description {
+    switch (this) {
+      case DigitalCertificateScheduleType.inPerson:
+        return 'O agendamento ocorrerá no local selecionado e na data agendada.';
+      case DigitalCertificateScheduleType.onlineSchedule:
+        return 'O agendamento ocorrerá por videoconferência dentro do aplicativo.';
+      case DigitalCertificateScheduleType.onlineQueue:
+        return 'Seu atendimento será realizado agora por videoconferência.';
     }
   }
 }
