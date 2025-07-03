@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../design-system/tokens.dart';
-import '../../../../../design-system/ui/button.dart';
-import '../../../view_models/digital_certificate_personal_viewmodel.dart';
+import '../../../../../../design-system/tokens.dart';
+import '../../../../domain/models/digital_certificate_personal_model.dart';
+import '../../../../view_models/digital_certificate_personal_viewmodel.dart';
+import 'in_person_widget.dart';
+import 'online_queue_widget.dart';
+import 'online_schedule_widget.dart';
 
 class DigitalCertificatePersonalBottomBar extends StatelessWidget {
   const DigitalCertificatePersonalBottomBar({
@@ -42,14 +45,23 @@ class DigitalCertificatePersonalBottomBar extends StatelessWidget {
             viewModel.loadCommand,
           ]),
           builder: (context, child) {
-            return ButtonWidget(
-              text: 'Entrar na fila',
-              isDisabled: viewModel.loadCommand.isRunning,
-              onPressed: () => (),
-            );
+            return _renderActionWidget(viewModel.digitalCertificatePersonalModel.scheduleType);
           },
         ),
       ),
     );
+  }
+
+  Widget _renderActionWidget(DigitalCertificateScheduleType scheduleType) {
+    switch (scheduleType) {
+      case DigitalCertificateScheduleType.onlineSchedule:
+        return OnlineScheduleWidget(viewModel: viewModel);
+      case DigitalCertificateScheduleType.onlineQueue:
+        return OnlineQueueWidget(viewModel: viewModel);
+      case DigitalCertificateScheduleType.inPerson:
+        return InPersonWidget(viewModel: viewModel);
+      default:
+        return const SizedBox.shrink();
+    }
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 
-enum ButtonVariant { primary, success, secondary, error }
+enum ButtonVariant { primary, success, secondary, error, ghost }
 
 class ButtonStyle {
   final Color backgroundColor;
@@ -111,7 +111,14 @@ class ButtonWidget extends StatelessWidget {
                   color: Tokens.colors.error.s500,
                 ),
               );
-    }
+
+      case ButtonVariant.ghost:
+        return ButtonStyle(
+          backgroundColor: Colors.transparent,
+          textColor: Tokens.colors.neutralDark.s700,
+          borderSide: BorderSide.none,
+        );
+      }
   }
 
   @override
