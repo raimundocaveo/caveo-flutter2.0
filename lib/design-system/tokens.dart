@@ -250,6 +250,13 @@ class BaseTypography {
     letterSpacing: 0,
   );
 
+  final display01SemiBold = const TextStyle(
+    fontFamily: 'BasierSquare',
+    fontWeight: FontWeight.w600,
+    fontSize: 24,
+    letterSpacing: 0,
+  );
+
   final display01Bold = const TextStyle(
     fontFamily: 'BasierSquare',
     fontWeight: FontWeight.w500,

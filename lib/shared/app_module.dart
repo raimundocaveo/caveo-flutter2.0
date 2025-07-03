@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../features/v2/onboarding/providers/onboarding_providers.dart';
-import '../features/v2/onboarding/view_models/help_button_viewmodel.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
+import '../features/digital_certificate_personal/providers/digital_certificate_personal_providers.dart';
+import '../features/v2/onboarding/providers/onboarding_providers.dart';
 import '../support/utils/push_notification.dart';
 import 'caveo_app.dart';
 import 'providers/home_app_provider.dart';
@@ -69,6 +69,7 @@ class AppModule extends StatelessWidget {
         Provider<ContactButtonViewModel>(
             create: (context) => ContactButtonViewModel()),
         ...OnboardingProviders().execute(),
+        ...DigitalCertificatePersonalProviders().execute(),
       ],
       child: const CaveoApp(),
     );

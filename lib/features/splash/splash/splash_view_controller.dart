@@ -46,34 +46,41 @@ class _SplashViewControllerState extends State<SplashViewController> {
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
+      await Navigator.pushReplacementNamed(context, '/digital_certificate_personal');
     };
 
     widget.viewModel.onHasSession = () async {
-      final bankAccountStatus =
-          await GetBankAccountStatusUseCase(routes: BankingRoutes())
-              .getBankAccountStatus();
-
-      final remoteConfig = RemoteConfigProvider.instance;
-
-      final isFeatureEnabled = remoteConfig
-          .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
-
-      if (!mounted) return;
-
-      final isPendingVerification =
-          bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
-              bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
-
-      if (!isPendingVerification || !isFeatureEnabled) {
-        await Navigator.pushReplacementNamed(context, HomeFactory.route);
-        return;
-      }
-
-      if (!mounted) return;
-
-      await Navigator.pushReplacementNamed(
-          context, BankingFactory.onboardingBankingRoute);
+      await Navigator.pushReplacementNamed(context, '/digital_certificate_personal');
+      return;
     };
+
+    // widget.viewModel.onHasSession = () async {
+    //   final bankAccountStatus =
+    //       await GetBankAccountStatusUseCase(routes: BankingRoutes())
+    //           .getBankAccountStatus();
+
+    //   final remoteConfig = RemoteConfigProvider.instance;
+
+    //   final isFeatureEnabled = remoteConfig
+    //       .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+
+    //   if (!mounted) return;
+
+    //   final isPendingVerification =
+    //       bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
+    //           bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+
+    //   if (!isPendingVerification || !isFeatureEnabled) {
+    //     await Navigator.pushReplacementNamed(
+    //         context, '/digital_certificate_personal');
+    //     return;
+    //   }
+
+    //   if (!mounted) return;
+
+    //   await Navigator.pushReplacementNamed(
+    //       context, BankingFactory.onboardingBankingRoute);
+    // };
 
     widget.viewModel.onHasNotSession = () async {
       if (!mounted) {

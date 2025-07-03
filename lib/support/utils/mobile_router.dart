@@ -7,6 +7,7 @@ import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/connection/di/connection_factory.dart';
+import '../../features/digital_certificate_personal/ui/digital_certificate_personal_screen.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home/widgets/home_loading_error_screen.dart';
@@ -46,8 +47,8 @@ import '../../features/v2/onboarding/natural_person/face_recognition/face_recogn
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_error_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_success_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_document_validating_screen.dart';
-import '../../features/v2/onboarding/natural_person/personal_resume/ui/personal_resume_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/personal_identification_screen.dart';
+import '../../features/v2/onboarding/natural_person/personal_resume/ui/personal_resume_screen.dart';
 import '../../features/v2/onboarding/ui/onboarding_screen.dart';
 import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
@@ -456,6 +457,8 @@ class MobileRouter {
         const SelectOpeningCityScreen(),
     '/onboarding/legal_person/legal_resume/edit_enterprise_address/verification':
         (_) => const SelectPhysicalAddressScreenVerification(),
+    '/digital_certificate_personal': (_) =>
+        const DigitalCertificatePersonalScreen(),
   };
 
   static void redirectToAuthentication() {
