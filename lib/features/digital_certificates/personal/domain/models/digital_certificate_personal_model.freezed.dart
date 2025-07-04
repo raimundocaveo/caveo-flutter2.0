@@ -14,166 +14,6 @@ T _$identity<T>(T value) => value;
 final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
-Place _$PlaceFromJson(Map<String, dynamic> json) {
-  return _Place.fromJson(json);
-}
-
-/// @nodoc
-mixin _$Place {
-  int get id => throw _privateConstructorUsedError;
-  set id(int value) => throw _privateConstructorUsedError;
-  String get address => throw _privateConstructorUsedError;
-  set address(String value) => throw _privateConstructorUsedError;
-  String get distance => throw _privateConstructorUsedError;
-  set distance(String value) => throw _privateConstructorUsedError;
-
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $PlaceCopyWith<Place> get copyWith => throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $PlaceCopyWith<$Res> {
-  factory $PlaceCopyWith(Place value, $Res Function(Place) then) =
-      _$PlaceCopyWithImpl<$Res, Place>;
-  @useResult
-  $Res call({int id, String address, String distance});
-}
-
-/// @nodoc
-class _$PlaceCopyWithImpl<$Res, $Val extends Place>
-    implements $PlaceCopyWith<$Res> {
-  _$PlaceCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? address = null,
-    Object? distance = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      address: null == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String,
-      distance: null == distance
-          ? _value.distance
-          : distance // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
-  }
-}
-
-/// @nodoc
-abstract class _$$PlaceImplCopyWith<$Res> implements $PlaceCopyWith<$Res> {
-  factory _$$PlaceImplCopyWith(
-          _$PlaceImpl value, $Res Function(_$PlaceImpl) then) =
-      __$$PlaceImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({int id, String address, String distance});
-}
-
-/// @nodoc
-class __$$PlaceImplCopyWithImpl<$Res>
-    extends _$PlaceCopyWithImpl<$Res, _$PlaceImpl>
-    implements _$$PlaceImplCopyWith<$Res> {
-  __$$PlaceImplCopyWithImpl(
-      _$PlaceImpl _value, $Res Function(_$PlaceImpl) _then)
-      : super(_value, _then);
-
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? address = null,
-    Object? distance = null,
-  }) {
-    return _then(_$PlaceImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      address: null == address
-          ? _value.address
-          : address // ignore: cast_nullable_to_non_nullable
-              as String,
-      distance: null == distance
-          ? _value.distance
-          : distance // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$PlaceImpl implements _Place {
-  _$PlaceImpl(
-      {required this.id, required this.address, required this.distance});
-
-  factory _$PlaceImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PlaceImplFromJson(json);
-
-  @override
-  int id;
-  @override
-  String address;
-  @override
-  String distance;
-
-  @override
-  String toString() {
-    return 'Place(id: $id, address: $address, distance: $distance)';
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PlaceImplCopyWith<_$PlaceImpl> get copyWith =>
-      __$$PlaceImplCopyWithImpl<_$PlaceImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PlaceImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _Place implements Place {
-  factory _Place(
-      {required int id,
-      required String address,
-      required String distance}) = _$PlaceImpl;
-
-  factory _Place.fromJson(Map<String, dynamic> json) = _$PlaceImpl.fromJson;
-
-  @override
-  int get id;
-  set id(int value);
-  @override
-  String get address;
-  set address(String value);
-  @override
-  String get distance;
-  set distance(String value);
-  @override
-  @JsonKey(ignore: true)
-  _$$PlaceImplCopyWith<_$PlaceImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
 DigitalCertificatePersonalModel _$DigitalCertificatePersonalModelFromJson(
     Map<String, dynamic> json) {
   return _DigitalCertificatePersonalModel.fromJson(json);
@@ -189,8 +29,9 @@ mixin _$DigitalCertificatePersonalModel {
   set date(DateTime? value) => throw _privateConstructorUsedError;
   DateTime? get time => throw _privateConstructorUsedError;
   set time(DateTime? value) => throw _privateConstructorUsedError;
-  Place? get place => throw _privateConstructorUsedError;
-  set place(Place? value) => throw _privateConstructorUsedError;
+  DigitalCertificatePlace? get place => throw _privateConstructorUsedError;
+  set place(DigitalCertificatePlace? value) =>
+      throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -210,9 +51,9 @@ abstract class $DigitalCertificatePersonalModelCopyWith<$Res> {
       {DigitalCertificateScheduleType scheduleType,
       DateTime? date,
       DateTime? time,
-      Place? place});
+      DigitalCertificatePlace? place});
 
-  $PlaceCopyWith<$Res>? get place;
+  $DigitalCertificatePlaceCopyWith<$Res>? get place;
 }
 
 /// @nodoc
@@ -250,18 +91,18 @@ class _$DigitalCertificatePersonalModelCopyWithImpl<$Res,
       place: freezed == place
           ? _value.place
           : place // ignore: cast_nullable_to_non_nullable
-              as Place?,
+              as DigitalCertificatePlace?,
     ) as $Val);
   }
 
   @override
   @pragma('vm:prefer-inline')
-  $PlaceCopyWith<$Res>? get place {
+  $DigitalCertificatePlaceCopyWith<$Res>? get place {
     if (_value.place == null) {
       return null;
     }
 
-    return $PlaceCopyWith<$Res>(_value.place!, (value) {
+    return $DigitalCertificatePlaceCopyWith<$Res>(_value.place!, (value) {
       return _then(_value.copyWith(place: value) as $Val);
     });
   }
@@ -280,10 +121,10 @@ abstract class _$$DigitalCertificatePersonalModelImplCopyWith<$Res>
       {DigitalCertificateScheduleType scheduleType,
       DateTime? date,
       DateTime? time,
-      Place? place});
+      DigitalCertificatePlace? place});
 
   @override
-  $PlaceCopyWith<$Res>? get place;
+  $DigitalCertificatePlaceCopyWith<$Res>? get place;
 }
 
 /// @nodoc
@@ -320,7 +161,7 @@ class __$$DigitalCertificatePersonalModelImplCopyWithImpl<$Res>
       place: freezed == place
           ? _value.place
           : place // ignore: cast_nullable_to_non_nullable
-              as Place?,
+              as DigitalCertificatePlace?,
     ));
   }
 }
@@ -343,7 +184,7 @@ class _$DigitalCertificatePersonalModelImpl
   @override
   DateTime? time;
   @override
-  Place? place;
+  DigitalCertificatePlace? place;
 
   @override
   String toString() {
@@ -372,7 +213,7 @@ abstract class _DigitalCertificatePersonalModel
       {required DigitalCertificateScheduleType scheduleType,
       DateTime? date,
       DateTime? time,
-      Place? place}) = _$DigitalCertificatePersonalModelImpl;
+      DigitalCertificatePlace? place}) = _$DigitalCertificatePersonalModelImpl;
 
   factory _DigitalCertificatePersonalModel.fromJson(Map<String, dynamic> json) =
       _$DigitalCertificatePersonalModelImpl.fromJson;
@@ -387,8 +228,8 @@ abstract class _DigitalCertificatePersonalModel
   DateTime? get time;
   set time(DateTime? value);
   @override
-  Place? get place;
-  set place(Place? value);
+  DigitalCertificatePlace? get place;
+  set place(DigitalCertificatePlace? value);
   @override
   @JsonKey(ignore: true)
   _$$DigitalCertificatePersonalModelImplCopyWith<

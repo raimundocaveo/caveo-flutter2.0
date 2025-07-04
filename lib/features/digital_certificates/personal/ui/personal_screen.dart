@@ -69,20 +69,23 @@ class _PersonalScreenState extends State<PersonalScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalViewModel>();
     final mediaQuery = MediaQuery.of(context);
-    final scheduleType = viewModel.digitalCertificatePersonalModel.scheduleType;
+    final scheduleType = viewModel.personalModel.scheduleType;
+
+    final date = viewModel.personalModel.date;
+    final time = viewModel.personalModel.time;
 
     final widgetMap = {
       DigitalCertificateScheduleType.inPerson: InPersonFormWidget(
-        date: viewModel.digitalCertificatePersonalModel.date,
+        date: date,
         onDateConfirmed: (date) => viewModel.updateDate(date),
-        time: viewModel.digitalCertificatePersonalModel.time,
+        time: time,
         onTimeConfirmed: (time) => viewModel.updateTime(time),
-        place: viewModel.digitalCertificatePersonalModel.place?.address,
+        place: viewModel.personalModel.place?.address,
       ),
       DigitalCertificateScheduleType.onlineSchedule: OnlineScheduleFormWidget(
-        date: viewModel.digitalCertificatePersonalModel.date,
+        date: date,
         onDateConfirmed: (date) => viewModel.updateDate(date),
-        time: viewModel.digitalCertificatePersonalModel.time,
+        time: time,
         onTimeConfirmed: (time) => viewModel.updateTime(time),
       ),
     };

@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../data/models/digital_certificate_place.dart';
+import '../../data/repositories/digital_certificate_repository.dart';
 import '../domain/models/digital_certificate_personal_model.dart';
 
 class PersonalViewModel extends ChangeNotifier {
-  DigitalCertificatePersonalModel digitalCertificatePersonalModel;
+  DigitalCertificatePersonalModel personalModel;
 
-  DigitalCertificateScheduleType get scheduleType => digitalCertificatePersonalModel.scheduleType;
+  DigitalCertificateScheduleType get scheduleType => personalModel.scheduleType;
 
   DigitalCertificateScheduleType selectedScheduleType;
 
@@ -19,8 +21,9 @@ class PersonalViewModel extends ChangeNotifier {
   late final Command0 loadCommand = Command0(_handleLoad);
 
   PersonalViewModel({
-    required this.digitalCertificatePersonalModel,
-  }) : selectedScheduleType = digitalCertificatePersonalModel.scheduleType;
+    required this.personalModel,
+    required DigitalCertificateRepository digitalCertificateRepository,
+  }) : selectedScheduleType = personalModel.scheduleType;
 
   AsyncResult<Unit> _handleLoad() async {
     try {
@@ -49,7 +52,7 @@ class PersonalViewModel extends ChangeNotifier {
   }
 
   void updateScheduleType(DigitalCertificateScheduleType scheduleType) {
-    digitalCertificatePersonalModel = digitalCertificatePersonalModel.copyWith(
+    personalModel = personalModel.copyWith(
       date: null,
       time: null,
       place: null,
@@ -60,7 +63,7 @@ class PersonalViewModel extends ChangeNotifier {
   }
 
   void updateDate(DateTime date) {
-    digitalCertificatePersonalModel = digitalCertificatePersonalModel.copyWith(
+    personalModel = personalModel.copyWith(
       date: date,
     );
 
@@ -68,15 +71,15 @@ class PersonalViewModel extends ChangeNotifier {
   }
 
   void updateTime(DateTime time) {
-    digitalCertificatePersonalModel = digitalCertificatePersonalModel.copyWith(
+    personalModel = personalModel.copyWith(
       time: time,
     );
 
     notifyListeners();
   }
 
-  void updatePlace(Place place) {
-    digitalCertificatePersonalModel = digitalCertificatePersonalModel.copyWith(
+  void updatePlace(DigitalCertificatePlace place) {
+    personalModel = personalModel.copyWith(
       place: place,
     );
 

@@ -3,13 +3,13 @@ import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
+import '../../data/models/digital_certificate_place.dart';
 import '../../ui/digital_certificate_radio/digital_certificate_radio_options.dart';
 import '../../ui/digital_certificate_radio/digital_certificate_radio_widget.dart';
 import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_content_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
-import '../domain/models/digital_certificate_personal_model.dart';
 import '../view_models/personal_viewmodel.dart';
 
 class PersonalSchedulePlaceScreen extends StatefulWidget {
@@ -51,7 +51,7 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
 
     viewModel = Provider.of<PersonalViewModel>(context, listen: false);
 
-    _selectedId = viewModel.digitalCertificatePersonalModel.place?.id;
+    _selectedId = viewModel.personalModel.place?.id;
   }
 
   void _handleConfirm() {
@@ -61,7 +61,7 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
 
     final place = options.firstWhere((o) => o.id == _selectedId);
 
-    viewModel.updatePlace(Place(
+    viewModel.updatePlace(DigitalCertificatePlace(
       id: place.id,
       address: place.address,
       distance: place.distance,

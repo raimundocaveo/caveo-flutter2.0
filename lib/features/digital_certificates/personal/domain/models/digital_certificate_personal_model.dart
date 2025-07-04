@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../data/models/digital_certificate_place.dart';
+
 part 'digital_certificate_personal_model.freezed.dart';
 part 'digital_certificate_personal_model.g.dart';
 
@@ -39,17 +41,6 @@ extension DigitalCertificateScheduleTypeX on DigitalCertificateScheduleType {
   }
 }
 
-@unfreezed
-class Place with _$Place {
-  factory Place({
-    required int id,
-    required String address,
-    required String distance,
-  }) = _Place;
-
-  factory Place.fromJson(Map<String, dynamic> json) => _$PlaceFromJson(json);
-}
-
 
 @unfreezed
 class DigitalCertificatePersonalModel with _$DigitalCertificatePersonalModel {
@@ -57,7 +48,7 @@ class DigitalCertificatePersonalModel with _$DigitalCertificatePersonalModel {
     required DigitalCertificateScheduleType scheduleType,
     DateTime? date,
     DateTime? time,
-    Place? place,
+    DigitalCertificatePlace? place,
   }) = _DigitalCertificatePersonalModel;
 
   factory DigitalCertificatePersonalModel.fromJson(Map<String, dynamic> json) =>

@@ -21,7 +21,7 @@ class PersonalBottomBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheduleType = viewModel.digitalCertificatePersonalModel.scheduleType;
+    final scheduleType = viewModel.personalModel.scheduleType;
 
     final widgetMap = {
       DigitalCertificateScheduleType.onlineSchedule: _buildOnlineScheduleWidget(context),
@@ -51,7 +51,7 @@ class PersonalBottomBarWidget extends StatelessWidget {
   }
 
   Widget _buildInPersonWidget(BuildContext context) {
-    final isValid = InPersonalScheduleValidator().validate(viewModel.digitalCertificatePersonalModel).isValid;
+    final isValid = InPersonalScheduleValidator().validate(viewModel.personalModel).isValid;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -73,7 +73,7 @@ class PersonalBottomBarWidget extends StatelessWidget {
   }
 
   Widget _buildOnlineScheduleWidget(BuildContext context) {
-    final isValid = OnlineScheduleValidator().validate(viewModel.digitalCertificatePersonalModel).isValid;
+    final isValid = OnlineScheduleValidator().validate(viewModel.personalModel).isValid;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
