@@ -5,12 +5,15 @@ import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/svg_viewer.dart';
+import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
+import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
+import '../../ui/digital_certificate_scaffold_widget.dart';
 import '../domain/models/digital_certificate_personal_model.dart';
 import '../view_models/personal_options_viewmodel.dart';
 import '../view_models/personal_viewmodel.dart';
 import 'widgets/digital_certificate_personal_options/digital_certificate_personal_options_radio/digital_certificate_personal_options.dart';
 import 'widgets/digital_certificate_personal_options/digital_certificate_personal_options_radio/digital_certificate_personal_options_radio.dart';
-import 'widgets/digital_certificate_personal_scaffold_bottom_bar_widget.dart';
+import 'widgets/personal_options_content.dart';
 
 class PersonalOptionsScreen extends StatefulWidget {
   const PersonalOptionsScreen({super.key});
@@ -80,55 +83,27 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
 
     final selectedIndex = options.indexWhere((option) => option.type == viewModel.selectedScheduleType);
 
-    return Scaffold(
-      backgroundColor: Tokens.colors.lightBackground.s100,
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Tokens.colors.lightBackground.s100,
-        surfaceTintColor: Tokens.colors.lightBackground.s100,
-        automaticallyImplyLeading: false,
-        elevation: 0,
-        leading: IconButton(
-          onPressed: _handleBack,
-          icon: const Icon(Icons.close),
-        ),
+    return DigitalCertificateScaffoldWidget(
+      onRefresh: () async {},
+      appBarBackgroundColor: Tokens.colors.lightBackground.s100,
+      topBar: DigitalCertificateScaffoldTopBarWidget.defaultStyle(
+        title: 'Escolha a forma de agendamento',
+        description: 'A forma de agendamento é como você vai emitir o certificado digital.',
+        icon: Icons.close,
+        onBackPressed: _handleBack,
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.all(Tokens.spacing.s20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SvgViewer(
-                width: 32,
-                assetPath: Constants.icCaveoSmilePath,
-              ),
-              SizedBox(height: Tokens.spacing.s12),
-              Text(
-                'Escolha a forma de agendamento',
-                style: Tokens.typography.heading01Medium.copyWith(
-                  color: Tokens.colors.neutralDark.s500,
-                ),
-              ),
-              SizedBox(height: Tokens.spacing.s12),
-              Text(
-                'A forma de agendamento é como você vai emitir o certificado digital.',
-                style: Tokens.typography.paragraph01Regular.copyWith(
-                  color: Tokens.colors.neutralDark.s500,
-                ),
-              ),
-              SizedBox(height: Tokens.spacing.s12),
-              DigitalCertificateScheduleRadio(
-                selectedScheduleType: viewModel.selectedScheduleType,
-                selectedIndex: selectedIndex,
-                onSelectionChanged: onSelectionChanged,
-                options: options,
-              ),
-            ],
+      content: PersonalOptionsContent(
+        mediaQuery: MediaQuery.of(context),
+        children: [
+          DigitalCertificateScheduleRadio(
+            selectedScheduleType: viewModel.selectedScheduleType,
+            selectedIndex: selectedIndex,
+            onSelectionChanged: onSelectionChanged,
+            options: options,
           ),
-        ),
+        ],
       ),
-      bottomNavigationBar: DigitalCertificatePersonalScaffoldBottomBarWidget(
+      bottomBar: DigitalCertificateScaffoldBottomBarWidget(
         child: ButtonWidget(
           text: 'Confirmar',
           onPressed: _handleConfirm,

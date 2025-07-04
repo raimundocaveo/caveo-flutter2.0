@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/elements/bottomsheets/fail_to_load_bottomsheet.dart';
+import '../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
@@ -52,9 +53,10 @@ class _PersonalScreenState extends State<PersonalScreen> {
   }
 
   Future<void> _handlePushOptionsScreen() async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const PersonalOptionsScreen()),
+    await Navigator.of(context).push(
+      context.createPageUpTransition(
+        const PersonalOptionsScreen(),
+      ),
     );
   }
 
@@ -65,10 +67,10 @@ class _PersonalScreenState extends State<PersonalScreen> {
 
     return DigitalCertificateScaffoldWidget(
       onRefresh: viewModel.loadCommand.execute,
-      topBar: DigitalCertificateScaffoldTopBarWidget(
+      topBar: DigitalCertificateScaffoldTopBarWidget.gradient(
         title: 'Agendamento do certificado digital Pessoa Física',
         description: 'O certificado digital de pessoa física (e-CPF) é como uma identidade digital. Ele é necessário para abrir sua empresa.',
-        iconPath: Icons.arrow_back,
+        icon: Icons.arrow_back,
         onBackPressed: () => Navigator.pop(context),
       ),
       content: DigitalCertificatePersonalContent(
