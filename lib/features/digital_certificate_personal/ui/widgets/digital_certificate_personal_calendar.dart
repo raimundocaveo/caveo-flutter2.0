@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-import '../../../design-system/tokens.dart';
+import '../../../../design-system/tokens.dart';
 
 class DigitalCertificatePersonalCalendar extends StatefulWidget {
   final List<DateTime> forbiddenDates;
