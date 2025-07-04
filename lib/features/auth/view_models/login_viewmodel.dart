@@ -27,8 +27,12 @@ class LoginViewModel extends ChangeNotifier {
 
   AsyncResult<Myself> get myself async => await _userStorage.getMySelfData();
 
-  LoginViewModel(this._authRepository, this._credentials,
-      this.redirectPageUseCase, this._userStorage) {
+  LoginViewModel(
+    this._authRepository,
+    this._credentials,
+    this.redirectPageUseCase,
+    this._userStorage,
+  ) {
     emailController.addListener(() {
       _credentials = _credentials.copyWith(email: emailController.text);
     });

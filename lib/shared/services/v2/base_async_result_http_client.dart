@@ -1,5 +1,5 @@
+import 'dart:async';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../features/auth/services/auth_provider_cognito.dart';
@@ -12,85 +12,141 @@ class TokenExpiredDioException {
   final Dio _dio;
   final AuthStorage authStorage;
 
+  bool _isRefreshing = false;
   bool _isLoggingOut = false;
+
+  Completer<void>? _refreshCompleter;
+  Completer<void>? _logoutCompleter;
 
   TokenExpiredDioException(this._dio, this.authStorage) {
     _dio.interceptors.add(
       InterceptorsWrapper(
-        onError: (error, handler) async {
-          if (error.response?.statusCode == 401) {
-            await handleUnauthorizedError();
-          }
-          return handler.next(error);
-        },
+        onRequest: _onRequest,
+        onError: _onError,
       ),
     );
   }
 
-  AsyncResult<Unit> _handleUnauthorizedError() async {
-    try {
-      if (_isLoggingOut) {
-        return const Success(unit);
-      }
-
-      _isLoggingOut = true;
-
-      await MobileRouter.asyncRedirectToAuthentication();
-      return const Success(unit);
-    } on Exception {
-      _isLoggingOut = false;
-      return Failure(
-        AsyncResultException(
-          'Por favor, tente novamente.',
-        ),
-      );
+  Future<void> _onError(error, handler) async {
+    if (error.response?.statusCode != 401 || _isLoggingOut) {
+      return handler.next(error);
     }
+
+    try {
+      await _handleRefreshOrLogout();
+    } on Exception catch (_) {
+      return _cancelRequest(
+          error.requestOptions, handler, 'Falha no refresh/logout.');
+    }
+
+    final newToken = (await authStorage.getTokens()).getOrNull()?.token;
+    if (newToken == null) return handler.next(error);
+
+    final cloned = await _retryRequest(error.requestOptions, newToken);
+    return handler.resolve(cloned);
   }
 
-  AsyncResult<Unit> handleUnauthorizedError() async {
-    try {
-      final storageResult = await authStorage.getTokens();
-
-      if (storageResult.isError()) {
-        return await _handleUnauthorizedError();
-      }
-
-      final refreshToken = storageResult.getOrNull()?.refreshToken;
-
-      debugPrint(
-        'TokenExpiredDioException: refreshToken: $refreshToken',
-      );
-
-      if (refreshToken == null) {
-        return await _handleUnauthorizedError();
-      }
-
-      final requestResult = await AuthProviderCognito(dio: Dio())
-          .refreshToken(refreshToken: refreshToken);
-
-      final refreshData = requestResult.getOrNull();
-
-      debugPrint(
-        'TokenExpiredDioException: refreshData: $refreshData',
-      );
-
-      if (requestResult.isError() || refreshData == null) {
-        return await _handleUnauthorizedError();
-      }
-
-      final saveStorageResult = await authStorage.saveToken(
-        refreshToken: refreshData.refreshToken,
-        token: refreshData.accessToken,
-      );
-
-      if (saveStorageResult.isError()) {
-        return await _handleUnauthorizedError();
-      }
-
-      return const Success(unit);
-    } on Exception {
-      return await _handleUnauthorizedError();
+  Future<void> _onRequest(options, handler) async {
+    if (_isLoggingOut) {
+      return _cancelRequest(options, handler, 'Usuário está deslogando.');
     }
+
+    if (_isRefreshing) {
+      try {
+        await _refreshCompleter!.future;
+      } on Exception catch (_) {
+        return _cancelRequest(options, handler, 'Erro ao aguardar refresh.');
+      }
+
+      if (_isLoggingOut) {
+        return _cancelRequest(options, handler, 'Logout após refresh.');
+      }
+    }
+
+    final token = (await authStorage.getTokens()).getOrNull()?.token;
+    if (token != null) {
+      options.headers['Authorization'] = 'Bearer $token';
+    }
+
+    handler.next(options);
+  }
+
+  Future<void> _handleRefreshOrLogout() async {
+    if (_isRefreshing) return _refreshCompleter!.future;
+
+    _isRefreshing = true;
+    _refreshCompleter = Completer();
+
+    final result = await _tryRefreshToken();
+
+    _isRefreshing = false;
+    _refreshCompleter!.complete();
+
+    if (!result.isError()) return;
+
+    if (_isLoggingOut) return _logoutCompleter!.future;
+
+    _isLoggingOut = true;
+    _logoutCompleter = Completer();
+
+    await authStorage.deleteUser();
+
+    await MobileRouter.asyncRedirectToAuthentication();
+
+    _logoutCompleter!.complete();
+    throw Exception('Logout executado');
+  }
+
+  Future<Response<dynamic>> _retryRequest(RequestOptions opts, String token) {
+    final options = Options(
+      method: opts.method,
+      headers: {
+        ...opts.headers,
+        'Authorization': 'Bearer $token',
+      },
+    );
+    return _dio.request(
+      opts.path,
+      data: opts.data,
+      queryParameters: opts.queryParameters,
+      options: options,
+    );
+  }
+
+  AsyncResult<Unit> _tryRefreshToken() async {
+    final tokens = await authStorage.getTokens();
+    final refreshToken = tokens.getOrNull()?.refreshToken;
+    if (tokens.isError() || refreshToken == null) {
+      return Failure(Exception('Refresh token ausente'));
+    }
+
+    final result = await AuthProviderCognito(dio: Dio())
+        .refreshToken(refreshToken: refreshToken);
+    final data = result.getOrNull();
+    if (result.isError() || data == null) {
+      return Failure(Exception('Falha ao renovar token'));
+    }
+
+    return await authStorage.saveToken(
+      refreshToken: data.refreshToken,
+      token: data.accessToken,
+    );
+  }
+
+  Future<void> _cancelRequest(
+      RequestOptions opts, dynamic handler, String message) {
+    final exception = DioException(
+      requestOptions: opts,
+      error: message,
+      type: DioExceptionType.cancel,
+    );
+
+    if (handler is RequestInterceptorHandler) {
+      handler.reject(exception);
+    } else if (handler is ErrorInterceptorHandler) {
+      handler.reject(exception);
+    }
+    return Future.value();
   }
 }
 
@@ -111,24 +167,6 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     TokenExpiredDioException(
       _dio,
       authStorage,
-    );
-
-    _dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (options, handler) async {
-          final response = await authStorage.getTokens();
-
-          if (response.isError()) {
-            return handler.next(options);
-          }
-
-          final token = response.getOrNull()?.token;
-          if (token == null) return handler.next(options);
-
-          options.headers['Authorization'] = 'Bearer $token';
-          return handler.next(options);
-        },
-      ),
     );
   }
 

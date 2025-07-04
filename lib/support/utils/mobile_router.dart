@@ -515,12 +515,11 @@ class MobileRouter {
   static Future<void> asyncRedirectToAuthentication() async {
     final context = MobileRouter.navigatorKey.currentContext;
 
-    if (context != null) {
-      await Navigator.pushReplacementNamed(
-        context,
-        '/login',
-      );
-    }
+    if (context == null) return;
+    await Navigator.pushReplacementNamed(
+      context,
+      '/login',
+    );
   }
 
   static void pushNamed(String route, {Object? arguments}) {

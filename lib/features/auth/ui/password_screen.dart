@@ -31,7 +31,6 @@ class _PasswordScreenState extends State<PasswordScreen> {
     viewModel = Provider.of<LoginViewModel>(context, listen: false);
 
     _loginListener = () {
-      debugPrint('PasswordScreen: logginCommand changed');
       _listenable();
     };
     viewModel.logginCommand.addListener(_loginListener);
@@ -55,7 +54,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
 
     if (viewModel.logginCommand.isSuccess) {
       _hasRedirected = true;
-      debugPrint('Login successful');
+
       final result =
           viewModel.logginCommand.value as SuccessCommand<LoggedUser>;
 
@@ -122,11 +121,12 @@ class _PasswordScreenState extends State<PasswordScreen> {
                   );
                 }
               },
-              isDisabled: !viewModel.credentialsValidation
-                  .validate(
-                    viewModel.credentials,
-                  )
-                  .isValid,
+              isDisabled: viewModel.logginCommand.isRunning ||
+                  !viewModel.credentialsValidation
+                      .validate(
+                        viewModel.credentials,
+                      )
+                      .isValid,
               variant: ButtonVariant.success,
               text: 'Entrar',
             );
