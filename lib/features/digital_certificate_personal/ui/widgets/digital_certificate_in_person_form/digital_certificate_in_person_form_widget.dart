@@ -6,7 +6,6 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../view_models/digital_certificate_personal_viewmodel.dart';
 import '../../digital_certificate_personal_schedule_date_screen.dart';
 import '../../digital_certificate_personal_schedule_place_screen.dart';
-import '../../digital_certificate_personal_schedule_time_screen.dart';
 
 class DigitalCertificateInPersonFormWidget extends StatelessWidget {
   final DigitalCertificatePersonalViewModel viewModel;
@@ -46,13 +45,7 @@ class DigitalCertificateInPersonFormWidget extends StatelessWidget {
             InputInfoRow(
               label: 'Horário do agendamento',
               value: '10:00',
-              onTap: () {
-                Navigator.of(context).push(
-                  context.createPageUpTransition(
-                    const DigitalCertificatePersonalScheduleTimeScreen(),
-                  ),
-                );
-              },
+              onTap: () {},
             ),
             InputInfoRow(
               label: 'Local do agendamento',
