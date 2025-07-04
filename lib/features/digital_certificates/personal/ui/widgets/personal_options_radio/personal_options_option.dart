@@ -1,10 +1,10 @@
-import '../../../../domain/models/digital_certificate_personal_model.dart';
+import '../../../domain/models/digital_certificate_personal_model.dart';
 
-class ScheduleOption {
+class PersonalOptionsOption {
   final DigitalCertificateScheduleType type;
   final bool isRecommended;
 
-  ScheduleOption({
+  PersonalOptionsOption({
     required this.type,
     this.isRecommended = false,
   });

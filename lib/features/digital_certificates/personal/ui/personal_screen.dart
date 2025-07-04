@@ -8,13 +8,13 @@ import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_content_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
+import '../../ui/digital_certificate_scheduler_type_select_widget.dart';
 import '../domain/models/digital_certificate_personal_model.dart';
 import '../view_models/personal_viewmodel.dart';
 import 'personal_options_screen.dart';
-import 'widgets/digital_certificate_person_content/digital_certificate_in_person_form_widget.dart';
-import 'widgets/digital_certificate_person_content/digital_certificate_online_schedule_form.dart';
-import 'widgets/digital_certificate_personal_bottom_bar/digital_certificate_personal_bottom_bar_widget.dart';
-import 'widgets/digital_certificate_scheduler_type_select/digital_certificate_scheduler_type_select_widget.dart';
+import 'widgets/forms/in_person_form_widget.dart';
+import 'widgets/forms/online_schedule_form.dart';
+import 'widgets/personal_bottom_bar_widget.dart';
 
 class PersonalScreen extends StatefulWidget {
   const PersonalScreen({super.key});
@@ -72,8 +72,8 @@ class _PersonalScreenState extends State<PersonalScreen> {
     final scheduleType = viewModel.digitalCertificatePersonalModel.scheduleType;
 
     final widgetMap = {
-      DigitalCertificateScheduleType.inPerson: DigitalCertificateInPersonFormWidget(viewModel: viewModel),
-      DigitalCertificateScheduleType.onlineSchedule: DigitalCertificateOnlineScheduleFormWidget(viewModel: viewModel),
+      DigitalCertificateScheduleType.inPerson: InPersonFormWidget(viewModel: viewModel),
+      DigitalCertificateScheduleType.onlineSchedule: OnlineScheduleFormWidget(viewModel: viewModel),
     };
 
     return DigitalCertificateScaffoldWidget(
@@ -107,7 +107,7 @@ class _PersonalScreenState extends State<PersonalScreen> {
         ],
       ),
       bottomBar: DigitalCertificateScaffoldBottomBarWidget(
-        child: DigitalCertificatePersonalBottomBarWidget(viewModel: viewModel),
+        child: PersonalBottomBarWidget(viewModel: viewModel),
       ),
     );
   }

@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../domain/models/digital_certificate_personal_model.dart';
-import 'digital_certificate_personal_shedule_place_options.dart';
-import 'digital_certificate_personal_shedule_place_options_radio_item.dart';
+import 'personal_options_option.dart';
+import 'personal_options_radio_item_widget.dart';
 
-class DigitalCertificateSchedulePlaceRadio extends StatefulWidget {
+class PersonalOptionsRadioWidget extends StatefulWidget {
   final DigitalCertificateScheduleType selectedScheduleType;
   final int selectedIndex;
   final Function(DigitalCertificateScheduleType) onSelectionChanged;
-  final List<SchedulePlaceOption> options;
+  final List<PersonalOptionsOption> options;
 
-  const DigitalCertificateSchedulePlaceRadio({
+  const PersonalOptionsRadioWidget({
     super.key,
     required this.selectedScheduleType,
     this.selectedIndex = 0,
@@ -19,13 +19,11 @@ class DigitalCertificateSchedulePlaceRadio extends StatefulWidget {
   });
 
   @override
-  State<DigitalCertificateSchedulePlaceRadio> createState() => _DigitalCertificateSchedulePlaceRadioState();
+  State<PersonalOptionsRadioWidget> createState() => _PersonalOptionsRadioState();
 }
 
-class _DigitalCertificateSchedulePlaceRadioState extends State<DigitalCertificateSchedulePlaceRadio> {
+class _PersonalOptionsRadioState extends State<PersonalOptionsRadioWidget> {
   int? _selectedIndex;
-
-
 
   @override
   void initState() {
@@ -33,10 +31,10 @@ class _DigitalCertificateSchedulePlaceRadioState extends State<DigitalCertificat
     _selectedIndex = widget.selectedIndex;
   }
 
-
-  void _onSelectionChanged(int index) {
+  void _onSelectionChanged(DigitalCertificateScheduleType scheduleType) {
     setState(() {
-      _selectedIndex = index;
+      _selectedIndex = widget.options.indexWhere((option) => option.type == scheduleType);
+      widget.onSelectionChanged(scheduleType);
     });
   }
 
@@ -47,10 +45,10 @@ class _DigitalCertificateSchedulePlaceRadioState extends State<DigitalCertificat
         final option = widget.options[index];
         final isSelected = _selectedIndex == index;
 
-        return DigitalCertificatePersonalOptionsRadioItem(
+        return PersonalOptionsRadioItemWidget(
           option: option,
           isSelected: isSelected,
-          onTap: () => _onSelectionChanged(index),
+          onTap: () => _onSelectionChanged(option.type),
         );
       }),
     );

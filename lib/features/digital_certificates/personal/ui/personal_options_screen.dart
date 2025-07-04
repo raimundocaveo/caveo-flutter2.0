@@ -3,17 +3,15 @@ import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
-import '../../../../support/utils/constants.dart';
-import '../../../../support/utils/svg_viewer.dart';
 import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
+import '../../ui/digital_certificate_scaffold_content_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
 import '../domain/models/digital_certificate_personal_model.dart';
 import '../view_models/personal_options_viewmodel.dart';
 import '../view_models/personal_viewmodel.dart';
-import 'widgets/digital_certificate_personal_options/digital_certificate_personal_options_radio/digital_certificate_personal_options.dart';
-import 'widgets/digital_certificate_personal_options/digital_certificate_personal_options_radio/digital_certificate_personal_options_radio.dart';
-import 'widgets/personal_options_content.dart';
+import 'widgets/personal_options_radio/personal_options_option.dart';
+import 'widgets/personal_options_radio/personal_options_radio_widget.dart';
 
 class PersonalOptionsScreen extends StatefulWidget {
   const PersonalOptionsScreen({super.key});
@@ -24,7 +22,7 @@ class PersonalOptionsScreen extends StatefulWidget {
 
 class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
   late PersonalOptionsViewModel viewModel;
-  late PersonalViewModel _viewModelPersonal;
+  late PersonalViewModel viewModelPersonal;
 
   @override
   void initState() {
@@ -32,8 +30,8 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel = Provider.of<PersonalOptionsViewModel>(context, listen: false);
+      viewModelPersonal = Provider.of<PersonalViewModel>(context, listen: false);
       viewModel.selectScheduleTypeCommand.addListener(_listenableSelectScheduleType);
-      _viewModelPersonal = Provider.of<PersonalViewModel>(context, listen: false);
     });
   }
 
@@ -50,7 +48,7 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
   }
 
   void _handleConfirm() {
-    _viewModelPersonal.updateScheduleType(viewModel.selectedScheduleType);
+    viewModelPersonal.updateScheduleType(viewModel.selectedScheduleType);
     Navigator.pop(context, true);
   }
 
@@ -63,14 +61,14 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
   }
 
   final options = [
-    ScheduleOption(
+    PersonalOptionsOption(
       type: DigitalCertificateScheduleType.onlineQueue,
       isRecommended: true,
     ),
-    ScheduleOption(
+    PersonalOptionsOption(
       type: DigitalCertificateScheduleType.onlineSchedule,
     ),
-    ScheduleOption(
+    PersonalOptionsOption(
       type: DigitalCertificateScheduleType.inPerson,
     ),
   ];
@@ -90,10 +88,10 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
         icon: Icons.close,
         onBackPressed: _handleBack,
       ),
-      content: PersonalOptionsContent(
+      content: DigitalCertificateScaffoldContentWidget(
         mediaQuery: MediaQuery.of(context),
         children: [
-          DigitalCertificateScheduleRadio(
+          PersonalOptionsRadioWidget(
             selectedScheduleType: viewModel.selectedScheduleType,
             selectedIndex: selectedIndex,
             onSelectionChanged: onSelectionChanged,

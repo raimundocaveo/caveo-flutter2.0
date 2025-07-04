@@ -4,12 +4,12 @@ import 'package:table_calendar/table_calendar.dart';
 
 import '../../../../../design-system/tokens.dart';
 
-class DigitalCertificatePersonalCalendar extends StatefulWidget {
+class DigitalCertificateCalendarWidget extends StatefulWidget {
   final List<DateTime> forbiddenDates;
   final DateTime? selectedDate;
   final Function(DateTime) onDateSelected;
 
-  const DigitalCertificatePersonalCalendar({
+  const DigitalCertificateCalendarWidget({
     super.key,
     this.forbiddenDates = const [],
     this.selectedDate,
@@ -17,10 +17,10 @@ class DigitalCertificatePersonalCalendar extends StatefulWidget {
   });
 
   @override
-  State<DigitalCertificatePersonalCalendar> createState() => _DigitalCertificatePersonalCalendarState();
+  State<DigitalCertificateCalendarWidget> createState() => _DigitalCertificateCalendarWidgetState();
 }
 
-class _DigitalCertificatePersonalCalendarState extends State<DigitalCertificatePersonalCalendar> {
+class _DigitalCertificateCalendarWidgetState extends State<DigitalCertificateCalendarWidget> {
   DateTime _focusedDay = DateTime.now();
   DateTime? _selectedDay;
   

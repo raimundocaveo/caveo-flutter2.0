@@ -1,9 +1,9 @@
-class SchedulePlaceOption {
+class DigitalCertificateRadioOption {
   final String title;
   final String description;
   final bool isRecommended;
 
-  SchedulePlaceOption({
+  DigitalCertificateRadioOption({
     required this.title,
     required this.description,
     this.isRecommended = false,

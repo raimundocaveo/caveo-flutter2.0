@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../design-system/tokens.dart';
-import 'digital_certificate_personal_shedule_place_options.dart';
+import '../../../domain/models/digital_certificate_personal_model.dart';
+import 'personal_options_option.dart';
 
-class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
-  final SchedulePlaceOption option;
+class PersonalOptionsRadioItemWidget extends StatelessWidget {
+  final PersonalOptionsOption option;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const DigitalCertificatePersonalOptionsRadioItem({
+  const PersonalOptionsRadioItemWidget({
     super.key,
     required this.option,
     required this.isSelected,
@@ -17,7 +18,7 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final containerColor = isSelected ? Tokens.colors.success.s50 : Tokens.colors.lightBackground.s500;
+    final containerColor = isSelected ? Tokens.colors.success.s50 : Colors.transparent;
 
     final titleColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s500;
 
@@ -74,7 +75,7 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  option.title,
+                                  option.type.translated,
                                   style: Tokens.typography.paragraph01Medium.copyWith(
                                     color: titleColor,
                                   ),
@@ -102,9 +103,9 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
                                 ]
                               ],
                             ),
-                            SizedBox(height: Tokens.spacing.s8),
+                            SizedBox(height: Tokens.spacing.s12),
                             Text(
-                              option.description,
+                              option.type.description,
                               style: Tokens.typography.paragraph02Regular.copyWith(
                                 color: Tokens.colors.neutralDark.s500,
                               ),

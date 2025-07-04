@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../../design-system/tokens.dart';
-import '../../../../domain/models/digital_certificate_personal_model.dart';
-import 'digital_certificate_personal_options.dart';
+import '../../../../../../design-system/tokens.dart';
+import 'digital_certificate_radio_options.dart';
 
-class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
-  final ScheduleOption option;
+class DigitalCertificateRadioItemWidget extends StatelessWidget {
+  final DigitalCertificateRadioOption option;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const DigitalCertificatePersonalOptionsRadioItem({
+  const DigitalCertificateRadioItemWidget({
     super.key,
     required this.option,
     required this.isSelected,
@@ -18,13 +17,15 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final containerColor = isSelected ? Tokens.colors.success.s50 : Colors.transparent;
+    final containerColor = isSelected ? Tokens.colors.success.s50 : Tokens.colors.lightBackground.s500;
 
     final titleColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s500;
 
+    final descriptionColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s500;
+
     final icon = isSelected ? Icons.check_circle : Icons.radio_button_off;
 
-    final iconColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s300;
+    final iconColor = isSelected ? Tokens.colors.success.s500 : Tokens.colors.neutralDark.s300;
 
     final borderColor = isSelected ? [
       Tokens.colors.brandGreen.s500,
@@ -37,7 +38,6 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.symmetric(vertical: Tokens.spacing.s8),
         decoration: BoxDecoration(
           color: containerColor,
           borderRadius: BorderRadius.circular(Tokens.borderRadius.r8),
@@ -75,7 +75,7 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  option.type.translated,
+                                  option.title,
                                   style: Tokens.typography.paragraph01Medium.copyWith(
                                     color: titleColor,
                                   ),
@@ -103,11 +103,11 @@ class DigitalCertificatePersonalOptionsRadioItem extends StatelessWidget {
                                 ]
                               ],
                             ),
-                            SizedBox(height: Tokens.spacing.s12),
+                            SizedBox(height: Tokens.spacing.s8),
                             Text(
-                              option.type.description,
+                              option.description,
                               style: Tokens.typography.paragraph02Regular.copyWith(
-                                color: Tokens.colors.neutralDark.s500,
+                                color: descriptionColor,
                               ),
                             ),
                           ],

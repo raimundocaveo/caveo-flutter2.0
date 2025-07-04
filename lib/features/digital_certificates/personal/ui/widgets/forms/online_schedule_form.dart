@@ -4,10 +4,10 @@ import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../view_models/personal_viewmodel.dart';
 
-class DigitalCertificateOnlineScheduleFormWidget extends StatelessWidget {
+class OnlineScheduleFormWidget extends StatelessWidget {
   final PersonalViewModel viewModel;
 
-  const DigitalCertificateOnlineScheduleFormWidget({
+  const OnlineScheduleFormWidget({
     super.key,
     required this.viewModel,
   });

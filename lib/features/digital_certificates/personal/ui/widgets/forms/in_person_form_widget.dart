@@ -7,10 +7,10 @@ import '../../../view_models/personal_viewmodel.dart';
 import '../../personal_schedule_date_screen.dart';
 import '../../personal_schedule_place_screen.dart';
 
-class DigitalCertificateInPersonFormWidget extends StatelessWidget {
+class InPersonFormWidget extends StatelessWidget {
   final PersonalViewModel viewModel;
 
-  const DigitalCertificateInPersonFormWidget({
+  const InPersonFormWidget({
     super.key,
     required this.viewModel,
   });

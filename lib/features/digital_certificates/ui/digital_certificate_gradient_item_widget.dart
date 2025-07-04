@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../../../../design-system/tokens.dart';
 
-class DigitalCertificateScheduledItem extends StatelessWidget {
+class DigitalCertificateGradientItemWidget extends StatelessWidget {
   final String titleText;
   final String descriptionText;
 
-  const DigitalCertificateScheduledItem({
+  const DigitalCertificateGradientItemWidget({
     super.key,
     required this.titleText,
     required this.descriptionText,
