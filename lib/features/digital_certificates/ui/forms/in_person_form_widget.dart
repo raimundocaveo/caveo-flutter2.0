@@ -19,8 +19,34 @@ class InPersonFormWidget extends StatelessWidget {
     this.place,
   });
 
+  void _handleDateTap(BuildContext context) {
+    Navigator.of(context).push(
+      context.createPageUpTransition(
+        const PersonalScheduleDateScreen(),
+      ),
+    );
+  }
+
+  void _handleTimeTap(BuildContext context) {
+    Navigator.of(context).push(
+      context.createPageUpTransition(
+        const PersonalScheduleDateScreen(),
+      ),
+    );
+  }
+
+  void _handlePlaceTap(BuildContext context) {
+    Navigator.of(context).push(
+      context.createPageUpTransition(
+        const PersonalSchedulePlaceScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final dateFormatted = date != null ? DateFormat('dd/MM/yyyy').format(date!) : null;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -37,30 +63,18 @@ class InPersonFormWidget extends StatelessWidget {
           rows: [
             InputInfoRow(
               label: 'Data de agendamento',
-              value: date != null ? DateFormat('dd/MM/yyyy').format(date!) : null,
-              onTap: () {
-                Navigator.of(context).push(
-                  context.createPageUpTransition(
-                    const PersonalScheduleDateScreen(),
-                  ),
-                );
-              },
+              value: dateFormatted,
+              onTap: () => _handleDateTap(context),
             ),
             InputInfoRow(
               label: 'Horário do agendamento',
               value: time,
-              onTap: () {},
+              onTap: () => _handleTimeTap(context),
             ),
             InputInfoRow(
               label: 'Local do agendamento',
               value: place,
-              onTap: () {
-                Navigator.of(context).push(
-                  context.createPageUpTransition(
-                    const PersonalSchedulePlaceScreen(),
-                  ),
-                );
-              },
+              onTap: () => _handlePlaceTap(context),
             ),
           ],
         ),

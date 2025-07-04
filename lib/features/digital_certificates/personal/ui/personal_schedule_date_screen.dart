@@ -9,7 +9,9 @@ import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
 
 class PersonalScheduleDateScreen extends StatefulWidget {
-  const PersonalScheduleDateScreen({super.key});
+  const PersonalScheduleDateScreen({
+    super.key,
+  });
 
   @override
   State<PersonalScheduleDateScreen> createState() => _PersonalScheduleDateScreenState();

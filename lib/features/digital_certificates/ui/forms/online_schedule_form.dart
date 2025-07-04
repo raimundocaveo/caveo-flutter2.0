@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
+import '../../../../support/extensions/router_page_up_transition_extension.dart';
+import '../../personal/ui/personal_schedule_date_screen.dart';
 
 class OnlineScheduleFormWidget extends StatelessWidget {
   final DateTime? date;
@@ -14,8 +16,26 @@ class OnlineScheduleFormWidget extends StatelessWidget {
     this.time,
   });
 
+  void _handleDateTap(BuildContext context) {
+    Navigator.of(context).push(
+      context.createPageUpTransition(
+        const PersonalScheduleDateScreen(),
+      ),
+    );
+  }
+
+  void _handleTimeTap(BuildContext context) {
+    Navigator.of(context).push(
+      context.createPageUpTransition(
+        const PersonalScheduleDateScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final dateFormatted = date != null ? DateFormat('dd/MM/yyyy').format(date!) : null;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -32,13 +52,13 @@ class OnlineScheduleFormWidget extends StatelessWidget {
           rows: [
             InputInfoRow(
               label: 'Data de agendamento',
-              value: date != null ? DateFormat('dd/MM/yyyy').format(date!) : null,
-              onTap: () {},
+              value: dateFormatted,
+              onTap: () => _handleDateTap(context),
             ),
             InputInfoRow(
               label: 'Horário do agendamento',
               value: time,
-              onTap: () {},
+              onTap: () => _handleTimeTap(context),
             ),
           ],
         ),
