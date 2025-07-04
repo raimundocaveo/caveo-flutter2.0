@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../domain/models/digital_certificate_personal_model.dart';
 import '../../view_models/personal_viewmodel.dart';
+import '../personal_queue_screen.dart';
 import '../personal_scheduled_screen.dart';
 
 class PersonalBottomBarWidget extends StatelessWidget {
@@ -28,6 +30,24 @@ class PersonalBottomBarWidget extends StatelessWidget {
     return widgetMap[scheduleType] ?? const SizedBox.shrink();
   }
 
+  Future<void> _navigateToScheduledScreen(BuildContext context) async {
+    await Navigator.of(context).push(
+      context.createPageUpTransition(
+        const PersonalScheduledScreen(),
+      ),
+    );
+  }
+
+  Future<void> _enterQueue(BuildContext context) async {
+    await Navigator.of(context).push(
+      context.createPageUpTransition(
+        const QueueWebViewScreen(
+          url: 'https://www.google.com',
+        ),
+      ),
+    );
+  }
+
   Widget _buildInPersonWidget(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -35,19 +55,13 @@ class PersonalBottomBarWidget extends StatelessWidget {
         ButtonWidget(
           text: 'Fazer agendamento e-CPF',
           isDisabled: viewModel.loadCommand.isRunning,
-          onPressed: () => (
-            Navigator.of(context).push(
-              context.createPageUpTransition(
-                const PersonalScheduledScreen(),
-              ),
-            ),
-          ),
+          onPressed: () => _navigateToScheduledScreen(context),
         ),
         SizedBox(height: Tokens.spacing.s16),
         ButtonWidget(
           text: 'Entrar na fila',
           isDisabled: viewModel.loadCommand.isRunning,
-          onPressed: () => (),
+          onPressed: () => _enterQueue(context),
           variant: ButtonVariant.ghost,
         ),
       ],
@@ -61,13 +75,13 @@ class PersonalBottomBarWidget extends StatelessWidget {
         ButtonWidget(
           text: 'Fazer agendamento e-CPF',
           isDisabled: viewModel.loadCommand.isRunning,
-          onPressed: () => (),
+          onPressed: () => _navigateToScheduledScreen(context),
         ),
         SizedBox(height: Tokens.spacing.s16),
         ButtonWidget(
           text: 'Entrar na fila',
           isDisabled: viewModel.loadCommand.isRunning,
-          onPressed: () => (),
+          onPressed: () => _enterQueue(context),
           variant: ButtonVariant.ghost,
         ),
       ],
@@ -78,7 +92,7 @@ class PersonalBottomBarWidget extends StatelessWidget {
     return ButtonWidget(
       text: 'Entrar na fila',
       isDisabled: viewModel.loadCommand.isRunning,
-      onPressed: () => (),
+      onPressed: () => _enterQueue(context),
     );
   }
 }
