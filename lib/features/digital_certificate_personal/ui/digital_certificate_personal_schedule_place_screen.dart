@@ -6,6 +6,8 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../view_models/digital_certificate_personal_options_viewmodel.dart';
 import 'widgets/digital_certificate_personal_options/digital_certificate_personal_options_bottom_bar.dart';
+import 'widgets/digital_certificate_personal_shedule_place_options_radio/digital_certificate_personal_shedule_place_options.dart';
+import 'widgets/digital_certificate_personal_shedule_place_options_radio/digital_certificate_personal_shedule_place_options_radio.dart';
 
 class DigitalCertificatePersonalSchedulePlaceScreen extends StatefulWidget {
   const DigitalCertificatePersonalSchedulePlaceScreen({super.key});
@@ -76,6 +78,16 @@ class DigitalCertificatePersonalSchedulePlaceScreen extends StatefulWidget {
                 ),
               ),
               SizedBox(height: Tokens.spacing.s12),
+              DigitalCertificateSchedulePlaceRadio(
+                selectedScheduleType: viewModel.selectedScheduleType,
+                selectedIndex: 0,
+                onSelectionChanged: (index) {},
+                options: [
+                  SchedulePlaceOption(title: 'À 2.5 km de você', description: 'R. Funchal, 263 - Vila Olímpia, São Paulo - SP, 04551-060', isRecommended: true),
+                  SchedulePlaceOption(title: 'À 8 km de você', description: 'Travessa São Manuel - Sapopemba, São Paulo - SP, 03276-112'),
+                  SchedulePlaceOption(title: 'À 12 km de você', description: 'Rua Antônio Esper - Jardim São Luís, São Paulo - SP, 05844-010'),
+                ],
+              ),
             ],
           ),
         ),
