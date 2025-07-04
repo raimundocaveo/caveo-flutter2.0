@@ -106,10 +106,10 @@ class DigitalCertificateScaffoldTopBarWidget extends StatelessWidget {
             GestureDetector(
               onTap: onBackPressed,
               child: Icon(
-                icon,
-                color: iconColor,
-              ),
+              icon,
+              color: iconColor,
             ),
+         ),
           SizedBox(height: _getVerticalSpacing()),
           const SvgViewer(
             width: 32,
@@ -136,6 +136,7 @@ class DigitalCertificateScaffoldTopBarWidget extends StatelessWidget {
     );
 
     return Container(
+      width: double.infinity,
       color: backgroundColor,
       child: withGradient ? GradientBackground(child: content) : content,
     );

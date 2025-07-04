@@ -2,14 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/elements/bottomsheets/fail_to_load_bottomsheet.dart';
+import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
+import '../../ui/digital_certificate_scaffold_content_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
+import '../domain/models/digital_certificate_personal_model.dart';
 import '../view_models/personal_viewmodel.dart';
 import 'personal_options_screen.dart';
-import 'widgets/digital_certificate_person_content/digital_certificate_personal_content.dart';
+import 'widgets/digital_certificate_person_content/digital_certificate_in_person_form_widget.dart';
+import 'widgets/digital_certificate_person_content/digital_certificate_online_schedule_form.dart';
 import 'widgets/digital_certificate_personal_bottom_bar/digital_certificate_personal_bottom_bar_widget.dart';
+import 'widgets/digital_certificate_scheduler_type_select/digital_certificate_scheduler_type_select_widget.dart';
 
 class PersonalScreen extends StatefulWidget {
   const PersonalScreen({super.key});
@@ -64,6 +69,12 @@ class _PersonalScreenState extends State<PersonalScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalViewModel>();
     final mediaQuery = MediaQuery.of(context);
+    final scheduleType = viewModel.digitalCertificatePersonalModel.scheduleType;
+
+    final widgetMap = {
+      DigitalCertificateScheduleType.inPerson: DigitalCertificateInPersonFormWidget(viewModel: viewModel),
+      DigitalCertificateScheduleType.onlineSchedule: DigitalCertificateOnlineScheduleFormWidget(viewModel: viewModel),
+    };
 
     return DigitalCertificateScaffoldWidget(
       onRefresh: viewModel.loadCommand.execute,
@@ -73,10 +84,27 @@ class _PersonalScreenState extends State<PersonalScreen> {
         icon: Icons.arrow_back,
         onBackPressed: () => Navigator.pop(context),
       ),
-      content: DigitalCertificatePersonalContent(
-        viewModel: viewModel,
+      content: DigitalCertificateScaffoldContentWidget(
+        contentPaddings: EdgeInsets.symmetric(
+          horizontal: Tokens.spacing.s20,
+          vertical: Tokens.spacing.s32,
+        ),
         mediaQuery: mediaQuery,
-        onOptionsPressed: _handlePushOptionsScreen,
+        children: [
+          Text(
+            'Forma de agendamento',
+            style: Tokens.typography.heading02Medium.copyWith(
+              color: Tokens.colors.neutralDark.s700, 
+            ),
+          ),
+          SizedBox(height: Tokens.spacing.s12),
+          DigitalCertificateSchedulerTypeSelectWidget(
+            selectedType: scheduleType,
+            onPressed: _handlePushOptionsScreen,
+          ),
+          SizedBox(height: Tokens.spacing.s20),
+          widgetMap[scheduleType] ?? const SizedBox.shrink(),
+        ],
       ),
       bottomBar: DigitalCertificateScaffoldBottomBarWidget(
         child: DigitalCertificatePersonalBottomBarWidget(viewModel: viewModel),
