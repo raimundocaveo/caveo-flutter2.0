@@ -59,9 +59,7 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
   }
 
   void onSelectionChanged(DigitalCertificateScheduleType scheduleType) {
-    setState(() {
-      _viewModelPersonal.digitalCertificatePersonalModel.scheduleType = scheduleType;
-    });
+    viewModel.selectedScheduleType = scheduleType;
   }
 
   final options = [
