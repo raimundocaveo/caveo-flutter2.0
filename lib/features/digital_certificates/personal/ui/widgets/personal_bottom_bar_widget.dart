@@ -4,6 +4,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
+import '../../../data/validators/in_personal_schedule_validator.dart';
+import '../../../data/validators/online_schedule_validator.dart';
 import '../../domain/models/digital_certificate_personal_model.dart';
 import '../../view_models/personal_viewmodel.dart';
 import '../personal_queue_screen.dart';
@@ -49,12 +51,14 @@ class PersonalBottomBarWidget extends StatelessWidget {
   }
 
   Widget _buildInPersonWidget(BuildContext context) {
+    final isValid = InPersonalScheduleValidator().validate(viewModel.digitalCertificatePersonalModel).isValid;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         ButtonWidget(
           text: 'Fazer agendamento e-CPF',
-          isDisabled: viewModel.loadCommand.isRunning,
+          isDisabled: !isValid || viewModel.loadCommand.isRunning,
           onPressed: () => _navigateToScheduledScreen(context),
         ),
         SizedBox(height: Tokens.spacing.s16),
@@ -69,12 +73,14 @@ class PersonalBottomBarWidget extends StatelessWidget {
   }
 
   Widget _buildOnlineScheduleWidget(BuildContext context) {
+    final isValid = OnlineScheduleValidator().validate(viewModel.digitalCertificatePersonalModel).isValid;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         ButtonWidget(
           text: 'Fazer agendamento e-CPF',
-          isDisabled: viewModel.loadCommand.isRunning,
+          isDisabled: !isValid || viewModel.loadCommand.isRunning,
           onPressed: () => _navigateToScheduledScreen(context),
         ),
         SizedBox(height: Tokens.spacing.s16),

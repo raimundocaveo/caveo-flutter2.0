@@ -1,11 +1,13 @@
 class DigitalCertificateRadioOption {
-  final String title;
-  final String description;
+  final int id;
+  final String distance;
+  final String address;
   final bool isRecommended;
 
   DigitalCertificateRadioOption({
-    required this.title,
-    required this.description,
+    required this.id,
+    required this.distance,
+    required this.address,
     this.isRecommended = false,
   });
 }

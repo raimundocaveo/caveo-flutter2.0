@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
@@ -8,6 +9,8 @@ import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_content_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
+import '../domain/models/digital_certificate_personal_model.dart';
+import '../view_models/personal_viewmodel.dart';
 
 class PersonalSchedulePlaceScreen extends StatefulWidget {
   const PersonalSchedulePlaceScreen({
@@ -19,14 +22,51 @@ class PersonalSchedulePlaceScreen extends StatefulWidget {
 }
 
 class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScreen> {
-  int? selectedIndex;
+  late PersonalViewModel viewModel;
+
+  int? _selectedId;
+
+  final options = [
+    DigitalCertificateRadioOption(
+      id: 1,
+      distance: 'À 2.5 km de você',
+      address: 'R. Funchal, 263 - Vila Olímpia, São Paulo - SP, 04551-060',
+      isRecommended: true,
+    ),
+    DigitalCertificateRadioOption(
+      id: 2,
+      distance: 'À 8 km de você',
+      address: 'Travessa São Manuel - Sapopemba, São Paulo - SP, 03276-112',
+    ),
+    DigitalCertificateRadioOption(
+      id: 3,
+      distance: 'À 12 km de você',
+      address: 'Rua Antônio Esper - Jardim São Luís, São Paulo - SP, 05844-010',
+    ),
+  ];
 
   @override
   void initState() {
     super.initState();
+
+    viewModel = Provider.of<PersonalViewModel>(context, listen: false);
+
+    _selectedId = viewModel.digitalCertificatePersonalModel.place?.id;
   }
 
   void _handleConfirm() {
+    if (_selectedId == null) {
+      return;
+    }
+
+    final place = options.firstWhere((o) => o.id == _selectedId);
+
+    viewModel.updatePlace(Place(
+      id: place.id,
+      address: place.address,
+      distance: place.distance,
+    ));
+
     Navigator.pop(context, true);
   }
 
@@ -34,32 +74,14 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
     Navigator.pop(context, false);
   }
 
-  void _onSelectionChanged(int index, DigitalCertificateRadioOption option) {
+  void _onSelectionChanged(int id, DigitalCertificateRadioOption option) {
     setState(() {
-      selectedIndex = index;
+      _selectedId = id;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final options = [
-      DigitalCertificateRadioOption(
-        title: 'À 2.5 km de você',
-        description: 'R. Funchal, 263 - Vila Olímpia, São Paulo - SP, 04551-060',
-        isRecommended: true,
-      ),
-      DigitalCertificateRadioOption(
-        title: 'À 8 km de você',
-        description: 'Travessa São Manuel - Sapopemba, São Paulo - SP, 03276-112',
-      ),
-      DigitalCertificateRadioOption(
-        title: 'À 12 km de você',
-        description: 'Rua Antônio Esper - Jardim São Luís, São Paulo - SP, 05844-010',
-      ),
-    ];
-  
-    int? selectedIndex;
-
     return DigitalCertificateScaffoldWidget(
       onRefresh: () async {},
       appBarBackgroundColor: Tokens.colors.lightBackground.s100,
@@ -73,7 +95,7 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
         mediaQuery: MediaQuery.of(context),
         children: [
           DigitalCertificateRadioWidget(
-            selectedIndex: selectedIndex ?? 0,
+            selectedId: _selectedId,
             onSelectionChanged: _onSelectionChanged,
             options: options,
           ),

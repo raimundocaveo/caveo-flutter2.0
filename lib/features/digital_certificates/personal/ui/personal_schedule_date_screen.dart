@@ -9,8 +9,17 @@ import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
 
 class PersonalScheduleDateScreen extends StatefulWidget {
+  final DateTime? selectedDate;
+  final Function(DateTime) onDateConfirmed;
+  final DateTime? selectedTime;
+  final Function(DateTime) onTimeConfirmed;
+
   const PersonalScheduleDateScreen({
     super.key,
+    this.selectedDate,
+    required this.onDateConfirmed,
+    this.selectedTime,
+    required this.onTimeConfirmed,
   });
 
   @override
@@ -18,17 +27,26 @@ class PersonalScheduleDateScreen extends StatefulWidget {
 }
 
 class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen> {
+  DateTime? _selectedDate;
+  DateTime? _selectedTime;
+
   @override
   void initState() {
     super.initState();
-  }
 
-  @override
-  void dispose() {
-    super.dispose();
+    _selectedDate = widget.selectedDate;
+    _selectedTime = widget.selectedTime;
   }
 
   void _handleConfirm() {
+    if (_selectedDate != null) {
+      widget.onDateConfirmed(_selectedDate!);
+    }
+
+    if (_selectedTime != null) {
+      widget.onTimeConfirmed(_selectedTime!);
+    }
+
     Navigator.pop(context, true);
   }
 
@@ -51,8 +69,12 @@ class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen>
         mediaQuery: MediaQuery.of(context),
         children: [
           DigitalCertificateCalendarWidget(
-            selectedDate: null,
-            onDateSelected: (date) {},
+            selectedDate: _selectedDate,
+            onDateSelected: (date) {
+              setState(() {
+                _selectedDate = date;
+              });
+            },
           ),
         ],
       ),

@@ -8,7 +8,6 @@ import '../../ui/digital_certificate_scaffold_content_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
 import '../domain/models/digital_certificate_personal_model.dart';
-import '../view_models/personal_options_viewmodel.dart';
 import '../view_models/personal_viewmodel.dart';
 import 'widgets/personal_options_radio/personal_options_option.dart';
 import 'widgets/personal_options_radio/personal_options_radio_widget.dart';
@@ -21,34 +20,19 @@ class PersonalOptionsScreen extends StatefulWidget {
 }
 
 class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
-  late PersonalOptionsViewModel viewModel;
-  late PersonalViewModel viewModelPersonal;
+  late PersonalViewModel viewModel;
 
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      viewModel = Provider.of<PersonalOptionsViewModel>(context, listen: false);
-      viewModelPersonal = Provider.of<PersonalViewModel>(context, listen: false);
-      viewModel.selectScheduleTypeCommand.addListener(_listenableSelectScheduleType);
+      viewModel = Provider.of<PersonalViewModel>(context, listen: false);
     });
   }
 
-  @override
-  void dispose() {
-    viewModel.selectScheduleTypeCommand.removeListener(_listenableSelectScheduleType);
-    super.dispose();
-  }
-
-  Future<void> _listenableSelectScheduleType() async {
-    if (viewModel.selectScheduleTypeCommand.isSuccess) {
-      Navigator.pop(context, true);
-    }
-  }
-
   void _handleConfirm() {
-    viewModelPersonal.updateScheduleType(viewModel.selectedScheduleType);
+    viewModel.updateScheduleType(viewModel.selectedScheduleType);
     Navigator.pop(context, true);
   }
 
@@ -75,7 +59,7 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<PersonalOptionsViewModel>();
+    final viewModel = context.watch<PersonalViewModel>();
 
     final selectedIndex = options.indexWhere((option) => option.type == viewModel.selectedScheduleType);
 

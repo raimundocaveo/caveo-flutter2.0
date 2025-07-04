@@ -72,8 +72,19 @@ class _PersonalScreenState extends State<PersonalScreen> {
     final scheduleType = viewModel.digitalCertificatePersonalModel.scheduleType;
 
     final widgetMap = {
-      DigitalCertificateScheduleType.inPerson: const InPersonFormWidget(),
-      DigitalCertificateScheduleType.onlineSchedule: const OnlineScheduleFormWidget(),
+      DigitalCertificateScheduleType.inPerson: InPersonFormWidget(
+        date: viewModel.digitalCertificatePersonalModel.date,
+        onDateConfirmed: (date) => viewModel.updateDate(date),
+        time: viewModel.digitalCertificatePersonalModel.time,
+        onTimeConfirmed: (time) => viewModel.updateTime(time),
+        place: viewModel.digitalCertificatePersonalModel.place?.address,
+      ),
+      DigitalCertificateScheduleType.onlineSchedule: OnlineScheduleFormWidget(
+        date: viewModel.digitalCertificatePersonalModel.date,
+        onDateConfirmed: (date) => viewModel.updateDate(date),
+        time: viewModel.digitalCertificatePersonalModel.time,
+        onTimeConfirmed: (time) => viewModel.updateTime(time),
+      ),
     };
 
     return DigitalCertificateScaffoldWidget(

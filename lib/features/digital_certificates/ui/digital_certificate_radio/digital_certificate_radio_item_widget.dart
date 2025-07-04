@@ -19,9 +19,9 @@ class DigitalCertificateRadioItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final containerColor = isSelected ? Tokens.colors.success.s50 : Tokens.colors.lightBackground.s500;
 
-    final titleColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s500;
+    final distanceColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s500;
 
-    final descriptionColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s500;
+    final addressColor = isSelected ? Tokens.colors.success.s600 : Tokens.colors.neutralDark.s500;
 
     final icon = isSelected ? Icons.check_circle : Icons.radio_button_off;
 
@@ -75,9 +75,9 @@ class DigitalCertificateRadioItemWidget extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  option.title,
+                                  option.distance,
                                   style: Tokens.typography.paragraph01Medium.copyWith(
-                                    color: titleColor,
+                                    color: distanceColor,
                                   ),
                                 ),
                                 if (option.isRecommended) ...[
@@ -105,9 +105,9 @@ class DigitalCertificateRadioItemWidget extends StatelessWidget {
                             ),
                             SizedBox(height: Tokens.spacing.s8),
                             Text(
-                              option.description,
+                              option.address,
                               style: Tokens.typography.paragraph02Regular.copyWith(
-                                color: descriptionColor,
+                                color: addressColor,
                               ),
                             ),
                           ],

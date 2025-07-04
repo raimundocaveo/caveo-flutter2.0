@@ -5,13 +5,13 @@ import 'digital_certificate_radio_item_widget.dart';
 import 'digital_certificate_radio_options.dart';
 
 class DigitalCertificateRadioWidget extends StatefulWidget {
-  final int selectedIndex;
+  final int? selectedId;
   final Function(int, DigitalCertificateRadioOption) onSelectionChanged;
   final List<DigitalCertificateRadioOption> options;
 
   const DigitalCertificateRadioWidget({
     super.key,
-    this.selectedIndex = 0,
+    this.selectedId,
     required this.onSelectionChanged,
     required this.options,
   });
@@ -21,19 +21,20 @@ class DigitalCertificateRadioWidget extends StatefulWidget {
 }
 
 class _DigitalCertificateRadioWidgetState extends State<DigitalCertificateRadioWidget> {
-  int? _selectedIndex;
+  int? _selectedId;
 
   @override
   void initState() {
     super.initState();
-    _selectedIndex = widget.selectedIndex;
+    _selectedId = widget.selectedId;
   }
 
-  void _onSelectionChanged(int index, DigitalCertificateRadioOption option) {
+  void _onSelectionChanged(int id, DigitalCertificateRadioOption option) {
     setState(() {
-      _selectedIndex = index;
+      _selectedId = id;
     });
-    widget.onSelectionChanged(index, option);
+
+    widget.onSelectionChanged(id, option);
   }
 
   @override
@@ -45,11 +46,11 @@ class _DigitalCertificateRadioWidgetState extends State<DigitalCertificateRadioW
       separatorBuilder: (context, index) => SizedBox(height: Tokens.spacing.s16),
       itemBuilder: (context, index) {
         final option = widget.options[index];
-        final isSelected = _selectedIndex == index;
+        final isSelected = _selectedId == option.id;
         return DigitalCertificateRadioItemWidget(
           option: option,
           isSelected: isSelected,
-          onTap: () => _onSelectionChanged(index, option),
+          onTap: () => _onSelectionChanged(option.id, option),
         );
       },
     );

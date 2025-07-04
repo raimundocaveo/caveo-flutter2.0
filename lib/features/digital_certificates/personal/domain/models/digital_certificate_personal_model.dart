@@ -40,9 +40,24 @@ extension DigitalCertificateScheduleTypeX on DigitalCertificateScheduleType {
 }
 
 @unfreezed
+class Place with _$Place {
+  factory Place({
+    required int id,
+    required String address,
+    required String distance,
+  }) = _Place;
+
+  factory Place.fromJson(Map<String, dynamic> json) => _$PlaceFromJson(json);
+}
+
+
+@unfreezed
 class DigitalCertificatePersonalModel with _$DigitalCertificatePersonalModel {
   factory DigitalCertificatePersonalModel({
     required DigitalCertificateScheduleType scheduleType,
+    DateTime? date,
+    DateTime? time,
+    Place? place,
   }) = _DigitalCertificatePersonalModel;
 
   factory DigitalCertificatePersonalModel.fromJson(Map<String, dynamic> json) =>

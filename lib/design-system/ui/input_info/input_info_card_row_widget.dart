@@ -40,6 +40,7 @@ class InputInfoCardRowWidget extends StatelessWidget {
                 onTap: onTap,
               ),
             ),
+            SizedBox(width: Tokens.spacing.s16),
             GestureDetector(
               onTap: onTap,
               child: Text(
@@ -78,6 +79,8 @@ class InputInfoCardRowWidget extends StatelessWidget {
                 ? Tokens.colors.neutralDark.s500
                 : Tokens.colors.neutralDark.s100,
           ),
+          overflow: TextOverflow.ellipsis,
+          maxLines: 1,
         ),
         if (tag != null)
           Container(

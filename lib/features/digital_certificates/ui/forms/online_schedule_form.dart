@@ -8,18 +8,27 @@ import '../../personal/ui/personal_schedule_date_screen.dart';
 
 class OnlineScheduleFormWidget extends StatelessWidget {
   final DateTime? date;
-  final String? time;
+  final Function(DateTime) onDateConfirmed;
+  final DateTime? time;
+  final Function(DateTime) onTimeConfirmed;
 
   const OnlineScheduleFormWidget({
     super.key,
     this.date,
+    required this.onDateConfirmed,
     this.time,
+    required this.onTimeConfirmed,
   });
 
   void _handleDateTap(BuildContext context) {
     Navigator.of(context).push(
       context.createPageUpTransition(
-        const PersonalScheduleDateScreen(),
+        PersonalScheduleDateScreen(
+          selectedDate: date,
+          onDateConfirmed: onDateConfirmed,
+          selectedTime: time,
+          onTimeConfirmed: onTimeConfirmed,
+        ),
       ),
     );
   }
@@ -27,7 +36,12 @@ class OnlineScheduleFormWidget extends StatelessWidget {
   void _handleTimeTap(BuildContext context) {
     Navigator.of(context).push(
       context.createPageUpTransition(
-        const PersonalScheduleDateScreen(),
+        PersonalScheduleDateScreen(
+          selectedDate: date,
+          onDateConfirmed: onDateConfirmed,
+          selectedTime: time,
+          onTimeConfirmed: onTimeConfirmed,
+        ),
       ),
     );
   }
@@ -35,6 +49,7 @@ class OnlineScheduleFormWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dateFormatted = date != null ? DateFormat('dd/MM/yyyy').format(date!) : null;
+    final timeFormatted = time != null ? DateFormat('HH:mm').format(time!) : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,7 +72,7 @@ class OnlineScheduleFormWidget extends StatelessWidget {
             ),
             InputInfoRow(
               label: 'Horário do agendamento',
-              value: time,
+              value: timeFormatted,
               onTap: () => _handleTimeTap(context),
             ),
           ],

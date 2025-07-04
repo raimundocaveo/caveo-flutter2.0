@@ -30,11 +30,6 @@ class _PersonalScheduledScreenState extends State<PersonalScheduledScreen> {
   }
 
   @override
-  void dispose() {
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
 
