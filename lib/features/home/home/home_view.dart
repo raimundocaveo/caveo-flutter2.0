@@ -104,35 +104,6 @@ class HomeView extends StatelessWidget {
                     SingleChildScrollView(
                       child: Column(
                         children: [
-                          ButtonWidget(
-                            text: 'Deletar token',
-                            onPressed: () async {
-                              final beforeToken = await SessionManager
-                                  .instance.secureStorage
-                                  .read(key: 'token');
-                              debugPrint(
-                                  'Token antes de deletar: $beforeToken');
-
-                              final beforeRefreshToken = await SessionManager
-                                  .instance.secureStorage
-                                  .read(key: 'refreshToken');
-                              debugPrint(
-                                  'refresh token antes de deletar: $beforeRefreshToken');
-
-                              await SessionManager.instance.secureStorage
-                                  .delete(key: 'token');
-                              final token = await SessionManager
-                                  .instance.secureStorage
-                                  .read(key: 'token');
-                              debugPrint('Token deletado: $token');
-
-                              final refreshToken = await SessionManager
-                                  .instance.secureStorage
-                                  .read(key: 'refreshToken');
-                              debugPrint(
-                                  'refresh token deletado: $refreshToken');
-                            },
-                          ),
                           HomeHeaderWidget(viewModel: viewModel),
                           HomeMainContent(vm: viewModel),
                         ],
