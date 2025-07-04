@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
+import '../../../../support/extensions/general_extensions.dart';
 import '../../data/models/digital_certificate_place.dart';
 import '../../ui/digital_certificate_radio/digital_certificate_radio_options.dart';
 import '../../ui/digital_certificate_radio/digital_certificate_radio_widget.dart';
@@ -26,32 +27,27 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
 
   int? _selectedId;
 
-  final options = [
-    DigitalCertificateRadioOption(
-      id: 1,
-      distance: 'À 2.5 km de você',
-      address: 'R. Funchal, 263 - Vila Olímpia, São Paulo - SP, 04551-060',
-      isRecommended: true,
-    ),
-    DigitalCertificateRadioOption(
-      id: 2,
-      distance: 'À 8 km de você',
-      address: 'Travessa São Manuel - Sapopemba, São Paulo - SP, 03276-112',
-    ),
-    DigitalCertificateRadioOption(
-      id: 3,
-      distance: 'À 12 km de você',
-      address: 'Rua Antônio Esper - Jardim São Luís, São Paulo - SP, 05844-010',
-    ),
-  ];
-
   @override
   void initState() {
     super.initState();
 
     viewModel = Provider.of<PersonalViewModel>(context, listen: false);
+    viewModel.loadDigitalCertificatePlacesCommand.addListener(_listenableLoad);
+    viewModel.loadDigitalCertificatePlacesCommand.execute();
+  }
 
-    _selectedId = viewModel.personalModel.place?.id;
+  @override
+  void dispose() {
+    viewModel.loadDigitalCertificatePlacesCommand.removeListener(_listenableLoad);
+    super.dispose();
+  }
+
+  Future<void> _listenableLoad() async {
+    if (viewModel.digitalCertificatePlaces.isNotEmpty) {
+      setState(() {
+        _selectedId = viewModel.personalModel.place?.id;
+      });
+    }
   }
 
   void _handleConfirm() {
@@ -59,7 +55,7 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
       return;
     }
 
-    final place = options.firstWhere((o) => o.id == _selectedId);
+    final place = viewModel.digitalCertificatePlaces.firstWhere((o) => o.id == _selectedId);
 
     viewModel.updatePlace(DigitalCertificatePlace(
       id: place.id,
@@ -82,8 +78,19 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<PersonalViewModel>();
+
+    final options = viewModel.digitalCertificatePlaces.map((place) {
+      return DigitalCertificateRadioOption(
+        id: place.id,
+        distance: place.distance,
+        address: place.address,
+        isRecommended: place.isRecommended
+      ); 
+    }).toList();
+
     return DigitalCertificateScaffoldWidget(
-      onRefresh: () async {},
+      onRefresh: viewModel.loadDigitalCertificatePlacesCommand.execute,
       appBarBackgroundColor: Tokens.colors.lightBackground.s100,
       topBar: DigitalCertificateScaffoldTopBarWidget.defaultStyle(
         title: 'Escolha o local de agendamento',
@@ -93,6 +100,7 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
       ),
       content: DigitalCertificateScaffoldContentWidget(
         mediaQuery: MediaQuery.of(context),
+        isLoading: viewModel.loadDigitalCertificatePlacesCommand.isRunning,
         children: [
           DigitalCertificateRadioWidget(
             selectedId: _selectedId,
@@ -105,6 +113,7 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
         child: ButtonWidget(
           text: 'Confirmar',
           onPressed: _handleConfirm,
+          isDisabled: viewModel.loadDigitalCertificatePlacesCommand.isRunning || _selectedId.isNull()
         ),
       ),
     );

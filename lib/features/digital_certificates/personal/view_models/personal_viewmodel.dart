@@ -10,6 +10,8 @@ import '../../data/repositories/digital_certificate_repository.dart';
 import '../domain/models/digital_certificate_personal_model.dart';
 
 class PersonalViewModel extends ChangeNotifier {
+  final DigitalCertificateRepository _digitalCertificateRepository;
+
   DigitalCertificatePersonalModel personalModel;
 
   DigitalCertificateScheduleType get scheduleType => personalModel.scheduleType;
@@ -20,10 +22,15 @@ class PersonalViewModel extends ChangeNotifier {
 
   late final Command0 loadCommand = Command0(_handleLoad);
 
+  late final Command0 loadDigitalCertificatePlacesCommand = Command0(_handleLoadDigitalCertificatePlaces);
+
+  List<DigitalCertificatePlace> digitalCertificatePlaces = [];
+
   PersonalViewModel({
     required this.personalModel,
     required DigitalCertificateRepository digitalCertificateRepository,
-  }) : selectedScheduleType = personalModel.scheduleType;
+  })  : selectedScheduleType = personalModel.scheduleType,
+        _digitalCertificateRepository = digitalCertificateRepository;
 
   AsyncResult<Unit> _handleLoad() async {
     try {
@@ -48,6 +55,26 @@ class PersonalViewModel extends ChangeNotifier {
       return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
+    }
+  }
+
+  AsyncResult<Unit> _handleLoadDigitalCertificatePlaces() async {
+    try {
+      final places = await _digitalCertificateRepository.getDigitalCertificatePlaces();
+
+      if (places.isError()) {
+        return Failure(Exception(places));
+      }
+
+      digitalCertificatePlaces = places.getOrNull() ?? [];
+
+      notifyListeners();
+
+      return const Success(unit);
+    } on DioException catch (e) {
+      return Failure(Exception(e));
+    } on Exception catch (e) {
+      return Failure(Exception(e));
     }
   }
 

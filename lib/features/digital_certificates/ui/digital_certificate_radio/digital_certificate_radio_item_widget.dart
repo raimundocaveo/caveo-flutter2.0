@@ -75,9 +75,9 @@ class DigitalCertificateRadioItemWidget extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  option.distance,
+                                  option.distance != null ? option.distance! : 'Distância não encontrada',
                                   style: Tokens.typography.paragraph01Medium.copyWith(
-                                    color: distanceColor,
+                                    color: option.distance != null ? distanceColor : Tokens.colors.neutralDark.s100,
                                   ),
                                 ),
                                 if (option.isRecommended) ...[

@@ -25,8 +25,10 @@ mixin _$DigitalCertificatePlace {
   set id(int value) => throw _privateConstructorUsedError;
   String get address => throw _privateConstructorUsedError;
   set address(String value) => throw _privateConstructorUsedError;
-  String get distance => throw _privateConstructorUsedError;
-  set distance(String value) => throw _privateConstructorUsedError;
+  String? get distance => throw _privateConstructorUsedError;
+  set distance(String? value) => throw _privateConstructorUsedError;
+  bool get isRecommended => throw _privateConstructorUsedError;
+  set isRecommended(bool value) => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -40,7 +42,7 @@ abstract class $DigitalCertificatePlaceCopyWith<$Res> {
           $Res Function(DigitalCertificatePlace) then) =
       _$DigitalCertificatePlaceCopyWithImpl<$Res, DigitalCertificatePlace>;
   @useResult
-  $Res call({int id, String address, String distance});
+  $Res call({int id, String address, String? distance, bool isRecommended});
 }
 
 /// @nodoc
@@ -59,7 +61,8 @@ class _$DigitalCertificatePlaceCopyWithImpl<$Res,
   $Res call({
     Object? id = null,
     Object? address = null,
-    Object? distance = null,
+    Object? distance = freezed,
+    Object? isRecommended = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -70,10 +73,14 @@ class _$DigitalCertificatePlaceCopyWithImpl<$Res,
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
               as String,
-      distance: null == distance
+      distance: freezed == distance
           ? _value.distance
           : distance // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
+      isRecommended: null == isRecommended
+          ? _value.isRecommended
+          : isRecommended // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -87,7 +94,7 @@ abstract class _$$DigitalCertificatePlaceImplCopyWith<$Res>
       __$$DigitalCertificatePlaceImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String address, String distance});
+  $Res call({int id, String address, String? distance, bool isRecommended});
 }
 
 /// @nodoc
@@ -105,7 +112,8 @@ class __$$DigitalCertificatePlaceImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? address = null,
-    Object? distance = null,
+    Object? distance = freezed,
+    Object? isRecommended = null,
   }) {
     return _then(_$DigitalCertificatePlaceImpl(
       id: null == id
@@ -116,10 +124,14 @@ class __$$DigitalCertificatePlaceImplCopyWithImpl<$Res>
           ? _value.address
           : address // ignore: cast_nullable_to_non_nullable
               as String,
-      distance: null == distance
+      distance: freezed == distance
           ? _value.distance
           : distance // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
+      isRecommended: null == isRecommended
+          ? _value.isRecommended
+          : isRecommended // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -128,7 +140,10 @@ class __$$DigitalCertificatePlaceImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$DigitalCertificatePlaceImpl implements _DigitalCertificatePlace {
   _$DigitalCertificatePlaceImpl(
-      {required this.id, required this.address, required this.distance});
+      {required this.id,
+      required this.address,
+      this.distance,
+      this.isRecommended = false});
 
   factory _$DigitalCertificatePlaceImpl.fromJson(Map<String, dynamic> json) =>
       _$$DigitalCertificatePlaceImplFromJson(json);
@@ -138,11 +153,14 @@ class _$DigitalCertificatePlaceImpl implements _DigitalCertificatePlace {
   @override
   String address;
   @override
-  String distance;
+  String? distance;
+  @override
+  @JsonKey()
+  bool isRecommended;
 
   @override
   String toString() {
-    return 'DigitalCertificatePlace(id: $id, address: $address, distance: $distance)';
+    return 'DigitalCertificatePlace(id: $id, address: $address, distance: $distance, isRecommended: $isRecommended)';
   }
 
   @JsonKey(ignore: true)
@@ -164,7 +182,8 @@ abstract class _DigitalCertificatePlace implements DigitalCertificatePlace {
   factory _DigitalCertificatePlace(
       {required int id,
       required String address,
-      required String distance}) = _$DigitalCertificatePlaceImpl;
+      String? distance,
+      bool isRecommended}) = _$DigitalCertificatePlaceImpl;
 
   factory _DigitalCertificatePlace.fromJson(Map<String, dynamic> json) =
       _$DigitalCertificatePlaceImpl.fromJson;
@@ -176,8 +195,11 @@ abstract class _DigitalCertificatePlace implements DigitalCertificatePlace {
   String get address;
   set address(String value);
   @override
-  String get distance;
-  set distance(String value);
+  String? get distance;
+  set distance(String? value);
+  @override
+  bool get isRecommended;
+  set isRecommended(bool value);
   @override
   @JsonKey(ignore: true)
   _$$DigitalCertificatePlaceImplCopyWith<_$DigitalCertificatePlaceImpl>

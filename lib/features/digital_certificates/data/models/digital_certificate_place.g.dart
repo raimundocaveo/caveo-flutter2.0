@@ -11,7 +11,8 @@ _$DigitalCertificatePlaceImpl _$$DigitalCertificatePlaceImplFromJson(
     _$DigitalCertificatePlaceImpl(
       id: (json['id'] as num).toInt(),
       address: json['address'] as String,
-      distance: json['distance'] as String,
+      distance: json['distance'] as String?,
+      isRecommended: json['isRecommended'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$$DigitalCertificatePlaceImplToJson(
@@ -20,4 +21,5 @@ Map<String, dynamic> _$$DigitalCertificatePlaceImplToJson(
       'id': instance.id,
       'address': instance.address,
       'distance': instance.distance,
+      'isRecommended': instance.isRecommended,
     };

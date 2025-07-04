@@ -3,8 +3,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../../../support/extensions/async_result_exception.dart';
-import '../data/models/digital_certificate_place.dart';
-import '../personal/domain/models/get_digital_certificate_places_response.dart';
+import '../data/models/digital_certificate_address_raw.dart';
 import 'digital_certificate_service.dart';
 
 class DigitalCertificateServiceImpl implements DigitalCertificateService {
@@ -15,7 +14,7 @@ class DigitalCertificateServiceImpl implements DigitalCertificateService {
   }) : _httpClient = httpClient;
 
   @override
-  AsyncResult<List<DigitalCertificatePlace>> getDigitalCertificatePlaces() async {
+  AsyncResult<List<DigitalCertificateAddressRaw>> getDigitalCertificatePlaces() async {
     try {
       final result = await _httpClient.get(
         '/digital-certificate/places',
@@ -27,9 +26,9 @@ class DigitalCertificateServiceImpl implements DigitalCertificateService {
         return Failure(AsyncResultException('Erro ao buscar locais de agendamento'));
       }
 
-      final data = GetDigitalCertificatePlacesResponse.fromJson(response.data);
+      final addresses = response.data as List<dynamic>;
 
-      return Success(data.places);
+      return Success(addresses.map((e) => DigitalCertificateAddressRaw.fromJson(e)).toList());
     } on DioException catch (e) {
       return Failure(AsyncResultException('Erro ao buscar locais de agendamento: $e'));
     } on Exception catch (e) {

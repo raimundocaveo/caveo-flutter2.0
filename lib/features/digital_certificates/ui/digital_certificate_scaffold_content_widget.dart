@@ -19,24 +19,24 @@ class DigitalCertificateScaffoldContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: ValueNotifier(isLoading),
-      builder: (_, __, ___) {
-        if (isLoading) {
-          return SizedBox(
+    if (isLoading) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          SizedBox(
             height: mediaQuery.size.height * 0.5,
             child: const Center(child: LoadingPlaceholder()),
-          );
-        }
-
-        return ListView(
-          padding: contentPaddings ?? EdgeInsets.symmetric(
-            horizontal: Tokens.spacing.s20,
           ),
-          physics: const AlwaysScrollableScrollPhysics(),
-          children: children,
-        );
-      },
+        ],
+      );
+    }
+
+    return ListView(
+      padding: contentPaddings ?? EdgeInsets.symmetric(
+        horizontal: Tokens.spacing.s20,
+      ),
+      physics: const AlwaysScrollableScrollPhysics(),
+      children: children,
     );
   }
 }
