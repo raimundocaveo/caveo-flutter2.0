@@ -7,6 +7,7 @@ import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_content_widget.dart';
 import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
+import '../../ui/digital_certificate_time_picker_widget.dart';
 
 class PersonalScheduleDateScreen extends StatefulWidget {
   final DateTime? selectedDate;
@@ -38,7 +39,19 @@ class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen>
     _selectedTime = widget.selectedTime;
   }
 
-  void _handleConfirm() {
+  void onDateSelected (date) {
+    setState(() {
+      _selectedDate = date;
+    });
+  }
+
+  void onTimeSelected (time) {
+    setState(() {
+      _selectedTime = time;
+    });
+  }
+
+  void handleConfirm() {
     if (_selectedDate != null) {
       widget.onDateConfirmed(_selectedDate!);
     }
@@ -50,12 +63,17 @@ class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen>
     Navigator.pop(context, true);
   }
 
-  void _handleBack() {
+  void handleBack() {
     Navigator.pop(context, false);
   }
 
   @override
   Widget build(BuildContext context) {
+    final timers = [
+      DateTime(2025, 7, 4, 9),
+      DateTime(2025, 7, 4, 9, 30)
+    ];
+
     return DigitalCertificateScaffoldWidget(
       onRefresh: () async {},
       appBarBackgroundColor: Tokens.colors.lightBackground.s100,
@@ -63,25 +81,37 @@ class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen>
         title: 'Escolha a data de agendamento',
         description: 'A data de agendamento é a data que você vai emitir o certificado digital.',
         icon: Icons.close,
-        onBackPressed: _handleBack,
+        onBackPressed: handleBack,
       ),
       content: DigitalCertificateScaffoldContentWidget(
         mediaQuery: MediaQuery.of(context),
         children: [
-          DigitalCertificateCalendarWidget(
-            selectedDate: _selectedDate,
-            onDateSelected: (date) {
-              setState(() {
-                _selectedDate = date;
-              });
-            },
-          ),
+          Container(
+            decoration: BoxDecoration(
+              color: Tokens.colors.lightBackground.s500,
+              borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
+            ),
+            child: Column(
+              children: [
+                DigitalCertificateCalendarWidget(
+                  selectedDate: _selectedDate,
+                  onDateSelected: onDateSelected,
+                ),
+                DigitalCertificateTimePickerWidget(
+                  timers: timers,
+                  initialSelectedTime: _selectedTime,
+                  onTimeSelected: onTimeSelected,
+                )
+              ]
+            ),
+          )
         ],
       ),
       bottomBar: DigitalCertificateScaffoldBottomBarWidget(
         child: ButtonWidget(
           text: 'Confirmar',
-          onPressed: _handleConfirm,
+          onPressed: handleConfirm,
+          isDisabled: _selectedDate == null || _selectedTime == null,
         ),
       ),
     );
