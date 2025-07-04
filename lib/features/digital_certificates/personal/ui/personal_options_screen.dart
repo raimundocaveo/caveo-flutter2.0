@@ -32,7 +32,10 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
   }
 
   void _handleConfirm() {
-    viewModel.updateScheduleType(viewModel.selectedScheduleType);
+    if (viewModel.selectedScheduleType != viewModel.digitalCertificatePersonalModel.scheduleType) {
+      viewModel.updateScheduleType(viewModel.selectedScheduleType);
+    }
+
     Navigator.pop(context, true);
   }
 
