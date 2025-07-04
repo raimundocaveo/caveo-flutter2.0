@@ -5,6 +5,7 @@ import '../../../design-system/tokens.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../view_models/digital_certificate_personal_options_viewmodel.dart';
+import 'digital_certificate_personal_calendar.dart';
 import 'widgets/digital_certificate_personal_options/digital_certificate_personal_options_bottom_bar.dart';
 
 class DigitalCertificatePersonalScheduleDateScreen extends StatefulWidget {
@@ -15,10 +16,9 @@ class DigitalCertificatePersonalScheduleDateScreen extends StatefulWidget {
 }
 
 class _DigitalCertificatePersonalScheduleDateScreenState extends State<DigitalCertificatePersonalScheduleDateScreen> {
-
   @override
   void initState() {
-    super.initState();  
+    super.initState();
   }
 
   @override
@@ -33,7 +33,6 @@ class _DigitalCertificatePersonalScheduleDateScreenState extends State<DigitalCe
   void _handleBack() {
     Navigator.pop(context, false);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +76,10 @@ class _DigitalCertificatePersonalScheduleDateScreenState extends State<DigitalCe
                 ),
               ),
               SizedBox(height: Tokens.spacing.s12),
+              DigitalCertificatePersonalCalendar(
+                selectedDate: null,
+                onDateSelected: (date) {},
+              ),
             ],
           ),
         ),

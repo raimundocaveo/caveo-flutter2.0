@@ -7,11 +7,15 @@ import '../../../view_models/digital_certificate_personal_options_viewmodel.dart
 class DigitalCertificatePersonalOptionsBottomBar extends StatelessWidget {
   final DigitalCertificatePersonalOptionsViewModel viewModel;
   final VoidCallback onConfirm;
+  final bool disabled;
+  final bool loading;
 
   const DigitalCertificatePersonalOptionsBottomBar({
     super.key,
     required this.viewModel,
     required this.onConfirm,
+    this.disabled = false,
+    this.loading = false,
   });
 
   @override
@@ -42,6 +46,8 @@ class DigitalCertificatePersonalOptionsBottomBar extends StatelessWidget {
         child: ButtonWidget(
           text: 'Confirmar',
           onPressed: onConfirm,
+          isDisabled: disabled,
+          isLoading: loading,
         ),
       ),
     );
