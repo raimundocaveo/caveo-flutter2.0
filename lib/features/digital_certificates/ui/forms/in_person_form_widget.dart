@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../view_models/personal_viewmodel.dart';
-import '../../personal_schedule_date_screen.dart';
-import '../../personal_schedule_place_screen.dart';
+import '../../personal/ui/personal_schedule_date_screen.dart';
+import '../../personal/ui/personal_schedule_place_screen.dart';
 
 class InPersonFormWidget extends StatelessWidget {
-  final PersonalViewModel viewModel;
+  final DateTime? date;
+  final String? time;
+  final String? place;
 
   const InPersonFormWidget({
     super.key,
-    required this.viewModel,
+    this.date,
+    this.time,
+    this.place,
   });
 
   @override
@@ -33,7 +37,7 @@ class InPersonFormWidget extends StatelessWidget {
           rows: [
             InputInfoRow(
               label: 'Data de agendamento',
-              value: '10/05/2025',
+              value: date != null ? DateFormat('dd/MM/yyyy').format(date!) : null,
               onTap: () {
                 Navigator.of(context).push(
                   context.createPageUpTransition(
@@ -44,12 +48,12 @@ class InPersonFormWidget extends StatelessWidget {
             ),
             InputInfoRow(
               label: 'Horário do agendamento',
-              value: '10:00',
+              value: time,
               onTap: () {},
             ),
             InputInfoRow(
               label: 'Local do agendamento',
-              value: 'R. Funchal, 263 - Vila Olímpia, São Paulo - SP, 04551-060',
+              value: place,
               onTap: () {
                 Navigator.of(context).push(
                   context.createPageUpTransition(

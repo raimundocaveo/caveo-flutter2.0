@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
-import '../../../view_models/personal_viewmodel.dart';
 
 class OnlineScheduleFormWidget extends StatelessWidget {
-  final PersonalViewModel viewModel;
+  final DateTime? date;
+  final String? time;
 
   const OnlineScheduleFormWidget({
     super.key,
-    required this.viewModel,
+    this.date,
+    this.time,
   });
 
   @override
@@ -30,12 +32,12 @@ class OnlineScheduleFormWidget extends StatelessWidget {
           rows: [
             InputInfoRow(
               label: 'Data de agendamento',
-              value: '10/05/2025',
+              value: date != null ? DateFormat('dd/MM/yyyy').format(date!) : null,
               onTap: () {},
             ),
             InputInfoRow(
               label: 'Horário do agendamento',
-              value: '10:00',
+              value: time,
               onTap: () {},
             ),
           ],
