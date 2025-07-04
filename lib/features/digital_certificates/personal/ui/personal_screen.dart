@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../design-system/elements/bottomsheets/fail_to_load_bottomsheet.dart';
+import '../../ui/digital_certificate_scaffold_bottom_bar_widget.dart';
+import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
+import '../../ui/digital_certificate_scaffold_widget.dart';
+import '../view_models/personal_viewmodel.dart';
+import 'personal_options_screen.dart';
+import 'widgets/digital_certificate_person_content/digital_certificate_personal_content.dart';
+import 'widgets/digital_certificate_personal_bottom_bar/digital_certificate_personal_bottom_bar_widget.dart';
+
+class PersonalScreen extends StatefulWidget {
+  const PersonalScreen({super.key});
+
+  @override
+  State<PersonalScreen> createState() => _PersonalScreenState();
+}
+
+class _PersonalScreenState extends State<PersonalScreen> {
+  late PersonalViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      viewModel = Provider.of<PersonalViewModel>(context, listen: false);
+      viewModel.loadCommand.addListener(_listenableLoad);
+      viewModel.loadCommand.execute();
+    });
+  }
+
+  @override
+  void dispose() {
+    viewModel.loadCommand.removeListener(_listenableLoad);
+    super.dispose();
+  }
+
+  Future<void> _listenableLoad() async {
+    if (viewModel.loadCommand.isFailure) {
+      await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        isDismissible: false,
+        elevation: 0,
+        builder: (_) => FailToLoadBottomsheetWidget(
+          onTapTryAgain: viewModel.loadCommand.execute,
+        ),
+      );
+    }
+  }
+
+  Future<void> _handlePushOptionsScreen() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const PersonalOptionsScreen()),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<PersonalViewModel>();
+    final mediaQuery = MediaQuery.of(context);
+
+    return DigitalCertificateScaffoldWidget(
+      onRefresh: viewModel.loadCommand.execute,
+      topBar: DigitalCertificateScaffoldTopBarWidget(
+        title: 'Agendamento do certificado digital Pessoa Física',
+        description: 'O certificado digital de pessoa física (e-CPF) é como uma identidade digital. Ele é necessário para abrir sua empresa.',
+        iconPath: Icons.arrow_back,
+        onBackPressed: () => Navigator.pop(context),
+      ),
+      content: DigitalCertificatePersonalContent(
+        viewModel: viewModel,
+        mediaQuery: mediaQuery,
+        onOptionsPressed: _handlePushOptionsScreen,
+      ),
+      bottomBar: DigitalCertificateScaffoldBottomBarWidget(
+        child: DigitalCertificatePersonalBottomBarWidget(viewModel: viewModel),
+      ),
+    );
+  }
+}
