@@ -27,26 +27,8 @@ class TokenExpiredDioException {
     );
   }
 
-  Future<void> _onError(error, handler) async {
-    if (error.response?.statusCode != 401 || _isLoggingOut) {
-      return handler.next(error);
-    }
-
-    try {
-      await _handleRefreshOrLogout();
-    } on Exception catch (_) {
-      return _cancelRequest(
-          error.requestOptions, handler, 'Falha no refresh/logout.');
-    }
-
-    final newToken = (await authStorage.getTokens()).getOrNull()?.token;
-    if (newToken == null) return handler.next(error);
-
-    final cloned = await _retryRequest(error.requestOptions, newToken);
-    return handler.resolve(cloned);
-  }
-
-  Future<void> _onRequest(options, handler) async {
+  Future<void> _onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
     if (_isLoggingOut) {
       return _cancelRequest(options, handler, 'Usuário está deslogando.');
     }
@@ -71,30 +53,69 @@ class TokenExpiredDioException {
     handler.next(options);
   }
 
-  Future<void> _handleRefreshOrLogout() async {
-    if (_isRefreshing) return _refreshCompleter!.future;
+  Future<void> _onError(
+      DioException error, ErrorInterceptorHandler handler) async {
+    if (error.response?.statusCode != 401 || _isLoggingOut) {
+      return handler.next(error);
+    }
+
+    AsyncResult<Unit> refreshResult;
+    try {
+      refreshResult = _handleRefreshOrLogout();
+    } on Exception catch (_) {
+      return _cancelRequest(
+          error.requestOptions, handler, 'Falha no refresh/logout.');
+    }
+
+    if (await refreshResult.isError()) {
+      return _cancelRequest(
+          error.requestOptions, handler, 'Token inválido após refresh.');
+    }
+
+    final token = (await authStorage.getTokens()).getOrNull()?.token;
+    if (token == null) {
+      return _cancelRequest(
+          error.requestOptions, handler, 'Token ausente após refresh.');
+    }
+
+    final cloned = await _retryRequest(error.requestOptions, token);
+    handler.resolve(cloned);
+  }
+
+  AsyncResult<Unit> _handleRefreshOrLogout() async {
+    if (_isRefreshing) {
+      await _refreshCompleter!.future;
+      return const Success(unit);
+    }
 
     _isRefreshing = true;
-    _refreshCompleter = Completer();
+    _refreshCompleter ??= Completer<void>();
 
     final result = await _tryRefreshToken();
 
     _isRefreshing = false;
-    _refreshCompleter!.complete();
+    if (!_refreshCompleter!.isCompleted) {
+      _refreshCompleter!.complete();
+    }
 
-    if (!result.isError()) return;
+    if (!result.isError()) return result;
 
-    if (_isLoggingOut) return _logoutCompleter!.future;
+    if (_isLoggingOut) {
+      await _logoutCompleter!.future;
+      return Failure(Exception('Logout em andamento'));
+    }
 
     _isLoggingOut = true;
-    _logoutCompleter = Completer();
+    _logoutCompleter ??= Completer<void>();
 
     await authStorage.deleteUser();
+    MobileRouter.redirectToAuthentication();
 
-    await MobileRouter.asyncRedirectToAuthentication();
+    if (!_logoutCompleter!.isCompleted) {
+      _logoutCompleter!.complete();
+    }
 
-    _logoutCompleter!.complete();
-    throw Exception('Logout executado');
+    return Failure(Exception('Logout executado'));
   }
 
   Future<Response<dynamic>> _retryRequest(RequestOptions opts, String token) {
@@ -116,6 +137,7 @@ class TokenExpiredDioException {
   AsyncResult<Unit> _tryRefreshToken() async {
     final tokens = await authStorage.getTokens();
     final refreshToken = tokens.getOrNull()?.refreshToken;
+
     if (tokens.isError() || refreshToken == null) {
       return Failure(Exception('Refresh token ausente'));
     }
@@ -123,6 +145,7 @@ class TokenExpiredDioException {
     final result = await AuthProviderCognito(dio: Dio())
         .refreshToken(refreshToken: refreshToken);
     final data = result.getOrNull();
+
     if (result.isError() || data == null) {
       return Failure(Exception('Falha ao renovar token'));
     }
@@ -134,7 +157,10 @@ class TokenExpiredDioException {
   }
 
   Future<void> _cancelRequest(
-      RequestOptions opts, dynamic handler, String message) {
+    RequestOptions opts,
+    dynamic handler,
+    String message,
+  ) {
     final exception = DioException(
       requestOptions: opts,
       error: message,
@@ -146,6 +172,7 @@ class TokenExpiredDioException {
     } else if (handler is ErrorInterceptorHandler) {
       handler.reject(exception);
     }
+
     return Future.value();
   }
 }
