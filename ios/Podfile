@@ -51,6 +51,12 @@ post_install do |installer|
       if config.name == 'Debug'
         config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
       end
+
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+        '$(inherited)',
+
+         'PERMISSION_LOCATION=1'
+      ]
     end
     if ['DatadogCore', 'DatadogInternal', 'DatadogCrashReporting', 'DatadogLogs'].include?(target.name)
       target.build_configurations.each do |config|

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:result_dart/result_dart.dart';
 
@@ -10,17 +11,17 @@ class GeolocationServiceImpl implements GeolocationService {
   @override
   AsyncResult<UserCoordinates> getUserCoordinates() async {
     try {
-      final permission = await Geolocator.checkPermission();
+      var currentPermission = await Geolocator.checkPermission();
 
-      if (permission == LocationPermission.denied) {
-        final newPermission = await Geolocator.requestPermission();
-
-        if (newPermission == LocationPermission.denied) {
-          return Failure(AsyncResultException('Permissão de localização negada.'));
-        }
+      if (currentPermission == LocationPermission.denied) {
+        currentPermission = await Geolocator.requestPermission();
       }
 
-      if (permission == LocationPermission.deniedForever) {
+      if (currentPermission == LocationPermission.denied) {
+        return Failure(AsyncResultException('Permissão de localização negada.'));
+      }
+
+      if (currentPermission == LocationPermission.deniedForever) {
         return Failure(AsyncResultException('Permissão de localização permanentemente negada.'));
       }
 

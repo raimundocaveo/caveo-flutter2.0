@@ -37,6 +37,8 @@
 		</dict>
 		<key>NSCameraUsageDescription</key>
 		<string>Para atualizar sua foto de perfil, conceda o acesso a sua câmera.</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Location permission is required.</string>
 		<key>NSFaceIDUsageDescription</key>
 		<string>Por favor, faça a autenticação para ir a tela principal</string>
 		<key>NSMicrophoneUsageDescription</key>
