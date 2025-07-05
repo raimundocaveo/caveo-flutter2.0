@@ -28,6 +28,7 @@ class OnlineScheduleFormWidget extends StatelessWidget {
           onDateConfirmed: onDateConfirmed,
           selectedTime: time,
           onTimeConfirmed: onTimeConfirmed,
+          type: PersonalScheduleDateScreenType.date,
         ),
       ),
     );
@@ -41,6 +42,7 @@ class OnlineScheduleFormWidget extends StatelessWidget {
           onDateConfirmed: onDateConfirmed,
           selectedTime: time,
           onTimeConfirmed: onTimeConfirmed,
+          type: PersonalScheduleDateScreenType.time,
         ),
       ),
     );

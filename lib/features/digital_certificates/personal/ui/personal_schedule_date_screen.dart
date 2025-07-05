@@ -9,11 +9,17 @@ import '../../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../../ui/digital_certificate_scaffold_widget.dart';
 import '../../ui/digital_certificate_time_picker_widget.dart';
 
+enum PersonalScheduleDateScreenType {
+  date,
+  time,
+}
+
 class PersonalScheduleDateScreen extends StatefulWidget {
   final DateTime? selectedDate;
   final Function(DateTime) onDateConfirmed;
   final DateTime? selectedTime;
   final Function(DateTime) onTimeConfirmed;
+  final PersonalScheduleDateScreenType type;
 
   const PersonalScheduleDateScreen({
     super.key,
@@ -21,6 +27,7 @@ class PersonalScheduleDateScreen extends StatefulWidget {
     required this.onDateConfirmed,
     this.selectedTime,
     required this.onTimeConfirmed,
+    required this.type,
   });
 
   @override
@@ -106,6 +113,7 @@ class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen>
                   timers: timers,
                   initialSelectedTime: _selectedTime,
                   onTimeSelected: onTimeSelected,
+                  isExpanded: widget.type == PersonalScheduleDateScreenType.time,
                 )
               ]
             ),

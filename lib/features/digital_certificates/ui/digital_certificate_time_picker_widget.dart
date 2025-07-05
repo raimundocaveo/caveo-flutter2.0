@@ -7,12 +7,14 @@ class DigitalCertificateTimePickerWidget extends StatefulWidget {
   final List<DateTime> timers;
   final DateTime? initialSelectedTime;
   final ValueChanged<DateTime>? onTimeSelected;
+  final bool isExpanded;
 
   const DigitalCertificateTimePickerWidget({
     Key? key,
     required this.timers,
     this.initialSelectedTime,
     this.onTimeSelected,
+    this.isExpanded = false,
   }) : super(key: key);
 
   @override
@@ -32,9 +34,13 @@ class _DigitalCertificateTimePickerWidgetState extends State<DigitalCertificateT
   @override
   Widget build(BuildContext context) {
     return ExpansionTile(
+      initiallyExpanded: widget.isExpanded,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
       ),
+      backgroundColor: Tokens.colors.lightBackground.s500,
+      collapsedBackgroundColor: Tokens.colors.lightBackground.s500,
+      collapsedIconColor: Tokens.colors.neutralDark.s500,
       iconColor: Tokens.colors.neutralDark.s500,
       title: Text(
         'Escolha o horário', 
