@@ -85,6 +85,11 @@ class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen>
       ),
       content: DigitalCertificateScaffoldContentWidget(
         mediaQuery: MediaQuery.of(context),
+        contentPaddings: EdgeInsets.only(
+          left: Tokens.spacing.s20,
+          right: Tokens.spacing.s20,
+          bottom: Tokens.spacing.s20,
+        ),
         children: [
           Container(
             decoration: BoxDecoration(

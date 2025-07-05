@@ -70,17 +70,13 @@ class _DigitalCertificateCalendarWidgetState extends State<DigitalCertificateCal
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        color: Tokens.colors.lightBackground.s500,
-        borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
-      ),
       padding: EdgeInsets.symmetric(
         horizontal: Tokens.spacing.s12,
         vertical: Tokens.spacing.s16,
       ),
       child: TableCalendar(
         locale: 'pt_BR',
-        firstDay: DateTime.utc(2020, 1, 1),
+        firstDay: DateTime.utc(2020),
         lastDay: DateTime.utc(2030, 12, 31),
         focusedDay: _focusedDay,
         selectedDayPredicate: (day) => isSameDay(_selectedDay, day),

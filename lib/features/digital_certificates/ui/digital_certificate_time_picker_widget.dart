@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../design-system/tokens.dart';
+
 class DigitalCertificateTimePickerWidget extends StatefulWidget {
   final List<DateTime> timers;
   final DateTime? initialSelectedTime;
@@ -19,7 +21,6 @@ class DigitalCertificateTimePickerWidget extends StatefulWidget {
 
 class _DigitalCertificateTimePickerWidgetState extends State<DigitalCertificateTimePickerWidget> {
   DateTime? _selectedTime;
-  bool _isExpanded = false;
   final _timeFormatter = DateFormat.Hm();
 
   @override
@@ -31,33 +32,72 @@ class _DigitalCertificateTimePickerWidgetState extends State<DigitalCertificateT
   @override
   Widget build(BuildContext context) {
     return ExpansionTile(
-      initiallyExpanded: _isExpanded,
-      onExpansionChanged: (expanded) {
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
+      ),
+      iconColor: Tokens.colors.neutralDark.s500,
+      title: Text(
+        'Escolha o horário', 
+        style: Tokens.typography.heading02Medium.copyWith(
+          color: Tokens.colors.neutralDark.s500,
+        ),
+      ),
+      children: [
+        ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) => _buildTimeTile(widget.timers[index]),
+          separatorBuilder: (context, index) => Divider(
+            color: Tokens.colors.darkBackground.s50,
+            height: 1,
+          ),
+          itemCount: widget.timers.length,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTimeTile(DateTime time) {
+    return GestureDetector(
+      onTap: () {
         setState(() {
-          _isExpanded = expanded;
+          _selectedTime = time;
         });
+
+        if (widget.onTimeSelected != null) {
+          widget.onTimeSelected?.call(time);
+        }
       },
-
-      title: const Text('Escolha o horário'),
-
-      children: widget.timers.map((time) {
-        return RadioListTile<DateTime>(
-          value: time,
-          groupValue: _selectedTime,
-          title: Text(_timeFormatter.format(time)),
-          onChanged: (value) {
-            if (value != null) {
-              setState(() {
-                _selectedTime = value;
-              });
-
-              if (widget.onTimeSelected != null) {
-                widget.onTimeSelected?.call(value);
-              }
-            }
-          },
-        );
-      }).toList(),
+      child: Container(
+        alignment: Alignment.centerLeft,
+        padding: EdgeInsets.symmetric(
+          horizontal: Tokens.spacing.s16,
+          vertical: Tokens.spacing.s24,
+        ),
+        decoration: BoxDecoration(
+          color: _selectedTime == time ? Tokens.colors.success.s50 : Tokens.colors.lightBackground.s500,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              _timeFormatter.format(time),
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
+            ),
+            SizedBox(
+              width: Tokens.spacing.s24,
+              height: Tokens.spacing.s24,
+              child: Icon(
+                _selectedTime == time ? Icons.check_circle : Icons.circle_outlined,
+                color: _selectedTime == time ? Tokens.colors.success.s500 : Tokens.colors.neutralDark.s300,
+                size: Tokens.spacing.s24,
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 }

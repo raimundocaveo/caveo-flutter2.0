@@ -64,7 +64,7 @@ class _PersonalOptionsScreenState extends State<PersonalOptionsScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalViewModel>();
 
-    final selectedIndex = options.indexWhere((option) => option.type == viewModel.selectedScheduleType);
+    final selectedIndex = options.indexWhere((option) => option.type == viewModel.personalModel.scheduleType);
 
     return DigitalCertificateScaffoldWidget(
       onRefresh: () async {},
