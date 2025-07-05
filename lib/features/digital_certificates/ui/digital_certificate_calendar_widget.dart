@@ -75,6 +75,7 @@ class _DigitalCertificateCalendarWidgetState extends State<DigitalCertificateCal
         vertical: Tokens.spacing.s16,
       ),
       child: TableCalendar(
+        availableGestures: AvailableGestures.none,
         locale: 'pt_BR',
         firstDay: DateTime.utc(2020),
         lastDay: DateTime.utc(2030, 12, 31),

@@ -104,6 +104,7 @@ class _PersonalScheduleDateScreenState extends State<PersonalScheduleDateScreen>
               borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
             ),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 DigitalCertificateCalendarWidget(
                   selectedDate: _selectedDate,

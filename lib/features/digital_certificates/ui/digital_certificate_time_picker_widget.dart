@@ -33,35 +33,39 @@ class _DigitalCertificateTimePickerWidgetState extends State<DigitalCertificateT
 
   @override
   Widget build(BuildContext context) {
-    return ExpansionTile(
-      initiallyExpanded: widget.isExpanded,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
-      ),
-      backgroundColor: Tokens.colors.lightBackground.s500,
-      collapsedBackgroundColor: Tokens.colors.lightBackground.s500,
-      collapsedIconColor: Tokens.colors.neutralDark.s500,
-      iconColor: Tokens.colors.neutralDark.s500,
-      title: Text(
-        'Escolha o horário', 
-        style: Tokens.typography.heading02Medium.copyWith(
-          color: Tokens.colors.neutralDark.s500,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
+      child: ExpansionTile(
+        initiallyExpanded: widget.isExpanded,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Tokens.borderRadius.r12),
         ),
-      ),
-      children: [
-        ListView.separated(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) => _buildTimeTile(widget.timers[index]),
-          separatorBuilder: (context, index) => Divider(
-            color: Tokens.colors.darkBackground.s50,
-            height: 1,
+        backgroundColor: Tokens.colors.lightBackground.s500,
+        collapsedBackgroundColor: Tokens.colors.lightBackground.s500,
+        collapsedIconColor: Tokens.colors.neutralDark.s500,
+        iconColor: Tokens.colors.neutralDark.s500,
+        title: Text(
+          'Escolha o horário', 
+          style: Tokens.typography.heading02Medium.copyWith(
+            color: Tokens.colors.neutralDark.s500,
           ),
-          itemCount: widget.timers.length,
         ),
-      ],
+        children: [
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) => _buildTimeTile(widget.timers[index]),
+            separatorBuilder: (context, index) => Divider(
+              color: Tokens.colors.darkBackground.s50,
+              height: 1,
+            ),
+            itemCount: widget.timers.length,
+          )
+        ],
+      ),
     );
   }
+
 
   Widget _buildTimeTile(DateTime time) {
     return GestureDetector(
