@@ -14,6 +14,7 @@ import '../../ui/forms/online_schedule_form.dart';
 import '../domain/models/digital_certificate_personal_model.dart';
 import '../view_models/personal_viewmodel.dart';
 import 'personal_options_screen.dart';
+import 'personal_scheduled_screen.dart';
 import 'widgets/personal_bottom_bar_widget.dart';
 
 class PersonalScreen extends StatefulWidget {
@@ -33,6 +34,7 @@ class _PersonalScreenState extends State<PersonalScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel = Provider.of<PersonalViewModel>(context, listen: false);
       viewModel.loadCommand.addListener(_listenableLoad);
+      viewModel.scheduleDigitalCertificateCommand.addListener(_listenableScheduleDigitalCertificate);
       viewModel.loadCommand.execute();
     });
   }
@@ -40,6 +42,7 @@ class _PersonalScreenState extends State<PersonalScreen> {
   @override
   void dispose() {
     viewModel.loadCommand.removeListener(_listenableLoad);
+    viewModel.scheduleDigitalCertificateCommand.removeListener(_listenableScheduleDigitalCertificate);
     super.dispose();
   }
 
@@ -52,6 +55,29 @@ class _PersonalScreenState extends State<PersonalScreen> {
         elevation: 0,
         builder: (_) => FailToLoadBottomsheetWidget(
           onTapTryAgain: viewModel.loadCommand.execute,
+        ),
+      );
+    }
+  }
+
+  Future<void> _listenableScheduleDigitalCertificate() async {
+    if (viewModel.scheduleDigitalCertificateCommand.isFailure) {
+      await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        isDismissible: false,
+        elevation: 0,
+        builder: (_) => FailToLoadBottomsheetWidget(
+          onTapTryAgain: viewModel.scheduleDigitalCertificateCommand.execute,
+        ),
+      );
+      return;
+    }
+
+    if (viewModel.scheduleDigitalCertificateCommand.isSuccess) {
+      await Navigator.of(context).push(
+        context.createPageUpTransition(
+          const PersonalScheduledScreen(),
         ),
       );
     }
@@ -121,7 +147,10 @@ class _PersonalScreenState extends State<PersonalScreen> {
         ],
       ),
       bottomBar: DigitalCertificateScaffoldBottomBarWidget(
-        child: PersonalBottomBarWidget(viewModel: viewModel),
+        child: ValueListenableBuilder(
+          valueListenable: viewModel.scheduleDigitalCertificateCommand,
+          builder: (context, value, child) => PersonalBottomBarWidget(viewModel: viewModel),
+        ),
       ),
     );
   }

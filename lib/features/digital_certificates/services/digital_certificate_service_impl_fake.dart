@@ -3,6 +3,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../support/extensions/async_result_exception.dart';
 import '../data/models/digital_certificate_address_raw.dart';
+import '../data/models/schedule_digital_certificate_request.dart';
 import 'digital_certificate_service.dart';
 
 class DigitalCertificateServiceImplFake implements DigitalCertificateService {
@@ -34,5 +35,13 @@ class DigitalCertificateServiceImplFake implements DigitalCertificateService {
     } on Exception catch (e) {
       return Failure(AsyncResultException('Erro ao buscar locais de agendamento: $e'));
     }
+  }
+
+  @override
+  AsyncResult<Unit> scheduleDigitalCertificate(ScheduleDigitalCertificateRequest input) async {
+    // simulate a delay of 2 seconds
+    await Future.delayed(const Duration(seconds: 2));
+
+    return const Success(unit);
   }
 }
