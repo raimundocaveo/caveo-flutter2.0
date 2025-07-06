@@ -6,6 +6,7 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../../../support/extensions/files_extension.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../data/model/process_document_request.dart';
 import '../data/repositories/personal_document_repository.dart';
 import '../domain/entities/document_model.dart';
@@ -145,6 +146,12 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
     try {
       final ocrType =
           isDrivingLicense ? DocumentType.drivingLicense : DocumentType.idCard;
+
+      final eventType = isDrivingLicense
+          ? Event.clicou_tirar_foto_cnh
+          : Event.clicou_tirar_foto_rg;
+
+      EventTrigger.triggerEvent(event: eventType);
 
       final result = await _ocrService.execute(
         type: ocrType,

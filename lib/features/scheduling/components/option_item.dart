@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
-import '../../../support/styles/application_colors.dart';
 
 class OptionItem extends StatelessWidget {
   final String label;
@@ -31,7 +29,7 @@ class OptionItem extends StatelessWidget {
         width: double.maxFinite,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
-          color: ApplicationColors.lightBlue,
+          color: Tokens.colors.lightBackground.s500,
         ),
         child: Row(
           children: [
@@ -53,9 +51,10 @@ class OptionItem extends StatelessWidget {
 
   Widget _selectResultLabel() {
     if (resultLabel == null) {
-      return const Icon(
+      return Icon(
         Icons.arrow_forward_ios_rounded,
         size: 18,
+        color: Tokens.colors.neutralDark.s500,
       );
     }
 

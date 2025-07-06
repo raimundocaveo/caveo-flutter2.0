@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../support/utils/constants.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../domain/entities/document_model.dart';
 import '../view_models/personal_identification_viewmodel.dart';
 import 'personal_document_select_widget.dart';
@@ -24,8 +25,10 @@ class _PersonalDocumentsListWidgetState
       children: [
         Flexible(
             child: GestureDetector(
-          onTap: () =>
-              viewModel.changeDocumentType(DocumentType.drivingLicense),
+          onTap: () => {
+            viewModel.changeDocumentType(DocumentType.drivingLicense),
+            EventTrigger.triggerEvent(event: Event.selecionou_cnh),
+          },
           child: PersonalDocumentSelectWidget(
             isSelected: viewModel.isDrivingLicense,
             path: Constants.cnhPath,
@@ -35,7 +38,10 @@ class _PersonalDocumentsListWidgetState
         const SizedBox(width: 12),
         Flexible(
           child: GestureDetector(
-            onTap: () => viewModel.changeDocumentType(DocumentType.idCard),
+            onTap: () => {
+              viewModel.changeDocumentType(DocumentType.idCard),
+              EventTrigger.triggerEvent(event: Event.selecionou_rg),
+            },
             child: PersonalDocumentSelectWidget(
               isSelected: viewModel.isIdCard,
               path: Constants.rgPath,

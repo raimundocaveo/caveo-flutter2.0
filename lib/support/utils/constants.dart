@@ -142,6 +142,8 @@ class Constants {
       '$_svgImagesPath/ic_sheet_percent.svg';
   static const String icCaveoPath = '$_svgImagesPath/ic_caveo.svg';
   static const String icCaveoLogoPath = '$_svgImagesPath/ic_caveo_logo.svg';
+  static const String icCaveoLogoPathGradient =
+      '$_svgImagesPath/ic_caveo_logo_gradient.svg';
   static const String icCompletedPath = '$_svgImagesPath/ic_completed.svg';
   static const String icHandBagPath = '$_svgImagesPath/ic_hand_bag.svg';
   static const String icSmilePath = '$_svgImagesPath/ic_smile.svg';

@@ -7,6 +7,7 @@ import '../../../../../../design-system/ui/gradient_background/gradient_backgrou
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../support/utils/constants.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../../../data/models/onboarding_enums.dart';
 import '../../../ui/onboarding_header_widget.dart';
 import '../../../ui/onboarding_help_button.dart';
@@ -33,6 +34,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     viewModel.resumeCommand.addListener(_listenable);
     viewModel.saveResumeCommand.addListener(_listenableSaveResume);
     viewModel.resumeCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_revisao_dados_pessoais);
   }
 
   void _listenable() {
