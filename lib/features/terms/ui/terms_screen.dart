@@ -68,6 +68,7 @@ class _TermsScreenState extends State<TermsScreen> {
         await Navigator.of(context).pushReplacementNamed(
           desiredRoute.name!,
         );
+
         return;
       }
 
