@@ -14,6 +14,7 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../../banking/use_cases/tax_simulator_use_case.dart';
+import '../../banking/use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
   bool get isButtonDisabled;
@@ -113,11 +114,10 @@ class InvoiceAmountView extends StatelessWidget {
                   const Spacer(),
                   SafeArea(
                       child: ButtonWidget(
-                      onPressed: viewModel.didTapNextStep,
+                    onPressed: viewModel.didTapNextStep,
                     text: l10n.invoiceAmountContinueInputTitle,
                     isDisabled: viewModel.isButtonDisabled,
-                  )
-                  ),
+                  )),
                   const SizedBox(height: 20),
                 ],
               );

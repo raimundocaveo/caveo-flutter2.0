@@ -31,7 +31,7 @@ class GetMonthlyBillingUseCase extends GetMonthlyBillingUseCaseProtocol {
         );
 
     final currentBilling =
-        double.tryParse(response['currentBilling'] ?? '0') ?? 0.0;
+        double.tryParse(response['currentBilling'].toString()) ?? 0.0;
 
     return currentBilling.toDouble();
   }
