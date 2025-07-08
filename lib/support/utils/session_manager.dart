@@ -51,7 +51,6 @@ class SessionManager extends SessionManagerProtocol {
     }
   }
 
-
   @override
   Future<void> removeSession() async {
     _user?.toMap().forEach((key, value) async {
