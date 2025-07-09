@@ -339,6 +339,9 @@ EnterpriseAddress _$EnterpriseAddressFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$EnterpriseAddress {
+  EnterprisePropertyType get addressType => throw _privateConstructorUsedError;
+  set addressType(EnterprisePropertyType value) =>
+      throw _privateConstructorUsedError;
   bool get isResidentialAvailable => throw _privateConstructorUsedError;
   set isResidentialAvailable(bool value) => throw _privateConstructorUsedError;
   String? get street => throw _privateConstructorUsedError;
@@ -369,7 +372,8 @@ abstract class $EnterpriseAddressCopyWith<$Res> {
       _$EnterpriseAddressCopyWithImpl<$Res, EnterpriseAddress>;
   @useResult
   $Res call(
-      {bool isResidentialAvailable,
+      {EnterprisePropertyType addressType,
+      bool isResidentialAvailable,
       String? street,
       String? number,
       String? neighborhood,
@@ -392,6 +396,7 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? addressType = null,
     Object? isResidentialAvailable = null,
     Object? street = freezed,
     Object? number = freezed,
@@ -402,6 +407,10 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
     Object? complement = freezed,
   }) {
     return _then(_value.copyWith(
+      addressType: null == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType,
       isResidentialAvailable: null == isResidentialAvailable
           ? _value.isResidentialAvailable
           : isResidentialAvailable // ignore: cast_nullable_to_non_nullable
@@ -447,7 +456,8 @@ abstract class _$$EnterpriseAddressImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {bool isResidentialAvailable,
+      {EnterprisePropertyType addressType,
+      bool isResidentialAvailable,
       String? street,
       String? number,
       String? neighborhood,
@@ -468,6 +478,7 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? addressType = null,
     Object? isResidentialAvailable = null,
     Object? street = freezed,
     Object? number = freezed,
@@ -478,6 +489,10 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
     Object? complement = freezed,
   }) {
     return _then(_$EnterpriseAddressImpl(
+      addressType: null == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType,
       isResidentialAvailable: null == isResidentialAvailable
           ? _value.isResidentialAvailable
           : isResidentialAvailable // ignore: cast_nullable_to_non_nullable
@@ -518,7 +533,8 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$EnterpriseAddressImpl implements _EnterpriseAddress {
   _$EnterpriseAddressImpl(
-      {required this.isResidentialAvailable,
+      {required this.addressType,
+      required this.isResidentialAvailable,
       required this.street,
       required this.number,
       required this.neighborhood,
@@ -530,6 +546,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
   factory _$EnterpriseAddressImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseAddressImplFromJson(json);
 
+  @override
+  EnterprisePropertyType addressType;
   @override
   bool isResidentialAvailable;
   @override
@@ -549,7 +567,7 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
   @override
   String toString() {
-    return 'EnterpriseAddress(isResidentialAvailable: $isResidentialAvailable, street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode, complement: $complement)';
+    return 'EnterpriseAddress(addressType: $addressType, isResidentialAvailable: $isResidentialAvailable, street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode, complement: $complement)';
   }
 
   @JsonKey(ignore: true)
@@ -569,7 +587,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
 abstract class _EnterpriseAddress implements EnterpriseAddress {
   factory _EnterpriseAddress(
-      {required bool isResidentialAvailable,
+      {required EnterprisePropertyType addressType,
+      required bool isResidentialAvailable,
       required String? street,
       required String? number,
       required String? neighborhood,
@@ -581,6 +600,9 @@ abstract class _EnterpriseAddress implements EnterpriseAddress {
   factory _EnterpriseAddress.fromJson(Map<String, dynamic> json) =
       _$EnterpriseAddressImpl.fromJson;
 
+  @override
+  EnterprisePropertyType get addressType;
+  set addressType(EnterprisePropertyType value);
   @override
   bool get isResidentialAvailable;
   set isResidentialAvailable(bool value);
