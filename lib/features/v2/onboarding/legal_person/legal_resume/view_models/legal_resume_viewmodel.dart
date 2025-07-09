@@ -85,6 +85,8 @@ class LegalResumeViewModel extends ChangeNotifier {
 
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
+        addressType: data.enterpriseInformation.address?.addressType ??
+            EnterprisePropertyType.virtualOffice,
         isResidentialAvailable: false,
         city: data.enterpriseInformation.address?.city ?? '',
         state: data.enterpriseInformation.address?.state ?? '',
@@ -157,11 +159,29 @@ class LegalResumeViewModel extends ChangeNotifier {
 
   void updateEnterpriseOpeningAddress(EnterpriseAddress address) {
     _legalPerson = _legalPerson.copyWith(enterpriseOpeningAddress: address);
+    if (_legalPerson.enterpriseOpeningAddress.addressType ==
+        EnterprisePropertyType.virtualOffice) {
+      setNullEnterpriseOpeningAddressVirtualFields();
+    }
+
     notifyListeners();
   }
 
   void updateEnterpriseTradingName(String tradingName) {
     _legalPerson = _legalPerson.copyWith(enterpriseTradingName: tradingName);
+    notifyListeners();
+  }
+
+  void setNullEnterpriseOpeningAddressVirtualFields() {
+    _legalPerson = _legalPerson.copyWith(
+      enterpriseOpeningAddress: _legalPerson.enterpriseOpeningAddress.copyWith(
+        street: null,
+        number: null,
+        neighborhood: null,
+        zipCode: null,
+        complement: null,
+      ),
+    );
     notifyListeners();
   }
 
@@ -217,7 +237,7 @@ class LegalResumeViewModel extends ChangeNotifier {
             state: _legalPerson.enterpriseOpeningAddress.state,
             zipCode: _legalPerson.enterpriseOpeningAddress.zipCode,
             complement: _legalPerson.enterpriseOpeningAddress.complement,
-            addressType: _legalPerson.enterprisePropertyType,
+            addressType: _legalPerson.enterpriseOpeningAddress.addressType,
           ),
           isVirtualOfficeOptant: _legalPerson.enterpriseAddressType ==
               EnterpriseAddressType.virtualCaveo,
