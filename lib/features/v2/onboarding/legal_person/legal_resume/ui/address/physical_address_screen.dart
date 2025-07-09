@@ -13,8 +13,11 @@ import '../../view_models/legal_resume_viewmodel.dart';
 import '../widgets/legal_resume_edit_scaffold_widget.dart';
 
 class PhysicalAddressScreen extends StatefulWidget {
+  final EnterprisePropertyType enterprisePropertyType;
+
   const PhysicalAddressScreen({
     super.key,
+    required this.enterprisePropertyType,
   });
 
   @override
@@ -241,6 +244,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                       neighborhood: _neighborhoodController.text,
                       city: _cityController.text,
                       state: _stateController.text,
+                      addressType: widget.enterprisePropertyType,
                     ),
                   );
                   Navigator.of(context).popUntil(

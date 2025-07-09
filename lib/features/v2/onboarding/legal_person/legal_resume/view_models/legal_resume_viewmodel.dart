@@ -7,6 +7,8 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../../../shared/services/address/address-service.dart';
 import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
 import '../../../../../../support/extensions/files_extension.dart';
+import '../../../../../terms/data/enums/terms_kind_enum.dart';
+import '../../../../../terms/repositories/terms_repository.dart';
 import '../../../data/models/get_opening_cities_response.dart';
 import '../../../data/models/onboarding_enums.dart';
 import '../../../data/models/save_answers_request.dart';
@@ -34,6 +36,7 @@ class LegalResumeViewModel extends ChangeNotifier {
   final OnboardingRepository _onboardingRepository;
   final VirtualOfficeContractService virtualOfficeContractService;
   final AddressService addressService;
+  final TermsRepository _termsRepository;
 
   LegalResumeViewModel({
     required LegalPerson legalPerson,
@@ -41,8 +44,10 @@ class LegalResumeViewModel extends ChangeNotifier {
     required this.onboardingViewModel,
     required this.virtualOfficeContractService,
     required this.addressService,
+    required TermsRepository termsRepository,
   })  : _legalPerson = legalPerson,
-        _onboardingRepository = onboardingRepository;
+        _onboardingRepository = onboardingRepository,
+        _termsRepository = termsRepository;
 
   AsyncResult<Unit> _loadCommand() async {
     final response = await _onboardingRepository.getOpeningStepAnswers();
@@ -80,6 +85,8 @@ class LegalResumeViewModel extends ChangeNotifier {
 
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
+        addressType: data.enterpriseInformation.address?.addressType ??
+            EnterprisePropertyType.virtualOffice,
         isResidentialAvailable: false,
         city: data.enterpriseInformation.address?.city ?? '',
         state: data.enterpriseInformation.address?.state ?? '',
@@ -152,11 +159,29 @@ class LegalResumeViewModel extends ChangeNotifier {
 
   void updateEnterpriseOpeningAddress(EnterpriseAddress address) {
     _legalPerson = _legalPerson.copyWith(enterpriseOpeningAddress: address);
+    if (_legalPerson.enterpriseOpeningAddress.addressType ==
+        EnterprisePropertyType.virtualOffice) {
+      setNullEnterpriseOpeningAddressVirtualFields();
+    }
+
     notifyListeners();
   }
 
   void updateEnterpriseTradingName(String tradingName) {
     _legalPerson = _legalPerson.copyWith(enterpriseTradingName: tradingName);
+    notifyListeners();
+  }
+
+  void setNullEnterpriseOpeningAddressVirtualFields() {
+    _legalPerson = _legalPerson.copyWith(
+      enterpriseOpeningAddress: _legalPerson.enterpriseOpeningAddress.copyWith(
+        street: null,
+        number: null,
+        neighborhood: null,
+        zipCode: null,
+        complement: null,
+      ),
+    );
     notifyListeners();
   }
 
@@ -181,6 +206,21 @@ class LegalResumeViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _saveCommand() async {
+    if (_legalPerson.enterpriseAddressType ==
+        EnterpriseAddressType.virtualCaveo) {
+      final virtualOfficeTerms = await _termsRepository.getLatestTermByKind(
+        TermsKindEnum.virtualContract,
+      );
+
+      final virtualOfficeTerm = virtualOfficeTerms.getOrNull();
+
+      if (virtualOfficeTerm != null) {
+        await _termsRepository.acceptTerms([
+          virtualOfficeTerm.id,
+        ]);
+      }
+    }
+
     final response = await _onboardingRepository.saveOpeningStepAnswers(
       SaveAnswersRequest(
         currentStep: OpeningStep.companyDocumentsCollecting,
@@ -197,7 +237,7 @@ class LegalResumeViewModel extends ChangeNotifier {
             state: _legalPerson.enterpriseOpeningAddress.state,
             zipCode: _legalPerson.enterpriseOpeningAddress.zipCode,
             complement: _legalPerson.enterpriseOpeningAddress.complement,
-            addressType: _legalPerson.enterprisePropertyType,
+            addressType: _legalPerson.enterpriseOpeningAddress.addressType,
           ),
           isVirtualOfficeOptant: _legalPerson.enterpriseAddressType ==
               EnterpriseAddressType.virtualCaveo,

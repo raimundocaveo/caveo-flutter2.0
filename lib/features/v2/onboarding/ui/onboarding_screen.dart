@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
@@ -8,6 +9,7 @@ import '../../../../../support/utils/constants.dart';
 import '../../../../../support/utils/event_trigger.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 import '../../../../design-system/ui/button.dart';
+import '../../../../support/components/show_terms_modal.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../view_models/onboarding_viewmodel.dart';
 import 'onboarding_header_widget.dart';
@@ -48,6 +50,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         height: 350,
       );
     }
+  }
+
+  bool _isTermsChecked = false;
+
+  void _onTermsChecked(bool value) {
+    setState(() {
+      _isTermsChecked = value;
+    });
   }
 
   void _listenableSendDocuments() {
@@ -165,14 +175,104 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 minimum: const EdgeInsets.only(
                   bottom: 14,
                 ),
-                child: ButtonWidget(
-                  text: 'Enviar documentação',
-                  onPressed: viewModel.sendDocumentsCommand.execute,
-                  isDisabled: viewModel.sendDocumentsCommand.isRunning ||
-                      viewModel.loadCommand.isRunning,
-                  isLoading: viewModel.sendDocumentsCommand.isRunning ||
-                      viewModel.loadCommand.isRunning,
-                ).visibility(!viewModel.loadCommand.isRunning),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: Tokens.spacing.s16,
+                      ),
+                      child: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _isTermsChecked = !_isTermsChecked;
+                          });
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: Icon(
+                                _isTermsChecked
+                                    ? Icons.radio_button_checked
+                                    : Icons.radio_button_unchecked,
+                                color: _isTermsChecked
+                                    ? Tokens.colors.brandGreen.s500
+                                    : Tokens.colors.neutralDark.s300,
+                              ),
+                            ),
+                            SizedBox(width: Tokens.spacing.s16),
+                            Expanded(
+                              child: RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text:
+                                          'Declaro que li e estou de acordo com os ',
+                                      style: Tokens
+                                          .typography.paragraph02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text: 'termos de abertura',
+                                      style: Tokens
+                                          .typography.paragraph02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          final bankingTerm = viewModel
+                                              .onboardingModel.bankingTerm;
+
+                                          if (bankingTerm == null) {
+                                            return;
+                                          }
+
+                                          showTermsModal(
+                                            context,
+                                            'Termos de abertura da conta de pagamento PJ da Caveo',
+                                            bankingTerm.rawText,
+                                          );
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text:
+                                          ' da conta de pagamento PJ da Caveo.',
+                                      style: Tokens
+                                          .typography.paragraph02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ).visibility(
+                        viewModel.onboardingModel.bankingTerm != null &&
+                            !viewModel.loadCommand.isRunning),
+                    SizedBox(height: Tokens.spacing.s20),
+                    ButtonWidget(
+                      text: 'Enviar documentação',
+                      onPressed: viewModel.sendDocumentsCommand.execute,
+                      isDisabled: viewModel.sendDocumentsCommand.isRunning ||
+                          viewModel.loadCommand.isRunning ||
+                          !_isTermsChecked,
+                      isLoading: viewModel.sendDocumentsCommand.isRunning ||
+                          viewModel.loadCommand.isRunning,
+                    ).visibility(!viewModel.loadCommand.isRunning),
+                  ],
+                ),
               );
             },
           ),
