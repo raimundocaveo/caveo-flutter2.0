@@ -9,13 +9,16 @@ class TrackingHandler {
 
     if (status != TrackingStatus.notDetermined || !context.mounted) return;
 
-    await _showCustomTrackingDialog(context);
-    await Future.delayed(const Duration(milliseconds: 200));
-    await AppTrackingTransparency.requestTrackingAuthorization();
+    final shouldRequest = await _showCustomTrackingDialog(context);
+
+    if (shouldRequest && context.mounted) {
+      await Future.delayed(const Duration(milliseconds: 200));
+      await AppTrackingTransparency.requestTrackingAuthorization();
+    }
   }
 
-  static Future<void> _showCustomTrackingDialog(BuildContext context) async {
-    await showDialog<void>(
+  static Future<bool> _showCustomTrackingDialog(BuildContext context) async {
+    final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Ajude a melhorar sua experiência'),
@@ -25,15 +28,17 @@ class TrackingHandler {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Não permitir'),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Continuar sem permitir'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Permitir'),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Continuar'),
           ),
         ],
       ),
     );
+
+    return result ?? false;
   }
 }
