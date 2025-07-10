@@ -45,12 +45,15 @@ const _$EnterpriseAddressTypeEnumMap = {
 
 const _$EnterprisePropertyTypeEnumMap = {
   EnterprisePropertyType.commercial: 'COMMERCIAL',
+  EnterprisePropertyType.virtualOffice: 'VIRTUAL_OFFICE',
   EnterprisePropertyType.residential: 'RESIDENTIAL',
 };
 
 _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
         Map<String, dynamic> json) =>
     _$EnterpriseAddressImpl(
+      addressType:
+          $enumDecode(_$EnterprisePropertyTypeEnumMap, json['addressType']),
       isResidentialAvailable: json['isResidentialAvailable'] as bool,
       street: json['street'] as String?,
       number: json['number'] as String?,
@@ -64,6 +67,7 @@ _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
 Map<String, dynamic> _$$EnterpriseAddressImplToJson(
         _$EnterpriseAddressImpl instance) =>
     <String, dynamic>{
+      'addressType': _$EnterprisePropertyTypeEnumMap[instance.addressType]!,
       'isResidentialAvailable': instance.isResidentialAvailable,
       'street': instance.street,
       'number': instance.number,
