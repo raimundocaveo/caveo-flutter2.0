@@ -33,21 +33,25 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
     _controller = TextEditingController();
     viewModel = Provider.of<ForgotPasswordViewModel>(context, listen: false);
 
-    viewModel.forgotPasswordCommand.addListener(() {
-      _listenable();
-    });
+    viewModel.forgotPasswordCommand.addListener(_listenable);
+    viewModel.forgotPasswordCommand.reset();
   }
 
   Future<void> _listenable() async {
     if (viewModel.forgotPasswordCommand.isSuccess) {
-      await Navigator.pushReplacementNamed(
-        context,
-        '/reset-password/success',
-        arguments: {
-          'email': viewModel.email,
-        },
-      );
-      forgotError.value = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        viewModel.forgotPasswordCommand.reset();
+        forgotError.value = null;
+
+        Navigator.pushReplacementNamed(
+          context,
+          '/reset-password/success',
+          arguments: {
+            'email': viewModel.email,
+          },
+        );
+      });
     }
     if (viewModel.forgotPasswordCommand.isFailure) {
       forgotError.value = 'Ocorreu um erro ao enviar o e-mail';
@@ -56,12 +60,10 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
 
   @override
   void dispose() {
+    viewModel.forgotPasswordCommand.removeListener(_listenable);
     _controller.dispose();
     focusNode.dispose();
     super.dispose();
-    viewModel.forgotPasswordCommand.removeListener(() {
-      _listenable();
-    });
   }
 
   @override

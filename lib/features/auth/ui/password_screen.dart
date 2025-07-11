@@ -27,6 +27,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
   @override
   void initState() {
     super.initState();
+
     _focusNode.requestFocus();
     viewModel = Provider.of<LoginViewModel>(context, listen: false);
 
@@ -34,6 +35,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
       _listenable();
     };
     viewModel.logginCommand.addListener(_loginListener);
+    viewModel.logginCommand.reset();
   }
 
   @override
@@ -43,19 +45,9 @@ class _PasswordScreenState extends State<PasswordScreen> {
     super.dispose();
   }
 
-  bool _hasRedirected = false;
-
   Future<void> _listenable() async {
-    if (_hasRedirected) return;
-
     if (viewModel.logginCommand.isFailure) {
       loginError.value = 'E-mail ou senha inválidos';
-    }
-
-    if (viewModel.logginCommand.isSuccess) {
-      _hasRedirected = true;
-
-      viewModel.logginCommand.reset();
     }
   }
 
