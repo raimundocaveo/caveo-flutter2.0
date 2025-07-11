@@ -105,6 +105,12 @@ class LoginViewModel extends ChangeNotifier {
       return Failure(Exception('Erro ao fazer login'));
     }
 
+    final redirect = await redirectPageUseCase.execute(loggedUser);
+
+    if (redirect.isError()) {
+      return Failure(Exception('Erro ao redirecionar'));
+    }
+
     return Success(loggedUser);
   }
 

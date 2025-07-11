@@ -55,10 +55,6 @@ class _PasswordScreenState extends State<PasswordScreen> {
     if (viewModel.logginCommand.isSuccess) {
       _hasRedirected = true;
 
-      final result =
-          viewModel.logginCommand.value as SuccessCommand<LoggedUser>;
-
-      await viewModel.redirectPageUseCase.execute(result.value);
       viewModel.logginCommand.reset();
     }
   }
