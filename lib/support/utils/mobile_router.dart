@@ -505,9 +505,10 @@ class MobileRouter {
     final context = MobileRouter.navigatorKey.currentContext;
 
     if (context != null) {
-      Navigator.pushReplacementNamed(
+      Navigator.pushNamedAndRemoveUntil(
         context,
         '/login',
+        (_) => false,
       );
     }
   }
