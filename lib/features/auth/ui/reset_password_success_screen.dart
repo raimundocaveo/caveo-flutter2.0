@@ -21,7 +21,10 @@ class _ResetPasswordSuccessScreenState
       canPop: false,
       onPopInvoked: (didPop) {
         if (didPop) {
-          Navigator.pushReplacementNamed(context, '/login');
+          Navigator.popUntil(
+            context,
+            (route) => route.settings.name == '/login',
+          );
         }
       },
       child: Scaffold(
