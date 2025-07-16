@@ -25,11 +25,12 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   @override
   TaxSimulateResponse? taxSimulationResult;
-  Myself? userProfile;
+
+  Myself? profile;
 
   @override
-  bool get isNationalSimpleOptant =>
-      userProfile?.isNationalSimpleOptant ?? true;
+  ValueNotifier<bool> isNationalSimpleOptantNotifier =
+      ValueNotifier<bool>(false);
 
   bool _shouldShowTaxSimulation = false;
   @override
@@ -66,7 +67,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
       final userInfo =
           await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
-    } on DioError catch (e, stackTrace) {
+    } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
       return null;
     }
@@ -155,10 +156,12 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   @override
   Future<Myself> getUserProfile() async {
-    userProfile = await getUserProfileUseCase.execute();
-    if (userProfile == null) {
-      throw Exception('User profile not found');
-    }
-    return userProfile!;
+    final response = await getUserProfileUseCase.execute();
+    isNationalSimpleOptantNotifier.value =
+        response.isNationalSimpleOptant ?? true;
+
+    notifyListeners();
+
+    return profile!;
   }
 }

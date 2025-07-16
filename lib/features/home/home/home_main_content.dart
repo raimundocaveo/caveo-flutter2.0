@@ -113,6 +113,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
                 ),
+                isVisible: widget.vm.isNationalSimpleOptant(),
               ),
               HomeActionData(
                 label: 'Ver relatórios',

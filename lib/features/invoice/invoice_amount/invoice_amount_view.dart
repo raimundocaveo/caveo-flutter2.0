@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -8,6 +10,7 @@ import '../../../design-system/ui/button.dart';
 import '../../../shared/utils/currency _input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
@@ -27,14 +30,19 @@ abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
 
   bool get shouldShowTaxSimulation;
   TaxSimulateResponse? get taxSimulationResult;
-  bool get isNationalSimpleOptant;
+  ValueNotifier<bool> get isNationalSimpleOptantNotifier;
 }
 
-class InvoiceAmountView extends StatelessWidget {
+class InvoiceAmountView extends StatefulWidget {
   final InvoiceAmountViewModelProtocol viewModel;
 
   const InvoiceAmountView({super.key, required this.viewModel});
 
+  @override
+  State<InvoiceAmountView> createState() => _InvoiceAmountViewState();
+}
+
+class _InvoiceAmountViewState extends State<InvoiceAmountView> {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
@@ -45,7 +53,7 @@ class InvoiceAmountView extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: AnimatedBuilder(
-            animation: viewModel,
+            animation: widget.viewModel,
             builder: (_, __) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,7 +71,7 @@ class InvoiceAmountView extends StatelessWidget {
                       const SizedBox(width: 12),
                       Flexible(
                         child: Text(
-                          viewModel.clientName,
+                          widget.viewModel.clientName,
                           overflow: TextOverflow.ellipsis,
                           style: AppFonts.golosTextRegular(14, AppColors.black),
                         ),
@@ -80,9 +88,9 @@ class InvoiceAmountView extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       TextFormField(
-                        controller: viewModel.controller,
+                        controller: widget.viewModel.controller,
                         keyboardType: TextInputType.number,
-                        onChanged: viewModel.updateInvoiceAmount,
+                        onChanged: widget.viewModel.updateInvoiceAmount,
                         style:
                             AppFonts.golosTextRegular(14, AppColors.darkGrey),
                         inputFormatters: [
@@ -106,17 +114,34 @@ class InvoiceAmountView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      if (viewModel.shouldShowTaxSimulation &&
-                          viewModel.taxSimulationResult != null)
-                        TaxSimulator(data: viewModel.taxSimulationResult!),
+                      ValueListenableBuilder<bool>(
+                        valueListenable:
+                            widget.viewModel.isNationalSimpleOptantNotifier,
+                        builder: (context, isNationalSimpleOptant, child) {
+                          if (isNationalSimpleOptant) {
+                            return const SizedBox.shrink();
+                          }
+
+                          final shouldShowTaxSimulation =
+                              widget.viewModel.shouldShowTaxSimulation &&
+                                  widget.viewModel.taxSimulationResult != null;
+
+                          if (shouldShowTaxSimulation) {
+                            return TaxSimulator(
+                              data: widget.viewModel.taxSimulationResult!,
+                            );
+                          }
+                          return const SizedBox.shrink();
+                        },
+                      ),
                     ],
                   ),
                   const Spacer(),
                   SafeArea(
                       child: ButtonWidget(
-                    onPressed: viewModel.didTapNextStep,
+                    onPressed: widget.viewModel.didTapNextStep,
                     text: l10n.invoiceAmountContinueInputTitle,
-                    isDisabled: viewModel.isButtonDisabled,
+                    isDisabled: widget.viewModel.isButtonDisabled,
                   )),
                   const SizedBox(height: 20),
                 ],
