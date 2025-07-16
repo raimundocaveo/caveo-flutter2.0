@@ -550,6 +550,11 @@ class HomeViewModel extends HomeProtocol
     }
   }
 
+  @override
+  bool isNationalSimpleOptant() {
+    return _company?.isNationalSimpleOptant ?? true;
+  }
+
   Future<bool> _verifyTermsOfUse() async {
     final termsResponse =
         await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();

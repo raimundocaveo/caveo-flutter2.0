@@ -148,7 +148,13 @@ class _HomeMainContentState extends State<HomeMainContent> {
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
                   ),
-                ),
+                ).visibility(widget.vm.isNationalSimpleOptant()),
+                SizedBox(height: Tokens.spacing.s12),
+                _ExpandedButton(
+                  title: 'Pix',
+                  icon: Constants.pixIcon,
+                  onTap: widget.vm.didTapTransfers,
+                ).visibility(!widget.vm.userHasActiveBankingAccount),
               ],
             ),
           ).visibility(!widget.vm.userHasActiveBankingAccount),
