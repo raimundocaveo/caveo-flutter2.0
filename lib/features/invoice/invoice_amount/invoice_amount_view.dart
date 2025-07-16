@@ -27,6 +27,7 @@ abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
 
   bool get shouldShowTaxSimulation;
   TaxSimulateResponse? get taxSimulationResult;
+  bool get isNationalSimpleOptant;
 }
 
 class InvoiceAmountView extends StatelessWidget {
@@ -113,11 +114,10 @@ class InvoiceAmountView extends StatelessWidget {
                   const Spacer(),
                   SafeArea(
                       child: ButtonWidget(
-                      onPressed: viewModel.didTapNextStep,
+                    onPressed: viewModel.didTapNextStep,
                     text: l10n.invoiceAmountContinueInputTitle,
                     isDisabled: viewModel.isButtonDisabled,
-                  )
-                  ),
+                  )),
                   const SizedBox(height: 20),
                 ],
               );

@@ -5,6 +5,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/invoice.dart';
+import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../banking/use_cases/tax_simulator_use_case.dart';
@@ -20,13 +21,22 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   final bool isEditable;
   final UpdateClientUseCaseProtocol updateClientUseCase;
   final TaxSimulatorUseCaseProtocol taxSimulatorUseCase;
+  final GetUserProfileUseCaseProtocol getUserProfileUseCase;
+
   @override
   TaxSimulateResponse? taxSimulationResult;
+  Myself? userProfile;
+
+  @override
+  bool get isNationalSimpleOptant =>
+      userProfile?.isNationalSimpleOptant ?? true;
+
   bool _shouldShowTaxSimulation = false;
   @override
   bool get shouldShowTaxSimulation => _shouldShowTaxSimulation;
   @override
   final TextEditingController controller = TextEditingController();
+
   Timer? _debounce;
 
   InvoiceAmountViewModel({
@@ -34,6 +44,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     required this.isEditable,
     required this.updateClientUseCase,
     required this.taxSimulatorUseCase,
+    required this.getUserProfileUseCase,
   }) {
     controller.text = invoice.amount?.toMoney() ?? '';
 
@@ -52,7 +63,8 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   Future<String?> getDocumentNumber() async {
     try {
-      final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      final userInfo =
+          await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioError catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
@@ -74,7 +86,8 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
         notifyListeners();
         return;
       }
-      final result = await taxSimulatorUseCase.execute(value: _invoiceAmount, documentNumber: documentNumber );
+      final result = await taxSimulatorUseCase.execute(
+          value: _invoiceAmount, documentNumber: documentNumber);
       taxSimulationResult = result;
       _shouldShowTaxSimulation = true;
       notifyListeners();
@@ -139,4 +152,13 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   @override
   bool get isButtonDisabled => !_shouldShowTaxSimulation;
+
+  @override
+  Future<Myself> getUserProfile() async {
+    userProfile = await getUserProfileUseCase.execute();
+    if (userProfile == null) {
+      throw Exception('User profile not found');
+    }
+    return userProfile!;
+  }
 }

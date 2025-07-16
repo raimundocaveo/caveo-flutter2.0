@@ -21,6 +21,7 @@ class SplashViewModel extends SplashProtocol {
       sessionManager.verifySession().whenComplete(() async {
         ForceUpdate.instance.verifyVersion(
           success: () async {
+            debugPrint('Force update success');
             await TrackingHandler.initTrackingRequest(context);
 
             if (!context.mounted) return;
@@ -32,6 +33,7 @@ class SplashViewModel extends SplashProtocol {
             }
           },
           failure: () async {
+            debugPrint('Force update failure');
             await goToConnectionState?.call();
           },
         );
