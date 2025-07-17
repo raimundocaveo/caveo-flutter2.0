@@ -1,10 +1,10 @@
-const BASE_API_URL_STAGING = 'https://caveo-api-prod.dev.caveo.com.br';
+const BASE_API_URL_STAGING = 'http://localhost:3001';
 
 const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
 
 const BASE_ADMIN_URL_PRODUCTION = 'https://admin.caveo.com.br';
 
-const BASE_API_BANKING_ACCOUNTS_STAGING = 'https://api.dev.caveo.com.br/caveo-banking-accounts';
+const BASE_API_BANKING_ACCOUNTS_STAGING = 'http://localhost:3005';
 
 const BASE_API_BANKING_ACCOUNTS_PRODUCTION = 'https://api.caveo.com.br/caveo-banking-accounts';
 
@@ -24,11 +24,11 @@ const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/com
 
 const BASE_API_COMMUNICATION_SERVICE_PRODUCTION = 'https://api.caveo.com.br/communication-service';
 
-const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://api.dev.caveo.com.br/painel-admin-api/api';
+const BASE_API_PAINEL_ADMIN_API_STAGING = 'http://localhost:3003/api';
 
 const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
 
-const BASE_API_ACCOUNTING_STAGING = 'https://api.dev.caveo.com.br/caveo-accounting';
+const BASE_API_ACCOUNTING_STAGING = 'http://localhost:3000';
 
 const BASE_API_ACCOUNTING_PRODUCTION = 'https://api.caveo.com.br/caveo-accounting';
 
