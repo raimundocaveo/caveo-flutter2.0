@@ -104,7 +104,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                       BankingFactory.listTaxesRoute,
                     ),
                     title: 'Reserve para tributos',
-                    subtitle: widget.viewModel.pendingTaxesLabel(),
+                    subtitle: 'Ver detalhes',
                     amount: widget.viewModel.isVisibleMoney
                         ? 'R\$ ••••'
                         : widget.viewModel.totalPendingTaxes.toMoney(),
