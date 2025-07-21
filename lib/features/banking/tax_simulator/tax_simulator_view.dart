@@ -6,6 +6,7 @@ import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/modal.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../use_cases/tax_simulator_use_case.dart';
+import '../use_cases/tax_simulator_without_billing_use_case.dart';
 import './tax_simulator_view_model.dart';
 import 'FAQ/faq_view.dart';
 
@@ -245,7 +246,7 @@ class BottomSheetHelper {
 }
 
 class TaxesDetails extends StatelessWidget {
-  final TaxSimulateResponse result;
+  final TaxSimulateWithoutResponse result;
   const TaxesDetails({
     required this.result,
     super.key,
@@ -468,8 +469,8 @@ class IconHelper extends StatelessWidget {
         color: Tokens.colors.neutral.s500,
       ),
       onPressed: () {
-        showModal( 
-          context: context,
+        showModal(
+            context: context,
             body: Column(
               children: [
                 Text(title,
@@ -481,8 +482,7 @@ class IconHelper extends StatelessWidget {
                       color: Tokens.colors.neutral.s500,
                     )),
               ],
-            )
-        );
+            ));
       },
     );
   }

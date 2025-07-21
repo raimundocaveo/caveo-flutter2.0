@@ -90,12 +90,9 @@ class ListHomeAlerts {
     required bool automaticPayment,
     required String taxDueDate,
   }) {
-    final message = automaticPayment
-        ? 'Seus tributos já estão agendados para pagamento automático a partir de $taxDueDate. Pode ficar tranquilo(a)!.'
-        : 'Seus tributos já estão disponíveis para pagamento. Pode ficar tranquilo(a)!';
     _addHomeAlert(
       alertType: AlertType.success,
-      message,
+      'Seus tributos já estão disponíveis para pagamento. Pode ficar tranquilo(a)!',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),

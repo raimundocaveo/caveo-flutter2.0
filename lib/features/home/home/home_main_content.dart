@@ -186,7 +186,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
             title: 'Descubra mais',
             child: ConstrainedBox(
               constraints: const BoxConstraints(
-                maxHeight: 170,
+                maxHeight: 146,
               ),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,

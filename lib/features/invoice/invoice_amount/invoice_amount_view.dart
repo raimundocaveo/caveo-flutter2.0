@@ -17,6 +17,7 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../../banking/use_cases/tax_simulator_use_case.dart';
+import '../../banking/use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
   bool get isButtonDisabled;

@@ -9,6 +9,7 @@ import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../banking/use_cases/tax_simulator_use_case.dart';
+import '../../banking/use_cases/tax_simulator_without_billing_use_case.dart';
 import '../../client_flow/use_cases/update_client_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../../api/routes/profile_routes.dart';

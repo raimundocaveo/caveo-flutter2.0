@@ -41,6 +41,12 @@ abstract class TaxesRoutesProtocol {
     required double value,
     required String documentNumber,
   });
+  Future<void> simulateTaxWithoutBilling({
+    void Function(DioException)? failure,
+    void Function(dynamic)? success,
+    required double value,
+    required String documentNumber,
+  });
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
@@ -72,7 +78,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
     _provider.request(endpoint: endpoint, success: success, failure: failure);
   }
 
-@override
+  @override
   Future<void> simulateTax({
     void Function(DioException)? failure,
     void Function(dynamic)? success,
@@ -81,7 +87,32 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }) async {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '${ApiHost.accountingBaseURL}/accounting/tax/${documentNumber}/simulate',
+      path:
+          '${ApiHost.accountingBaseURL}/accounting/tax/$documentNumber/simulate',
+      external: true,
+      data: {
+        'value': value,
+      },
+    );
+
+    try {
+      final response = await _provider.requestAsync(endpoint: endpoint);
+      success?.call(response);
+    } on DioException catch (e) {
+      failure?.call(e);
+    }
+  }
+
+  @override
+  Future<void> simulateTaxWithoutBilling({
+    void Function(DioException)? failure,
+    void Function(dynamic)? success,
+    required double value,
+    required String documentNumber,
+  }) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '${ApiHost.accountingBaseURL}/accounting/tax/simulate',
       external: true,
       data: {
         'value': value,
