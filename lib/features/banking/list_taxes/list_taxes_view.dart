@@ -119,7 +119,10 @@ class ListTaxesView extends StatelessWidget {
                               const SizedBox(height: 4),
                               Transform.translate(
                                 offset: const Offset(-11, 0),
-                                child: const AutomaticPaymentSwitch(),
+                                child: const Visibility(
+                                  visible: false,
+                                  child: AutomaticPaymentSwitch(),
+                                ),
                               ),
                               const SizedBox(height: 4),
                               _renderTotalPaidText(),
