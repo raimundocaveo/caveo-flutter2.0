@@ -498,7 +498,7 @@ class HomeViewModel extends HomeProtocol
 
   @override
   String issuedInvoicesLabel() => totalIssuedInvoices <= 0
-      ? 'Nenhuma Nota fiscal emitida'
+      ? 'Sem notas emitidas este mês'
       : 'Notas fiscais emitidas';
 
   @override
