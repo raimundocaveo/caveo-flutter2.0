@@ -73,7 +73,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 label: pixLabel,
                 iconAssetPath: Constants.pixIcon,
                 onPressed: widget.vm.didTapTransfers,
-                isVisible: false,
+                isVisible: widget.vm.userHasActiveBankingAccount,
               ),
               HomeActionData(
                 label: 'Pagar tributos',
