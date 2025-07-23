@@ -25,7 +25,8 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   final GetUserProfileUseCaseProtocol getUserProfileUseCase;
 
   @override
-  TaxSimulateResponse? taxSimulationResult;
+  ValueNotifier<TaxSimulateResponse?> taxSimulationResult =
+      ValueNotifier<TaxSimulateResponse?>(null);
 
   Myself? profile;
 
@@ -33,9 +34,10 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   ValueNotifier<bool> isNationalSimpleOptantNotifier =
       ValueNotifier<bool>(false);
 
-  bool _shouldShowTaxSimulation = false;
+  final ValueNotifier<bool> _shouldShowTaxSimulation =
+      ValueNotifier<bool>(false);
   @override
-  bool get shouldShowTaxSimulation => _shouldShowTaxSimulation;
+  ValueNotifier<bool> get shouldShowTaxSimulation => _shouldShowTaxSimulation;
   @override
   final TextEditingController controller = TextEditingController();
 
@@ -76,7 +78,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   Future<void> simulateTaxes() async {
     if (_invoiceAmount == 0) {
-      _shouldShowTaxSimulation = false;
+      _shouldShowTaxSimulation.value = false;
       notifyListeners();
       return;
     }
@@ -84,17 +86,17 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     try {
       final documentNumber = await getDocumentNumber();
       if (documentNumber == null) {
-        _shouldShowTaxSimulation = false;
+        _shouldShowTaxSimulation.value = false;
         notifyListeners();
         return;
       }
       final result = await taxSimulatorUseCase.execute(
           value: _invoiceAmount, documentNumber: documentNumber);
-      taxSimulationResult = result;
-      _shouldShowTaxSimulation = true;
+      taxSimulationResult.value = result;
+      _shouldShowTaxSimulation.value = true;
       notifyListeners();
     } catch (e) {
-      _shouldShowTaxSimulation = false;
+      _shouldShowTaxSimulation.value = false;
       notifyListeners();
     }
   }
@@ -153,16 +155,17 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   }
 
   @override
-  bool get isButtonDisabled => !_shouldShowTaxSimulation;
+  bool get isButtonDisabled => !_shouldShowTaxSimulation.value;
 
   @override
   Future<Myself> getUserProfile() async {
     final response = await getUserProfileUseCase.execute();
+
     isNationalSimpleOptantNotifier.value =
-        response.isNationalSimpleOptant ?? true;
+        response.enterprises?.first.isNationalSimpleOptant ?? true;
 
     notifyListeners();
 
-    return profile!;
+    return response;
   }
 }

@@ -32,7 +32,6 @@ class Myself extends Model {
   BusinessProfile? businessProfile;
   Nps? nps;
   bool? isFromSaoPaulo;
-  bool? isNationalSimpleOptant = true;
 
   Myself({
     this.name,
@@ -48,7 +47,6 @@ class Myself extends Model {
     this.userDocument,
     this.urlPdfCadastralStatus,
     this.isFromSaoPaulo,
-    this.isNationalSimpleOptant,
   });
 
   Myself.fromJson(Map<String, dynamic> json) {
@@ -78,7 +76,6 @@ class Myself extends Model {
         json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
     nps = json['nps'] != null ? Nps.fromMap(json['nps']) : null;
     isFromSaoPaulo = json['isFromSaoPaulo'];
-    isNationalSimpleOptant = json['isNationalSimpleOptant'] ?? true;
   }
 
   @override

@@ -133,12 +133,15 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
                                               decimal: true),
                                     ),
                                     SizedBox(height: Tokens.spacing.s4),
-                                    Text(
-                                      'Sugerimos que transfira até ${viewModel.availableBalanceAfterTaxes}',
-                                      style: Tokens
-                                          .typography.paragraph02Regular
-                                          .copyWith(
-                                        color: Tokens.colors.neutralDark.s300,
+                                    Visibility(
+                                      visible: viewModel.isNationalSimpleOptant,
+                                      child: Text(
+                                        'Sugerimos que transfira até ${viewModel.availableBalanceAfterTaxes}',
+                                        style: Tokens
+                                            .typography.paragraph02Regular
+                                            .copyWith(
+                                          color: Tokens.colors.neutralDark.s300,
+                                        ),
                                       ),
                                     ),
                                     SizedBox(

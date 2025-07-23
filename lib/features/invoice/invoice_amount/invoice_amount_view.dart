@@ -1,5 +1,6 @@
 import 'dart:ffi';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -29,9 +30,33 @@ abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
   void updateInvoiceAmount(String amount);
   void updateNSFE(double amount);
 
-  bool get shouldShowTaxSimulation;
-  TaxSimulateResponse? get taxSimulationResult;
+  ValueNotifier<bool> get shouldShowTaxSimulation;
+  ValueNotifier<TaxSimulateResponse?> get taxSimulationResult;
   ValueNotifier<bool> get isNationalSimpleOptantNotifier;
+}
+
+class _MergedNotifier extends ValueNotifier<bool> {
+  final List<ValueListenable<bool>> _notifiers;
+  final bool Function(List<bool>) _combine;
+
+  _MergedNotifier(this._notifiers, this._combine)
+      : super(_combine(_notifiers.map((n) => n.value).toList())) {
+    for (final notifier in _notifiers) {
+      notifier.addListener(_update);
+    }
+  }
+
+  void _update() {
+    value = _combine(_notifiers.map((n) => n.value).toList());
+  }
+
+  @override
+  void dispose() {
+    for (final notifier in _notifiers) {
+      notifier.removeListener(_update);
+    }
+    super.dispose();
+  }
 }
 
 class InvoiceAmountView extends StatefulWidget {
@@ -116,20 +141,27 @@ class _InvoiceAmountViewState extends State<InvoiceAmountView> {
                       ),
                       const SizedBox(height: 24),
                       ValueListenableBuilder<bool>(
-                        valueListenable:
+                        valueListenable: _MergedNotifier(
+                          [
                             widget.viewModel.isNationalSimpleOptantNotifier,
+                            widget.viewModel.shouldShowTaxSimulation,
+                          ],
+                          (values) => values.any((v) => v),
+                        ),
                         builder: (context, isNationalSimpleOptant, child) {
-                          if (isNationalSimpleOptant) {
+                          if (!widget
+                              .viewModel.isNationalSimpleOptantNotifier.value) {
                             return const SizedBox.shrink();
                           }
 
                           final shouldShowTaxSimulation =
-                              widget.viewModel.shouldShowTaxSimulation &&
-                                  widget.viewModel.taxSimulationResult != null;
+                              widget.viewModel.shouldShowTaxSimulation.value &&
+                                  widget.viewModel.taxSimulationResult.value !=
+                                      null;
 
                           if (shouldShowTaxSimulation) {
                             return TaxSimulator(
-                              data: widget.viewModel.taxSimulationResult!,
+                              data: widget.viewModel.taxSimulationResult.value!,
                             );
                           }
                           return const SizedBox.shrink();
