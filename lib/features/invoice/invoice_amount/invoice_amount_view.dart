@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ffi';
 
 import 'package:flutter/foundation.dart';
@@ -22,6 +23,7 @@ import '../../banking/use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
   bool get isButtonDisabled;
+  bool get isLoading;
   String get clientName;
   String get invoiceAmount;
   TextEditingController get controller;
@@ -69,6 +71,21 @@ class InvoiceAmountView extends StatefulWidget {
 }
 
 class _InvoiceAmountViewState extends State<InvoiceAmountView> {
+  Timer? _debounce;
+
+  void _onTextChanged(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 700), () {
+      widget.viewModel.updateInvoiceAmount(value);
+    });
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
@@ -116,7 +133,7 @@ class _InvoiceAmountViewState extends State<InvoiceAmountView> {
                       TextFormField(
                         controller: widget.viewModel.controller,
                         keyboardType: TextInputType.number,
-                        onChanged: widget.viewModel.updateInvoiceAmount,
+                        onChanged: _onTextChanged,
                         style:
                             AppFonts.golosTextRegular(14, AppColors.darkGrey),
                         inputFormatters: [
@@ -161,6 +178,7 @@ class _InvoiceAmountViewState extends State<InvoiceAmountView> {
 
                           if (shouldShowTaxSimulation) {
                             return TaxSimulator(
+                              isLoading: widget.viewModel.isLoading,
                               data: widget.viewModel.taxSimulationResult.value!,
                             );
                           }
@@ -175,6 +193,7 @@ class _InvoiceAmountViewState extends State<InvoiceAmountView> {
                     onPressed: widget.viewModel.didTapNextStep,
                     text: l10n.invoiceAmountContinueInputTitle,
                     isDisabled: widget.viewModel.isButtonDisabled,
+                    isLoading: widget.viewModel.isLoading,
                   )),
                   const SizedBox(height: 20),
                 ],
@@ -189,8 +208,13 @@ class _InvoiceAmountViewState extends State<InvoiceAmountView> {
 
 class TaxSimulator extends StatelessWidget {
   final TaxSimulateResponse data;
+  final bool isLoading;
 
-  const TaxSimulator({super.key, required this.data});
+  const TaxSimulator({
+    super.key,
+    required this.data,
+    this.isLoading = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -201,7 +225,7 @@ class TaxSimulator extends StatelessWidget {
     final totalTaxes = currencyFormatter.format(data.totalTaxes);
     final now = DateTime.now();
     final dueDate = DateTime(now.year, now.month + 1, 20);
-    final formattedDueDate = DateFormat('dd/MM/yyyy').format(dueDate);
+    final formattedDueDate = DateFormat('MM/yyyy').format(dueDate);
 
     return Alert(
       type: AlertType.success,
@@ -209,24 +233,34 @@ class TaxSimulator extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Simulação de tributos',
+            'Esta é apenas uma simulação',
             style: Tokens.typography.paragraph01Bold.copyWith(
               color: Tokens.colors.neutralDark.s700,
             ),
           ),
-          const SizedBox(height: 8),
-          _simulatorRow(
-              Icons.monetization_on_outlined, 'Total bruto', 'R\$ $value'),
-          _simulatorRow(
-              Icons.savings_outlined, 'Total líquido', 'R\$ $netIncome'),
-          _simulatorRow(
-              Icons.feed_outlined, 'Total de tributos', 'R\$ $totalTaxes'),
-          _simulatorRow(Icons.calendar_today_outlined,
-              'Vencimento dos tributos', formattedDueDate),
+          SizedBox(height: Tokens.spacing.s8),
           Text(
-            '*são informações estimadas e referem-se apenas a esta nota fiscal',
+            'Para garantir previsibilidade no pagamento dos seus tributos, consideramos o seu faturamento mensal juntamente com o valor da nota fiscal.',
             style: Tokens.typography.paragraph02Regular
                 .copyWith(color: Tokens.colors.neutral.s500),
+          ),
+          SizedBox(height: Tokens.spacing.s8),
+          _simulatorRow(
+            isLoading ? Icons.hourglass_empty : Icons.monetization_on_outlined,
+            'Valor da nota',
+            'R\$ $value',
+          ),
+          _simulatorRow(isLoading ? Icons.hourglass_empty : Icons.feed_outlined,
+              'Tributos desta nota fiscal', 'R\$ $totalTaxes'),
+          _simulatorRow(
+            isLoading ? Icons.hourglass_empty : Icons.savings_outlined,
+            'Total a receber',
+            'R\$ $netIncome',
+          ),
+          _simulatorRow(
+            isLoading ? Icons.hourglass_empty : Icons.calendar_today_outlined,
+            'Seus tributos vencem em',
+            formattedDueDate,
           ),
         ],
       ),
