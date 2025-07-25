@@ -21,7 +21,8 @@ void main() {
       final yesterday = DateTime.now().subtract(const Duration(days: 1));
       expect(
         () => InvoiceIssueDateValueObject.create(yesterday),
-        throwsA(isA<ArgumentError>()),
+        throwsA(isA<ArgumentError>().having((e) => e.message, 'message',
+            equals('Data de emissão não pode ser no passado'))),
       );
     });
   });

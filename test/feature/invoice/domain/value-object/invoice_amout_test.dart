@@ -12,7 +12,8 @@ void main() {
     test('should throw ArgumentError when amount is negative', () {
       expect(
         () => InvoiceAmountValueObject.create(-50.0),
-        throwsA(isA<ArgumentError>()),
+        throwsA(isA<ArgumentError>().having((e) => e.message, 'message',
+            equals('Valor da nota fiscal não pode ser negativo'))),
       );
     });
 

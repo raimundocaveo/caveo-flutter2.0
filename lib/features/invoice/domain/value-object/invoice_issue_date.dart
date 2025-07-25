@@ -11,7 +11,7 @@ class InvoiceIssueDateValueObject {
       milliseconds: DateTime.now().millisecond,
       microseconds: DateTime.now().microsecond,
     )))) {
-      throw ArgumentError('Invalid invoice issue date');
+      throw ArgumentError('Data de emissão não pode ser no passado');
     }
     return InvoiceIssueDateValueObject._(date);
   }

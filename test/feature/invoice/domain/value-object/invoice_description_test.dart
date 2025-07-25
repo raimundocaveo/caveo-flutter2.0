@@ -13,7 +13,26 @@ void main() {
     test('should throw ArgumentError when description is empty', () {
       expect(
         () => InvoiceDescriptionValueObject.create('    '),
-        throwsA(isA<ArgumentError>()),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => e.message,
+            'message',
+            equals('Descrição não pode conter apenas espaços'),
+          ),
+        ),
+      );
+    });
+
+    test('should throw ArgumentError when description is invalid', () {
+      expect(
+        () => InvoiceDescriptionValueObject.create(''),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => e.message,
+            'message',
+            equals('Descrição não pode ser vazia'),
+          ),
+        ),
       );
     });
   });

@@ -5,7 +5,7 @@ class InvoiceAmountValueObject {
 
   factory InvoiceAmountValueObject.create(double value) {
     if (value < 0) {
-      throw ArgumentError('Invalid invoice amount');
+      throw ArgumentError('Valor da nota fiscal não pode ser negativo');
     }
     return InvoiceAmountValueObject._(value);
   }
