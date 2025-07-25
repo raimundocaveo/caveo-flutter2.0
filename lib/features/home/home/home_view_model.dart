@@ -520,9 +520,7 @@ class HomeViewModel extends HomeProtocol
 
   @override
   String pendingTaxesLabel() {
-    return hasPendingTaxes()
-        ? 'Vence em $nextTaxDueDate'
-        : 'Nenhum tributo a ser pago';
+    return hasPendingTaxes() ? 'Ver detalhes' : 'Nenhum tributo a ser pago';
   }
 
   //Private Methods
