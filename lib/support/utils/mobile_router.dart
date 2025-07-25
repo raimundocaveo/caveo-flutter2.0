@@ -12,6 +12,7 @@ import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home/widgets/home_loading_error_screen.dart';
 import '../../features/home/home_factory.dart';
 
+import '../../features/invoice/ui/widgets/invoice_screen.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -197,6 +198,7 @@ class MobileRouter {
     },
 
     //INVOICE
+    'invoice': (_) => const InvoiceScreen(),
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),

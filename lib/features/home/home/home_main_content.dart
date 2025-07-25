@@ -66,7 +66,9 @@ class _HomeMainContentState extends State<HomeMainContent> {
               HomeActionData(
                 label: 'Emitir nota fiscal',
                 iconAssetPath: Constants.invoiceIcon,
-                onPressed: widget.vm.didTapInvoices,
+                onPressed: () {
+                  Navigator.pushNamed(context, 'invoice');
+                },
               ),
               HomeActionData(
                 label: pixLabel,
