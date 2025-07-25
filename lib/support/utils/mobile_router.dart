@@ -11,8 +11,7 @@ import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home/widgets/home_loading_error_screen.dart';
 import '../../features/home/home_factory.dart';
-import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
-import '../../features/invoice/invoice_factory.dart';
+
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -198,62 +197,6 @@ class MobileRouter {
     },
 
     //INVOICE
-    InvoiceDateViewController.route: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments
-          as EditableFormArgument<Invoice>;
-
-      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
-    },
-    InvoiceFactory.serviceListingRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
-
-      return InvoiceFactory.serviceListing(invoice: invoice);
-    },
-
-    InvoiceFactory.invoiceAmountRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments
-          as EditableFormArgument<Invoice>;
-
-      return InvoiceFactory.invoiceAmount(arguments: arguments);
-    },
-
-    InvoiceFactory.invoiceDescriptionRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
-
-      return InvoiceFactory.invoiceDescription(invoice: invoice);
-    },
-
-    InvoiceFactory.invoiceDescriptionEditRoute: (context) {
-      final arguments = ModalRoute.of(context)?.settings.arguments
-          as EditableFormArgument<Invoice>;
-      ;
-
-      return InvoiceFactory.invoiceDescriptionEdit(arguments: arguments);
-    },
-
-    InvoiceFactory.invoiceDetailsRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
-
-      return InvoiceFactory.invoiceDetails(invoice: invoice);
-    },
-    InvoiceFactory.invoiceAddressRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
-
-      return InvoiceFactory.invoiceAddress(invoice: invoice);
-    },
-    InvoiceFactory.invoiceAddressSearchRoute: (context) {
-      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
-
-      return InvoiceFactory.invoiceAddressSearch(invoice: invoice);
-    },
-
-    InvoiceFactory.monthlyInvoicesRoute: (context) {
-      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
-
-      return InvoiceFactory.monthlyInvoices(dateRange: dateRange);
-    },
-
-    InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),

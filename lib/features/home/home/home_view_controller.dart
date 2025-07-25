@@ -21,7 +21,6 @@ import '../../banking/banking_factory.dart';
 import '../../banking/list_taxes/list_taxes_view.dart';
 import '../../banking/models/terms.dart';
 import '../../extract/extract_factory.dart';
-import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
 import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
@@ -162,7 +161,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onTapInvoices = () {
-      Navigator.pushNamed(context, InvoiceFactory.invoiceListRoute);
+      Navigator.pushNamed(context, 'InvoiceFactory.invoiceListRoute');
     };
 
     widget.viewModel.onTapTaxes = () {

@@ -3,7 +3,6 @@ import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../banking/banking_factory.dart';
-import '../../invoice/invoice_factory.dart';
 import 'home_view.dart';
 import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
@@ -88,7 +87,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                 Expanded(
                   child: HomeAccountActionWidget(
                     onTap: () => Navigator.of(context).pushNamed(
-                      InvoiceFactory.invoiceListRoute,
+                      'InvoiceFactory.invoiceListRoute',
                     ),
                     title: 'Ganhos do mês',
                     subtitle: widget.viewModel.issuedInvoicesLabel(),

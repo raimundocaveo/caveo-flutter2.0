@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../features/client_flow/client_flow_factory.dart';
-import '../../../../features/invoice/invoice_factory.dart';
 import '../../../../models/client.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/enums/invoice_status.dart';
@@ -14,7 +13,7 @@ class FaturaClienteForm extends StatefulWidget {
   final Invoice? fatura;
   final String? tipoPessoa;
 
-  const FaturaClienteForm({ super.key, this.fatura, this.tipoPessoa });
+  const FaturaClienteForm({super.key, this.fatura, this.tipoPessoa});
 
   @override
   FaturaClienteFormState createState() => FaturaClienteFormState();
@@ -36,15 +35,17 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
 
     final enterprise = myself.enterprises?.first;
 
-    final fatura = _formatInvoice( widget.fatura ?? Invoice(), cliente, enterprise );
+    final fatura =
+        _formatInvoice(widget.fatura ?? Invoice(), cliente, enterprise);
 
-    if(!mounted) return;
-    
-    await Navigator.pushNamed(context, InvoiceFactory.invoiceAddressRoute, arguments: fatura);
+    if (!mounted) return;
+
+    await Navigator.pushNamed(context, 'InvoiceFactory.invoiceAddressRoute',
+        arguments: fatura);
   }
 
   Invoice _formatInvoice(Invoice fatura, Client client, Empresa? enterprise) {
-    if(enterprise != null) fatura.enterprise = enterprise;
+    if (enterprise != null) fatura.enterprise = enterprise;
 
     fatura.client = client;
     fatura.status = InvoiceStatus.notBilled;
