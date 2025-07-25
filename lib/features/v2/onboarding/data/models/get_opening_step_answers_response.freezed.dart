@@ -1047,6 +1047,7 @@ EnterpriseAddress _$EnterpriseAddressFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$EnterpriseAddress {
+  EnterprisePropertyType? get addressType => throw _privateConstructorUsedError;
   String? get street => throw _privateConstructorUsedError;
   String? get number => throw _privateConstructorUsedError;
   String? get neighborhood => throw _privateConstructorUsedError;
@@ -1068,7 +1069,8 @@ abstract class $EnterpriseAddressCopyWith<$Res> {
       _$EnterpriseAddressCopyWithImpl<$Res, EnterpriseAddress>;
   @useResult
   $Res call(
-      {String? street,
+      {EnterprisePropertyType? addressType,
+      String? street,
       String? number,
       String? neighborhood,
       String? city,
@@ -1090,6 +1092,7 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? addressType = freezed,
     Object? street = freezed,
     Object? number = freezed,
     Object? neighborhood = freezed,
@@ -1099,6 +1102,10 @@ class _$EnterpriseAddressCopyWithImpl<$Res, $Val extends EnterpriseAddress>
     Object? complement = freezed,
   }) {
     return _then(_value.copyWith(
+      addressType: freezed == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType?,
       street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
@@ -1140,7 +1147,8 @@ abstract class _$$EnterpriseAddressImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? street,
+      {EnterprisePropertyType? addressType,
+      String? street,
       String? number,
       String? neighborhood,
       String? city,
@@ -1160,6 +1168,7 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? addressType = freezed,
     Object? street = freezed,
     Object? number = freezed,
     Object? neighborhood = freezed,
@@ -1169,6 +1178,10 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
     Object? complement = freezed,
   }) {
     return _then(_$EnterpriseAddressImpl(
+      addressType: freezed == addressType
+          ? _value.addressType
+          : addressType // ignore: cast_nullable_to_non_nullable
+              as EnterprisePropertyType?,
       street: freezed == street
           ? _value.street
           : street // ignore: cast_nullable_to_non_nullable
@@ -1205,7 +1218,8 @@ class __$$EnterpriseAddressImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$EnterpriseAddressImpl implements _EnterpriseAddress {
   _$EnterpriseAddressImpl(
-      {required this.street,
+      {required this.addressType,
+      required this.street,
       required this.number,
       required this.neighborhood,
       required this.city,
@@ -1216,6 +1230,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
   factory _$EnterpriseAddressImpl.fromJson(Map<String, dynamic> json) =>
       _$$EnterpriseAddressImplFromJson(json);
 
+  @override
+  final EnterprisePropertyType? addressType;
   @override
   final String? street;
   @override
@@ -1233,7 +1249,7 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
   @override
   String toString() {
-    return 'EnterpriseAddress(street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode, complement: $complement)';
+    return 'EnterpriseAddress(addressType: $addressType, street: $street, number: $number, neighborhood: $neighborhood, city: $city, state: $state, zipCode: $zipCode, complement: $complement)';
   }
 
   @override
@@ -1241,6 +1257,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$EnterpriseAddressImpl &&
+            (identical(other.addressType, addressType) ||
+                other.addressType == addressType) &&
             (identical(other.street, street) || other.street == street) &&
             (identical(other.number, number) || other.number == number) &&
             (identical(other.neighborhood, neighborhood) ||
@@ -1254,8 +1272,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, street, number, neighborhood,
-      city, state, zipCode, complement);
+  int get hashCode => Object.hash(runtimeType, addressType, street, number,
+      neighborhood, city, state, zipCode, complement);
 
   @JsonKey(ignore: true)
   @override
@@ -1274,7 +1292,8 @@ class _$EnterpriseAddressImpl implements _EnterpriseAddress {
 
 abstract class _EnterpriseAddress implements EnterpriseAddress {
   factory _EnterpriseAddress(
-      {required final String? street,
+      {required final EnterprisePropertyType? addressType,
+      required final String? street,
       required final String? number,
       required final String? neighborhood,
       required final String? city,
@@ -1285,6 +1304,8 @@ abstract class _EnterpriseAddress implements EnterpriseAddress {
   factory _EnterpriseAddress.fromJson(Map<String, dynamic> json) =
       _$EnterpriseAddressImpl.fromJson;
 
+  @override
+  EnterprisePropertyType? get addressType;
   @override
   String? get street;
   @override

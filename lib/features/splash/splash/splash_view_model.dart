@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+
 import 'package:provider/provider.dart';
 
 import '../../../shared/services/storage_service.dart';
@@ -8,12 +9,18 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/force_update.dart';
 import '../../../support/utils/session_manager.dart';
 import '../../../support/utils/tracking_handler.dart';
+import '../../terms/repositories/terms_repository.dart';
 import 'splash_view_controller.dart';
 
 class SplashViewModel extends SplashProtocol {
   final SessionManagerProtocol sessionManager;
 
-  SplashViewModel({required this.sessionManager});
+  late final TermsRepository termsRepository;
+
+  SplashViewModel({
+    required this.sessionManager,
+    required this.termsRepository,
+  });
 
   @override
   void verifyIfHasSession(BuildContext context) {
@@ -53,5 +60,18 @@ class SplashViewModel extends SplashProtocol {
         await onHasNotSession?.call();
       }
     });
+  }
+
+  @override
+  Future<bool> verifyIfHasTerms() async {
+    final terms = await termsRepository.getTerms();
+
+    final data = terms.getOrThrow();
+
+    if (data.terms.isNotEmpty) {
+      return true;
+    }
+
+    return false;
   }
 }

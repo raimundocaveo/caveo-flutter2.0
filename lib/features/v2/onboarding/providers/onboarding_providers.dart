@@ -5,6 +5,10 @@ import '../../../../shared/localization/localization_service.dart';
 
 import '../../../../shared/localization/localization_service_impl.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
+import '../../../terms/repositories/terms_repository.dart';
+import '../../../terms/repositories/terms_repository_impl.dart';
+import '../../../terms/services/terms_service.dart';
+import '../../../terms/services/terms_service_impl.dart';
 import '../data/models/onboarding_enums.dart';
 import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
@@ -22,8 +26,18 @@ class OnboardingProviders {
       Provider<HelpButtonViewModel>(
         create: (context) => HelpButtonViewModel(),
       ),
-      Provider<AsyncHttpClient>(
-        create: (context) => AsyncHttpClient(),
+      Provider<AsyncHttpClientPainelAdmin>(
+        create: (context) => AsyncHttpClientPainelAdmin(),
+      ),
+      Provider<TermsService>(
+        create: (context) => TermsServiceImpl(
+          httpClient: context.read<AsyncHttpClientPainelAdmin>(),
+        ),
+      ),
+      Provider<TermsRepository>(
+        create: (context) => TermsRepositoryImpl(
+          termsService: context.read<TermsService>(),
+        ),
       ),
       Provider<LocalizationService>(
         create: (context) => LocalizationServiceImpl(
@@ -45,12 +59,14 @@ class OnboardingProviders {
         create: (context) => const OnboardingModel(
           currentStep: null,
           currentAnswer: OpeningQuestion.personalIdentification,
+          bankingTerm: null,
         ),
       ),
       ChangeNotifierProvider<OnboardingViewModel>(
         create: (context) => OnboardingViewModel(
           onboardingRepository: context.read<OnboardingRepository>(),
           onboardingModel: context.read<OnboardingModel>(),
+          termsRepository: context.read<TermsRepository>(),
         ),
       ),
       ...NaturalPersonProviders().execute(),
