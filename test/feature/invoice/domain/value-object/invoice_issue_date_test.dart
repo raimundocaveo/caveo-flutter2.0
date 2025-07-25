@@ -22,7 +22,7 @@ void main() {
       expect(
         () => InvoiceIssueDateValueObject.create(yesterday),
         throwsA(isA<ArgumentError>().having((e) => e.message, 'message',
-            equals('Data de emissão não pode ser no passado'))),
+            equals('Data de emissão deve ser hoje ou uma data futura'))),
       );
     });
   });
