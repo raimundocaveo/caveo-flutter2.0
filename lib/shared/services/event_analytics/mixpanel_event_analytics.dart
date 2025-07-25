@@ -19,7 +19,7 @@ class MixPanelEventAnalytics extends EventAnalytics<Mixpanel> {
   }
 
   @override
-  AsyncResult<void> trackEvent(
+  AsyncResult<Unit> trackEvent(
     String eventName, {
     Map<String, dynamic>? parameters,
   }) async {

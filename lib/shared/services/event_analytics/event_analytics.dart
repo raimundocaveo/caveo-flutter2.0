@@ -4,7 +4,8 @@ enum CommonEventsAnalytics {
   clicked('clicked'),
   toggled('toggled'),
   viewed('viewed'),
-  accessed('accessed');
+  accessed('accessed'),
+  finished('finished');
 
   final String value;
   const CommonEventsAnalytics(this.value);
@@ -12,7 +13,7 @@ enum CommonEventsAnalytics {
 
 abstract class EventAnalytics<T extends Object> {
   AsyncResult<T> setup();
-  AsyncResult<void> trackEvent(
+  AsyncResult<Unit> trackEvent(
     String eventName, {
     Map<String, dynamic>? parameters,
   });

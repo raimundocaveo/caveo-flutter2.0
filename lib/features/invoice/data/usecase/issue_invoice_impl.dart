@@ -1,4 +1,5 @@
 import 'package:result_dart/result_dart.dart';
+import '../../../../shared/services/event_analytics/event_analytics.dart';
 import '../../domain/entities/invoice.dart';
 import '../repository/emit_issue_invoice_event.dart';
 import '../repository/issue_invoice_repository.dart';
@@ -9,7 +10,11 @@ final class IssueInvoiceUseCaseImpl implements IssueInvoiceUseCase {
 
   IssueInvoiceUseCaseImpl({
     required IssueInvoiceRepository repository,
-  }) : _repository = EmitIssueInvoiceEventDecorator(repository);
+    required EventAnalytics eventAnalytics,
+  }) : _repository = EmitIssueInvoiceEventDecorator(
+          repository,
+          eventAnalytics: eventAnalytics,
+        );
 
   @override
   AsyncResult<IssueInvoiceUseCaseOutput> execute(InvoiceEntity entity) async {
