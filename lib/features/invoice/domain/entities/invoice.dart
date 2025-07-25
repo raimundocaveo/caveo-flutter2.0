@@ -3,7 +3,7 @@ import '../value-object/invoice_description.dart';
 import '../value-object/invoice_issue_date.dart';
 
 class InvoiceEntity {
-  String clientId;
+  String enterpriseId;
   String serviceInvoiceId;
   String? serviceRenderedId;
   InvoiceAmountValueObject amount;
@@ -11,7 +11,7 @@ class InvoiceEntity {
   InvoiceIssueDateValueObject issueDate;
 
   InvoiceEntity._({
-    required this.clientId,
+    required this.enterpriseId,
     required this.serviceInvoiceId,
     this.serviceRenderedId,
     required this.amount,
@@ -20,7 +20,7 @@ class InvoiceEntity {
   });
 
   factory InvoiceEntity.create({
-    required String clientId,
+    required String enterpriseId,
     required String serviceInvoiceId,
     required double amount,
     required String description,
@@ -28,7 +28,7 @@ class InvoiceEntity {
     String? serviceRenderedId,
   }) {
     return InvoiceEntity._(
-      clientId: clientId,
+      enterpriseId: enterpriseId,
       serviceInvoiceId: serviceInvoiceId,
       serviceRenderedId: serviceRenderedId,
       amount: InvoiceAmountValueObject.create(amount),

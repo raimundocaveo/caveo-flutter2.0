@@ -5,7 +5,7 @@ void main() {
   group('invoice.entity', () {
     test('Should create a valid invoice entity', () {
       final invoice = InvoiceEntity.create(
-        clientId: 'client123',
+        enterpriseId: 'client123',
         serviceInvoiceId: 'service123',
         amount: 150.0,
         description: 'Consulting services',
@@ -18,7 +18,7 @@ void main() {
     test('Should throw error for invoice.entity with negative amount', () {
       expect(
         () => InvoiceEntity.create(
-          clientId: 'client123',
+          enterpriseId: 'client123',
           serviceInvoiceId: 'service123',
           amount: -150.0,
           description: 'Consulting services',
@@ -31,7 +31,7 @@ void main() {
     test('Should throw error for invoice.entity with empty description', () {
       expect(
         () => InvoiceEntity.create(
-          clientId: 'client123',
+          enterpriseId: 'client123',
           serviceInvoiceId: 'service123',
           amount: 150.0,
           description: '',
@@ -44,7 +44,7 @@ void main() {
     test('Should throw error for invoice.entity with past issue date', () {
       expect(
         () => InvoiceEntity.create(
-          clientId: 'client123',
+          enterpriseId: 'client123',
           serviceInvoiceId: 'service123',
           amount: 150.0,
           description: 'Consulting services',

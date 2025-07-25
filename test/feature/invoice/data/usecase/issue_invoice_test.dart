@@ -1,8 +1,7 @@
+import 'package:caveo/features/invoice/data/usecase/emit_issue_invoice_event.dart';
 import 'package:caveo/features/invoice/data/usecase/issue_invoice_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:result_dart/result_dart.dart';
-
-import 'emit_issue_invoice_event.dart';
 
 void main() {
   group('issue_invoice_usecase', () {

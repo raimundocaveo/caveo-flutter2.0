@@ -1,5 +1,6 @@
-import 'package:caveo/features/invoice/application/usecase/issue_invoice.dart';
 import 'package:result_dart/result_dart.dart';
+
+import 'issue_invoice.dart';
 
 abstract class IssueInvoiceDecorator implements IssueInvoiceUseCase {
   final IssueInvoiceUseCase _usecase;
