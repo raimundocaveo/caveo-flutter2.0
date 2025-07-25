@@ -12,7 +12,7 @@ void main() {
 
     test('should throw ArgumentError when description is empty', () {
       expect(
-        () => InvoiceDescriptionValueObject.create(''),
+        () => InvoiceDescriptionValueObject.create('    '),
         throwsA(isA<ArgumentError>()),
       );
     });

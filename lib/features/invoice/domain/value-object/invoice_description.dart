@@ -1,12 +1,17 @@
+import '../validator/invoice_description.validator.dart';
+
 class InvoiceDescriptionValueObject {
   String description;
 
   InvoiceDescriptionValueObject._(this.description);
 
   factory InvoiceDescriptionValueObject.create(String description) {
-    if (description.isEmpty) {
-      throw ArgumentError('Invalid invoice description');
+    final result = InvoiceDescriptionValidator().validate(description);
+
+    if (!result.isValid) {
+      throw ArgumentError(result.exceptions.first.message);
     }
+
     return InvoiceDescriptionValueObject._(description);
   }
 }
