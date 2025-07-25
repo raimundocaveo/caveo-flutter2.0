@@ -1,4 +1,4 @@
-import 'package:caveo/features/invoice/application/usecase/issue_invoice_impl.dart';
+import 'package:caveo/features/invoice/data/usecase/issue_invoice_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:result_dart/result_dart.dart';
 
