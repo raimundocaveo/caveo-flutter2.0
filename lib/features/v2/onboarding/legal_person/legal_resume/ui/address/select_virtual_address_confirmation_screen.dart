@@ -68,7 +68,7 @@ class _SelectVirtualAddressConfirmationScreenState
                         ),
                         TextSpan(
                           text:
-                              'e condições especiais na contratação do endereço virtual ',
+                              'e condições especiais para contratar o endereço virtual. Assim que contratar, você receberá um e-mail confirmando as suas condições promocionais. ',
                           style: Tokens.typography.paragraph01Regular.copyWith(
                             color: Tokens.colors.neutral.s900,
                           ),
