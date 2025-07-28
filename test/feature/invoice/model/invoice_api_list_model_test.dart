@@ -1,5 +1,4 @@
 import 'package:caveo/features/invoice/model/invoice_api_list_model.dart';
-import 'package:caveo/features/invoice/model/invoice_api_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -10,5 +10,6 @@ class GetMostRecentIssueInvoiceRepositoryOutput {
 
 abstract class GetMostRecentIssueInvoiceRepository {
   AsyncResult<GetMostRecentIssueInvoiceRepositoryOutput> execute(
-      InvoiceEntity invoice);
+    InvoiceEntity invoice,
+  );
 }

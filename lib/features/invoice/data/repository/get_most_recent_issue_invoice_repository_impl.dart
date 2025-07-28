@@ -24,7 +24,7 @@ class GetMostRecentIssueInvoiceRepositoryImpl
       );
     }
 
-    final invoiceId = response.getOrNull()?.invoiceId;
+    final invoiceId = response.getOrNull()?.id;
 
     if (invoiceId == null) {
       return Failure(
@@ -33,6 +33,7 @@ class GetMostRecentIssueInvoiceRepositoryImpl
     }
 
     return Success(
-        GetMostRecentIssueInvoiceRepositoryOutput(invoiceId: invoiceId));
+      GetMostRecentIssueInvoiceRepositoryOutput(invoiceId: invoiceId),
+    );
   }
 }

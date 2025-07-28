@@ -1,5 +1,7 @@
 import 'package:result_dart/result_dart.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
+import '../../model/invoice_api_list_model.dart';
+import '../../model/invoice_api_model.dart';
 import 'invoice_gateway.dart';
 
 class InvoiceModel {
@@ -16,7 +18,7 @@ class InvoiceGatewayImpl implements InvoiceGateway {
   }) : _httpClient = httpClient;
 
   @override
-  AsyncResult<IssuedInvoiceOutput> getMostRecentIssueInvoice(
+  AsyncResult<InvoiceApiModel> getMostRecentIssueInvoice(
       IssueInvoiceGatewayInput input) async {
     final response = await _httpClient.post(
       '/invoices',
@@ -24,7 +26,23 @@ class InvoiceGatewayImpl implements InvoiceGateway {
     );
 
     return response.fold(
-      (data) => Success(IssuedInvoiceOutput(invoiceId: data.data.id)),
+      (data) => Success(InvoiceApiModel.fromJson(data.data)),
+      (_) => Failure(Exception('Falha ao emitir fatura')),
+    );
+  }
+
+  @override
+  AsyncResult<List<InvoiceApiModel>> getInvoices(
+      IssueInvoiceGatewayInput input) async {
+    final response = await _httpClient.post(
+      '/invoices',
+      body: input,
+    );
+
+    return response.fold(
+      (data) => Success(
+        InvoiceApiListModel.fromJson(data.data) as List<InvoiceApiModel>,
+      ),
       (_) => Failure(Exception('Falha ao emitir fatura')),
     );
   }

@@ -1,5 +1,7 @@
 import 'package:result_dart/result_dart.dart';
 
+import '../../model/invoice_api_model.dart';
+
 class IssueInvoiceGatewayInput {
   final String enterpriseId;
 
@@ -11,13 +13,11 @@ class IssueInvoiceGatewayInput {
   });
 }
 
-class IssuedInvoiceOutput {
-  final String invoiceId;
-
-  IssuedInvoiceOutput({required this.invoiceId});
-}
-
 abstract class InvoiceGateway {
-  AsyncResult<IssuedInvoiceOutput> getMostRecentIssueInvoice(
-      IssueInvoiceGatewayInput input);
+  AsyncResult<InvoiceApiModel> getMostRecentIssueInvoice(
+    IssueInvoiceGatewayInput input,
+  );
+  AsyncResult<List<InvoiceApiModel>> getInvoices(
+    IssueInvoiceGatewayInput input,
+  );
 }
