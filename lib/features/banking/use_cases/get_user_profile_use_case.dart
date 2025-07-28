@@ -10,7 +10,9 @@ abstract class GetUserProfileUseCaseProtocol {
 class GetUserProfileUseCase extends GetUserProfileUseCaseProtocol {
   final ProfileRoutesProtocol routes;
 
-  GetUserProfileUseCase({required this.routes});
+  GetUserProfileUseCase({
+    required this.routes,
+  });
 
   @override
   Future<Myself> execute() async {

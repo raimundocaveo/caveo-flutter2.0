@@ -88,7 +88,9 @@ class SimulatorHelper extends StatelessWidget {
                 child: TextButton(
               onPressed: () {
                 Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const FaqPage()),
+                  MaterialPageRoute(
+                      builder: (_) =>
+                          FaqPage(viewModel: TaxSimulatorViewModel())),
                 );
               },
               child: Row(

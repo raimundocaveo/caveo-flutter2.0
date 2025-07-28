@@ -12,6 +12,7 @@ import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../models/taxes.dart';
 import '../tax_simulator/FAQ/faq_view.dart';
+import '../tax_simulator/tax_simulator_view_model.dart';
 import 'screens/automatic_payment_intro_view.dart';
 import 'screens/deactivate_automatic_payment_view.dart';
 import 'screens/tax_overdue_list_view.dart';
@@ -119,9 +120,9 @@ class ListTaxesView extends StatelessWidget {
                               const SizedBox(height: 4),
                               Transform.translate(
                                 offset: const Offset(-11, 0),
-                                child:
-                                    const AutomaticPaymentSwitch().visibility(
-                                  viewModel.userHasActiveBankingAccount,
+                                child: const Visibility(
+                                  visible: false,
+                                  child: AutomaticPaymentSwitch(),
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -199,7 +200,8 @@ class ListTaxesView extends StatelessWidget {
         ),
         onPressed: () {
           Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const FaqPage()),
+            MaterialPageRoute(
+                builder: (_) => FaqPage(viewModel: TaxSimulatorViewModel())),
           );
         },
         child: Row(

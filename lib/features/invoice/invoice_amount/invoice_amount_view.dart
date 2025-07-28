@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:ffi';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -8,6 +12,7 @@ import '../../../design-system/ui/button.dart';
 import '../../../shared/utils/currency _input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
+import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
@@ -18,6 +23,7 @@ import '../../banking/use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
   bool get isButtonDisabled;
+  bool get isLoading;
   String get clientName;
   String get invoiceAmount;
   TextEditingController get controller;
@@ -26,14 +32,59 @@ abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {
   void updateInvoiceAmount(String amount);
   void updateNSFE(double amount);
 
-  bool get shouldShowTaxSimulation;
-  TaxSimulateResponse? get taxSimulationResult;
+  ValueNotifier<bool> get shouldShowTaxSimulation;
+  ValueNotifier<TaxSimulateResponse?> get taxSimulationResult;
+  ValueNotifier<bool> get isNationalSimpleOptantNotifier;
 }
 
-class InvoiceAmountView extends StatelessWidget {
+class _MergedNotifier extends ValueNotifier<bool> {
+  final List<ValueListenable<bool>> _notifiers;
+  final bool Function(List<bool>) _combine;
+
+  _MergedNotifier(this._notifiers, this._combine)
+      : super(_combine(_notifiers.map((n) => n.value).toList())) {
+    for (final notifier in _notifiers) {
+      notifier.addListener(_update);
+    }
+  }
+
+  void _update() {
+    value = _combine(_notifiers.map((n) => n.value).toList());
+  }
+
+  @override
+  void dispose() {
+    for (final notifier in _notifiers) {
+      notifier.removeListener(_update);
+    }
+    super.dispose();
+  }
+}
+
+class InvoiceAmountView extends StatefulWidget {
   final InvoiceAmountViewModelProtocol viewModel;
 
   const InvoiceAmountView({super.key, required this.viewModel});
+
+  @override
+  State<InvoiceAmountView> createState() => _InvoiceAmountViewState();
+}
+
+class _InvoiceAmountViewState extends State<InvoiceAmountView> {
+  Timer? _debounce;
+
+  void _onTextChanged(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 700), () {
+      widget.viewModel.updateInvoiceAmount(value);
+    });
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +96,7 @@ class InvoiceAmountView extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: AnimatedBuilder(
-            animation: viewModel,
+            animation: widget.viewModel,
             builder: (_, __) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -63,7 +114,7 @@ class InvoiceAmountView extends StatelessWidget {
                       const SizedBox(width: 12),
                       Flexible(
                         child: Text(
-                          viewModel.clientName,
+                          widget.viewModel.clientName,
                           overflow: TextOverflow.ellipsis,
                           style: AppFonts.golosTextRegular(14, AppColors.black),
                         ),
@@ -80,9 +131,9 @@ class InvoiceAmountView extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       TextFormField(
-                        controller: viewModel.controller,
+                        controller: widget.viewModel.controller,
                         keyboardType: TextInputType.number,
-                        onChanged: viewModel.updateInvoiceAmount,
+                        onChanged: _onTextChanged,
                         style:
                             AppFonts.golosTextRegular(14, AppColors.darkGrey),
                         inputFormatters: [
@@ -106,17 +157,43 @@ class InvoiceAmountView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      if (viewModel.shouldShowTaxSimulation &&
-                          viewModel.taxSimulationResult != null)
-                        TaxSimulator(data: viewModel.taxSimulationResult!),
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _MergedNotifier(
+                          [
+                            widget.viewModel.isNationalSimpleOptantNotifier,
+                            widget.viewModel.shouldShowTaxSimulation,
+                          ],
+                          (values) => values.any((v) => v),
+                        ),
+                        builder: (context, isNationalSimpleOptant, child) {
+                          if (!widget
+                              .viewModel.isNationalSimpleOptantNotifier.value) {
+                            return const SizedBox.shrink();
+                          }
+
+                          final shouldShowTaxSimulation =
+                              widget.viewModel.shouldShowTaxSimulation.value &&
+                                  widget.viewModel.taxSimulationResult.value !=
+                                      null;
+
+                          if (shouldShowTaxSimulation) {
+                            return TaxSimulator(
+                              isLoading: widget.viewModel.isLoading,
+                              data: widget.viewModel.taxSimulationResult.value!,
+                            );
+                          }
+                          return const SizedBox.shrink();
+                        },
+                      ),
                     ],
                   ),
                   const Spacer(),
                   SafeArea(
                       child: ButtonWidget(
-                    onPressed: viewModel.didTapNextStep,
+                    onPressed: widget.viewModel.didTapNextStep,
                     text: l10n.invoiceAmountContinueInputTitle,
-                    isDisabled: viewModel.isButtonDisabled,
+                    isDisabled: widget.viewModel.isButtonDisabled,
+                    isLoading: widget.viewModel.isLoading,
                   )),
                   const SizedBox(height: 20),
                 ],
@@ -131,8 +208,13 @@ class InvoiceAmountView extends StatelessWidget {
 
 class TaxSimulator extends StatelessWidget {
   final TaxSimulateResponse data;
+  final bool isLoading;
 
-  const TaxSimulator({super.key, required this.data});
+  const TaxSimulator({
+    super.key,
+    required this.data,
+    this.isLoading = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +225,7 @@ class TaxSimulator extends StatelessWidget {
     final totalTaxes = currencyFormatter.format(data.totalTaxes);
     final now = DateTime.now();
     final dueDate = DateTime(now.year, now.month + 1, 20);
-    final formattedDueDate = DateFormat('dd/MM/yyyy').format(dueDate);
+    final formattedDueDate = DateFormat('MM/yyyy').format(dueDate);
 
     return Alert(
       type: AlertType.success,
@@ -151,24 +233,34 @@ class TaxSimulator extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Simulação de tributos',
+            'Esta é apenas uma simulação',
             style: Tokens.typography.paragraph01Bold.copyWith(
               color: Tokens.colors.neutralDark.s700,
             ),
           ),
-          const SizedBox(height: 8),
-          _simulatorRow(
-              Icons.monetization_on_outlined, 'Total bruto', 'R\$ $value'),
-          _simulatorRow(
-              Icons.savings_outlined, 'Total líquido', 'R\$ $netIncome'),
-          _simulatorRow(
-              Icons.feed_outlined, 'Total de tributos', 'R\$ $totalTaxes'),
-          _simulatorRow(Icons.calendar_today_outlined,
-              'Vencimento dos tributos', formattedDueDate),
+          SizedBox(height: Tokens.spacing.s8),
           Text(
-            '*são informações estimadas e referem-se apenas a esta nota fiscal',
+            'Para garantir previsibilidade no pagamento dos seus tributos, consideramos o seu faturamento mensal juntamente com o valor da nota fiscal.',
             style: Tokens.typography.paragraph02Regular
                 .copyWith(color: Tokens.colors.neutral.s500),
+          ),
+          SizedBox(height: Tokens.spacing.s8),
+          _simulatorRow(
+            isLoading ? Icons.hourglass_empty : Icons.monetization_on_outlined,
+            'Valor da nota',
+            'R\$ $value',
+          ),
+          _simulatorRow(isLoading ? Icons.hourglass_empty : Icons.feed_outlined,
+              'Tributos desta nota fiscal', 'R\$ $totalTaxes'),
+          _simulatorRow(
+            isLoading ? Icons.hourglass_empty : Icons.savings_outlined,
+            'Total a receber',
+            'R\$ $netIncome',
+          ),
+          _simulatorRow(
+            isLoading ? Icons.hourglass_empty : Icons.calendar_today_outlined,
+            'Seus tributos vencem em',
+            formattedDueDate,
           ),
         ],
       ),

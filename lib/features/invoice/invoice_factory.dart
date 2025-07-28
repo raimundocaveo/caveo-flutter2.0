@@ -14,6 +14,7 @@ import '../../models/invoice.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../banking/use_cases/get_user_profile_use_case.dart';
 import '../banking/use_cases/tax_simulator_use_case.dart';
 import '../banking/use_cases/tax_simulator_without_billing_use_case.dart';
 import '../client_flow/use_cases/update_client_use_case.dart';
@@ -117,6 +118,7 @@ class InvoiceFactory {
       isEditable: arguments.isEditable,
       updateClientUseCase: updateClientUseCase,
       taxSimulatorUseCase: TaxSimulatorUseCase(routes: TaxesRoutes()),
+      getUserProfileUseCase: GetUserProfileUseCase(routes: ProfileRoutes()),
     );
 
     return InvoiceAmountViewController(
