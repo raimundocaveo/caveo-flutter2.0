@@ -7,7 +7,9 @@ import 'invoice_gateway.dart';
 class InvoiceModel {
   final String enterpriseId;
 
-  InvoiceModel({required this.enterpriseId});
+  InvoiceModel({
+    required this.enterpriseId,
+  });
 }
 
 class InvoiceGatewayImpl implements InvoiceGateway {
@@ -32,8 +34,9 @@ class InvoiceGatewayImpl implements InvoiceGateway {
   }
 
   @override
-  AsyncResult<List<InvoiceApiModel>> getInvoices(
-      IssueInvoiceGatewayInput input) async {
+  AsyncResult<InvoiceApiListModel> getInvoices(
+    GetInvoiceListInput input,
+  ) async {
     final response = await _httpClient.post(
       '/invoices',
       body: input,
@@ -41,7 +44,7 @@ class InvoiceGatewayImpl implements InvoiceGateway {
 
     return response.fold(
       (data) => Success(
-        InvoiceApiListModel.fromJson(data.data) as List<InvoiceApiModel>,
+        InvoiceApiListModel.fromJson(data.data as List<dynamic>),
       ),
       (_) => Failure(Exception('Falha ao emitir fatura')),
     );

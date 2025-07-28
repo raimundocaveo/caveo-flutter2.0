@@ -16,12 +16,17 @@ void main() {
     setUp(() {
       gateway = MockInvoiceGateway();
       registerFallbackValue(
-        IssueInvoiceGatewayInput(enterpriseId: '', amount: 0),
+        IssueInvoiceGatewayInput(enterpriseId: ''),
       );
     });
     test('Should create an invoice', () async {
       when(() => gateway.getMostRecentIssueInvoice(any())).thenAnswer(
         (_) async => Success(InvoiceApiModel(
+          enterprise: EnterpriseAccountApiModel(
+            id: '123',
+            name: 'Test Enterprise',
+            documentNumber: '123456789',
+          ),
           id: '123',
           description: 'Test Invoice',
           status: InvoiceStatusApiModel.fromString('pending'),
@@ -35,8 +40,9 @@ void main() {
       );
 
       final invoice = InvoiceEntity.create(
-        enterpriseId: '',
-        serviceInvoiceId: '',
+        enterpriseId: '123',
+        id: '1234',
+        status: 'pending',
         amount: 1,
         description: 'description',
         issueDate: DateTime.now(),

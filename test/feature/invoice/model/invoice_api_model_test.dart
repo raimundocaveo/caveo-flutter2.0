@@ -10,6 +10,11 @@ void main() {
         'status': 'pending',
         'issueAt': '2023-10-01T00:00:00Z',
         'total': 100.0,
+        'enterprise': {
+          'id': 'ent123',
+          'name': 'Test Enterprise',
+          'documentNumber': '123456789',
+        },
       };
 
       final invoice = InvoiceApiModel.fromJson(json);
@@ -28,6 +33,11 @@ void main() {
         'status': 'unknown',
         'issueAt': '2023-10-01T00:00:00Z',
         'total': 100.0,
+        'enterprise': {
+          'id': 'ent123',
+          'name': 'Test Enterprise',
+          'documentNumber': '123456789',
+        },
       };
       expect(
         () => InvoiceApiModel.fromJson(json),

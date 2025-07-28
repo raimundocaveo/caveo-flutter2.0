@@ -11,6 +11,11 @@ void main() {
           'status': 'pending',
           'issueAt': '2023-10-01T00:00:00Z',
           'total': 100.0,
+          'enterprise': {
+            'id': 'ent123',
+            'name': 'Test Enterprise',
+            'documentNumber': '123456789',
+          },
         },
         {
           'id': '456',
@@ -18,6 +23,11 @@ void main() {
           'status': 'paid',
           'issueAt': '2023-10-02T00:00:00Z',
           'total': 200.0,
+          'enterprise': {
+            'id': 'ent456',
+            'name': 'Another Enterprise',
+            'documentNumber': '987654321',
+          },
         },
       ];
 

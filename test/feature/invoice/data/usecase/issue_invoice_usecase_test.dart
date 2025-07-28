@@ -14,8 +14,9 @@ class MockAnalyticsEvents extends Mock implements EventAnalytics {}
 
 InvoiceEntity createFakeInvoice() {
   return InvoiceEntity.create(
+    id: 'invoice123',
+    status: 'pending',
     enterpriseId: 'enterprise123',
-    serviceInvoiceId: 'service123',
     amount: 100.0,
     description: 'Test Invoice',
     issueDate: DateTime.now(),
