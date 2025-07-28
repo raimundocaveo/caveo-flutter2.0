@@ -9,8 +9,7 @@ abstract class IssueInvoiceRepositoryDecorator
   IssueInvoiceRepositoryDecorator(this._repository);
 
   @override
-  AsyncResult<GetMostRecentIssueInvoiceRepositoryOutput> execute(
-      InvoiceEntity invoice) {
-    return _repository.execute(invoice);
+  AsyncResult<InvoiceEntity> execute(String enterpriseId) {
+    return _repository.execute(enterpriseId);
   }
 }

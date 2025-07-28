@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 
 class InvoiceContainerWidget extends StatelessWidget {
-  const InvoiceContainerWidget({super.key});
+  final DateTime issueAt;
+  final String enterpriseName;
+  const InvoiceContainerWidget({
+    super.key,
+    required this.issueAt,
+    required this.enterpriseName,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +32,10 @@ class InvoiceContainerWidget extends StatelessWidget {
               children: [
                 const InvoiceContainerIcon(),
                 SizedBox(width: Tokens.spacing.s12),
-                const InvoiceContainerContent(),
+                InvoiceContainerContent(
+                  issueAt: issueAt.yyyyMMdd(),
+                  enterpriseName: enterpriseName,
+                ),
                 Icon(
                   Icons.chevron_right,
                   color: Tokens.colors.neutral.s500,
@@ -40,8 +50,12 @@ class InvoiceContainerWidget extends StatelessWidget {
 }
 
 class InvoiceContainerContent extends StatelessWidget {
+  final String issueAt;
+  final String enterpriseName;
   const InvoiceContainerContent({
     super.key,
+    required this.issueAt,
+    required this.enterpriseName,
   });
 
   @override
@@ -51,13 +65,13 @@ class InvoiceContainerContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '11 de abril de 2025',
+            issueAt,
             style: Tokens.typography.paragraph01Medium.copyWith(
               color: Tokens.colors.neutral.s900,
             ),
           ),
           Text(
-            'Caveo Tecnologia',
+            enterpriseName,
             style: Tokens.typography.paragraph02Medium.copyWith(
               color: Tokens.colors.digitalBlue.s800,
             ),

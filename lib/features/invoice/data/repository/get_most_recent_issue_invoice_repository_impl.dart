@@ -12,9 +12,8 @@ class GetMostRecentIssueInvoiceRepositoryImpl
   }) : _invoiceGateway = gateway;
 
   @override
-  AsyncResult<GetMostRecentIssueInvoiceRepositoryOutput> execute(
-      InvoiceEntity invoice) async {
-    final input = IssueInvoiceGatewayInput(enterpriseId: invoice.enterpriseId);
+  AsyncResult<InvoiceEntity> execute(String enterpriseId) async {
+    final input = IssueInvoiceGatewayInput(enterpriseId: '');
     final response = await _invoiceGateway.getMostRecentIssueInvoice(input);
 
     if (response.isError()) {
@@ -23,17 +22,23 @@ class GetMostRecentIssueInvoiceRepositoryImpl
       );
     }
 
-    final invoiceId = response.getOrNull()?.id;
+    final invoice = response.getOrNull();
 
-    if (invoiceId == null) {
+    if (invoice == null) {
       return Failure(
         Exception('Ocorreu um erro ao buscar os detalhes da nota fiscal.'),
       );
     }
 
     return Success(
-      GetMostRecentIssueInvoiceRepositoryOutput(
-          invoiceId: invoiceId.toString()),
+      InvoiceEntity.create(
+        id: invoice.id.toString(),
+        amount: invoice.total,
+        description: invoice.description,
+        enterpriseId: invoice.enterprise.id.toString(),
+        status: invoice.status.status,
+        issueDate: invoice.issueAt,
+      ),
     );
   }
 }

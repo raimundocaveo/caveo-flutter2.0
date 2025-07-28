@@ -21,7 +21,8 @@ class InvoiceGatewayImpl implements InvoiceGateway {
 
   @override
   AsyncResult<InvoiceApiModel> getMostRecentIssueInvoice(
-      IssueInvoiceGatewayInput input) async {
+    IssueInvoiceGatewayInput input,
+  ) async {
     final response = await _httpClient.post(
       '/invoices',
       body: input,

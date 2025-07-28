@@ -48,14 +48,13 @@ void main() {
         issueDate: DateTime.now(),
       );
 
-      final result = await repository.execute(invoice);
+      final result = await repository.execute('123');
 
       expect(result, isA<Success>());
       expect(
         result,
-        isA<Success<GetMostRecentIssueInvoiceRepositoryOutput, Object>>()
-            .having(
-          (data) => data.getOrNull().invoiceId,
+        isA<Success<InvoiceEntity, Object>>().having(
+          (data) => data.getOrNull().id,
           'invoiceId',
           '123',
         ),

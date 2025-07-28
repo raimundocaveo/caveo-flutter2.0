@@ -18,22 +18,20 @@ final class GetMostIssueInvoiceUseCaseImpl
         );
 
   @override
-  AsyncResult<GetMostRecentIssueInvoiceUseCaseOutput> execute(
-      InvoiceEntity entity) async {
-    final result = await _repository.execute(entity);
+  AsyncResult<InvoiceEntity> execute(String enterpriseId) async {
+    final result = await _repository.execute(enterpriseId);
 
     if (result.isError()) {
       return Failure(
           result.exceptionOrNull() ?? Exception('Falha ao emitir nota fiscal'));
     }
 
-    final invoiceId = result.getOrNull()?.invoiceId;
+    final invoice = result.getOrNull();
 
-    if (invoiceId == null) {
+    if (invoice == null) {
       return Failure(Exception('Falha ao obter ID da fatura emitida'));
     }
 
-    return Success(
-        GetMostRecentIssueInvoiceUseCaseOutput(invoiceId: invoiceId));
+    return Success(invoice);
   }
 }

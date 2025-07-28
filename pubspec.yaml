@@ -88,6 +88,7 @@ dependencies:
   timelines_plus: ^1.0.6
   flutter_native_splash: ^2.3.10
   mocktail: ^1.0.4
+  skeletonizer: ^1.4.3
 
 dependency_overrides:
   ffi: 2.0.1

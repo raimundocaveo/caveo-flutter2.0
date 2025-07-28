@@ -15,9 +15,8 @@ class EmitIssueInvoiceEventDecorator extends IssueInvoiceRepositoryDecorator {
         super(repository);
 
   @override
-  AsyncResult<GetMostRecentIssueInvoiceRepositoryOutput> execute(
-      InvoiceEntity invoice) async {
-    final response = await super.execute(invoice);
+  AsyncResult<InvoiceEntity> execute(String enterpriseId) async {
+    final response = await super.execute(enterpriseId);
 
     if (response.isError()) {
       return response;
@@ -30,7 +29,8 @@ class EmitIssueInvoiceEventDecorator extends IssueInvoiceRepositoryDecorator {
         context: 'Emitir Nota Fiscal',
       ),
       parameters: {
-        'invoice_id': response.getOrNull()?.invoiceId,
+        'invoice_id': response.getOrNull()?.id,
+        'enterprise_id': enterpriseId,
       },
     );
 
