@@ -23,11 +23,11 @@ void main() {
       when(() => gateway.getMostRecentIssueInvoice(any())).thenAnswer(
         (_) async => Success(InvoiceApiModel(
           enterprise: EnterpriseAccountApiModel(
-            id: '123',
+            id: 123,
             name: 'Test Enterprise',
             documentNumber: '123456789',
           ),
-          id: '123',
+          id: 123,
           description: 'Test Invoice',
           status: InvoiceStatusApiModel.fromString('pending'),
           issueAt: DateTime.now(),

@@ -5,13 +5,13 @@ void main() {
   group('InvoiceApiModel', () {
     test('should parse JSON correctly', () {
       final json = {
-        'id': '123',
+        'id': 123,
         'description': 'Test Invoice',
         'status': 'pending',
         'issueAt': '2023-10-01T00:00:00Z',
         'total': 100.0,
         'enterprise': {
-          'id': 'ent123',
+          'id': 12345,
           'name': 'Test Enterprise',
           'documentNumber': '123456789',
         },
@@ -19,7 +19,7 @@ void main() {
 
       final invoice = InvoiceApiModel.fromJson(json);
 
-      expect(invoice.id, '123');
+      expect(invoice.id, 123);
       expect(invoice.total, 100.0);
       expect(invoice.description, 'Test Invoice');
       expect(invoice.status, isA<InvoiceStatusApiModel>());
@@ -28,13 +28,13 @@ void main() {
 
     test('should throw exception for unknown status', () {
       final json = {
-        'id': '123',
+        'id': 12346,
         'description': 'Test Invoice',
         'status': 'unknown',
         'issueAt': '2023-10-01T00:00:00Z',
         'total': 100.0,
         'enterprise': {
-          'id': 'ent123',
+          'id': 123,
           'name': 'Test Enterprise',
           'documentNumber': '123456789',
         },

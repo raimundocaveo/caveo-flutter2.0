@@ -21,10 +21,10 @@ class GetInvoiceListImpl implements GetInvoiceList {
       (success) => success.invoices
           .map(
             (invoice) => InvoiceEntity.create(
-              id: invoice.id,
+              id: invoice.id.toString(),
               amount: invoice.total,
               description: invoice.description,
-              enterpriseId: invoice.enterprise.id,
+              enterpriseId: invoice.enterprise.id.toString(),
               status: invoice.status.status,
               issueDate: invoice.issueAt,
             ),

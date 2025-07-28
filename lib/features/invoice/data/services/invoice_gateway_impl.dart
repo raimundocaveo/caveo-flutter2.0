@@ -44,7 +44,7 @@ class InvoiceGatewayImpl implements InvoiceGateway {
 
     return response.fold(
       (data) => Success(
-        InvoiceApiListModel.fromJson(data.data as List<dynamic>),
+        InvoiceApiListModel.fromJson(data.data),
       ),
       (_) => Failure(Exception('Falha ao emitir fatura')),
     );

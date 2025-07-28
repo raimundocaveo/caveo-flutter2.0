@@ -19,7 +19,7 @@ class InvoiceStatusApiModel {
 }
 
 class EnterpriseAccountApiModel {
-  final String id;
+  final num id;
   final String name;
   final String documentNumber;
 
@@ -31,7 +31,7 @@ class EnterpriseAccountApiModel {
 
   factory EnterpriseAccountApiModel.fromJson(Map<String, dynamic> json) {
     return EnterpriseAccountApiModel(
-      id: json['id'] as String,
+      id: json['id'] as num,
       name: json['name'] as String,
       documentNumber: json['documentNumber'] as String,
     );
@@ -39,7 +39,7 @@ class EnterpriseAccountApiModel {
 }
 
 class InvoiceApiModel {
-  final String id;
+  final num id;
   final double total;
   final String description;
   final InvoiceStatusApiModel status;
@@ -57,7 +57,7 @@ class InvoiceApiModel {
 
   factory InvoiceApiModel.fromJson(Map<String, dynamic> json) {
     return InvoiceApiModel(
-      id: json['id'] as String,
+      id: json['id'] as num,
       total: (json['total'] as num).toDouble(),
       description: json['description'] as String,
       status: InvoiceStatusApiModel.fromString(json['status'] as String),

@@ -32,7 +32,8 @@ class GetMostRecentIssueInvoiceRepositoryImpl
     }
 
     return Success(
-      GetMostRecentIssueInvoiceRepositoryOutput(invoiceId: invoiceId),
+      GetMostRecentIssueInvoiceRepositoryOutput(
+          invoiceId: invoiceId.toString()),
     );
   }
 }
