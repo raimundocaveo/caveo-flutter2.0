@@ -6,7 +6,9 @@ import 'get_invoice_list.dart';
 class GetInvoiceListImpl implements GetInvoiceList {
   final InvoiceGateway _invoiceGateway;
 
-  GetInvoiceListImpl(this._invoiceGateway);
+  GetInvoiceListImpl({
+    required InvoiceGateway gateway,
+  }) : _invoiceGateway = gateway;
 
   @override
   AsyncResult<List<InvoiceEntity>> execute({

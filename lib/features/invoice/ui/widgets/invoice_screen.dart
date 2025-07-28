@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
+import 'invoice_list_widget.dart';
 
 class InvoiceScreen extends StatefulWidget {
   const InvoiceScreen({super.key});
@@ -22,7 +22,11 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     super.initState();
     _viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     _viewModel.getMostRecentCommand.addListener(_listenable);
+    _viewModel.getInvoiceListCommand.addListener(_listenableInvoiceList);
     _viewModel.getMostRecentCommand.execute(
+      timeout: const Duration(seconds: 5),
+    );
+    _viewModel.getInvoiceListCommand.execute(
       timeout: const Duration(seconds: 5),
     );
   }
@@ -35,63 +39,94 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     }
   }
 
+  void _listenableInvoiceList() {
+    if (_viewModel.getInvoiceListCommand.isFailure) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Erro ao carregar a lista de notas fiscais')),
+      );
+    }
+  }
+
   @override
   void dispose() {
     _viewModel.getMostRecentCommand.removeListener(_listenable);
+    _viewModel.getInvoiceListCommand.removeListener(_listenableInvoiceList);
     _viewModel.getMostRecentCommand.reset();
+    _viewModel.getInvoiceListCommand.reset();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
-        title: 'Notas Fiscais',
-        body: Padding(
-          padding: EdgeInsets.symmetric(
-              horizontal: Tokens.spacing.s20, vertical: Tokens.spacing.s32),
-          child: CustomScrollView(
-            slivers: [
-              AnimatedBuilder(
-                  animation: _viewModel.getMostRecentCommand,
-                  builder: (context, snapshot) {
-                    return SliverSkeletonizer(
-                      ignoreContainers: true,
-                      enabled: _viewModel.getMostRecentCommand.isRunning,
-                      child: SliverToBoxAdapter(
+      title: 'Notas Fiscais',
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+            horizontal: Tokens.spacing.s20, vertical: Tokens.spacing.s32),
+        child: CustomScrollView(
+          slivers: [
+            AnimatedBuilder(
+              animation: _viewModel.getMostRecentCommand,
+              builder: (context, snapshot) {
+                return SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Skeletonizer(
+                        enabled: _viewModel.getMostRecentCommand.isRunning,
+                        ignoreContainers: true,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: handleMostRecentInvoice,
+                          children: [
+                            Text(
+                              'Nota Fiscal mais recente',
+                              style:
+                                  Tokens.typography.paragraph01Medium.copyWith(
+                                color: Tokens.colors.neutral.s500,
+                              ),
+                            ),
+                            SizedBox(height: Tokens.spacing.s12),
+                            ...handleMostRecentInvoice
+                          ],
                         ),
                       ),
-                    );
-                  })
-            ],
-          ),
-        ));
+                      SizedBox(height: Tokens.spacing.s32),
+                      Text(
+                        'Histórico de Notas Fiscais',
+                        style: Tokens.typography.paragraph01Medium.copyWith(
+                          color: Tokens.colors.neutral.s500,
+                        ),
+                      ),
+                      InvoiceListWidget(viewModel: _viewModel)
+                    ],
+                  ),
+                );
+              },
+            )
+          ],
+        ),
+      ),
+    );
   }
 
   List<Widget> get handleMostRecentInvoice {
-    return [
-      Text(
-        'Nota Fiscal mais recente',
-        style: Tokens.typography.paragraph01Medium.copyWith(
-          color: Tokens.colors.neutral.s500,
-        ),
-      ),
-      SizedBox(height: Tokens.spacing.s12),
-      if (_viewModel.mostRecentInvoice != null)
+    if (_viewModel.mostRecentInvoice != null) {
+      return [
         InvoiceContainerWidget(
           issueAt: _viewModel.mostRecentInvoice!.issueDate.issueDate,
           enterpriseName: _viewModel.mostRecentInvoice!.enterpriseId,
         )
-      else
-        const Text(
-          'Nenhuma nota fiscal encontrada',
-          style: TextStyle(
-            color: Colors.grey,
-            fontSize: 16,
-          ),
+      ];
+    }
+
+    return [
+      Text(
+        'Nenhuma nota fiscal encontrada',
+        style: Tokens.typography.paragraph01Regular.copyWith(
+          color: Tokens.colors.neutral.s500,
         ),
+      ),
     ];
   }
 }
