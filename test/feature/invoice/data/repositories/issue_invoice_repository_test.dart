@@ -1,5 +1,5 @@
-import 'package:caveo/features/invoice/data/repository/issue_invoice_repository.dart';
-import 'package:caveo/features/invoice/data/repository/issue_invoice_repository_impl.dart';
+import 'package:caveo/features/invoice/data/repository/get_most_recent_issue_invoice_repository.dart';
+import 'package:caveo/features/invoice/data/repository/get_most_recent_issue_invoice_repository_impl.dart';
 import 'package:caveo/features/invoice/data/services/invoice_gateway.dart';
 import 'package:caveo/features/invoice/domain/entities/invoice.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,11 +19,11 @@ void main() {
       );
     });
     test('Should create an invoice', () async {
-      when(() => gateway.issueInvoice(any())).thenAnswer(
+      when(() => gateway.getMostRecentIssueInvoice(any())).thenAnswer(
         (_) async => Success(IssuedInvoiceOutput(invoiceId: '123')),
       );
 
-      final repository = IssueInvoiceRepositoryImpl(
+      final repository = GetMostRecentIssueInvoiceRepositoryImpl(
         gateway: gateway,
       );
 
@@ -40,7 +40,8 @@ void main() {
       expect(result, isA<Success>());
       expect(
         result,
-        isA<Success<IssueInvoiceRepositoryOutput, Object>>().having(
+        isA<Success<GetMostRecentIssueInvoiceRepositoryOutput, Object>>()
+            .having(
           (data) => data.getOrNull().invoiceId,
           'invoiceId',
           '123',

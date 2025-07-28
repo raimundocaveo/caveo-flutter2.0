@@ -1,21 +1,22 @@
 import 'package:result_dart/result_dart.dart';
 import '../../domain/entities/invoice.dart';
 import '../services/invoice_gateway.dart';
-import 'issue_invoice_repository.dart';
+import 'get_most_recent_issue_invoice_repository.dart';
 
-class IssueInvoiceRepositoryImpl implements IssueInvoiceRepository {
+class GetMostRecentIssueInvoiceRepositoryImpl
+    implements GetMostRecentIssueInvoiceRepository {
   final InvoiceGateway _invoiceGateway;
 
-  IssueInvoiceRepositoryImpl({
+  GetMostRecentIssueInvoiceRepositoryImpl({
     required InvoiceGateway gateway,
   }) : _invoiceGateway = gateway;
 
   @override
-  AsyncResult<IssueInvoiceRepositoryOutput> execute(
+  AsyncResult<GetMostRecentIssueInvoiceRepositoryOutput> execute(
       InvoiceEntity invoice) async {
     final input = IssueInvoiceGatewayInput(
         enterpriseId: invoice.enterpriseId, amount: invoice.amount.value);
-    final response = await _invoiceGateway.issueInvoice(input);
+    final response = await _invoiceGateway.getMostRecentIssueInvoice(input);
 
     if (response.isError()) {
       return Failure(
@@ -31,6 +32,7 @@ class IssueInvoiceRepositoryImpl implements IssueInvoiceRepository {
       );
     }
 
-    return Success(IssueInvoiceRepositoryOutput(invoiceId: invoiceId));
+    return Success(
+        GetMostRecentIssueInvoiceRepositoryOutput(invoiceId: invoiceId));
   }
 }

@@ -18,5 +18,6 @@ class IssuedInvoiceOutput {
 }
 
 abstract class InvoiceGateway {
-  AsyncResult<IssuedInvoiceOutput> issueInvoice(IssueInvoiceGatewayInput input);
+  AsyncResult<IssuedInvoiceOutput> getMostRecentIssueInvoice(
+      IssueInvoiceGatewayInput input);
 }

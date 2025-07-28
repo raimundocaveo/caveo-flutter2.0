@@ -3,19 +3,19 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../shared/services/event_analytics/event_analytics.dart';
 import '../../domain/entities/invoice.dart';
 import 'issue_invoice_decorator.dart';
-import 'issue_invoice_repository.dart';
+import 'get_most_recent_issue_invoice_repository.dart';
 
 class EmitIssueInvoiceEventDecorator extends IssueInvoiceRepositoryDecorator {
   final EventAnalytics _eventAnalytics;
 
   EmitIssueInvoiceEventDecorator(
-    IssueInvoiceRepository repository, {
+    GetMostRecentIssueInvoiceRepository repository, {
     required EventAnalytics eventAnalytics,
   })  : _eventAnalytics = eventAnalytics,
         super(repository);
 
   @override
-  AsyncResult<IssueInvoiceRepositoryOutput> execute(
+  AsyncResult<GetMostRecentIssueInvoiceRepositoryOutput> execute(
       InvoiceEntity invoice) async {
     final response = await super.execute(invoice);
 

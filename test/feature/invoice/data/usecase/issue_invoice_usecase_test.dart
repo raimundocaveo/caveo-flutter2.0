@@ -1,6 +1,6 @@
-import 'package:caveo/features/invoice/data/repository/issue_invoice_repository.dart';
-import 'package:caveo/features/invoice/data/usecase/issue_invoice.dart';
-import 'package:caveo/features/invoice/data/usecase/issue_invoice_impl.dart';
+import 'package:caveo/features/invoice/data/repository/get_most_recent_issue_invoice_repository.dart';
+import 'package:caveo/features/invoice/data/usecase/get_most_recent_issue_invoice.dart';
+import 'package:caveo/features/invoice/data/usecase/get_most_recent_issue_invoice_impl.dart';
 import 'package:caveo/features/invoice/domain/entities/invoice.dart';
 import 'package:caveo/shared/services/event_analytics/event_analytics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,7 +8,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:result_dart/result_dart.dart';
 
 class MockIssueInvoiceRepository extends Mock
-    implements IssueInvoiceRepository {}
+    implements GetMostRecentIssueInvoiceRepository {}
 
 class MockAnalyticsEvents extends Mock implements EventAnalytics {}
 
@@ -39,22 +39,22 @@ void main() {
     test('should issue an invoice successfully', () async {
       const invoiceId = '1234456';
       when(() => repository.execute(any())).thenAnswer(
-        (_) async =>
-            Success(IssueInvoiceRepositoryOutput(invoiceId: invoiceId)),
+        (_) async => Success(
+            GetMostRecentIssueInvoiceRepositoryOutput(invoiceId: invoiceId)),
       );
       final spy = MockAnalyticsEvents();
 
       when(() => spy.trackEvent(any(), parameters: any(named: 'parameters')))
           .thenAnswer((_) async => const Success(unit));
 
-      final useCase =
-          IssueInvoiceUseCaseImpl(repository: repository, eventAnalytics: spy);
+      final useCase = GetMostIssueInvoiceUseCaseImpl(
+          repository: repository, eventAnalytics: spy);
 
       final result = await useCase.execute(createFakeInvoice());
       expect(result, isA<Success>());
       expect(
         result,
-        isA<Success<IssueInvoiceUseCaseOutput, Object>>().having(
+        isA<Success<GetMostRecentIssueInvoiceUseCaseOutput, Object>>().having(
           (data) => data.getOrNull().invoiceId,
           'invoiceId',
           invoiceId,
@@ -65,8 +65,8 @@ void main() {
     test('Should create a invoice and emit event', () async {
       const invoiceId = '123';
       when(() => repository.execute(any())).thenAnswer(
-        (_) async =>
-            Success(IssueInvoiceRepositoryOutput(invoiceId: invoiceId)),
+        (_) async => Success(
+            GetMostRecentIssueInvoiceRepositoryOutput(invoiceId: invoiceId)),
       );
 
       final spy = MockAnalyticsEvents();
@@ -74,7 +74,7 @@ void main() {
       when(() => spy.trackEvent(any(), parameters: any(named: 'parameters')))
           .thenAnswer((_) async => const Success(unit));
 
-      final useCase = IssueInvoiceUseCaseImpl(
+      final useCase = GetMostIssueInvoiceUseCaseImpl(
         repository: repository,
         eventAnalytics: spy,
       );
@@ -83,7 +83,7 @@ void main() {
       expect(result, isA<Success>());
       expect(
         result,
-        isA<Success<IssueInvoiceUseCaseOutput, Object>>().having(
+        isA<Success<GetMostRecentIssueInvoiceUseCaseOutput, Object>>().having(
           (data) => data.getOrNull().invoiceId,
           'invoiceId',
           invoiceId,
