@@ -8,7 +8,8 @@ enum HttpClientType {
   painelAdmin,
   bankingAccounts,
   bankingTransactions,
-  communicationService
+  communicationService,
+  accountingService,
 }
 
 final class AsyncHttpClient extends BaseAsyncResultDioClient {
@@ -21,7 +22,9 @@ final class AsyncHttpClient extends BaseAsyncResultDioClient {
         HttpClientType.painelAdmin: ApiHost.painelAdminApiBaseUrl,
         HttpClientType.bankingAccounts: ApiHost.bankingAccountsBaseURL,
         HttpClientType.bankingTransactions: ApiHost.bankingTransfesBaseURL,
-        HttpClientType.communicationService: ApiHost.communicationServiceBaseUrl
+        HttpClientType.communicationService:
+            ApiHost.communicationServiceBaseUrl,
+        HttpClientType.accountingService: ApiHost.accountingBaseURL,
       };
 
   static BaseOptions _createBaseOptions(HttpClientType? type) {

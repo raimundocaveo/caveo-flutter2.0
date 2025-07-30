@@ -5,7 +5,7 @@ import '../../../../design-system/tokens.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
 
-class InvoiceListWidget extends StatelessWidget {
+class InvoiceListWidget extends StatefulWidget {
   const InvoiceListWidget({
     super.key,
     required InvoiceViewModel viewModel,
@@ -14,19 +14,27 @@ class InvoiceListWidget extends StatelessWidget {
   final InvoiceViewModel _viewModel;
 
   @override
+  State<InvoiceListWidget> createState() => _InvoiceListWidgetState();
+}
+
+class _InvoiceListWidgetState extends State<InvoiceListWidget> {
+  @override
   Widget build(BuildContext context) {
     return Skeletonizer(
-      enabled: _viewModel.getInvoiceListCommand.isRunning,
+      enabled: widget._viewModel.getInvoiceListCommand.isRunning,
       child: _isEmptyList
           ? const EmptyListWidget()
-          : ListView.builder(
+          : ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: _viewModel.invoiceList.length,
+              itemCount: widget._viewModel.invoiceList.length,
+              separatorBuilder: (context, index) =>
+                  SizedBox(height: Tokens.spacing.s12),
               itemBuilder: (context, index) {
                 return InvoiceContainerWidget(
-                  issueAt: _viewModel.invoiceList[index].issueDate.issueDate,
-                  enterpriseName: _viewModel.invoiceList[index].enterpriseId,
+                  issueAt: widget._viewModel.invoiceList[index].issueDate,
+                  enterpriseName:
+                      widget._viewModel.invoiceList[index].enterpriseId,
                 );
               },
             ),
@@ -34,8 +42,8 @@ class InvoiceListWidget extends StatelessWidget {
   }
 
   bool get _isEmptyList {
-    return _viewModel.invoiceList.isEmpty ||
-        _viewModel.getInvoiceListCommand.isFailure;
+    return widget._viewModel.invoiceList.isEmpty ||
+        widget._viewModel.getInvoiceListCommand.isFailure;
   }
 }
 

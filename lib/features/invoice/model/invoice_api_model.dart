@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 class InvoiceStatusApiModel {
   final String status;
 
@@ -5,16 +7,9 @@ class InvoiceStatusApiModel {
     required this.status,
   });
 
-  factory InvoiceStatusApiModel.fromString(String status) {
-    if (status == 'pending') {
-      return InvoiceStatusApiModel(status: 'pending');
-    } else if (status == 'paid') {
-      return InvoiceStatusApiModel(status: 'paid');
-    } else if (status == 'cancelled') {
-      return InvoiceStatusApiModel(status: 'cancelled');
-    } else {
-      throw Exception('Nota fiscal com status desconhecido');
-    }
+  factory InvoiceStatusApiModel.fromJson(Map<String, dynamic> json) {
+    final status = json['status'] as String;
+    return InvoiceStatusApiModel(status: status);
   }
 }
 
@@ -43,7 +38,7 @@ class InvoiceApiModel {
   final double total;
   final String description;
   final InvoiceStatusApiModel status;
-  final DateTime issueAt;
+  final String? issueAt;
   final EnterpriseAccountApiModel enterprise;
 
   InvoiceApiModel({
@@ -56,12 +51,13 @@ class InvoiceApiModel {
   });
 
   factory InvoiceApiModel.fromJson(Map<String, dynamic> json) {
+    final issueAt = json['issueAt'] as String?;
     return InvoiceApiModel(
       id: json['id'] as num,
       total: (json['total'] as num).toDouble(),
       description: json['description'] as String,
-      status: InvoiceStatusApiModel.fromString(json['status'] as String),
-      issueAt: DateTime.parse(json['issueAt'] as String),
+      status: InvoiceStatusApiModel.fromJson(json),
+      issueAt: issueAt,
       enterprise: EnterpriseAccountApiModel.fromJson(
         json['enterprise'] as Map<String, dynamic>,
       ),

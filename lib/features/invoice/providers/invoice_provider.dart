@@ -18,7 +18,7 @@ class InvoiceProviders {
     return [
       Provider<InvoiceGateway>(
         create: (context) => InvoiceGatewayImpl(
-          httpClient: AsyncHttpClient(),
+          httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
         ),
       ),
       Provider<GetMostRecentIssueInvoiceRepository>(

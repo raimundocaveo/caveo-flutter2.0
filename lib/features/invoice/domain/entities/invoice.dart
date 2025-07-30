@@ -1,13 +1,12 @@
 import '../value-object/invoice_amout.dart';
 import '../value-object/invoice_description.dart';
-import '../value-object/invoice_issue_date.dart';
 
 class InvoiceEntity {
   String id;
   String enterpriseId;
   InvoiceAmountValueObject amount;
   InvoiceDescriptionValueObject description;
-  InvoiceIssueDateValueObject issueDate;
+  String? issueDate;
   String status;
 
   InvoiceEntity._({
@@ -24,7 +23,7 @@ class InvoiceEntity {
     required String enterpriseId,
     required double amount,
     required String description,
-    required DateTime issueDate,
+    required String? issueDate,
     required String status,
   }) {
     return InvoiceEntity._(
@@ -32,7 +31,7 @@ class InvoiceEntity {
       enterpriseId: enterpriseId,
       amount: InvoiceAmountValueObject.create(amount),
       description: InvoiceDescriptionValueObject.create(description),
-      issueDate: InvoiceIssueDateValueObject.create(issueDate),
+      issueDate: issueDate,
       status: status,
     );
   }

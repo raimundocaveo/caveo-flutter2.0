@@ -23,12 +23,14 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     _viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     _viewModel.getMostRecentCommand.addListener(_listenable);
     _viewModel.getInvoiceListCommand.addListener(_listenableInvoiceList);
-    _viewModel.getMostRecentCommand.execute(
-      timeout: const Duration(seconds: 5),
-    );
-    _viewModel.getInvoiceListCommand.execute(
-      timeout: const Duration(seconds: 5),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _viewModel.getMostRecentCommand.execute(
+        timeout: const Duration(seconds: 5),
+      );
+      _viewModel.getInvoiceListCommand.execute(
+        timeout: const Duration(seconds: 5),
+      );
+    });
   }
 
   void _listenable() {
@@ -43,7 +45,8 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     if (_viewModel.getInvoiceListCommand.isFailure) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-            content: Text('Erro ao carregar a lista de notas fiscais')),
+          content: Text('Erro ao carregar a lista de notas fiscais'),
+        ),
       );
     }
   }
@@ -91,7 +94,21 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                           ],
                         ),
                       ),
-                      SizedBox(height: Tokens.spacing.s32),
+                    ],
+                  ),
+                );
+              },
+            ),
+            SliverToBoxAdapter(
+              child: SizedBox(height: Tokens.spacing.s32),
+            ),
+            AnimatedBuilder(
+              animation: _viewModel.getInvoiceListCommand,
+              builder: (context, snapshot) {
+                return SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
                         'Histórico de Notas Fiscais',
                         style: Tokens.typography.paragraph01Medium.copyWith(
@@ -114,7 +131,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     if (_viewModel.mostRecentInvoice != null) {
       return [
         InvoiceContainerWidget(
-          issueAt: _viewModel.mostRecentInvoice!.issueDate.issueDate,
+          issueAt: _viewModel.mostRecentInvoice!.issueDate,
           enterpriseName: _viewModel.mostRecentInvoice!.enterpriseId,
         )
       ];

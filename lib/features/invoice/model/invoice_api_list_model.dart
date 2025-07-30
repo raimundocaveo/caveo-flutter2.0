@@ -31,9 +31,11 @@ class InvoiceApiListModel {
 
   factory InvoiceApiListModel.fromJson(Map<String, dynamic>? json) {
     return InvoiceApiListModel(
-      invoices: (json?['data'] as List<dynamic>? ?? [])
-          .map((item) => InvoiceApiModel.fromJson(item))
-          .toList(),
+      invoices: (json?['data'] as List<dynamic>?)
+              ?.map((item) =>
+                  InvoiceApiModel.fromJson(item as Map<String, dynamic>))
+              .toList() ??
+          [],
       metadata: Metadata.fromJson(json?['metaData'] as Map<String, dynamic>?),
     );
   }

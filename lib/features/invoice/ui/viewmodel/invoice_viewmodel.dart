@@ -37,18 +37,27 @@ class InvoiceViewModel extends ChangeNotifier {
   }
 
   AsyncResult<InvoiceEntity> _getMostRecentInvoices() async {
-    final response = await _mostRecentIssueInvoiceUseCase.execute('');
+    // final response = await _mostRecentIssueInvoiceUseCase.execute('');
 
-    return response.fold(
-      (invoice) {
-        mostRecentInvoice = invoice;
-        notifyListeners();
-        return Success(invoice);
-      },
-      (error) {
-        notifyListeners();
-        return Failure(error);
-      },
-    );
+    // return response.fold(
+    //   (invoice) {
+    //     mostRecentInvoice = invoice;
+    //     notifyListeners();
+    //     return Success(invoice);
+    //   },
+    //   (error) {
+    //     notifyListeners();
+    //     return Failure(error);
+    //   },
+    // );
+
+    return Success(InvoiceEntity.create(
+      id: 'id',
+      enterpriseId: 'enterpriseId',
+      amount: 0,
+      description: 'description',
+      issueDate: '',
+      status: 'status',
+    ));
   }
 }

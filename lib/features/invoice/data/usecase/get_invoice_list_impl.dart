@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../domain/entities/invoice.dart';
 import '../services/invoice_gateway.dart';
@@ -18,6 +19,8 @@ class GetInvoiceListImpl implements GetInvoiceList {
     final response = await _invoiceGateway.getInvoices(
       GetInvoiceListInput(page: page, pageSize: pageSize),
     );
+
+    debugPrint('Response: $response');
 
     final result = response.fold<List<InvoiceEntity>>(
       (success) => success.invoices

@@ -38,16 +38,22 @@ class InvoiceGatewayImpl implements InvoiceGateway {
   AsyncResult<InvoiceApiListModel> getInvoices(
     GetInvoiceListInput input,
   ) async {
-    final response = await _httpClient.post(
-      '/invoices',
-      body: input,
-    );
+    final response = await _httpClient.get('/invoice', queryParameters: {
+      'page': input.page.toString(),
+      'pageSize': input.pageSize.toString(),
+      'relations': ['enterprise', 'payer'],
+    });
 
-    return response.fold(
-      (data) => Success(
-        InvoiceApiListModel.fromJson(data.data),
-      ),
-      (_) => Failure(Exception('Falha ao emitir fatura')),
-    );
+    if (response.isError()) {
+      return Failure(Exception('Falha ao buscar faturas'));
+    }
+
+    try {
+      return Success(
+        InvoiceApiListModel.fromJson(response.getOrNull()?.data),
+      );
+    } on Exception catch (e) {
+      return Failure(Exception('Falha ao buscar faturas: ${e.toString()}'));
+    }
   }
 }

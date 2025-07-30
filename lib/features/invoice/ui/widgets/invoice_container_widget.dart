@@ -4,7 +4,7 @@ import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 
 class InvoiceContainerWidget extends StatelessWidget {
-  final DateTime issueAt;
+  final String? issueAt;
   final String enterpriseName;
   const InvoiceContainerWidget({
     super.key,
@@ -33,7 +33,7 @@ class InvoiceContainerWidget extends StatelessWidget {
                 const InvoiceContainerIcon(),
                 SizedBox(width: Tokens.spacing.s12),
                 InvoiceContainerContent(
-                  issueAt: issueAt.yyyyMMdd(),
+                  issueAt: issueAt ?? 'Não faturada',
                   enterpriseName: enterpriseName,
                 ),
                 Icon(

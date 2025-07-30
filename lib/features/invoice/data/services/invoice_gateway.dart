@@ -17,7 +17,7 @@ class GetInvoiceListInput {
 
   GetInvoiceListInput({
     required this.page,
-    required this.pageSize,
+    this.pageSize = 20,
   });
 }
 
