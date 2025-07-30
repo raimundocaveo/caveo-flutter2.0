@@ -1,21 +1,26 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:result_command/result_command.dart';
+import 'package:result_dart/result_dart.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:dio/dio.dart';
-
-import '../../../api/routes/taxes_routes.dart';
-import '../use_cases/tax_simulator_use_case.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../api/routes/taxes_routes.dart';
 import '../use_cases/get_user_profile_use_case.dart';
-import '../use_cases/tax_simulator_without_billing_use_case.dart';
+import '../use_cases/tax_simulator_use_case.dart';
 
 class TaxSimulatorViewModel extends ChangeNotifier {
   final TextEditingController incomeController = TextEditingController();
   final TaxSimulatorWithoutBillingUseCase _useCase;
+  final GetUserProfileUseCase _getUserProfileUseCase;
+  late final Command0 getUserProfileCommand = Command0(getUserProfile);
 
   TaxSimulatorViewModel()
       : _useCase = TaxSimulatorWithoutBillingUseCase(
           routes: TaxesRoutes(),
+        ),
+        _getUserProfileUseCase = GetUserProfileUseCase(
+          routes: ProfileRoutes(),
         ) {
     incomeController.addListener(_onIncomeChanged);
   }
@@ -31,6 +36,7 @@ class TaxSimulatorViewModel extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   TaxSimulateWithoutResponse? get result => _response;
+  bool isNationalSimpleOptant = true;
 
   bool get shouldShowResult => _shouldShowResult;
   set shouldShowResult(bool value) {
@@ -46,6 +52,23 @@ class TaxSimulatorViewModel extends ChangeNotifier {
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
       return null;
+    }
+  }
+
+  AsyncResult<Unit> getUserProfile() async {
+    try {
+      final userProfile = await _getUserProfileUseCase.execute();
+
+      isNationalSimpleOptant =
+          userProfile.enterprises?.first.isNationalSimpleOptant ?? true;
+
+      return const Success(unit);
+    } on Exception catch (e, stackTrace) {
+      _error = e.toString();
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      return Failure(Exception('Erro ao obter perfil do usuário'));
+    } finally {
+      notifyListeners();
     }
   }
 
@@ -100,7 +123,7 @@ class TaxSimulatorViewModel extends ChangeNotifier {
           await _useCase.execute(value: value, documentNumber: documentNumber);
       _response = result;
       shouldShowResult = true;
-    } catch (e) {
+    } on Exception catch (e) {
       _error = e.toString();
     } finally {
       _isLoading = false;

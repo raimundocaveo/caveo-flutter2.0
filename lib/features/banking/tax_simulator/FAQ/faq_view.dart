@@ -3,46 +3,80 @@ import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/svg_viewer.dart';
 import '../tax_simulator_view.dart';
+import '../tax_simulator_view_model.dart';
 import 'components/contact_button_viewmodel.dart';
 import 'how_to_pay_screen.dart';
 import 'taxes_billing_date_screen.dart';
 import 'taxes_explanation_screen.dart';
 
 class FaqPage extends StatelessWidget {
-  const FaqPage({super.key});
+  final TaxSimulatorViewModel viewModel;
+  const FaqPage({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
-    return const DefaultNewScaffold(
+    return DefaultNewScaffold(
       title: 'Dúvidas frequentes',
-      body: FaqBody(),
+      body: FaqBody(viewModel: viewModel),
     );
   }
 }
 
-class FaqBody extends StatelessWidget {
-  const FaqBody({super.key});
+class FaqBody extends StatefulWidget {
+  final TaxSimulatorViewModel viewModel;
+  const FaqBody({super.key, required this.viewModel});
+
+  @override
+  State<FaqBody> createState() => _FaqBodyState();
+}
+
+class _FaqBodyState extends State<FaqBody> {
+  @override
+  void initState() {
+    super.initState();
+
+    widget.viewModel.getUserProfileCommand.execute();
+  }
+
+  @override
+  void dispose() {
+    widget.viewModel.getUserProfileCommand.reset();
+
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => FocusScope.of(context).unfocus(),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SimulatorButton(),
-            SizedBox(height: Tokens.spacing.s32),
-            const Title(),
-            SizedBox(height: Tokens.spacing.s12),
-            const QuestionList(),
-          ],
-        ),
-      ),
+    return AnimatedBuilder(
+      animation: widget.viewModel.getUserProfileCommand,
+      builder: (context, _) {
+        if (widget.viewModel.getUserProfileCommand.isRunning) {
+          return const Center(child: LoadingPlaceholder());
+        }
+
+        return GestureDetector(
+            onTap: () => FocusScope.of(context).unfocus(),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Visibility(
+                    visible: widget.viewModel.isNationalSimpleOptant,
+                    child: const SimulatorButton(),
+                  ),
+                  SizedBox(height: Tokens.spacing.s32),
+                  const Title(),
+                  SizedBox(height: Tokens.spacing.s12),
+                  const QuestionList(),
+                ],
+              ),
+            ));
+      },
     );
   }
 }
@@ -57,34 +91,34 @@ class SimulatorButton extends StatelessWidget {
         child: GestureDetector(
           onTap: () {
             Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
-          );
+              MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
+            );
           },
           child: Alert(
             type: AlertType.success,
             body: Row(
               children: [
-            SvgViewer(
-              assetPath: Constants.calculatorIcon,
+                SvgViewer(
+                  assetPath: Constants.calculatorIcon,
                   color: Tokens.colors.neutralDark.s500,
-              width: 25,
-              height: 25,
-            ),
-            SizedBox(width: Tokens.spacing.s12),
-            Text(
+                  width: 25,
+                  height: 25,
+                ),
+                SizedBox(width: Tokens.spacing.s12),
+                Text(
                   'Ir para simulador de tributos',
                   style: Tokens.typography.paragraph01Medium.copyWith(
                     color: Tokens.colors.neutralDark.s500,
-              ),
-            ),
-            const Spacer(),
+                  ),
+                ),
+                const Spacer(),
                 Icon(
                   Icons.arrow_forward_ios,
-                  size: 16, 
+                  size: 16,
                   color: Tokens.colors.neutralDark.s500,
-                ), 
+                ),
               ],
-            ), 
+            ),
           ),
         ));
   }
@@ -186,19 +220,19 @@ class _QuestionItem extends StatelessWidget {
     return Padding(
         padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
         child: ListTile(
-      contentPadding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s8),
-      leading: SvgViewer(
+          contentPadding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s8),
+          leading: SvgViewer(
             assetPath: icon,
-        width: 25,
-        height: 25,
-      ),
-      title: Text(title, style: Tokens.typography.paragraph01Regular),
-      trailing: Icon(
-        Icons.arrow_forward_ios,
-        size: 16,
-        color: Tokens.colors.neutral.s400,
-      ),
-      onTap: onTap,
+            width: 25,
+            height: 25,
+          ),
+          title: Text(title, style: Tokens.typography.paragraph01Regular),
+          trailing: Icon(
+            Icons.arrow_forward_ios,
+            size: 16,
+            color: Tokens.colors.neutral.s400,
+          ),
+          onTap: onTap,
         ));
   }
 }
