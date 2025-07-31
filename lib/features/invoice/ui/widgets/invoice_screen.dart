@@ -1,8 +1,12 @@
+// invoice_screen.dart
 import 'package:flutter/material.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../domain/entities/invoice.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
 import 'invoice_list_widget.dart';
@@ -24,73 +28,25 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _viewModel.getMostRecentCommand
           .execute(timeout: const Duration(seconds: 5));
+      _viewModel.pagingController.refresh();
     });
   }
 
   @override
   void dispose() {
     _viewModel.getMostRecentCommand.reset();
+    _viewModel.pagingController.dispose();
     super.dispose();
+  }
+
+  Future<void> createInvoice() async {
+    await Navigator.of(context).pushNamed('enterprise_payer');
   }
 
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: 'Notas Fiscais',
-      body: RefreshIndicator(
-        onRefresh: () async {
-          _viewModel.pagingController.refresh();
-          await _viewModel.getMostRecentCommand.execute();
-        },
-        child: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: EdgeInsets.symmetric(
-                horizontal: Tokens.spacing.s20,
-              ),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  AnimatedBuilder(
-                    animation: _viewModel.getMostRecentCommand,
-                    builder: (_, __) => Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Nota Fiscal mais recente',
-                          style: Tokens.typography.paragraph01Medium.copyWith(
-                            color: Tokens.colors.neutral.s500,
-                          ),
-                        ),
-                        SizedBox(height: Tokens.spacing.s12),
-                        ..._buildMostRecentInvoice(),
-                        SizedBox(height: Tokens.spacing.s32),
-                        Text(
-                          'Histórico de Notas Fiscais',
-                          style: Tokens.typography.paragraph01Medium.copyWith(
-                            color: Tokens.colors.neutral.s500,
-                          ),
-                        ),
-                        SizedBox(height: Tokens.spacing.s12),
-                      ],
-                    ),
-                  ),
-                ]),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: MediaQuery.of(context).size.height * 0.7,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Tokens.spacing.s20,
-                  ),
-                  child: InvoiceListWidget(viewModel: _viewModel),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
       bottomNavigationBar: Padding(
         padding: EdgeInsets.only(
           bottom: Tokens.spacing.s32,
@@ -99,30 +55,138 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
           top: Tokens.spacing.s32,
         ),
         child: ButtonWidget(
-          onPressed: () {},
-          text: 'Criar Nota Fiscal',
+          onPressed: () async {
+            await createInvoice();
+          },
+          text: 'Emitir nota fiscal',
+        ),
+      ),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          _viewModel.pagingController.refresh();
+          await _viewModel.getMostRecentCommand.execute();
+        },
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([..._buildHeader()]),
+              ),
+            ),
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+              sliver: PagedSliverList<int, InvoiceEntity>.separated(
+                separatorBuilder: (_, __) =>
+                    SizedBox(height: Tokens.spacing.s12),
+                pagingController: _viewModel.pagingController,
+                builderDelegate: PagedChildBuilderDelegate<InvoiceEntity>(
+                  animateTransitions: true,
+                  transitionDuration: const Duration(milliseconds: 600),
+                  itemBuilder: (_, item, __) => InvoiceContainerWidget(
+                    issueAt: item.issueDate,
+                    enterpriseName: item.enterpriseId,
+                  ),
+                  noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
+                  firstPageErrorIndicatorBuilder: (_) =>
+                      const _EmptyListWidget(),
+                  firstPageProgressIndicatorBuilder: (_) =>
+                      _buildSkeletonList(),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  List<Widget> _buildMostRecentInvoice() {
-    final invoice = _viewModel.mostRecentInvoice;
-    if (invoice != null) {
-      return [
-        InvoiceContainerWidget(
-          issueAt: invoice.issueDate,
-          enterpriseName: invoice.enterpriseId,
+  Widget _buildSkeletonItem() {
+    return const Skeletonizer(
+      child: InvoiceContainerWidget(
+        issueAt: 'Carregando...',
+        enterpriseName: 'Carregando...',
+      ),
+    );
+  }
+
+  Widget _buildSkeletonList() {
+    return Column(
+      children: List.generate(
+        20,
+        (_) => Padding(
+          padding: EdgeInsets.only(bottom: Tokens.spacing.s12),
+          child: _buildSkeletonItem(),
         ),
-      ];
-    }
+      ),
+    );
+  }
+
+  List<Widget> _buildHeader() {
     return [
-      Text(
+      AnimatedBuilder(
+        animation: _viewModel.getMostRecentCommand,
+        builder: (_, __) {
+          if (_viewModel.getMostRecentCommand.isRunning) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildSkeletonItem(),
+                SizedBox(height: Tokens.spacing.s32),
+              ],
+            );
+          }
+
+          final invoice = _viewModel.mostRecentInvoice;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Nota Fiscal mais recente',
+                style: Tokens.typography.paragraph01Medium
+                    .copyWith(color: Tokens.colors.neutral.s500),
+              ),
+              SizedBox(height: Tokens.spacing.s12),
+              if (invoice != null)
+                InvoiceContainerWidget(
+                  issueAt: invoice.issueDate,
+                  enterpriseName: invoice.enterpriseId,
+                )
+              else
+                Text(
+                  'Nenhuma nota fiscal encontrada',
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutral.s500,
+                  ),
+                ),
+              SizedBox(height: Tokens.spacing.s32),
+              Text(
+                'Histórico de Notas Fiscais',
+                style: Tokens.typography.paragraph01Medium
+                    .copyWith(color: Tokens.colors.neutral.s500),
+              ),
+              SizedBox(height: Tokens.spacing.s12),
+            ],
+          );
+        },
+      ),
+    ];
+  }
+}
+
+class _EmptyListWidget extends StatelessWidget {
+  const _EmptyListWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(top: Tokens.spacing.s16),
+      child: Text(
         'Nenhuma nota fiscal encontrada',
         style: Tokens.typography.paragraph01Regular.copyWith(
           color: Tokens.colors.neutral.s500,
         ),
       ),
-    ];
+    );
   }
 }

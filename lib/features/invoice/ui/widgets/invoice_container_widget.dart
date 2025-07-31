@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import '../../../../design-system/tokens.dart';
-import '../../../../support/extensions/date_time_formatter.dart';
 
 class InvoiceContainerWidget extends StatelessWidget {
   final String? issueAt;

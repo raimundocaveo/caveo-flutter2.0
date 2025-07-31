@@ -22,6 +22,7 @@ class InvoiceViewModel extends ChangeNotifier {
   })  : _getInvoiceListUseCase = getInvoiceListUseCase,
         _mostRecentIssueInvoiceUseCase = mostRecentIssueInvoiceUseCase {
     pagingController.addPageRequestListener((pageKey) async {
+      debugPrint('Requesting page: $pageKey');
       await _getInvoiceList(pageKey);
     });
   }
@@ -57,6 +58,7 @@ class InvoiceViewModel extends ChangeNotifier {
   }
 
   AsyncResult<InvoiceEntity> _getMostRecentInvoices() async {
+    await Future.delayed(const Duration(seconds: 3));
     final response = await _mostRecentIssueInvoiceUseCase.execute('');
 
     return response.fold(

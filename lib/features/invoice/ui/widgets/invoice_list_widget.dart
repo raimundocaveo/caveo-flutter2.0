@@ -41,7 +41,7 @@ class InvoiceListWidget extends StatelessWidget {
 
   Widget _buildSkeletonList() {
     return ListView.separated(
-      itemCount: 20,
+      itemCount: 5,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
