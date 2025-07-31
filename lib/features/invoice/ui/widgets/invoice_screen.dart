@@ -6,10 +6,11 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/utils/constants.dart';
 import '../../domain/entities/invoice.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
-import 'invoice_list_widget.dart';
+import 'package:lottie/lottie.dart';
 
 class InvoiceScreen extends StatefulWidget {
   const InvoiceScreen({super.key});
@@ -35,7 +36,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   @override
   void dispose() {
     _viewModel.getMostRecentCommand.reset();
-    _viewModel.pagingController.dispose();
     super.dispose();
   }
 
@@ -87,6 +87,8 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                     issueAt: item.issueDate,
                     enterpriseName: item.enterpriseId,
                   ),
+                  newPageProgressIndicatorBuilder: (_) =>
+                      _buildLoadingIndicator(),
                   noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
                   firstPageErrorIndicatorBuilder: (_) =>
                       const _EmptyListWidget(),
@@ -118,6 +120,15 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
           padding: EdgeInsets.only(bottom: Tokens.spacing.s12),
           child: _buildSkeletonItem(),
         ),
+      ),
+    );
+  }
+
+  Widget _buildLoadingIndicator() {
+    return Padding(
+      padding: EdgeInsets.only(top: Tokens.spacing.s16),
+      child: Center(
+        child: Lottie.asset(Constants.lottieLoadingPath),
       ),
     );
   }
