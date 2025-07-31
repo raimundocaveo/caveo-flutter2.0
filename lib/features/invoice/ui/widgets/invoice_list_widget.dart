@@ -41,14 +41,14 @@ class InvoiceListWidget extends StatelessWidget {
 
   Widget _buildSkeletonList() {
     return ListView.separated(
-      itemCount: 5,
+      itemCount: 20,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
       itemBuilder: (_, __) => const Skeletonizer(
         child: InvoiceContainerWidget(
-          issueAt: '-',
-          enterpriseName: '-',
+          issueAt: 'Carregando...',
+          enterpriseName: 'Carregando...',
         ),
       ),
     );

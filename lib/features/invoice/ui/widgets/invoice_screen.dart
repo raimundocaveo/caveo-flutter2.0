@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
@@ -78,8 +79,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
             ),
             SliverToBoxAdapter(
               child: SizedBox(
-                height: MediaQuery.of(context).size.height *
-                    0.7, // limite de altura para o scroll funcionar
+                height: MediaQuery.of(context).size.height * 0.7,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: Tokens.spacing.s20,
@@ -89,6 +89,18 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               ),
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          bottom: Tokens.spacing.s32,
+          left: Tokens.spacing.s20,
+          right: Tokens.spacing.s20,
+          top: Tokens.spacing.s32,
+        ),
+        child: ButtonWidget(
+          onPressed: () {},
+          text: 'Criar Nota Fiscal',
         ),
       ),
     );
