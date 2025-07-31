@@ -1,73 +1,73 @@
 import 'package:flutter/material.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../domain/entities/invoice.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
 
-class InvoiceListWidget extends StatefulWidget {
-  const InvoiceListWidget({
-    super.key,
-    required InvoiceViewModel viewModel,
-  }) : _viewModel = viewModel;
+class InvoiceListWidget extends StatelessWidget {
+  const InvoiceListWidget({super.key, required this.viewModel});
 
-  final InvoiceViewModel _viewModel;
+  final InvoiceViewModel viewModel;
 
-  @override
-  State<InvoiceListWidget> createState() => _InvoiceListWidgetState();
-}
-
-class _InvoiceListWidgetState extends State<InvoiceListWidget> {
   @override
   Widget build(BuildContext context) {
-    return Skeletonizer(
-      enabled: widget._viewModel.getInvoiceListCommand.isRunning,
-      child: _isEmptyList
-          ? const EmptyListWidget()
-          : ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: widget._viewModel.invoiceList.length,
-              separatorBuilder: (context, index) =>
-                  SizedBox(height: Tokens.spacing.s12),
-              itemBuilder: (context, index) {
-                return InvoiceContainerWidget(
-                  issueAt: widget._viewModel.invoiceList[index].issueDate,
-                  enterpriseName:
-                      widget._viewModel.invoiceList[index].enterpriseId,
-                );
-              },
+    return ValueListenableBuilder<PagingState<int, InvoiceEntity>>(
+      valueListenable: viewModel.pagingController,
+      builder: (_, state, __) {
+        final isLoading = state.status == PagingStatus.loadingFirstPage;
+        if (isLoading) {
+          return _buildSkeletonList();
+        }
+        return PagedListView<int, InvoiceEntity>.separated(
+          separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
+          pagingController: viewModel.pagingController,
+          builderDelegate: PagedChildBuilderDelegate<InvoiceEntity>(
+            animateTransitions: true,
+            transitionDuration: const Duration(milliseconds: 600),
+            itemBuilder: (_, item, __) => InvoiceContainerWidget(
+              issueAt: item.issueDate,
+              enterpriseName: item.enterpriseId,
             ),
+            firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
+            noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
+          ),
+        );
+      },
     );
   }
 
-  bool get _isEmptyList {
-    return widget._viewModel.invoiceList.isEmpty ||
-        widget._viewModel.getInvoiceListCommand.isFailure;
+  Widget _buildSkeletonList() {
+    return ListView.separated(
+      itemCount: 5,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
+      itemBuilder: (_, __) => const Skeletonizer(
+        child: InvoiceContainerWidget(
+          issueAt: '-',
+          enterpriseName: '-',
+        ),
+      ),
+    );
   }
 }
 
-class EmptyListWidget extends StatelessWidget {
-  const EmptyListWidget({
-    super.key,
-  });
+class _EmptyListWidget extends StatelessWidget {
+  const _EmptyListWidget();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(height: Tokens.spacing.s16),
-        SizedBox(
-          height: 80,
-          child: Text(
-            'Nenhuma nota fiscal encontrada',
-            style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutral.s500,
-            ),
-          ),
+    return Padding(
+      padding: EdgeInsets.only(top: Tokens.spacing.s16),
+      child: Text(
+        'Nenhuma nota fiscal encontrada',
+        style: Tokens.typography.paragraph01Regular.copyWith(
+          color: Tokens.colors.neutral.s500,
         ),
-      ],
+      ),
     );
   }
 }
