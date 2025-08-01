@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
 import '../../../../design-system/tokens.dart';
-import '../../domain/entities/invoice.dart';
+import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
 
@@ -14,22 +13,22 @@ class InvoiceListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<PagingState<int, InvoiceEntity>>(
+    return ValueListenableBuilder<PagingState<int, InvoiceListItem>>(
       valueListenable: viewModel.pagingController,
       builder: (_, state, __) {
         final isLoading = state.status == PagingStatus.loadingFirstPage;
         if (isLoading) {
           return _buildSkeletonList();
         }
-        return PagedListView<int, InvoiceEntity>.separated(
+        return PagedListView<int, InvoiceListItem>.separated(
           separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
           pagingController: viewModel.pagingController,
-          builderDelegate: PagedChildBuilderDelegate<InvoiceEntity>(
+          builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
             animateTransitions: true,
             transitionDuration: const Duration(milliseconds: 600),
             itemBuilder: (_, item, __) => InvoiceContainerWidget(
-              issueAt: item.issueDate,
-              enterpriseName: item.enterpriseId,
+              issueAt: item.issueAt,
+              enterpriseName: item.enterpriseName,
             ),
             firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
             noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),

@@ -1,0 +1,14 @@
+import '../../model/invoice_api_model.dart';
+import '../../ui/model/invoice_list_item.dart';
+
+extension InvoiceApiModelMapper on InvoiceApiModel {
+  InvoiceListItem toListItem() {
+    return InvoiceListItem(
+      id: id.toString(),
+      enterpriseName: enterprise.name,
+      total: total,
+      status: status.status,
+      issueAt: issueAt,
+    );
+  }
+}

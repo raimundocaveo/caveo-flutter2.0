@@ -1,5 +1,6 @@
 import 'package:result_dart/result_dart.dart';
-import '../../domain/entities/invoice.dart';
+import '../../ui/model/invoice_list_item.dart';
+import '../mappers/invoice_mapper.dart';
 import '../services/invoice_gateway.dart';
 import 'get_most_recent_issue_invoice_repository.dart';
 
@@ -12,7 +13,7 @@ class GetMostRecentIssueInvoiceRepositoryImpl
   }) : _invoiceGateway = gateway;
 
   @override
-  AsyncResult<InvoiceEntity> execute(String enterpriseId) async {
+  AsyncResult<InvoiceListItem> execute(String enterpriseId) async {
     final input = IssueInvoiceGatewayInput(enterpriseId: '');
     final response = await _invoiceGateway.getMostRecentIssueInvoice(input);
 
@@ -30,15 +31,6 @@ class GetMostRecentIssueInvoiceRepositoryImpl
       );
     }
 
-    return Success(
-      InvoiceEntity.create(
-        id: invoice.id.toString(),
-        amount: invoice.total,
-        description: invoice.description,
-        enterpriseId: invoice.enterprise.id.toString(),
-        status: invoice.status.status,
-        issueDate: invoice.issueAt,
-      ),
-    );
+    return Success(invoice.toListItem());
   }
 }

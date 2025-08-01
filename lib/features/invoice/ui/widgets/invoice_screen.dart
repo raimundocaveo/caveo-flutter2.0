@@ -8,6 +8,7 @@ import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/utils/constants.dart';
 import '../../domain/entities/invoice.dart';
+import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
 import 'package:lottie/lottie.dart';
@@ -76,16 +77,16 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
             ),
             SliverPadding(
               padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-              sliver: PagedSliverList<int, InvoiceEntity>.separated(
+              sliver: PagedSliverList<int, InvoiceListItem>.separated(
                 separatorBuilder: (_, __) =>
                     SizedBox(height: Tokens.spacing.s12),
                 pagingController: _viewModel.pagingController,
-                builderDelegate: PagedChildBuilderDelegate<InvoiceEntity>(
+                builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
                   animateTransitions: true,
                   transitionDuration: const Duration(milliseconds: 600),
                   itemBuilder: (_, item, __) => InvoiceContainerWidget(
-                    issueAt: item.issueDate,
-                    enterpriseName: item.enterpriseId,
+                    issueAt: item.issueAt,
+                    enterpriseName: item.enterpriseName,
                   ),
                   newPageProgressIndicatorBuilder: (_) =>
                       _buildLoadingIndicator(),
@@ -160,8 +161,8 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               SizedBox(height: Tokens.spacing.s12),
               if (invoice != null)
                 InvoiceContainerWidget(
-                  issueAt: invoice.issueDate,
-                  enterpriseName: invoice.enterpriseId,
+                  issueAt: invoice.issueAt,
+                  enterpriseName: invoice.enterpriseName,
                 )
               else
                 Text(

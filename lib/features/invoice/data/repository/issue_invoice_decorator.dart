@@ -1,5 +1,5 @@
 import 'package:result_dart/result_dart.dart';
-import '../../domain/entities/invoice.dart';
+import '../../ui/model/invoice_list_item.dart';
 import 'get_most_recent_issue_invoice_repository.dart';
 
 abstract class IssueInvoiceRepositoryDecorator
@@ -9,7 +9,7 @@ abstract class IssueInvoiceRepositoryDecorator
   IssueInvoiceRepositoryDecorator(this._repository);
 
   @override
-  AsyncResult<InvoiceEntity> execute(String enterpriseId) {
+  AsyncResult<InvoiceListItem> execute(String enterpriseId) {
     return _repository.execute(enterpriseId);
   }
 }

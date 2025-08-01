@@ -2,23 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
-import '../../data/usecase/get_invoice_list.dart';
-import '../../data/usecase/get_most_recent_issue_invoice.dart';
-import '../../domain/entities/invoice.dart';
+
+import '../../data/repository/get_invoice_list_repository.dart';
+import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
+import '../model/invoice_list_item.dart';
 
 class InvoiceViewModel extends ChangeNotifier {
-  final GetMostRecentIssueInvoiceUseCase _mostRecentIssueInvoiceUseCase;
-  final GetInvoiceList _getInvoiceListUseCase;
+  final GetMostRecentIssueInvoiceRepository _mostRecentIssueInvoiceUseCase;
+  final GetInvoiceListRepository _getInvoiceListUseCase;
   late final getMostRecentCommand = Command0(_getMostRecentInvoices);
 
-  InvoiceEntity? mostRecentInvoice;
-  List<InvoiceEntity> invoiceList = [];
-  final PagingController<int, InvoiceEntity> pagingController =
+  InvoiceListItem? mostRecentInvoice;
+  List<InvoiceListItem> invoiceList = [];
+  final PagingController<int, InvoiceListItem> pagingController =
       PagingController(firstPageKey: 1);
 
   InvoiceViewModel({
-    required GetMostRecentIssueInvoiceUseCase mostRecentIssueInvoiceUseCase,
-    required GetInvoiceList getInvoiceListUseCase,
+    required GetMostRecentIssueInvoiceRepository mostRecentIssueInvoiceUseCase,
+    required GetInvoiceListRepository getInvoiceListUseCase,
   })  : _getInvoiceListUseCase = getInvoiceListUseCase,
         _mostRecentIssueInvoiceUseCase = mostRecentIssueInvoiceUseCase {
     pagingController.addPageRequestListener((pageKey) async {
@@ -57,7 +58,7 @@ class InvoiceViewModel extends ChangeNotifier {
     );
   }
 
-  AsyncResult<InvoiceEntity> _getMostRecentInvoices() async {
+  AsyncResult<InvoiceListItem> _getMostRecentInvoices() async {
     await Future.delayed(const Duration(seconds: 3));
     final response = await _mostRecentIssueInvoiceUseCase.execute('');
 

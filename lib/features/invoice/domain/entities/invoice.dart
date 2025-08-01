@@ -6,7 +6,7 @@ class InvoiceEntity {
   String enterpriseId;
   InvoiceAmountValueObject amount;
   InvoiceDescriptionValueObject description;
-  String? issueDate;
+  // DateTime? issueDate;
   String status;
 
   InvoiceEntity._({
@@ -14,7 +14,7 @@ class InvoiceEntity {
     required this.enterpriseId,
     required this.amount,
     required this.description,
-    required this.issueDate,
+    // required this.issueDate,
     required this.status,
   });
 
@@ -23,7 +23,7 @@ class InvoiceEntity {
     required String enterpriseId,
     required double amount,
     required String description,
-    required String? issueDate,
+    // required DateTime? issueDate,
     required String status,
   }) {
     return InvoiceEntity._(
@@ -31,7 +31,7 @@ class InvoiceEntity {
       enterpriseId: enterpriseId,
       amount: InvoiceAmountValueObject.create(amount),
       description: InvoiceDescriptionValueObject.create(description),
-      issueDate: issueDate,
+      // issueDate: issueDate,
       status: status,
     );
   }
