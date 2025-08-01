@@ -8,7 +8,9 @@ import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
+import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/constants.dart';
+import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
@@ -118,8 +120,10 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   animateTransitions: true,
                   transitionDuration: const Duration(milliseconds: 600),
                   itemBuilder: (_, item, __) => InvoiceContainerWidget(
+                    amount: item.total.toMoney(),
                     issueAt: item.issueAt,
                     enterpriseName: item.enterpriseName,
+                    status: item.status,
                   ),
                   newPageProgressIndicatorBuilder: (_) =>
                       _buildLoadingIndicator(),
@@ -138,10 +142,12 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   }
 
   Widget _buildSkeletonItem() {
-    return const Skeletonizer(
+    return Skeletonizer(
       child: InvoiceContainerWidget(
         issueAt: 'Carregando...',
         enterpriseName: 'Carregando...',
+        amount: 0.0.toMoney(),
+        status: InvoiceStatusValueObject.emitting(),
       ),
     );
   }
@@ -196,6 +202,8 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                 InvoiceContainerWidget(
                   issueAt: invoice.issueAt,
                   enterpriseName: invoice.enterpriseName,
+                  amount: invoice.total.toMoney(),
+                  status: invoice.status,
                 )
               else
                 Text(
@@ -216,6 +224,10 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   ),
                   TextButton(
                     onPressed: () => _selectMonthYear(context),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Tokens.colors.brand.s700,
+                      textStyle: Tokens.typography.paragraph01Regular,
+                    ),
                     child: Text(handleFilter()),
                   )
                 ],

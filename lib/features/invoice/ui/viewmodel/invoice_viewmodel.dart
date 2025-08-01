@@ -3,8 +3,10 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../design-system/tokens.dart';
 import '../../data/repository/get_invoice_list_repository.dart';
 import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
+import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
 class InvoiceViewModel extends ChangeNotifier {
@@ -32,6 +34,45 @@ class InvoiceViewModel extends ChangeNotifier {
   void dispose() {
     pagingController.dispose();
     super.dispose();
+  }
+
+  Map<String, Color> _titleColor() {
+    return {
+      InvoiceStatusValueObject.toEmit().status: Tokens.colors.brand.s700,
+      InvoiceStatusValueObject.canceled().status: Tokens.colors.error.s800,
+      InvoiceStatusValueObject.cancelFailed().status: Tokens.colors.error.s800,
+      InvoiceStatusValueObject.emitted().status: Tokens.colors.brandGreen.s600,
+    };
+  }
+
+  Map<String, Color> _iconColor() {
+    return {
+      InvoiceStatusValueObject.toEmit().status: Tokens.colors.brand.s700,
+      InvoiceStatusValueObject.canceled().status: Tokens.colors.error.s800,
+      InvoiceStatusValueObject.cancelFailed().status: Tokens.colors.error.s800,
+      InvoiceStatusValueObject.emitted().status: Tokens.colors.brandGreen.s700,
+    };
+  }
+
+  Map<String, Color> _backgroundColor() {
+    return {
+      InvoiceStatusValueObject.toEmit().status: Tokens.colors.brand.s50,
+      InvoiceStatusValueObject.canceled().status: Tokens.colors.error.s50,
+      InvoiceStatusValueObject.cancelFailed().status: Tokens.colors.error.s50,
+      InvoiceStatusValueObject.emitted().status: Tokens.colors.brandGreen.s50,
+    };
+  }
+
+  Color getTitleColor(InvoiceStatusValueObject status) {
+    return _titleColor()[status.status] ?? Tokens.colors.brand.s700;
+  }
+
+  Color getIconColor(InvoiceStatusValueObject status) {
+    return _iconColor()[status.status] ?? Tokens.colors.brand.s700;
+  }
+
+  Color getBackgroundColor(InvoiceStatusValueObject status) {
+    return _backgroundColor()[status.status] ?? Tokens.colors.brand.s50;
   }
 
   AsyncResult<Unit> _getInvoiceList(int page) async {

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../support/extensions/double_formatter.dart';
+import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
@@ -29,6 +31,8 @@ class InvoiceListWidget extends StatelessWidget {
             itemBuilder: (_, item, __) => InvoiceContainerWidget(
               issueAt: item.issueAt,
               enterpriseName: item.enterpriseName,
+              amount: item.total.toMoney(),
+              status: item.status,
             ),
             firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
             noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
@@ -44,10 +48,12 @@ class InvoiceListWidget extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
-      itemBuilder: (_, __) => const Skeletonizer(
+      itemBuilder: (_, __) => Skeletonizer(
         child: InvoiceContainerWidget(
           issueAt: 'Carregando...',
           enterpriseName: 'Carregando...',
+          amount: 0.0.toMoney(),
+          status: InvoiceStatusValueObject.emitting(),
         ),
       ),
     );

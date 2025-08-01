@@ -3,7 +3,7 @@ import '../../ui/model/invoice_list_item.dart';
 
 extension InvoiceApiModelMapper on InvoiceApiModel {
   InvoiceListItem toListItem() {
-    return InvoiceListItem(
+    return InvoiceListItem.create(
       id: id.toString(),
       enterpriseName: enterprise.name,
       total: total,
