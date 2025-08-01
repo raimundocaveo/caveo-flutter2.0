@@ -1,17 +1,17 @@
-// invoice_screen.dart
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:lottie/lottie.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/utils/constants.dart';
-import '../../domain/entities/invoice.dart';
 import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
-import 'package:lottie/lottie.dart';
 
 class InvoiceScreen extends StatefulWidget {
   const InvoiceScreen({super.key});
@@ -22,6 +22,39 @@ class InvoiceScreen extends StatefulWidget {
 
 class _InvoiceScreenState extends State<InvoiceScreen> {
   late final InvoiceViewModel _viewModel;
+
+  DateTime? selectedDate;
+
+  Future<void> _selectMonthYear(BuildContext context) async {
+    final picked = await showMonthPicker(
+      headerColor: Tokens.colors.brand.s700,
+      backgroundColor: Tokens.colors.neutral.s50,
+      currentMonthTextColor: Tokens.colors.brand.s900,
+      unselectedMonthTextColor: Tokens.colors.neutral.s700,
+      selectedMonthTextColor: Tokens.colors.neutral.s50,
+      selectedMonthBackgroundColor: Tokens.colors.brand.s700,
+      cancelWidget: Text(
+        'Cancelar',
+        style: Tokens.typography.paragraph01Regular.copyWith(
+          color: Tokens.colors.neutral.s500,
+        ),
+      ),
+      confirmWidget: Text(
+        'Confirmar',
+        style: Tokens.typography.paragraph01Regular.copyWith(
+          color: Tokens.colors.brand.s700,
+        ),
+      ),
+      context: context,
+      initialDate: DateTime.now(),
+    );
+
+    if (picked != null) {
+      setState(() {
+        selectedDate = picked;
+      });
+    }
+  }
 
   @override
   void initState() {
@@ -172,10 +205,20 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   ),
                 ),
               SizedBox(height: Tokens.spacing.s32),
-              Text(
-                'Histórico de Notas Fiscais',
-                style: Tokens.typography.paragraph01Medium
-                    .copyWith(color: Tokens.colors.neutral.s500),
+              Flex(
+                direction: Axis.horizontal,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Histórico de Notas Fiscais',
+                    style: Tokens.typography.paragraph01Medium
+                        .copyWith(color: Tokens.colors.neutral.s500),
+                  ),
+                  TextButton(
+                    onPressed: () => _selectMonthYear(context),
+                    child: Text(handleFilter()),
+                  )
+                ],
               ),
               SizedBox(height: Tokens.spacing.s12),
             ],
@@ -183,6 +226,18 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
         },
       ),
     ];
+  }
+
+  String handleFilter() {
+    if (selectedDate == null) {
+      return 'Selecionar mês/ano';
+    }
+
+    final month = selectedDate!.monthName();
+    final formattedMonth =
+        month[0].toUpperCase() + month.substring(1).toLowerCase();
+
+    return '$formattedMonth/${selectedDate!.year}';
   }
 }
 
