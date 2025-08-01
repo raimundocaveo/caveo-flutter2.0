@@ -40,7 +40,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   }
 
   Future<void> createInvoice() async {
-    await Navigator.of(context).pushNamed('enterprise_payer');
+    await Navigator.of(context).pushNamed('business_payer');
   }
 
   @override

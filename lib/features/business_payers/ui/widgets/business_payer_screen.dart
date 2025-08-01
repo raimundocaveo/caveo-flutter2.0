@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
-import '../../../../design-system/ui/button.dart';
-import '../../../../design-system/ui/text_input/outline_text_input.dart';
-import '../../../../design-system/ui/text_input/text_input.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import 'business_payer_tab.dart';
+import 'clients_tab_widget.dart';
+import 'tab_button_widget.dart';
 
-class EnterprisePayerScreen extends StatefulWidget {
-  const EnterprisePayerScreen({super.key});
+class BusinessPayerScreen extends StatefulWidget {
+  const BusinessPayerScreen({super.key});
 
   @override
-  State<EnterprisePayerScreen> createState() => _EnterprisePayerScreenState();
+  State<BusinessPayerScreen> createState() => _BusinessPayerScreenState();
 }
 
-class _EnterprisePayerScreenState extends State<EnterprisePayerScreen>
+class _BusinessPayerScreenState extends State<BusinessPayerScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
+  late int selectedIndex = 0;
 
   @override
   void initState() {
@@ -43,24 +44,33 @@ class _EnterprisePayerScreenState extends State<EnterprisePayerScreen>
                 children: [
                   Text(
                     'Selecione o cliente',
-                    style: Tokens.typography.caption01Medium,
+                    style: Tokens.typography.heading02Medium,
                   ),
                   SizedBox(height: Tokens.spacing.s20),
-                  TabBar(
-                    controller: _tabController,
-                    tabs: const [
-                      Tab(text: 'Clientes'),
-                      Tab(text: 'Fornecedores'),
-                    ],
-                  ),
+                  AnimatedBuilder(
+                      animation: _tabController.animation!,
+                      builder: (context, snapshot) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: Tokens.colors.lightBackground.s500,
+                            borderRadius: BorderRadius.circular(
+                              Tokens.spacing.s16,
+                            ),
+                          ),
+                          child: ClientsTabWidget(
+                            tabController: _tabController,
+                          ),
+                        );
+                      }),
                 ],
               ),
             ),
+            SizedBox(height: Tokens.spacing.s32),
             Expanded(
               child: TabBarView(
                 controller: _tabController,
-                children: const [
-                  Center(child: Text('Lista de Clientes')),
+                children: [
+                  BusinessPayerTab(),
                   Center(child: Text('Lista de Fornecedores')),
                 ],
               ),

@@ -7,7 +7,7 @@ import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/connection/di/connection_factory.dart';
-import '../../features/enterprise_payers/ui/widgets/enterprise_payer_screen.dart';
+import '../../features/business_payers/ui/widgets/business_payer_screen.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home/widgets/home_loading_error_screen.dart';
@@ -201,8 +201,8 @@ class MobileRouter {
     //INVOICE
     'invoice': (_) => const InvoiceScreen(),
 
-    // enteprise payer
-    'enterprise_payer': (_) => const EnterprisePayerScreen(),
+    // business payer
+    'business_payer': (_) => const BusinessPayerScreen(),
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
