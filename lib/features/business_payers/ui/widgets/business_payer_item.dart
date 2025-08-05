@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 
-class BusinessPayerItem extends StatelessWidget {
+class BusinessPayerItemWidget extends StatelessWidget {
   final String? documentNumber;
   final String enterpriseName;
-  const BusinessPayerItem({
+  const BusinessPayerItemWidget({
     super.key,
     required this.documentNumber,
     required this.enterpriseName,
@@ -63,13 +63,13 @@ class InvoiceContainerContent extends StatelessWidget {
           Text(
             documentNumber,
             style: Tokens.typography.paragraph01Medium.copyWith(
-              color: Tokens.colors.neutral.s900,
+              color: Tokens.colors.neutralDark.s800,
             ),
           ),
           Text(
             enterpriseName,
             style: Tokens.typography.paragraph02Medium.copyWith(
-              color: Tokens.colors.digitalBlue.s800,
+              color: Tokens.colors.neutralDark.s500,
             ),
           ),
         ],
@@ -92,8 +92,8 @@ class InvoiceContainerIcon extends StatelessWidget {
       ),
       padding: EdgeInsets.all(Tokens.spacing.s8),
       child: Icon(
-        Icons.receipt_long,
-        color: Tokens.colors.brandGreen.s500,
+        Icons.local_hospital_rounded,
+        color: Tokens.colors.neutralDark.s500,
       ),
     );
   }

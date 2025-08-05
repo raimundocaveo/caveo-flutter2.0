@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
-
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../support/utils/constants.dart';
+import '../model/business_payer_item.dart';
+import '../view_model/business_payer_viewmodel.dart';
 import 'business_payer_item.dart';
 
 class BusinessPayerTab extends StatefulWidget {
@@ -10,23 +17,91 @@ class BusinessPayerTab extends StatefulWidget {
 }
 
 class _BusinessPayerTabState extends State<BusinessPayerTab> {
+  late final BusinessPayerViewModel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = context.read<BusinessPayerViewModel>();
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_viewModel.getBusinessPayerListCommand.isFailure) {
+      return const Center(
+        child: Text('Erro ao carregar clientes'),
+      );
+    }
+
     return CustomScrollView(
       slivers: [
-        SliverList(
-          delegate: SliverChildListDelegate([
-            BusinessPayerItem(
-              documentNumber: '123456',
-              enterpriseName: 'Cliente 1',
+        SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+          sliver: PagedSliverList<int, BusinessPayerItem>.separated(
+            separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
+            pagingController: _viewModel.pagingController,
+            builderDelegate: PagedChildBuilderDelegate<BusinessPayerItem>(
+              animateTransitions: true,
+              transitionDuration: const Duration(milliseconds: 600),
+              itemBuilder: (_, item, __) => BusinessPayerItemWidget(
+                documentNumber: item.documentNumber,
+                enterpriseName: item.name,
+              ),
+              newPageProgressIndicatorBuilder: (_) => _buildLoadingIndicator(),
+              noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
+              firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
+              firstPageProgressIndicatorBuilder: (_) => _buildSkeletonList(),
             ),
-            BusinessPayerItem(
-              documentNumber: '654321',
-              enterpriseName: 'Cliente 2',
-            ),
-          ]),
+          ),
         ),
       ],
+    );
+  }
+
+  Widget _buildLoadingIndicator() {
+    return Padding(
+      padding: EdgeInsets.only(top: Tokens.spacing.s16),
+      child: Center(
+        child: Lottie.asset(Constants.lottieLoadingPath),
+      ),
+    );
+  }
+
+  Widget _buildSkeletonList() {
+    return Column(
+      children: List.generate(
+        20,
+        (_) => Padding(
+          padding: EdgeInsets.only(bottom: Tokens.spacing.s12),
+          child: _buildSkeletonItem(),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSkeletonItem() {
+    return const Skeletonizer(
+      child: BusinessPayerItemWidget(
+        documentNumber: 'Carregando...',
+        enterpriseName: 'Carregando...',
+      ),
+    );
+  }
+}
+
+class _EmptyListWidget extends StatelessWidget {
+  const _EmptyListWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(top: Tokens.spacing.s16),
+      child: Text(
+        'Nenhuma cliente encontrado',
+        style: Tokens.typography.paragraph01Regular.copyWith(
+          color: Tokens.colors.neutral.s500,
+        ),
+      ),
     );
   }
 }

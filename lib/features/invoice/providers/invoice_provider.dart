@@ -1,6 +1,9 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../../../shared/services/v2/async_http_client.dart';
+import '../../business_payers/data/repository/get_business_payer_repository.dart';
+import '../../business_payers/data/repository/get_business_payer_repository_impl.dart';
+import '../../business_payers/ui/view_model/business_payer_viewmodel.dart';
 import '../data/repository/get_invoice_list_repository.dart';
 import '../data/repository/get_invoice_list_repository_impl.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository.dart';
@@ -37,6 +40,16 @@ class InvoiceProviders {
           mostRecentIssueInvoiceUseCase:
               context.read<GetMostRecentIssueInvoiceRepository>(),
           getInvoiceListUseCase: context.read<GetInvoiceListRepository>(),
+        ),
+      ),
+      Provider<GetBusinessPayerRepository>(
+        create: (context) => GetBusinessPayerRepositoryImpl(
+            AsyncHttpClient(type: HttpClientType.accountingService)),
+      ),
+      ChangeNotifierProvider<BusinessPayerViewModel>(
+        create: (context) => BusinessPayerViewModel(
+          getBusinessPayerRepository:
+              context.read<GetBusinessPayerRepository>(),
         ),
       ),
     ];
