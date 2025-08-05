@@ -4,9 +4,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../api/routes/banking_routes.dart';
+import '../../../core/domain/entities/user_profile.dart';
 import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
@@ -76,6 +78,7 @@ class HomeViewModel extends HomeProtocol
   List<BillingChart>? _graphicMonth;
   BillingChart? _currentDataBillingChart;
   List<BarChartBilling>? _barChartData;
+  final UserProfile userProfile;
 
   final Localization l10n;
   final BarCharttUseCaseProtocol barChartUseCase;
@@ -92,23 +95,23 @@ class HomeViewModel extends HomeProtocol
   final GetNotificationsCountUseCaseProtocol getNotificationsCountUseCase;
   final GetAllTaxesUseCase getTaxes;
 
-  HomeViewModel({
-    required this.l10n,
-    required this.pageController,
-    required this.barChartUseCase,
-    required this.billingChartUseCase,
-    required this.profileAccountUseCase,
-    required this.validateDigitalCertificateUseCase,
-    required this.getOverdueTaxesUseCase,
-    required this.getBankAccountStatusUseCase,
-    required this.sendFaceRecognitionKeysUseCase,
-    required this.getProfileUseCase,
-    required this.getBankAccountUseCase,
-    required this.getMontlyInvoicesDatayUseCase,
-    required this.getPixKeyUseCase,
-    required this.getNotificationsCountUseCase,
-    required this.getTaxes,
-  }) {
+  HomeViewModel(
+      {required this.l10n,
+      required this.pageController,
+      required this.barChartUseCase,
+      required this.billingChartUseCase,
+      required this.profileAccountUseCase,
+      required this.validateDigitalCertificateUseCase,
+      required this.getOverdueTaxesUseCase,
+      required this.getBankAccountStatusUseCase,
+      required this.sendFaceRecognitionKeysUseCase,
+      required this.getProfileUseCase,
+      required this.getBankAccountUseCase,
+      required this.getMontlyInvoicesDatayUseCase,
+      required this.getPixKeyUseCase,
+      required this.getNotificationsCountUseCase,
+      required this.getTaxes,
+      required this.userProfile}) {
     _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
   }
 
@@ -333,6 +336,9 @@ class HomeViewModel extends HomeProtocol
       success: (profile) {
         _profile = profile;
 
+        userProfile.fromMyself(profile);
+
+        notifyListeners();
         _onSuccessGetProfile();
         _changeLoading(false);
         _sendHomeEvent();

@@ -103,7 +103,7 @@ class MobileRouter {
     ConnectionFactory.route: (_) => ConnectionFactory.connectionState(),
 
     //HOME
-    HomeFactory.route: (_) => HomeFactory.home(),
+    HomeFactory.route: (context) => HomeFactory.home(context),
     'home/error': (_) => const HomeLoadingErrorScreen(),
 
     //SERVICE

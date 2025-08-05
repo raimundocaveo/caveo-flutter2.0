@@ -1,5 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import '../../../core/domain/entities/user_profile.dart';
 import '../../../shared/services/v2/async_http_client.dart';
 import '../../business_payers/data/repository/get_business_payer_repository.dart';
 import '../../business_payers/data/repository/get_business_payer_repository_impl.dart';
@@ -50,6 +51,7 @@ class InvoiceProviders {
         create: (context) => BusinessPayerViewModel(
           getBusinessPayerRepository:
               context.read<GetBusinessPayerRepository>(),
+          userProfile: context.read<UserProfile>(),
         ),
       ),
     ];

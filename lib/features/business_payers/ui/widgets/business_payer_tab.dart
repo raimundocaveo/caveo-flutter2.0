@@ -97,7 +97,7 @@ class _EmptyListWidget extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: Tokens.spacing.s16),
       child: Text(
-        'Nenhuma cliente encontrado',
+        'Nenhum cliente encontrado',
         style: Tokens.typography.paragraph01Regular.copyWith(
           color: Tokens.colors.neutral.s500,
         ),

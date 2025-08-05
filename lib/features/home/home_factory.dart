@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/billing_chart_routes.dart';
 import '../../api/routes/notification_routes.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../api/routes/profile_routes.dart';
+import '../../core/domain/entities/user_profile.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
@@ -27,7 +29,7 @@ import 'home/home_view_model.dart';
 class HomeFactory {
   static const String route = '/home';
 
-  static StatefulWidget home() {
+  static StatefulWidget home(BuildContext context) {
     final routes = ProfileRoutes();
     final bankingRoutes = BankingRoutes();
     final notificationRoutes = NotificationRoutes();
@@ -59,22 +61,26 @@ class HomeFactory {
         GetNotificationsCountUseCase(routes: notificationRoutes);
     final getTaxes = GetAllTaxesUseCase(routes: bankingRoutes);
 
+    final userProfile = Provider.of<UserProfile>(context, listen: false);
+
     final viewModel = HomeViewModel(
-        l10n: l10n,
-        pageController: pageController,
-        barChartUseCase: barChartUseCase,
-        billingChartUseCase: billingChartUseCase,
-        profileAccountUseCase: profileAccountUseCase,
-        validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
-        getOverdueTaxesUseCase: getOverdueTaxesUseCase,
-        getBankAccountStatusUseCase: getBankAccountStatusUseCase,
-        sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
-        getProfileUseCase: getProfileUseCase,
-        getBankAccountUseCase: getBankAccountUseCase,
-        getMontlyInvoicesDatayUseCase: getMontlyInvoicesDatayUseCase,
-        getPixKeyUseCase: getPixKeyUseCase,
-        getNotificationsCountUseCase: getNotificationsCountUseCase,
-        getTaxes: getTaxes);
+      l10n: l10n,
+      pageController: pageController,
+      barChartUseCase: barChartUseCase,
+      billingChartUseCase: billingChartUseCase,
+      profileAccountUseCase: profileAccountUseCase,
+      validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
+      getOverdueTaxesUseCase: getOverdueTaxesUseCase,
+      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+      sendFaceRecognitionKeysUseCase: sendFaceRecognitionKeysUseCase,
+      getProfileUseCase: getProfileUseCase,
+      getBankAccountUseCase: getBankAccountUseCase,
+      getMontlyInvoicesDatayUseCase: getMontlyInvoicesDatayUseCase,
+      getPixKeyUseCase: getPixKeyUseCase,
+      getNotificationsCountUseCase: getNotificationsCountUseCase,
+      userProfile: userProfile,
+      getTaxes: getTaxes,
+    );
 
     return HomeViewController(
         key: Constants.debugUniqueKey, viewModel: viewModel);
