@@ -29,6 +29,9 @@ abstract class TextInputWidget extends StatefulWidget {
   List<TextInputFormatter>? inputFormatters;
   final bool readonly;
   final TextInputType keyboardType;
+  final int? maxLines;
+  final int? maxLength;
+  final int? minLines;
 
   /// Returns the default border shape for this variant.
   @protected
@@ -61,6 +64,9 @@ abstract class TextInputWidget extends StatefulWidget {
     this.inputFormatters = const [],
     this.readonly = false,
     this.keyboardType = TextInputType.text,
+    this.maxLines,
+    this.maxLength,
+    this.minLines,
   }) : super(key: key);
 
   @override
@@ -158,6 +164,9 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
+          minLines: widget.minLines,
+          maxLines: widget.maxLines,
+          maxLength: widget.maxLength,
           readOnly: widget.readonly,
           inputFormatters: widget.inputFormatters,
           onTap: widget.onTap,

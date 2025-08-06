@@ -9,6 +9,7 @@ import '../../data/repository/get_invoice_list_repository.dart';
 import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/value-object/invoice_amout.dart';
+import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
@@ -27,6 +28,17 @@ class InvoiceViewModel extends ChangeNotifier {
       _invoice = _invoice.copyWith(amount: amount);
     } on ArgumentError {
       _invoice = _invoice.copyWith(amount: InvoiceAmountValueObject.empty());
+    }
+    notifyListeners();
+  }
+
+  void updateDescription(String newDescription) {
+    try {
+      _invoice = _invoice.copyWith(
+          description: InvoiceDescriptionValueObject.create(newDescription));
+    } on ArgumentError {
+      _invoice =
+          _invoice.copyWith(description: InvoiceDescriptionValueObject.empty());
     }
     notifyListeners();
   }

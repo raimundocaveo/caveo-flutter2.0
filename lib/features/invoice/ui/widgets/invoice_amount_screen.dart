@@ -9,6 +9,7 @@ import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/string_formatter.dart';
+import '../../../../support/utils/app_routes.dart';
 import '../../domain/value-object/invoice_amout.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 
@@ -50,22 +51,6 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
       key: _formKey,
       child: DefaultNewScaffold(
         title: 'Emitir nota fiscal',
-        bottomNavigationBar: Padding(
-          padding: EdgeInsets.only(
-            bottom: Tokens.spacing.s32,
-            left: Tokens.spacing.s20,
-            right: Tokens.spacing.s20,
-            top: Tokens.spacing.s32,
-          ),
-          child: ButtonWidget(
-            isDisabled:
-                !_wasEdited || _formKey.currentState?.validate() == false,
-            onPressed: () async {
-              // await createInvoice();
-            },
-            text: 'Continuar',
-          ),
-        ),
         body: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.all(Tokens.spacing.s20),
@@ -119,6 +104,22 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                 ),
               ],
             ),
+          ),
+        ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.only(
+            bottom: Tokens.spacing.s32,
+            left: Tokens.spacing.s20,
+            right: Tokens.spacing.s20,
+            top: Tokens.spacing.s32,
+          ),
+          child: ButtonWidget(
+            isDisabled:
+                !_wasEdited || _formKey.currentState?.validate() == false,
+            onPressed: () {
+              Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
+            },
+            text: 'Continuar',
           ),
         ),
       ),
