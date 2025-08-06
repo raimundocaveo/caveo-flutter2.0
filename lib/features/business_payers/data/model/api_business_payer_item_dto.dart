@@ -13,9 +13,9 @@ class ApiBusinessPayerItemDTO {
 
   factory ApiBusinessPayerItemDTO.fromJson(Map<String, dynamic> json) {
     return ApiBusinessPayerItemDTO(
-      id: json['id'],
+      id: json['id'].toString(),
       name: json['name'],
-      documentNumber: json['documentNumber'],
+      documentNumber: json['cnpj'],
     );
   }
 }

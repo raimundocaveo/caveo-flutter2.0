@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../ui/model/business_payer_item.dart';
@@ -24,15 +25,19 @@ final class GetBusinessPayerRepositoryImpl
       );
 
       return response.fold(
-        (success) => Success(
-          success.data.map(
-            (data) => ApiBusinessPayerItemDTO.fromJson(data).toDomain(),
-          ),
-        ),
+        (success) {
+          final list = (success.data?['data'] as List<dynamic>?)
+              ?.map((data) => ApiBusinessPayerItemDTO.fromJson(data).toDomain())
+              .toList();
+
+          return Success(list ?? []);
+        },
         (error) => Failure(error),
       );
-    } on Exception catch (_) {
-      return Failure(Exception('Falha ao buscar a lista de clientes'));
+    } on DioException catch (e) {
+      return Failure(Exception('Failed to fetch business payers list: $e'));
+    } on Object catch (e) {
+      return Failure(Exception('Unexpected error: $e'));
     }
   }
 }

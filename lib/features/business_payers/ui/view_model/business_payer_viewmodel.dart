@@ -24,7 +24,7 @@ class BusinessPayerViewModel extends ChangeNotifier {
       try {
         final result = await _getBusinessPayerList(pageKey);
         result.fold(
-          (success) => null, // Success is handled in the command
+          (success) => null,
           (failure) {
             pagingController.error = failure;
             notifyListeners();
@@ -44,7 +44,7 @@ class BusinessPayerViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _getBusinessPayerList(int page) async {
-    final enterpriseId = userProfile.enterprises.first.id;
+    final enterpriseId = userProfile.enterprises.first.documentNumber;
 
     if (enterpriseId == null) {
       return Failure(Exception('Document number is empty'));

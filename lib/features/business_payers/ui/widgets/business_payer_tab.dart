@@ -33,28 +33,32 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
       );
     }
 
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-          sliver: PagedSliverList<int, BusinessPayerItem>.separated(
-            separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
-            pagingController: _viewModel.pagingController,
-            builderDelegate: PagedChildBuilderDelegate<BusinessPayerItem>(
-              animateTransitions: true,
-              transitionDuration: const Duration(milliseconds: 600),
-              itemBuilder: (_, item, __) => BusinessPayerItemWidget(
-                documentNumber: item.documentNumber,
-                enterpriseName: item.name,
+    return RefreshIndicator(
+      onRefresh: () async => _viewModel.pagingController.refresh(),
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+            sliver: PagedSliverList<int, BusinessPayerItem>.separated(
+              separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
+              pagingController: _viewModel.pagingController,
+              builderDelegate: PagedChildBuilderDelegate<BusinessPayerItem>(
+                animateTransitions: true,
+                transitionDuration: const Duration(milliseconds: 600),
+                itemBuilder: (_, item, __) => BusinessPayerItemWidget(
+                  documentNumber: item.documentNumber,
+                  enterpriseName: item.name,
+                ),
+                newPageProgressIndicatorBuilder: (_) =>
+                    _buildLoadingIndicator(),
+                noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
+                firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
+                firstPageProgressIndicatorBuilder: (_) => _buildSkeletonList(),
               ),
-              newPageProgressIndicatorBuilder: (_) => _buildLoadingIndicator(),
-              noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
-              firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
-              firstPageProgressIndicatorBuilder: (_) => _buildSkeletonList(),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
