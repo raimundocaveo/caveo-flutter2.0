@@ -4,10 +4,13 @@ import '../../../../design-system/tokens.dart';
 class BusinessPayerItemWidget extends StatelessWidget {
   final String? documentNumber;
   final String enterpriseName;
+  final VoidCallback onTap;
+
   const BusinessPayerItemWidget({
     super.key,
     required this.documentNumber,
     required this.enterpriseName,
+    required this.onTap,
   });
 
   @override
@@ -17,7 +20,7 @@ class BusinessPayerItemWidget extends StatelessWidget {
       borderRadius: BorderRadius.circular(Tokens.spacing.s12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {},
+        onTap: onTap,
         child: Container(
           decoration: const BoxDecoration(
             color: Colors.transparent,

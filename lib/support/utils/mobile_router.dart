@@ -14,6 +14,7 @@ import '../../features/home/home/widgets/home_loading_error_screen.dart';
 import '../../features/home/home_factory.dart';
 
 import '../../features/invoice/ui/widgets/invoice_screen.dart';
+import '../../features/invoice/ui/widgets/invoice_value_screen.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -63,6 +64,7 @@ import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
+import 'app_routes.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -199,7 +201,8 @@ class MobileRouter {
     },
 
     //INVOICE
-    'invoice': (_) => const InvoiceScreen(),
+    AppRoutes.invoice: (_) => const InvoiceScreen(),
+    AppRoutes.invoiceValue: (_) => const InvoiceValueScreen(),
 
     // business payer
     'business_payer': (_) => const BusinessPayerScreen(),

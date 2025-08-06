@@ -4,6 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../model/business_payer_item.dart';
 import '../view_model/business_payer_viewmodel.dart';
@@ -46,6 +47,8 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
+                  onTap: () =>
+                      Navigator.pushNamed(context, AppRoutes.invoiceValue),
                   documentNumber: item.documentNumber,
                   enterpriseName: item.name,
                 ),
@@ -84,10 +87,11 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
   }
 
   Widget _buildSkeletonItem() {
-    return const Skeletonizer(
+    return Skeletonizer(
       child: BusinessPayerItemWidget(
         documentNumber: 'Carregando...',
         enterpriseName: 'Carregando...',
+        onTap: () {},
       ),
     );
   }
