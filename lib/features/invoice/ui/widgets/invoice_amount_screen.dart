@@ -58,8 +58,9 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
               children: [
                 Text(
                   'Informe o valor da nota fiscal',
-                  style: Tokens.typography.heading02Medium
-                      .copyWith(color: Tokens.colors.neutralDark.s700),
+                  style: Tokens.typography.heading02Medium.copyWith(
+                    color: Tokens.colors.neutralDark.s700,
+                  ),
                 ),
                 SizedBox(height: Tokens.spacing.s24),
                 UnderlineTextInput(
@@ -67,7 +68,6 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                   hintText: 'R\$ 0,00',
                   rightIcon: const Icon(Icons.close),
                   onChanged: (value) {
-                    debugPrint('Value changed: $value');
                     if (!_wasEdited) {
                       setState(() => _wasEdited = true);
                     }

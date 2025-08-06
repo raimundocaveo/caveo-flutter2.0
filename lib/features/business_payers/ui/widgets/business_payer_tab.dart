@@ -30,7 +30,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
   @override
   Widget build(BuildContext context) {
-    final InvoiceViewModel invoiceViewModel = context.watch<InvoiceViewModel>();
+    final invoiceViewModel = context.watch<InvoiceViewModel>();
     if (_viewModel.getBusinessPayerListCommand.isFailure) {
       return const Center(
         child: Text('Erro ao carregar clientes'),
