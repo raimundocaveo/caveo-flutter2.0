@@ -1,3 +1,5 @@
+import 'package:lucid_validation/lucid_validation.dart';
+
 import '../validator/invoice_amount.validator.dart';
 
 class InvoiceAmountValueObject {
@@ -5,12 +7,22 @@ class InvoiceAmountValueObject {
 
   InvoiceAmountValueObject._(this.value);
 
-  factory InvoiceAmountValueObject.create(double value) {
+  ValidationResult validate() {
     final validator = InvoiceAmoutValidator();
     final result = validator.validate(value);
-    if (!result.isValid) {
-      throw ArgumentError(result.exceptions.first.message);
+    return result;
+  }
+
+  factory InvoiceAmountValueObject.create(double value) {
+    final instance = InvoiceAmountValueObject._(value);
+    final validate = instance.validate();
+    if (!validate.isValid) {
+      throw ArgumentError(validate.exceptions.first.message);
     }
     return InvoiceAmountValueObject._(value);
+  }
+
+  factory InvoiceAmountValueObject.empty() {
+    return InvoiceAmountValueObject._(0.0);
   }
 }

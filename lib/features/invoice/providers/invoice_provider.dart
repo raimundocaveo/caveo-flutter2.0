@@ -11,6 +11,7 @@ import '../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository_impl.dart';
 import '../data/services/invoice_gateway.dart';
 import '../data/services/invoice_gateway_impl.dart';
+import '../domain/entities/invoice.dart';
 import '../ui/viewmodel/invoice_viewmodel.dart';
 
 class InvoiceProviders {
@@ -41,6 +42,7 @@ class InvoiceProviders {
           mostRecentIssueInvoiceUseCase:
               context.read<GetMostRecentIssueInvoiceRepository>(),
           getInvoiceListUseCase: context.read<GetInvoiceListRepository>(),
+          invoice: InvoiceEntity.empty(),
         ),
       ),
       Provider<GetBusinessPayerRepository>(

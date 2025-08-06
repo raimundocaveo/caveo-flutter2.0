@@ -35,4 +35,33 @@ class InvoiceEntity {
       status: status,
     );
   }
+
+  factory InvoiceEntity.empty() {
+    return InvoiceEntity._(
+      id: '',
+      enterpriseId: '',
+      amount: InvoiceAmountValueObject.empty(),
+      description: InvoiceDescriptionValueObject.empty(),
+      // issueDate: null,
+      status: '',
+    );
+  }
+
+  InvoiceEntity copyWith({
+    String? id,
+    String? enterpriseId,
+    InvoiceAmountValueObject? amount,
+    InvoiceDescriptionValueObject? description,
+    // DateTime? issueDate,
+    String? status,
+  }) {
+    return InvoiceEntity._(
+      id: id ?? this.id,
+      enterpriseId: enterpriseId ?? this.enterpriseId,
+      amount: amount ?? this.amount,
+      description: description ?? this.description,
+      // issueDate: issueDate ?? this.issueDate,
+      status: status ?? this.status,
+    );
+  }
 }

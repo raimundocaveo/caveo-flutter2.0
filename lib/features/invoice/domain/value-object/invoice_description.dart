@@ -14,4 +14,8 @@ class InvoiceDescriptionValueObject {
 
     return InvoiceDescriptionValueObject._(description);
   }
+
+  static InvoiceDescriptionValueObject empty() {
+    return InvoiceDescriptionValueObject._('');
+  }
 }

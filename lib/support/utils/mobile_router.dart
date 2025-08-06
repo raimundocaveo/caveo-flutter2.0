@@ -14,7 +14,7 @@ import '../../features/home/home/widgets/home_loading_error_screen.dart';
 import '../../features/home/home_factory.dart';
 
 import '../../features/invoice/ui/widgets/invoice_screen.dart';
-import '../../features/invoice/ui/widgets/invoice_value_screen.dart';
+import '../../features/invoice/ui/widgets/invoice_amount_screen.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
@@ -202,7 +202,7 @@ class MobileRouter {
 
     //INVOICE
     AppRoutes.invoice: (_) => const InvoiceScreen(),
-    AppRoutes.invoiceValue: (_) => const InvoiceValueScreen(),
+    AppRoutes.invoiceValue: (_) => const InvoiceAmountScreen(),
 
     // business payer
     'business_payer': (_) => const BusinessPayerScreen(),

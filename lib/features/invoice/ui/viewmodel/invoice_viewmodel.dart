@@ -4,8 +4,11 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../../support/extensions/string_formatter.dart';
 import '../../data/repository/get_invoice_list_repository.dart';
 import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
+import '../../domain/entities/invoice.dart';
+import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
@@ -13,6 +16,20 @@ class InvoiceViewModel extends ChangeNotifier {
   final GetMostRecentIssueInvoiceRepository _mostRecentIssueInvoiceUseCase;
   final GetInvoiceListRepository _getInvoiceListUseCase;
   late final getMostRecentCommand = Command0(_getMostRecentInvoices);
+  InvoiceEntity _invoice;
+
+  InvoiceEntity get invoice => _invoice;
+
+  void updateAmount(String newAmount) {
+    try {
+      final amount =
+          InvoiceAmountValueObject.create(double.tryParse(newAmount) ?? 0);
+      _invoice = _invoice.copyWith(amount: amount);
+    } on ArgumentError {
+      _invoice = _invoice.copyWith(amount: InvoiceAmountValueObject.empty());
+    }
+    notifyListeners();
+  }
 
   InvoiceListItem? mostRecentInvoice;
   List<InvoiceListItem> invoiceList = [];
@@ -22,8 +39,10 @@ class InvoiceViewModel extends ChangeNotifier {
   InvoiceViewModel({
     required GetMostRecentIssueInvoiceRepository mostRecentIssueInvoiceUseCase,
     required GetInvoiceListRepository getInvoiceListUseCase,
+    required InvoiceEntity invoice,
   })  : _getInvoiceListUseCase = getInvoiceListUseCase,
-        _mostRecentIssueInvoiceUseCase = mostRecentIssueInvoiceUseCase {
+        _mostRecentIssueInvoiceUseCase = mostRecentIssueInvoiceUseCase,
+        _invoice = invoice {
     pagingController.addPageRequestListener((pageKey) async {
       debugPrint('Requesting page: $pageKey');
       await _getInvoiceList(pageKey);
