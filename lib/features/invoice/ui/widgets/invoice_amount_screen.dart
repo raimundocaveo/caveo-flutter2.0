@@ -28,7 +28,6 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   @override
   void initState() {
     super.initState();
-    _valueController.value = TextEditingValue(text: 0.0.toMoney());
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       setState(() {
@@ -68,6 +67,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                   hintText: 'R\$ 0,00',
                   rightIcon: const Icon(Icons.close),
                   onChanged: (value) {
+                    debugPrint('Value changed: $value');
                     if (!_wasEdited) {
                       setState(() => _wasEdited = true);
                     }

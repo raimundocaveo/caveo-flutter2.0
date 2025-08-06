@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../shared/utils/datetime_util.dart';
+import '../../../../support/extensions/double_formatter.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceReviewScreen extends StatefulWidget {
@@ -32,8 +33,34 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
               backgroundColor: Tokens.colors.darkBackground.s500,
             ),
             SizedBox(height: Tokens.spacing.s20),
-            const Stack(
-              children: [InvoiceReviewItemWidget()],
+            Flex(
+              direction: Axis.vertical,
+              children: [
+                InvoiceReviewItemWidget(
+                  icon: Icons.edit_document,
+                  title: 'Cliente',
+                  description: invoiceViewModel.invoice.payer.name,
+                  onTapChange: () {},
+                ),
+                InvoiceReviewItemWidget(
+                  icon: Icons.edit_document,
+                  title: 'Valor',
+                  description: invoiceViewModel.invoice.amount.value.toMoney(),
+                  onTapChange: () {},
+                ),
+                InvoiceReviewItemWidget(
+                  icon: Icons.edit_document,
+                  title: 'Data de emissão',
+                  description: DateTime.now().toIsoDateString(),
+                  onTapChange: () {},
+                ),
+                InvoiceReviewItemWidget(
+                  icon: Icons.edit_document,
+                  title: 'Descrição do serviço',
+                  description: invoiceViewModel.invoice.description.description,
+                  onTapChange: () {},
+                ),
+              ],
             ),
           ],
         ),
@@ -43,15 +70,23 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
 }
 
 class InvoiceReviewItemWidget extends StatelessWidget {
+  final String title;
+  final String description;
+  final VoidCallback onTapChange;
+  final IconData icon;
+
   const InvoiceReviewItemWidget({
     super.key,
+    required this.title,
+    required this.description,
+    required this.onTapChange,
+    required this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceViewModel>();
     return InkWell(
-      onTap: () {},
+      onTap: onTapChange,
       child: Padding(
         padding: EdgeInsets.symmetric(
             vertical: Tokens.spacing.s16, horizontal: Tokens.spacing.s20),
@@ -66,15 +101,19 @@ class InvoiceReviewItemWidget extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Cliente',
-                    style: Tokens.typography.paragraph02Medium.copyWith(
-                      color: Tokens.colors.neutralDark.s500,
-                    )),
+                Text(
+                  title,
+                  style: Tokens.typography.paragraph02Medium.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
+                ),
                 SizedBox(height: Tokens.spacing.s8),
-                Text('Hospital Sírio-Libanês',
-                    style: Tokens.typography.paragraph01Medium.copyWith(
-                      color: Tokens.colors.neutralDark.s500,
-                    )),
+                Text(
+                  description,
+                  style: Tokens.typography.paragraph01Medium.copyWith(
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
+                ),
               ],
             ),
             const Spacer(),

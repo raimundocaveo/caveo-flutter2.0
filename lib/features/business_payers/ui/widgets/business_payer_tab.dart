@@ -6,6 +6,8 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+import '../../domain/business_payer_entity.dart';
 import '../model/business_payer_item.dart';
 import '../view_model/business_payer_viewmodel.dart';
 import 'business_payer_item.dart';
@@ -28,6 +30,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
   @override
   Widget build(BuildContext context) {
+    final InvoiceViewModel invoiceViewModel = context.watch<InvoiceViewModel>();
     if (_viewModel.getBusinessPayerListCommand.isFailure) {
       return const Center(
         child: Text('Erro ao carregar clientes'),
@@ -47,8 +50,16 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
-                  onTap: () =>
-                      Navigator.pushNamed(context, AppRoutes.invoiceValue),
+                  onTap: () => {
+                    invoiceViewModel.updatePayer(
+                      BusinessPayerEntity.create(
+                        id: item.id,
+                        name: item.name,
+                        documentNumber: item.documentNumber,
+                      ),
+                    ),
+                    Navigator.pushNamed(context, AppRoutes.invoiceValue)
+                  },
                   documentNumber: item.documentNumber,
                   enterpriseName: item.name,
                 ),

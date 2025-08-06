@@ -13,6 +13,10 @@ class EnterpriseDocumentNumberValueObject {
     return EnterpriseDocumentNumberValueObject._(value);
   }
 
+  factory EnterpriseDocumentNumberValueObject.empty() {
+    return EnterpriseDocumentNumberValueObject._('');
+  }
+
   String get formattedValue {
     final unmasked = EnterpriseDocumentNumberValueObject._(value);
 

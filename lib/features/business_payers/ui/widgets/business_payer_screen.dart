@@ -3,7 +3,6 @@ import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import 'business_payer_tab.dart';
 import 'clients_tab_widget.dart';
-import 'tab_button_widget.dart';
 
 class BusinessPayerScreen extends StatefulWidget {
   const BusinessPayerScreen({super.key});

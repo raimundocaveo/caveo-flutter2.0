@@ -5,6 +5,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/string_formatter.dart';
+import '../../../business_payers/domain/business_payer_entity.dart';
 import '../../data/repository/get_invoice_list_repository.dart';
 import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
@@ -23,8 +24,7 @@ class InvoiceViewModel extends ChangeNotifier {
 
   void updateAmount(String newAmount) {
     try {
-      final amount =
-          InvoiceAmountValueObject.create(double.tryParse(newAmount) ?? 0);
+      final amount = InvoiceAmountValueObject.create(newAmount.moneyToDouble());
       _invoice = _invoice.copyWith(amount: amount);
     } on ArgumentError {
       _invoice = _invoice.copyWith(amount: InvoiceAmountValueObject.empty());
@@ -40,6 +40,11 @@ class InvoiceViewModel extends ChangeNotifier {
       _invoice =
           _invoice.copyWith(description: InvoiceDescriptionValueObject.empty());
     }
+    notifyListeners();
+  }
+
+  void updatePayer(BusinessPayerEntity payer) {
+    _invoice = _invoice.copyWith(payer: payer);
     notifyListeners();
   }
 

@@ -1,9 +1,10 @@
+import '../../../business_payers/domain/business_payer_entity.dart';
 import '../value-object/invoice_amout.dart';
 import '../value-object/invoice_description.dart';
 
 class InvoiceEntity {
   String id;
-  String enterpriseId;
+  BusinessPayerEntity payer;
   InvoiceAmountValueObject amount;
   InvoiceDescriptionValueObject description;
   // DateTime? issueDate;
@@ -11,7 +12,7 @@ class InvoiceEntity {
 
   InvoiceEntity._({
     required this.id,
-    required this.enterpriseId,
+    required this.payer,
     required this.amount,
     required this.description,
     // required this.issueDate,
@@ -20,7 +21,7 @@ class InvoiceEntity {
 
   factory InvoiceEntity.create({
     required String id,
-    required String enterpriseId,
+    required BusinessPayerEntity payer,
     required double amount,
     required String description,
     // required DateTime? issueDate,
@@ -28,7 +29,7 @@ class InvoiceEntity {
   }) {
     return InvoiceEntity._(
       id: id,
-      enterpriseId: enterpriseId,
+      payer: payer,
       amount: InvoiceAmountValueObject.create(amount),
       description: InvoiceDescriptionValueObject.create(description),
       // issueDate: issueDate,
@@ -39,7 +40,7 @@ class InvoiceEntity {
   factory InvoiceEntity.empty() {
     return InvoiceEntity._(
       id: '',
-      enterpriseId: '',
+      payer: BusinessPayerEntity.empty(),
       amount: InvoiceAmountValueObject.empty(),
       description: InvoiceDescriptionValueObject.empty(),
       // issueDate: null,
@@ -49,7 +50,7 @@ class InvoiceEntity {
 
   InvoiceEntity copyWith({
     String? id,
-    String? enterpriseId,
+    BusinessPayerEntity? payer,
     InvoiceAmountValueObject? amount,
     InvoiceDescriptionValueObject? description,
     // DateTime? issueDate,
@@ -57,7 +58,7 @@ class InvoiceEntity {
   }) {
     return InvoiceEntity._(
       id: id ?? this.id,
-      enterpriseId: enterpriseId ?? this.enterpriseId,
+      payer: payer ?? this.payer,
       amount: amount ?? this.amount,
       description: description ?? this.description,
       // issueDate: issueDate ?? this.issueDate,
