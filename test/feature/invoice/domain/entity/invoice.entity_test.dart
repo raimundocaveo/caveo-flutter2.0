@@ -1,15 +1,24 @@
+import 'package:caveo/features/business_payers/domain/business_payer_entity.dart';
 import 'package:caveo/features/invoice/domain/entities/invoice.dart';
+import 'package:faker/faker.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../helper/faker_enterprise_document_number.dart';
+
+final faker = Faker();
 void main() {
   group('invoice.entity', () {
     test('Should create a valid invoice entity', () {
       final invoice = InvoiceEntity.create(
-        id: 'invoice123',
+        payer: BusinessPayerEntity.create(
+          id: faker.guid.guid(),
+          name: faker.person.name(),
+          documentNumber: FakerEnterpriseDocumentNumber.generate(),
+        ),
+        id: faker.guid.guid(),
         status: 'pending',
-        enterpriseId: 'client123',
-        amount: 150.0,
-        description: 'Consulting services',
+        amount: faker.randomGenerator.decimal(min: 1.0),
+        description: faker.lorem.sentence(),
         issueDate: DateTime.now(),
       );
 
@@ -19,7 +28,8 @@ void main() {
     test('Should throw error for invoice.entity with negative amount', () {
       expect(
         () => InvoiceEntity.create(
-          enterpriseId: 'client123',
+          payer: BusinessPayerEntity.create(
+              id: 'id', name: 'name', documentNumber: 'documentNumber'),
           id: 'invoice123',
           status: 'pending',
           amount: -150.0,
@@ -35,7 +45,8 @@ void main() {
         () => InvoiceEntity.create(
           id: 'invoice123',
           status: 'pending',
-          enterpriseId: 'client123',
+          payer: BusinessPayerEntity.create(
+              id: 'id', name: 'name', documentNumber: 'documentNumber'),
           amount: 150.0,
           description: '',
           issueDate: DateTime.now(),
@@ -43,19 +54,5 @@ void main() {
         throwsA(isA<ArgumentError>()),
       );
     });
-
-    // test('Should throw error for invoice.entity with past issue date', () {
-    //   expect(
-    //     () => InvoiceEntity.create(
-    //       id: 'invoice123',
-    //       status: 'pending',
-    //       enterpriseId: 'client123',
-    //       amount: 150.0,
-    //       description: 'Consulting services',
-    //       issueDate: DateTime.now().subtract(const Duration(days: 1)),
-    //     ),
-    //     throwsA(isA<ArgumentError>()),
-    //   );
-    // });
   });
 }
