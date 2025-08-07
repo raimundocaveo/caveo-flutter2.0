@@ -50,26 +50,6 @@ class AppModule extends StatelessWidget {
           final client = Provider.of<ApiClient>(context, listen: false);
           return ServicoService(client: client);
         }),
-        ChangeNotifierProvider<EmpresaService>(
-          create: (context) {
-            final client = Provider.of<ApiClient>(context, listen: false);
-            return EmpresaService(client: client);
-          },
-        ),
-        Provider<FerramentaService>(create: (context) {
-          final client = Provider.of<ApiClient>(context, listen: false);
-          return FerramentaService(client: client);
-        }),
-        Provider<VirtualOfficeContractService>(
-          create: (context) => VirtualOfficeContractServiceImpl(
-            client: AsyncHttpClient(),
-          ),
-        ),
-        Provider<AddressService>(
-          create: (context) => AddressServiceImpl(
-            client: AsyncHttpClient(type: null),
-          ),
-        ),
         ChangeNotifierProvider<UserProfile>(
           create: (context) => UserProfile(
             acceptedTermsOfUse: false,
@@ -92,6 +72,26 @@ class AppModule extends StatelessWidget {
             crm: '-',
           ),
           lazy: true,
+        ),
+        ChangeNotifierProvider<EmpresaService>(
+          create: (context) {
+            final client = Provider.of<ApiClient>(context, listen: false);
+            return EmpresaService(client: client);
+          },
+        ),
+        Provider<FerramentaService>(create: (context) {
+          final client = Provider.of<ApiClient>(context, listen: false);
+          return FerramentaService(client: client);
+        }),
+        Provider<VirtualOfficeContractService>(
+          create: (context) => VirtualOfficeContractServiceImpl(
+            client: AsyncHttpClient(),
+          ),
+        ),
+        Provider<AddressService>(
+          create: (context) => AddressServiceImpl(
+            client: AsyncHttpClient(type: null),
+          ),
         ),
         Provider<TaxSimulatorViewModel>(
             create: (context) => TaxSimulatorViewModel()),

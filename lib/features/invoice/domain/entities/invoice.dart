@@ -1,13 +1,14 @@
 import '../../../business_payers/domain/business_payer_entity.dart';
 import '../value-object/invoice_amout.dart';
 import '../value-object/invoice_description.dart';
+import '../value-object/invoice_issue_date.dart';
 
 class InvoiceEntity {
   String id;
   BusinessPayerEntity payer;
   InvoiceAmountValueObject amount;
   InvoiceDescriptionValueObject description;
-  // DateTime? issueDate;
+  InvoiceIssueDateValueObject issueDate;
   String status;
 
   InvoiceEntity._({
@@ -15,7 +16,7 @@ class InvoiceEntity {
     required this.payer,
     required this.amount,
     required this.description,
-    // required this.issueDate,
+    required this.issueDate,
     required this.status,
   });
 
@@ -24,7 +25,7 @@ class InvoiceEntity {
     required BusinessPayerEntity payer,
     required double amount,
     required String description,
-    // required DateTime? issueDate,
+    required DateTime issueDate,
     required String status,
   }) {
     return InvoiceEntity._(
@@ -32,7 +33,7 @@ class InvoiceEntity {
       payer: payer,
       amount: InvoiceAmountValueObject.create(amount),
       description: InvoiceDescriptionValueObject.create(description),
-      // issueDate: issueDate,
+      issueDate: InvoiceIssueDateValueObject.create(issueDate),
       status: status,
     );
   }
@@ -43,7 +44,7 @@ class InvoiceEntity {
       payer: BusinessPayerEntity.empty(),
       amount: InvoiceAmountValueObject.empty(),
       description: InvoiceDescriptionValueObject.empty(),
-      // issueDate: null,
+      issueDate: InvoiceIssueDateValueObject.empty(),
       status: '',
     );
   }
@@ -53,7 +54,7 @@ class InvoiceEntity {
     BusinessPayerEntity? payer,
     InvoiceAmountValueObject? amount,
     InvoiceDescriptionValueObject? description,
-    // DateTime? issueDate,
+    InvoiceIssueDateValueObject? issueDate,
     String? status,
   }) {
     return InvoiceEntity._(
@@ -61,7 +62,7 @@ class InvoiceEntity {
       payer: payer ?? this.payer,
       amount: amount ?? this.amount,
       description: description ?? this.description,
-      // issueDate: issueDate ?? this.issueDate,
+      issueDate: issueDate ?? this.issueDate,
       status: status ?? this.status,
     );
   }

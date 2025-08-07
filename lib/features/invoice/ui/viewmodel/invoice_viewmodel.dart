@@ -11,6 +11,7 @@ import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
+import '../../domain/value-object/invoice_issue_date.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
@@ -46,6 +47,16 @@ class InvoiceViewModel extends ChangeNotifier {
   void updatePayer(BusinessPayerEntity payer) {
     _invoice = _invoice.copyWith(payer: payer);
     notifyListeners();
+  }
+
+  void updateIssueDate(DateTime newIssueDate) {
+    try {
+      _invoice = _invoice.copyWith(
+          issueDate: InvoiceIssueDateValueObject.create(newIssueDate));
+    } on ArgumentError {
+      _invoice =
+          _invoice.copyWith(issueDate: InvoiceIssueDateValueObject.empty());
+    }
   }
 
   InvoiceListItem? mostRecentInvoice;

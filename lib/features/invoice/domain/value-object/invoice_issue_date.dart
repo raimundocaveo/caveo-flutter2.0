@@ -14,4 +14,8 @@ class InvoiceIssueDateValueObject {
     }
     return InvoiceIssueDateValueObject._(date);
   }
+
+  factory InvoiceIssueDateValueObject.empty() {
+    return InvoiceIssueDateValueObject._(DateTime.now());
+  }
 }

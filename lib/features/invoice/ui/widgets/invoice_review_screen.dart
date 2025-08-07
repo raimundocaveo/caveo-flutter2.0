@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../shared/utils/datetime_util.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 
@@ -37,25 +38,26 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
               direction: Axis.vertical,
               children: [
                 InvoiceReviewItemWidget(
-                  icon: Icons.edit_document,
+                  icon: Icons.local_hospital_outlined,
                   title: 'Cliente',
                   description: invoiceViewModel.invoice.payer.name,
                   onTapChange: () {},
                 ),
                 InvoiceReviewItemWidget(
-                  icon: Icons.edit_document,
+                  icon: Icons.attach_money_outlined,
                   title: 'Valor',
                   description: invoiceViewModel.invoice.amount.value.toMoney(),
                   onTapChange: () {},
                 ),
                 InvoiceReviewItemWidget(
-                  icon: Icons.edit_document,
+                  icon: Icons.calendar_month_outlined,
                   title: 'Data de emissão',
-                  description: DateTime.now().toIsoDateString(),
+                  description: invoiceViewModel.invoice.issueDate.issueDate
+                      .toFormattedString(DateFormatType.shortDisplay),
                   onTapChange: () {},
                 ),
                 InvoiceReviewItemWidget(
-                  icon: Icons.edit_document,
+                  icon: Icons.document_scanner_outlined,
                   title: 'Descrição do serviço',
                   description: invoiceViewModel.invoice.description.description,
                   onTapChange: () {},
