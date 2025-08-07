@@ -23,11 +23,19 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _wasEdited = false;
 
+  late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['isEditing'] ??
+      false;
+
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _valueController.value = TextEditingValue(
+        text: context.read<InvoiceViewModel>().invoice.description.description,
+      );
+
       setState(() {
         _formKey.currentState?.validate();
       });
@@ -37,6 +45,8 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
   @override
   void dispose() {
     _valueController.dispose();
+    _formKey.currentState?.dispose();
+    _wasEdited = false;
     super.dispose();
   }
 
@@ -111,6 +121,14 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
             isDisabled:
                 !_wasEdited || _formKey.currentState?.validate() == false,
             onPressed: () {
+              if (isEditing) {
+                Navigator.of(context).popUntil(
+                  ModalRoute.withName(AppRoutes.invoiceReview),
+                );
+
+                return;
+              }
+
               Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
             },
             text: 'Continuar',

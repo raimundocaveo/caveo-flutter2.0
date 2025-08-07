@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../../shared/utils/datetime_util.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/app_routes.dart';
@@ -42,13 +41,26 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                   icon: Icons.local_hospital_outlined,
                   title: 'Cliente',
                   description: invoiceViewModel.invoice.payer.name,
-                  onTapChange: () {},
+                  onTapChange: () {
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.businessPayer,
+                      arguments: {
+                        'isEditing': true,
+                        'returnTo': AppRoutes.invoiceReview
+                      },
+                    );
+                  },
                 ),
                 InvoiceReviewItemWidget(
                   icon: Icons.attach_money_outlined,
                   title: 'Valor',
                   description: invoiceViewModel.invoice.amount.value.toMoney(),
-                  onTapChange: () {},
+                  onTapChange: () {
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.invoiceValue,
+                      arguments: {'isEditing': true},
+                    );
+                  },
                 ),
                 InvoiceReviewItemWidget(
                   icon: Icons.calendar_month_outlined,
@@ -65,7 +77,12 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                   icon: Icons.document_scanner_outlined,
                   title: 'Descrição do serviço',
                   description: invoiceViewModel.invoice.description.description,
-                  onTapChange: () {},
+                  onTapChange: () {
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.invoiceDescription,
+                      arguments: {'isEditing': true},
+                    );
+                  },
                 ),
               ],
             ),

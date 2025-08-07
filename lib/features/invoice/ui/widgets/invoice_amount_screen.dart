@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/text_input/underline_text_input.dart';
@@ -24,12 +23,19 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   final TextEditingController _valueController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _wasEdited = false;
+  late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['isEditing'] ??
+      false;
 
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _valueController.value = TextEditingValue(
+        text: context.read<InvoiceViewModel>().invoice.amount.value.toMoney(),
+      );
+
       setState(() {
         _formKey.currentState?.validate();
       });
@@ -117,6 +123,12 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
             isDisabled:
                 !_wasEdited || _formKey.currentState?.validate() == false,
             onPressed: () {
+              if (isEditing) {
+                Navigator.of(context).popUntil(
+                  ModalRoute.withName(AppRoutes.invoiceReview),
+                );
+                return;
+              }
               Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
             },
             text: 'Continuar',

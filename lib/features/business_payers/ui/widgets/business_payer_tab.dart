@@ -22,6 +22,13 @@ class BusinessPayerTab extends StatefulWidget {
 class _BusinessPayerTabState extends State<BusinessPayerTab> {
   late final BusinessPayerViewModel _viewModel;
 
+  late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['isEditing'] ??
+      false;
+
+  late final String? returnTo = (ModalRoute.of(context)?.settings.arguments
+      as Map<String, dynamic>?)?['returnTo'];
+
   @override
   void initState() {
     super.initState();
@@ -50,15 +57,28 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
-                  onTap: () => {
+                  onTap: () {
                     invoiceViewModel.updatePayer(
                       BusinessPayerEntity.create(
                         id: item.id,
                         name: item.name,
                         documentNumber: item.documentNumber,
                       ),
-                    ),
-                    Navigator.pushNamed(context, AppRoutes.invoiceValue)
+                    );
+
+                    if (!isEditing) {
+                      Navigator.pushNamed(context, AppRoutes.invoiceValue);
+                      return;
+                    }
+
+                    if (returnTo != null) {
+                      Navigator.of(context).popUntil(
+                        ModalRoute.withName(returnTo!),
+                      );
+                      return;
+                    }
+
+                    Navigator.of(context).pop();
                   },
                   documentNumber: item.documentNumber,
                   enterpriseName: item.name,

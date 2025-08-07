@@ -10,6 +10,7 @@ import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
@@ -77,7 +78,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   }
 
   Future<void> createInvoice() async {
-    await Navigator.of(context).pushNamed('business_payer');
+    await Navigator.of(context).pushNamed(AppRoutes.businessPayer);
   }
 
   @override

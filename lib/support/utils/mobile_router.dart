@@ -211,7 +211,7 @@ class MobileRouter {
     AppRoutes.invoiceIssueDate: (_) => const InvoiceIssueDateScreen(),
 
     // business payer
-    'business_payer': (_) => const BusinessPayerScreen(),
+    AppRoutes.businessPayer: (_) => const BusinessPayerScreen(),
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
