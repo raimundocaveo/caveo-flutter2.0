@@ -4,6 +4,7 @@ import '../../../support/extensions/widget_extension.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../../banking/tax_simulator/tax_simulator_view.dart';
+import '../../menu/registration_steps/models/step_registration.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import 'home_view.dart';
 import 'widgets/home_action_section_widget.dart';
@@ -97,38 +98,51 @@ class _HomeMainContentState extends State<HomeMainContent> {
             color: Tokens.colors.neutral.s200,
             thickness: 1,
           ),
-          HomeActionSection(
-            title: 'Ferramentas de apoio',
-            actions: [
-              HomeActionData(
-                label: 'Meus documentos',
-                iconAssetPath: Constants.documentsIcon,
-                onPressed: () {
-                  Navigator.pushNamed(context, WalletViewController.route,
-                      arguments: widget.vm.enterpriseId);
-                },
-                isVisible: widget.vm.userHasActiveBankingAccount,
+          Visibility(
+            visible: widget.vm.userHasActiveBankingAccount,
+            child: HomeActionSection(
+              title: 'Ferramentas de apoio',
+              child: Column(
+                children: [
+                  Column(
+                    children: [
+                      _ExpandedButton(
+                        title: 'Meus documentos',
+                        icon: Constants.documentsIcon,
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            WalletViewController.route,
+                            arguments: widget.vm.enterpriseId,
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                  if (widget.vm.isNationalSimpleOptant())
+                    _ExpandedButton(
+                      title: 'Simulador de tributos',
+                      icon: Constants.simulatorIcon,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) => const TaxSimulatorPage()),
+                      ),
+                    ),
+                  _ExpandedButton(
+                    title: 'Ver relatórios',
+                    icon: Constants.reportsIcon,
+                    onTap: widget.vm.didTapMonthlyReport,
+                  ),
+                  if (widget.vm.userHasBankingAccount)
+                    _ExpandedButton(
+                      title: statementLabel,
+                      icon: Constants.statementsIcon,
+                      onTap: widget.vm.didTapStatements,
+                    ),
+                ].separated(SizedBox(height: Tokens.spacing.s12)),
               ),
-              HomeActionData(
-                label: 'Simulador de tributos',
-                iconAssetPath: Constants.simulatorIcon,
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
-                ),
-              ),
-              HomeActionData(
-                label: 'Ver relatórios',
-                iconAssetPath: Constants.reportsIcon,
-                onPressed: widget.vm.didTapMonthlyReport,
-              ),
-              HomeActionData(
-                label: statementLabel,
-                iconAssetPath: Constants.statementsIcon,
-                onPressed: widget.vm.didTapStatements,
-                isVisible: widget.vm.userHasBankingAccount,
-              ),
-            ],
-          ).visibility(widget.vm.userHasActiveBankingAccount),
+            ),
+          ),
           HomeActionSection(
             title: 'Ferramentas de apoio',
             child: Column(
@@ -143,15 +157,24 @@ class _HomeMainContentState extends State<HomeMainContent> {
                     arguments: widget.vm.enterpriseId,
                   ),
                 ),
-                SizedBox(height: Tokens.spacing.s12),
-                _ExpandedButton(
-                  title: 'Simulador de tributos',
-                  icon: Constants.simulatorIcon,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
+                Visibility(
+                  visible: widget.vm.isNationalSimpleOptant(),
+                  child: _ExpandedButton(
+                    title: 'Simulador de tributos',
+                    icon: Constants.simulatorIcon,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const TaxSimulatorPage(),
+                      ),
+                    ),
                   ),
                 ),
-              ],
+                _ExpandedButton(
+                  title: 'Pix',
+                  icon: Constants.pixIcon,
+                  onTap: widget.vm.didTapTransfers,
+                ).visibility(!widget.vm.userHasActiveBankingAccount),
+              ].separated(SizedBox(height: Tokens.spacing.s12)),
             ),
           ).visibility(!widget.vm.userHasActiveBankingAccount),
           Divider(

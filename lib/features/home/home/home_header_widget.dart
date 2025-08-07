@@ -102,7 +102,7 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
                     onTap: () => Navigator.of(context).pushNamed(
                       BankingFactory.listTaxesRoute,
                     ),
-                    title: 'Reserve para tributos',
+                    title: 'Tributos previstos',
                     subtitle: widget.viewModel.pendingTaxesLabel(),
                     amount: widget.viewModel.isVisibleMoney
                         ? 'R\$ ••••'

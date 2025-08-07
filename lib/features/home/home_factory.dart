@@ -11,6 +11,7 @@ import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
 import '../banking/use_cases/get_all_taxes_use_case.dart';
+import '../banking/use_cases/get_automatic_payment_status_use_case.dart';
 import '../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../banking/use_cases/get_bank_account_use_case.dart';
 import '../banking/use_cases/get_montly_invoices_data_use_case.dart';
@@ -78,8 +79,11 @@ class HomeFactory {
       getMontlyInvoicesDatayUseCase: getMontlyInvoicesDatayUseCase,
       getPixKeyUseCase: getPixKeyUseCase,
       getNotificationsCountUseCase: getNotificationsCountUseCase,
-      userProfile: userProfile,
       getTaxes: getTaxes,
+      getAutomaticPaymentStatusUseCase: GetAutomaticPaymentStatusUseCase(
+        routes: bankingRoutes,
+      ),
+      userProfile: userProfile,
     );
 
     return HomeViewController(

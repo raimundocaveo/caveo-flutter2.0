@@ -9,7 +9,7 @@ void main() {
       final json = {
         'id': '123',
         'name': 'Test Business',
-        'documentNumber': documentNumber,
+        'cnpj': documentNumber,
       };
 
       final dto = ApiBusinessPayerItemDTO.fromJson(json);
@@ -30,7 +30,7 @@ void main() {
 
       expect(domain.id, dto.id);
       expect(domain.name, dto.name);
-      expect(domain.documentNumber.formattedValue, dto.documentNumber);
+      expect(domain.documentNumber, dto.documentNumber);
     });
   });
 }
