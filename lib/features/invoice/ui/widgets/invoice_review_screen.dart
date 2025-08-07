@@ -6,6 +6,7 @@ import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../shared/utils/datetime_util.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/utils/app_routes.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceReviewScreen extends StatefulWidget {
@@ -54,7 +55,11 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                   title: 'Data de emissão',
                   description: invoiceViewModel.invoice.issueDate.issueDate
                       .toFormattedString(DateFormatType.shortDisplay),
-                  onTapChange: () {},
+                  onTapChange: () {
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.invoiceIssueDate,
+                    );
+                  },
                 ),
                 InvoiceReviewItemWidget(
                   icon: Icons.document_scanner_outlined,
@@ -120,7 +125,7 @@ class InvoiceReviewItemWidget extends StatelessWidget {
             ),
             const Spacer(),
             InkWell(
-              onTap: () {},
+              onTap: onTapChange,
               child: Text(
                 'Alterar',
                 style: Tokens.typography.paragraph01Medium.copyWith(

@@ -57,6 +57,8 @@ class InvoiceViewModel extends ChangeNotifier {
       _invoice =
           _invoice.copyWith(issueDate: InvoiceIssueDateValueObject.empty());
     }
+
+    notifyListeners();
   }
 
   InvoiceListItem? mostRecentInvoice;

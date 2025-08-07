@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
+import '../../../../support/components/default_new_scaffold.dart';
+import '../../../../support/utils/app_routes.dart';
+import '../viewmodel/invoice_viewmodel.dart';
+
+class InvoiceIssueDateScreen extends StatefulWidget {
+  const InvoiceIssueDateScreen({super.key});
+
+  @override
+  State<InvoiceIssueDateScreen> createState() => _InvoiceIssueDateScreenState();
+}
+
+class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
+  @override
+  Widget build(BuildContext context) {
+    final invoiceViewModel = context.watch<InvoiceViewModel>();
+    return DefaultNewScaffold(
+      title: 'Emitir nota fiscal',
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.all(Tokens.spacing.s20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Selecione quando a nota deve ser emitida',
+                style: Tokens.typography.heading02Medium.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
+                ),
+              ),
+              CalendarDatePicker(
+                initialDate: DateTime.now(),
+                firstDate: DateTime.now(),
+                lastDate: DateTime.now().add(const Duration(days: 365)),
+                onDateChanged: (date) {
+                  try {
+                    invoiceViewModel.updateIssueDate(date);
+                  } on ArgumentError {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Data inválida. Por favor, escolha uma data válida.',
+                        ),
+                      ),
+                    );
+                  } on Object {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Erro ao atualizar a data de emissão.',
+                        ),
+                      ),
+                    );
+                  }
+                },
+              )
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.all(Tokens.spacing.s20),
+        child: ButtonWidget(
+          onPressed: () {
+            Navigator.of(context).popUntil(
+              ModalRoute.withName(AppRoutes.invoiceReview),
+            );
+          },
+          text: 'Salvar',
+        ),
+      ),
+    );
+  }
+}

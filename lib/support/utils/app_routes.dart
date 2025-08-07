@@ -3,4 +3,5 @@ class AppRoutes {
   static const String invoiceValue = 'invoice/value';
   static const String invoiceDescription = 'invoice/description';
   static const String invoiceReview = 'invoice/review';
+  static const String invoiceIssueDate = 'invoice/issue-date';
 }
