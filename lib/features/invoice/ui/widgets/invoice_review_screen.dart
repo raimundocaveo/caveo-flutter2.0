@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
@@ -51,6 +52,11 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                     );
                   },
                 ),
+                Divider(
+                  color: Tokens.colors.lightBackground.s500,
+                  height: 1,
+                  thickness: 1,
+                ),
                 InvoiceReviewItemWidget(
                   icon: Icons.attach_money_outlined,
                   title: 'Valor',
@@ -61,6 +67,11 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                       arguments: {'isEditing': true},
                     );
                   },
+                ),
+                Divider(
+                  color: Tokens.colors.lightBackground.s500,
+                  height: 1,
+                  thickness: 1,
                 ),
                 InvoiceReviewItemWidget(
                   icon: Icons.calendar_month_outlined,
@@ -73,6 +84,11 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                     );
                   },
                 ),
+                Divider(
+                  color: Tokens.colors.lightBackground.s500,
+                  height: 1,
+                  thickness: 1,
+                ),
                 InvoiceReviewItemWidget(
                   icon: Icons.document_scanner_outlined,
                   title: 'Descrição do serviço',
@@ -80,13 +96,22 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                   onTapChange: () {
                     Navigator.of(context).pushNamed(
                       AppRoutes.invoiceDescription,
-                      arguments: {'isEditing': true},
+                      arguments: {
+                        'isEditing': true,
+                      },
                     );
                   },
                 ),
               ],
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.all(Tokens.spacing.s20),
+        child: ButtonWidget(
+          onPressed: () {},
+          text: 'Emitir nota',
         ),
       ),
     );
@@ -117,7 +142,7 @@ class InvoiceReviewItemWidget extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              Icons.edit_document,
+              icon,
               size: Tokens.spacing.s24,
               color: Tokens.colors.neutralDark.s500,
             ),
