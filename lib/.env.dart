@@ -24,7 +24,7 @@ const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/com
 
 const BASE_API_COMMUNICATION_SERVICE_PRODUCTION = 'https://api.caveo.com.br/communication-service';
 
-const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://951cda308cc9.ngrok-free.app/painel-admin-api/api';
+const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://15e5558b8721.ngrok-free.app/painel-admin-api/api';
 
 const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
 
