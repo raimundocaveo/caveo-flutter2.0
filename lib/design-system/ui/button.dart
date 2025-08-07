@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 
-enum ButtonVariant { primary, success, secondary, error }
+enum ButtonVariant { primary, success, secondary, error, ghost }
 
 class ButtonStyle {
   final Color backgroundColor;
@@ -25,6 +25,7 @@ class ButtonWidget extends StatelessWidget {
   final bool isLoading;
   final Widget? icon;
   final double? iconSize;
+  final bool? isInverted;
 
   const ButtonWidget({
     super.key,
@@ -36,6 +37,7 @@ class ButtonWidget extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.iconSize = 20,
+    this.isInverted = false,
   });
 
   ButtonStyle _getButtonStyle() {
@@ -109,6 +111,23 @@ class ButtonWidget extends StatelessWidget {
                 textColor: Tokens.colors.error.s500,
                 borderSide: BorderSide(
                   color: Tokens.colors.error.s500,
+                ),
+              );
+
+      case ButtonVariant.ghost:
+        return isInverted == false
+            ? const ButtonStyle(
+                backgroundColor: Colors.transparent,
+                textColor: Color(0xFF354352),
+                borderSide: BorderSide(
+                  color: Colors.transparent,
+                ),
+              )
+            : const ButtonStyle(
+                backgroundColor: Colors.transparent,
+                textColor: Color(0xFFFFFFFF),
+                borderSide: BorderSide(
+                  color: Colors.transparent,
                 ),
               );
     }
