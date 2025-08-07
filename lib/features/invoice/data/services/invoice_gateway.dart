@@ -9,6 +9,17 @@ class IssueInvoiceGatewayInput {
   IssueInvoiceGatewayInput({
     required this.enterpriseId,
   });
+
+  @override
+  int get hashCode => enterpriseId.hashCode;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+
+    return other is IssueInvoiceGatewayInput &&
+        other.enterpriseId == enterpriseId;
+  }
 }
 
 class GetInvoiceListInput {

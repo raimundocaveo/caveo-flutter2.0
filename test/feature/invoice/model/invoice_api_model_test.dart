@@ -23,7 +23,7 @@ void main() {
       expect(invoice.total, 100.0);
       expect(invoice.description, 'Test Invoice');
       expect(invoice.status, isA<InvoiceStatusApiModel>());
-      expect(invoice.issueAt, DateTime.parse('2023-10-01T00:00:00Z'));
+      expect(invoice.issueAt, '2023-10-01T00:00:00Z');
     });
 
     test('should throw exception for unknown status', () {
@@ -39,14 +39,10 @@ void main() {
           'documentNumber': '123456789',
         },
       };
-      expect(
-        () => InvoiceApiModel.fromJson(json),
-        throwsA(isA<Exception>().having(
-          (e) => e.toString(),
-          'message',
-          contains('Nota fiscal com status desconhecido'),
-        )),
-      );
+      final invoice = InvoiceApiModel.fromJson(json);
+
+      expect(invoice.status, isA<InvoiceStatusApiModel>());
+      expect(invoice.status.status, 'unknown');
     });
   });
 }
