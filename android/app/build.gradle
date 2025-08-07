@@ -104,21 +104,7 @@ android {
         }
     }
 
-    flavorDimensions += "default"
-    productFlavors {
-        create("staging") {
-            dimension = "default"
-            applicationIdSuffix = ".staging"
-            versionNameSuffix = "-staging"
-            resValue "string", "app_name", "Caveo Staging"
-            
-        }
-        create("production") {
-            dimension = "default"
-            applicationIdSuffix = ".production"
-            
-        }
-    }
+    
 }
 
 flutter {

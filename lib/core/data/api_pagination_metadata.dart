@@ -11,9 +11,9 @@ class Metadata {
 
   factory Metadata.fromJson(Map<String, dynamic>? json) {
     return Metadata(
-      totalData: json?['total'] ?? 0,
-      totalPages: json?['last_page'] ?? 1,
-      currentPage: json?['current_page'] ?? 1,
+      totalData: json?['totalData'] ?? 0,
+      totalPages: json?['totalPages'] ?? 1,
+      currentPage: json?['currentPage'] ?? 1,
     );
   }
 }
