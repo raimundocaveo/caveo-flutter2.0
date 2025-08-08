@@ -1,4 +1,5 @@
 import 'package:result_dart/result_dart.dart';
+import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../shared/utils/datetime_util.dart';
 import '../../domain/entities/invoice.dart';
 
@@ -6,8 +7,8 @@ class Payer {
   final String documentNumber;
 
   Payer({required this.documentNumber}) {
-    if (documentNumber.length != 11) {
-      throw ArgumentError('CPF must be 11 characters');
+    if (documentNumber.length < 11) {
+      throw ArgumentError('CPF deve ter 11 caracteres');
     }
   }
 
@@ -22,7 +23,7 @@ class Enterprise {
   final String documentNumber;
 
   Enterprise({required this.documentNumber}) {
-    if (documentNumber.length != 14) {
+    if (documentNumber.length < 14) {
       throw ArgumentError('CNPJ must be 14 characters');
     }
   }
@@ -58,7 +59,7 @@ class CreateInvoiceGatewayInput {
       'uf': uf,
       'city': city,
       'expectedDate': expectedDate,
-      'total': total.toStringAsFixed(2),
+      'total': total,
       'description': description,
       'enterprise': enterprise.toJson(),
       'payer': payer.toJson(),
@@ -66,10 +67,13 @@ class CreateInvoiceGatewayInput {
   }
 
   factory CreateInvoiceGatewayInput.fromEntity(
-      String enterpriseDocumentNumber, InvoiceEntity invoice) {
+    UserProfile userProfile,
+    InvoiceEntity invoice,
+  ) {
     return CreateInvoiceGatewayInput(
-      enterprise: Enterprise(documentNumber: enterpriseDocumentNumber),
-      payer: Payer(documentNumber: invoice.payer.documentNumber.value),
+      enterprise:
+          Enterprise(documentNumber: invoice.payer.documentNumber.value),
+      payer: Payer(documentNumber: userProfile.cpf),
       uf: 'SP',
       city: "São Paulo",
       expectedDate: invoice.issueDate.issueDate.toIsoDateString(),
@@ -83,4 +87,13 @@ abstract class CreateInvoiceGateway {
   AsyncResult<Unit> createInvoice(
     CreateInvoiceGatewayInput invoice,
   );
+}
+
+class CreateInvoiceGatewayError implements Exception {
+  final String message;
+
+  CreateInvoiceGatewayError(this.message);
+
+  @override
+  String toString() => message;
 }

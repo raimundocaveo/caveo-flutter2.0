@@ -179,8 +179,11 @@ class InvoiceViewModel extends ChangeNotifier {
       return Failure(Exception('CNPJ não encontrado'));
     }
 
-    final response =
-        await _createInvoiceRepository.createInvoice(documentNumber, _invoice);
+    final response = await _createInvoiceRepository.createInvoice(
+      _userProfile,
+      _invoice,
+    );
+
     return response.fold(
       (success) {
         notifyListeners();
