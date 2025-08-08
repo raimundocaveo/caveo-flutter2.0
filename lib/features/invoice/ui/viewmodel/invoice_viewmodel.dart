@@ -3,9 +3,11 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/string_formatter.dart';
 import '../../../business_payers/domain/business_payer_entity.dart';
+import '../../data/repository/create_invoice_repository.dart';
 import '../../data/repository/get_invoice_list_repository.dart';
 import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
@@ -16,9 +18,12 @@ import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
 class InvoiceViewModel extends ChangeNotifier {
-  final GetMostRecentIssueInvoiceRepository _mostRecentIssueInvoiceUseCase;
+  final GetMostRecentIssueInvoiceRepository _mostRecentIssueInvoiceRepository;
+  final CreateInvoiceRepository _createInvoiceRepository;
   final GetInvoiceListRepository _getInvoiceListUseCase;
   late final getMostRecentCommand = Command0(_getMostRecentInvoices);
+  late final createInvoiceCommand = Command0(_createInvoice);
+  late final UserProfile _userProfile;
   InvoiceEntity _invoice;
 
   InvoiceEntity get invoice => _invoice;
@@ -70,11 +75,14 @@ class InvoiceViewModel extends ChangeNotifier {
     required GetMostRecentIssueInvoiceRepository mostRecentIssueInvoiceUseCase,
     required GetInvoiceListRepository getInvoiceListUseCase,
     required InvoiceEntity invoice,
+    required CreateInvoiceRepository createInvoiceRepository,
+    required UserProfile userProfile,
   })  : _getInvoiceListUseCase = getInvoiceListUseCase,
-        _mostRecentIssueInvoiceUseCase = mostRecentIssueInvoiceUseCase,
-        _invoice = invoice {
+        _mostRecentIssueInvoiceRepository = mostRecentIssueInvoiceUseCase,
+        _invoice = invoice,
+        _createInvoiceRepository = createInvoiceRepository,
+        _userProfile = userProfile {
     pagingController.addPageRequestListener((pageKey) async {
-      debugPrint('Requesting page: $pageKey');
       await _getInvoiceList(pageKey);
     });
   }
@@ -150,13 +158,33 @@ class InvoiceViewModel extends ChangeNotifier {
 
   AsyncResult<InvoiceListItem> _getMostRecentInvoices() async {
     await Future.delayed(const Duration(seconds: 3));
-    final response = await _mostRecentIssueInvoiceUseCase.execute('');
+    final response = await _mostRecentIssueInvoiceRepository.execute('');
 
     return response.fold(
       (invoice) {
         mostRecentInvoice = invoice;
         notifyListeners();
         return Success(invoice);
+      },
+      (error) {
+        notifyListeners();
+        return Failure(error);
+      },
+    );
+  }
+
+  AsyncResult<Unit> _createInvoice() async {
+    final documentNumber = _userProfile.enterprises.first.documentNumber;
+    if (documentNumber == null) {
+      return Failure(Exception('CNPJ não encontrado'));
+    }
+
+    final response =
+        await _createInvoiceRepository.createInvoice(documentNumber, _invoice);
+    return response.fold(
+      (success) {
+        notifyListeners();
+        return const Success(unit);
       },
       (error) {
         notifyListeners();

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:result_command/result_command.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/utils/app_routes.dart';
+import '../../../../support/utils/constants.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceReviewScreen extends StatefulWidget {
@@ -17,6 +19,59 @@ class InvoiceReviewScreen extends StatefulWidget {
 }
 
 class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
+  late InvoiceViewModel _invoiceViewModel;
+  @override
+  void initState() {
+    super.initState();
+    _invoiceViewModel = context.read<InvoiceViewModel>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _invoiceViewModel.addListener(_listenCreateInvoice);
+    });
+  }
+
+  void showErrorMessage(String message) {
+    showDefaultBottomSheet(
+      title: 'Erro ao carregar os dados',
+      iconPath: Constants.icRedClosePath,
+      message: message,
+      onTapCancelButton: () {
+        Navigator.pop(context);
+      },
+    );
+  }
+
+  void _listenCreateInvoice() {
+    if (!mounted) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      if (_invoiceViewModel.createInvoiceCommand.isFailure) {
+        final result =
+            _invoiceViewModel.createInvoiceCommand.value as FailureCommand;
+
+        showDefaultBottomSheet(
+          title: result.error.toString(),
+          iconPath: Constants.icRedClosePath,
+          message: 'Por favor, tente novamente mais tarde.',
+          onTapCancelButton: () => Navigator.pop(context),
+        );
+      }
+
+      if (_invoiceViewModel.createInvoiceCommand.isSuccess) {
+        showDefaultBottomSheet(
+          title: 'Nota emitida com sucesso',
+        );
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _invoiceViewModel.removeListener(_listenCreateInvoice);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceViewModel>();
@@ -107,12 +162,19 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.all(Tokens.spacing.s20),
-        child: ButtonWidget(
-          onPressed: () {},
-          text: 'Emitir nota',
-        ),
+      bottomNavigationBar: AnimatedBuilder(
+        animation: invoiceViewModel.createInvoiceCommand,
+        builder: (context, child) {
+          return Padding(
+            padding: EdgeInsets.all(Tokens.spacing.s20),
+            child: ButtonWidget(
+              text: 'Emitir nota',
+              isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
+              isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
+              onPressed: invoiceViewModel.createInvoiceCommand.execute,
+            ),
+          );
+        },
       ),
     );
   }
