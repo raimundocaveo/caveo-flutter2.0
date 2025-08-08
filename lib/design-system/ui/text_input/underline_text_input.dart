@@ -22,6 +22,7 @@ class UnderlineTextInput extends TextInputWidget {
     VoidCallback? onTap,
     List<TextInputFormatter>? inputFormatters,
     bool readonly = false,
+    TextInputType keyboardType = TextInputType.text,
   }) : super(
           key: key,
           label: label,
@@ -39,6 +40,7 @@ class UnderlineTextInput extends TextInputWidget {
           onTapIcon: onTapIcon,
           onTap: onTap,
           readonly: readonly,
+          keyboardType: keyboardType,
           inputFormatters: inputFormatters,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
