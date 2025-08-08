@@ -80,24 +80,44 @@ class InvoiceContainerContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            status.description(),
-            style: Tokens.typography.paragraph02Regular.copyWith(
-              color:
-                  Provider.of<InvoiceViewModel>(context).getTitleColor(status),
-            ),
+          Row(
+            children: [
+              Text(
+                status.description(),
+                style: Tokens.typography.paragraph02Regular.copyWith(
+                  color: Provider.of<InvoiceViewModel>(context)
+                      .getTitleColor(status),
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+              SizedBox(width: Tokens.spacing.s4),
+              Visibility(
+                visible: issueAt != null,
+                child: Text(
+                  '•',
+                  style: Tokens.typography.paragraph02Regular.copyWith(
+                    color: Tokens.colors.neutralDark.s600,
+                  ),
+                ),
+              ),
+              SizedBox(width: Tokens.spacing.s4),
+              Expanded(
+                child: Text(
+                  issueAt ?? '',
+                  style: Tokens.typography.paragraph03Regular.copyWith(
+                    color: Tokens.colors.neutralDark.s600,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
           ),
           Text(
             enterpriseName,
             style: Tokens.typography.paragraph01Medium.copyWith(
-              color: Tokens.colors.neutralDark.s500,
+              color: Tokens.colors.neutralDark.s600,
             ),
-          ),
-          Text(
-            issueAt ?? 'Processando',
-            style: Tokens.typography.paragraph02Medium.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -122,7 +142,7 @@ class InvoiceContainerIcon extends StatelessWidget {
       ),
       padding: EdgeInsets.all(Tokens.spacing.s8),
       child: Icon(
-        Icons.monetization_on_outlined,
+        Icons.attach_money_rounded,
         color: Provider.of<InvoiceViewModel>(context).getIconColor(status),
       ),
     );
