@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+import 'package:result_command/result_command.dart';
+import 'package:result_dart/result_dart.dart';
+
+import '../../data/repository/get_invoice_repository.dart';
+
+class InvoiceDetailViewModel extends ChangeNotifier {
+  final GetInvoiceRepository _getInvoiceRepository;
+  late final getInvoiceCommand = Command1(_getInvoice);
+
+  InvoiceDetailViewModel({
+    required GetInvoiceRepository getInvoiceRepository,
+  }) : _getInvoiceRepository = getInvoiceRepository;
+
+  AsyncResult<Unit> _getInvoice(String invoiceId) async {
+    final result = await _getInvoiceRepository.getInvoiceById(invoiceId);
+    if (result.isError()) {
+      return Failure(
+        result.exceptionOrNull() ?? Exception('Erro ao buscar nota fiscal'),
+      );
+    }
+    final invoice = result.getOrNull();
+    if (invoice == null) {
+      return Failure(Exception('Nota fiscal não encontrada'));
+    }
+
+    return const Success(unit);
+  }
+}

@@ -9,13 +9,18 @@ import '../data/repository/create_invoice_repository.dart';
 import '../data/repository/create_invoice_repository_impl.dart';
 import '../data/repository/get_invoice_list_repository.dart';
 import '../data/repository/get_invoice_list_repository_impl.dart';
+import '../data/repository/get_invoice_repository.dart';
+import '../data/repository/get_invoice_repository_impl.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository_impl.dart';
 import '../data/services/create_invoice_gateway.dart';
 import '../data/services/create_invoice_gateway_impl.dart';
+import '../data/services/get_invoice_gateway.dart';
+import '../data/services/get_invoice_gateway_impl.dart';
 import '../data/services/invoice_gateway.dart';
 import '../data/services/invoice_gateway_impl.dart';
 import '../domain/entities/invoice.dart';
+import '../ui/viewmodel/invoice_detail_viewmodel.dart';
 import '../ui/viewmodel/invoice_viewmodel.dart';
 
 class InvoiceProviders {
@@ -70,6 +75,21 @@ class InvoiceProviders {
           getBusinessPayerRepository:
               context.read<GetBusinessPayerRepository>(),
           userProfile: context.read<UserProfile>(),
+        ),
+      ),
+      Provider<GetInvoiceGateway>(
+        create: (context) => GetInvoiceGatewayImpl(
+          httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+        ),
+      ),
+      Provider<GetInvoiceRepository>(
+        create: (context) => GetInvoiceRepositoryImpl(
+          gateway: context.read<GetInvoiceGateway>(),
+        ),
+      ),
+      Provider<InvoiceDetailViewModel>(
+        create: (context) => InvoiceDetailViewModel(
+          getInvoiceRepository: context.read<GetInvoiceRepository>(),
         ),
       ),
     ];

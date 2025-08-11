@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
-import '../../../../../design-system/ui/button.dart';
-import '../../../../../support/utils/constants.dart';
-import '../../../../../support/utils/svg_viewer.dart';
+import '../../../../../support/utils/app_routes.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
+import '../../viewmodel/invoice_detail_viewmodel.dart';
 import 'about_invoice_widget.dart';
 import 'about_payer_service.dart';
 import 'about_user_service.dart';
-import 'invoice_description_container_widget.dart';
-import 'invoice_description_item_container_widget.dart';
 import 'invoice_detail_widget.dart';
 import 'invoice_status_label_widget.dart';
 
@@ -22,6 +20,38 @@ class InvoiceDetailScreen extends StatefulWidget {
 }
 
 class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
+  late InvoiceDetailViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = Provider.of<InvoiceDetailViewModel>(context, listen: false);
+
+    viewModel.getInvoiceCommand.addListener(_listener);
+  }
+
+  void navigateToErrorScreen() {
+    Navigator.of(context).pushNamed(
+      AppRoutes.error,
+      arguments: {
+        'title': 'Erro ao buscar nota fiscal',
+        'message': 'Não foi possível carregar os detalhes da nota fiscal.',
+      },
+    );
+  }
+
+  void _listener() {
+    if (viewModel.getInvoiceCommand.isFailure) {
+      return navigateToErrorScreen();
+    }
+  }
+
+  @override
+  void dispose() {
+    viewModel.getInvoiceCommand.removeListener(_listener);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
