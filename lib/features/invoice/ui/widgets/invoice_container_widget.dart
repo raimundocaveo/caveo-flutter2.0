@@ -1,6 +1,9 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../support/utils/app_routes.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 
@@ -9,6 +12,8 @@ class InvoiceContainerWidget extends StatelessWidget {
   final String enterpriseName;
   final String amount;
   final InvoiceStatusValueObject status;
+  final String id;
+  final VoidCallback onTap;
 
   const InvoiceContainerWidget({
     super.key,
@@ -16,6 +21,8 @@ class InvoiceContainerWidget extends StatelessWidget {
     required this.enterpriseName,
     required this.amount,
     required this.status,
+    required this.id,
+    required this.onTap,
   });
 
   @override
@@ -25,7 +32,7 @@ class InvoiceContainerWidget extends StatelessWidget {
       borderRadius: BorderRadius.circular(Tokens.spacing.s12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {},
+        onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
             color: Colors.transparent,

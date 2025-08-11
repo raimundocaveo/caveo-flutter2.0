@@ -3,6 +3,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/utils/app_routes.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
@@ -33,6 +34,16 @@ class InvoiceListWidget extends StatelessWidget {
               enterpriseName: item.enterpriseName,
               amount: item.total.toMoney(),
               status: item.status,
+              id: item.id,
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  AppRoutes.invoiceDetail,
+                  arguments: {
+                    'id': item.id,
+                  },
+                );
+              },
             ),
             firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
             noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
@@ -48,12 +59,14 @@ class InvoiceListWidget extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
-      itemBuilder: (_, __) => Skeletonizer(
+      itemBuilder: (_, index) => Skeletonizer(
         child: InvoiceContainerWidget(
+          id: index.toString(),
           issueAt: 'Carregando...',
           enterpriseName: 'Carregando...',
           amount: 0.0.toMoney(),
           status: InvoiceStatusValueObject.emitting(),
+          onTap: () {},
         ),
       ),
     );

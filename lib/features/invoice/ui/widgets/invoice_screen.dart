@@ -122,11 +122,20 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   animateTransitions: true,
                   transitionDuration: const Duration(milliseconds: 600),
                   itemBuilder: (_, item, __) => InvoiceContainerWidget(
-                    amount: item.total.toMoney(),
-                    issueAt: item.issueAt,
-                    enterpriseName: item.enterpriseName,
-                    status: item.status,
-                  ),
+                      amount: item.total.toMoney(),
+                      issueAt: item.issueAt,
+                      enterpriseName: item.enterpriseName,
+                      status: item.status,
+                      id: item.id,
+                      onTap: () {
+                        Navigator.pushNamed(
+                          context,
+                          AppRoutes.invoiceDetail,
+                          arguments: {
+                            'id': item.id,
+                          },
+                        );
+                      }),
                   newPageProgressIndicatorBuilder: (_) =>
                       _buildLoadingIndicator(),
                   noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
@@ -143,13 +152,15 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     );
   }
 
-  Widget _buildSkeletonItem() {
+  Widget _buildSkeletonItem(int index) {
     return Skeletonizer(
       child: InvoiceContainerWidget(
         issueAt: 'Carregando...',
         enterpriseName: 'Carregando...',
         amount: 0.0.toMoney(),
         status: InvoiceStatusValueObject.emitting(),
+        id: index.toString(),
+        onTap: () {},
       ),
     );
   }
@@ -158,9 +169,9 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     return Column(
       children: List.generate(
         20,
-        (_) => Padding(
+        (index) => Padding(
           padding: EdgeInsets.only(bottom: Tokens.spacing.s12),
-          child: _buildSkeletonItem(),
+          child: _buildSkeletonItem(index),
         ),
       ),
     );
@@ -184,7 +195,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildSkeletonItem(),
+                _buildSkeletonItem(1),
                 SizedBox(height: Tokens.spacing.s32),
               ],
             );
@@ -206,6 +217,16 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   enterpriseName: invoice.enterpriseName,
                   amount: invoice.total.toMoney(),
                   status: invoice.status,
+                  id: invoice.id,
+                  onTap: () {
+                    Navigator.pushNamed(
+                      context,
+                      AppRoutes.invoiceDetail,
+                      arguments: {
+                        'id': invoice.id,
+                      },
+                    );
+                  },
                 )
               else
                 Text(
