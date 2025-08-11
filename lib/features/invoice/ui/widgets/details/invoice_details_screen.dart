@@ -6,6 +6,7 @@ import '../../../../../support/utils/svg_viewer.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
 import 'about_invoice_widget.dart';
 import 'about_payer_service.dart';
+import 'about_user_service.dart';
 import 'invoice_description_container_widget.dart';
 import 'invoice_description_item_container_widget.dart';
 import 'invoice_detail_widget.dart';
@@ -76,7 +77,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                 ),
                 child: Column(
                   children: [
-                    AboutInvoiceWidget(),
+                    const AboutInvoiceWidget(),
                     SizedBox(
                       height: Tokens.spacing.s20,
                     ),
@@ -86,7 +87,17 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                     SizedBox(
                       height: Tokens.spacing.s20,
                     ),
-                    const AboutPayerService()
+                    const AboutPayerService(),
+                    SizedBox(
+                      height: Tokens.spacing.s20,
+                    ),
+                    Divider(
+                      color: Tokens.colors.darkBackground.s50,
+                    ),
+                    SizedBox(
+                      height: Tokens.spacing.s20,
+                    ),
+                    const AboutUserServiceWidget()
                   ],
                 ),
               ),
