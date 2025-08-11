@@ -5,10 +5,13 @@ import '../../../../design-system/ui/gradient_background/gradient_background.dar
 class HeaderBackgroundWidget extends StatelessWidget {
   final List<Widget> children;
   final AlignmentGeometry alignment;
+  final CrossAxisAlignment crossAxisAlignment;
+
   const HeaderBackgroundWidget({
     super.key,
     required this.children,
     this.alignment = Alignment.topLeft,
+    this.crossAxisAlignment = CrossAxisAlignment.center,
   });
 
   @override
@@ -25,7 +28,10 @@ class HeaderBackgroundWidget extends StatelessWidget {
         child: Stack(
           alignment: alignment,
           children: [
-            Column(children: children),
+            Column(
+              crossAxisAlignment: crossAxisAlignment,
+              children: children,
+            ),
           ],
         ),
       ),
