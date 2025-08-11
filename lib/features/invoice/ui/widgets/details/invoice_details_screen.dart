@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 import '../../../../../design-system/tokens.dart';
+import '../../../../../design-system/ui/button.dart';
+import '../../../../../support/utils/constants.dart';
+import '../../../../../support/utils/svg_viewer.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
+import 'about_invoice_widget.dart';
+import 'about_payer_service.dart';
+import 'invoice_description_container_widget.dart';
+import 'invoice_description_item_container_widget.dart';
 import 'invoice_detail_widget.dart';
 import 'invoice_status_label_widget.dart';
 
@@ -68,12 +75,18 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                   vertical: Tokens.spacing.s20,
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Sobre a nota fiscal',
-                      style: Tokens.typography.heading02Medium,
-                    )
+                    AboutInvoiceWidget(),
+                    SizedBox(
+                      height: Tokens.spacing.s20,
+                    ),
+                    Divider(
+                      color: Tokens.colors.darkBackground.s50,
+                    ),
+                    SizedBox(
+                      height: Tokens.spacing.s20,
+                    ),
+                    const AboutPayerService()
                   ],
                 ),
               ),
@@ -81,6 +94,26 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _TextOverflow extends StatelessWidget {
+  final String text;
+  const _TextOverflow({
+    super.key,
+    required this.text,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: Tokens.typography.paragraph01Regular.copyWith(
+        color: Tokens.colors.darkBackground.s500,
+      ),
+      textAlign: TextAlign.end,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }
@@ -103,6 +136,52 @@ class _Icon extends StatelessWidget {
         size: 48,
         color: Tokens.colors.darkBackground.s500,
       ),
+    );
+  }
+}
+
+class ExpandableInfo extends StatefulWidget {
+  final String buttonLabel;
+  final Widget expandedContent;
+
+  const ExpandableInfo({
+    super.key,
+    required this.buttonLabel,
+    required this.expandedContent,
+  });
+
+  @override
+  State<ExpandableInfo> createState() => _ExpandableInfoState();
+}
+
+class _ExpandableInfoState extends State<ExpandableInfo> {
+  bool expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextButton(
+          onPressed: () => setState(() => expanded = !expanded),
+          child: Text(
+            widget.buttonLabel,
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.brand.s500,
+            ),
+          ),
+        ),
+        AnimatedCrossFade(
+          firstChild: const SizedBox.shrink(),
+          secondChild: Padding(
+            padding: EdgeInsets.only(top: Tokens.spacing.s8),
+            child: widget.expandedContent,
+          ),
+          crossFadeState:
+              expanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+          duration: const Duration(milliseconds: 200),
+        ),
+      ],
     );
   }
 }
