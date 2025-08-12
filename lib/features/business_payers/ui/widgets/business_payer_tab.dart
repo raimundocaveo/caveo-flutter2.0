@@ -62,7 +62,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                       BusinessPayerEntity.create(
                         id: item.id,
                         name: item.name,
-                        documentNumber: item.documentNumber,
+                        documentNumber: item.documentNumber.formattedValue,
                       ),
                     );
 
@@ -80,7 +80,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
                     Navigator.of(context).pop();
                   },
-                  documentNumber: item.documentNumber,
+                  documentNumber: item.documentNumber.formattedValue,
                   enterpriseName: item.name,
                 ),
                 newPageProgressIndicatorBuilder: (_) =>

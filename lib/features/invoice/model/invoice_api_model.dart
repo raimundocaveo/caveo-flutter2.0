@@ -15,11 +15,13 @@ class EnterpriseAccountApiModel {
   final num id;
   final String name;
   final String documentNumber;
+  final String email;
 
   EnterpriseAccountApiModel({
     required this.id,
     required this.name,
     required this.documentNumber,
+    required this.email,
   });
 
   factory EnterpriseAccountApiModel.fromJson(Map<String, dynamic> json) {
@@ -27,6 +29,7 @@ class EnterpriseAccountApiModel {
       id: json['id'] as num,
       name: json['name'] as String,
       documentNumber: json['documentNumber'] as String,
+      email: json['email'] as String? ?? 'N/A',
     );
   }
 }

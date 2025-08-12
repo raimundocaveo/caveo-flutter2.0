@@ -124,7 +124,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   itemBuilder: (_, item, __) => InvoiceContainerWidget(
                       amount: item.total.toMoney(),
                       issueAt: item.issueAt,
-                      enterpriseName: item.enterpriseName,
+                      enterpriseName: item.businessPayer.name,
                       status: item.status,
                       id: item.id,
                       onTap: () {
@@ -214,7 +214,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               if (invoice != null)
                 InvoiceContainerWidget(
                   issueAt: invoice.issueAt,
-                  enterpriseName: invoice.enterpriseName,
+                  enterpriseName: invoice.businessPayer.name,
                   amount: invoice.total.toMoney(),
                   status: invoice.status,
                   id: invoice.id,

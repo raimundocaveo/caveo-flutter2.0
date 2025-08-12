@@ -31,7 +31,7 @@ class InvoiceDetailWidget extends StatelessWidget {
             ),
             SizedBox(width: Tokens.spacing.s8),
             InvoiceDetailBusinessPayer(
-              businessName: viewModel.invoice?.enterpriseName ?? '-',
+              businessName: viewModel.invoice?.businessPayer.name ?? '-',
             ),
           ],
         ));

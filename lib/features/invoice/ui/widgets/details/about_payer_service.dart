@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
+import '../../viewmodel/invoice_detail_viewmodel.dart';
 import 'about_invoice_text_widget.dart';
 import 'invoice_description_container_widget.dart';
 import 'invoice_description_item_container_widget.dart';
@@ -15,31 +17,34 @@ class AboutPayerService extends StatefulWidget {
 class _AboutPayerServiceState extends State<AboutPayerService> {
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
     return InvoiceDescriptionContainerWidget(
       title: 'Tomador do serviço',
       children: [
-        const InvoiceDescriptionItemContainerWidget(
+        InvoiceDescriptionItemContainerWidget(
           subtitle: 'Nome',
           child: AboutInvoiceTextWidget(
-            text: 'Hospital Sírio Libanês',
+            text: viewModel.invoice?.businessPayer.name ?? 'N/A',
           ),
         ),
         SizedBox(
           height: Tokens.spacing.s20,
         ),
-        const InvoiceDescriptionItemContainerWidget(
-          subtitle: 'Nome',
+        InvoiceDescriptionItemContainerWidget(
+          subtitle: 'CNPJ',
           child: AboutInvoiceTextWidget(
-            text: '000.000.000/0001-01',
+            text: viewModel
+                    .invoice?.businessPayer.documentNumber.formattedValue ??
+                'N/A',
           ),
         ),
         SizedBox(
           height: Tokens.spacing.s20,
         ),
-        const InvoiceDescriptionItemContainerWidget(
+        InvoiceDescriptionItemContainerWidget(
           subtitle: 'Email',
           child: AboutInvoiceTextWidget(
-            text: 'cliente-email@endereco.com',
+            text: viewModel.invoice?.businessPayer.email ?? 'N/A',
           ),
         ),
       ],

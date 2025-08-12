@@ -31,7 +31,7 @@ class InvoiceListWidget extends StatelessWidget {
             transitionDuration: const Duration(milliseconds: 600),
             itemBuilder: (_, item, __) => InvoiceContainerWidget(
               issueAt: item.issueAt,
-              enterpriseName: item.enterpriseName,
+              enterpriseName: item.businessPayer.name,
               amount: item.total.toMoney(),
               status: item.status,
               id: item.id,

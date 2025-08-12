@@ -10,6 +10,9 @@ extension InvoiceApiModelMapper on InvoiceApiModel {
       status: status.status,
       issueAt: issueAt,
       description: description,
+      enterpriseDocumentNumber: enterprise.documentNumber,
+      enterpriseId: enterprise.id.toString(),
+      enterpriseEmail: enterprise.email,
     );
   }
 }
