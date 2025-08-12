@@ -9,6 +9,7 @@ extension InvoiceApiModelMapper on InvoiceApiModel {
       total: total,
       status: status.status,
       issueAt: issueAt,
+      description: description,
     );
   }
 }

@@ -6,6 +6,7 @@ class InvoiceListItem {
   final double total;
   final InvoiceStatusValueObject status;
   final String? issueAt;
+  final String description;
 
   InvoiceListItem._({
     required this.id,
@@ -13,6 +14,7 @@ class InvoiceListItem {
     required this.total,
     required this.status,
     required this.issueAt,
+    required this.description,
   });
 
   factory InvoiceListItem.create({
@@ -21,6 +23,7 @@ class InvoiceListItem {
     required double total,
     required String status,
     String? issueAt,
+    required String description,
   }) {
     return InvoiceListItem._(
       id: id,
@@ -28,6 +31,7 @@ class InvoiceListItem {
       total: total,
       status: InvoiceStatusValueObject.create(status),
       issueAt: issueAt,
+      description: description,
     );
   }
 }

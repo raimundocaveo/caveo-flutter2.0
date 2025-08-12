@@ -1,6 +1,7 @@
 import 'package:result_dart/result_dart.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
 
+import '../../model/invoice_api_list_model.dart';
 import '../../model/invoice_api_model.dart';
 import 'get_invoice_gateway.dart';
 
@@ -23,11 +24,18 @@ class GetInvoiceGatewayImpl implements GetInvoiceGateway {
   AsyncResult<InvoiceApiModel> getInvoice(String id) async {
     final response = await _httpClient.get(
       '/invoice',
-      queryParameters: {'id': id},
+      queryParameters: {
+        'id': id,
+        'relations': ['enterprise', 'payer'],
+      },
     );
 
     return response.fold(
-      (data) => Success(InvoiceApiModel.fromJson(data.data)),
+      (data) {
+        final result = InvoiceApiListModel.fromJson(data.data).invoices.first;
+
+        return Success(result);
+      },
       (_) => Failure(Exception('Falha ao emitir fatura')),
     );
   }

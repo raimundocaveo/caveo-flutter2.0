@@ -45,15 +45,15 @@ class InvoiceStatusValueObject {
 
   Map<String, String> _statusMap() {
     return {
-      InvoiceStatusValueObject.toEmit().status: 'Processamento',
+      InvoiceStatusValueObject.toEmit().status: 'Agendada',
       InvoiceStatusValueObject.emitting().status: 'Emitindo',
-      InvoiceStatusValueObject.emitted().status: 'Emitido',
-      InvoiceStatusValueObject.toCancel().status: 'Cancelamento',
-      InvoiceStatusValueObject.cancelling().status: 'Cancelando',
+      InvoiceStatusValueObject.emitted().status: 'Emitida',
+      InvoiceStatusValueObject.toCancel().status: 'Cancelamento solicitado',
+      InvoiceStatusValueObject.cancelling().status: 'Cancelamento solicitado',
       InvoiceStatusValueObject.canceled().status: 'Cancelado',
-      InvoiceStatusValueObject.failed().status: 'Falhou',
-      InvoiceStatusValueObject.cancelFailed().status: 'Falha ao Cancelar',
-      InvoiceStatusValueObject.emitFailed().status: 'Falha ao Emitir',
+      InvoiceStatusValueObject.failed().status: 'Processando',
+      InvoiceStatusValueObject.cancelFailed().status: 'Cancelamento solicitado',
+      InvoiceStatusValueObject.emitFailed().status: 'Processando',
     };
   }
 

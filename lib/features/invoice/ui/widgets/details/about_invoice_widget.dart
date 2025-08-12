@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
+import '../../viewmodel/invoice_detail_viewmodel.dart';
 import 'invoice_description_container_widget.dart';
 import 'invoice_description_item_container_widget.dart';
 
@@ -11,13 +13,14 @@ class AboutInvoiceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
     return InvoiceDescriptionContainerWidget(
       title: 'Sobre a nota fiscal',
       children: [
         InvoiceDescriptionItemContainerWidget(
           subtitle: 'Data de emissão',
           child: Text(
-            '20/05/2024',
+            viewModel.invoice?.issueAt ?? 'Data não disponível',
             style: Tokens.typography.paragraph01Regular.copyWith(
               color: Tokens.colors.darkBackground.s500,
             ),
@@ -26,9 +29,10 @@ class AboutInvoiceWidget extends StatelessWidget {
         SizedBox(
           height: Tokens.spacing.s20,
         ),
-        const InvoiceDescriptionItemContainerWidget(
+        InvoiceDescriptionItemContainerWidget(
           subtitle: 'Descrição da nota',
-          expandedContent: Text('fjdslkafj'),
+          expandedContent: Text(
+              viewModel.invoice?.description ?? 'Descrição não disponível'),
         ),
       ],
     );

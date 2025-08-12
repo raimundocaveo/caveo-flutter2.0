@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
+import '../../viewmodel/invoice_detail_viewmodel.dart';
 import 'invoice_detail_business_payer.dart';
 import 'invoice_detail_issue_data.dart';
 
@@ -11,38 +13,27 @@ class InvoiceDetailWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const InvoiceDetailIssueDate(
-            issueDate: '01/01/2023',
-          ),
-          SizedBox(
-            width: Tokens.spacing.s8,
-          ),
-          SizedBox(
-            width: Tokens.spacing.s8,
-            child: Text(
+        padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            InvoiceDetailIssueDate(
+              issueDate: viewModel.invoice?.issueAt ?? 'Não faturada',
+            ),
+            SizedBox(width: Tokens.spacing.s8),
+            Text(
               '•',
               style: Tokens.typography.paragraph01Regular.copyWith(
                 color: Tokens.colors.lightBackground.s50,
               ),
             ),
-          ),
-          SizedBox(
-            width: Tokens.spacing.s8,
-          ),
-          const Expanded(
-            child: InvoiceDetailBusinessPayer(
-              businessName:
-                  'Hospital Sírio Libanês fjdasklfjdskfjdslkakldsjflkadsfl dksjfkj',
+            SizedBox(width: Tokens.spacing.s8),
+            InvoiceDetailBusinessPayer(
+              businessName: viewModel.invoice?.enterpriseName ?? '-',
             ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ));
   }
 }

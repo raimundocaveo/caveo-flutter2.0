@@ -64,7 +64,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
 
   void _listener() {
     if (viewModel.getInvoiceCommand.isFailure) {
-      // return navigateToErrorScreen();
+      return navigateToErrorScreen();
     }
   }
 

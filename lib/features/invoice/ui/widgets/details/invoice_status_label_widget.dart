@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
+import '../../viewmodel/invoice_detail_viewmodel.dart';
 
 class InvoiceStatusLabelWidget extends StatelessWidget {
   const InvoiceStatusLabelWidget({
@@ -9,6 +11,7 @@ class InvoiceStatusLabelWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: Tokens.spacing.s16,
@@ -19,7 +22,7 @@ class InvoiceStatusLabelWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(Tokens.spacing.s80),
       ),
       child: Text(
-        'Agendada',
+        viewModel.invoice?.status.description() ?? 'Status desconhecido',
         style: Tokens.typography.paragraph01Medium.copyWith(
           color: Tokens.colors.darkBackground.s500,
         ),
