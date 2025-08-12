@@ -34,7 +34,7 @@ class CreateInvoiceGatewayInput {
   final String uf;
   final String city;
   final String expectedDate;
-  final double total;
+  final int total;
   final String? description;
 
   CreateInvoiceGatewayInput({
@@ -86,7 +86,7 @@ class CreateInvoiceGatewayInput {
       uf: uf,
       city: city,
       expectedDate: invoice.expectedDate.value.toIsoDateString(),
-      total: invoice.amount.value,
+      total: invoice.amountInInteger,
       description: invoice.description.description,
     );
   }

@@ -1,14 +1,12 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/app_routes.dart';
+import '../../../../support/extensions/string_formatter.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceContainerWidget extends StatelessWidget {
-  final String? issueAt;
+  final String? expectedDate;
   final String enterpriseName;
   final String amount;
   final InvoiceStatusValueObject status;
@@ -17,7 +15,7 @@ class InvoiceContainerWidget extends StatelessWidget {
 
   const InvoiceContainerWidget({
     super.key,
-    required this.issueAt,
+    required this.expectedDate,
     required this.enterpriseName,
     required this.amount,
     required this.status,
@@ -46,7 +44,7 @@ class InvoiceContainerWidget extends StatelessWidget {
                 InvoiceContainerIcon(status: status),
                 SizedBox(width: Tokens.spacing.s12),
                 InvoiceContainerContent(
-                  issueAt: issueAt ?? 'Não faturada',
+                  expectedDate: expectedDate ?? 'Não faturada',
                   enterpriseName: enterpriseName,
                   status: status,
                 ),
@@ -71,12 +69,12 @@ class InvoiceContainerWidget extends StatelessWidget {
 }
 
 class InvoiceContainerContent extends StatelessWidget {
-  final String? issueAt;
+  final String? expectedDate;
   final InvoiceStatusValueObject status;
   final String enterpriseName;
   const InvoiceContainerContent({
     super.key,
-    required this.issueAt,
+    required this.expectedDate,
     required this.enterpriseName,
     required this.status,
   });
@@ -99,7 +97,7 @@ class InvoiceContainerContent extends StatelessWidget {
               ),
               SizedBox(width: Tokens.spacing.s4),
               Visibility(
-                visible: issueAt != null,
+                visible: expectedDate != null,
                 child: Text(
                   '•',
                   style: Tokens.typography.paragraph02Regular.copyWith(
@@ -110,7 +108,7 @@ class InvoiceContainerContent extends StatelessWidget {
               SizedBox(width: Tokens.spacing.s4),
               Expanded(
                 child: Text(
-                  issueAt ?? '',
+                  expectedDate?.tryFormatDateString() ?? '-',
                   style: Tokens.typography.paragraph03Regular.copyWith(
                     color: Tokens.colors.neutralDark.s600,
                   ),

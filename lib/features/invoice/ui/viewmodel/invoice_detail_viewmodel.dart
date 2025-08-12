@@ -54,7 +54,7 @@ class InvoiceDetailViewModel extends ChangeNotifier {
 
   Map<String, Color> _statusBgColor() {
     return {
-      InvoiceStatusValueObject.toEmit().status: Tokens.colors.brand.s700,
+      InvoiceStatusValueObject.toEmit().status: Colors.white,
       InvoiceStatusValueObject.emitting().status: Tokens.colors.brand.s700,
       InvoiceStatusValueObject.canceled().status: Tokens.colors.error.s500,
       InvoiceStatusValueObject.canceled().status: Tokens.colors.error.s500,

@@ -30,7 +30,7 @@ class InvoiceListWidget extends StatelessWidget {
             animateTransitions: true,
             transitionDuration: const Duration(milliseconds: 600),
             itemBuilder: (_, item, __) => InvoiceContainerWidget(
-              issueAt: item.expectedDate,
+              expectedDate: item.expectedDate,
               enterpriseName: item.businessPayer.name,
               amount: item.total.toMoney(),
               status: item.status,
@@ -62,7 +62,7 @@ class InvoiceListWidget extends StatelessWidget {
       itemBuilder: (_, index) => Skeletonizer(
         child: InvoiceContainerWidget(
           id: index.toString(),
-          issueAt: 'Carregando...',
+          expectedDate: 'Carregando...',
           enterpriseName: 'Carregando...',
           amount: 0.0.toMoney(),
           status: InvoiceStatusValueObject.emitting(),

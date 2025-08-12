@@ -125,7 +125,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   transitionDuration: const Duration(milliseconds: 600),
                   itemBuilder: (_, item, __) => InvoiceContainerWidget(
                       amount: item.total.toMoney(),
-                      issueAt: item.expectedDate,
+                      expectedDate: item.expectedDate,
                       enterpriseName: item.businessPayer.name,
                       status: item.status,
                       id: item.id,
@@ -157,7 +157,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   Widget _buildSkeletonItem(int index) {
     return Skeletonizer(
       child: InvoiceContainerWidget(
-        issueAt: 'Carregando...',
+        expectedDate: 'Carregando...',
         enterpriseName: 'Carregando...',
         amount: 0.0.toMoney(),
         status: InvoiceStatusValueObject.emitting(),
@@ -215,7 +215,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               SizedBox(height: Tokens.spacing.s12),
               if (invoice != null)
                 InvoiceContainerWidget(
-                  issueAt: invoice.expectedDate,
+                  expectedDate: invoice.expectedDate,
                   enterpriseName: invoice.businessPayer.name,
                   amount: invoice.total.toMoney(),
                   status: invoice.status,
