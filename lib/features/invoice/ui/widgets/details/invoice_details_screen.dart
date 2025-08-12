@@ -10,6 +10,7 @@ import 'about_invoice_widget.dart';
 import 'about_payer_service.dart';
 import 'about_user_service.dart';
 import 'invoice_detail_widget.dart';
+import 'invoice_download_section_widget.dart';
 import 'invoice_status_label_widget.dart';
 
 class InvoiceDetailScreen extends StatefulWidget {
@@ -78,70 +79,76 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        foregroundColor: Colors.white,
-        backgroundColor: Tokens.colors.darkBackground.s500,
-        title: Text(
-          'Detalhes da nota',
-          style:
-              Tokens.typography.heading02Medium.copyWith(color: Colors.white),
-        ),
-      ),
-      backgroundColor: Tokens.colors.darkBackground.s500,
+      backgroundColor: Tokens.colors.neutralLight.s50,
       extendBody: true,
-      body: RefreshIndicator(
-        onRefresh: () async {
-          _getDetail(invoiceId);
-        },
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AnimatedBuilder(
-                  animation: viewModel.getInvoiceCommand,
-                  builder: (context, snapshot) {
-                    return Skeletonizer(
-                      enabled: viewModel.getInvoiceCommand.isRunning,
-                      child: HeaderBackgroundWidget(
-                        alignment: Alignment.topCenter,
-                        children: [
-                          SizedBox(
-                            height: Tokens.spacing.s20,
-                          ),
-                          const _Icon(),
-                          SizedBox(
-                            height: Tokens.spacing.s16,
-                          ),
-                          const InvoiceStatusLabelWidget(),
-                          SizedBox(
-                            height: Tokens.spacing.s16,
-                          ),
-                          Text(
-                            viewModel.invoice?.total.toMoney() ?? '-',
-                            style: Tokens.typography.display01SemiBold.copyWith(
-                              color: Tokens.colors.lightBackground.s50,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                          SizedBox(
-                            height: Tokens.spacing.s8,
-                          ),
-                          const InvoiceDetailWidget()
-                        ],
-                      ),
-                    );
-                  }),
-              Container(
-                decoration: BoxDecoration(
-                  color: Tokens.colors.neutralLight.s50,
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Tokens.spacing.s20,
-                    vertical: Tokens.spacing.s20,
+      extendBodyBehindAppBar: true,
+      body: Container(
+        decoration: BoxDecoration(
+          color: Tokens.colors.darkBackground.s500,
+        ),
+        child: RefreshIndicator(
+          onRefresh: () async {
+            _getDetail(invoiceId);
+          },
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AppBar(
+                  foregroundColor: Colors.white,
+                  backgroundColor: Tokens.colors.darkBackground.s500,
+                  title: Text(
+                    'Detalhes da nota',
+                    style: Tokens.typography.heading02Medium
+                        .copyWith(color: Colors.white),
                   ),
-                  child: AnimatedBuilder(
+                ),
+                AnimatedBuilder(
+                    animation: viewModel.getInvoiceCommand,
+                    builder: (context, snapshot) {
+                      return Skeletonizer(
+                        enabled: viewModel.getInvoiceCommand.isRunning,
+                        child: HeaderBackgroundWidget(
+                          alignment: Alignment.topCenter,
+                          children: [
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            const _Icon(),
+                            SizedBox(
+                              height: Tokens.spacing.s16,
+                            ),
+                            const InvoiceStatusLabelWidget(),
+                            SizedBox(
+                              height: Tokens.spacing.s16,
+                            ),
+                            Text(
+                              viewModel.invoice?.total.toMoney() ?? '-',
+                              style:
+                                  Tokens.typography.display01SemiBold.copyWith(
+                                color: Tokens.colors.lightBackground.s50,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            SizedBox(
+                              height: Tokens.spacing.s8,
+                            ),
+                            const InvoiceDetailWidget()
+                          ],
+                        ),
+                      );
+                    }),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Tokens.colors.neutralLight.s50,
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Tokens.spacing.s20,
+                      vertical: Tokens.spacing.s20,
+                    ),
+                    child: AnimatedBuilder(
                       animation: viewModel.getInvoiceCommand,
                       builder: (context, snapshot) {
                         return Skeletonizer(
@@ -168,14 +175,20 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                               SizedBox(
                                 height: Tokens.spacing.s20,
                               ),
-                              const AboutUserServiceWidget()
+                              const AboutUserServiceWidget(),
+                              SizedBox(
+                                height: Tokens.spacing.s20,
+                              ),
+                              InvoiceDownloadSectionWidget()
                             ],
                           ),
                         );
-                      }),
+                      },
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
