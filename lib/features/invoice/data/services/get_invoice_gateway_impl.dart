@@ -22,7 +22,7 @@ class GetInvoiceGatewayImpl implements GetInvoiceGateway {
   @override
   AsyncResult<InvoiceApiModel> getInvoice(String id) async {
     final response = await _httpClient.get(
-      '/invoices',
+      '/invoice',
       queryParameters: {'id': id},
     );
 

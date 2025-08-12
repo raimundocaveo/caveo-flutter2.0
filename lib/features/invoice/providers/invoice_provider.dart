@@ -87,7 +87,7 @@ class InvoiceProviders {
           gateway: context.read<GetInvoiceGateway>(),
         ),
       ),
-      Provider<InvoiceDetailViewModel>(
+      ChangeNotifierProvider<InvoiceDetailViewModel>(
         create: (context) => InvoiceDetailViewModel(
           getInvoiceRepository: context.read<GetInvoiceRepository>(),
         ),

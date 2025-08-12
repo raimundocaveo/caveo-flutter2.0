@@ -66,7 +66,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     _viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _viewModel.getMostRecentCommand
-          .execute(timeout: const Duration(seconds: 5));
+          .execute(timeout: const Duration(seconds: 20));
       _viewModel.pagingController.refresh();
     });
   }
