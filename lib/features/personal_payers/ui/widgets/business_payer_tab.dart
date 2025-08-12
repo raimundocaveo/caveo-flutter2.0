@@ -6,9 +6,11 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../Personal_payers/ui/model/Personal_payer_item.dart';
+import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+
 import '../../domain/personal_payer_entity.dart';
-import '../model/Personal_payer_item.dart';
 import '../view_model/personal_payer_viewmodel.dart';
 import 'business_payer_item.dart';
 
@@ -58,13 +60,15 @@ class _PersonalPayerTabState extends State<PersonalPayerTab> {
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => PersonalPayerItemWidget(
                   onTap: () {
-                    // invoiceViewModel.updatePayer(
-                    //   PersonalPayerEntity.create(
-                    //     id: item.id,
-                    //     name: item.name,
-                    //     documentNumber: item.documentNumber.formattedValue,
-                    //   ),
-                    // );
+                    invoiceViewModel.updatePayer(
+                      PayerEntity.createPersonaPayer(
+                        personalPayer: PersonalPayerEntity.create(
+                          id: item.id,
+                          name: item.name,
+                          documentNumber: item.documentNumber.formattedValue,
+                        ),
+                      ),
+                    );
 
                     if (!isEditing) {
                       Navigator.pushNamed(context, AppRoutes.invoiceValue);

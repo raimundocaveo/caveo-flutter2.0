@@ -6,6 +6,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
 import '../../domain/business_payer_entity.dart';
 import '../model/business_payer_item.dart';
@@ -59,10 +60,12 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
                   onTap: () {
                     invoiceViewModel.updatePayer(
-                      BusinessPayerEntity.create(
-                        id: item.id,
-                        name: item.name,
-                        documentNumber: item.documentNumber.formattedValue,
+                      PayerEntity.createBusinessPayer(
+                        businessPayer: BusinessPayerEntity.create(
+                          id: item.id,
+                          name: item.name,
+                          documentNumber: item.documentNumber.formattedValue,
+                        ),
                       ),
                     );
 

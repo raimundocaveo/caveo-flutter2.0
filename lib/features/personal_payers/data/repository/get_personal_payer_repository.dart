@@ -1,6 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../../ui/model/Personal_payer_item.dart';
+import '../../../Personal_payers/ui/model/Personal_payer_item.dart';
 
 class GetPersonalPayerRepositoryInput {
   String enterpriseId;

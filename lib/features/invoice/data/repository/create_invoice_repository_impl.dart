@@ -27,8 +27,8 @@ class CreateInvoiceRepositoryImpl implements CreateInvoiceRepository {
         (success) => const Success(unit),
         (error) => Failure(error),
       );
-    } on Object catch (e) {
-      return Failure(Exception(e.toString()));
+    } on Object catch (_) {
+      return Failure(Exception('Erro ao emitir a nota fiscal'));
     }
   }
 }

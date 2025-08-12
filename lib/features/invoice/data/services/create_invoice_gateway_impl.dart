@@ -14,7 +14,7 @@ class CreateInvoiceGatewayImpl implements CreateInvoiceGateway {
   AsyncResult<Unit> createInvoice(CreateInvoiceGatewayInput invoice) async {
     final body = invoice.toJson();
     final response = httpClient.post(
-      '/invoices',
+      '/invoice',
       body: body,
     );
 

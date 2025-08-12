@@ -10,6 +10,7 @@ import '../../data/repository/create_invoice_repository.dart';
 import '../../data/repository/get_invoice_list_repository.dart';
 import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
+import '../../domain/entities/payer.dart';
 import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
@@ -49,7 +50,7 @@ class InvoiceViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updatePayer(BusinessPayerEntity payer) {
+  void updatePayer(PayerEntity payer) {
     _invoice = _invoice.copyWith(payer: payer);
     notifyListeners();
   }

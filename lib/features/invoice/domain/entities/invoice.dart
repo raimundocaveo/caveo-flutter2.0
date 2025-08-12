@@ -1,11 +1,11 @@
-import '../../../business_payers/domain/business_payer_entity.dart';
 import '../value-object/invoice_amout.dart';
 import '../value-object/invoice_description.dart';
 import '../value-object/invoice_issue_date.dart';
+import 'payer.dart';
 
 class InvoiceEntity {
   String id;
-  BusinessPayerEntity payer;
+  PayerEntity payer;
   InvoiceAmountValueObject amount;
   InvoiceDescriptionValueObject description;
   InvoiceExpectedDateValueObject expectedDate;
@@ -22,7 +22,7 @@ class InvoiceEntity {
 
   factory InvoiceEntity.create({
     required String id,
-    required BusinessPayerEntity payer,
+    required PayerEntity payer,
     required double amount,
     required String description,
     required DateTime expectedDate,
@@ -41,7 +41,7 @@ class InvoiceEntity {
   factory InvoiceEntity.empty() {
     return InvoiceEntity._(
       id: '',
-      payer: BusinessPayerEntity.empty(),
+      payer: PayerEntity.empty(),
       amount: InvoiceAmountValueObject.empty(),
       description: InvoiceDescriptionValueObject.empty(),
       expectedDate: InvoiceExpectedDateValueObject.empty(),
@@ -51,7 +51,7 @@ class InvoiceEntity {
 
   InvoiceEntity copyWith({
     String? id,
-    BusinessPayerEntity? payer,
+    PayerEntity? payer,
     InvoiceAmountValueObject? amount,
     InvoiceDescriptionValueObject? description,
     InvoiceExpectedDateValueObject? expectedDate,

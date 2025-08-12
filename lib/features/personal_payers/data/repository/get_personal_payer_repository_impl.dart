@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
-import '../../../../shared/services/v2/async_http_client.dart';
 
-import '../../ui/model/Personal_payer_item.dart';
+import '../../../../shared/services/v2/async_http_client.dart';
+import '../../../Personal_payers/ui/model/Personal_payer_item.dart';
 import '../model/api_personal_payer_item_dto.dart';
 import 'get_personal_payer_repository.dart';
 
@@ -28,10 +28,12 @@ final class GetPersonalPayerRepositoryImpl
       return response.fold(
         (success) {
           final list = (success.data?['data'] as List<dynamic>?)
-              ?.map((data) => ApiPersonalPayerItemDTO.fromJson(data).toDomain())
-              .toList();
+                  ?.map((data) =>
+                      ApiPersonalPayerItemDTO.fromJson(data).toDomain())
+                  .toList() ??
+              [];
 
-          return Success([]);
+          return Success(list);
         },
         (error) => Failure(error),
       );

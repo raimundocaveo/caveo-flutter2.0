@@ -3,8 +3,8 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
+import '../../../Personal_payers/ui/model/Personal_payer_item.dart';
 import '../../data/repository/get_personal_payer_repository.dart';
-import '../model/Personal_payer_item.dart';
 
 class PersonalPayerViewModel extends ChangeNotifier {
   final GetPersonalPayerRepository _getPersonalPayerRepository;

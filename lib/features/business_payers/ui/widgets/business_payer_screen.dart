@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../personal_payers/ui/widgets/business_payer_tab.dart';
 import 'business_payer_tab.dart';
 import 'business_payer_tab_widget.dart';
 
@@ -70,7 +71,7 @@ class _BusinessPayerScreenState extends State<BusinessPayerScreen>
                 controller: _tabController,
                 children: [
                   BusinessPayerTab(),
-                  Center(child: Text('Lista de Fornecedores')),
+                  PersonalPayerTab(),
                 ],
               ),
             ),
