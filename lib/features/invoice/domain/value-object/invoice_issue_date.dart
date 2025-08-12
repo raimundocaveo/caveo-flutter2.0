@@ -1,21 +1,21 @@
 import '../validator/invoice_issue_date.validator.dart';
 
-class InvoiceIssueDateValueObject {
-  DateTime issueDate;
+class InvoiceExpectedDateValueObject {
+  DateTime value;
 
-  InvoiceIssueDateValueObject._(this.issueDate);
+  InvoiceExpectedDateValueObject._(this.value);
 
-  factory InvoiceIssueDateValueObject.create(DateTime date) {
-    final validator = InvoiceIssueDateValidator();
+  factory InvoiceExpectedDateValueObject.create(DateTime date) {
+    final validator = InvoiceExpectedDateValidator();
 
     final result = validator.validate(date);
     if (!result.isValid) {
       throw ArgumentError(result.exceptions.first.message);
     }
-    return InvoiceIssueDateValueObject._(date);
+    return InvoiceExpectedDateValueObject._(date);
   }
 
-  factory InvoiceIssueDateValueObject.empty() {
-    return InvoiceIssueDateValueObject._(DateTime.now());
+  factory InvoiceExpectedDateValueObject.empty() {
+    return InvoiceExpectedDateValueObject._(DateTime.now());
   }
 }

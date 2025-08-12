@@ -8,7 +8,7 @@ class InvoiceEntity {
   BusinessPayerEntity payer;
   InvoiceAmountValueObject amount;
   InvoiceDescriptionValueObject description;
-  InvoiceIssueDateValueObject issueDate;
+  InvoiceExpectedDateValueObject expectedDate;
   String status;
 
   InvoiceEntity._({
@@ -16,7 +16,7 @@ class InvoiceEntity {
     required this.payer,
     required this.amount,
     required this.description,
-    required this.issueDate,
+    required this.expectedDate,
     required this.status,
   });
 
@@ -25,7 +25,7 @@ class InvoiceEntity {
     required BusinessPayerEntity payer,
     required double amount,
     required String description,
-    required DateTime issueDate,
+    required DateTime expectedDate,
     required String status,
   }) {
     return InvoiceEntity._(
@@ -33,7 +33,7 @@ class InvoiceEntity {
       payer: payer,
       amount: InvoiceAmountValueObject.create(amount),
       description: InvoiceDescriptionValueObject.create(description),
-      issueDate: InvoiceIssueDateValueObject.create(issueDate),
+      expectedDate: InvoiceExpectedDateValueObject.create(expectedDate),
       status: status,
     );
   }
@@ -44,7 +44,7 @@ class InvoiceEntity {
       payer: BusinessPayerEntity.empty(),
       amount: InvoiceAmountValueObject.empty(),
       description: InvoiceDescriptionValueObject.empty(),
-      issueDate: InvoiceIssueDateValueObject.empty(),
+      expectedDate: InvoiceExpectedDateValueObject.empty(),
       status: '',
     );
   }
@@ -54,7 +54,7 @@ class InvoiceEntity {
     BusinessPayerEntity? payer,
     InvoiceAmountValueObject? amount,
     InvoiceDescriptionValueObject? description,
-    InvoiceIssueDateValueObject? issueDate,
+    InvoiceExpectedDateValueObject? expectedDate,
     String? status,
   }) {
     return InvoiceEntity._(
@@ -62,7 +62,7 @@ class InvoiceEntity {
       payer: payer ?? this.payer,
       amount: amount ?? this.amount,
       description: description ?? this.description,
-      issueDate: issueDate ?? this.issueDate,
+      expectedDate: expectedDate ?? this.expectedDate,
       status: status ?? this.status,
     );
   }

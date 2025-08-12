@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../design-system/tokens.dart';
+import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
 import '../../viewmodel/invoice_detail_viewmodel.dart';
@@ -117,7 +118,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             height: Tokens.spacing.s16,
                           ),
                           Text(
-                            'R\$ 1.000,00 ',
+                            viewModel.invoice?.total.toMoney() ?? '-',
                             style: Tokens.typography.display01SemiBold.copyWith(
                               color: Tokens.colors.lightBackground.s50,
                             ),

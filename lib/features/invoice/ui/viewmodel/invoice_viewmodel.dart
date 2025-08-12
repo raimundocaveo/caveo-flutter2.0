@@ -57,10 +57,10 @@ class InvoiceViewModel extends ChangeNotifier {
   void updateIssueDate(DateTime newIssueDate) {
     try {
       _invoice = _invoice.copyWith(
-          issueDate: InvoiceIssueDateValueObject.create(newIssueDate));
+          expectedDate: InvoiceExpectedDateValueObject.create(newIssueDate));
     } on ArgumentError {
-      _invoice =
-          _invoice.copyWith(issueDate: InvoiceIssueDateValueObject.empty());
+      _invoice = _invoice.copyWith(
+          expectedDate: InvoiceExpectedDateValueObject.empty());
     }
 
     notifyListeners();

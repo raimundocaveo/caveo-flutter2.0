@@ -20,7 +20,7 @@ class AboutInvoiceWidget extends StatelessWidget {
         InvoiceDescriptionItemContainerWidget(
           subtitle: 'Data de emissão',
           child: Text(
-            viewModel.invoice?.expectedDate ?? 'Data não disponível',
+            viewModel.invoice?.formatedExpectedDate() ?? 'Data não disponível',
             style: Tokens.typography.paragraph01Regular.copyWith(
               color: Tokens.colors.darkBackground.s500,
             ),

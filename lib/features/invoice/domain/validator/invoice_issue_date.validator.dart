@@ -1,7 +1,7 @@
 import 'package:lucid_validation/lucid_validation.dart';
 
-class InvoiceIssueDateValidator extends LucidValidator<DateTime> {
-  InvoiceIssueDateValidator() {
+class InvoiceExpectedDateValidator extends LucidValidator<DateTime> {
+  InvoiceExpectedDateValidator() {
     ruleFor((date) => date, key: 'issueDate').must(
       (date) {
         final now = DateTime.now();

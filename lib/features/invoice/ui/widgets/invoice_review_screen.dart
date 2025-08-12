@@ -132,7 +132,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                 InvoiceReviewItemWidget(
                   icon: Icons.calendar_month_outlined,
                   title: 'Data de emissão',
-                  description: invoiceViewModel.invoice.issueDate.issueDate
+                  description: invoiceViewModel.invoice.expectedDate.value
                       .toFormattedString(DateFormatType.shortDisplay),
                   onTapChange: () {
                     Navigator.of(context).pushNamed(

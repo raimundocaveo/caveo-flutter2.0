@@ -76,7 +76,7 @@ class CreateInvoiceGatewayInput {
       payer: Payer(documentNumber: userProfile.cpf),
       uf: 'SP',
       city: "São Paulo",
-      expectedDate: invoice.issueDate.issueDate.toIsoDateString(),
+      expectedDate: invoice.expectedDate.value.toIsoDateString(),
       total: invoice.amount.value,
       description: invoice.description.description,
     );
