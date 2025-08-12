@@ -8,7 +8,7 @@ extension InvoiceApiModelMapper on InvoiceApiModel {
       enterpriseName: enterprise.name,
       total: total,
       status: status.status,
-      issueAt: issueAt,
+      expectedDate: expectedDate,
       description: description,
       enterpriseDocumentNumber: enterprise.documentNumber,
       enterpriseId: enterprise.id.toString(),

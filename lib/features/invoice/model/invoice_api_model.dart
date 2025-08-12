@@ -71,6 +71,7 @@ class InvoiceApiModel {
   final String description;
   final InvoiceStatusApiModel status;
   final String? issueAt;
+  final String expectedDate;
   final EnterpriseAccountApiModel enterprise;
   final PayerApiModel payer;
 
@@ -81,6 +82,7 @@ class InvoiceApiModel {
     required this.status,
     required this.issueAt,
     required this.enterprise,
+    required this.expectedDate,
     required this.payer,
   });
 
@@ -92,6 +94,7 @@ class InvoiceApiModel {
       description: json['description'] as String,
       status: InvoiceStatusApiModel.fromJson(json),
       issueAt: issueAt,
+      expectedDate: json['expectedDate'] as String? ?? 'N/A',
       enterprise: EnterpriseAccountApiModel.fromJson(
         json['enterprise'] as Map<String, dynamic>,
       ),

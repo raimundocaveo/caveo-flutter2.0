@@ -123,7 +123,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                   transitionDuration: const Duration(milliseconds: 600),
                   itemBuilder: (_, item, __) => InvoiceContainerWidget(
                       amount: item.total.toMoney(),
-                      issueAt: item.issueAt,
+                      issueAt: item.expectedDate,
                       enterpriseName: item.businessPayer.name,
                       status: item.status,
                       id: item.id,
@@ -213,7 +213,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               SizedBox(height: Tokens.spacing.s12),
               if (invoice != null)
                 InvoiceContainerWidget(
-                  issueAt: invoice.issueAt,
+                  issueAt: invoice.expectedDate,
                   enterpriseName: invoice.businessPayer.name,
                   amount: invoice.total.toMoney(),
                   status: invoice.status,

@@ -9,7 +9,7 @@ class InvoiceListItem {
   final PersonalPayerItem personalPayer;
   final double total;
   final InvoiceStatusValueObject status;
-  final String? issueAt;
+  final String? expectedDate;
   final String description;
 
   InvoiceListItem._(
@@ -17,7 +17,7 @@ class InvoiceListItem {
       required this.businessPayer,
       required this.total,
       required this.status,
-      required this.issueAt,
+      required this.expectedDate,
       required this.description,
       required this.personalPayer});
 
@@ -29,7 +29,7 @@ class InvoiceListItem {
     required String enterpriseId,
     required double total,
     required String status,
-    String? issueAt,
+    String? expectedDate,
     required String description,
     required String personalPayerId,
     required String personalPayerName,
@@ -46,7 +46,7 @@ class InvoiceListItem {
       ),
       total: total,
       status: InvoiceStatusValueObject.create(status),
-      issueAt: issueAt,
+      expectedDate: expectedDate,
       description: description,
       personalPayer: PersonalPayerItem(
         id: personalPayerId,

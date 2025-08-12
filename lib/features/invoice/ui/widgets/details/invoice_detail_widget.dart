@@ -20,7 +20,7 @@ class InvoiceDetailWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             InvoiceDetailIssueDate(
-              issueDate: viewModel.invoice?.issueAt ?? 'Não faturada',
+              issueDate: viewModel.invoice?.expectedDate ?? 'Não faturada',
             ),
             SizedBox(width: Tokens.spacing.s8),
             Text(
