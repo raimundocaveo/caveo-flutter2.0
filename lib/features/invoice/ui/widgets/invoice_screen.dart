@@ -12,6 +12,7 @@ import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
+import '../../domain/entities/invoice.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
@@ -78,6 +79,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   }
 
   Future<void> createInvoice() async {
+    _viewModel.resetInvoice();
     await Navigator.of(context).pushNamed(AppRoutes.businessPayer);
   }
 

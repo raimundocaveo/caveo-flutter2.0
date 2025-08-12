@@ -1,16 +1,13 @@
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../shared/utils/datetime_util.dart';
+import '../../../../support/extensions/string_validations.dart';
 import '../../domain/entities/invoice.dart';
 
 class Payer {
   final String documentNumber;
 
-  Payer({required this.documentNumber}) {
-    if (documentNumber.length < 11) {
-      throw ArgumentError('CPF deve ter 11 caracteres');
-    }
-  }
+  Payer({required this.documentNumber});
 
   Map<String, dynamic> toJson() {
     return {
@@ -19,14 +16,10 @@ class Payer {
   }
 }
 
-class Enterprise {
+class ServiceTaker {
   final String documentNumber;
 
-  Enterprise({required this.documentNumber}) {
-    if (documentNumber.length < 14) {
-      throw ArgumentError('CNPJ must be 14 characters');
-    }
-  }
+  ServiceTaker({required this.documentNumber});
 
   Map<String, dynamic> toJson() {
     return {
@@ -36,7 +29,7 @@ class Enterprise {
 }
 
 class CreateInvoiceGatewayInput {
-  final Enterprise enterprise;
+  final ServiceTaker serviceTaker;
   final Payer payer;
   final String uf;
   final String city;
@@ -45,7 +38,7 @@ class CreateInvoiceGatewayInput {
   final String? description;
 
   CreateInvoiceGatewayInput({
-    required this.enterprise,
+    required this.serviceTaker,
     required this.payer,
     required this.uf,
     required this.city,
@@ -61,7 +54,7 @@ class CreateInvoiceGatewayInput {
       'expectedDate': expectedDate,
       'total': total,
       'description': description,
-      'enterprise': enterprise.toJson(),
+      'enterprise': serviceTaker.toJson(),
       'payer': payer.toJson(),
     };
   }
@@ -70,12 +63,28 @@ class CreateInvoiceGatewayInput {
     UserProfile userProfile,
     InvoiceEntity invoice,
   ) {
+    final uf = userProfile.enterprises.first.uf;
+    final city = userProfile.enterprises.first.city;
+    final serviceTakerDocumentNumber =
+        userProfile.enterprises.first.documentNumber;
+
+    if (uf == null) {
+      throw ArgumentError('UF não pode ser vazio');
+    }
+    if (city == null) {
+      throw ArgumentError('Cidade não pode ser vazia');
+    }
+
+    if (serviceTakerDocumentNumber == null) {
+      throw ArgumentError('CNPJ/CPF do tomador não pode ser vazio');
+    }
+
     return CreateInvoiceGatewayInput(
-      enterprise:
-          Enterprise(documentNumber: invoice.payer.documentNumber.value),
-      payer: Payer(documentNumber: userProfile.cpf),
-      uf: 'SP',
-      city: "São Paulo",
+      serviceTaker: ServiceTaker(documentNumber: serviceTakerDocumentNumber),
+      payer:
+          Payer(documentNumber: invoice.payer.documentNumber.unformattedValue),
+      uf: uf,
+      city: city,
       expectedDate: invoice.expectedDate.value.toIsoDateString(),
       total: invoice.amount.value,
       description: invoice.description.description,

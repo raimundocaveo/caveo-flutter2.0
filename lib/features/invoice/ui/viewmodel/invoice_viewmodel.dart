@@ -29,6 +29,11 @@ class InvoiceViewModel extends ChangeNotifier {
 
   InvoiceEntity get invoice => _invoice;
 
+  void resetInvoice() {
+    _invoice = InvoiceEntity.empty();
+    notifyListeners();
+  }
+
   void updateAmount(String newAmount) {
     try {
       final amount = InvoiceAmountValueObject.create(newAmount.moneyToDouble());
