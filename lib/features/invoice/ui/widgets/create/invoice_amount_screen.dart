@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import '../../../../design-system/tokens.dart';
-import '../../../../design-system/ui/button.dart';
-import '../../../../design-system/ui/text_input/underline_text_input.dart';
-import '../../../../shared/utils/currency _input_formatter.dart';
-import '../../../../support/components/scrollable_scaffold.dart';
-import '../../../../support/extensions/double_formatter.dart';
-import '../../../../support/extensions/string_formatter.dart';
-import '../../../../support/utils/app_routes.dart';
-import '../../domain/value-object/invoice_amout.dart';
-import '../viewmodel/invoice_viewmodel.dart';
+import '../../../../../design-system/tokens.dart';
+import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/text_input/underline_text_input.dart';
+import '../../../../../shared/utils/currency _input_formatter.dart';
+import '../../../../../support/components/scrollable_scaffold.dart';
+import '../../../../../support/extensions/double_formatter.dart';
+import '../../../../../support/extensions/string_formatter.dart';
+import '../../../../../support/utils/app_routes.dart';
+import '../../../domain/value-object/invoice_amout.dart';
+import '../../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceAmountScreen extends StatefulWidget {
   const InvoiceAmountScreen({super.key});

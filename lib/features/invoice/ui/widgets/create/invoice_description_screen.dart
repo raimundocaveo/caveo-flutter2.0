@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../design-system/tokens.dart';
-import '../../../../design-system/ui/button.dart';
-import '../../../../design-system/ui/text_input/outline_text_input.dart';
-import '../../../../support/components/default_new_scaffold.dart';
-import '../../../../support/components/scrollable_scaffold.dart';
-import '../../../../support/utils/app_routes.dart';
-import '../../domain/value-object/invoice_description.dart';
-import '../viewmodel/invoice_viewmodel.dart';
+
+import '../../../../../design-system/tokens.dart';
+import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/text_input/outline_text_input.dart';
+import '../../../../../support/components/scrollable_scaffold.dart';
+import '../../../../../support/utils/app_routes.dart';
+import '../../../domain/value-object/invoice_description.dart';
+import '../../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceDescriptionScreen extends StatefulWidget {
   const InvoiceDescriptionScreen({super.key});

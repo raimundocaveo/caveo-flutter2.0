@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
-import 'package:result_dart/result_dart.dart';
-import '../../../../design-system/tokens.dart';
-import '../../../../design-system/ui/button.dart';
-import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../../support/extensions/date_time_formatter.dart';
-import '../../../../support/extensions/double_formatter.dart';
-import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../../support/utils/app_routes.dart';
-import '../../../../support/utils/constants.dart';
-import '../viewmodel/invoice_viewmodel.dart';
+import '../../../../../design-system/tokens.dart';
+import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/gradient_background/header_backgroud.dart';
+import '../../../../../support/extensions/date_time_formatter.dart';
+import '../../../../../support/extensions/double_formatter.dart';
+import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/constants.dart';
+import '../../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceReviewScreen extends StatefulWidget {
   const InvoiceReviewScreen({super.key});
@@ -169,7 +168,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
           return Padding(
             padding: EdgeInsets.all(Tokens.spacing.s20),
             child: ButtonWidget(
-              text: 'Emitir nota',
+              text: 'Emitir nota fiscal',
               isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
               isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
               onPressed: invoiceViewModel.createInvoiceCommand.execute,
