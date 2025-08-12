@@ -22,28 +22,28 @@ class _InvoiceDownloadSectionWidgetState
           onTap: () {},
         ),
         SizedBox(
-          height: Tokens.spacing.s16,
+          height: Tokens.spacing.s8,
         ),
         Divider(
           height: 1,
           color: Tokens.colors.neutralDark.s50,
         ),
         SizedBox(
-          height: Tokens.spacing.s16,
+          height: Tokens.spacing.s8,
         ),
         InvoiceDownloadItemWidget(
           label: 'Baixar nota em XML',
           onTap: () {},
         ),
         SizedBox(
-          height: Tokens.spacing.s16,
+          height: Tokens.spacing.s8,
         ),
         Divider(
           height: 1,
           color: Tokens.colors.neutralDark.s50,
         ),
         SizedBox(
-          height: Tokens.spacing.s16,
+          height: Tokens.spacing.s8,
         ),
         InvoiceDownloadItemWidget(
           label: 'Reenviar nota',
@@ -51,14 +51,14 @@ class _InvoiceDownloadSectionWidgetState
           onTap: () {},
         ),
         SizedBox(
-          height: Tokens.spacing.s16,
+          height: Tokens.spacing.s8,
         ),
         Divider(
           height: 1,
           color: Tokens.colors.neutralDark.s50,
         ),
         SizedBox(
-          height: Tokens.spacing.s16,
+          height: Tokens.spacing.s8,
         ),
       ],
     );
