@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../support/components/default_new_scaffold.dart';
+import 'business_payer_tab.dart';
+
+class PersonalPayerScreen extends StatefulWidget {
+  const PersonalPayerScreen({super.key});
+
+  @override
+  State<PersonalPayerScreen> createState() => _PersonalPayerScreenState();
+}
+
+class _PersonalPayerScreenState extends State<PersonalPayerScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+  late int selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultNewScaffold(
+      title: 'Lista de clientes',
+      body: RefreshIndicator(
+        onRefresh: () async => Future.value(),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Selecione o cliente',
+                    style: Tokens.typography.heading02Medium,
+                  ),
+                  SizedBox(height: Tokens.spacing.s20),
+                  AnimatedBuilder(
+                      animation: _tabController.animation!,
+                      builder: (context, snapshot) {
+                        return Container(
+                            decoration: BoxDecoration(
+                              color: Tokens.colors.lightBackground.s500,
+                              borderRadius: BorderRadius.circular(
+                                Tokens.spacing.s16,
+                              ),
+                            ),
+                            child: Text('testes'));
+                      }),
+                ],
+              ),
+            ),
+            SizedBox(height: Tokens.spacing.s32),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  PersonalPayerTab(),
+                  Center(child: Text('Lista de Fornecedores')),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

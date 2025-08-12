@@ -13,12 +13,27 @@ class EnterpriseDocumentNumberValueObject {
     return EnterpriseDocumentNumberValueObject._(value);
   }
 
+  factory EnterpriseDocumentNumberValueObject.safeCreate(String? value) {
+    try {
+      if (value == null || value.isEmpty) {
+        return EnterpriseDocumentNumberValueObject.empty();
+      }
+      return EnterpriseDocumentNumberValueObject.create(value);
+    } on ArgumentError catch (_) {
+      return EnterpriseDocumentNumberValueObject.empty();
+    }
+  }
+
   factory EnterpriseDocumentNumberValueObject.empty() {
     return EnterpriseDocumentNumberValueObject._('');
   }
 
   String get formattedValue {
     final unmasked = EnterpriseDocumentNumberValueObject._(value);
+
+    if (unmasked.value.isEmpty) {
+      return 'N/A';
+    }
 
     return '${unmasked.unformattedValue.substring(0, 2)}.${unmasked.unformattedValue.substring(2, 5)}.${unmasked.unformattedValue.substring(5, 8)}/${unmasked.unformattedValue.substring(8, 12)}-${unmasked.unformattedValue.substring(12, 14)}';
   }

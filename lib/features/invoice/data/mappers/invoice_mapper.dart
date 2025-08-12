@@ -13,6 +13,9 @@ extension InvoiceApiModelMapper on InvoiceApiModel {
       enterpriseDocumentNumber: enterprise.documentNumber,
       enterpriseId: enterprise.id.toString(),
       enterpriseEmail: enterprise.email,
+      personalPayerId: payer.id.toString(),
+      personalPayerName: payer.name,
+      personalPayerDocumentNumber: payer.documentNumber,
     );
   }
 }

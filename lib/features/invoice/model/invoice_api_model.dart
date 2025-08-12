@@ -34,6 +34,37 @@ class EnterpriseAccountApiModel {
   }
 }
 
+class PayerApiModel {
+  final num id;
+  final String name;
+  final String documentNumber;
+  final String email;
+
+  PayerApiModel({
+    required this.id,
+    required this.name,
+    required this.documentNumber,
+    required this.email,
+  });
+
+  factory PayerApiModel.fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return PayerApiModel(
+        id: 0,
+        name: '-',
+        documentNumber: 'N/A',
+        email: 'N/A',
+      );
+    }
+    return PayerApiModel(
+      id: json['id'] as num,
+      name: json['name'] as String,
+      documentNumber: json['cnpj'] as String? ?? 'N/A',
+      email: json['email'] as String? ?? 'N/A',
+    );
+  }
+}
+
 class InvoiceApiModel {
   final num id;
   final double total;
@@ -41,6 +72,7 @@ class InvoiceApiModel {
   final InvoiceStatusApiModel status;
   final String? issueAt;
   final EnterpriseAccountApiModel enterprise;
+  final PayerApiModel payer;
 
   InvoiceApiModel({
     required this.id,
@@ -49,6 +81,7 @@ class InvoiceApiModel {
     required this.status,
     required this.issueAt,
     required this.enterprise,
+    required this.payer,
   });
 
   factory InvoiceApiModel.fromJson(Map<String, dynamic> json) {
@@ -61,6 +94,9 @@ class InvoiceApiModel {
       issueAt: issueAt,
       enterprise: EnterpriseAccountApiModel.fromJson(
         json['enterprise'] as Map<String, dynamic>,
+      ),
+      payer: PayerApiModel.fromJson(
+        json['payer'] as Map<String, dynamic>?,
       ),
     );
   }

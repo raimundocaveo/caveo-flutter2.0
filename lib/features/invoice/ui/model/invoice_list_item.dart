@@ -1,23 +1,25 @@
 import '../../../../core/domain/value_object/enterprise_document_number.dart';
 import '../../../business_payers/ui/model/business_payer_item.dart';
+import '../../../personal_payers/ui/model/Personal_payer_item.dart';
 import '../../domain/value-object/invoice_status.dart';
 
 class InvoiceListItem {
   final String id;
   final BusinessPayerItem businessPayer;
+  final PersonalPayerItem personalPayer;
   final double total;
   final InvoiceStatusValueObject status;
   final String? issueAt;
   final String description;
 
-  InvoiceListItem._({
-    required this.id,
-    required this.businessPayer,
-    required this.total,
-    required this.status,
-    required this.issueAt,
-    required this.description,
-  });
+  InvoiceListItem._(
+      {required this.id,
+      required this.businessPayer,
+      required this.total,
+      required this.status,
+      required this.issueAt,
+      required this.description,
+      required this.personalPayer});
 
   factory InvoiceListItem.create({
     required String id,
@@ -29,13 +31,16 @@ class InvoiceListItem {
     required String status,
     String? issueAt,
     required String description,
+    required String personalPayerId,
+    required String personalPayerName,
+    required String personalPayerDocumentNumber,
   }) {
     return InvoiceListItem._(
       id: id,
       businessPayer: BusinessPayerItem(
         id: enterpriseId,
         name: enterpriseName,
-        documentNumber: EnterpriseDocumentNumberValueObject.create(
+        documentNumber: EnterpriseDocumentNumberValueObject.safeCreate(
             enterpriseDocumentNumber),
         email: enterpriseEmail,
       ),
@@ -43,6 +48,14 @@ class InvoiceListItem {
       status: InvoiceStatusValueObject.create(status),
       issueAt: issueAt,
       description: description,
+      personalPayer: PersonalPayerItem(
+        id: personalPayerId,
+        name: personalPayerName,
+        documentNumber: EnterpriseDocumentNumberValueObject.safeCreate(
+          personalPayerDocumentNumber,
+        ),
+        email: '',
+      ),
     );
   }
 }
