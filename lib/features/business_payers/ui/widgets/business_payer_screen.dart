@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import 'business_payer_tab.dart';
-import 'clients_tab_widget.dart';
+import 'business_payer_tab_widget.dart';
 
 class BusinessPayerScreen extends StatefulWidget {
   const BusinessPayerScreen({super.key});
@@ -56,7 +56,7 @@ class _BusinessPayerScreenState extends State<BusinessPayerScreen>
                               Tokens.spacing.s16,
                             ),
                           ),
-                          child: ClientsTabWidget(
+                          child: BusinessPayerTabWidget(
                             tabController: _tabController,
                           ),
                         );

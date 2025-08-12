@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 import 'tab_button_widget.dart';
 
-class ClientsTabWidget extends StatelessWidget {
-  const ClientsTabWidget({
+class BusinessPayerTabWidget extends StatelessWidget {
+  const BusinessPayerTabWidget({
     super.key,
     required TabController tabController,
   }) : _tabController = tabController;
