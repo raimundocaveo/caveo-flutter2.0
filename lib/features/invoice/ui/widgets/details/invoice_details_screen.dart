@@ -179,7 +179,10 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                               SizedBox(
                                 height: Tokens.spacing.s20,
                               ),
-                              const InvoiceDownloadSectionWidget(),
+                              Visibility(
+                                visible: viewModel.canDownloadFile(),
+                                child: const InvoiceDownloadSectionWidget(),
+                              ),
                               SizedBox(
                                 height: Tokens.spacing.s80,
                               ),

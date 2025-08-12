@@ -74,6 +74,8 @@ class InvoiceApiModel {
   final String expectedDate;
   final EnterpriseAccountApiModel enterprise;
   final PayerApiModel payer;
+  final String? pdfFileUrl;
+  final String? xmlFileUrl;
 
   InvoiceApiModel({
     required this.id,
@@ -84,6 +86,8 @@ class InvoiceApiModel {
     required this.enterprise,
     required this.expectedDate,
     required this.payer,
+    this.pdfFileUrl,
+    this.xmlFileUrl,
   });
 
   factory InvoiceApiModel.fromJson(Map<String, dynamic> json) {
@@ -101,6 +105,8 @@ class InvoiceApiModel {
       payer: PayerApiModel.fromJson(
         json['payer'] as Map<String, dynamic>?,
       ),
+      pdfFileUrl: json['pdfFile'] as String?,
+      xmlFileUrl: json['xmlFile'] as String?,
     );
   }
 }

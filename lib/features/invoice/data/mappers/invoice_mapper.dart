@@ -16,6 +16,9 @@ extension InvoiceApiModelMapper on InvoiceApiModel {
       personalPayerId: payer.id.toString(),
       personalPayerName: payer.name,
       personalPayerDocumentNumber: payer.documentNumber,
+      personalPayerEmail: payer.email,
+      pdfFileUrl: pdfFileUrl,
+      xmlFileUrl: xmlFileUrl,
     );
   }
 }

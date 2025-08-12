@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../data/repository/get_invoice_repository.dart';
@@ -10,9 +11,36 @@ import '../model/invoice_list_item.dart';
 class InvoiceDetailViewModel extends ChangeNotifier {
   final GetInvoiceRepository _getInvoiceRepository;
   late final getInvoiceCommand = Command1(_getInvoice);
+  late final downloadFileCommand = Command1(_downloadFile);
   InvoiceListItem? _invoice;
 
   InvoiceListItem? get invoice => _invoice;
+
+  AsyncResult<Unit> _downloadFile(String? url) async {
+    if (url == null || url.isEmpty) {
+      return Failure(Exception('URL inválida'));
+    }
+
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+      return const Success(unit);
+    } else {
+      return Failure(Exception('Não foi possível abrir o link'));
+    }
+  }
+
+  bool canDownloadFile() {
+    if (invoice == null) {
+      return false;
+    }
+
+    if (invoice?.pdfFileUrl == null || invoice?.xmlFileUrl == null) {
+      return false;
+    }
+
+    return true;
+  }
 
   Map<String, Color> _statusTitleColor() {
     return {

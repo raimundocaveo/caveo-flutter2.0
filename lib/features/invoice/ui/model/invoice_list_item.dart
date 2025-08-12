@@ -12,6 +12,8 @@ class InvoiceListItem {
   final InvoiceStatusValueObject status;
   final String? expectedDate;
   final String description;
+  final String? pdfFileUrl;
+  final String? xmlFileUrl;
 
   String formatedExpectedDate() {
     if (expectedDate == null) return 'Data não disponível';
@@ -23,14 +25,17 @@ class InvoiceListItem {
     }
   }
 
-  InvoiceListItem._(
-      {required this.id,
-      required this.businessPayer,
-      required this.total,
-      required this.status,
-      required this.expectedDate,
-      required this.description,
-      required this.personalPayer});
+  InvoiceListItem._({
+    required this.id,
+    required this.businessPayer,
+    required this.total,
+    required this.status,
+    required this.expectedDate,
+    required this.description,
+    required this.personalPayer,
+    required this.pdfFileUrl,
+    required this.xmlFileUrl,
+  });
 
   factory InvoiceListItem.create({
     required String id,
@@ -45,6 +50,9 @@ class InvoiceListItem {
     required String personalPayerId,
     required String personalPayerName,
     required String personalPayerDocumentNumber,
+    required String personalPayerEmail,
+    String? pdfFileUrl,
+    String? xmlFileUrl,
   }) {
     return InvoiceListItem._(
       id: id,
@@ -58,6 +66,8 @@ class InvoiceListItem {
       total: total,
       status: InvoiceStatusValueObject.create(status),
       expectedDate: expectedDate,
+      pdfFileUrl: pdfFileUrl,
+      xmlFileUrl: xmlFileUrl,
       description: description,
       personalPayer: PersonalPayerItem(
         id: personalPayerId,
@@ -65,7 +75,7 @@ class InvoiceListItem {
         documentNumber: EnterpriseDocumentNumberValueObject.safeCreate(
           personalPayerDocumentNumber,
         ),
-        email: '',
+        email: personalPayerEmail,
       ),
     );
   }

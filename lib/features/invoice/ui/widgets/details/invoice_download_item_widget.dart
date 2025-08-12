@@ -30,7 +30,7 @@ class InvoiceDownloadItemWidget extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Baixar nota em PDF',
+                    label,
                     style: Tokens.typography.paragraph01Regular.copyWith(
                       color: Tokens.colors.darkBackground.s500,
                     ),

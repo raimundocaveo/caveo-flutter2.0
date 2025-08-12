@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
+import '../../viewmodel/invoice_detail_viewmodel.dart';
 import 'invoice_download_item_widget.dart';
 
 class InvoiceDownloadSectionWidget extends StatefulWidget {
@@ -17,9 +19,29 @@ class _InvoiceDownloadSectionWidgetState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _PDFSection(),
+        SizedBox(
+          height: Tokens.spacing.s8,
+        ),
+        _XMLSection(),
+      ],
+    );
+  }
+}
+
+class _PDFSection extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         InvoiceDownloadItemWidget(
           label: 'Baixar nota em PDF',
-          onTap: () {},
+          onTap: () {
+            viewModel.downloadFileCommand
+                .execute(viewModel.invoice?.pdfFileUrl);
+          },
         ),
         SizedBox(
           height: Tokens.spacing.s8,
@@ -28,12 +50,25 @@ class _InvoiceDownloadSectionWidgetState
           height: 1,
           color: Tokens.colors.neutralDark.s50,
         ),
-        SizedBox(
-          height: Tokens.spacing.s8,
-        ),
+      ],
+    );
+  }
+}
+
+class _XMLSection extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         InvoiceDownloadItemWidget(
           label: 'Baixar nota em XML',
-          onTap: () {},
+          onTap: () {
+            viewModel.downloadFileCommand.execute(
+              viewModel.invoice?.xmlFileUrl,
+            );
+          },
         ),
         SizedBox(
           height: Tokens.spacing.s8,
@@ -41,24 +76,6 @@ class _InvoiceDownloadSectionWidgetState
         Divider(
           height: 1,
           color: Tokens.colors.neutralDark.s50,
-        ),
-        SizedBox(
-          height: Tokens.spacing.s8,
-        ),
-        InvoiceDownloadItemWidget(
-          label: 'Reenviar nota',
-          icon: Icons.send_outlined,
-          onTap: () {},
-        ),
-        SizedBox(
-          height: Tokens.spacing.s8,
-        ),
-        Divider(
-          height: 1,
-          color: Tokens.colors.neutralDark.s50,
-        ),
-        SizedBox(
-          height: Tokens.spacing.s8,
         ),
       ],
     );

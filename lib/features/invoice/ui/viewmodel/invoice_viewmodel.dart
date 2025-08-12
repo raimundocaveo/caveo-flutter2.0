@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
-
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/string_formatter.dart';
@@ -23,6 +22,7 @@ class InvoiceViewModel extends ChangeNotifier {
   final GetInvoiceListRepository _getInvoiceListUseCase;
   late final getMostRecentCommand = Command0(_getMostRecentInvoices);
   late final createInvoiceCommand = Command0(_createInvoice);
+
   late final UserProfile _userProfile;
   InvoiceEntity _invoice;
 
