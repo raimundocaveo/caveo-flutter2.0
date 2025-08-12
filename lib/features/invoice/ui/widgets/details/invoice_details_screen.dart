@@ -81,7 +81,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
         foregroundColor: Colors.white,
         backgroundColor: Tokens.colors.darkBackground.s500,
         title: Text(
-          'Detalhes da Fatura',
+          'Detalhes da nota',
           style:
               Tokens.typography.heading02Medium.copyWith(color: Colors.white),
         ),
@@ -217,8 +217,8 @@ class _Icon extends StatelessWidget {
       padding: EdgeInsets.all(Tokens.spacing.s12),
       child: Icon(
         Icons.photo_camera_outlined,
-        size: 48,
-        color: Tokens.colors.darkBackground.s500,
+        size: 26,
+        color: Tokens.colors.neutralDark.s500,
       ),
     );
   }

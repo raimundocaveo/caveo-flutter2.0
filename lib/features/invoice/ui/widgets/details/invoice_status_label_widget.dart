@@ -18,13 +18,13 @@ class InvoiceStatusLabelWidget extends StatelessWidget {
         vertical: Tokens.spacing.s4,
       ),
       decoration: BoxDecoration(
-        color: Tokens.colors.lightBackground.s50,
+        color: viewModel.getStatusBgColor(viewModel.invoice?.status),
         borderRadius: BorderRadius.circular(Tokens.spacing.s80),
       ),
       child: Text(
         viewModel.invoice?.status.description() ?? 'Status desconhecido',
         style: Tokens.typography.paragraph01Medium.copyWith(
-          color: Tokens.colors.darkBackground.s500,
+          color: viewModel.getStatusTitleColor(viewModel.invoice?.status),
         ),
       ),
     );
