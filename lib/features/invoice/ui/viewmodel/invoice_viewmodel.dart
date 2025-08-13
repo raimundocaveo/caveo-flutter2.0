@@ -181,6 +181,7 @@ class InvoiceViewModel extends ChangeNotifier {
 
   AsyncResult<Unit> _createInvoice() async {
     final documentNumber = _userProfile.enterprises.first.documentNumber;
+
     if (documentNumber == null) {
       return Failure(Exception('CNPJ não encontrado'));
     }
