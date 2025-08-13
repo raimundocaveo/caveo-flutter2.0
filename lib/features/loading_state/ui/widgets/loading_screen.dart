@@ -1,28 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
-
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../v2/onboarding/view_models/help_button_viewmodel.dart';
 
-enum InvoiceLoadingState { loading, error, success }
+enum LoadingState { loading, error, success }
 
-class InvoiceLoadingCreating extends StatefulWidget {
+class LoadingScreen extends StatefulWidget {
   final Listenable listenable;
   final Command command;
+  final String returnRoute;
+  final String onSuccessTitle;
+  final String onSuccessDescription;
+  final String onErrorTitle;
+  final String onErrorDescription;
 
-  const InvoiceLoadingCreating({
+  const LoadingScreen({
     super.key,
     required this.listenable,
     required this.command,
+    required this.returnRoute,
+    required this.onSuccessTitle,
+    required this.onSuccessDescription,
+    required this.onErrorTitle,
+    required this.onErrorDescription,
   });
 
   @override
-  State<InvoiceLoadingCreating> createState() => _InvoiceLoadingCreatingState();
+  State<LoadingScreen> createState() => _LoadingScreenState();
 }
 
-class _InvoiceLoadingCreatingState extends State<InvoiceLoadingCreating> {
+class _LoadingScreenState extends State<LoadingScreen> {
   final showError = ValueNotifier<bool>(false);
   bool _navigated = false;
 
@@ -41,34 +51,37 @@ class _InvoiceLoadingCreatingState extends State<InvoiceLoadingCreating> {
   void _onStateChanged() {
     if (widget.command.isSuccess && !_navigated && mounted) {
       _navigated = true;
-      Future.delayed(const Duration(seconds: 4), () {
-        if (!mounted) return;
-        Navigator.of(context).popUntil(
-          (route) => route.settings.name == AppRoutes.invoice,
-        );
-      });
+      Future.delayed(
+        const Duration(seconds: 4),
+        () {
+          if (!mounted) return;
+          Navigator.of(context).popUntil(
+            (route) => route.settings.name == widget.returnRoute,
+          );
+        },
+      );
     }
   }
 
-  InvoiceLoadingState get loadingState {
+  LoadingState get loadingState {
     if (widget.command.isRunning) {
-      return InvoiceLoadingState.loading;
+      return LoadingState.loading;
     } else if (widget.command.isFailure) {
       showError.value = true;
-      return InvoiceLoadingState.error;
+      return LoadingState.error;
     } else if (widget.command.isSuccess) {
-      return InvoiceLoadingState.success;
+      return LoadingState.success;
     }
-    return InvoiceLoadingState.loading;
+    return LoadingState.loading;
   }
 
   String get path {
     switch (loadingState) {
-      case InvoiceLoadingState.loading:
+      case LoadingState.loading:
         return 'assets/animated_loading.json';
-      case InvoiceLoadingState.error:
+      case LoadingState.error:
         return 'assets/animated_loading_error.json';
-      case InvoiceLoadingState.success:
+      case LoadingState.success:
         return 'assets/animated_loading_success.json';
     }
   }
@@ -93,19 +106,25 @@ class _InvoiceLoadingCreatingState extends State<InvoiceLoadingCreating> {
                       width: 200,
                       height: 200,
                       fit: BoxFit.fill,
-                      repeat: loadingState == InvoiceLoadingState.loading,
+                      repeat: loadingState == LoadingState.loading,
                     ),
                   ),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
-                    child: loadingState == InvoiceLoadingState.error
-                        ? _ErrorState()
+                    child: loadingState == LoadingState.error
+                        ? _ErrorState(
+                            title: widget.onErrorTitle,
+                            description: widget.onErrorDescription,
+                          )
                         : const SizedBox.shrink(),
                   ),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
-                    child: loadingState == InvoiceLoadingState.success
-                        ? _SuccessState()
+                    child: loadingState == LoadingState.success
+                        ? _SuccessState(
+                            title: widget.onSuccessTitle,
+                            description: widget.onSuccessDescription,
+                          )
                         : const SizedBox.shrink(),
                   ),
                 ],
@@ -119,20 +138,26 @@ class _InvoiceLoadingCreatingState extends State<InvoiceLoadingCreating> {
 }
 
 class _SuccessState extends StatelessWidget {
+  final String title;
+  final String description;
+  const _SuccessState({
+    required this.title,
+    required this.description,
+  });
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          'Nota fiscal emitida com sucesso!',
+          title,
           style: Tokens.typography.heading01Bold
               .copyWith(color: Tokens.colors.neutralDark.s600),
           textAlign: TextAlign.center,
         ),
         SizedBox(height: Tokens.spacing.s12),
         Text(
-          'Sua solicitação de emissão de nota fiscal foi feita com sucesso.',
+          description,
           style: Tokens.typography.paragraph01Regular.copyWith(
             color: Tokens.colors.neutralDark.s600,
           ),
@@ -144,27 +169,45 @@ class _SuccessState extends StatelessWidget {
 }
 
 class _ErrorState extends StatelessWidget {
+  final String title;
+  final String description;
+  const _ErrorState({
+    required this.title,
+    required this.description,
+  });
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<HelpButtonViewModel>();
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          'Erro na emissão',
+          title,
           style: Tokens.typography.heading01Bold
               .copyWith(color: Tokens.colors.neutralDark.s600),
           textAlign: TextAlign.center,
         ),
         SizedBox(height: Tokens.spacing.s12),
         Text(
-          'Não conseguimos fazer a emissão da nota fiscal, entre em contato com atendimento para resolvermos.',
+          description,
           style: Tokens.typography.paragraph01Regular.copyWith(
             color: Tokens.colors.neutralDark.s600,
           ),
           textAlign: TextAlign.center,
         ),
         SizedBox(height: Tokens.spacing.s20),
-        ButtonWidget(text: 'Falar com o atendmento', onPressed: () {}),
+        AnimatedBuilder(
+          animation: viewModel.helpCommand,
+          builder: (context, snapshot) {
+            return ButtonWidget(
+              isLoading: viewModel.helpCommand.isRunning,
+              isDisabled: viewModel.helpCommand.isRunning,
+              text: 'Falar com o atendmento',
+              onPressed: viewModel.helpCommand.execute,
+            );
+          },
+        ),
         SizedBox(height: Tokens.spacing.s12),
         ButtonWidget(
           isFill: false,

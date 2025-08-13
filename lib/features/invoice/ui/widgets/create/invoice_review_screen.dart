@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:result_command/result_command.dart';
+
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../../support/extensions/date_time_formatter.dart';
 import '../../../../../support/extensions/double_formatter.dart';
-import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../support/utils/app_routes.dart';
-import '../../../../../support/utils/constants.dart';
+
+import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
-import 'invoice_loading_creating.dart';
 
 class InvoiceReviewScreen extends StatefulWidget {
   const InvoiceReviewScreen({super.key});
@@ -126,9 +126,16 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                 ),
                 Navigator.of(context).push(
                   context.createPageUpTransition(
-                    InvoiceLoadingCreating(
+                    LoadingScreen(
                       listenable: invoiceViewModel.createInvoiceCommand,
                       command: invoiceViewModel.createInvoiceCommand,
+                      returnRoute: AppRoutes.invoice,
+                      onErrorTitle: 'Erro na emissão',
+                      onErrorDescription:
+                          'Não conseguimos fazer a emissão da nota fiscal, entre em contato com atendimento para resolvermos.',
+                      onSuccessTitle: 'Nota fiscal emitida com sucesso!',
+                      onSuccessDescription:
+                          'Sua solicitação de emissão de nota fiscal foi feita com sucesso.',
                     ),
                   ),
                 )
