@@ -54,7 +54,7 @@ class BusinessPayerViewModel extends ChangeNotifier {
       GetBusinessPayerRepositoryInput(
         enterpriseId: enterpriseId,
         page: page,
-        pageSize: 20, // Adjust page size as needed
+        pageSize: 20,
       ),
     );
 

@@ -139,8 +139,15 @@ class InvoiceViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _getInvoiceList(int page) async {
-    final response =
-        await _getInvoiceListUseCase.execute(page: page, pageSize: 20);
+    final documentNumber = _userProfile.enterprises.first.documentNumber;
+    if (documentNumber == null) {
+      return Failure(Exception('CNPJ não encontrado'));
+    }
+    final response = await _getInvoiceListUseCase.execute(
+      page: page,
+      pageSize: 20,
+      documentNumber: documentNumber,
+    );
 
     return response.fold(
       (invoices) {

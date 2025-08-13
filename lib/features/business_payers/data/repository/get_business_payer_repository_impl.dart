@@ -21,6 +21,7 @@ final class GetBusinessPayerRepositoryImpl
         queryParameters: {
           'page': input.page,
           'pageSize': input.pageSize,
+          'kind': input.payerKind?.value ?? PayerKind.business.value,
         },
       );
 

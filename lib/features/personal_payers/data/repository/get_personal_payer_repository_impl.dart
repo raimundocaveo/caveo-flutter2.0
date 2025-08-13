@@ -22,6 +22,7 @@ final class GetPersonalPayerRepositoryImpl
         queryParameters: {
           'page': input.page,
           'pageSize': input.pageSize,
+          'kind': 'PF',
         },
       );
 

@@ -30,13 +30,17 @@ class GetInvoiceGatewayImpl implements GetInvoiceGateway {
       },
     );
 
-    return response.fold(
-      (data) {
-        final result = InvoiceApiListModel.fromJson(data.data).invoices.first;
+    try {
+      return response.fold(
+        (data) {
+          final result = InvoiceApiListModel.fromJson(data.data).invoices.first;
 
-        return Success(result);
-      },
-      (_) => Failure(Exception('Falha ao emitir fatura')),
-    );
+          return Success(result);
+        },
+        (_) => Failure(Exception('Falha ao emitir fatura')),
+      );
+    } on Object catch (e) {
+      return Failure(Exception('Erro ao emitir fatura: ${e.toString()}'));
+    }
   }
 }

@@ -23,15 +23,19 @@ class InvoiceGatewayImpl implements InvoiceGateway {
   AsyncResult<InvoiceApiModel> getMostRecentIssueInvoice(
     IssueInvoiceGatewayInput input,
   ) async {
-    final response = await _httpClient.post(
-      '/invoices',
-      body: input,
-    );
+    try {
+      final response = await _httpClient.post(
+        '/invoices',
+        body: input,
+      );
 
-    return response.fold(
-      (data) => Success(InvoiceApiModel.fromJson(data.data)),
-      (_) => Failure(Exception('Falha ao emitir fatura')),
-    );
+      return response.fold(
+        (data) => Success(InvoiceApiModel.fromJson(data.data)),
+        (_) => Failure(Exception('Falha ao emitir fatura')),
+      );
+    } on Object catch (e) {
+      return Failure(Exception('Erro ao emitir fatura: ${e.toString()}'));
+    }
   }
 
   @override
@@ -42,6 +46,7 @@ class InvoiceGatewayImpl implements InvoiceGateway {
       'page': input.page.toString(),
       'pageSize': input.pageSize.toString(),
       'relations': ['enterprise', 'payer'],
+      'enterprise.documentNumber': input.documentNumber,
     });
 
     if (response.isError()) {

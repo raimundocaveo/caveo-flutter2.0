@@ -38,8 +38,6 @@ class InvoiceEntity {
     );
   }
 
-  int get amountInInteger => (amount.value * 100).round();
-
   factory InvoiceEntity.empty() {
     return InvoiceEntity._(
       id: '',

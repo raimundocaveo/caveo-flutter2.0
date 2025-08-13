@@ -91,22 +91,26 @@ class InvoiceApiModel {
   });
 
   factory InvoiceApiModel.fromJson(Map<String, dynamic> json) {
-    final issueAt = json['issueAt'] as String?;
-    return InvoiceApiModel(
-      id: json['id'] as num,
-      total: (json['total'] as num).toDouble(),
-      description: json['description'] as String,
-      status: InvoiceStatusApiModel.fromJson(json),
-      issueAt: issueAt,
-      expectedDate: json['expectedDate'] as String? ?? 'N/A',
-      enterprise: EnterpriseAccountApiModel.fromJson(
-        json['enterprise'] as Map<String, dynamic>,
-      ),
-      payer: PayerApiModel.fromJson(
-        json['payer'] as Map<String, dynamic>?,
-      ),
-      pdfFileUrl: json['pdfFile'] as String?,
-      xmlFileUrl: json['xmlFile'] as String?,
-    );
+    try {
+      final issueAt = json['issueAt'] as String?;
+      return InvoiceApiModel(
+        id: json['id'] as num,
+        total: (json['total'] as num).toDouble(),
+        description: json['description'] as String,
+        status: InvoiceStatusApiModel.fromJson(json),
+        issueAt: issueAt,
+        expectedDate: json['expectedDate'] as String? ?? 'N/A',
+        enterprise: EnterpriseAccountApiModel.fromJson(
+          json['enterprise'] as Map<String, dynamic>,
+        ),
+        payer: PayerApiModel.fromJson(
+          json['payer'] as Map<String, dynamic>?,
+        ),
+        pdfFileUrl: json['pdfFile'] as String?,
+        xmlFileUrl: json['xmlFile'] as String?,
+      );
+    } on Object catch (e) {
+      throw Exception('Erro ao converter InvoiceApiModel: ${e.toString()}');
+    }
   }
 }

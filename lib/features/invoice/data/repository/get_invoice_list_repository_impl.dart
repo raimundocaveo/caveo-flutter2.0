@@ -15,9 +15,14 @@ class GetInvoiceListImpl implements GetInvoiceListRepository {
   AsyncResult<List<InvoiceListItem>> execute({
     required int page,
     required int pageSize,
+    required String documentNumber,
   }) async {
     final response = await _invoiceGateway.getInvoices(
-      GetInvoiceListInput(page: page, pageSize: pageSize),
+      GetInvoiceListInput(
+        page: page,
+        pageSize: pageSize,
+        documentNumber: documentNumber,
+      ),
     );
 
     final result = response.fold<List<InvoiceListItem>>(

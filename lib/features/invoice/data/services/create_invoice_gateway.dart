@@ -1,7 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../shared/utils/datetime_util.dart';
-import '../../../../support/extensions/string_validations.dart';
 import '../../domain/entities/invoice.dart';
 
 class Payer {
@@ -34,7 +33,7 @@ class CreateInvoiceGatewayInput {
   final String uf;
   final String city;
   final String expectedDate;
-  final int total;
+  final double total;
   final String? description;
 
   CreateInvoiceGatewayInput({
@@ -86,7 +85,7 @@ class CreateInvoiceGatewayInput {
       uf: uf,
       city: city,
       expectedDate: invoice.expectedDate.value.toIsoDateString(),
-      total: invoice.amountInInteger,
+      total: invoice.amount.value,
       description: invoice.description.description,
     );
   }

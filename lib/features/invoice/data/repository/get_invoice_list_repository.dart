@@ -5,5 +5,6 @@ abstract class GetInvoiceListRepository {
   AsyncResult<List<InvoiceListItem>> execute({
     required int page,
     required int pageSize,
+    required String documentNumber,
   });
 }
