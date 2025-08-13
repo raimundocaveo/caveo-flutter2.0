@@ -139,7 +139,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                             LoadingScreen(
                               listenable: invoiceViewModel.createInvoiceCommand,
                               command: invoiceViewModel.createInvoiceCommand,
-                              returnRoute: AppRoutes.invoice,
+                              onCallback: () => handleEmissionSuccess(context),
                               onErrorTitle: 'Erro na emissão',
                               onErrorDescription:
                                   'Não conseguimos fazer a emissão da nota fiscal, entre em contato com atendimento para resolvermos.',
@@ -167,6 +167,23 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
         ),
       ),
     );
+  }
+
+  void handleEmissionSuccess(BuildContext context) {
+    Navigator.of(context).popUntil((route) {
+      final match = route.settings.name == AppRoutes.invoice;
+      if (!match) return false;
+
+      Future.microtask(() {
+        context.read<InvoiceViewModel>().getMostRecentCommand.execute();
+      });
+
+      Future.microtask(() {
+        context.read<InvoiceViewModel>().pagingController.refresh();
+      });
+
+      return match;
+    });
   }
 }
 

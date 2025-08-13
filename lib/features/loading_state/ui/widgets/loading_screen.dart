@@ -11,7 +11,7 @@ enum LoadingState { loading, error, success }
 class LoadingScreen extends StatefulWidget {
   final Listenable listenable;
   final Command command;
-  final String returnRoute;
+  final VoidCallback onCallback;
   final String onSuccessTitle;
   final String onSuccessDescription;
   final String onErrorTitle;
@@ -21,7 +21,7 @@ class LoadingScreen extends StatefulWidget {
     super.key,
     required this.listenable,
     required this.command,
-    required this.returnRoute,
+    required this.onCallback,
     required this.onSuccessTitle,
     required this.onSuccessDescription,
     required this.onErrorTitle,
@@ -55,9 +55,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
         const Duration(seconds: 4),
         () {
           if (!mounted) return;
-          Navigator.of(context).popUntil(
-            (route) => route.settings.name == widget.returnRoute,
-          );
+          widget.onCallback();
         },
       );
     }
