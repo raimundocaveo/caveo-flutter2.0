@@ -62,15 +62,21 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.all(Tokens.spacing.s20),
-        child: ButtonWidget(
-          onPressed: () {
-            Navigator.of(context).popUntil(
-              ModalRoute.withName(AppRoutes.invoiceReview),
-            );
-          },
-          text: 'Salvar',
+      bottomNavigationBar: SafeArea(
+        minimum: EdgeInsets.only(bottom: Tokens.spacing.s48),
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: Tokens.spacing.s20,
+            right: Tokens.spacing.s20,
+          ),
+          child: ButtonWidget(
+            onPressed: () {
+              Navigator.of(context).popUntil(
+                ModalRoute.withName(AppRoutes.invoiceReview),
+              );
+            },
+            text: 'Salvar',
+          ),
         ),
       ),
     );

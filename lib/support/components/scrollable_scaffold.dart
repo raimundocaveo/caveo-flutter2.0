@@ -41,7 +41,10 @@ class ScrollableScaffold extends StatelessWidget {
               bottom: bottom(bottomInset),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-                child: floatingFooter!,
+                child: SafeArea(
+                  minimum: EdgeInsets.only(bottom: Tokens.spacing.s32),
+                  child: floatingFooter!,
+                ),
               ),
             ),
         ],
@@ -51,7 +54,7 @@ class ScrollableScaffold extends StatelessWidget {
 
   double bottom(double bottomInset) {
     return bottomInset > 0
-        ? Tokens.spacing.s20
+        ? Tokens.spacing.s48
         : bottomInset + Tokens.spacing.s20;
   }
 }
