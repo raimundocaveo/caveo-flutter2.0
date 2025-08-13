@@ -4,22 +4,11 @@ import '../../model/invoice_api_list_model.dart';
 import '../../model/invoice_api_model.dart';
 
 class IssueInvoiceGatewayInput {
-  final String enterpriseId;
+  final String documentNumber;
 
   IssueInvoiceGatewayInput({
-    required this.enterpriseId,
+    required this.documentNumber,
   });
-
-  @override
-  int get hashCode => enterpriseId.hashCode;
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-
-    return other is IssueInvoiceGatewayInput &&
-        other.enterpriseId == enterpriseId;
-  }
 }
 
 class GetInvoiceListInput {

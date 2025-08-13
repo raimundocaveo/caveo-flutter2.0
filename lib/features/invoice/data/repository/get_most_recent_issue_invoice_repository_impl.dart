@@ -13,8 +13,8 @@ class GetMostRecentIssueInvoiceRepositoryImpl
   }) : _invoiceGateway = gateway;
 
   @override
-  AsyncResult<InvoiceListItem> execute(String enterpriseId) async {
-    final input = IssueInvoiceGatewayInput(enterpriseId: enterpriseId);
+  AsyncResult<InvoiceListItem> execute(String documentNumber) async {
+    final input = IssueInvoiceGatewayInput(documentNumber: documentNumber);
     final response = await _invoiceGateway.getMostRecentIssueInvoice(input);
 
     if (response.isError()) {

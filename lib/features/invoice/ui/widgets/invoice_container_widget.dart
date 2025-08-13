@@ -54,7 +54,7 @@ class InvoiceContainerWidget extends StatelessWidget {
                     color: Tokens.colors.brand.s700,
                   ),
                 ),
-                SizedBox(width: Tokens.spacing.s12),
+                SizedBox(width: Tokens.spacing.s8),
                 Icon(
                   Icons.chevron_right,
                   color: Tokens.colors.neutral.s500,

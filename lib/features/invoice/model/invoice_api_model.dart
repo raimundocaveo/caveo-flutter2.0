@@ -90,12 +90,16 @@ class InvoiceApiModel {
     this.xmlFileUrl,
   });
 
-  factory InvoiceApiModel.fromJson(Map<String, dynamic> json) {
+  factory InvoiceApiModel.fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      throw Exception('JSON data is null');
+    }
+
     try {
       final issueAt = json['issueAt'] as String?;
       return InvoiceApiModel(
         id: json['id'] as num,
-        total: (json['total'] as num).toDouble(),
+        total: (json['total'] as num?)?.toDouble() ?? 0.0,
         description: json['description'] as String,
         status: InvoiceStatusApiModel.fromJson(json),
         issueAt: issueAt,

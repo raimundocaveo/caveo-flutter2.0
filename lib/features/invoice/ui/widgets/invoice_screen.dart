@@ -4,7 +4,6 @@ import 'package:lottie/lottie.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
@@ -12,7 +11,6 @@ import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
-import '../../domain/entities/invoice.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_viewmodel.dart';
@@ -26,7 +24,8 @@ class InvoiceScreen extends StatefulWidget {
 }
 
 class _InvoiceScreenState extends State<InvoiceScreen> {
-  late final InvoiceViewModel _viewModel;
+  // late final InvoiceViewModel viewModel;
+  InvoiceListItem? mostRecentInvoice;
 
   DateTime? selectedDate;
 
@@ -64,27 +63,29 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   @override
   void initState() {
     super.initState();
-    _viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
+    final viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _viewModel.getMostRecentCommand
+      viewModel.getMostRecentCommand
           .execute(timeout: const Duration(seconds: 20));
-      _viewModel.pagingController.refresh();
     });
   }
 
   @override
   void dispose() {
-    _viewModel.getMostRecentCommand.reset();
+    final viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
+    viewModel.getMostRecentCommand.reset();
     super.dispose();
   }
 
   Future<void> createInvoice() async {
-    _viewModel.resetInvoice();
+    final viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
+    viewModel.resetInvoice();
     await Navigator.of(context).pushNamed(AppRoutes.businessPayer);
   }
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceViewModel>();
     return DefaultNewScaffold(
       title: 'Notas Fiscais',
       bottomNavigationBar: Padding(
@@ -103,15 +104,92 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: () async {
-          _viewModel.pagingController.refresh();
-          await _viewModel.getMostRecentCommand.execute();
+          viewModel.pagingController.refresh();
+          await viewModel.getMostRecentCommand.execute();
         },
         child: CustomScrollView(
           slivers: [
             SliverPadding(
               padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
               sliver: SliverList(
-                delegate: SliverChildListDelegate([..._buildHeader()]),
+                delegate: SliverChildListDelegate([
+                  AnimatedBuilder(
+                    animation: viewModel.getMostRecentCommand,
+                    builder: (_, __) {
+                      if (viewModel.getMostRecentCommand.isRunning) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _buildSkeletonItem(1),
+                            SizedBox(height: Tokens.spacing.s32),
+                          ],
+                        );
+                      }
+
+                      final invoice = viewModel.mostRecentInvoice;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Nota Fiscal mais recente',
+                            style: Tokens.typography.paragraph01Medium.copyWith(
+                              color: Tokens.colors.neutral.s500,
+                            ),
+                          ),
+                          SizedBox(height: Tokens.spacing.s12),
+                          if (invoice != null)
+                            InvoiceContainerWidget(
+                              expectedDate: invoice.expectedDate,
+                              enterpriseName: invoice.businessPayer.name,
+                              amount: invoice.total.toMoney(),
+                              status: invoice.status,
+                              id: invoice.id,
+                              onTap: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.invoiceDetail,
+                                  arguments: {
+                                    'id': invoice.id,
+                                  },
+                                );
+                              },
+                            )
+                          else
+                            Text(
+                              'Nenhuma nota fiscal encontrada',
+                              style:
+                                  Tokens.typography.paragraph01Regular.copyWith(
+                                color: Tokens.colors.neutral.s500,
+                              ),
+                            ),
+                          SizedBox(height: Tokens.spacing.s32),
+                          Flex(
+                            direction: Axis.horizontal,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Histórico de Notas Fiscais',
+                                style: Tokens.typography.paragraph01Medium
+                                    .copyWith(
+                                        color: Tokens.colors.neutral.s500),
+                              ),
+                              TextButton(
+                                onPressed: () => _selectMonthYear(context),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Tokens.colors.brand.s700,
+                                  textStyle:
+                                      Tokens.typography.paragraph01Regular,
+                                ),
+                                child: Text(handleFilter()),
+                              )
+                            ],
+                          ),
+                          SizedBox(height: Tokens.spacing.s12),
+                        ],
+                      );
+                    },
+                  ),
+                ]),
               ),
             ),
             SliverPadding(
@@ -119,7 +197,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               sliver: PagedSliverList<int, InvoiceListItem>.separated(
                 separatorBuilder: (_, __) =>
                     SizedBox(height: Tokens.spacing.s12),
-                pagingController: _viewModel.pagingController,
+                pagingController: viewModel.pagingController,
                 builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
                   animateTransitions: true,
                   transitionDuration: const Duration(milliseconds: 600),
@@ -186,83 +264,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
         child: Lottie.asset(Constants.lottieLoadingPath),
       ),
     );
-  }
-
-  List<Widget> _buildHeader() {
-    return [
-      AnimatedBuilder(
-        animation: _viewModel.getMostRecentCommand,
-        builder: (_, __) {
-          if (_viewModel.getMostRecentCommand.isRunning) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildSkeletonItem(1),
-                SizedBox(height: Tokens.spacing.s32),
-              ],
-            );
-          }
-
-          final invoice = _viewModel.mostRecentInvoice;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Nota Fiscal mais recente',
-                style: Tokens.typography.paragraph01Medium
-                    .copyWith(color: Tokens.colors.neutral.s500),
-              ),
-              SizedBox(height: Tokens.spacing.s12),
-              if (invoice != null)
-                InvoiceContainerWidget(
-                  expectedDate: invoice.expectedDate,
-                  enterpriseName: invoice.businessPayer.name,
-                  amount: invoice.total.toMoney(),
-                  status: invoice.status,
-                  id: invoice.id,
-                  onTap: () {
-                    Navigator.pushNamed(
-                      context,
-                      AppRoutes.invoiceDetail,
-                      arguments: {
-                        'id': invoice.id,
-                      },
-                    );
-                  },
-                )
-              else
-                Text(
-                  'Nenhuma nota fiscal encontrada',
-                  style: Tokens.typography.paragraph01Regular.copyWith(
-                    color: Tokens.colors.neutral.s500,
-                  ),
-                ),
-              SizedBox(height: Tokens.spacing.s32),
-              Flex(
-                direction: Axis.horizontal,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Histórico de Notas Fiscais',
-                    style: Tokens.typography.paragraph01Medium
-                        .copyWith(color: Tokens.colors.neutral.s500),
-                  ),
-                  TextButton(
-                    onPressed: () => _selectMonthYear(context),
-                    style: TextButton.styleFrom(
-                      foregroundColor: Tokens.colors.brand.s700,
-                      textStyle: Tokens.typography.paragraph01Regular,
-                    ),
-                    child: Text(handleFilter()),
-                  )
-                ],
-              ),
-              SizedBox(height: Tokens.spacing.s12),
-            ],
-          );
-        },
-      ),
-    ];
   }
 
   String handleFilter() {

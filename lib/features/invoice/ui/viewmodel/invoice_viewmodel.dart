@@ -25,9 +25,11 @@ class InvoiceViewModel extends ChangeNotifier {
   late final createInvoiceCommand = Command0(_createInvoice);
 
   late final UserProfile _userProfile;
+  InvoiceListItem? _mostRecentInvoice;
   InvoiceEntity _invoice;
 
   InvoiceEntity get invoice => _invoice;
+  InvoiceListItem? get mostRecentInvoice => _mostRecentInvoice;
 
   void resetInvoice() {
     _invoice = InvoiceEntity.empty();
@@ -72,8 +74,6 @@ class InvoiceViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  InvoiceListItem? mostRecentInvoice;
-  List<InvoiceListItem> invoiceList = [];
   final PagingController<int, InvoiceListItem> pagingController =
       PagingController(firstPageKey: 1);
 
@@ -169,15 +169,19 @@ class InvoiceViewModel extends ChangeNotifier {
     );
   }
 
-  AsyncResult<InvoiceListItem> _getMostRecentInvoices() async {
-    await Future.delayed(const Duration(seconds: 3));
-    final response = await _mostRecentIssueInvoiceRepository.execute('');
+  AsyncResult<Unit> _getMostRecentInvoices() async {
+    final documentNumber = _userProfile.enterprises.first.documentNumber;
+    if (documentNumber == null) {
+      return Failure(Exception('CNPJ não encontrado'));
+    }
+    final response =
+        await _mostRecentIssueInvoiceRepository.execute(documentNumber);
 
     return response.fold(
       (invoice) {
-        mostRecentInvoice = invoice;
+        _mostRecentInvoice = invoice;
         notifyListeners();
-        return Success(invoice);
+        return const Success(unit);
       },
       (error) {
         notifyListeners();
