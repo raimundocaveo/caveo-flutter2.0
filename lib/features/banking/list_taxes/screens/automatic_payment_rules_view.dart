@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../home/home_factory.dart';
+import '../../banking_factory.dart';
 import '../list_taxes_view.dart';
 import 'loading_view.dart';
 
@@ -99,14 +100,8 @@ class BottomSheet extends StatelessWidget {
         builder: (_) => LoadingPage(
           future: vm.toggleAutomaticPayment(true),
           onSuccess: () => {
+            Navigator.pop(context),
             vm.loadData(),
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(
-                builder: (_) => ListTaxesView(viewModel: vm),
-              ),
-              (route) => route.settings.name == HomeFactory.route,
-            )
           },
           onError: () {
             Navigator.pop(context);

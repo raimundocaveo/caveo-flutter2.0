@@ -138,7 +138,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   @override
   Future<bool> toggleAutomaticPayment(bool value) async {
-    await Future.delayed(Duration.zero); //verificar
     loadingNotifier.setLoadingState(_toggleAutomaticPaymentKey, true);
     notifyListeners();
 
