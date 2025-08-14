@@ -115,21 +115,15 @@ class ButtonWidget extends StatelessWidget {
               );
 
       case ButtonVariant.ghost:
-        return isInverted == false
-            ? const ButtonStyle(
-                backgroundColor: Colors.transparent,
-                textColor: Color(0xFF354352),
-                borderSide: BorderSide(
-                  color: Colors.transparent,
-                ),
-              )
-            : const ButtonStyle(
-                backgroundColor: Colors.transparent,
-                textColor: Color(0xFFFFFFFF),
-                borderSide: BorderSide(
-                  color: Colors.transparent,
-                ),
-              );
+        return ButtonStyle(
+          backgroundColor: Colors.transparent,
+          textColor: isInverted == false
+              ? const Color(0xFF354352)
+              : const Color(0xFFFFFFFF),
+          borderSide: const BorderSide(
+            color: Colors.transparent,
+          ),
+        );
     }
   }
 
