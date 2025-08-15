@@ -251,6 +251,7 @@ class LegalResumeViewModel extends ChangeNotifier {
     final data = response.getOrNull();
 
     if (data == null) {
+
       return Failure(Exception('Erro ao salvar informações da empresa'));
     }
 

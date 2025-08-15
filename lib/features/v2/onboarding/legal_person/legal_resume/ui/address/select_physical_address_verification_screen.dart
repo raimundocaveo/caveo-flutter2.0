@@ -8,8 +8,6 @@ import '../../../../../../../design-system/tokens.dart';
 import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../../design-system/ui/file_input/file_input.dart';
-import '../../../../../../../support/extensions/files_extension.dart';
-import '../../../../../../../support/extensions/general_extensions.dart';
 import '../../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../ui/onboarding_header_widget.dart';
 import '../../../../ui/onboarding_help_button.dart';
@@ -187,13 +185,6 @@ class _SelectPhysicalAddressScreenVerificationState
       backgroundColor: Tokens.colors.neutral.s50,
       appBar: OnboardingHeaderWidget(
         backgroundColor: Tokens.colors.neutral.s50,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          color: Tokens.colors.brand.s800,
-          onPressed: () {
-            Navigator.pop(context);
-          },
-        ),
         actions: const [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -415,23 +406,18 @@ class _SelectPhysicalAddressScreenVerificationState
                     );
                   }),
               const SizedBox(height: 16),
-              InkWell(
-                onTap: () {
-                  viewModel.updateEnterpriseAddressType(
-                      EnterpriseAddressType.virtualCaveo);
-                  Navigator.popUntil(
-                    context,
-                    ModalRoute.withName(
-                        '/onboarding/legal_person/legal_resume'),
-                  );
-                },
-                child: Text(
-                  'Continuar com Endereço Virtual',
-                  style: Tokens.typography.heading02Medium.copyWith(
-                    color: Tokens.colors.brand.s500,
-                  ),
-                ),
-              )
+              ButtonWidget(
+                  text: 'Continuar com Endereço Virtual',
+                  variant: ButtonVariant.ghost,
+                  onPressed: () {
+                    viewModel.updateEnterpriseAddressType(
+                        EnterpriseAddressType.virtualCaveo);
+                    Navigator.popUntil(
+                      context,
+                      ModalRoute.withName(
+                          '/onboarding/legal_person/legal_resume'),
+                    );
+                  })
             ],
           ),
         ),
