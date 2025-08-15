@@ -829,14 +829,14 @@ class HomeViewModel extends HomeProtocol
 
     if (isClosingDueDate) {
       _homeAlerts.value.addPendingClosingAlert(
-          taxDueDate: deadline.mmmDD(),
+          taxDueDate: deadline.monthName(),
           accountBalance: _balance.toDouble(),
           automaticPayment: automaticPayment,
           totalTaxValue: _totalPendingTaxes);
     } else {
       _homeAlerts.value.addPendingAlert(
         automaticPayment: automaticPayment,
-        taxDueDate: deadline.mmmDD(),
+        taxDueDate: deadline.monthName(),
       );
     }
 
