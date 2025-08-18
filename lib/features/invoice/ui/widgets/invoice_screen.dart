@@ -25,7 +25,7 @@ class InvoiceScreen extends StatefulWidget {
 }
 
 class _InvoiceScreenState extends State<InvoiceScreen> {
-  // late final InvoiceViewModel viewModel;
+  late final InvoiceViewModel viewModel;
   InvoiceListItem? mostRecentInvoice;
 
   DateTime? selectedDate;
@@ -64,7 +64,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   @override
   void initState() {
     super.initState();
-    final viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
+    viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.getMostRecentCommand
           .execute(timeout: const Duration(seconds: 20));
@@ -73,7 +73,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
 
   @override
   void dispose() {
-    final viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     viewModel.getMostRecentCommand.reset();
     super.dispose();
   }

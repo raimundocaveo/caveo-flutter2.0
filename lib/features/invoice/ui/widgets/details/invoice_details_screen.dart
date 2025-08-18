@@ -69,6 +69,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
     }
 
     if (viewModel.cancelInvoiceCommand.isSuccess) {
+      if (!mounted) return;
       Future.microtask(() {
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
@@ -86,6 +87,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   @override
   void dispose() {
     viewModel.getInvoiceCommand.removeListener(_listener);
+    viewModel.cancelInvoiceCommand.removeListener(_listenerCancel);
     super.dispose();
   }
 
