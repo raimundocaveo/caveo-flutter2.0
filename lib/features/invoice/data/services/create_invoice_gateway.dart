@@ -91,8 +91,16 @@ class CreateInvoiceGatewayInput {
   }
 }
 
+class CreateInvoiceGatewayOutput {
+  final int invoiceId;
+
+  CreateInvoiceGatewayOutput({
+    required this.invoiceId,
+  });
+}
+
 abstract class CreateInvoiceGateway {
-  AsyncResult<Unit> createInvoice(
+  AsyncResult<CreateInvoiceGatewayOutput> createInvoice(
     CreateInvoiceGatewayInput invoice,
   );
 }

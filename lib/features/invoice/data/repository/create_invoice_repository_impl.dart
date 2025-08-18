@@ -11,7 +11,7 @@ class CreateInvoiceRepositoryImpl implements CreateInvoiceRepository {
   });
 
   @override
-  AsyncResult<Unit> createInvoice(
+  AsyncResult<CreateInvoiceRepositoryOutput> createInvoice(
     UserProfile userProfile,
     InvoiceEntity invoice,
   ) async {
@@ -24,7 +24,11 @@ class CreateInvoiceRepositoryImpl implements CreateInvoiceRepository {
       );
 
       return response.fold(
-        (success) => const Success(unit),
+        (success) => Success(
+          CreateInvoiceRepositoryOutput(
+            invoiceId: success.invoiceId,
+          ),
+        ),
         (error) => Failure(error),
       );
     } on Object catch (_) {

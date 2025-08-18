@@ -11,15 +11,18 @@ class CreateInvoiceGatewayImpl implements CreateInvoiceGateway {
   });
 
   @override
-  AsyncResult<Unit> createInvoice(CreateInvoiceGatewayInput invoice) async {
+  AsyncResult<CreateInvoiceGatewayOutput> createInvoice(
+      CreateInvoiceGatewayInput invoice) async {
     final body = invoice.toJson();
-    final response = httpClient.post(
+    final response = await httpClient.post(
       '/invoice',
       body: body,
     );
 
     return response.fold(
-      (success) => const Success(unit),
+      (success) => Success(CreateInvoiceGatewayOutput(
+        invoiceId: success.data['id'] as int,
+      )),
       (error) => Failure(
           CreateInvoiceGatewayError('Ocorreu um erro ao criar a nota fiscal')),
     );

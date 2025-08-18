@@ -11,7 +11,7 @@ import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
 
-enum FormMode { create, edit }
+enum FormMode { create, edit, review }
 
 class InvoiceFormViewModel extends ChangeNotifier {
   final CreateInvoiceRepository _createInvoiceRepository;
@@ -83,7 +83,7 @@ class InvoiceFormViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  AsyncResult<Unit> _createInvoice() async {
+  AsyncResult<CreateInvoiceRepositoryOutput> _createInvoice() async {
     final documentNumber = _userProfile.enterprises.first.documentNumber;
 
     if (documentNumber == null) {
@@ -98,7 +98,7 @@ class InvoiceFormViewModel extends ChangeNotifier {
     return response.fold(
       (success) {
         notifyListeners();
-        return const Success(unit);
+        return Success(success);
       },
       (error) {
         notifyListeners();

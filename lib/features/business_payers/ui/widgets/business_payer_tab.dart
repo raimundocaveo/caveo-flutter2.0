@@ -8,7 +8,7 @@ import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
-import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+
 import '../../domain/business_payer_entity.dart';
 import '../model/business_payer_item.dart';
 import '../view_model/business_payer_viewmodel.dart';
@@ -80,15 +80,15 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                       return;
                     }
 
-                    if (isCreating) {
-                      Navigator.pushNamed(context, AppRoutes.invoiceReview);
-                      return;
-                    }
-
                     if (returnTo != null) {
                       Navigator.of(context).popUntil(
                         ModalRoute.withName(returnTo!),
                       );
+                      return;
+                    }
+
+                    if (isCreating) {
+                      Navigator.pushNamed(context, AppRoutes.invoiceValue);
                       return;
                     }
 

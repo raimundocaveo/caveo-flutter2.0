@@ -109,7 +109,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
             final vm =
                 Provider.of<InvoiceFormViewModel>(context, listen: false);
 
-            if (vm.formMode == FormMode.create) {
+            if (vm.formMode == FormMode.review) {
               Navigator.of(context).popUntil(
                 ModalRoute.withName(AppRoutes.invoiceReview),
               );

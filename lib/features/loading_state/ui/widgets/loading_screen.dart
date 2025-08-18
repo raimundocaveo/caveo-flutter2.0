@@ -52,7 +52,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
     if (widget.command.isSuccess && !_navigated && mounted) {
       _navigated = true;
       Future.delayed(
-        const Duration(seconds: 4),
+        const Duration(seconds: 2),
         () {
           if (!mounted) return;
           widget.onCallback();

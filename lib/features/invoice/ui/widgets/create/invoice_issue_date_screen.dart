@@ -74,7 +74,8 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
               final vm =
                   Provider.of<InvoiceFormViewModel>(context, listen: false);
 
-              if (vm.formMode == FormMode.create) {
+              if (vm.formMode == FormMode.create ||
+                  vm.formMode == FormMode.review) {
                 Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
               } else {
                 Navigator.of(context).pushNamed(AppRoutes.invoiceEditReview);
