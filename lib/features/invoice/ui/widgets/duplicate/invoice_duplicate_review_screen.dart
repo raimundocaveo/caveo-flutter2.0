@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
+import '../../../data/repository/create_invoice_repository.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';
@@ -25,11 +27,14 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
     void handleEmissionSuccess(BuildContext context) {
+      final output = invoiceViewModel.createInvoiceCommand.value
+          as SuccessCommand<CreateInvoiceRepositoryOutput>;
+
       Navigator.of(context).pushNamedAndRemoveUntil(
         AppRoutes.invoiceDetail,
         ModalRoute.withName(AppRoutes.invoice),
         arguments: {
-          'id': invoiceViewModel.invoice.id,
+          'id': output.value.invoiceId.toString(),
         },
       );
 
