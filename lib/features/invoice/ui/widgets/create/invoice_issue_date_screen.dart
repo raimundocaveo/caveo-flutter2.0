@@ -71,9 +71,14 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
           ),
           child: ButtonWidget(
             onPressed: () {
-              Navigator.of(context).popUntil(
-                ModalRoute.withName(AppRoutes.invoiceReview),
-              );
+              final vm =
+                  Provider.of<InvoiceFormViewModel>(context, listen: false);
+
+              if (vm.formMode == FormMode.create) {
+                Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
+              } else {
+                Navigator.of(context).pushNamed(AppRoutes.invoiceEditReview);
+              }
             },
             text: 'Salvar',
           ),

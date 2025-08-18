@@ -4,27 +4,41 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../support/extensions/string_formatter.dart';
 import '../../data/repository/create_invoice_repository.dart';
+import '../../data/repository/update_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/payer.dart';
 import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
 
+enum FormMode { create, edit }
+
 class InvoiceFormViewModel extends ChangeNotifier {
   final CreateInvoiceRepository _createInvoiceRepository;
+  final UpdateInvoiceRepository _updateInvoiceRepository;
   late final createInvoiceCommand = Command0(_createInvoice);
+  late final updateInvoiceCommand = Command0(_updateInvoice);
   late final UserProfile _userProfile;
+  FormMode formMode = FormMode.create;
+
   InvoiceEntity _invoice;
 
   InvoiceEntity get invoice => _invoice;
+
+  set update(InvoiceEntity value) {
+    _invoice = value;
+    notifyListeners();
+  }
 
   InvoiceFormViewModel({
     required InvoiceEntity invoice,
     required CreateInvoiceRepository createInvoiceRepository,
     required UserProfile userProfile,
+    required UpdateInvoiceRepository updateInvoiceRepository,
   })  : _invoice = invoice,
         _createInvoiceRepository = createInvoiceRepository,
-        _userProfile = userProfile;
+        _userProfile = userProfile,
+        _updateInvoiceRepository = updateInvoiceRepository;
 
   void resetInvoice() {
     _invoice = InvoiceEntity.empty();
@@ -77,6 +91,30 @@ class InvoiceFormViewModel extends ChangeNotifier {
     }
 
     final response = await _createInvoiceRepository.createInvoice(
+      _userProfile,
+      _invoice,
+    );
+
+    return response.fold(
+      (success) {
+        notifyListeners();
+        return const Success(unit);
+      },
+      (error) {
+        notifyListeners();
+        return Failure(error);
+      },
+    );
+  }
+
+  AsyncResult<Unit> _updateInvoice() async {
+    final documentNumber = _userProfile.enterprises.first.documentNumber;
+
+    if (documentNumber == null) {
+      return Failure(Exception('CNPJ não encontrado'));
+    }
+
+    final response = await _updateInvoiceRepository.updateInvoice(
       _userProfile,
       _invoice,
     );

@@ -5,8 +5,12 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/utils/app_routes.dart';
+import '../../../../business_payers/domain/business_payer_entity.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
+import '../../../domain/entities/invoice.dart';
+import '../../../domain/entities/payer.dart';
 import '../../viewmodel/invoice_detail_viewmodel.dart';
+import '../../viewmodel/invoice_form_viewmodel.dart';
 import 'about_invoice_widget.dart';
 import 'about_payer_service.dart';
 import 'about_user_service.dart';
@@ -100,10 +104,23 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                     child: ButtonWidget(
                       text: 'Editar nota fiscal',
                       onPressed: () {
-                        Provider.of<InvoiceDetailViewModel>(context,
-                                listen: false)
-                            .invoice = viewModel.invoice;
-                        Navigator.pushNamed(context, AppRoutes.invoiceDetail);
+                        final vm = Provider.of<InvoiceFormViewModel>(
+                          context,
+                          listen: false,
+                        );
+
+                        try {
+                          vm.update = viewModel.createInvoiceEntity();
+                          vm.formMode = FormMode.edit;
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.invoiceEditReview,
+                          );
+                        } on ArgumentError {
+                          navigateToErrorScreen();
+                        } on Exception {
+                          navigateToErrorScreen();
+                        }
                       },
                     ),
                   ),

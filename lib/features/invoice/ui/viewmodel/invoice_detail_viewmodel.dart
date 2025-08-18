@@ -4,7 +4,10 @@ import 'package:result_dart/result_dart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../business_payers/domain/business_payer_entity.dart';
 import '../../data/repository/get_invoice_repository.dart';
+import '../../domain/entities/invoice.dart';
+import '../../domain/entities/payer.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
@@ -15,11 +18,6 @@ class InvoiceDetailViewModel extends ChangeNotifier {
   InvoiceListItem? _invoice;
 
   InvoiceListItem? get invoice => _invoice;
-
-  set invoice(InvoiceListItem? value) {
-    _invoice = value;
-    notifyListeners();
-  }
 
   AsyncResult<Unit> _downloadFile(String? url) async {
     if (url == null || url.isEmpty) {
@@ -102,5 +100,25 @@ class InvoiceDetailViewModel extends ChangeNotifier {
 
     final status = _invoice?.status;
     return status == InvoiceStatusValueObject.toEmit();
+  }
+
+  InvoiceEntity createInvoiceEntity() {
+    final invoice = _invoice;
+    if (invoice == null) {
+      throw ArgumentError('Invoice is null');
+    }
+    return InvoiceEntity.create(
+      id: invoice.id,
+      payer: PayerEntity.createBusinessPayer(
+        businessPayer: BusinessPayerEntity.create(
+            id: invoice.businessPayer.id,
+            name: invoice.businessPayer.name,
+            documentNumber: invoice.businessPayer.documentNumber.value),
+      ),
+      amount: invoice.total,
+      description: invoice.description,
+      expectedDate: DateTime.parse(invoice.expectedDate!),
+      status: invoice.status.status,
+    );
   }
 }

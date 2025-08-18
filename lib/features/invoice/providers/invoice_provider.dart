@@ -16,12 +16,16 @@ import '../data/repository/get_invoice_repository.dart';
 import '../data/repository/get_invoice_repository_impl.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository_impl.dart';
+import '../data/repository/update_invoice_repository.dart';
+import '../data/repository/update_invoice_repository_impl.dart';
 import '../data/services/create_invoice_gateway.dart';
 import '../data/services/create_invoice_gateway_impl.dart';
 import '../data/services/get_invoice_gateway.dart';
 import '../data/services/get_invoice_gateway_impl.dart';
 import '../data/services/invoice_gateway.dart';
 import '../data/services/invoice_gateway_impl.dart';
+import '../data/services/update_invoice_gateway.dart';
+import '../data/services/update_invoice_gateway_impl.dart';
 import '../domain/entities/invoice.dart';
 import '../ui/viewmodel/invoice_detail_viewmodel.dart';
 import '../ui/viewmodel/invoice_form_viewmodel.dart';
@@ -60,11 +64,22 @@ class InvoiceProviders {
           createInvoiceGateway: context.read<CreateInvoiceGateway>(),
         ),
       ),
+      Provider<UpdateInvoiceGateway>(
+        create: (context) => UpdateInvoiceGatewayImpl(
+          httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+        ),
+      ),
+      Provider<UpdateInvoiceRepository>(
+        create: (context) => UpdateInvoiceRepositoryImpl(
+          updateInvoiceGateway: context.read<UpdateInvoiceGateway>(),
+        ),
+      ),
       ChangeNotifierProvider<InvoiceFormViewModel>(
         create: (context) => InvoiceFormViewModel(
           invoice: InvoiceEntity.empty(),
           userProfile: context.read<UserProfile>(),
           createInvoiceRepository: context.read<CreateInvoiceRepository>(),
+          updateInvoiceRepository: context.read<UpdateInvoiceRepository>(),
         ),
       ),
       ChangeNotifierProvider<InvoiceViewModel>(

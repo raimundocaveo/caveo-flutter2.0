@@ -3,6 +3,7 @@ class AppRoutes {
   static const String invoiceValue = 'invoice/value';
   static const String invoiceDescription = 'invoice/description';
   static const String invoiceReview = 'invoice/review';
+  static const String invoiceEditReview = 'invoice/edit/review';
   static const String invoiceIssueDate = 'invoice/issue-date';
   static const String invoiceDetail = 'invoice/detail';
   static const String loadingCreatingInvoice = 'invoice/loading';

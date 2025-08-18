@@ -24,10 +24,6 @@ class BusinessPayerTab extends StatefulWidget {
 class _BusinessPayerTabState extends State<BusinessPayerTab> {
   late final BusinessPayerViewModel _viewModel;
 
-  late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
-          as Map<String, dynamic>?)?['isEditing'] ??
-      false;
-
   late final String? returnTo = (ModalRoute.of(context)?.settings.arguments
       as Map<String, dynamic>?)?['returnTo'];
 
@@ -70,8 +66,22 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                       ),
                     );
 
-                    if (!isEditing) {
-                      Navigator.pushNamed(context, AppRoutes.invoiceValue);
+                    final formVm = Provider.of<InvoiceFormViewModel>(
+                      context,
+                      listen: false,
+                    );
+
+                    final isEditing = formVm.formMode == FormMode.edit;
+                    final isCreating = formVm.formMode == FormMode.create;
+
+                    if (isEditing) {
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.invoiceEditReview);
+                      return;
+                    }
+
+                    if (isCreating) {
+                      Navigator.pushNamed(context, AppRoutes.invoiceReview);
                       return;
                     }
 

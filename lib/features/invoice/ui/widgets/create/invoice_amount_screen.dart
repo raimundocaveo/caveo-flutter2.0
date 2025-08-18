@@ -23,9 +23,6 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   final TextEditingController _valueController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _wasEdited = false;
-  late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
-          as Map<String, dynamic>?)?['isEditing'] ??
-      false;
 
   @override
   void initState() {
@@ -109,12 +106,23 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
         floatingFooter: ButtonWidget(
           isDisabled: !_wasEdited || _formKey.currentState?.validate() == false,
           onPressed: () {
-            if (isEditing) {
+            final vm =
+                Provider.of<InvoiceFormViewModel>(context, listen: false);
+
+            if (vm.formMode == FormMode.create) {
               Navigator.of(context).popUntil(
                 ModalRoute.withName(AppRoutes.invoiceReview),
               );
               return;
             }
+
+            if (vm.formMode == FormMode.edit) {
+              Navigator.of(context).popUntil(
+                ModalRoute.withName(AppRoutes.invoiceEditReview),
+              );
+              return;
+            }
+
             Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
           },
           text: 'Continuar',
