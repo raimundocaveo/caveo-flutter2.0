@@ -60,4 +60,14 @@ class InvoiceStatusValueObject {
   String description() {
     return _statusMap()[status] ?? 'Desconhecido';
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+
+    return other is InvoiceStatusValueObject && other.status == status;
+  }
+
+  @override
+  int get hashCode => status.hashCode;
 }

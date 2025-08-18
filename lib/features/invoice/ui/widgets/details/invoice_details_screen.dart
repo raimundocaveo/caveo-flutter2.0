@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../design-system/tokens.dart';
+import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
@@ -78,10 +79,33 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
     return Scaffold(
       backgroundColor: Tokens.colors.neutralLight.s50,
       extendBody: true,
       extendBodyBehindAppBar: true,
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: Tokens.colors.neutralLight.s50,
+        ),
+        child: AnimatedBuilder(
+            animation: viewModel.getInvoiceCommand,
+            builder: (context, snapshot) {
+              return Skeletonizer(
+                enabled: viewModel.getInvoiceCommand.isRunning,
+                child: SafeArea(
+                  minimum: EdgeInsets.all(Tokens.spacing.s20),
+                  child: Visibility(
+                    visible: viewModel.canEditInvoice,
+                    child: ButtonWidget(
+                      text: 'Editar nota fiscal',
+                      onPressed: () {},
+                    ),
+                  ),
+                ),
+              );
+            }),
+      ),
       body: Container(
         decoration: BoxDecoration(
           color: Tokens.colors.darkBackground.s500,

@@ -16,6 +16,11 @@ class InvoiceDetailViewModel extends ChangeNotifier {
 
   InvoiceListItem? get invoice => _invoice;
 
+  set invoice(InvoiceListItem? value) {
+    _invoice = value;
+    notifyListeners();
+  }
+
   AsyncResult<Unit> _downloadFile(String? url) async {
     if (url == null || url.isEmpty) {
       return Failure(Exception('URL inválida'));
@@ -88,5 +93,14 @@ class InvoiceDetailViewModel extends ChangeNotifier {
     _invoice = response;
 
     return const Success(unit);
+  }
+
+  bool get canEditInvoice {
+    if (_invoice == null) {
+      return false;
+    }
+
+    final status = _invoice?.status;
+    return status == InvoiceStatusValueObject.toEmit();
   }
 }
