@@ -99,7 +99,12 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                     visible: viewModel.canEditInvoice,
                     child: ButtonWidget(
                       text: 'Editar nota fiscal',
-                      onPressed: () {},
+                      onPressed: () {
+                        Provider.of<InvoiceDetailViewModel>(context,
+                                listen: false)
+                            .invoice = viewModel.invoice;
+                        Navigator.pushNamed(context, AppRoutes.invoiceDetail);
+                      },
                     ),
                   ),
                 ),

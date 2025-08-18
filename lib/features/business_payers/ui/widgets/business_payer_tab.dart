@@ -7,6 +7,7 @@ import '../../../../design-system/tokens.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
+import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
 import '../../domain/business_payer_entity.dart';
 import '../model/business_payer_item.dart';
@@ -38,7 +39,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceViewModel>();
+    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
     if (_viewModel.getBusinessPayerListCommand.isFailure) {
       return const Center(
         child: Text('Erro ao carregar clientes'),

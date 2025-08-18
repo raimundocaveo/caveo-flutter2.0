@@ -24,6 +24,7 @@ import '../data/services/invoice_gateway.dart';
 import '../data/services/invoice_gateway_impl.dart';
 import '../domain/entities/invoice.dart';
 import '../ui/viewmodel/invoice_detail_viewmodel.dart';
+import '../ui/viewmodel/invoice_form_viewmodel.dart';
 import '../ui/viewmodel/invoice_viewmodel.dart';
 
 class InvoiceProviders {
@@ -59,6 +60,13 @@ class InvoiceProviders {
           createInvoiceGateway: context.read<CreateInvoiceGateway>(),
         ),
       ),
+      ChangeNotifierProvider<InvoiceFormViewModel>(
+        create: (context) => InvoiceFormViewModel(
+          invoice: InvoiceEntity.empty(),
+          userProfile: context.read<UserProfile>(),
+          createInvoiceRepository: context.read<CreateInvoiceRepository>(),
+        ),
+      ),
       ChangeNotifierProvider<InvoiceViewModel>(
         create: (context) => InvoiceViewModel(
           mostRecentIssueInvoiceUseCase:
@@ -66,7 +74,6 @@ class InvoiceProviders {
           getInvoiceListUseCase: context.read<GetInvoiceListRepository>(),
           createInvoiceRepository: context.read<CreateInvoiceRepository>(),
           userProfile: context.read<UserProfile>(),
-          invoice: InvoiceEntity.empty(),
         ),
       ),
       Provider<GetBusinessPayerRepository>(

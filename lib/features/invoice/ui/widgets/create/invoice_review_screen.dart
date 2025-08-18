@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
-import '../../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../../../support/extensions/date_time_formatter.dart';
-import '../../../../../support/extensions/double_formatter.dart';
-
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../support/utils/app_routes.dart';
-
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
+import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
+import '../invoice_form_widget.dart';
 
 class InvoiceReviewScreen extends StatefulWidget {
   const InvoiceReviewScreen({super.key});
@@ -23,95 +19,30 @@ class InvoiceReviewScreen extends StatefulWidget {
 class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceViewModel>();
+    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            HeaderBackground(
-              titleColor: Tokens.colors.neutralLight.s500,
-              title: 'Revise as informações antes da emissão',
-              description:
-                  'Antes de emitirmos garanta que todas as informações estão corretas para a emissão da nota.',
-              descriptionColor: Tokens.colors.neutralLight.s600,
-              backgroundColor: Tokens.colors.darkBackground.s500,
-            ),
-            SizedBox(height: Tokens.spacing.s20),
-            Flex(
-              direction: Axis.vertical,
-              children: [
-                InvoiceReviewItemWidget(
-                  icon: Icons.local_hospital_outlined,
-                  title: 'Cliente',
-                  description: invoiceViewModel.invoice.payer.name,
-                  onTapChange: () {
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.businessPayer,
-                      arguments: {
-                        'isEditing': true,
-                        'returnTo': AppRoutes.invoiceReview
-                      },
-                    );
-                  },
-                ),
-                Divider(
-                  color: Tokens.colors.lightBackground.s500,
-                  height: 1,
-                  thickness: 1,
-                ),
-                InvoiceReviewItemWidget(
-                  icon: Icons.attach_money_outlined,
-                  title: 'Valor',
-                  description: invoiceViewModel.invoice.amount.value.toMoney(),
-                  onTapChange: () {
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.invoiceValue,
-                      arguments: {'isEditing': true},
-                    );
-                  },
-                ),
-                Divider(
-                  color: Tokens.colors.lightBackground.s500,
-                  height: 1,
-                  thickness: 1,
-                ),
-                InvoiceReviewItemWidget(
-                  icon: Icons.calendar_month_outlined,
-                  title: 'Data de emissão',
-                  description: invoiceViewModel.invoice.expectedDate.value
-                      .toFormattedString(DateFormatType.shortDisplay),
-                  onTapChange: () {
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.invoiceIssueDate,
-                    );
-                  },
-                ),
-                Divider(
-                  color: Tokens.colors.lightBackground.s500,
-                  height: 1,
-                  thickness: 1,
-                ),
-                InvoiceReviewItemWidget(
-                  icon: Icons.document_scanner_outlined,
-                  title: 'Descrição do serviço',
-                  description: invoiceViewModel.invoice.description.description,
-                  onTapChange: () {
-                    Navigator.of(context).pushNamed(
-                      AppRoutes.invoiceDescription,
-                      arguments: {
-                        'isEditing': true,
-                      },
-                    );
-                  },
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
+    void handleEmissionSuccess(BuildContext context) {
+      Navigator.of(context).popUntil((route) {
+        final match = route.settings.name == AppRoutes.invoice;
+        if (!match) return false;
+
+        Future.microtask(() {
+          context.read<InvoiceViewModel>().getMostRecentCommand.execute();
+        });
+
+        Future.microtask(() {
+          context.read<InvoiceViewModel>().pagingController.refresh();
+        });
+
+        return match;
+      });
+    }
+
+    return InvoiceFormWidget(
+      title: 'Revise as informações antes da emissão',
+      description:
+          'Antes de emitirmos garanta que todas as informações estão corretas para a emissão da nota.',
+      actions: SafeArea(
         minimum: EdgeInsets.only(bottom: Tokens.spacing.s48),
         child: AnimatedBuilder(
           animation: invoiceViewModel.createInvoiceCommand,
@@ -167,23 +98,6 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
         ),
       ),
     );
-  }
-
-  void handleEmissionSuccess(BuildContext context) {
-    Navigator.of(context).popUntil((route) {
-      final match = route.settings.name == AppRoutes.invoice;
-      if (!match) return false;
-
-      Future.microtask(() {
-        context.read<InvoiceViewModel>().getMostRecentCommand.execute();
-      });
-
-      Future.microtask(() {
-        context.read<InvoiceViewModel>().pagingController.refresh();
-      });
-
-      return match;
-    });
   }
 }
 

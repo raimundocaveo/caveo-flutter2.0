@@ -10,7 +10,7 @@ import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../domain/value-object/invoice_amout.dart';
-import '../../viewmodel/invoice_viewmodel.dart';
+import '../../viewmodel/invoice_form_viewmodel.dart';
 
 class InvoiceAmountScreen extends StatefulWidget {
   const InvoiceAmountScreen({super.key});
@@ -33,7 +33,8 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _valueController.value = TextEditingValue(
-        text: context.read<InvoiceViewModel>().invoice.amount.value.toMoney(),
+        text:
+            context.read<InvoiceFormViewModel>().invoice.amount.value.toMoney(),
       );
       setState(() {
         _formKey.currentState?.validate();
@@ -49,7 +50,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceViewModel>();
+    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
     return Form(
       key: _formKey,

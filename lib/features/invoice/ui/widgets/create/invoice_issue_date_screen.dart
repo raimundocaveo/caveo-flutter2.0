@@ -5,7 +5,7 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
 import '../../../../../support/utils/app_routes.dart';
-import '../../viewmodel/invoice_viewmodel.dart';
+import '../../viewmodel/invoice_form_viewmodel.dart';
 
 class InvoiceIssueDateScreen extends StatefulWidget {
   const InvoiceIssueDateScreen({super.key});
@@ -17,7 +17,7 @@ class InvoiceIssueDateScreen extends StatefulWidget {
 class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceViewModel>();
+    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
     return DefaultNewScaffold(
       title: 'Emitir nota fiscal',
       body: SingleChildScrollView(

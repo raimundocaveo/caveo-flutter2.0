@@ -8,7 +8,7 @@ import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../Personal_payers/ui/model/Personal_payer_item.dart';
 import '../../../invoice/domain/entities/payer.dart';
-import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 
 import '../../domain/personal_payer_entity.dart';
 import '../view_model/personal_payer_viewmodel.dart';
@@ -39,7 +39,7 @@ class _PersonalPayerTabState extends State<PersonalPayerTab> {
 
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceViewModel>();
+    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
     if (_viewModel.getPersonalPayerListCommand.isFailure) {
       return const Center(
         child: Text('Erro ao carregar clientes'),

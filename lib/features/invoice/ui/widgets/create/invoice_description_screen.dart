@@ -7,6 +7,7 @@ import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../domain/value-object/invoice_description.dart';
+import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 
 class InvoiceDescriptionScreen extends StatefulWidget {
@@ -32,7 +33,11 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _valueController.value = TextEditingValue(
-        text: context.read<InvoiceViewModel>().invoice.description.description,
+        text: context
+            .read<InvoiceFormViewModel>()
+            .invoice
+            .description
+            .description,
       );
 
       setState(() {
@@ -51,7 +56,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceViewModel>();
+    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
     return Form(
       key: _formKey,
       child: ScrollableScaffold(

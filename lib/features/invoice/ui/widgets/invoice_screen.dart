@@ -13,6 +13,7 @@ import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
+import '../viewmodel/invoice_form_viewmodel.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
 
@@ -78,7 +79,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   }
 
   Future<void> createInvoice() async {
-    final viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
+    final viewModel = Provider.of<InvoiceFormViewModel>(context, listen: false);
     viewModel.resetInvoice();
     await Navigator.of(context).pushNamed(AppRoutes.businessPayer);
   }
