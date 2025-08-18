@@ -24,19 +24,20 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
     void handleEmissionSuccess(BuildContext context) {
-      Navigator.of(context).popUntil((route) {
-        final match = route.settings.name == AppRoutes.invoice;
-        if (!match) return false;
+      Navigator.of(context).pushNamedAndRemoveUntil(
+        AppRoutes.invoiceDetail,
+        ModalRoute.withName(AppRoutes.invoice),
+        arguments: {
+          'id': invoiceViewModel.invoice.id,
+        },
+      );
 
-        Future.microtask(() {
-          context.read<InvoiceViewModel>().getMostRecentCommand.execute();
-        });
+      Future.microtask(() {
+        context.read<InvoiceViewModel>().getMostRecentCommand.execute();
+      });
 
-        Future.microtask(() {
-          context.read<InvoiceViewModel>().pagingController.refresh();
-        });
-
-        return match;
+      Future.microtask(() {
+        context.read<InvoiceViewModel>().pagingController.refresh();
       });
     }
 

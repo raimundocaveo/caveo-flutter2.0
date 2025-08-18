@@ -47,9 +47,9 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.getInvoiceCommand.addListener(_listener);
       final params =
-          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
 
-      invoiceId = params['id'] as String?;
+      invoiceId = params?['id'] as String?;
 
       if (invoiceId == null) {
         return navigateToErrorScreen();
