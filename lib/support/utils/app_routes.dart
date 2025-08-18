@@ -5,6 +5,7 @@ class AppRoutes {
   static const String invoiceReview = 'invoice/review';
   static const String invoiceEditReview = 'invoice/edit/review';
   static const String invoiceIssueDate = 'invoice/issue-date';
+  static const String invoiceDuplicateReview = 'invoice/duplicate/review';
   static const String invoiceDetail = 'invoice/detail';
   static const String loadingCreatingInvoice = 'invoice/loading';
   static const String error = 'error';

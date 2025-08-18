@@ -73,6 +73,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
                     final isEditing = formVm.formMode == FormMode.edit;
                     final isCreating = formVm.formMode == FormMode.create;
+                    final isDuplicating = formVm.formMode == FormMode.duplicate;
 
                     if (isEditing) {
                       Navigator.of(context)
@@ -80,10 +81,9 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                       return;
                     }
 
-                    if (returnTo != null) {
-                      Navigator.of(context).popUntil(
-                        ModalRoute.withName(returnTo!),
-                      );
+                    if (isDuplicating) {
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.invoiceDuplicateReview);
                       return;
                     }
 

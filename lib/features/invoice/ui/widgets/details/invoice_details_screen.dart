@@ -99,30 +99,60 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                 enabled: viewModel.getInvoiceCommand.isRunning,
                 child: SafeArea(
                   minimum: EdgeInsets.all(Tokens.spacing.s20),
-                  child: Visibility(
-                    visible: viewModel.canEditInvoice,
-                    child: ButtonWidget(
-                      text: 'Editar nota fiscal',
-                      onPressed: () {
-                        final vm = Provider.of<InvoiceFormViewModel>(
-                          context,
-                          listen: false,
-                        );
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Visibility(
+                        visible: viewModel.canDuplicateInvoice,
+                        child: ButtonWidget(
+                          text: 'Duplicar nota fiscal',
+                          onPressed: () {
+                            final vm = Provider.of<InvoiceFormViewModel>(
+                              context,
+                              listen: false,
+                            );
 
-                        try {
-                          vm.update = viewModel.createInvoiceEntity();
-                          vm.formMode = FormMode.edit;
-                          Navigator.pushNamed(
-                            context,
-                            AppRoutes.invoiceEditReview,
-                          );
-                        } on ArgumentError {
-                          navigateToErrorScreen();
-                        } on Exception {
-                          navigateToErrorScreen();
-                        }
-                      },
-                    ),
+                            try {
+                              vm.update = viewModel.duplicateInvoiceEntity();
+                              vm.formMode = FormMode.duplicate;
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.invoiceDuplicateReview,
+                              );
+                            } on ArgumentError {
+                              navigateToErrorScreen();
+                            } on Exception {
+                              navigateToErrorScreen();
+                            }
+                          },
+                        ),
+                      ),
+                      Visibility(
+                        visible: viewModel.canEditInvoice,
+                        child: ButtonWidget(
+                          text: 'Editar nota fiscal',
+                          onPressed: () {
+                            final vm = Provider.of<InvoiceFormViewModel>(
+                              context,
+                              listen: false,
+                            );
+
+                            try {
+                              vm.update = viewModel.createInvoiceEntity();
+                              vm.formMode = FormMode.edit;
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.invoiceEditReview,
+                              );
+                            } on ArgumentError {
+                              navigateToErrorScreen();
+                            } on Exception {
+                              navigateToErrorScreen();
+                            }
+                          },
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               );

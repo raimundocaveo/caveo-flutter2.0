@@ -11,7 +11,7 @@ import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
 
-enum FormMode { create, edit, review }
+enum FormMode { create, edit, review, duplicate }
 
 class InvoiceFormViewModel extends ChangeNotifier {
   final CreateInvoiceRepository _createInvoiceRepository;

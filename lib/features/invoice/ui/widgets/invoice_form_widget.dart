@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../design-system/tokens.dart';
-import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
-import '../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../support/utils/app_routes.dart';
-import '../../../loading_state/ui/widgets/loading_screen.dart';
 import '../viewmodel/invoice_form_viewmodel.dart';
-import '../viewmodel/invoice_viewmodel.dart';
 import 'create/invoice_review_screen.dart';
 
 class InvoiceFormWidget extends StatefulWidget {

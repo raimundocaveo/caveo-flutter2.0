@@ -18,6 +18,7 @@ import '../../features/invoice/ui/widgets/create/invoice_description_screen.dart
 import '../../features/invoice/ui/widgets/create/invoice_issue_date_screen.dart';
 import '../../features/invoice/ui/widgets/create/invoice_review_screen.dart';
 import '../../features/invoice/ui/widgets/details/invoice_details_screen.dart';
+import '../../features/invoice/ui/widgets/duplicate/invoice_duplicate_review_screen.dart';
 import '../../features/invoice/ui/widgets/edit/invoice_edit_review_screen.dart';
 import '../../features/invoice/ui/widgets/invoice_screen.dart';
 import '../../features/menu/menu_factory.dart';
@@ -214,6 +215,8 @@ class MobileRouter {
     AppRoutes.invoiceDetail: (_) => const InvoiceDetailScreen(),
     AppRoutes.error: (_) => const ErrorScreen(),
     AppRoutes.invoiceEditReview: (_) => const InvoiceEditReviewScreen(),
+    AppRoutes.invoiceDuplicateReview: (_) =>
+        const InvoiceDuplicateReviewScreen(),
 
     // business payer
     AppRoutes.businessPayer: (_) => const BusinessPayerScreen(),

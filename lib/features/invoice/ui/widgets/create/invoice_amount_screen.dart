@@ -123,6 +123,11 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
               return;
             }
 
+            if (vm.formMode == FormMode.duplicate) {
+              Navigator.of(context).pushNamed(AppRoutes.invoiceDuplicateReview);
+              return;
+            }
+
             Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
           },
           text: 'Continuar',

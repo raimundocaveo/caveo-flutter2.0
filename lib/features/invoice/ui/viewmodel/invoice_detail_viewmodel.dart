@@ -8,6 +8,7 @@ import '../../../business_payers/domain/business_payer_entity.dart';
 import '../../data/repository/get_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/payer.dart';
+import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
@@ -100,6 +101,36 @@ class InvoiceDetailViewModel extends ChangeNotifier {
 
     final status = _invoice?.status;
     return status == InvoiceStatusValueObject.toEmit();
+  }
+
+  bool get canDuplicateInvoice {
+    if (_invoice == null) {
+      return false;
+    }
+
+    final status = _invoice?.status;
+    return status == InvoiceStatusValueObject.emitted();
+  }
+
+  InvoiceEntity duplicateInvoiceEntity() {
+    final invoice = _invoice;
+    if (invoice == null) {
+      throw ArgumentError('Invoice is null');
+    }
+    final duplicatedInvoice = InvoiceEntity.empty();
+
+    return duplicatedInvoice.copyWith(
+      id: invoice.id,
+      payer: PayerEntity.createBusinessPayer(
+        businessPayer: BusinessPayerEntity.create(
+            id: invoice.businessPayer.id,
+            name: invoice.businessPayer.name,
+            documentNumber: invoice.businessPayer.documentNumber.value),
+      ),
+      amount: InvoiceAmountValueObject.create(
+        invoice.total,
+      ),
+    );
   }
 
   InvoiceEntity createInvoiceEntity() {
