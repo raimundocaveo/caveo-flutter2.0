@@ -149,7 +149,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                           );
 
                           try {
-                            vm.update = viewModel.createInvoiceEntity();
+                            vm.update = viewModel.editInvoiceEntity();
                             vm.formMode = FormMode.edit;
                             Navigator.pushNamed(
                               context,

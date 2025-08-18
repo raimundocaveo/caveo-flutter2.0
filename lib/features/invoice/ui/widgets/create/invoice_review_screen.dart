@@ -7,6 +7,7 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
+import '../../../domain/entities/invoice.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';
@@ -76,10 +77,23 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                           invoiceViewModel.createInvoiceCommand.isRunning,
                       isDisabled:
                           invoiceViewModel.createInvoiceCommand.isRunning,
-                      onPressed: () => {
+                      onPressed: () {
+                        final validating = invoiceViewModel.invoice.validate();
+
+                        if (validating.isError()) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                validating.exceptionOrNull()?.toString() ??
+                                    'Erro ao validar nota fiscal',
+                              ),
+                            ),
+                          );
+                          return;
+                        }
                         invoiceViewModel.createInvoiceCommand.execute(
                           timeout: const Duration(seconds: 10),
-                        ),
+                        );
                         Navigator.of(context).push(
                           context.createPageUpTransition(
                             LoadingScreen(
@@ -95,7 +109,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                                   'Sua solicitação de emissão de nota fiscal foi feita com sucesso.',
                             ),
                           ),
-                        )
+                        );
                       },
                     ),
                     SizedBox(height: Tokens.spacing.s12),

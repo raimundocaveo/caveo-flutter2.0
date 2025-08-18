@@ -17,7 +17,7 @@ class InvoiceAmountValueObject {
     final instance = InvoiceAmountValueObject._(value);
     final validate = instance.validate();
     if (!validate.isValid) {
-      throw ArgumentError(validate.exceptions.first.message);
+      throw ArgumentError(validate.exceptions.first.message.toString());
     }
     return InvoiceAmountValueObject._(value);
   }

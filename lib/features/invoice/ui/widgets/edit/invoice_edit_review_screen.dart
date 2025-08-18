@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_dart/result_dart.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/constants.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
@@ -64,10 +67,22 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
                           invoiceViewModel.updateInvoiceCommand.isRunning,
                       isDisabled:
                           invoiceViewModel.updateInvoiceCommand.isRunning,
-                      onPressed: () => {
+                      onPressed: () {
+                        final validating = invoiceViewModel.invoice.validate();
+
+                        if (validating.isError()) {
+                          showDefaultBottomSheet(
+                            title: validating.exceptionOrNull()?.toString() ??
+                                'Erro ao validar',
+                            iconPath: Constants.icRedClosePath,
+                            cancelButtonLabel: 'Fechar',
+                            onTapCancelButton: Navigator.of(context).pop,
+                          );
+                          return;
+                        }
                         invoiceViewModel.updateInvoiceCommand.execute(
                           timeout: const Duration(seconds: 10),
-                        ),
+                        );
                         Navigator.of(context).push(
                           context.createPageUpTransition(
                             LoadingScreen(
@@ -82,7 +97,7 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
                                   'Sua nota fiscal foi atualizada com sucesso',
                             ),
                           ),
-                        )
+                        );
                       },
                     ),
                     SizedBox(height: Tokens.spacing.s12),

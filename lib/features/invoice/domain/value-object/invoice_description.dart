@@ -9,7 +9,7 @@ class InvoiceDescriptionValueObject {
     final result = InvoiceDescriptionValidator().validate(description);
 
     if (!result.isValid) {
-      throw ArgumentError(result.exceptions.first.message);
+      throw ArgumentError(result.exceptions.first.message.toString());
     }
 
     return InvoiceDescriptionValueObject._(description);

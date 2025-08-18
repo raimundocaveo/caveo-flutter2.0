@@ -60,7 +60,7 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ButtonWidget(
-                    text: 'Confirmar alterações',
+                    text: 'Emitir nota fiscal',
                     isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
                     isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
                     onPressed: () => {

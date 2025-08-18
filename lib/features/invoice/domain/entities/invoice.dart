@@ -1,3 +1,6 @@
+import 'package:result_dart/result_dart.dart';
+
+import '../../../../support/extensions/general_extensions.dart';
 import '../value-object/invoice_amout.dart';
 import '../value-object/invoice_description.dart';
 import '../value-object/invoice_issue_date.dart';
@@ -65,5 +68,25 @@ class InvoiceEntity {
       expectedDate: expectedDate ?? this.expectedDate,
       status: status ?? this.status,
     );
+  }
+
+  Result<InvoiceEntity> validate() {
+    try {
+      return Success(InvoiceEntity.create(
+        id: id,
+        payer: payer,
+        amount: InvoiceAmountValueObject.create(amount.value).value,
+        description:
+            InvoiceDescriptionValueObject.create(description.description)
+                .description,
+        expectedDate:
+            InvoiceExpectedDateValueObject.create(expectedDate.value).value,
+        status: status,
+      ));
+    } on ArgumentError catch (e) {
+      return Failure(ValidationException(e.message));
+    } on Exception catch (e) {
+      return Failure(ValidationException(e.toString()));
+    }
   }
 }

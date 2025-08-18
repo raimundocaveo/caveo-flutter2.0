@@ -10,6 +10,8 @@ import '../../data/repository/get_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/payer.dart';
 import '../../domain/value-object/invoice_amout.dart';
+import '../../domain/value-object/invoice_description.dart';
+import '../../domain/value-object/invoice_issue_date.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
@@ -149,15 +151,21 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       amount: InvoiceAmountValueObject.create(
         invoice.total,
       ),
+      expectedDate: InvoiceExpectedDateValueObject.create(
+        DateTime.now(),
+      ),
     );
   }
 
-  InvoiceEntity createInvoiceEntity() {
+  InvoiceEntity editInvoiceEntity() {
     final invoice = _invoice;
     if (invoice == null) {
       throw ArgumentError('Invoice is null');
     }
-    return InvoiceEntity.create(
+
+    final editedInvoice = InvoiceEntity.empty();
+
+    return editedInvoice.copyWith(
       id: invoice.id,
       payer: PayerEntity.createBusinessPayer(
         businessPayer: BusinessPayerEntity.create(
@@ -165,10 +173,12 @@ class InvoiceDetailViewModel extends ChangeNotifier {
             name: invoice.businessPayer.name,
             documentNumber: invoice.businessPayer.documentNumber.value),
       ),
-      amount: invoice.total,
-      description: invoice.description,
-      expectedDate: DateTime.parse(invoice.expectedDate!),
-      status: invoice.status.status,
+      amount: InvoiceAmountValueObject.empty()..value = invoice.total,
+      description: InvoiceDescriptionValueObject.empty()
+        ..description = invoice.description,
+      expectedDate: InvoiceExpectedDateValueObject.empty()
+        ..value =
+            DateTime.tryParse(invoice.expectedDate ?? '') ?? DateTime.now(),
     );
   }
 }
