@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../business_payers/domain/business_payer_entity.dart';
+import '../../data/repository/cancel_invoice_repository.dart';
 import '../../data/repository/get_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/payer.dart';
@@ -14,8 +15,10 @@ import '../model/invoice_list_item.dart';
 
 class InvoiceDetailViewModel extends ChangeNotifier {
   final GetInvoiceRepository _getInvoiceRepository;
+  final CancelInvoiceRepository _cancelInvoiceRepository;
   late final getInvoiceCommand = Command1(_getInvoice);
   late final downloadFileCommand = Command1(_downloadFile);
+  late final cancelInvoiceCommand = Command1(_cancelInvoice);
   InvoiceListItem? _invoice;
 
   InvoiceListItem? get invoice => _invoice;
@@ -73,7 +76,9 @@ class InvoiceDetailViewModel extends ChangeNotifier {
 
   InvoiceDetailViewModel({
     required GetInvoiceRepository getInvoiceRepository,
-  }) : _getInvoiceRepository = getInvoiceRepository;
+    required CancelInvoiceRepository cancelInvoiceRepository,
+  })  : _getInvoiceRepository = getInvoiceRepository,
+        _cancelInvoiceRepository = cancelInvoiceRepository;
 
   AsyncResult<Unit> _getInvoice(String invoiceId) async {
     final result = await _getInvoiceRepository.getInvoiceById(invoiceId);
@@ -110,6 +115,20 @@ class InvoiceDetailViewModel extends ChangeNotifier {
 
     final status = _invoice?.status;
     return status == InvoiceStatusValueObject.emitted();
+  }
+
+  bool get canCancelInvoice {
+    if (_invoice == null) {
+      return false;
+    }
+
+    final status = _invoice?.status;
+    return status == InvoiceStatusValueObject.toEmit() ||
+        status == InvoiceStatusValueObject.emitted();
+  }
+
+  AsyncResult<Unit> _cancelInvoice(int invoiceId) async {
+    return await _cancelInvoiceRepository.cancelInvoice(invoiceId);
   }
 
   InvoiceEntity duplicateInvoiceEntity() {

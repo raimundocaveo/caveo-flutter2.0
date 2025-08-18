@@ -8,6 +8,8 @@ import '../../business_payers/ui/view_model/business_payer_viewmodel.dart';
 import '../../personal_payers/data/repository/get_personal_payer_repository.dart';
 import '../../personal_payers/data/repository/get_personal_payer_repository_impl.dart';
 import '../../personal_payers/ui/view_model/personal_payer_viewmodel.dart';
+import '../data/repository/cancel_invoice_repository.dart';
+import '../data/repository/cancel_invoice_repository_impl.dart';
 import '../data/repository/create_invoice_repository.dart';
 import '../data/repository/create_invoice_repository_impl.dart';
 import '../data/repository/get_invoice_list_repository.dart';
@@ -18,6 +20,8 @@ import '../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository_impl.dart';
 import '../data/repository/update_invoice_repository.dart';
 import '../data/repository/update_invoice_repository_impl.dart';
+import '../data/services/cancel_invoice_gateway.dart';
+import '../data/services/cancel_invoice_gateway_impl.dart';
 import '../data/services/create_invoice_gateway.dart';
 import '../data/services/create_invoice_gateway_impl.dart';
 import '../data/services/get_invoice_gateway.dart';
@@ -124,9 +128,19 @@ class InvoiceProviders {
           gateway: context.read<GetInvoiceGateway>(),
         ),
       ),
+      Provider<CancelInvoiceGateway>(
+        create: (context) => CancelInvoiceGatewayImpl(
+            client: AsyncHttpClient(type: HttpClientType.accountingService)),
+      ),
+      Provider<CancelInvoiceRepository>(
+        create: (context) => CancelInvoiceRepositoryImpl(
+          gateway: context.read<CancelInvoiceGateway>(),
+        ),
+      ),
       ChangeNotifierProvider<InvoiceDetailViewModel>(
         create: (context) => InvoiceDetailViewModel(
           getInvoiceRepository: context.read<GetInvoiceRepository>(),
+          cancelInvoiceRepository: context.read<CancelInvoiceRepository>(),
         ),
       ),
     ];

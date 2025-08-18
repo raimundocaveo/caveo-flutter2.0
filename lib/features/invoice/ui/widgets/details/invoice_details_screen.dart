@@ -4,13 +4,12 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/double_formatter.dart';
+import '../../../../../support/extensions/string_formatter.dart';
 import '../../../../../support/utils/app_routes.dart';
-import '../../../../business_payers/domain/business_payer_entity.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
-import '../../../domain/entities/invoice.dart';
-import '../../../domain/entities/payer.dart';
 import '../../viewmodel/invoice_detail_viewmodel.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
+import '../../viewmodel/invoice_viewmodel.dart';
 import 'about_invoice_widget.dart';
 import 'about_payer_service.dart';
 import 'about_user_service.dart';
@@ -31,32 +30,27 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   late InvoiceDetailViewModel viewModel;
   late String? invoiceId;
 
-  void _getDetail(String? id) {
-    if (id == null) {
-      return navigateToErrorScreen();
-    }
-
-    viewModel.getInvoiceCommand.execute(id);
-  }
-
   @override
   void initState() {
     super.initState();
     viewModel = Provider.of<InvoiceDetailViewModel>(context, listen: false);
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      viewModel.getInvoiceCommand.addListener(_listener);
-      final params =
-          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    viewModel.cancelInvoiceCommand.addListener(_listenerCancel);
+    viewModel.getInvoiceCommand.addListener(_listener);
+    WidgetsBinding.instance.addPostFrameCallback(runGetDetails);
+  }
 
-      invoiceId = params?['id'] as String?;
+  void runGetDetails(_) {
+    final params =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
 
-      if (invoiceId == null) {
-        return navigateToErrorScreen();
-      }
+    invoiceId = params?['id'] as String?;
 
-      _getDetail(invoiceId);
-    });
+    if (invoiceId == null) {
+      return navigateToErrorScreen();
+    }
+
+    viewModel.getInvoiceCommand.execute(invoiceId!);
   }
 
   void navigateToErrorScreen() {
@@ -67,6 +61,20 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
         'message': 'Não foi possível carregar os detalhes da nota fiscal.',
       },
     );
+  }
+
+  void _listenerCancel() {
+    if (viewModel.cancelInvoiceCommand.isFailure) {
+      return navigateToErrorScreen();
+    }
+
+    if (viewModel.cancelInvoiceCommand.isSuccess) {
+      Future.microtask(() {
+        context.read<InvoiceViewModel>().pagingController.refresh();
+      });
+
+      return runGetDetails(invoiceId!);
+    }
   }
 
   void _listener() {
@@ -93,70 +101,105 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
           color: Tokens.colors.neutralLight.s50,
         ),
         child: AnimatedBuilder(
-            animation: viewModel.getInvoiceCommand,
-            builder: (context, snapshot) {
-              return Skeletonizer(
-                enabled: viewModel.getInvoiceCommand.isRunning,
-                child: SafeArea(
-                  minimum: EdgeInsets.all(Tokens.spacing.s20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Visibility(
-                        visible: viewModel.canDuplicateInvoice,
-                        child: ButtonWidget(
-                          text: 'Duplicar nota fiscal',
-                          onPressed: () {
-                            final vm = Provider.of<InvoiceFormViewModel>(
-                              context,
-                              listen: false,
-                            );
+          animation: Listenable.merge([
+            viewModel.getInvoiceCommand,
+            viewModel.cancelInvoiceCommand,
+          ]),
+          builder: (context, snapshot) {
+            return Skeletonizer(
+              enabled: viewModel.getInvoiceCommand.isRunning,
+              child: SafeArea(
+                minimum: EdgeInsets.all(Tokens.spacing.s20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Visibility(
+                      visible: viewModel.canDuplicateInvoice,
+                      child: ButtonWidget(
+                        text: 'Duplicar nota fiscal',
+                        onPressed: () {
+                          final vm = Provider.of<InvoiceFormViewModel>(
+                            context,
+                            listen: false,
+                          );
 
-                            try {
-                              vm.update = viewModel.duplicateInvoiceEntity();
-                              vm.formMode = FormMode.duplicate;
-                              Navigator.pushNamed(
-                                context,
-                                AppRoutes.invoiceDuplicateReview,
-                              );
-                            } on ArgumentError {
-                              navigateToErrorScreen();
-                            } on Exception {
-                              navigateToErrorScreen();
-                            }
-                          },
-                        ),
-                      ),
-                      Visibility(
-                        visible: viewModel.canEditInvoice,
-                        child: ButtonWidget(
-                          text: 'Editar nota fiscal',
-                          onPressed: () {
-                            final vm = Provider.of<InvoiceFormViewModel>(
+                          try {
+                            vm.update = viewModel.duplicateInvoiceEntity();
+                            vm.formMode = FormMode.duplicate;
+                            Navigator.pushNamed(
                               context,
-                              listen: false,
+                              AppRoutes.invoiceDuplicateReview,
                             );
-
-                            try {
-                              vm.update = viewModel.createInvoiceEntity();
-                              vm.formMode = FormMode.edit;
-                              Navigator.pushNamed(
-                                context,
-                                AppRoutes.invoiceEditReview,
-                              );
-                            } on ArgumentError {
-                              navigateToErrorScreen();
-                            } on Exception {
-                              navigateToErrorScreen();
-                            }
-                          },
-                        ),
+                          } on ArgumentError {
+                            navigateToErrorScreen();
+                          } on Exception {
+                            navigateToErrorScreen();
+                          }
+                        },
                       ),
-                    ],
-                  ),
+                    ),
+                    Visibility(
+                      visible: viewModel.canEditInvoice,
+                      child: ButtonWidget(
+                        text: 'Editar nota fiscal',
+                        onPressed: () {
+                          final vm = Provider.of<InvoiceFormViewModel>(
+                            context,
+                            listen: false,
+                          );
+
+                          try {
+                            vm.update = viewModel.createInvoiceEntity();
+                            vm.formMode = FormMode.edit;
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.invoiceEditReview,
+                            );
+                          } on ArgumentError {
+                            navigateToErrorScreen();
+                          } on Exception {
+                            navigateToErrorScreen();
+                          }
+                        },
+                      ),
+                    ),
+                    Visibility(
+                      visible: viewModel.canCancelInvoice,
+                      child: SizedBox(
+                        height: Tokens.spacing.s12,
+                      ),
+                    ),
+                    Visibility(
+                      visible: viewModel.canCancelInvoice,
+                      child: ButtonWidget(
+                        isLoading: viewModel.cancelInvoiceCommand.isRunning,
+                        variant: ButtonVariant.secondary,
+                        text: 'Cancelar nota fiscal',
+                        onPressed: () {
+                          final invoiceId = viewModel.invoice?.id;
+                          if (invoiceId == null) {
+                            navigateToErrorScreen();
+                            return;
+                          }
+
+                          try {
+                            viewModel.cancelInvoiceCommand.execute(
+                              invoiceId.toInteger(),
+                            );
+                          } on ArgumentError {
+                            navigateToErrorScreen();
+                          } on Exception {
+                            navigateToErrorScreen();
+                          }
+                        },
+                      ),
+                    ),
+                  ],
                 ),
-              );
-            }),
+              ),
+            );
+          },
+        ),
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -164,7 +207,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
         ),
         child: RefreshIndicator(
           onRefresh: () async {
-            _getDetail(invoiceId);
+            runGetDetails(invoiceId);
           },
           child: SingleChildScrollView(
             child: Column(
