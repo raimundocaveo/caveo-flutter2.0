@@ -19,11 +19,21 @@ class _InvoiceDownloadSectionWidgetState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _PDFSection(),
+        Visibility(
+          visible:
+              context.watch<InvoiceDetailViewModel>().invoice?.pdfFileUrl !=
+                  null,
+          child: _PDFSection(),
+        ),
         SizedBox(
           height: Tokens.spacing.s8,
         ),
-        _XMLSection(),
+        Visibility(
+          visible:
+              context.watch<InvoiceDetailViewModel>().invoice?.xmlFileUrl !=
+                  null,
+          child: _XMLSection(),
+        ),
       ],
     );
   }
