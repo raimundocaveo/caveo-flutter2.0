@@ -23,10 +23,6 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final invoiceViewModel = context.read<InvoiceFormViewModel>();
-      invoiceViewModel.formMode = FormMode.review;
-    });
   }
 
   @override
