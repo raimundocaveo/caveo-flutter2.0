@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-
 import '../../design-system/tokens.dart';
 import 'default_new_scaffold.dart';
 
@@ -35,10 +34,14 @@ class ScrollableScaffold extends StatelessWidget {
             ),
           ),
           if (floatingFooter != null)
-            Positioned(
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOutCubic,
               left: 0,
               right: 0,
-              bottom: bottom(bottomInset),
+              bottom: bottomInset > 0
+                  ? Tokens.spacing.s8
+                  : bottomInset + Tokens.spacing.s8,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
                 child: SafeArea(
@@ -50,11 +53,5 @@ class ScrollableScaffold extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  double bottom(double bottomInset) {
-    return bottomInset > 0
-        ? Tokens.spacing.s48
-        : bottomInset + Tokens.spacing.s20;
   }
 }
