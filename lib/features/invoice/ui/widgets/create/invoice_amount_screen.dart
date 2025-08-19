@@ -9,6 +9,8 @@ import '../../../../../support/components/scrollable_scaffold.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
 import '../../../../../support/utils/app_routes.dart';
+import '../../../../net_income/ui/net_income_viewmodel.dart';
+import '../../../../net_income/ui/net_income_widget.dart';
 import '../../../domain/value-object/invoice_amout.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 
@@ -23,6 +25,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   final TextEditingController _valueController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _wasEdited = false;
+  final _focusNode = FocusNode();
 
   @override
   void initState() {
@@ -37,6 +40,16 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
         _formKey.currentState?.validate();
       });
     });
+
+    _focusNode.addListener(() {
+      if (_focusNode.hasFocus) return;
+
+      final amount = context.read<InvoiceFormViewModel>().invoice.amount.value;
+
+      if (amount > 0) {
+        context.read<NetIncomeViewModel>().simulateCommand.execute(amount);
+      }
+    });
   }
 
   @override
@@ -49,88 +62,98 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
-    return Form(
-      key: _formKey,
-      child: ScrollableScaffold(
-        title: 'Emitir nota fiscal',
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Informe o valor da nota fiscal',
-              style: Tokens.typography.heading02Medium.copyWith(
-                color: Tokens.colors.neutralDark.s700,
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      behavior: HitTestBehavior.translucent,
+      child: Form(
+        key: _formKey,
+        child: ScrollableScaffold(
+          title: 'Emitir nota fiscal',
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Informe o valor da nota fiscal',
+                style: Tokens.typography.heading02Medium.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
+                ),
               ),
-            ),
-            SizedBox(height: Tokens.spacing.s24),
-            UnderlineTextInput(
-              keyboardType: TextInputType.number,
-              controller: _valueController,
-              hintText: 'R\$ 0,00',
-              rightIcon: const Icon(Icons.close),
-              onChanged: (value) {
-                if (!_wasEdited) {
-                  setState(() => _wasEdited = true);
-                }
-                invoiceViewModel.updateAmount(value);
-                setState(() {});
-              },
-              validator: (value) {
-                if (!_wasEdited) return null;
-                try {
-                  InvoiceAmountValueObject.create(
-                    value?.moneyToDouble() ?? 0,
-                  );
-                  return null;
-                } on ArgumentError catch (e) {
-                  return e.message;
-                } on Object {
-                  return 'Valor inválido';
-                }
-              },
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                CurrencyInputFormatter(),
-              ],
-              onTapIcon: () => _valueController.clear(),
-            ),
-            SizedBox(height: Tokens.spacing.s4),
-            Text(
-              'Valor da nota fiscal',
-              style: Tokens.typography.paragraph02Regular.copyWith(
-                color: Tokens.colors.neutral.s600,
+              SizedBox(height: Tokens.spacing.s24),
+              UnderlineTextInput(
+                focusNode: _focusNode,
+                keyboardType: TextInputType.number,
+                controller: _valueController,
+                hintText: 'R\$ 0,00',
+                rightIcon: const Icon(Icons.close),
+                onChanged: (value) {
+                  if (!_wasEdited) {
+                    setState(() => _wasEdited = true);
+                  }
+                  invoiceViewModel.updateAmount(value);
+
+                  setState(() {});
+                },
+                validator: (value) {
+                  if (!_wasEdited) return null;
+                  try {
+                    InvoiceAmountValueObject.create(
+                      value?.moneyToDouble() ?? 0,
+                    );
+                    return null;
+                  } on ArgumentError catch (e) {
+                    return e.message;
+                  } on Object {
+                    return 'Valor inválido';
+                  }
+                },
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  CurrencyInputFormatter(),
+                ],
+                onTapIcon: () => _valueController.clear(),
               ),
-            ),
-          ],
-        ),
-        floatingFooter: ButtonWidget(
-          isDisabled: !_wasEdited || _formKey.currentState?.validate() == false,
-          onPressed: () {
-            final vm =
-                Provider.of<InvoiceFormViewModel>(context, listen: false);
+              SizedBox(height: Tokens.spacing.s4),
+              Text(
+                'Valor da nota fiscal',
+                style: Tokens.typography.paragraph02Regular.copyWith(
+                  color: Tokens.colors.neutral.s600,
+                ),
+              ),
+              SizedBox(height: Tokens.spacing.s24),
+              const NetIncomeWidget()
+            ],
+          ),
+          floatingFooter: ButtonWidget(
+            isDisabled:
+                !_wasEdited || _formKey.currentState?.validate() == false,
+            onPressed: () {
+              final vm =
+                  Provider.of<InvoiceFormViewModel>(context, listen: false);
 
-            if (vm.formMode == FormMode.review) {
-              Navigator.of(context).popUntil(
-                ModalRoute.withName(AppRoutes.invoiceReview),
-              );
-              return;
-            }
+              if (vm.formMode == FormMode.review) {
+                Navigator.of(context).popUntil(
+                  ModalRoute.withName(AppRoutes.invoiceReview),
+                );
+                return;
+              }
 
-            if (vm.formMode == FormMode.edit) {
-              Navigator.of(context).popUntil(
-                ModalRoute.withName(AppRoutes.invoiceEditReview),
-              );
-              return;
-            }
+              if (vm.formMode == FormMode.edit) {
+                Navigator.of(context).popUntil(
+                  ModalRoute.withName(AppRoutes.invoiceEditReview),
+                );
+                return;
+              }
 
-            if (vm.formMode == FormMode.duplicate) {
-              Navigator.of(context).pushNamed(AppRoutes.invoiceDuplicateReview);
-              return;
-            }
+              if (vm.formMode == FormMode.duplicate) {
+                Navigator.of(context)
+                    .pushNamed(AppRoutes.invoiceDuplicateReview);
+                return;
+              }
 
-            Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
-          },
-          text: 'Continuar',
+              Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
+            },
+            text: 'Continuar',
+          ),
         ),
       ),
     );

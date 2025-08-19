@@ -5,6 +5,7 @@ import '../core/domain/entities/user_profile.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../features/invoice/providers/invoice_provider.dart';
+import '../features/net_income/providers/net_income_provider.dart';
 import '../features/terms/providers/terms_providers.dart';
 import '../features/v2/onboarding/providers/onboarding_providers.dart';
 import '../support/utils/push_notification.dart';
@@ -99,6 +100,7 @@ class AppModule extends StatelessWidget {
             create: (context) => ContactButtonViewModel()),
         ...OnboardingProviders().execute(),
         ...TermsProviders().execute(),
+        ...NetIncomeProvider().execute(),
         ...InvoiceProviders().execute()
       ],
       child: const CaveoApp(),

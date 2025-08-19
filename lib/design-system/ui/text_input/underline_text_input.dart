@@ -23,6 +23,7 @@ class UnderlineTextInput extends TextInputWidget {
     List<TextInputFormatter>? inputFormatters,
     bool readonly = false,
     TextInputType keyboardType = TextInputType.text,
+    FocusNode? focusNode,
   }) : super(
           key: key,
           label: label,
@@ -42,6 +43,7 @@ class UnderlineTextInput extends TextInputWidget {
           readonly: readonly,
           keyboardType: keyboardType,
           inputFormatters: inputFormatters,
+          focusNode: focusNode,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
