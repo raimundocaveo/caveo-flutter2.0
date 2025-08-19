@@ -64,4 +64,26 @@ class LocalizationServiceImpl implements LocalizationService {
 
     return PropertyType.coworking;
   }
+
+  @override
+  AsyncResult<OpeningCity> getCity(
+      {required String name, required String uf}) async {
+    final response = await httpClient.get(
+      '/cities',
+      queryParameters: {'name': name, 'uf': uf},
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar cidade'));
+    }
+
+    final data = response.getOrNull()?.data;
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar cidade'));
+    }
+
+    final city = OpeningCity.fromJson(data);
+
+    return Success(city);
+  }
 }
