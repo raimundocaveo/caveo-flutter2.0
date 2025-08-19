@@ -143,7 +143,7 @@ class InvoiceContainerIcon extends StatelessWidget {
       decoration: BoxDecoration(
         color:
             Provider.of<InvoiceViewModel>(context).getBackgroundColor(status),
-        borderRadius: BorderRadius.circular(Tokens.spacing.s4),
+        borderRadius: BorderRadius.circular(Tokens.spacing.s80),
       ),
       padding: EdgeInsets.all(Tokens.spacing.s8),
       child: Icon(

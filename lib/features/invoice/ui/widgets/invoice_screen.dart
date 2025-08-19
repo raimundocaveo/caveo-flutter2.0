@@ -132,9 +132,9 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Nota Fiscal mais recente',
-                            style: Tokens.typography.paragraph01Medium.copyWith(
-                              color: Tokens.colors.neutral.s500,
+                            'Última nota fiscal emitida',
+                            style: Tokens.typography.heading02Medium.copyWith(
+                              color: Tokens.colors.neutralDark.s600,
                             ),
                           ),
                           SizedBox(height: Tokens.spacing.s12),
@@ -169,19 +169,33 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Histórico de Notas Fiscais',
-                                style: Tokens.typography.paragraph01Medium
-                                    .copyWith(
-                                        color: Tokens.colors.neutral.s500),
+                                'Histórico de Notas',
+                                style:
+                                    Tokens.typography.heading02Medium.copyWith(
+                                  color: Tokens.colors.neutralDark.s600,
+                                ),
                               ),
                               TextButton(
                                 onPressed: () => _selectMonthYear(context),
                                 style: TextButton.styleFrom(
-                                  foregroundColor: Tokens.colors.brand.s700,
+                                  backgroundColor:
+                                      Tokens.colors.lightBackground.s500,
+                                  foregroundColor:
+                                      Tokens.colors.neutralDark.s600,
                                   textStyle:
                                       Tokens.typography.paragraph01Regular,
                                 ),
-                                child: Text(handleFilter()),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(handleFilter()),
+                                    SizedBox(width: Tokens.spacing.s4),
+                                    Icon(
+                                      Icons.calendar_month_outlined,
+                                      size: Tokens.spacing.s20,
+                                    ),
+                                  ],
+                                ),
                               )
                             ],
                           ),
