@@ -39,6 +39,11 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
       setState(() {
         _formKey.currentState?.validate();
       });
+
+      final total = _valueController.value.text.moneyToDouble();
+      if (total <= 0) return;
+
+      context.read<NetIncomeViewModel>().simulateCommand.execute(total);
     });
 
     _focusNode.addListener(() {
@@ -61,6 +66,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   @override
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
+    final netIncomeViewModel = context.watch<NetIncomeViewModel>();
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -110,7 +116,10 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                   FilteringTextInputFormatter.digitsOnly,
                   CurrencyInputFormatter(),
                 ],
-                onTapIcon: () => _valueController.clear(),
+                onTapIcon: () {
+                  _valueController.clear();
+                  invoiceViewModel.updateAmount('0');
+                },
               ),
               SizedBox(height: Tokens.spacing.s4),
               Text(
@@ -120,7 +129,15 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                 ),
               ),
               SizedBox(height: Tokens.spacing.s24),
-              const NetIncomeWidget()
+              AnimatedBuilder(
+                animation: netIncomeViewModel.simulateCommand,
+                builder: (context, snapshot) {
+                  return Visibility(
+                    visible: invoiceViewModel.invoice.amount.value > 0,
+                    child: const NetIncomeWidget(),
+                  );
+                },
+              )
             ],
           ),
           floatingFooter: ButtonWidget(

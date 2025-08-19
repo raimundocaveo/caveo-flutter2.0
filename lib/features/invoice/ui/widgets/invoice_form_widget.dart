@@ -13,11 +13,12 @@ class InvoiceFormWidget extends StatefulWidget {
   final String description;
   final Widget actions;
 
-  const InvoiceFormWidget(
-      {super.key,
-      required this.title,
-      required this.description,
-      required this.actions});
+  const InvoiceFormWidget({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.actions,
+  });
 
   @override
   State<InvoiceFormWidget> createState() => _InvoiceFormWidgetState();
