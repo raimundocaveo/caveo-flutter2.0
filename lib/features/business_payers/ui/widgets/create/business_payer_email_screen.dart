@@ -62,12 +62,13 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
                   vm.payerData,
                   timeout: const Duration(seconds: 10),
                 );
-                Navigator.of(context).push(
+                Navigator.of(context, rootNavigator: true).push(
                   context.createPageUpTransition(
                     LoadingScreen(
                       listenable: vm.createPayerCommand,
                       command: vm.createPayerCommand,
                       onCallback: () {
+                        Navigator.of(context).pop();
                         Navigator.pushNamed(
                           context,
                           AppRoutes.businessPayerFeedback,
