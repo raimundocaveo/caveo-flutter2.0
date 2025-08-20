@@ -81,7 +81,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     final viewModel = Provider.of<InvoiceFormViewModel>(context, listen: false);
     viewModel.formMode = FormMode.create;
     viewModel.resetInvoice();
-    await Navigator.of(context).pushNamed(AppRoutes.businessPayer);
+    await Navigator.of(context).pushNamed(AppRoutes.payer);
   }
 
   @override

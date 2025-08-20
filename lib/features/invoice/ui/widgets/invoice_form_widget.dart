@@ -50,7 +50,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   description: invoiceViewModel.invoice.payer.name,
                   onTapChange: () {
                     Navigator.of(context).pushNamed(
-                      AppRoutes.businessPayer,
+                      AppRoutes.payer,
                       arguments: {
                         'isEditing': true,
                         'returnTo': AppRoutes.invoiceReview

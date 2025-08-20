@@ -71,7 +71,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       final errorMessage =
           e.response?.data['error']?['message'] ?? 'Ocorreu um erro inesperado';
       return Failure(AsyncResultException(errorMessage));
-    } on Exception catch (_) {
+    } on Exception catch (error) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }
   }

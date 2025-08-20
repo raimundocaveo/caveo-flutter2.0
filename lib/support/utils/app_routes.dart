@@ -9,5 +9,5 @@ class AppRoutes {
   static const String invoiceDetail = 'invoice/detail';
   static const String loadingCreatingInvoice = 'invoice/loading';
   static const String error = 'error';
-  static const String businessPayer = 'business_payer';
+  static const String payer = 'payer';
 }

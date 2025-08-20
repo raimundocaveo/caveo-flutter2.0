@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design-system/tokens.dart';
-import 'tab_button_widget.dart';
+import '../../../design-system/tokens.dart';
+import '../../business_payers/ui/widgets/tab_button_widget.dart';
 
-class BusinessPayerTabWidget extends StatelessWidget {
-  const BusinessPayerTabWidget({
+class PayerTabWidget extends StatelessWidget {
+  const PayerTabWidget({
     super.key,
     required TabController tabController,
   }) : _tabController = tabController;

@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
-import '../../../personal_payers/ui/widgets/business_payer_tab.dart';
-import 'business_payer_tab.dart';
-import 'business_payer_tab_widget.dart';
+import '../../business_payers/ui/widgets/business_payer_tab.dart';
+import '../../personal_payers/ui/widgets/business_payer_tab.dart';
+import 'payer_tab_widget.dart';
 
-class BusinessPayerScreen extends StatefulWidget {
-  const BusinessPayerScreen({super.key});
+class PayerScreen extends StatefulWidget {
+  const PayerScreen({super.key});
 
   @override
-  State<BusinessPayerScreen> createState() => _BusinessPayerScreenState();
+  State<PayerScreen> createState() => _PayerScreenState();
 }
 
-class _BusinessPayerScreenState extends State<BusinessPayerScreen>
+class _PayerScreenState extends State<PayerScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
   late int selectedIndex = 0;
@@ -57,7 +57,7 @@ class _BusinessPayerScreenState extends State<BusinessPayerScreen>
                               Tokens.spacing.s16,
                             ),
                           ),
-                          child: BusinessPayerTabWidget(
+                          child: PayerTabWidget(
                             tabController: _tabController,
                           ),
                         );

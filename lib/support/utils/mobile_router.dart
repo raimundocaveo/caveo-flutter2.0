@@ -7,7 +7,6 @@ import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/connection/di/connection_factory.dart';
-import '../../features/business_payers/ui/widgets/business_payer_screen.dart';
 import '../../features/error/error_screen.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
@@ -32,6 +31,7 @@ import '../../features/nps/nps_factory.dart';
 import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
+import '../../features/payer/ui/payer_screen.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
@@ -218,8 +218,7 @@ class MobileRouter {
     AppRoutes.invoiceDuplicateReview: (_) =>
         const InvoiceDuplicateReviewScreen(),
 
-    // business payer
-    AppRoutes.businessPayer: (_) => const BusinessPayerScreen(),
+    AppRoutes.payer: (_) => const PayerScreen(),
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
