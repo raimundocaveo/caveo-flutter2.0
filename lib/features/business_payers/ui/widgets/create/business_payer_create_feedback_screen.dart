@@ -56,7 +56,7 @@ class _State extends State<BusinessPayerCreateFeedbackScreen> {
                 ButtonWidget(
                   onPressed: () {
                     Navigator.of(context).popUntil(
-                      (route) => route.settings.name == AppRoutes.invoice,
+                      (route) => route.settings.name == AppRoutes.payer,
                     );
                   },
                   text: 'Continuar com a emissão',

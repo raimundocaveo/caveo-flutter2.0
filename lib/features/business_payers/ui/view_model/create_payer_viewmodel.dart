@@ -1,29 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
+import '../../../../core/domain/entities/user_profile.dart';
 import '../../../invoice/domain/entities/payer.dart';
-import '../../data/repository/consult_enterprise_data_impl.dart';
+import '../../data/repository/consult_enterprise_data_repository.dart';
+import '../../data/repository/create_enterprise_repository.dart';
 import '../model/consult_enterprise.dart';
 
 class CreatePayerViewModel extends ChangeNotifier {
-  final ConsultEnterpriseDataRepositoryImpl _consultEnterpriseDataRepository;
+  final ConsultEnterpriseDataRepository _consultEnterpriseDataRepository;
+  final CreateEnterpriseRepository _createEnterpriseRepository;
+  final UserProfile userProfile;
   late final consultEnterpriseCommand = Command1(_consultEnterprise);
-  late final createPayerCommand = Command1(_createPayer);
+  late final createPayerCommand = Command0(_createPayer);
   late ConsultEnterprise _enterpriseData;
 
-  PayerEntity payerData = PayerEntity.empty();
+  String _email = '';
+
+  String get email => _email;
 
   void setPayerEmail(String email) {
-    payerData = payerData.copyWith(email: email);
+    _email = email;
     notifyListeners();
   }
 
   ConsultEnterprise get enterpriseData => _enterpriseData;
 
   CreatePayerViewModel({
-    required ConsultEnterpriseDataRepositoryImpl
-        consultEnterpriseDataRepository,
-  }) : _consultEnterpriseDataRepository = consultEnterpriseDataRepository;
+    required ConsultEnterpriseDataRepository consultEnterpriseDataRepository,
+    required CreateEnterpriseRepository createEnterpriseRepository,
+    required this.userProfile,
+  })  : _consultEnterpriseDataRepository = consultEnterpriseDataRepository,
+        _createEnterpriseRepository = createEnterpriseRepository;
 
   AsyncResult<Unit> _consultEnterprise(
     String documentNumber,
@@ -47,8 +55,32 @@ class CreatePayerViewModel extends ChangeNotifier {
     return const Success(unit);
   }
 
-  AsyncResult<Unit> _createPayer(PayerEntity payer) async {
-    await Future.delayed(const Duration(seconds: 2));
+  AsyncResult<Unit> _createPayer() async {
+    final documentNumber = userProfile.enterprises.first.documentNumber;
+
+    if (documentNumber == null) {
+      return Failure(Exception('Número do documento da empresa é vazio'));
+    }
+
+    final response = await _createEnterpriseRepository.createPayer(
+      CreateEnterpriseInput(
+        cep: _enterpriseData.address.zipCode,
+        cityCode: _enterpriseData.address.city,
+        email: _email,
+        targetCNPJ: _enterpriseData.documentNumber.unformattedValue,
+        cnpj: documentNumber,
+        municipalRegistration: '_enterpriseData.address.municipalRegistration',
+        name: _enterpriseData.name,
+        neighborhood: _enterpriseData.address.neighborhood,
+        number: 0,
+        street: _enterpriseData.address.street,
+        uf: _enterpriseData.address.state,
+      ),
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao criar pagador'));
+    }
 
     return const Success(unit);
   }

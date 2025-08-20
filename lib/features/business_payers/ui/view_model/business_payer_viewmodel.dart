@@ -13,7 +13,6 @@ class BusinessPayerViewModel extends ChangeNotifier {
   final UserProfile userProfile;
 
   BusinessPayerItem? mostRecentInvoice;
-  List<BusinessPayerItem> invoiceList = [];
   final PagingController<int, BusinessPayerItem> pagingController =
       PagingController(firstPageKey: 1);
 

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/text_input/underline_text_input.dart';
@@ -9,6 +8,7 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../../../support/extensions/string_validations.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
+import '../../view_model/business_payer_viewmodel.dart';
 import '../../view_model/create_payer_viewmodel.dart';
 
 class BusinessPayerEmailScreen extends StatefulWidget {
@@ -55,11 +55,10 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
           builder: (context, snapshot) {
             return ButtonWidget(
               text: 'Finalizar cadastro',
-              isDisabled: !vm.payerData.email.isEmail,
+              isDisabled: !vm.email.isEmail,
               isLoading: vm.createPayerCommand.isRunning,
               onPressed: () {
                 vm.createPayerCommand.execute(
-                  vm.payerData,
                   timeout: const Duration(seconds: 10),
                 );
                 Navigator.of(context, rootNavigator: true).push(
@@ -69,6 +68,12 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
                       command: vm.createPayerCommand,
                       onCallback: () {
                         Navigator.of(context).pop();
+                        Future.microtask(() {
+                          context
+                              .read<BusinessPayerViewModel>()
+                              .getBusinessPayerListCommand
+                              .execute(1);
+                        });
                         Navigator.pushNamed(
                           context,
                           AppRoutes.businessPayerFeedback,

@@ -67,20 +67,21 @@ class _PayerScreenState extends State<PayerScreen>
                   ),
                   SizedBox(height: Tokens.spacing.s20),
                   AnimatedBuilder(
-                      animation: _tabController.animation!,
-                      builder: (context, snapshot) {
-                        return Container(
-                          decoration: BoxDecoration(
-                            color: Tokens.colors.lightBackground.s500,
-                            borderRadius: BorderRadius.circular(
-                              Tokens.spacing.s16,
-                            ),
+                    animation: _tabController.animation!,
+                    builder: (context, snapshot) {
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: Tokens.colors.lightBackground.s500,
+                          borderRadius: BorderRadius.circular(
+                            Tokens.spacing.s16,
                           ),
-                          child: PayerTabWidget(
-                            tabController: _tabController,
-                          ),
-                        );
-                      }),
+                        ),
+                        child: PayerTabWidget(
+                          tabController: _tabController,
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
             ),
