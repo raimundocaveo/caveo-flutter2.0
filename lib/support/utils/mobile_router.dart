@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_create_screen.dart';
+import '../../features/business_payers/ui/widgets/create/business_payer_review_screen.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
@@ -221,6 +222,7 @@ class MobileRouter {
 
     AppRoutes.payer: (_) => const PayerScreen(),
     AppRoutes.businessPayer: (_) => const BusinessPayerCreateScreen(),
+    AppRoutes.businessPayerResume: (_) => const BusinessPayerReviewScreen(),
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),

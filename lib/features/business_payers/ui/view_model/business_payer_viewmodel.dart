@@ -8,6 +8,7 @@ import '../model/business_payer_item.dart';
 
 class BusinessPayerViewModel extends ChangeNotifier {
   final GetBusinessPayerRepository _getBusinessPayerRepository;
+
   late final getBusinessPayerListCommand = Command1(_getBusinessPayerList);
   final UserProfile userProfile;
 
