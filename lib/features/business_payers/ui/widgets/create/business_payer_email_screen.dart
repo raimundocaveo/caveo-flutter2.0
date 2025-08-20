@@ -71,8 +71,8 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
                         Future.microtask(() {
                           context
                               .read<BusinessPayerViewModel>()
-                              .getBusinessPayerListCommand
-                              .execute(1);
+                              .pagingController
+                              .refresh();
                         });
                         Navigator.pushNamed(
                           context,
