@@ -4,17 +4,20 @@ class PersonalPayerEntity {
   final String id;
   final String name;
   final EnterpriseDocumentNumberValueObject documentNumber;
+  final String email;
 
   PersonalPayerEntity._({
     required this.id,
     required this.name,
     required this.documentNumber,
+    required this.email,
   });
 
   factory PersonalPayerEntity.create({
     required String id,
     required String name,
     required String documentNumber,
+    required String email,
   }) {
     if (id.isEmpty || name.isEmpty || documentNumber.isEmpty) {
       throw ArgumentError('All fields must be provided');
@@ -26,6 +29,7 @@ class PersonalPayerEntity {
       id: id,
       name: name,
       documentNumber: docNumber,
+      email: email,
     );
   }
 
@@ -34,6 +38,7 @@ class PersonalPayerEntity {
       id: '',
       name: '',
       documentNumber: EnterpriseDocumentNumberValueObject.empty(),
+      email: '',
     );
   }
 }

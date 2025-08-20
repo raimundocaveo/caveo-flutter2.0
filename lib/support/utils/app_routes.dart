@@ -13,4 +13,6 @@ class AppRoutes {
   static const String businessPayer = 'business/payer';
   static const String personalPayer = 'personal/payer';
   static const String businessPayerResume = 'business/payer/resume';
+  static const String businessPayerEmail = 'business/payer/email';
+  static const String businessPayerFeedback = 'business/payer/feedback';
 }

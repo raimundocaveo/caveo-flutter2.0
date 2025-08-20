@@ -62,6 +62,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                           id: item.id,
                           name: item.name,
                           documentNumber: item.documentNumber.formattedValue,
+                          email: item.email,
                         ),
                       ),
                     );

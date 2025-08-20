@@ -144,9 +144,11 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       id: invoice.id,
       payer: PayerEntity.createBusinessPayer(
         businessPayer: BusinessPayerEntity.create(
-            id: invoice.businessPayer.id,
-            name: invoice.businessPayer.name,
-            documentNumber: invoice.businessPayer.documentNumber.value),
+          id: invoice.businessPayer.id,
+          name: invoice.businessPayer.name,
+          documentNumber: invoice.businessPayer.documentNumber.value,
+          email: invoice.businessPayer.email,
+        ),
       ),
       amount: InvoiceAmountValueObject.create(
         invoice.total,
@@ -169,9 +171,11 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       id: invoice.id,
       payer: PayerEntity.createBusinessPayer(
         businessPayer: BusinessPayerEntity.create(
-            id: invoice.businessPayer.id,
-            name: invoice.businessPayer.name,
-            documentNumber: invoice.businessPayer.documentNumber.value),
+          id: invoice.businessPayer.id,
+          name: invoice.businessPayer.name,
+          documentNumber: invoice.businessPayer.documentNumber.value,
+          email: invoice.businessPayer.email,
+        ),
       ),
       amount: InvoiceAmountValueObject.empty()..value = invoice.total,
       description: InvoiceDescriptionValueObject.empty()

@@ -33,6 +33,7 @@ abstract class TextInputWidget extends StatefulWidget {
   final int? maxLength;
   final int? minLines;
   final FocusNode? focusNode;
+  final bool autocorrect;
 
   /// Returns the default border shape for this variant.
   @protected
@@ -62,6 +63,7 @@ abstract class TextInputWidget extends StatefulWidget {
     this.prefixIconPadding,
     this.suffixIconPadding,
     this.onTap,
+    this.autocorrect = true,
     this.inputFormatters = const [],
     this.readonly = false,
     this.keyboardType = TextInputType.text,
@@ -160,6 +162,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
+          autocorrect: widget.autocorrect,
           minLines: widget.minLines,
           maxLines: widget.maxLines,
           maxLength: widget.maxLength,

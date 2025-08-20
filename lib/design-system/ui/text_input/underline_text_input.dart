@@ -24,6 +24,7 @@ class UnderlineTextInput extends TextInputWidget {
     bool readonly = false,
     TextInputType keyboardType = TextInputType.text,
     FocusNode? focusNode,
+    bool autoCorrect = true,
   }) : super(
           key: key,
           label: label,
@@ -44,6 +45,7 @@ class UnderlineTextInput extends TextInputWidget {
           keyboardType: keyboardType,
           inputFormatters: inputFormatters,
           focusNode: focusNode,
+          autocorrect: autoCorrect,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
           ),
