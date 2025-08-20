@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../support/utils/app_routes.dart';
 import '../../business_payers/ui/widgets/business_payer_tab.dart';
 import '../../personal_payers/ui/widgets/business_payer_tab.dart';
 import 'payer_tab_widget.dart';
@@ -33,6 +35,23 @@ class _PayerScreenState extends State<PayerScreen>
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: 'Lista de clientes',
+      bottomNavigationBar: SafeArea(
+        minimum: EdgeInsets.all(Tokens.spacing.s20),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Tokens.colors.lightBackground.s500,
+            borderRadius: BorderRadius.circular(Tokens.spacing.s16),
+          ),
+          child: ButtonWidget(
+            onPressed: () {
+              Navigator.of(context).pushNamed(
+                AppRoutes.businessPayer,
+              );
+            },
+            text: 'Cadastrar novo cliente',
+          ),
+        ),
+      ),
       body: RefreshIndicator(
         onRefresh: () async => Future.value(),
         child: Column(

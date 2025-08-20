@@ -5,12 +5,14 @@ import 'default_new_scaffold.dart';
 class ScrollableScaffold extends StatelessWidget {
   final Widget body;
   final Widget? floatingFooter;
+  final Widget? floatingActionButton;
   final String title;
 
   const ScrollableScaffold({
     required this.body,
     this.floatingFooter,
     required this.title,
+    this.floatingActionButton,
     super.key,
   });
 
@@ -20,6 +22,7 @@ class ScrollableScaffold extends StatelessWidget {
 
     return DefaultNewScaffold(
       title: title,
+      floatingActionButton: floatingActionButton,
       body: Stack(
         children: [
           Positioned.fill(

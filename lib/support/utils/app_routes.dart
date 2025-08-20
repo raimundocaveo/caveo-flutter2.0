@@ -10,4 +10,6 @@ class AppRoutes {
   static const String loadingCreatingInvoice = 'invoice/loading';
   static const String error = 'error';
   static const String payer = 'payer';
+  static const String businessPayer = 'business/payer';
+  static const String personalPayer = 'personal/payer';
 }
