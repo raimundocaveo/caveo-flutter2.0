@@ -65,6 +65,20 @@ class LocalizationServiceImpl implements LocalizationService {
     return PropertyType.coworking;
   }
 
+  PropertyType? _mapAddressTypeFromString(dynamic addressType) {
+    if (addressType == null) return null;
+
+    final typeString = addressType.toString();
+    switch (typeString) {
+      case 'PHYSICAL_ADDRESS':
+        return PropertyType.physicalAddress;
+      case 'COWORKING':
+        return PropertyType.coworking;
+      case 'BOTH':
+        return PropertyType.both;
+    }
+  }
+
   @override
   AsyncResult<OpeningCity> getCity(
       {required String name, required String uf}) async {
@@ -82,7 +96,23 @@ class LocalizationServiceImpl implements LocalizationService {
       return Failure(Exception('Erro ao buscar cidade'));
     }
 
-    final city = OpeningCity.fromJson(data);
+    final cityJson = data as Map<String, dynamic>;
+
+    final openingState = OpeningState(
+      id: cityJson['stateId'],
+      name: cityJson['uf'],
+      isoCode: cityJson['uf'],
+      isSupported: cityJson['isSupported'],
+      capitalCity: CapitalCity(name: cityJson['uf'] ?? ''),
+    );
+
+    final city = OpeningCity(
+      id: cityJson['id'],
+      name: cityJson['name'],
+      isSupported: cityJson['isSupported'] ?? true,
+      state: openingState,
+      addressType: _mapAddressTypeFromString(cityJson['addressType']),
+    );
 
     return Success(city);
   }
