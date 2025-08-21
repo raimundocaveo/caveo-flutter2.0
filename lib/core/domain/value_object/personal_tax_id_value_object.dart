@@ -25,11 +25,14 @@ class PersonalTaxIdValueObject {
   }
 
   String get formattedValue {
-    // Assuming the value is a CPF, format it as '###.###.###-##'
     return value.replaceAllMapped(RegExp(r'(\d{3})(\d{3})(\d{3})(\d{2})'),
         (Match m) {
       return '${m[1]}.${m[2]}.${m[3]}-${m[4]}';
     });
+  }
+
+  String get unformattedValue {
+    return value.replaceAll(RegExp(r'\D'), '');
   }
 
   factory PersonalTaxIdValueObject.empty() {

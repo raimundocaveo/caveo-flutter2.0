@@ -48,8 +48,7 @@ class _PersonalPayerAddressScreenState
     viewModel =
         Provider.of<CreatePersonalPayerViewModel>(context, listen: false);
     viewModel.updateZipCodeCommand.addListener(_listenable);
-    viewModel.createPersonalPayerCommand
-        .addListener(_createPersonalPayerListener);
+    viewModel.confirmDataCommand.addListener(_createPersonalPayerListener);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final address = viewModel.formEntityRaw.address;
@@ -65,13 +64,12 @@ class _PersonalPayerAddressScreenState
   }
 
   void _createPersonalPayerListener() {
-    if (viewModel.createPersonalPayerCommand.isSuccess) {
+    if (viewModel.confirmDataCommand.isSuccess) {
       Navigator.of(context).pushNamed(AppRoutes.personalPayerResume);
     }
 
-    if (viewModel.createPersonalPayerCommand.isFailure) {
-      final error =
-          viewModel.createPersonalPayerCommand.value as FailureCommand;
+    if (viewModel.confirmDataCommand.isFailure) {
+      final error = viewModel.confirmDataCommand.value as FailureCommand;
       return showDefaultBottomSheet(
           title: 'Erro ao criar pagador',
           iconPath: Constants.icRedClosePath,
@@ -90,7 +88,7 @@ class _PersonalPayerAddressScreenState
       _streetController.text = address.value.logradouro;
       _neighborhoodController.text = address.value.bairro;
       _cityController.text = address.value.localidade;
-      _stateController.text = address.value.estado;
+      _stateController.text = address.value.uf;
     }
   }
 
@@ -105,8 +103,7 @@ class _PersonalPayerAddressScreenState
     _stateController.dispose();
 
     viewModel.updateZipCodeCommand.removeListener(_listenable);
-    viewModel.createPersonalPayerCommand
-        .removeListener(_createPersonalPayerListener);
+    viewModel.confirmDataCommand.removeListener(_createPersonalPayerListener);
     super.dispose();
   }
 
@@ -197,7 +194,7 @@ class _PersonalPayerAddressScreenState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Confirme o endereço de sua empresa',
+                'Informe o endereço do cliente',
                 style: Tokens.typography.heading02Medium.copyWith(
                   color: Tokens.colors.neutralDark.s700,
                 ),
@@ -332,7 +329,7 @@ class _PersonalPayerAddressScreenState
                   ),
                 );
 
-                viewModel.createPersonalPayerCommand.execute();
+                viewModel.confirmDataCommand.execute();
               },
             );
           }),

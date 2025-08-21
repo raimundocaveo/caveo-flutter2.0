@@ -36,6 +36,7 @@ import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/payer/ui/payer_screen.dart';
+import '../../features/personal_payers/ui/widgets/create/persona_payer_feedback_screen.dart';
 import '../../features/personal_payers/ui/widgets/create/personal_payer_address_screen.dart';
 import '../../features/personal_payers/ui/widgets/create/personal_payer_data_screen.dart';
 import '../../features/personal_payers/ui/widgets/create/personal_payer_resume_screen.dart';
@@ -235,6 +236,8 @@ class MobileRouter {
     AppRoutes.personalPayerData: (_) => const PersonalPayerDataScreen(),
     AppRoutes.personalPayerAddress: (_) => const PersonalPayerAddressScreen(),
     AppRoutes.personalPayerResume: (_) => const PersonalPayerResumeScreen(),
+    AppRoutes.personalPayerFeedback: (_) =>
+        const NaturalPersonPayerCreateFeedbackScreen(),
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 

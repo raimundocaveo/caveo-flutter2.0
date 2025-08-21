@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
+import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../shared/services/address/address-service.dart';
+import '../../data/repository/create_natural_person_payer_repository.dart';
 import '../../domain/personal_payer_form_entity.dart';
 import '../model/personal_payer_form_raw.dart';
 
@@ -9,13 +11,18 @@ class CreatePersonalPayerViewModel extends ChangeNotifier {
   PersonalPayerFormEntityRaw _formEntityRaw;
   PersonalPayerFormEntity? _formEntity;
   final AddressService addressService;
+  final UserProfile userProfile;
+  CreateNaturalPersonRepository createNaturalPersonRepository;
 
   late final updateZipCodeCommand = Command1(_updateZipCode);
-  late final createPersonalPayerCommand = Command0(_createPersonalPayer);
+  late final confirmDataCommand = Command0(_confirmDataPersonalPayer);
+  late final createPayerCommand = Command0(_createPayer);
 
   CreatePersonalPayerViewModel({
     required PersonalPayerFormEntityRaw formEntity,
     required this.addressService,
+    required this.userProfile,
+    required this.createNaturalPersonRepository,
   }) : _formEntityRaw = formEntity;
 
   PersonalPayerFormEntityRaw get formEntityRaw => _formEntityRaw;
@@ -57,7 +64,7 @@ class CreatePersonalPayerViewModel extends ChangeNotifier {
     return Success(data);
   }
 
-  AsyncResult<PersonalPayerFormEntity> _createPersonalPayer() async {
+  AsyncResult<PersonalPayerFormEntity> _confirmDataPersonalPayer() async {
     try {
       final entity = PersonalPayerFormEntity.create(
         name: _formEntityRaw.name,
@@ -81,5 +88,39 @@ class CreatePersonalPayerViewModel extends ChangeNotifier {
     } on Object {
       return Failure(Exception('Erro ao confirmar os dados'));
     }
+  }
+
+  AsyncResult<Unit> _createPayer() async {
+    final documentNumber = userProfile.enterprises.first.documentNumber;
+
+    if (documentNumber == null) {
+      return Failure(Exception('Número do documento da empresa é vazio'));
+    }
+
+    final person = _formEntity;
+
+    if (person == null) {
+      return Failure(Exception('Dados do pagador não confirmados'));
+    }
+
+    final response = await createNaturalPersonRepository.createPayer(
+      CreateNaturalPersonInput(
+        cep: person.address.zipCode,
+        cityCode: person.address.city,
+        cpf: person.taxId.unformattedValue,
+        cnpj: documentNumber,
+        name: person.name,
+        neighborhood: person.address.neighborhood,
+        number: person.address.number,
+        street: person.address.street,
+        uf: person.address.state,
+      ),
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao criar pagador'));
+    }
+
+    return const Success(unit);
   }
 }
