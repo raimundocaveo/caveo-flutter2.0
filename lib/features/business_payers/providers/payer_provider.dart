@@ -1,9 +1,9 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
-
 import '../../../core/domain/entities/user_profile.dart';
+import '../../../shared/services/address/address-service.dart';
 import '../../../shared/services/v2/async_http_client.dart';
-import '../../personal_payers/domain/personal_payer_form_entity.dart';
+import '../../personal_payers/ui/model/personal_payer_form_raw.dart';
 import '../../personal_payers/ui/view_model/create_personal_payer_viewmodel.dart';
 import '../data/repository/consult_enterprise_data_impl.dart';
 import '../data/repository/consult_enterprise_data_repository.dart';
@@ -15,8 +15,9 @@ class PayerProvider {
   List<SingleChildWidget> execute() {
     return [
       ChangeNotifierProvider<CreatePersonalPayerViewModel>(
-        create: (_) => CreatePersonalPayerViewModel(
-          formEntity: PersonalPayerFormEntity.empty(),
+        create: (context) => CreatePersonalPayerViewModel(
+          addressService: context.read<AddressService>(),
+          formEntity: PersonalPayerFormEntityRaw.empty(),
         ),
       ),
       Provider<ConsultEnterpriseDataRepository>(

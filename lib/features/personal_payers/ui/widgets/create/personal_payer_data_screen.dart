@@ -45,8 +45,6 @@ class _PersonalPayerDataScreenState extends State<PersonalPayerDataScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final vm = context.watch<CreatePersonalPayerViewModel>();
-
     return Form(
       key: _formKey,
       child: ScrollableScaffold(
@@ -110,6 +108,12 @@ class _PersonalPayerDataScreenState extends State<PersonalPayerDataScreen> {
             if (!isValid) {
               return;
             }
+            final viewModel = context.read<CreatePersonalPayerViewModel>();
+
+            viewModel.updatePersonalData(
+              name: _nameController.text,
+              taxId: _taxIdController.text,
+            );
 
             Navigator.of(context).pushNamed(AppRoutes.personalPayerAddress);
           },

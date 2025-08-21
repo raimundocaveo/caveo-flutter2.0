@@ -1,7 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
+import '../../../../../design-system/tokens.dart';
+import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/text_input/outline_text_input.dart';
+import '../../../../../shared/services/address/address-service.dart';
+import '../../../../../support/components/default_new_scaffold.dart';
+import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/constants.dart';
+import '../../../validator/personal_payer_form_validator_raw.dart';
+import '../../model/personal_payer_form_raw.dart';
+import '../../view_model/create_personal_payer_viewmodel.dart';
 
 class PersonalPayerAddressScreen extends StatefulWidget {
-  const PersonalPayerAddressScreen({super.key});
+  const PersonalPayerAddressScreen({
+    super.key,
+  });
 
   @override
   State<PersonalPayerAddressScreen> createState() =>
@@ -10,8 +26,316 @@ class PersonalPayerAddressScreen extends StatefulWidget {
 
 class _PersonalPayerAddressScreenState
     extends State<PersonalPayerAddressScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final validator = PersonalPayerFormValidatorRaw();
+  final TextEditingController _zipCodeController = TextEditingController();
+  final TextEditingController _streetController = TextEditingController();
+  final TextEditingController _numberController = TextEditingController();
+  final TextEditingController _complementController = TextEditingController();
+  final TextEditingController _neighborhoodController = TextEditingController();
+  final TextEditingController _cityController = TextEditingController();
+  final TextEditingController _stateController = TextEditingController();
+  late CreatePersonalPayerViewModel viewModel;
+
+  final cepFormatter = MaskTextInputFormatter(
+    mask: '#####-###',
+    filter: {'#': RegExp(r'[0-9]')},
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel =
+        Provider.of<CreatePersonalPayerViewModel>(context, listen: false);
+    viewModel.updateZipCodeCommand.addListener(_listenable);
+    viewModel.createPersonalPayerCommand
+        .addListener(_createPersonalPayerListener);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final address = viewModel.formEntityRaw.address;
+
+      _zipCodeController.text = address.zipCode;
+      _streetController.text = address.street;
+      _numberController.text = address.number.toString();
+      _complementController.text = address.complement ?? '';
+      _neighborhoodController.text = address.neighborhood;
+      _cityController.text = address.city;
+      _stateController.text = address.state;
+    });
+  }
+
+  void _createPersonalPayerListener() {
+    if (viewModel.createPersonalPayerCommand.isSuccess) {
+      Navigator.of(context).pushNamed(AppRoutes.personalPayerResume);
+    }
+
+    if (viewModel.createPersonalPayerCommand.isFailure) {
+      final error =
+          viewModel.createPersonalPayerCommand.value as FailureCommand;
+      return showDefaultBottomSheet(
+          title: 'Erro ao criar pagador',
+          iconPath: Constants.icRedClosePath,
+          message: error.error.toString(),
+          cancelButtonLabel: 'Fechar',
+          onTapCancelButton: Navigator.of(context).pop,
+          height: 350);
+    }
+  }
+
+  void _listenable() {
+    if (viewModel.updateZipCodeCommand.isSuccess) {
+      final address = viewModel.updateZipCodeCommand.value
+          as SuccessCommand<AddressServiceResponse>;
+
+      _streetController.text = address.value.logradouro;
+      _neighborhoodController.text = address.value.bairro;
+      _cityController.text = address.value.localidade;
+      _stateController.text = address.value.estado;
+    }
+  }
+
+  @override
+  void dispose() {
+    _zipCodeController.dispose();
+    _streetController.dispose();
+    _numberController.dispose();
+    _complementController.dispose();
+    _neighborhoodController.dispose();
+    _cityController.dispose();
+    _stateController.dispose();
+
+    viewModel.updateZipCodeCommand.removeListener(_listenable);
+    viewModel.createPersonalPayerCommand
+        .removeListener(_createPersonalPayerListener);
+    super.dispose();
+  }
+
+  String? _validateUpdatedZipCode(
+      PersonalPayerFormEntityRaw model, String? zipCode) {
+    return validator.byField(
+      model.copyWith(
+        address: model.address.copyWith(
+          zipCode: zipCode ?? '',
+        ),
+      ),
+      'zipCode',
+    )();
+  }
+
+  String? _validateUpdatedStreet(
+      PersonalPayerFormEntityRaw model, String? street) {
+    return validator.byField(
+      model.copyWith(
+        address: model.address.copyWith(
+          street: street ?? '',
+        ),
+      ),
+      'street',
+    )();
+  }
+
+  String? _validateUpdatedNumber(
+      PersonalPayerFormEntityRaw model, int? number) {
+    return validator.byField(
+      model.copyWith(
+        address: model.address.copyWith(
+          number: number,
+        ),
+      ),
+      'number',
+    )();
+  }
+
+  String? _validateUpdatedNeighborhood(
+      PersonalPayerFormEntityRaw model, String? neighborhood) {
+    return validator.byField(
+      model.copyWith(
+        address: model.address.copyWith(
+          neighborhood: neighborhood ?? '',
+        ),
+      ),
+      'neighborhood',
+    )();
+  }
+
+  String? _validateUpdatedCity(PersonalPayerFormEntityRaw model, String? city) {
+    return validator.byField(
+      model.copyWith(
+        address: model.address.copyWith(
+          city: city ?? '',
+        ),
+      ),
+      'city',
+    )();
+  }
+
+  String? _validateUpdatedState(
+      PersonalPayerFormEntityRaw model, String? state) {
+    return validator.byField(
+      model.copyWith(
+        address: model.address.copyWith(
+          state: state ?? '',
+        ),
+      ),
+      'state',
+    )();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final viewModel = context.watch<CreatePersonalPayerViewModel>();
+
+    return DefaultNewScaffold(
+      title: '',
+      body: SingleChildScrollView(
+        reverse: true,
+        padding: EdgeInsets.all(Tokens.spacing.s20),
+        child: Form(
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Confirme o endereço de sua empresa',
+                style: Tokens.typography.heading02Medium.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
+                ),
+              ),
+              SizedBox(
+                height: Tokens.spacing.s16,
+              ),
+              ListenableBuilder(
+                  listenable: viewModel.updateZipCodeCommand,
+                  builder: (context, snapshot) {
+                    return OutlineTextInput(
+                      keyboardType: TextInputType.number,
+                      controller: _zipCodeController,
+                      inputFormatters: [cepFormatter],
+                      loading: viewModel.updateZipCodeCommand.isRunning,
+                      validator: (value) => _validateUpdatedZipCode(
+                        viewModel.formEntityRaw,
+                        value,
+                      ),
+                      onChanged: (value) {
+                        if (value.length == 9) {
+                          viewModel.updateZipCodeCommand.execute(value);
+                        }
+                      },
+                      hintText: 'CEP',
+                    );
+                  }),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: OutlineTextInput(
+                      controller: _streetController,
+                      keyboardType: TextInputType.streetAddress,
+                      validator: (value) => _validateUpdatedStreet(
+                        viewModel.formEntityRaw,
+                        value,
+                      ),
+                      disabled: true,
+                      hintText: 'Endereço',
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: OutlineTextInput(
+                      keyboardType: TextInputType.number,
+                      controller: _numberController,
+                      validator: (value) => _validateUpdatedNumber(
+                        viewModel.formEntityRaw,
+                        int.tryParse(value ?? ''),
+                      ),
+                      hintText: 'Número',
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              OutlineTextInput(
+                controller: _complementController,
+                hintText: 'Complemento (opcional)',
+                helperText: 'Como bloco, casa, etc',
+              ),
+              const SizedBox(height: 16),
+              OutlineTextInput(
+                controller: _neighborhoodController,
+                validator: (value) => _validateUpdatedNeighborhood(
+                  viewModel.formEntityRaw,
+                  value,
+                ),
+                hintText: 'Bairro',
+                disabled: true,
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: OutlineTextInput(
+                      controller: _cityController,
+                      validator: (value) => _validateUpdatedCity(
+                        viewModel.formEntityRaw,
+                        value,
+                      ),
+                      disabled: true,
+                      hintText: 'Cidade',
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: OutlineTextInput(
+                      controller: _stateController,
+                      validator: (value) => _validateUpdatedState(
+                        viewModel.formEntityRaw,
+                        value,
+                      ),
+                      disabled: true,
+                      hintText: 'Estado',
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+      floatingActionButton: ListenableBuilder(
+          listenable: viewModel.updateZipCodeCommand,
+          builder: (context, snapshot) {
+            return ButtonWidget(
+              text: 'Confirmar',
+              isLoading: viewModel.updateZipCodeCommand.isRunning,
+              isDisabled: viewModel.updateZipCodeCommand.isRunning,
+              onPressed: () {
+                final formIsValid = _formKey.currentState?.validate() ?? false;
+
+                if (!formIsValid) {
+                  return;
+                }
+
+                viewModel.updateAddress(
+                  viewModel.formEntityRaw.copyWith(
+                    address: viewModel.formEntityRaw.address.copyWith(
+                      zipCode: _zipCodeController.text,
+                      street: _streetController.text,
+                      number: int.tryParse(_numberController.text),
+                      complement: _complementController.text,
+                      neighborhood: _neighborhoodController.text,
+                      city: _cityController.text,
+                      state: _stateController.text,
+                    ),
+                  ),
+                );
+
+                viewModel.createPersonalPayerCommand.execute();
+              },
+            );
+          }),
+    );
   }
 }
