@@ -7,6 +7,8 @@ enum StatementType {
   pixWithdrawal,
   bankSlipCovenantPayment,
   internalFundsTransfer,
+  bankSlipCovenantPaymentReversal,
+  unknown,
 }
 
 extension StatementTypeExtension on StatementType {
@@ -18,8 +20,12 @@ extension StatementTypeExtension on StatementType {
         return 'pix_withdrawal';
       case StatementType.bankSlipCovenantPayment:
         return 'bank_slip_covenant_payment';
+      case StatementType.bankSlipCovenantPaymentReversal:
+        return 'bank_slip_covenant_payment_reversal';
       case StatementType.internalFundsTransfer:
         return 'internal_funds_transfer';
+      case StatementType.unknown:
+        return 'unknown';
     }
   }
 
@@ -31,10 +37,14 @@ extension StatementTypeExtension on StatementType {
         return StatementType.pixWithdrawal;
       case 'bank_slip_covenant_payment':
         return StatementType.bankSlipCovenantPayment;
+      case 'bank_slip_covenant_payment_reversal':
+        return StatementType
+            .bankSlipCovenantPaymentReversal; // Reversal treated as payment
       case 'internal_funds_transfer':
-        return StatementType.internalFundsTransfer;
+        return StatementType
+            .internalFundsTransfer; // Reversal treated as payment
       default:
-        throw ArgumentError('Unknown StatementType: $type');
+        return StatementType.unknown;
     }
   }
 
@@ -74,8 +84,12 @@ extension StatementTypeExtension on StatementType {
         return 'Transferência Recebida';
       case StatementType.pixWithdrawal:
         return 'Transferência Enviada';
+      case StatementType.bankSlipCovenantPaymentReversal:
+        return 'Estorno de Pagamento';
       case StatementType.internalFundsTransfer:
         return 'Transferência Interna';
+      case StatementType.unknown:
+        return '-';
     }
   }
 
@@ -87,8 +101,12 @@ extension StatementTypeExtension on StatementType {
         return 'Pix';
       case StatementType.pixWithdrawal:
         return 'Pix';
+      case StatementType.bankSlipCovenantPaymentReversal:
+        return 'Estorno de pagamento';
       case StatementType.internalFundsTransfer:
         return 'Pix';
+      case StatementType.unknown:
+        return '-';
     }
   }
 }
@@ -194,10 +212,9 @@ class Statement {
       type: StatementTypeExtension.fromString(
           map['source_subtype']['enumerator']),
       description: map['source_subtype']['translation_ptbr'],
-      beneficiaryOrPayerName:
-          transactionDetails.containsKey('payer_name')
-              ? transactionDetails['payer_name']
-              : transactionDetails['collection_name'],
+      beneficiaryOrPayerName: transactionDetails.containsKey('payer_name')
+          ? transactionDetails['payer_name']
+          : transactionDetails['collection_name'],
       barcode: transactionDetails['barcode'],
       digitableLine: transactionDetails['digitable_line'],
       transactionDetails: transactionDetails.isNotEmpty
