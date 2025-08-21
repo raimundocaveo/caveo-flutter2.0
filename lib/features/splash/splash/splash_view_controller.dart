@@ -5,6 +5,7 @@ import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../../connection/di/connection_factory.dart';
 import '../../home/home_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
@@ -47,45 +48,53 @@ class _SplashViewControllerState extends State<SplashViewController> {
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
+
+      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     };
 
     widget.viewModel.onHasSession = () async {
-      final bankAccountStatus =
-          await GetBankAccountStatusUseCase(routes: BankingRoutes())
-              .getBankAccountStatus();
+      try {
+        final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
 
-      final remoteConfig = RemoteConfigProvider.instance;
+        final remoteConfig = RemoteConfigProvider.instance;
 
-      final isFeatureEnabled = remoteConfig
-          .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
-      final hasTerms = await widget.viewModel.verifyIfHasTerms();
+        final hasTerms = await widget.viewModel.verifyIfHasTerms();
 
-      if (!mounted) return;
+        if (!mounted) return;
 
-      if (hasTerms) {
-        await Navigator.pushReplacementNamed(context, '/terms');
-        return;
-      }
+        if (hasTerms) {
+          await Navigator.pushReplacementNamed(context, '/terms');
+          return;
+        }
 
-      final isPendingVerification =
-          bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
-              bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+        final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
 
-      if (!isPendingVerification || !isFeatureEnabled) {
+        if (!isPendingVerification || !isFeatureEnabled) {
+          await Navigator.pushReplacementNamed(
+            context,
+            HomeFactory.route,
+          );
+
+          return;
+        }
+
+        if (!mounted) return;
+
         await Navigator.pushReplacementNamed(
           context,
-          HomeFactory.route,
+          BankingFactory.onboardingBankingRoute,
         );
-        return;
+      } on Exception catch (e, s) {
+        debugPrint('error: $e');
+
+        debugPrint('stack trace: $s');
+
+        if (!mounted) return;
+
+        await Navigator.pushReplacementNamed(context, HomeFactory.route);
       }
-
-      if (!mounted) return;
-
-      await Navigator.pushReplacementNamed(
-        context,
-        BankingFactory.onboardingBankingRoute,
-      );
     };
 
     widget.viewModel.onHasNotSession = () async {
