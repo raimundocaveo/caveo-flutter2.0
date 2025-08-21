@@ -4,7 +4,7 @@ import '../../../../support/components/default_new_scaffold.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../support/utils/app_routes.dart';
 import '../../business_payers/ui/widgets/business_payer_tab.dart';
-import '../../personal_payers/ui/widgets/business_payer_tab.dart';
+import '../../personal_payers/ui/widgets/personal_payer_tab.dart';
 import 'payer_tab_widget.dart';
 
 class PayerScreen extends StatefulWidget {
@@ -17,12 +17,15 @@ class PayerScreen extends StatefulWidget {
 class _PayerScreenState extends State<PayerScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
-  late int selectedIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        if (mounted) setState(() {});
+      });
   }
 
   @override
@@ -33,6 +36,8 @@ class _PayerScreenState extends State<PayerScreen>
 
   @override
   Widget build(BuildContext context) {
+    final isPJ = _tabController.index == 0;
+
     return DefaultNewScaffold(
       title: 'Lista de clientes',
       bottomNavigationBar: SafeArea(
@@ -44,11 +49,17 @@ class _PayerScreenState extends State<PayerScreen>
           ),
           child: ButtonWidget(
             onPressed: () {
-              Navigator.of(context).pushNamed(
-                AppRoutes.businessPayer,
-              );
+              if (isPJ) {
+                Navigator.of(context).pushNamed(
+                  AppRoutes.businessPayer,
+                );
+              } else {
+                Navigator.of(context).pushNamed(
+                  AppRoutes.personalPayerData,
+                );
+              }
             },
-            text: 'Cadastrar novo cliente',
+            text: 'Cadastrar novo cliente ${isPJ ? 'PJ' : 'PF'}',
           ),
         ),
       ),

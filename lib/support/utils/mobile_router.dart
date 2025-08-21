@@ -36,6 +36,7 @@ import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/payer/ui/payer_screen.dart';
+import '../../features/personal_payers/ui/widgets/create/personal_payer_data_screen.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
@@ -228,6 +229,8 @@ class MobileRouter {
     AppRoutes.businessPayerEmail: (_) => const BusinessPayerEmailScreen(),
     AppRoutes.businessPayerFeedback: (_) =>
         const BusinessPayerCreateFeedbackScreen(),
+
+    AppRoutes.personalPayerData: (_) => const PersonalPayerDataScreen(),
 
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),

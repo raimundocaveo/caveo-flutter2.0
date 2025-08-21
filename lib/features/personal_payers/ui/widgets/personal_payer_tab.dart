@@ -12,7 +12,7 @@ import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 
 import '../../domain/personal_payer_entity.dart';
 import '../view_model/personal_payer_viewmodel.dart';
-import 'business_payer_item.dart';
+import 'personal_payer_item.dart';
 
 class PersonalPayerTab extends StatefulWidget {
   const PersonalPayerTab({super.key});
