@@ -87,8 +87,7 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }) async {
     final endpoint = Endpoint(
       method: Method.post,
-      path:
-          '${ApiHost.accountingBaseURL}/accounting/tax/$documentNumber/simulate',
+      path: '${ApiHost.accountingBaseURL}/general/transfer-simulate',
       external: true,
       data: {
         'value': value,

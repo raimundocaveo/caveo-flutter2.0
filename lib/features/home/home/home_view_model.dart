@@ -39,6 +39,7 @@ import '../../digital_certificate/use_cases/validate_digital_certificate_use_cas
 import '../../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
+import '../../taxes/data/repository/get_tax_preview_repository.dart';
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
 import 'domain/home_alerts.dart';
@@ -97,6 +98,7 @@ class HomeViewModel extends HomeProtocol
   final GetNotificationsCountUseCaseProtocol getNotificationsCountUseCase;
   final GetAllTaxesUseCase getTaxes;
   final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
+  final GetTaxPreviewRepository getTaxPreviewRepository;
 
   HomeViewModel({
     required this.l10n,
@@ -115,6 +117,7 @@ class HomeViewModel extends HomeProtocol
     required this.getNotificationsCountUseCase,
     required this.getTaxes,
     required this.getAutomaticPaymentStatusUseCase,
+    required this.getTaxPreviewRepository,
   }) {
     _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
   }
@@ -207,6 +210,29 @@ class HomeViewModel extends HomeProtocol
 
   String get pixKey => _pixKey;
 
+  Future<void> getTaxPreview(Myself? profile) async {
+    if (profile == null) {
+      _totalPendingTaxes = 0;
+      return;
+    }
+
+    final documentNumber = profile.enterprises?.first.documentNumber;
+
+    if (documentNumber == null || documentNumber.isEmpty) {
+      _totalPendingTaxes = 0;
+      return;
+    }
+
+    try {
+      final response =
+          await getTaxPreviewRepository.getTaxPreview(documentNumber);
+      _totalPendingTaxes = response.getOrNull() ?? 0;
+    } on Object catch (e, stackTrace) {
+      _totalPendingTaxes = 0;
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    }
+  }
+
   @override
   Future<void> loadInitialContent() async {
     final futures = [
@@ -222,6 +248,7 @@ class HomeViewModel extends HomeProtocol
     try {
       await Future.wait(futures);
       _checkTaxesAlert(taxes: bankingTaxes);
+      await getTaxPreview(_profile);
     } on DioException catch (e) {
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ??
@@ -853,13 +880,6 @@ class HomeViewModel extends HomeProtocol
     final result = await getTaxes.execute();
 
     bankingTaxes = result;
-
-    final pending = result.where((element) =>
-        element.status == BankingTaxStatus.pending ||
-        element.status == BankingTaxStatus.expired);
-
-    _totalPendingTaxes = pending.fold(0,
-        (previousValue, element) => previousValue + element.value.toDouble());
 
     notifyListeners();
   }
