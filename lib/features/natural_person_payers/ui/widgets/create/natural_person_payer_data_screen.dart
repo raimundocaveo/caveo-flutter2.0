@@ -112,7 +112,8 @@ class _NaturalPersonPayerDataScreenState
               taxId: _taxIdController.text,
             );
 
-            Navigator.of(context).pushNamed(AppRoutes.personalPayerAddress);
+            Navigator.of(context)
+                .pushNamed(AppRoutes.naturalPersonPayerAddress);
           },
           text: 'Continuar',
         ),

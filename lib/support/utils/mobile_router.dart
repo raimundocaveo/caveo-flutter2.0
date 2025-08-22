@@ -232,11 +232,13 @@ class MobileRouter {
     AppRoutes.businessPayerFeedback: (_) =>
         const BusinessPayerCreateFeedbackScreen(),
 
-    AppRoutes.personalPayerData: (_) => const NaturalPersonPayerDataScreen(),
-    AppRoutes.personalPayerAddress: (_) =>
+    AppRoutes.naturalPersonPayerData: (_) =>
+        const NaturalPersonPayerDataScreen(),
+    AppRoutes.naturalPersonPayerAddress: (_) =>
         const NaturalPersonPayerAddressScreen(),
-    AppRoutes.personalPayerResume: (_) => const PersonalPayerResumeScreen(),
-    AppRoutes.personalPayerFeedback: (_) =>
+    AppRoutes.naturalPersonPayerResume: (_) =>
+        const PersonalPayerResumeScreen(),
+    AppRoutes.naturalPersonPayerFeedback: (_) =>
         const NaturalPersonPayerCreateFeedbackScreen(),
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),

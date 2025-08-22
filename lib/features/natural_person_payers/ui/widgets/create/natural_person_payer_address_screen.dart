@@ -65,7 +65,7 @@ class _NaturalPersonPayerAddressScreenState
 
   void _createPersonalPayerListener() {
     if (viewModel.confirmDataCommand.isSuccess) {
-      Navigator.of(context).pushNamed(AppRoutes.personalPayerResume);
+      Navigator.of(context).pushNamed(AppRoutes.naturalPersonPayerResume);
     }
 
     if (viewModel.confirmDataCommand.isFailure) {

@@ -79,7 +79,7 @@ class _PersonalPayerResumeScreenState extends State<PersonalPayerResumeScreen> {
                     });
                     Navigator.pushNamed(
                       context,
-                      AppRoutes.personalPayerFeedback,
+                      AppRoutes.naturalPersonPayerFeedback,
                     );
                   },
                   onErrorTitle: 'Erro no cadastro',

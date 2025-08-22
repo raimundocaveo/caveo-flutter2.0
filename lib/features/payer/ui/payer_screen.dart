@@ -55,7 +55,7 @@ class _PayerScreenState extends State<PayerScreen>
                 );
               } else {
                 Navigator.of(context).pushNamed(
-                  AppRoutes.personalPayerData,
+                  AppRoutes.naturalPersonPayerData,
                 );
               }
             },
