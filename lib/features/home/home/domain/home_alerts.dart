@@ -58,7 +58,7 @@ class ListHomeAlerts {
 
     if (hasNotBalanceWithAutomaticPayment) {
       return _addHomeAlert(
-        'Tributos agendados para $taxDueDate. Adicione saldo e evite falhas no pagamento.',
+        'Você tem tributos agendados para $taxDueDate. Adicione saldo e evite atrasos no pagamento.',
         alertType: AlertType.warning,
         onTap: () => MobileRouter.pushNamed(
           BankingFactory.listTaxesRoute,
@@ -68,7 +68,7 @@ class ListHomeAlerts {
 
     if (hasBalanceToPayWithAutomaticPayment) {
       return _addHomeAlert(
-        'Seus tributos já estão agendados para pagamento automático a partir de $taxDueDate.',
+        'Seus tributos de $taxDueDate já estão agendados para pagamento automático.',
         alertType: AlertType.success,
         onTap: () => MobileRouter.pushNamed(
           BankingFactory.listTaxesRoute,
@@ -78,7 +78,7 @@ class ListHomeAlerts {
 
     _addHomeAlert(
       alertType: AlertType.warning,
-      'Seus tributos vencem em $taxDueDate. Lembre-se de pagar até essa data para evitar juros e multas.',
+      'Seus tributos vencem em $taxDueDate. Pague no prazo para evitar juros e multas.',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),
@@ -90,9 +90,18 @@ class ListHomeAlerts {
     required bool automaticPayment,
     required String taxDueDate,
   }) {
-    _addHomeAlert(
-      alertType: AlertType.success,
-      'Seus tributos já estão disponíveis para pagamento. Pode ficar tranquilo(a)!',
+    if (automaticPayment) {
+      return _addHomeAlert(
+        'Seus tributos já estão disponíveis e serão pagos automaticamente na data de vencimento.',
+        alertType: AlertType.success,
+        onTap: () => MobileRouter.pushNamed(
+          BankingFactory.listTaxesRoute,
+        ),
+      );
+    }
+    return _addHomeAlert(
+      'Seus tributos já estão disponíveis para pagamento. Lembre-se de pagar até a data de vencimento para evitar juros e multas.',
+      alertType: AlertType.warning,
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),
@@ -114,7 +123,7 @@ class ListHomeAlerts {
 
     if (hasAccountBalanceToPayWithoutAutomaticPayment) {
       return _addHomeAlert(
-        'Você tem tributos vencidos. Que tal recalcular agora e realizar a situação?',
+        'Você tem tributos vencidos. Recalcule agora e regularize sua situação.',
         alertType: AlertType.error,
         onTap: () => MobileRouter.pushNamed(
           BankingFactory.listTaxesRoute,
@@ -134,7 +143,7 @@ class ListHomeAlerts {
 
     _addHomeAlert(
       alertType: AlertType.error,
-      'Você tem tributos vencidos. Que tal recalcular agora e realizar a situação?',
+      'Você tem tributos vencidos. Que tal recalcular agora e regularizar a situação?',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),
@@ -144,7 +153,7 @@ class ListHomeAlerts {
   void addPaidTax() {
     _addHomeAlert(
       alertType: AlertType.success,
-      'Tudo certo! Os tributos foram quitados com sucesso. Agora é só ficar tranquilo(a).',
+      'Tudo certo! Os tributos foram quitados com sucesso.',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../shared/models/myself_model.dart';
@@ -36,11 +37,12 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   String issuedInvoicesLabel();
   String get nextTaxDueDate;
   String pendingTaxesLabel();
-  ListHomeAlerts get sortedHomeAlerts;
+  ValueListenable<ListHomeAlerts> get sortedHomeAlerts;
   bool isNationalSimpleOptant();
 
   void didTapMenu();
   void refreshHome();
+  void clearAlerts();
   void didTapTaxes();
   void didTapStatements();
   void didTapServices();
@@ -78,7 +80,10 @@ class HomeView extends StatelessWidget {
           body: RefreshIndicator(
             backgroundColor: Tokens.colors.darkBackground.s500,
             color: Tokens.colors.neutral.s50,
-            onRefresh: () async => viewModel.refreshHome(),
+            onRefresh: () async {
+              viewModel.clearAlerts();
+              viewModel.refreshHome();
+            },
             child: LayoutBuilder(
               builder: (_, constraints) {
                 if (viewModel.isLoading) {

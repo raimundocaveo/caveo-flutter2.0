@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
@@ -49,7 +50,8 @@ class HomeViewModel extends HomeProtocol
   int _currentChart = 0;
   late int _currentSectionBillingChart;
   List<bool> _isSelectedCharts = [true, false];
-  final ListHomeAlerts _homeAlerts = ListHomeAlerts(alerts: []);
+  final ValueNotifier<ListHomeAlerts> _homeAlerts =
+      ValueNotifier(ListHomeAlerts(alerts: []));
 
   bool? _isVisibleMoney;
   bool? _isLoading;
@@ -807,10 +809,10 @@ class HomeViewModel extends HomeProtocol
             .reduce((a, b) => a.deadline.isBefore(b.deadline) ? a : b)
             .deadline;
 
-    if (result == PendingAlertType.regular) _homeAlerts.addPaidTax();
-    if (result == PendingAlertType.paid) _homeAlerts.addPaidTax();
+    if (result == PendingAlertType.regular) _homeAlerts.value.addPaidTax();
+    if (result == PendingAlertType.paid) _homeAlerts.value.addPaidTax();
     if (result == PendingAlertType.overdue) {
-      _homeAlerts.addOverdueTax(
+      _homeAlerts.value.addOverdueTax(
         accountBalance: _balance.toDouble(),
         automaticPayment: automaticPayment,
         totalTaxValue: _totalPendingTaxes,
@@ -819,22 +821,22 @@ class HomeViewModel extends HomeProtocol
 
     final deadline = firstDeadline ?? PendingTaxesAlert.taxesDateLimit;
 
-    final isProximoVencimento = pendingTaxes.isClosingOverdue(
+    final isClosingDueDate = pendingTaxes.isClosingOverdue(
       alert: result,
       deadline: deadline,
       currentDate: DateTime.now(),
     );
 
-    if (isProximoVencimento) {
-      _homeAlerts.addPendingClosingAlert(
-          taxDueDate: deadline.mmmDD(),
+    if (isClosingDueDate) {
+      _homeAlerts.value.addPendingClosingAlert(
+          taxDueDate: deadline.monthName(),
           accountBalance: _balance.toDouble(),
           automaticPayment: automaticPayment,
           totalTaxValue: _totalPendingTaxes);
     } else {
-      _homeAlerts.addPendingAlert(
+      _homeAlerts.value.addPendingAlert(
         automaticPayment: automaticPayment,
-        taxDueDate: deadline.mmmDD(),
+        taxDueDate: deadline.monthName(),
       );
     }
 
@@ -863,5 +865,11 @@ class HomeViewModel extends HomeProtocol
   }
 
   @override
-  ListHomeAlerts get sortedHomeAlerts => _homeAlerts;
+  ValueListenable<ListHomeAlerts> get sortedHomeAlerts => _homeAlerts;
+
+  @override
+  void clearAlerts() {
+    _homeAlerts.value = ListHomeAlerts(alerts: []);
+    notifyListeners();
+  }
 }

@@ -4,6 +4,7 @@ import '../../../design-system/ui/alert/alert.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../banking/banking_factory.dart';
 import '../../invoice/invoice_factory.dart';
+import 'domain/home_alerts.dart';
 import 'home_view.dart';
 import 'widgets/header_background_widget.dart';
 import 'widgets/home_account_action_widget.dart';
@@ -53,7 +54,12 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
             margin: EdgeInsets.only(
               top: Tokens.spacing.s16,
             ),
-            child: _renderAlert(),
+            child: ValueListenableBuilder(
+              valueListenable: widget.viewModel.sortedHomeAlerts,
+              builder: (context, alerts, child) {
+                return _renderAlert(alerts.alerts);
+              },
+            ),
           ),
           SizedBox(height: Tokens.spacing.s32),
           Padding(
@@ -119,18 +125,18 @@ class _HomeHeaderWidgetState extends State<HomeHeaderWidget> {
     );
   }
 
-  SingleChildRenderObjectWidget _renderAlert() {
-    if (widget.viewModel.sortedHomeAlerts.alerts.isEmpty) {
+  SingleChildRenderObjectWidget _renderAlert(List<HomeAlerts> alerts) {
+    if (alerts.isEmpty) {
       return const SizedBox.shrink();
     }
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
       child: Alert(
-        onTap: widget.viewModel.sortedHomeAlerts.alerts.first.onTap,
-        type: widget.viewModel.sortedHomeAlerts.alerts.first.alertType,
+        onTap: alerts.first.onTap,
+        type: alerts.first.alertType,
         body: Text(
-          widget.viewModel.sortedHomeAlerts.alerts.first.message,
+          alerts.first.message,
           style: Tokens.typography.paragraph01Regular.copyWith(
             color: Tokens.colors.neutral.s50,
           ),
