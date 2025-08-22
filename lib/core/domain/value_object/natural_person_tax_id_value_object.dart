@@ -24,6 +24,14 @@ class NaturalPersonTaxIdValueObject {
     return NaturalPersonTaxIdValueObject._(value);
   }
 
+  factory NaturalPersonTaxIdValueObject.safeCreate(String value) {
+    try {
+      return NaturalPersonTaxIdValueObject.create(value);
+    } on Object catch (_) {
+      return NaturalPersonTaxIdValueObject.empty();
+    }
+  }
+
   String get formattedValue {
     return value.replaceAllMapped(RegExp(r'(\d{3})(\d{3})(\d{3})(\d{2})'),
         (Match m) {

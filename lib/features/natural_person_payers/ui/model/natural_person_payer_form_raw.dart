@@ -6,7 +6,7 @@ class PersonalPayerAddressRaw {
   final String state;
   final String zipCode;
   final String neighborhood;
-  final int number;
+  final int? number;
   final String? complement;
 
   PersonalPayerAddressRaw._({
@@ -25,7 +25,7 @@ class PersonalPayerAddressRaw {
     required String state,
     required String zipCode,
     required String neighborhood,
-    required int number,
+    required int? number,
     String? complement,
   }) {
     return PersonalPayerAddressRaw._(
@@ -46,7 +46,7 @@ class PersonalPayerAddressRaw {
       state: '',
       zipCode: '',
       neighborhood: '',
-      number: 0,
+      number: null,
     );
   }
 
@@ -65,7 +65,7 @@ class PersonalPayerAddressRaw {
       state: state ?? this.state,
       zipCode: zipCode ?? this.zipCode,
       neighborhood: neighborhood ?? this.neighborhood,
-      number: number ?? this.number,
+      number: number,
       complement: complement ?? this.complement,
     );
   }

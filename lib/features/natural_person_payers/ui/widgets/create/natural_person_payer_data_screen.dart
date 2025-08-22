@@ -37,10 +37,6 @@ class _NaturalPersonPayerDataScreenState
           });
         }
       });
-
-      setState(() {
-        _formKey.currentState?.validate();
-      });
     });
   }
 

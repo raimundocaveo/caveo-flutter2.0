@@ -73,7 +73,7 @@ class InvoiceListItem {
       personalPayer: NaturalPersonPayerItem(
         id: personalPayerId,
         name: personalPayerName,
-        documentNumber: NaturalPersonTaxIdValueObject.create(
+        documentNumber: NaturalPersonTaxIdValueObject.safeCreate(
           personalPayerDocumentNumber,
         ),
         email: personalPayerEmail,

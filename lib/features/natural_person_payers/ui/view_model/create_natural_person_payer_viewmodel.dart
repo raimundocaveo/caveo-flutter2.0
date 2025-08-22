@@ -103,6 +103,12 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
       return Failure(Exception('Dados do pagador não confirmados'));
     }
 
+    final addressNumber = person.address.number;
+
+    if (addressNumber == null) {
+      return Failure(Exception('Número do endereço é obrigatório'));
+    }
+
     final response = await createNaturalPersonRepository.createPayer(
       CreateNaturalPersonInput(
         cep: person.address.zipCode,
@@ -111,7 +117,7 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
         cnpj: documentNumber,
         name: person.name,
         neighborhood: person.address.neighborhood,
-        number: person.address.number,
+        number: addressNumber,
         street: person.address.street,
         uf: person.address.state,
       ),
