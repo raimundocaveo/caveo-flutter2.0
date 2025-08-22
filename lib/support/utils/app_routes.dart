@@ -20,4 +20,6 @@ class AppRoutes {
   static const String naturalPersonPayerAddress = 'personal/payer/address';
   static const String naturalPersonPayerResume = 'personal/payer/resume';
   static const String naturalPersonPayerFeedback = 'personal/payer/feedback';
+
+  static const String serviceProvisionCity = 'service/provision/city';
 }

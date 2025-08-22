@@ -89,7 +89,11 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                     }
 
                     if (isCreating) {
-                      Navigator.pushNamed(context, AppRoutes.invoiceValue);
+                      // Navigator.pushNamed(context, AppRoutes.invoiceValue);
+                      Navigator.pushNamed(
+                        context,
+                        AppRoutes.serviceProvisionCity,
+                      );
                       return;
                     }
 

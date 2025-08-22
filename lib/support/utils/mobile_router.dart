@@ -47,6 +47,7 @@ import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
 import '../../features/scheduling/di/scheduling_factory.dart';
 import '../../features/select_bank/di/select_bank_factory.dart';
+import '../../features/service_provision_city/service_provision_city_screen.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
@@ -240,6 +241,8 @@ class MobileRouter {
         const PersonalPayerResumeScreen(),
     AppRoutes.naturalPersonPayerFeedback: (_) =>
         const NaturalPersonPayerCreateFeedbackScreen(),
+
+    AppRoutes.serviceProvisionCity: (_) => const ServiceProvisionCityScreen(),
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 

@@ -73,7 +73,7 @@ class _PayerScreenState extends State<PayerScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Selecione o cliente',
+                    'Selecione um cliente',
                     style: Tokens.typography.heading02Medium,
                   ),
                   SizedBox(height: Tokens.spacing.s20),
