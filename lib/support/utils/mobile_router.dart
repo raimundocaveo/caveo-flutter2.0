@@ -29,6 +29,10 @@ import '../../features/menu/registration_steps/registration_steps_view_controlle
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
+import '../../features/natural_person_payers/ui/widgets/create/natural_perso_payer_feedback_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_address_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_data_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_resume_screen.dart';
 import '../../features/notifications/notifications_factory.dart';
 import '../../features/nps/model/nps_arguments.dart';
 import '../../features/nps/nps_factory.dart';
@@ -36,10 +40,6 @@ import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/payer/ui/payer_screen.dart';
-import '../../features/personal_payers/ui/widgets/create/persona_payer_feedback_screen.dart';
-import '../../features/personal_payers/ui/widgets/create/personal_payer_address_screen.dart';
-import '../../features/personal_payers/ui/widgets/create/personal_payer_data_screen.dart';
-import '../../features/personal_payers/ui/widgets/create/personal_payer_resume_screen.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
@@ -73,7 +73,6 @@ import '../../features/wallet/wallet_factory.dart';
 import '../../models/client.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
-import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
@@ -233,8 +232,9 @@ class MobileRouter {
     AppRoutes.businessPayerFeedback: (_) =>
         const BusinessPayerCreateFeedbackScreen(),
 
-    AppRoutes.personalPayerData: (_) => const PersonalPayerDataScreen(),
-    AppRoutes.personalPayerAddress: (_) => const PersonalPayerAddressScreen(),
+    AppRoutes.personalPayerData: (_) => const NaturalPersonPayerDataScreen(),
+    AppRoutes.personalPayerAddress: (_) =>
+        const NaturalPersonPayerAddressScreen(),
     AppRoutes.personalPayerResume: (_) => const PersonalPayerResumeScreen(),
     AppRoutes.personalPayerFeedback: (_) =>
         const NaturalPersonPayerCreateFeedbackScreen(),

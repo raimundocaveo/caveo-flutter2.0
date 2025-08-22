@@ -2,14 +2,12 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../../../core/domain/entities/user_profile.dart';
 import '../../../shared/services/v2/async_http_client.dart';
-import '../../business_payers/data/repository/create_enterprise_repository.dart';
-import '../../business_payers/data/repository/create_enterprise_repository_impl.dart';
 import '../../business_payers/data/repository/get_business_payer_repository.dart';
 import '../../business_payers/data/repository/get_business_payer_repository_impl.dart';
 import '../../business_payers/ui/view_model/business_payer_viewmodel.dart';
-import '../../personal_payers/data/repository/get_personal_payer_repository.dart';
-import '../../personal_payers/data/repository/get_personal_payer_repository_impl.dart';
-import '../../personal_payers/ui/view_model/personal_payer_viewmodel.dart';
+import '../../natural_person_payers/data/repository/get_natural_person_payer_repository.dart';
+import '../../natural_person_payers/data/repository/get_personal_payer_repository_impl.dart';
+import '../../natural_person_payers/ui/view_model/natural_person_payer_viewmodel.dart';
 import '../data/repository/cancel_invoice_repository.dart';
 import '../data/repository/cancel_invoice_repository_impl.dart';
 import '../data/repository/create_invoice_repository.dart';
@@ -108,7 +106,7 @@ class InvoiceProviders {
           userProfile: context.read<UserProfile>(),
         ),
       ),
-      Provider<GetPersonalPayerRepository>(
+      Provider<GetNaturalPersonPayerRepository>(
         create: (context) => GetPersonalPayerRepositoryImpl(
           AsyncHttpClient(type: HttpClientType.accountingService),
         ),
@@ -116,7 +114,7 @@ class InvoiceProviders {
       ChangeNotifierProvider<PersonalPayerViewModel>(
         create: (context) => PersonalPayerViewModel(
           getPersonalPayerRepository:
-              context.read<GetPersonalPayerRepository>(),
+              context.read<GetNaturalPersonPayerRepository>(),
           userProfile: context.read<UserProfile>(),
         ),
       ),

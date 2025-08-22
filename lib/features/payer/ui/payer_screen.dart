@@ -4,7 +4,7 @@ import '../../../../support/components/default_new_scaffold.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../support/utils/app_routes.dart';
 import '../../business_payers/ui/widgets/business_payer_tab.dart';
-import '../../personal_payers/ui/widgets/personal_payer_tab.dart';
+import '../../natural_person_payers/ui/widgets/personal_payer_tab.dart';
 import 'payer_tab_widget.dart';
 
 class PayerScreen extends StatefulWidget {
@@ -102,7 +102,7 @@ class _PayerScreenState extends State<PayerScreen>
                 controller: _tabController,
                 children: const [
                   BusinessPayerTab(),
-                  PersonalPayerTab(),
+                  NaturalPersonPayerTab(),
                 ],
               ),
             ),

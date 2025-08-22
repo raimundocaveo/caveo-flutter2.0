@@ -1,9 +1,8 @@
-import '../../../../core/domain/value_object/enterprise_document_number.dart';
 import '../../../business_payers/domain/business_payer_entity.dart';
-import '../../../personal_payers/domain/personal_payer_entity.dart';
+import '../../../natural_person_payers/domain/natural_person_payer_entity.dart';
 
 class PayerEntity {
-  final EnterpriseDocumentNumberValueObject documentNumber;
+  final String documentNumber;
   final String name;
   final String id;
   final String email;
@@ -16,10 +15,10 @@ class PayerEntity {
   });
 
   factory PayerEntity.createPersonaPayer({
-    required PersonalPayerEntity personalPayer,
+    required NaturalPersonPayerEntity personalPayer,
   }) {
     return PayerEntity._(
-      documentNumber: personalPayer.documentNumber,
+      documentNumber: personalPayer.documentNumber.value,
       name: personalPayer.name,
       id: personalPayer.id,
       email: personalPayer.email,
@@ -30,7 +29,7 @@ class PayerEntity {
     required BusinessPayerEntity businessPayer,
   }) {
     return PayerEntity._(
-      documentNumber: businessPayer.documentNumber,
+      documentNumber: businessPayer.documentNumber.value,
       name: businessPayer.name,
       id: businessPayer.id,
       email: businessPayer.email,
@@ -39,7 +38,7 @@ class PayerEntity {
 
   factory PayerEntity.empty() {
     return PayerEntity._(
-      documentNumber: EnterpriseDocumentNumberValueObject.empty(),
+      documentNumber: '',
       name: '',
       id: '',
       email: '',
@@ -47,7 +46,7 @@ class PayerEntity {
   }
 
   PayerEntity copyWith({
-    EnterpriseDocumentNumberValueObject? documentNumber,
+    String? documentNumber,
     String? name,
     String? id,
     String? email,

@@ -1,13 +1,14 @@
 import '../../../../core/domain/value_object/enterprise_document_number.dart';
+import '../../../../core/domain/value_object/natural_person_tax_id_value_object.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../business_payers/ui/model/business_payer_item.dart';
-import '../../../personal_payers/ui/model/Personal_payer_item.dart';
+import '../../../natural_person_payers/ui/model/natural_person_payer_item.dart';
 import '../../domain/value-object/invoice_status.dart';
 
 class InvoiceListItem {
   final String id;
   final BusinessPayerItem businessPayer;
-  final PersonalPayerItem personalPayer;
+  final NaturalPersonPayerItem personalPayer;
   final double total;
   final InvoiceStatusValueObject status;
   final String? expectedDate;
@@ -69,10 +70,10 @@ class InvoiceListItem {
       pdfFileUrl: pdfFileUrl,
       xmlFileUrl: xmlFileUrl,
       description: description,
-      personalPayer: PersonalPayerItem(
+      personalPayer: NaturalPersonPayerItem(
         id: personalPayerId,
         name: personalPayerName,
-        documentNumber: EnterpriseDocumentNumberValueObject.safeCreate(
+        documentNumber: NaturalPersonTaxIdValueObject.create(
           personalPayerDocumentNumber,
         ),
         email: personalPayerEmail,

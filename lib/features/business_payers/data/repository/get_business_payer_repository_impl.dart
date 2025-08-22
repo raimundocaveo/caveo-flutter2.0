@@ -27,11 +27,13 @@ final class GetBusinessPayerRepositoryImpl
 
       return response.fold(
         (success) {
-          final list = (success.data?['data'] as List<dynamic>?)
-              ?.map((data) => ApiBusinessPayerItemDTO.fromJson(data).toDomain())
+          final list = (success.data?['data'] as List? ?? [])
+              .cast<Map<String, dynamic>>()
+              .map((data) => ApiBusinessPayerItemDTO.fromJson(data).toDomain())
+              .cast<BusinessPayerItem>()
               .toList();
 
-          return Success(list ?? []);
+          return Success(list);
         },
         (error) => Failure(error),
       );

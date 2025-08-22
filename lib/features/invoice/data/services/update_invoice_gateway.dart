@@ -87,8 +87,7 @@ class UpdateInvoiceGatewayInput {
     return UpdateInvoiceGatewayInput(
       id: invoice.id.toInteger(),
       serviceTaker: ServiceTaker(documentNumber: serviceTakerDocumentNumber),
-      payer:
-          Payer(documentNumber: invoice.payer.documentNumber.unformattedValue),
+      payer: Payer(documentNumber: invoice.payer.documentNumber),
       uf: uf,
       city: city,
       expectedDate: invoice.expectedDate.value.toIsoDateString(),
