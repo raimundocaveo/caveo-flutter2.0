@@ -80,7 +80,7 @@ class InvoiceProviders {
       ),
       ChangeNotifierProvider<InvoiceFormViewModel>(
         create: (context) => InvoiceFormViewModel(
-          invoice: InvoiceEntity.empty(),
+          invoice: InvoiceEntity.empty(context.read<UserProfile>()),
           userProfile: context.read<UserProfile>(),
           createInvoiceRepository: context.read<CreateInvoiceRepository>(),
           updateInvoiceRepository: context.read<UpdateInvoiceRepository>(),
@@ -141,6 +141,7 @@ class InvoiceProviders {
         create: (context) => InvoiceDetailViewModel(
           getInvoiceRepository: context.read<GetInvoiceRepository>(),
           cancelInvoiceRepository: context.read<CancelInvoiceRepository>(),
+          userProfile: context.read<UserProfile>(),
         ),
       ),
     ];

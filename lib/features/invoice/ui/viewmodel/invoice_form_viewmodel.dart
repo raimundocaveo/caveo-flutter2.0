@@ -41,7 +41,9 @@ class InvoiceFormViewModel extends ChangeNotifier {
         _updateInvoiceRepository = updateInvoiceRepository;
 
   void resetInvoice() {
-    _invoice = InvoiceEntity.empty();
+    _invoice = InvoiceEntity.empty(
+      _userProfile,
+    );
     notifyListeners();
   }
 

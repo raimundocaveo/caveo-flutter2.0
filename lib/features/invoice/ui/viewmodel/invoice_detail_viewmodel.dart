@@ -3,6 +3,7 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../business_payers/domain/business_payer_entity.dart';
 import '../../data/repository/cancel_invoice_repository.dart';
@@ -18,6 +19,8 @@ import '../model/invoice_list_item.dart';
 class InvoiceDetailViewModel extends ChangeNotifier {
   final GetInvoiceRepository _getInvoiceRepository;
   final CancelInvoiceRepository _cancelInvoiceRepository;
+  final UserProfile _userProfile;
+
   late final getInvoiceCommand = Command1(_getInvoice);
   late final downloadFileCommand = Command1(_downloadFile);
   late final cancelInvoiceCommand = Command1(_cancelInvoice);
@@ -79,8 +82,10 @@ class InvoiceDetailViewModel extends ChangeNotifier {
   InvoiceDetailViewModel({
     required GetInvoiceRepository getInvoiceRepository,
     required CancelInvoiceRepository cancelInvoiceRepository,
+    required UserProfile userProfile,
   })  : _getInvoiceRepository = getInvoiceRepository,
-        _cancelInvoiceRepository = cancelInvoiceRepository;
+        _cancelInvoiceRepository = cancelInvoiceRepository,
+        _userProfile = userProfile;
 
   AsyncResult<Unit> _getInvoice(String invoiceId) async {
     final result = await _getInvoiceRepository.getInvoiceById(invoiceId);
@@ -138,7 +143,9 @@ class InvoiceDetailViewModel extends ChangeNotifier {
     if (invoice == null) {
       throw ArgumentError('Invoice is null');
     }
-    final duplicatedInvoice = InvoiceEntity.empty();
+    final duplicatedInvoice = InvoiceEntity.empty(
+      _userProfile,
+    );
 
     return duplicatedInvoice.copyWith(
       id: invoice.id,
@@ -165,7 +172,9 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       throw ArgumentError('Invoice is null');
     }
 
-    final editedInvoice = InvoiceEntity.empty();
+    final editedInvoice = InvoiceEntity.empty(
+      _userProfile,
+    );
 
     return editedInvoice.copyWith(
       id: invoice.id,

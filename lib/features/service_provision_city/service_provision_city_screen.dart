@@ -1,7 +1,15 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 
+import '../../core/domain/entities/user_profile.dart';
 import '../../design-system/tokens.dart';
+import '../../design-system/ui/button.dart';
 import '../../support/components/scrollable_scaffold.dart';
+import '../../support/utils/app_routes.dart';
+import '../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
+import '../invoice/ui/viewmodel/invoice_viewmodel.dart';
+import 'widgets/location_checkbox_widget.dart';
 
 class ServiceProvisionCityScreen extends StatefulWidget {
   const ServiceProvisionCityScreen({super.key});
@@ -13,8 +21,12 @@ class ServiceProvisionCityScreen extends StatefulWidget {
 
 class _ServiceProvisionCityScreenState
     extends State<ServiceProvisionCityScreen> {
+  bool isChecked = false;
+
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<UserProfile>();
+    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
     return ScrollableScaffold(
       title: 'Cidade prestadora de serviços',
       body: Column(
@@ -33,7 +45,23 @@ class _ServiceProvisionCityScreenState
               color: Tokens.colors.neutral.s500,
             ),
           ),
+          SizedBox(height: Tokens.spacing.s16),
+          LocationCheckboxWidget(
+            icon: Icons.location_on_outlined,
+            title: viewModel.enterprises.first.city ?? 'Cidade não informada',
+            subtitle: 'Seu local atual',
+            onTap: () {
+              Navigator.pushNamed(
+                context,
+                AppRoutes.serviceProvisionAddressAllowed,
+              );
+            },
+          ),
         ],
+      ),
+      floatingActionButton: ButtonWidget(
+        text: 'Continuar',
+        onPressed: () {},
       ),
     );
   }

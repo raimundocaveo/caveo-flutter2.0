@@ -22,4 +22,6 @@ class AppRoutes {
   static const String naturalPersonPayerFeedback = 'personal/payer/feedback';
 
   static const String serviceProvisionCity = 'service/provision/city';
+  static const String serviceProvisionAddressAllowed =
+      'service/provision/cities/allowed';
 }

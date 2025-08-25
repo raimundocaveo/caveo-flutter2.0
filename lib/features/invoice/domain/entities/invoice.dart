@@ -1,10 +1,12 @@
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../support/extensions/general_extensions.dart';
 import '../value-object/invoice_amout.dart';
 import '../value-object/invoice_description.dart';
 import '../value-object/invoice_issue_date.dart';
 import 'payer.dart';
+import 'service_city.dart';
 
 class InvoiceEntity {
   String id;
@@ -12,6 +14,7 @@ class InvoiceEntity {
   InvoiceAmountValueObject amount;
   InvoiceDescriptionValueObject description;
   InvoiceExpectedDateValueObject expectedDate;
+  InvoiceServiceCityEntity serviceCity;
   String status;
 
   InvoiceEntity._({
@@ -21,6 +24,7 @@ class InvoiceEntity {
     required this.description,
     required this.expectedDate,
     required this.status,
+    required this.serviceCity,
   });
 
   factory InvoiceEntity.create({
@@ -30,6 +34,7 @@ class InvoiceEntity {
     required String description,
     required DateTime expectedDate,
     required String status,
+    required InvoiceServiceCityEntity serviceCity,
   }) {
     return InvoiceEntity._(
       id: id,
@@ -38,10 +43,11 @@ class InvoiceEntity {
       description: InvoiceDescriptionValueObject.create(description),
       expectedDate: InvoiceExpectedDateValueObject.create(expectedDate),
       status: status,
+      serviceCity: serviceCity,
     );
   }
 
-  factory InvoiceEntity.empty() {
+  factory InvoiceEntity.empty(UserProfile userProfile) {
     return InvoiceEntity._(
       id: '',
       payer: PayerEntity.empty(),
@@ -49,6 +55,10 @@ class InvoiceEntity {
       description: InvoiceDescriptionValueObject.empty(),
       expectedDate: InvoiceExpectedDateValueObject.empty(),
       status: '',
+      serviceCity: InvoiceServiceCityEntity(
+        city: userProfile.enterprises.first.city ?? '-',
+        uf: userProfile.enterprises.first.uf ?? '-',
+      ),
     );
   }
 
@@ -59,6 +69,7 @@ class InvoiceEntity {
     InvoiceDescriptionValueObject? description,
     InvoiceExpectedDateValueObject? expectedDate,
     String? status,
+    InvoiceServiceCityEntity? serviceCity,
   }) {
     return InvoiceEntity._(
       id: id ?? this.id,
@@ -67,22 +78,25 @@ class InvoiceEntity {
       description: description ?? this.description,
       expectedDate: expectedDate ?? this.expectedDate,
       status: status ?? this.status,
+      serviceCity: serviceCity ?? this.serviceCity,
     );
   }
 
   Result<InvoiceEntity> validate() {
     try {
-      return Success(InvoiceEntity.create(
-        id: id,
-        payer: payer,
-        amount: InvoiceAmountValueObject.create(amount.value).value,
-        description:
-            InvoiceDescriptionValueObject.create(description.description)
-                .description,
-        expectedDate:
-            InvoiceExpectedDateValueObject.create(expectedDate.value).value,
-        status: status,
-      ));
+      return Success(
+        InvoiceEntity.create(
+            id: id,
+            payer: payer,
+            amount: InvoiceAmountValueObject.create(amount.value).value,
+            description:
+                InvoiceDescriptionValueObject.create(description.description)
+                    .description,
+            expectedDate:
+                InvoiceExpectedDateValueObject.create(expectedDate.value).value,
+            status: status,
+            serviceCity: serviceCity),
+      );
     } on ArgumentError catch (e) {
       return Failure(ValidationException(e.message));
     } on Exception catch (e) {
