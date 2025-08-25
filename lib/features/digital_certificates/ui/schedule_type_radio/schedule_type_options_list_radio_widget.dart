@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../../../data/models/digital_certificate_model.dart';
-import 'personal_options_option.dart';
-import 'personal_options_radio_item_widget.dart';
+import '../../data/models/digital_certificate_model.dart';
+import '../../data/models/digital_certificate_schedule_option.dart';
+import 'schedule_type_options.dart';
+import 'schedule_type_options_radio_item_widget.dart';
 
-class PersonalOptionsRadioWidget extends StatefulWidget {
+class ScheduleTypeOptionsListRadioWidget extends StatefulWidget {
   final DigitalCertificateScheduleType selectedScheduleType;
   final int selectedIndex;
   final Function(DigitalCertificateScheduleType) onSelectionChanged;
-  final List<PersonalOptionsOption> options;
+  final List<DigitalCertificateScheduleOption> options;
 
-  const PersonalOptionsRadioWidget({
+  const ScheduleTypeOptionsListRadioWidget({
     super.key,
     required this.selectedScheduleType,
     this.selectedIndex = 0,
@@ -19,10 +20,12 @@ class PersonalOptionsRadioWidget extends StatefulWidget {
   });
 
   @override
-  State<PersonalOptionsRadioWidget> createState() => _PersonalOptionsRadioState();
+  State<ScheduleTypeOptionsListRadioWidget> createState() =>
+      _ScheduleTypeOptionsRadioState();
 }
 
-class _PersonalOptionsRadioState extends State<PersonalOptionsRadioWidget> {
+class _ScheduleTypeOptionsRadioState
+    extends State<ScheduleTypeOptionsListRadioWidget> {
   int? _selectedIndex;
 
   @override
@@ -33,8 +36,9 @@ class _PersonalOptionsRadioState extends State<PersonalOptionsRadioWidget> {
 
   void _onSelectionChanged(DigitalCertificateScheduleType scheduleType) {
     setState(() {
-      _selectedIndex = widget.options.indexWhere((option) => option.type == scheduleType);
-      widget.onSelectionChanged(scheduleType);  
+      _selectedIndex =
+          widget.options.indexWhere((option) => option.type == scheduleType);
+      widget.onSelectionChanged(scheduleType);
     });
   }
 
@@ -45,8 +49,11 @@ class _PersonalOptionsRadioState extends State<PersonalOptionsRadioWidget> {
         final option = widget.options[index];
         final isSelected = _selectedIndex == index;
 
-        return PersonalOptionsRadioItemWidget(
-          option: option,
+        return ScheduleTypeOptionsRadioItemWidget(
+          option: ScheduleTypeOptions(
+            type: option.type,
+            isRecommended: option.isRecommended,
+          ),
           isSelected: isSelected,
           onTap: () => _onSelectionChanged(option.type),
         );

@@ -10,6 +10,7 @@ import '../ui/digital_certificate_scaffold_content_widget.dart';
 import '../ui/digital_certificate_scaffold_top_bar_widget.dart';
 import '../ui/digital_certificate_scaffold_widget.dart';
 import '../view_models/base_digital_certificate_viewmodel.dart';
+import 'schedule_type_radio/schedule_type_options_list_radio_widget.dart';
 
 abstract class BaseDigitalCertificateOptionsScreen<
     T extends BaseDigitalCertificateViewModel> extends StatefulWidget {
@@ -87,7 +88,7 @@ abstract class BaseDigitalCertificateOptionsScreenState<
       content: DigitalCertificateScaffoldContentWidget(
         mediaQuery: MediaQuery.of(context),
         children: [
-          buildOptionsWidget(
+          ScheduleTypeOptionsListRadioWidget(
             selectedScheduleType: viewModel.selectedScheduleType,
             selectedIndex: selectedIndex,
             onSelectionChanged: onSelectionChanged,

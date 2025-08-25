@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/models/digital_certificate_model.dart';
 import '../../data/models/digital_certificate_schedule_option.dart';
 import '../../ui/base_digital_certificate_options_screen.dart';
-import '../../ui/digital_certificate_options_radio_widget.dart';
+import '../../ui/schedule_type_radio/schedule_type_options_list_radio_widget.dart';
 import '../view_models/legal_person_viewmodel.dart';
 
 class LegalPersonOptionsScreen
@@ -25,7 +25,7 @@ class _LegalPersonOptionsScreenState
     required Function(DigitalCertificateScheduleType) onSelectionChanged,
     required List<DigitalCertificateScheduleOption> options,
   }) {
-    return DigitalCertificateOptionsRadioWidget(
+    return ScheduleTypeOptionsListRadioWidget(
       selectedScheduleType: selectedScheduleType,
       selectedIndex: selectedIndex,
       onSelectionChanged: onSelectionChanged,
