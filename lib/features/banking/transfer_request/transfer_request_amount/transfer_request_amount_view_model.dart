@@ -6,6 +6,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
+import '../../../../shared/models/myself_model.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../profile/uses_cases/profile_use_case.dart';
@@ -17,6 +18,7 @@ import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/get_transactions_limits_use_case.dart';
 import '../../use_cases/get_user_profile_use_case.dart';
 import '../../use_cases/tax_simulator_use_case.dart';
+import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 import 'transfer_request_amount_view_controller.dart';
 
 class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
@@ -26,6 +28,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
   final GetMonthlyBillingUseCase getMonthlyBillingUseCase;
   final TaxSimulatorUseCase taxSimulatorUseCase;
+  final TaxSimulatorWithoutBillingUseCase taxSimulatorWithoutBillingUseCase;
   final ProfileUseCase profileUseCase;
 
   TransferRequestAmountViewModel({
@@ -34,12 +37,15 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     required this.getMonthlyBillingUseCase,
     required this.taxSimulatorUseCase,
     required this.profileUseCase,
+    required this.taxSimulatorWithoutBillingUseCase,
   });
 
   bool _isLoading = false;
   bool _isSubmitting = false;
   String _inputValue = 'R\$ 0,00';
   bool _isButtonDisabled = true;
+  bool _isNationalSimpleOptant = true;
+  Myself? _profile;
   num _balance = 0;
   double? _totalBilling;
   String? _billingError;
@@ -74,7 +80,9 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   String get availableBalanceAfterTaxes {
     final totalTaxes = _taxSimulationResult?.totalTaxes ?? 0;
     final available = _balance - totalTaxes;
-    return available < 0 ? 0.toDouble().toMoney() : available.toDouble().toMoney();
+    return available < 0
+        ? 0.toDouble().toMoney()
+        : available.toDouble().toMoney();
   }
 
   @override
@@ -86,6 +94,13 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   void setSubmittingState(bool isSubmitting) {
     _isSubmitting = isSubmitting;
     notifyListeners();
+  }
+
+  void setNationalSimpleOptant(bool value) {
+    if (_isNationalSimpleOptant != value) {
+      _isNationalSimpleOptant = value;
+      notifyListeners();
+    }
   }
 
   @override
@@ -172,10 +187,21 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     return profile.cpf!;
   }
 
-  Future<String> getEnterpriseDocumentNumber() async {
-    final profile = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+  Future<void> getProfile() async {
+    final profile =
+        await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+    _profile = profile;
 
-    if(profile.enterprises?.first.documentNumber == null) {
+    setNationalSimpleOptant(
+      profile.enterprises?.first.isNationalSimpleOptant ?? true,
+    );
+  }
+
+  Future<String> getEnterpriseDocumentNumber() async {
+    final profile =
+        await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+
+    if (profile.enterprises?.first.documentNumber == null) {
       throw Exception('Enterprise not found');
     }
 
@@ -204,8 +230,13 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
     setLoadingState(true);
 
-    await fetchBankDetails();
-    await fetchBillingAndSimulateTaxes();
+    final futures = [
+      getProfile(),
+      fetchBankDetails(),
+      fetchBillingAndSimulateTaxes(),
+    ];
+
+    await Future.wait(futures);
 
     setLoadingState(false);
   }
@@ -265,22 +296,10 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     }
 
     try {
-      final now = DateTime.now();
-      final today = now.yyyyMMdd();
-
-      _totalBilling = await getMonthlyBillingUseCase.execute(
-        enterpriseId: enterpriseId,
-        date: today,
-      );
-
-      if (_totalBilling == null) {
-        throw Exception('Faturamento mensal não disponível');
-      }
-
       final enterpriseDocumentNumber = await getEnterpriseDocumentNumber();
 
-      _taxSimulationResult =
-          await taxSimulatorUseCase.execute(value: _totalBilling!, documentNumber: enterpriseDocumentNumber);
+      _taxSimulationResult = await taxSimulatorUseCase.execute(
+          value: 0, documentNumber: enterpriseDocumentNumber);
 
       notifyListeners();
     } on Exception catch (e, stackTrace) {
@@ -291,4 +310,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       setLoadingState(false);
     }
   }
+
+  @override
+  bool get isNationalSimpleOptant => _isNationalSimpleOptant;
 }

@@ -42,7 +42,40 @@ class ListHomeAlerts {
     );
   }
 
-  void addPendingClosingAlert({required String taxDueDate}) {
+  void addPendingClosingAlert({
+    required String taxDueDate,
+    required bool automaticPayment,
+    required double accountBalance,
+    required double totalTaxValue,
+  }) {
+    final hasAccountBalanceToPay = accountBalance >= totalTaxValue;
+
+    final hasNotBalanceWithAutomaticPayment =
+        automaticPayment && !hasAccountBalanceToPay;
+
+    final hasBalanceToPayWithAutomaticPayment =
+        automaticPayment && hasAccountBalanceToPay;
+
+    if (hasNotBalanceWithAutomaticPayment) {
+      return _addHomeAlert(
+        'Tributos agendados para $taxDueDate. Adicione saldo e evite falhas no pagamento.',
+        alertType: AlertType.warning,
+        onTap: () => MobileRouter.pushNamed(
+          BankingFactory.listTaxesRoute,
+        ),
+      );
+    }
+
+    if (hasBalanceToPayWithAutomaticPayment) {
+      return _addHomeAlert(
+        'Seus tributos já estão agendados para pagamento automático a partir de $taxDueDate.',
+        alertType: AlertType.success,
+        onTap: () => MobileRouter.pushNamed(
+          BankingFactory.listTaxesRoute,
+        ),
+      );
+    }
+
     _addHomeAlert(
       alertType: AlertType.warning,
       'Seus tributos vencem em $taxDueDate. Lembre-se de pagar até essa data para evitar juros e multas.',
@@ -50,22 +83,58 @@ class ListHomeAlerts {
         BankingFactory.listTaxesRoute,
       ),
     );
+    return;
   }
 
-  void addPendingAlert() {
+  void addPendingAlert({
+    required bool automaticPayment,
+    required String taxDueDate,
+  }) {
     _addHomeAlert(
       alertType: AlertType.success,
-      'Seus tributos já estão disponíveis para pagamento. Pode ficar tranquila!',
+      'Seus tributos já estão disponíveis para pagamento. Pode ficar tranquilo(a)!',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),
     );
   }
 
-  void addOverdueTax() {
+  void addOverdueTax({
+    required bool automaticPayment,
+    required double accountBalance,
+    required double totalTaxValue,
+  }) {
+    final hasAccountBalanceToPay = accountBalance >= totalTaxValue;
+
+    final hasAccountBalanceToPayWithAutomaticPayment =
+        automaticPayment && hasAccountBalanceToPay;
+
+    final hasAccountBalanceToPayWithoutAutomaticPayment =
+        !automaticPayment && hasAccountBalanceToPay;
+
+    if (hasAccountBalanceToPayWithoutAutomaticPayment) {
+      return _addHomeAlert(
+        'Você tem tributos vencidos. Que tal recalcular agora e realizar a situação?',
+        alertType: AlertType.error,
+        onTap: () => MobileRouter.pushNamed(
+          BankingFactory.listTaxesRoute,
+        ),
+      );
+    }
+
+    if (!hasAccountBalanceToPayWithAutomaticPayment) {
+      return _addHomeAlert(
+        'Pagamento dos tributos não realizado por falta de saldo. Transfira agora e evite atrasos.',
+        alertType: AlertType.error,
+        onTap: () => MobileRouter.pushNamed(
+          BankingFactory.listTaxesRoute,
+        ),
+      );
+    }
+
     _addHomeAlert(
       alertType: AlertType.error,
-      'Você tem tributos vencidos da sua empresa. Que tal recalcular agora e regularizar a situação?',
+      'Você tem tributos vencidos. Que tal recalcular agora e realizar a situação?',
       onTap: () => MobileRouter.pushNamed(
         BankingFactory.listTaxesRoute,
       ),

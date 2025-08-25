@@ -8,8 +8,10 @@ import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../use_cases/tax_simulator_use_case.dart';
+import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get inputValue;
@@ -24,27 +26,39 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   void updateInputValue(String value);
   void onPressContinue();
   Future<void> loadContent();
+
+  bool get isNationalSimpleOptant;
 }
 
-class TransferRequestAmountView extends StatelessWidget {
+class TransferRequestAmountView extends StatefulWidget {
   final TransferRequestAmountViewModelProtocol viewModel;
 
-  const TransferRequestAmountView({super.key, required this.viewModel});
+  const TransferRequestAmountView({
+    super.key,
+    required this.viewModel,
+  });
 
+  @override
+  State<TransferRequestAmountView> createState() =>
+      _TransferRequestAmountViewState();
+}
+
+class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
-      value: viewModel,
+      value: widget.viewModel,
       child: DefaultNewScaffold(
         title: 'Transferências',
         body: RefreshIndicator(
-          onRefresh: viewModel.loadContent,
+          onRefresh: widget.viewModel.loadContent,
           child: LayoutBuilder(
             builder: (_, constraints) {
               return AnimatedBuilder(
-                animation: viewModel,
+                animation: widget.viewModel,
                 builder: (_, __) {
-                  if (viewModel.isLoading) return const LoadingPlaceholder();
+                  if (widget.viewModel.isLoading)
+                    return const LoadingPlaceholder();
 
                   return Consumer<TransferRequestAmountViewModelProtocol>(
                     builder: (context, viewModel, _) {
@@ -119,13 +133,16 @@ class TransferRequestAmountView extends StatelessWidget {
                                               decimal: true),
                                     ),
                                     SizedBox(height: Tokens.spacing.s4),
-                                    Text(
-                                      'Sugerimos que transfira até ${viewModel.availableBalanceAfterTaxes}',
-                                      style: Tokens
-                                          .typography.paragraph02Regular
-                                          .copyWith(
-                                              color: Tokens
-                                                  .colors.neutralDark.s300),
+                                    Visibility(
+                                      visible: viewModel.isNationalSimpleOptant,
+                                      child: Text(
+                                        'Sugerimos que transfira até ${viewModel.availableBalanceAfterTaxes}',
+                                        style: Tokens
+                                            .typography.paragraph02Regular
+                                            .copyWith(
+                                          color: Tokens.colors.neutralDark.s300,
+                                        ),
+                                      ),
                                     ),
                                     SizedBox(
                                       height: Tokens.spacing.s24,
@@ -133,7 +150,10 @@ class TransferRequestAmountView extends StatelessWidget {
                                     SizedBox(
                                       height: Tokens.spacing.s16,
                                     ),
-                                    const MaxTransferAlert(),
+                                    Visibility(
+                                      visible: viewModel.isNationalSimpleOptant,
+                                      child: const MaxTransferAlert(),
+                                    ),
                                   ],
                                 ),
                               ),

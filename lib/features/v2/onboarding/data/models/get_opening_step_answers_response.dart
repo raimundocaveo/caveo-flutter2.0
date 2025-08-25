@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../legal_person/domain/models/legal_person.dart';
+
 part 'get_opening_step_answers_response.freezed.dart';
 part 'get_opening_step_answers_response.g.dart';
 
@@ -62,6 +64,7 @@ sealed class EnterpriseInformation with _$EnterpriseInformation {
 @freezed
 class EnterpriseAddress with _$EnterpriseAddress {
   factory EnterpriseAddress({
+    required EnterprisePropertyType? addressType,
     required String? street,
     required String? number,
     required String? neighborhood,

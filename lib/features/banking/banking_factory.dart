@@ -55,6 +55,7 @@ import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
 import 'use_cases/tax_simulator_use_case.dart';
 import 'use_cases/set_automatic_payment_status_use_case.dart';
+import 'use_cases/tax_simulator_without_billing_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 import 'use_cases/update_tax_status_use_case.dart';
 
@@ -65,8 +66,10 @@ class BankingFactory {
   static const String taxDetailRoute = '/tax_detail';
   static const String transferRequestKeyRoute = '/transfer-key';
   static const String transferRequestAmountRoute = '/transfer-request-amount';
-  static const String transferRequestConfirmationRoute = '/transfer-request-confirmation';
-  static const String transferRequestResponseRoute = '/transfer-request-response';
+  static const String transferRequestConfirmationRoute =
+      '/transfer-request-confirmation';
+  static const String transferRequestResponseRoute =
+      '/transfer-request-response';
   static const String statementsRoute = '/statements';
   static const String statementDetailsRoute = '/statement-details';
   static const String pixKeyRegistrationRoute = '/pix-key-registration';
@@ -80,7 +83,8 @@ class BankingFactory {
     final getTaxesUseCase = GetAllTaxesUseCase(routes: routes);
     final getBankAccountUseCase = GetBankAccountUseCase(routes: routes);
     final reissueTaxesUseCase = ReissueTaxesUseCase(routes: routes);
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: routes);
+    final getBankAccountStatusUseCase =
+        GetBankAccountStatusUseCase(routes: routes);
     final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: routes);
     final getYearlyTaxesUseCase = GetPaidYearlyTaxesUseCase(routes: routes);
     final getPaidMontlyTaxesUseCase = GetPaidMontlyTaxesUseCase(routes: routes);
@@ -107,13 +111,16 @@ class BankingFactory {
   static StatefulWidget payTaxes() {
     final bankingRoutes = BankingRoutes();
 
-    final getPaymentSummaryUseCase = GetPaymentSummaryUseCase(routes: bankingRoutes);
+    final getPaymentSummaryUseCase =
+        GetPaymentSummaryUseCase(routes: bankingRoutes);
 
     final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
 
-    final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: bankingRoutes);
+    final payBankingTaxesUseCase =
+        PayBankingTaxesUseCase(routes: bankingRoutes);
 
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
+    final getBankAccountStatusUseCase =
+        GetBankAccountStatusUseCase(routes: bankingRoutes);
 
     final viewModel = PayTaxesViewModel(
       getPaymentSummaryUseCase: getPaymentSummaryUseCase,
@@ -128,7 +135,8 @@ class BankingFactory {
   static StatefulWidget payTaxesConfirmation(bool isMultiple) {
     final bankingRoutes = BankingRoutes();
 
-    final getPaidPaymentsSummaryUseCase = GetPaidPaymentsSummaryUseCase(routes: bankingRoutes);
+    final getPaidPaymentsSummaryUseCase =
+        GetPaidPaymentsSummaryUseCase(routes: bankingRoutes);
 
     final viewModel = PayTaxesConfirmationViewModel(
       getPaidPaymentsSummaryUseCase: getPaidPaymentsSummaryUseCase,
@@ -143,10 +151,13 @@ class BankingFactory {
 
     final getTaxesByIdUseCase = GetTaxesByIdUseCase(routes: bankingRoutes);
     final reissueTaxesUseCase = ReissueTaxesUseCase(routes: bankingRoutes);
-    final payBankingTaxesUseCase = PayBankingTaxesUseCase(routes: bankingRoutes);
+    final payBankingTaxesUseCase =
+        PayBankingTaxesUseCase(routes: bankingRoutes);
     final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
-    final confirm2faTaxPaymentUseCase = Confirm2faTaxPaymentUseCase(routes: bankingRoutes);
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
+    final confirm2faTaxPaymentUseCase =
+        Confirm2faTaxPaymentUseCase(routes: bankingRoutes);
+    final getBankAccountStatusUseCase =
+        GetBankAccountStatusUseCase(routes: bankingRoutes);
 
     final viewModel = TaxDetailViewModel(
       taxId: taxId,
@@ -164,12 +175,15 @@ class BankingFactory {
     return TaxDetailViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transferRequestKey(num total, String? pixKey, String documentNumber) {
+  static StatefulWidget transferRequestKey(
+      num total, String? pixKey, String documentNumber) {
     final bankingRoutes = BankingRoutes();
     final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
     final getPixKeyInfoUseCase = GetPixKeyInfoUseCase(routes: bankingRoutes);
-    final getPixKeyOptionsUseCase = GetPixKeyOptionsUseCase(routes: bankingRoutes);   
-    final getPixKeyIsAuthorizedUseCase = GetPixKeyIsAuthorizedUseCase(routes: bankingRoutes);
+    final getPixKeyOptionsUseCase =
+        GetPixKeyOptionsUseCase(routes: bankingRoutes);
+    final getPixKeyIsAuthorizedUseCase =
+        GetPixKeyIsAuthorizedUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestKeyViewModel(
       getPixKeyUseCase: getPixKeyUseCase,
@@ -190,31 +204,38 @@ class BankingFactory {
     final profileRoutes = ProfileRoutes();
 
     final getBankDetailsUseCase = GetBankAccountUseCase(routes: bankingRoutes);
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: bankingRoutes);
+    final getBankAccountStatusUseCase =
+        GetBankAccountStatusUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestAmountViewModel(
       getBankDetailsUseCase: getBankDetailsUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
       getMonthlyBillingUseCase: GetMonthlyBillingUseCase(routes: bankingRoutes),
       taxSimulatorUseCase: TaxSimulatorUseCase(routes: taxesRoutes),
+      taxSimulatorWithoutBillingUseCase:
+          TaxSimulatorWithoutBillingUseCase(routes: taxesRoutes),
       profileUseCase: ProfileUseCase(routes: profileRoutes),
     );
 
     return TransferRequestAmountViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transferRequestConfirmation(num value, String pixKey, String documentNumber) {
+  static StatefulWidget transferRequestConfirmation(
+      num value, String pixKey, String documentNumber) {
     final bankingRoutes = BankingRoutes();
     final taxesRoutes = TaxesRoutes();
     final profileRoutes = ProfileRoutes();
 
     final getPixKeyInfoUseCase = GetPixKeyInfoUseCase(routes: bankingRoutes);
     final transferPixUseCase = TransferPixUseCase(routes: bankingRoutes);
-    final confirm2faPixPaymentUseCase = Confirm2faPixPaymentUseCase(routes: bankingRoutes);
+    final confirm2faPixPaymentUseCase =
+        Confirm2faPixPaymentUseCase(routes: bankingRoutes);
     final getBankAccountUseCase = GetBankAccountUseCase(routes: bankingRoutes);
-    final createOutgoingPixUseCase = CreateOutgoingPixUseCase(routes: bankingRoutes);
+    final createOutgoingPixUseCase =
+        CreateOutgoingPixUseCase(routes: bankingRoutes);
     final getPixKeyUseCase = GetPixKeyUseCase(routes: bankingRoutes);
-    final getTransactionsLimitsUseCase = GetTransactionsLimitsUseCase(routes: bankingRoutes);
+    final getTransactionsLimitsUseCase =
+        GetTransactionsLimitsUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestConfirmationViewModel(
       inputValue: value,
@@ -240,7 +261,8 @@ class BankingFactory {
   static StatefulWidget transferRequestResponse(num totalValue) {
     final bankingRoutes = BankingRoutes();
 
-    final getCurrentMonthTaxesUseCase = GetCurrentMonthTaxesByStatusUseCase(routes: bankingRoutes);
+    final getCurrentMonthTaxesUseCase =
+        GetCurrentMonthTaxesByStatusUseCase(routes: bankingRoutes);
 
     final viewModel = TransferRequestResponseViewModel(
       getCurrentMonthTaxesUseCase: getCurrentMonthTaxesUseCase,
@@ -255,7 +277,8 @@ class BankingFactory {
 
     final getStatementsUseCase = GetStatementsUseCase(routes: bankingRoutes);
 
-    final viewModel = StatementsViewModel(getStatementsUseCase: getStatementsUseCase);
+    final viewModel =
+        StatementsViewModel(getStatementsUseCase: getStatementsUseCase);
 
     return StatementsViewController(viewModel: viewModel);
   }
@@ -263,19 +286,21 @@ class BankingFactory {
   static StatefulWidget statementDetails(String transactionKey) {
     final bankingRoutes = BankingRoutes();
 
-    final getStatementByTranscationKey = GetStatementByTransactionKeyUseCase(routes: bankingRoutes);
+    final getStatementByTranscationKey =
+        GetStatementByTransactionKeyUseCase(routes: bankingRoutes);
 
     final viewModel = StatementDetailsViewModel(
-      transactionKey: transactionKey, 
-      getStatementByTranscationKey: getStatementByTranscationKey
-    );
+        transactionKey: transactionKey,
+        getStatementByTranscationKey: getStatementByTranscationKey);
 
     return StatementDetailsViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget pixKeyRegistration(num total, String pixKey, String documentNumber) {
+  static StatefulWidget pixKeyRegistration(
+      num total, String pixKey, String documentNumber) {
     final getProfileUseCase = GetUserProfileUseCase(routes: ProfileRoutes());
-    final getPixKeyIsAuthorizedUseCase = GetPixKeyIsAuthorizedUseCase(routes: BankingRoutes());
+    final getPixKeyIsAuthorizedUseCase =
+        GetPixKeyIsAuthorizedUseCase(routes: BankingRoutes());
 
     final viewModel = PixKeyRegistrationViewModel(
       pixKey: pixKey,

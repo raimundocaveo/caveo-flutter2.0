@@ -18,6 +18,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$OnboardingModel {
   OpeningStep? get currentStep => throw _privateConstructorUsedError;
   OpeningQuestion get currentAnswer => throw _privateConstructorUsedError;
+  Term? get bankingTerm => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $OnboardingModelCopyWith<OnboardingModel> get copyWith =>
@@ -30,7 +31,12 @@ abstract class $OnboardingModelCopyWith<$Res> {
           OnboardingModel value, $Res Function(OnboardingModel) then) =
       _$OnboardingModelCopyWithImpl<$Res, OnboardingModel>;
   @useResult
-  $Res call({OpeningStep? currentStep, OpeningQuestion currentAnswer});
+  $Res call(
+      {OpeningStep? currentStep,
+      OpeningQuestion currentAnswer,
+      Term? bankingTerm});
+
+  $TermCopyWith<$Res>? get bankingTerm;
 }
 
 /// @nodoc
@@ -48,6 +54,7 @@ class _$OnboardingModelCopyWithImpl<$Res, $Val extends OnboardingModel>
   $Res call({
     Object? currentStep = freezed,
     Object? currentAnswer = null,
+    Object? bankingTerm = freezed,
   }) {
     return _then(_value.copyWith(
       currentStep: freezed == currentStep
@@ -58,7 +65,23 @@ class _$OnboardingModelCopyWithImpl<$Res, $Val extends OnboardingModel>
           ? _value.currentAnswer
           : currentAnswer // ignore: cast_nullable_to_non_nullable
               as OpeningQuestion,
+      bankingTerm: freezed == bankingTerm
+          ? _value.bankingTerm
+          : bankingTerm // ignore: cast_nullable_to_non_nullable
+              as Term?,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $TermCopyWith<$Res>? get bankingTerm {
+    if (_value.bankingTerm == null) {
+      return null;
+    }
+
+    return $TermCopyWith<$Res>(_value.bankingTerm!, (value) {
+      return _then(_value.copyWith(bankingTerm: value) as $Val);
+    });
   }
 }
 
@@ -70,7 +93,13 @@ abstract class _$$OnboardingModelImplCopyWith<$Res>
       __$$OnboardingModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({OpeningStep? currentStep, OpeningQuestion currentAnswer});
+  $Res call(
+      {OpeningStep? currentStep,
+      OpeningQuestion currentAnswer,
+      Term? bankingTerm});
+
+  @override
+  $TermCopyWith<$Res>? get bankingTerm;
 }
 
 /// @nodoc
@@ -86,6 +115,7 @@ class __$$OnboardingModelImplCopyWithImpl<$Res>
   $Res call({
     Object? currentStep = freezed,
     Object? currentAnswer = null,
+    Object? bankingTerm = freezed,
   }) {
     return _then(_$OnboardingModelImpl(
       currentStep: freezed == currentStep
@@ -96,6 +126,10 @@ class __$$OnboardingModelImplCopyWithImpl<$Res>
           ? _value.currentAnswer
           : currentAnswer // ignore: cast_nullable_to_non_nullable
               as OpeningQuestion,
+      bankingTerm: freezed == bankingTerm
+          ? _value.bankingTerm
+          : bankingTerm // ignore: cast_nullable_to_non_nullable
+              as Term?,
     ));
   }
 }
@@ -104,16 +138,20 @@ class __$$OnboardingModelImplCopyWithImpl<$Res>
 
 class _$OnboardingModelImpl implements _OnboardingModel {
   const _$OnboardingModelImpl(
-      {required this.currentStep, required this.currentAnswer});
+      {required this.currentStep,
+      required this.currentAnswer,
+      required this.bankingTerm});
 
   @override
   final OpeningStep? currentStep;
   @override
   final OpeningQuestion currentAnswer;
+  @override
+  final Term? bankingTerm;
 
   @override
   String toString() {
-    return 'OnboardingModel(currentStep: $currentStep, currentAnswer: $currentAnswer)';
+    return 'OnboardingModel(currentStep: $currentStep, currentAnswer: $currentAnswer, bankingTerm: $bankingTerm)';
   }
 
   @override
@@ -124,11 +162,14 @@ class _$OnboardingModelImpl implements _OnboardingModel {
             (identical(other.currentStep, currentStep) ||
                 other.currentStep == currentStep) &&
             (identical(other.currentAnswer, currentAnswer) ||
-                other.currentAnswer == currentAnswer));
+                other.currentAnswer == currentAnswer) &&
+            (identical(other.bankingTerm, bankingTerm) ||
+                other.bankingTerm == bankingTerm));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, currentStep, currentAnswer);
+  int get hashCode =>
+      Object.hash(runtimeType, currentStep, currentAnswer, bankingTerm);
 
   @JsonKey(ignore: true)
   @override
@@ -141,12 +182,15 @@ class _$OnboardingModelImpl implements _OnboardingModel {
 abstract class _OnboardingModel implements OnboardingModel {
   const factory _OnboardingModel(
       {required final OpeningStep? currentStep,
-      required final OpeningQuestion currentAnswer}) = _$OnboardingModelImpl;
+      required final OpeningQuestion currentAnswer,
+      required final Term? bankingTerm}) = _$OnboardingModelImpl;
 
   @override
   OpeningStep? get currentStep;
   @override
   OpeningQuestion get currentAnswer;
+  @override
+  Term? get bankingTerm;
   @override
   @JsonKey(ignore: true)
   _$$OnboardingModelImplCopyWith<_$OnboardingModelImpl> get copyWith =>

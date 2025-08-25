@@ -40,6 +40,7 @@ import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
 import '../../features/taxes/taxes_factory.dart';
+import '../../features/terms/ui/terms_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_opening_city/select_address_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_physical_address_verification_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/legal_resume_screen.dart';
@@ -462,6 +463,7 @@ class MobileRouter {
         const PersonalScreen(),
     '/digital_certificate_legal_person': (_) =>
         const LegalPersonScreen(),
+    '/terms': (_) => const TermsScreen(),
   };
 
   static void redirectToAuthentication() {
