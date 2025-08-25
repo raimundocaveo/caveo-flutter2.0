@@ -22,6 +22,10 @@ class InvoiceViewModel extends ChangeNotifier {
 
   bool get canChangeServiceCity => _canChangeServiceCity;
 
+  List<GetAllowedCitiesListOutput> _allowedCities = [];
+
+  List<GetAllowedCitiesListOutput> get allowedCities => _allowedCities;
+
   late final UserProfile _userProfile;
   InvoiceListItem? _mostRecentInvoice;
 
@@ -135,11 +139,13 @@ class InvoiceViewModel extends ChangeNotifier {
     return response.fold(
       (cities) {
         _canChangeServiceCity = cities.allowChange;
+        _allowedCities = cities.cities;
         notifyListeners();
         return const Success(unit);
       },
       (error) {
         _canChangeServiceCity = false;
+        _allowedCities = [];
         notifyListeners();
         return Failure(error);
       },

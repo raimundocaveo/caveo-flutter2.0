@@ -7,6 +7,8 @@ class InvoiceServiceCityEntity {
     required this.uf,
   });
 
+  String get display => '$city - $uf';
+
   InvoiceServiceCityEntity copyWith({
     String? city,
     String? uf,

@@ -4,9 +4,11 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../support/extensions/string_formatter.dart';
 import '../../data/repository/create_invoice_repository.dart';
+import '../../data/repository/get_allowed_cities_repository.dart';
 import '../../data/repository/update_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/payer.dart';
+import '../../domain/entities/service_city.dart';
 import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
@@ -54,6 +56,16 @@ class InvoiceFormViewModel extends ChangeNotifier {
     } on ArgumentError {
       _invoice = _invoice.copyWith(amount: InvoiceAmountValueObject.empty());
     }
+    notifyListeners();
+  }
+
+  void updateServiceCity(GetAllowedCitiesListOutput city) {
+    _invoice = _invoice.copyWith(
+      serviceCity: InvoiceServiceCityEntity(
+        city: city.name,
+        uf: city.uf,
+      ),
+    );
     notifyListeners();
   }
 
