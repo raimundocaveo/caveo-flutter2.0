@@ -16,12 +16,14 @@ class GetInvoiceListImpl implements GetInvoiceListRepository {
     required int page,
     required int pageSize,
     required String documentNumber,
+    required DateTime date,
   }) async {
     final response = await _invoiceGateway.getInvoices(
       GetInvoiceListInput(
         page: page,
         pageSize: pageSize,
         documentNumber: documentNumber,
+        date: date,
       ),
     );
 

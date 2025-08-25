@@ -15,11 +15,13 @@ class GetInvoiceListInput {
   final int page;
   final int pageSize;
   final String documentNumber;
+  final DateTime date;
 
   GetInvoiceListInput({
     required this.page,
     this.pageSize = 20,
     required this.documentNumber,
+    required this.date,
   });
 }
 

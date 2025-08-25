@@ -46,12 +46,14 @@ class InvoiceGatewayImpl implements InvoiceGateway {
   AsyncResult<InvoiceApiListModel> getInvoices(
     GetInvoiceListInput input,
   ) async {
-    final response = await _httpClient.get('/invoice', queryParameters: {
-      'page': input.page.toString(),
-      'pageSize': input.pageSize.toString(),
-      'relations': ['enterprise', 'payer'],
-      'enterprise.documentNumber': input.documentNumber,
-    });
+    final response = await _httpClient.get(
+      '/invoice/enterprise/${input.documentNumber}/month/${input.date.month}/year/${input.date.year}',
+      queryParameters: {
+        'page': input.page.toString(),
+        'pageSize': input.pageSize.toString(),
+        'relations': ['enterprise', 'payer']
+      },
+    );
 
     if (response.isError()) {
       return Failure(Exception('Falha ao buscar faturas'));

@@ -29,8 +29,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
 
   InvoiceListItem? mostRecentInvoice;
 
-  DateTime? selectedDate;
-
   Future<void> _selectMonthYear(BuildContext context) async {
     final picked = await showMonthPicker(
       headerColor: Tokens.colors.brand.s700,
@@ -57,8 +55,10 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
 
     if (picked != null) {
       setState(() {
-        selectedDate = picked;
+        viewModel.selectedDate = picked;
       });
+
+      viewModel.pagingController.refresh();
     }
   }
 
@@ -194,11 +194,18 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text(handleFilter()),
+                                    Text(
+                                      viewModel.formatedSelectedDate(),
+                                      style: Tokens.typography.paragraph02Medium
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
+                                    ),
                                     SizedBox(width: Tokens.spacing.s4),
                                     Icon(
                                       Icons.calendar_month_outlined,
                                       size: Tokens.spacing.s20,
+                                      color: Tokens.colors.neutralDark.s500,
                                     ),
                                   ],
                                 ),
@@ -285,18 +292,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
         child: Lottie.asset(Constants.lottieLoadingPath),
       ),
     );
-  }
-
-  String handleFilter() {
-    if (selectedDate == null) {
-      return 'Selecionar mês/ano';
-    }
-
-    final month = selectedDate!.monthName();
-    final formattedMonth =
-        month[0].toUpperCase() + month.substring(1).toLowerCase();
-
-    return '$formattedMonth/${selectedDate!.year}';
   }
 }
 

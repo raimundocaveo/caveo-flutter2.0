@@ -4,6 +4,7 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../support/extensions/date_time_formatter.dart';
 import '../../data/repository/create_invoice_repository.dart';
 import '../../data/repository/get_allowed_cities_repository.dart';
 import '../../data/repository/get_invoice_list_repository.dart';
@@ -17,6 +18,22 @@ class InvoiceViewModel extends ChangeNotifier {
   final GetAllowedCitiesRepository _getAllowedCitiesRepository;
   late final getMostRecentCommand = Command0(_getMostRecentInvoices);
   late final getAllowedCitiesCommand = Command0(_getAllowedCities);
+  DateTime _selectedDate = DateTime.now();
+
+  DateTime get selectedDate => _selectedDate;
+
+  set selectedDate(DateTime date) {
+    _selectedDate = date;
+    notifyListeners();
+  }
+
+  String formatedSelectedDate() {
+    final month = selectedDate.monthName();
+    final formattedMonth =
+        month[0].toUpperCase() + month.substring(1).toLowerCase();
+
+    return '$formattedMonth/${selectedDate.year}';
+  }
 
   bool _canChangeServiceCity = false;
 
@@ -46,7 +63,10 @@ class InvoiceViewModel extends ChangeNotifier {
         _userProfile = userProfile {
     pagingController.addPageRequestListener(
       (pageKey) async {
-        await _getInvoiceList(pageKey);
+        await _getInvoiceList(
+          pageKey,
+          selectedDate,
+        );
       },
     );
   }
@@ -96,7 +116,7 @@ class InvoiceViewModel extends ChangeNotifier {
     return _backgroundColor()[status.status] ?? Tokens.colors.brand.s50;
   }
 
-  AsyncResult<Unit> _getInvoiceList(int page) async {
+  AsyncResult<Unit> _getInvoiceList(int page, DateTime date) async {
     final documentNumber = _userProfile.enterprises.first.documentNumber;
     if (documentNumber == null) {
       return Failure(Exception('CNPJ não encontrado'));
@@ -105,6 +125,7 @@ class InvoiceViewModel extends ChangeNotifier {
       page: page,
       pageSize: 20,
       documentNumber: documentNumber,
+      date: date,
     );
 
     return response.fold(

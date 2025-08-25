@@ -6,5 +6,6 @@ abstract class GetInvoiceListRepository {
     required int page,
     required int pageSize,
     required String documentNumber,
+    required DateTime date,
   });
 }
