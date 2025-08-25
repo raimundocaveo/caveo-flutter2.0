@@ -7,7 +7,6 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
-import '../../../domain/entities/invoice.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';

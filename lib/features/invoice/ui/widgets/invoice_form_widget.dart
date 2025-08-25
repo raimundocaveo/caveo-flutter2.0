@@ -6,6 +6,7 @@ import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../viewmodel/invoice_form_viewmodel.dart';
+import '../viewmodel/invoice_viewmodel.dart';
 import 'create/invoice_review_screen.dart';
 
 class InvoiceFormWidget extends StatefulWidget {
@@ -27,7 +28,8 @@ class InvoiceFormWidget extends StatefulWidget {
 class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
+    final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
+    final invoiceViewModel = context.watch<InvoiceViewModel>();
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -47,7 +49,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                 InvoiceReviewItemWidget(
                   icon: Icons.local_hospital_outlined,
                   title: 'Cliente',
-                  description: invoiceViewModel.invoice.payer.name,
+                  description: invoiceFormViewModel.invoice.payer.name,
                   onTapChange: () {
                     Navigator.of(context).pushNamed(
                       AppRoutes.payer,
@@ -63,10 +65,32 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   height: 1,
                   thickness: 1,
                 ),
+                if (invoiceViewModel.canChangeServiceCity) ...[
+                  InvoiceReviewItemWidget(
+                    icon: Icons.map_outlined,
+                    title: 'Local de prestação de serviço',
+                    description:
+                        invoiceFormViewModel.invoice.serviceCity.display,
+                    onTapChange: () {
+                      Navigator.of(context).pushNamed(
+                        AppRoutes.serviceProvisionCity,
+                        arguments: {
+                          'isEditing': true,
+                        },
+                      );
+                    },
+                  ),
+                  Divider(
+                    color: Tokens.colors.lightBackground.s500,
+                    height: 1,
+                    thickness: 1,
+                  ),
+                ],
                 InvoiceReviewItemWidget(
                   icon: Icons.attach_money_outlined,
                   title: 'Valor',
-                  description: invoiceViewModel.invoice.amount.value.toMoney(),
+                  description:
+                      invoiceFormViewModel.invoice.amount.value.toMoney(),
                   onTapChange: () {
                     Navigator.of(context).pushNamed(
                       AppRoutes.invoiceValue,
@@ -82,7 +106,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                 InvoiceReviewItemWidget(
                   icon: Icons.calendar_month_outlined,
                   title: 'Data de emissão',
-                  description: invoiceViewModel.invoice.expectedDate.value
+                  description: invoiceFormViewModel.invoice.expectedDate.value
                       .toFormattedString(DateFormatType.shortDisplay),
                   onTapChange: () {
                     Navigator.of(context).pushNamed(
@@ -98,7 +122,8 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                 InvoiceReviewItemWidget(
                   icon: Icons.document_scanner_outlined,
                   title: 'Descrição do serviço',
-                  description: invoiceViewModel.invoice.description.description,
+                  description:
+                      invoiceFormViewModel.invoice.description.description,
                   onTapChange: () {
                     Navigator.of(context).pushNamed(
                       AppRoutes.invoiceDescription,

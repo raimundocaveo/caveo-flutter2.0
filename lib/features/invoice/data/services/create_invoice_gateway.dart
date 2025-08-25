@@ -62,27 +62,19 @@ class CreateInvoiceGatewayInput {
     UserProfile userProfile,
     InvoiceEntity invoice,
   ) {
-    final uf = userProfile.enterprises.first.uf;
-    final city = userProfile.enterprises.first.city;
     final serviceTakerDocumentNumber =
         userProfile.enterprises.first.documentNumber;
 
-    if (uf == null) {
-      throw ArgumentError('UF não pode ser vazio');
-    }
-    if (city == null) {
-      throw ArgumentError('Cidade não pode ser vazia');
-    }
-
     if (serviceTakerDocumentNumber == null) {
-      throw ArgumentError('CNPJ/CPF do tomador não pode ser vazio');
+      throw ArgumentError(
+          'O documento da empresa prestadora de serviço não pode ser vazio');
     }
 
     return CreateInvoiceGatewayInput(
       serviceTaker: ServiceTaker(documentNumber: serviceTakerDocumentNumber),
       payer: Payer(documentNumber: invoice.payer.documentNumber),
-      uf: uf,
-      city: city,
+      uf: invoice.serviceCity.uf,
+      city: invoice.serviceCity.city,
       expectedDate: invoice.expectedDate.value.toIsoDateString(),
       total: invoice.amount.value,
       description: invoice.description.description,

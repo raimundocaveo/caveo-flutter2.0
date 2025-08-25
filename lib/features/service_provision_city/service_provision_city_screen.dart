@@ -23,6 +23,10 @@ class _ServiceProvisionCityScreenState
   Widget build(BuildContext context) {
     final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
 
+    late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
+            as Map<String, dynamic>?)?['isEditing'] ??
+        false;
+
     return ScrollableScaffold(
       title: 'Cidade prestadora de serviços',
       body: Column(
@@ -58,6 +62,11 @@ class _ServiceProvisionCityScreenState
       floatingActionButton: ButtonWidget(
         text: 'Continuar',
         onPressed: () {
+          if (isEditing) {
+            Navigator.of(context).pop();
+            return;
+          }
+
           Navigator.pushNamed(context, AppRoutes.invoiceValue);
         },
       ),

@@ -357,7 +357,7 @@ class _Icon extends StatelessWidget {
       ),
       padding: EdgeInsets.all(Tokens.spacing.s12),
       child: Icon(
-        Icons.photo_camera_outlined,
+        Icons.currency_exchange_outlined,
         size: 26,
         color: Tokens.colors.neutralDark.s500,
       ),
