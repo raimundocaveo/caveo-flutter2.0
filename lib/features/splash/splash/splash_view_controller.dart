@@ -46,11 +46,13 @@ class _SplashViewControllerState extends State<SplashViewController> {
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
-      await Navigator.pushReplacementNamed(context, '/digital_certificate_personal');
+      await Navigator.pushReplacementNamed(
+          context, '/digital_certificate_legal_person');
     };
 
     widget.viewModel.onHasSession = () async {
-      await Navigator.pushReplacementNamed(context, '/digital_certificate_personal');
+      await Navigator.pushReplacementNamed(
+          context, '/digital_certificate_legal_person');
       return;
     };
 

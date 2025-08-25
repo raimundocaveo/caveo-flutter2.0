@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/models/digital_certificate_personal_model.dart';
+import '../../../../data/models/digital_certificate_model.dart';
 import 'personal_options_option.dart';
 import 'personal_options_radio_item_widget.dart';
 
@@ -34,7 +34,7 @@ class _PersonalOptionsRadioState extends State<PersonalOptionsRadioWidget> {
   void _onSelectionChanged(DigitalCertificateScheduleType scheduleType) {
     setState(() {
       _selectedIndex = widget.options.indexWhere((option) => option.type == scheduleType);
-      widget.onSelectionChanged(scheduleType);
+      widget.onSelectionChanged(scheduleType);  
     });
   }
 

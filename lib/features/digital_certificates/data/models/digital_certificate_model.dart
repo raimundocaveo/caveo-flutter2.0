@@ -1,9 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../data/models/digital_certificate_place.dart';
+import 'digital_certificate_place.dart';
 
-part 'digital_certificate_personal_model.freezed.dart';
-part 'digital_certificate_personal_model.g.dart';
+part 'digital_certificate_model.freezed.dart';
+part 'digital_certificate_model.g.dart';
 
 @JsonEnum()
 enum DigitalCertificateScheduleType {
@@ -43,14 +43,14 @@ extension DigitalCertificateScheduleTypeX on DigitalCertificateScheduleType {
 
 
 @unfreezed
-class DigitalCertificatePersonalModel with _$DigitalCertificatePersonalModel {
-  factory DigitalCertificatePersonalModel({
+class DigitalCertificateModel with _$DigitalCertificateModel {
+  factory DigitalCertificateModel({
     required DigitalCertificateScheduleType scheduleType,
     DateTime? date,
     DateTime? time,
     DigitalCertificatePlace? place,
-  }) = _DigitalCertificatePersonalModel;
+  }) = _DigitalCertificateModel;
 
-  factory DigitalCertificatePersonalModel.fromJson(Map<String, dynamic> json) =>
-      _$DigitalCertificatePersonalModelFromJson(json);
+  factory DigitalCertificateModel.fromJson(Map<String, dynamic> json) =>
+      _$DigitalCertificateModelFromJson(json);
 }

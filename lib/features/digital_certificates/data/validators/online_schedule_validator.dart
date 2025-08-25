@@ -1,8 +1,8 @@
 import 'package:lucid_validation/lucid_validation.dart';
 
-import '../../personal/domain/models/digital_certificate_personal_model.dart';
+import '../../data/models/digital_certificate_model.dart';
 
-class OnlineScheduleValidator extends LucidValidator<DigitalCertificatePersonalModel> {
+class OnlineScheduleValidator extends LucidValidator<DigitalCertificateModel> {
   OnlineScheduleValidator() {
     ruleFor((model) => model.date, key: 'date').must(
       (date) => date != null,
@@ -15,5 +15,5 @@ class OnlineScheduleValidator extends LucidValidator<DigitalCertificatePersonalM
       'Hora do agendamento inválida',
       'time',
     );
-  } 
+  }
 }

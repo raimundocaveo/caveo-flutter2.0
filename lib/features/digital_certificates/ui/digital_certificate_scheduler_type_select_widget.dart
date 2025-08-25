@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../design-system/tokens.dart';
-import '../personal/domain/models/digital_certificate_personal_model.dart';
+import '../data/models/digital_certificate_model.dart';
 
 class DigitalCertificateSchedulerTypeSelectWidget extends StatelessWidget {
   final DigitalCertificateScheduleType selectedType;

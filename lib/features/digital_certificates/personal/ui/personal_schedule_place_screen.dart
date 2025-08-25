@@ -45,7 +45,7 @@ class _PersonalSchedulePlaceScreenState extends State<PersonalSchedulePlaceScree
   Future<void> _listenableLoad() async {
     if (viewModel.digitalCertificatePlaces.isNotEmpty) {
       setState(() {
-        _selectedId = viewModel.personalModel.place?.id;
+        _selectedId = viewModel.digitalCertificateModel.place?.id;
       });
     }
   }

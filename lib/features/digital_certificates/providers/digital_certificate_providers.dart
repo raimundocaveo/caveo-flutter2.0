@@ -8,6 +8,7 @@ import '../data/repositories/digital_certificate_repository.dart';
 import '../data/repositories/digital_certificate_repository_impl.dart';
 import '../services/digital_certificate_service.dart';
 import '../services/digital_certificate_service_impl_fake.dart';
+import 'legal_person_providers.dart';
 import 'personal_providers.dart';
 
 class DigitalCertificateProviders {
@@ -29,6 +30,7 @@ class DigitalCertificateProviders {
         ),
       ),
       ...PersonalProviders().execute(),
+      ...LegalPersonProviders().execute(),
     ];
   }
 }

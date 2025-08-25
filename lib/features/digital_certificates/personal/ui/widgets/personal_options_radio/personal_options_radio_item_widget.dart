@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../design-system/tokens.dart';
-import '../../../domain/models/digital_certificate_personal_model.dart';
+import '../../../../data/models/digital_certificate_model.dart';
 import 'personal_options_option.dart';
 
 class PersonalOptionsRadioItemWidget extends StatelessWidget {

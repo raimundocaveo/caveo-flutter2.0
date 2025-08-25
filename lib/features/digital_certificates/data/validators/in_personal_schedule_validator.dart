@@ -1,8 +1,8 @@
 import 'package:lucid_validation/lucid_validation.dart';
 
-import '../../personal/domain/models/digital_certificate_personal_model.dart';
+import '../../data/models/digital_certificate_model.dart';
 
-class InPersonalScheduleValidator extends LucidValidator<DigitalCertificatePersonalModel> {
+class InPersonalScheduleValidator extends LucidValidator<DigitalCertificateModel> {
   InPersonalScheduleValidator() {
     ruleFor((model) => model.date, key: 'date').must(
       (date) => date != null,

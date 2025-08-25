@@ -1,8 +1,8 @@
-import '../../../domain/models/digital_certificate_personal_model.dart';
+import '../../../../data/models/digital_certificate_model.dart';
 
 class PersonalOptionsOption {
-  final DigitalCertificateScheduleType type;
-  final bool isRecommended;
+  final DigitalCertificateScheduleType type;  
+  final bool isRecommended;   
 
   PersonalOptionsOption({
     required this.type,
