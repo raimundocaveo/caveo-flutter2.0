@@ -5,6 +5,7 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../design-system/tokens.dart';
 import '../../data/repository/create_invoice_repository.dart';
+import '../../data/repository/get_allowed_cities_repository.dart';
 import '../../data/repository/get_invoice_list_repository.dart';
 import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../../domain/value-object/invoice_status.dart';
@@ -13,7 +14,13 @@ import '../model/invoice_list_item.dart';
 class InvoiceViewModel extends ChangeNotifier {
   final GetMostRecentIssueInvoiceRepository _mostRecentIssueInvoiceRepository;
   final GetInvoiceListRepository _getInvoiceListUseCase;
+  final GetAllowedCitiesRepository _getAllowedCitiesRepository;
   late final getMostRecentCommand = Command0(_getMostRecentInvoices);
+  late final getAllowedCitiesCommand = Command0(_getAllowedCities);
+
+  bool _canChangeServiceCity = false;
+
+  bool get canChangeServiceCity => _canChangeServiceCity;
 
   late final UserProfile _userProfile;
   InvoiceListItem? _mostRecentInvoice;
@@ -28,12 +35,16 @@ class InvoiceViewModel extends ChangeNotifier {
     required GetInvoiceListRepository getInvoiceListUseCase,
     required CreateInvoiceRepository createInvoiceRepository,
     required UserProfile userProfile,
+    required GetAllowedCitiesRepository getAllowedCitiesRepository,
   })  : _getInvoiceListUseCase = getInvoiceListUseCase,
         _mostRecentIssueInvoiceRepository = mostRecentIssueInvoiceUseCase,
+        _getAllowedCitiesRepository = getAllowedCitiesRepository,
         _userProfile = userProfile {
-    pagingController.addPageRequestListener((pageKey) async {
-      await _getInvoiceList(pageKey);
-    });
+    pagingController.addPageRequestListener(
+      (pageKey) async {
+        await _getInvoiceList(pageKey);
+      },
+    );
   }
 
   @override
@@ -106,6 +117,29 @@ class InvoiceViewModel extends ChangeNotifier {
         return const Success(unit);
       },
       (error) {
+        notifyListeners();
+        return Failure(error);
+      },
+    );
+  }
+
+  AsyncResult<Unit> _getAllowedCities() async {
+    final documentNumber = _userProfile.enterprises.first.documentNumber;
+    if (documentNumber == null) {
+      return Failure(Exception('CNPJ não encontrado'));
+    }
+    final response = await _getAllowedCitiesRepository.getAllowedCities(
+      documentNumber.replaceAll(RegExp(r'\D'), ''),
+    );
+
+    return response.fold(
+      (cities) {
+        _canChangeServiceCity = cities.allowChange;
+        notifyListeners();
+        return const Success(unit);
+      },
+      (error) {
+        _canChangeServiceCity = false;
         notifyListeners();
         return Failure(error);
       },

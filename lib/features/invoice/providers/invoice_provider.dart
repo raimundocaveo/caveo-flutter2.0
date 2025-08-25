@@ -12,6 +12,8 @@ import '../data/repository/cancel_invoice_repository.dart';
 import '../data/repository/cancel_invoice_repository_impl.dart';
 import '../data/repository/create_invoice_repository.dart';
 import '../data/repository/create_invoice_repository_impl.dart';
+import '../data/repository/get_allowed_cities_repository.dart';
+import '../data/repository/get_allowed_cities_repository_impl.dart';
 import '../data/repository/get_invoice_list_repository.dart';
 import '../data/repository/get_invoice_list_repository_impl.dart';
 import '../data/repository/get_invoice_repository.dart';
@@ -86,6 +88,11 @@ class InvoiceProviders {
           updateInvoiceRepository: context.read<UpdateInvoiceRepository>(),
         ),
       ),
+      Provider<GetAllowedCitiesRepository>(
+        create: (context) => GetAllowedCitiesRepositoryImpl(
+          AsyncHttpClient(type: HttpClientType.accountingService),
+        ),
+      ),
       ChangeNotifierProvider<InvoiceViewModel>(
         create: (context) => InvoiceViewModel(
           mostRecentIssueInvoiceUseCase:
@@ -93,6 +100,8 @@ class InvoiceProviders {
           getInvoiceListUseCase: context.read<GetInvoiceListRepository>(),
           createInvoiceRepository: context.read<CreateInvoiceRepository>(),
           userProfile: context.read<UserProfile>(),
+          getAllowedCitiesRepository:
+              context.read<GetAllowedCitiesRepository>(),
         ),
       ),
       Provider<GetBusinessPayerRepository>(

@@ -8,6 +8,7 @@ import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
+import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
 import '../../domain/natural_person_payer_entity.dart';
 import '../model/natural_person_payer_item.dart';
 import '../view_model/natural_person_payer_viewmodel.dart';
@@ -34,6 +35,19 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
   void initState() {
     super.initState();
     _viewModel = context.read<PersonalPayerViewModel>();
+  }
+
+  void _handleCreatingInvoice(InvoiceViewModel invoiceViewModel) {
+    if (invoiceViewModel.canChangeServiceCity) {
+      Navigator.pushNamed(
+        context,
+        AppRoutes.serviceProvisionCity,
+      );
+
+      return;
+    }
+
+    Navigator.pushNamed(context, AppRoutes.invoiceValue);
   }
 
   @override
@@ -72,7 +86,12 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                     );
 
                     if (!isEditing) {
-                      Navigator.pushNamed(context, AppRoutes.invoiceValue);
+                      _handleCreatingInvoice(
+                        Provider.of<InvoiceViewModel>(
+                          context,
+                          listen: false,
+                        ),
+                      );
                       return;
                     }
 

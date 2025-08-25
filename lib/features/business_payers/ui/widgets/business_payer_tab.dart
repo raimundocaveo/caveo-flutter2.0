@@ -9,6 +9,7 @@ import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 
+import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
 import '../../domain/business_payer_entity.dart';
 import '../model/business_payer_item.dart';
 import '../view_model/business_payer_viewmodel.dart';
@@ -35,7 +36,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
   @override
   Widget build(BuildContext context) {
-    final invoiceViewModel = context.watch<InvoiceFormViewModel>();
+    final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
     if (_viewModel.getBusinessPayerListCommand.isFailure) {
       return const Center(
         child: Text('Erro ao carregar clientes'),
@@ -56,7 +57,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
                   onTap: () {
-                    invoiceViewModel.updatePayer(
+                    invoiceFormViewModel.updatePayer(
                       PayerEntity.createBusinessPayer(
                         businessPayer: BusinessPayerEntity.create(
                           id: item.id,
@@ -89,11 +90,13 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                     }
 
                     if (isCreating) {
-                      // Navigator.pushNamed(context, AppRoutes.invoiceValue);
-                      Navigator.pushNamed(
-                        context,
-                        AppRoutes.serviceProvisionCity,
+                      _handleCreatingInvoice(
+                        Provider.of<InvoiceViewModel>(
+                          context,
+                          listen: false,
+                        ),
                       );
+
                       return;
                     }
 
@@ -113,6 +116,19 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
         ],
       ),
     );
+  }
+
+  void _handleCreatingInvoice(InvoiceViewModel invoiceViewModel) {
+    if (invoiceViewModel.canChangeServiceCity) {
+      Navigator.pushNamed(
+        context,
+        AppRoutes.serviceProvisionCity,
+      );
+
+      return;
+    }
+
+    Navigator.pushNamed(context, AppRoutes.invoiceValue);
   }
 
   Widget _buildLoadingIndicator() {
