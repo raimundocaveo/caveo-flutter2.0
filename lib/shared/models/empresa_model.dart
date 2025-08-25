@@ -9,6 +9,7 @@ class Empresa extends Pessoa {
   bool? isProducing;
   String? digitalCertificateDeadline;
   int? cityId;
+  bool isNationalSimpleOptant = true;
 
   Empresa.fromJson(Map<String, dynamic> json) {
     id = json['id'].toString();
@@ -35,6 +36,7 @@ class Empresa extends Pessoa {
     enterpriseDocument = json['enterpriseDocument'];
     opening = json['opening'];
     isProducing = json['isProducing'];
+    isNationalSimpleOptant = json['isNationalSimpleOptant'] ?? true;
     digitalCertificateDeadline = json['digitalCertificateDeadline'];
   }
 

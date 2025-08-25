@@ -1,20 +1,26 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:result_command/result_command.dart';
+import 'package:result_dart/result_dart.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-import 'package:dio/dio.dart';
-
-import '../../../api/routes/taxes_routes.dart';
-import '../use_cases/tax_simulator_use_case.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../api/routes/taxes_routes.dart';
 import '../use_cases/get_user_profile_use_case.dart';
+import '../use_cases/tax_simulator_use_case.dart';
 
 class TaxSimulatorViewModel extends ChangeNotifier {
   final TextEditingController incomeController = TextEditingController();
-  final TaxSimulatorUseCase _useCase;
+  final TaxSimulatorWithoutBillingUseCase _useCase;
+  final GetUserProfileUseCase _getUserProfileUseCase;
+  late final Command0 getUserProfileCommand = Command0(getUserProfile);
 
   TaxSimulatorViewModel()
-      : _useCase = TaxSimulatorUseCase(
+      : _useCase = TaxSimulatorWithoutBillingUseCase(
           routes: TaxesRoutes(),
+        ),
+        _getUserProfileUseCase = GetUserProfileUseCase(
+          routes: ProfileRoutes(),
         ) {
     incomeController.addListener(_onIncomeChanged);
   }
@@ -22,14 +28,15 @@ class TaxSimulatorViewModel extends ChangeNotifier {
   String _rawIncome = '';
   bool _isLoading = false;
   String? _error;
-  TaxSimulateResponse? _response;
+  TaxSimulateWithoutResponse? _response;
   bool _shouldShowResult = false;
   bool get isIncomeTooLow => getParsedIncome() < 177.64;
   bool get isButtonEnabled => getParsedIncome() >= 177.64;
   bool get hasUserStartedTyping => _rawIncome.isNotEmpty;
   bool get isLoading => _isLoading;
   String? get error => _error;
-  TaxSimulateResponse? get result => _response;
+  TaxSimulateWithoutResponse? get result => _response;
+  bool isNationalSimpleOptant = true;
 
   bool get shouldShowResult => _shouldShowResult;
   set shouldShowResult(bool value) {
@@ -39,11 +46,29 @@ class TaxSimulatorViewModel extends ChangeNotifier {
 
   Future<String?> getDocumentNumber() async {
     try {
-      final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      final userInfo =
+          await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
       return null;
+    }
+  }
+
+  AsyncResult<Unit> getUserProfile() async {
+    try {
+      final userProfile = await _getUserProfileUseCase.execute();
+
+      isNationalSimpleOptant =
+          userProfile.enterprises?.first.isNationalSimpleOptant ?? true;
+
+      return const Success(unit);
+    } on Exception catch (e, stackTrace) {
+      _error = e.toString();
+      await Sentry.captureException(e, stackTrace: stackTrace);
+      return Failure(Exception('Erro ao obter perfil do usuário'));
+    } finally {
+      notifyListeners();
     }
   }
 
@@ -82,7 +107,7 @@ class TaxSimulatorViewModel extends ChangeNotifier {
       notifyListeners();
       return;
     }
-  
+
     _isLoading = true;
     _error = null;
     _response = null;
@@ -91,13 +116,14 @@ class TaxSimulatorViewModel extends ChangeNotifier {
     try {
       final value = getParsedIncome();
       final documentNumber = await getDocumentNumber();
-      if(documentNumber == null) {
+      if (documentNumber == null) {
         return;
       }
-      final result = await _useCase.execute(value: value, documentNumber: documentNumber);
+      final result =
+          await _useCase.execute(value: value, documentNumber: documentNumber);
       _response = result;
       shouldShowResult = true;
-    } catch (e) {
+    } on Exception catch (e) {
       _error = e.toString();
     } finally {
       _isLoading = false;

@@ -16,11 +16,7 @@ abstract class SessionManagerProtocol {
 class SessionManager extends SessionManagerProtocol {
   UserSession? _user;
   static final SessionManagerProtocol instance = SessionManager._();
-  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage(
-    aOptions: AndroidOptions(
-      encryptedSharedPreferences: true,
-    ),
-  );
+  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 
   SessionManager._();
 
@@ -50,7 +46,6 @@ class SessionManager extends SessionManagerProtocol {
       _user = null;
     }
   }
-
 
   @override
   Future<void> removeSession() async {

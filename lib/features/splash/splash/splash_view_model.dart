@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+
 import 'package:provider/provider.dart';
 
 import '../../../shared/services/storage_service.dart';
@@ -8,50 +9,83 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/force_update.dart';
 import '../../../support/utils/session_manager.dart';
 import '../../../support/utils/tracking_handler.dart';
+import '../../terms/repositories/terms_repository.dart';
 import 'splash_view_controller.dart';
 
 class SplashViewModel extends SplashProtocol {
   final SessionManagerProtocol sessionManager;
 
-  SplashViewModel({required this.sessionManager});
+  late final TermsRepository termsRepository;
+
+  SplashViewModel({
+    required this.sessionManager,
+    required this.termsRepository,
+  });
 
   @override
-  void verifyIfHasSession(BuildContext context) {
-    Timer(const Duration(milliseconds: 1500), () {
-      sessionManager.verifySession().whenComplete(() async {
-        ForceUpdate.instance.verifyVersion(
-          success: () async {
-            await TrackingHandler.initTrackingRequest(context);
+  Future<void> verifyIfHasSession(BuildContext context) async {
+    Timer(const Duration(seconds: 1, milliseconds: 500), () async {
+      await sessionManager.verifySession();
 
-            if (!context.mounted) return;
+      ForceUpdate.instance.verifyVersion(
+        success: () async {
+          await TrackingHandler.initTrackingRequest(context);
 
-            if (sessionManager.hasSession) {
-              await onHasSession?.call();
-            } else {
-              await _verifyIfIsFirstAccess(context);
-            }
-          },
-          failure: () async {
-            await goToConnectionState?.call();
-          },
-        );
-      });
+          if (!context.mounted) return;
+
+          if (!sessionManager.hasSession) {
+            await _verifyIfIsFirstAccess(context);
+            return;
+          }
+
+          await onHasSession?.call();
+        },
+        failure: () async {
+          await goToConnectionState?.call();
+        },
+      );
     });
   }
 
   Future<void> _verifyIfIsFirstAccess(BuildContext context) async {
-    final storage = context.read<StorageService>();
+    try {
+      final storage = context.read<StorageService>();
 
-    await storage
-        .getSecureValue(key: Constants.isFirstAccessKeyStorage)
-        .then((isFirstAccess) async {
-      final verification = isFirstAccess ?? 'true';
+      final firstAccess = await storage.getSecureValue(
+        key: Constants.isFirstAccessKeyStorage,
+      );
 
-      if (verification == 'true') {
+      if (firstAccess == 'true') {
         await goToOnboarding?.call();
-      } else {
-        await onHasNotSession?.call();
+        return;
       }
-    });
+
+      await onHasNotSession?.call();
+    } on Exception {
+      await onHasNotSession?.call();
+    }
+  }
+
+  @override
+  Future<bool> verifyIfHasTerms() async {
+    var hasTerms = false;
+
+    try {
+      final terms = await termsRepository.getTerms();
+
+      final data = terms.getOrThrow();
+
+      if (data.terms.isNotEmpty) {
+        hasTerms = true;
+      }
+
+      return hasTerms;
+    } on Exception catch (e, s) {
+      debugPrint('error: $e');
+
+      debugPrint('stack trace: $s');
+
+      return hasTerms;
+    }
   }
 }

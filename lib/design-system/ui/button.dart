@@ -25,6 +25,7 @@ class ButtonWidget extends StatelessWidget {
   final bool isLoading;
   final Widget? icon;
   final double? iconSize;
+  final bool? isInverted;
 
   const ButtonWidget({
     super.key,
@@ -36,6 +37,7 @@ class ButtonWidget extends StatelessWidget {
     this.isLoading = false,
     this.icon,
     this.iconSize = 20,
+    this.isInverted = false,
   });
 
   ButtonStyle _getButtonStyle() {
@@ -115,10 +117,14 @@ class ButtonWidget extends StatelessWidget {
       case ButtonVariant.ghost:
         return ButtonStyle(
           backgroundColor: Colors.transparent,
-          textColor: Tokens.colors.neutralDark.s700,
-          borderSide: BorderSide.none,
+          textColor: isInverted == false
+              ? const Color(0xFF354352)
+              : const Color(0xFFFFFFFF),
+          borderSide: const BorderSide(
+            color: Colors.transparent,
+          ),
         );
-      }
+    }
   }
 
   @override

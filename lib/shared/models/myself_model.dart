@@ -65,11 +65,15 @@ class Myself extends Model {
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];
     hasSubscription = json['subscriptionRenewal'];
-    hasScheduling = json['user_monitored_attribute']['digitalCertificateScheduling'];
-    viewedInformativeDate = json['user_monitored_attribute']['viewedInformativePjLinkAt'];
-    businessProfile = BusinessProfile
-        .values[json['businessProfile'].isEmpty ? Constants.defaultCompanyStatus : int.parse(json['businessProfile'])];
-    enterprises = List<Empresa>.from(json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
+    hasScheduling =
+        json['user_monitored_attribute']['digitalCertificateScheduling'];
+    viewedInformativeDate =
+        json['user_monitored_attribute']['viewedInformativePjLinkAt'];
+    businessProfile = BusinessProfile.values[json['businessProfile'].isEmpty
+        ? Constants.defaultCompanyStatus
+        : int.parse(json['businessProfile'])];
+    enterprises = List<Empresa>.from(
+        json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
     nps = json['nps'] != null ? Nps.fromMap(json['nps']) : null;
     isFromSaoPaulo = json['isFromSaoPaulo'];
   }
@@ -85,7 +89,8 @@ class Myself extends Model {
       'pendingTaxes': pendingTaxes,
       'userDocument': userDocument,
       'acceptedTermsOfUse': acceptedTermsOfUse,
-      'enterprises': List<Map<String, dynamic>>.from(enterprises!.map((enterprise) => enterprise.toJson())),
+      'enterprises': List<Map<String, dynamic>>.from(
+          enterprises!.map((enterprise) => enterprise.toJson())),
     };
   }
 }
