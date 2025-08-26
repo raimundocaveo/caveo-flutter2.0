@@ -23,10 +23,6 @@ class _ServiceProvisionCityScreenState
   Widget build(BuildContext context) {
     final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
 
-    late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
-            as Map<String, dynamic>?)?['isEditing'] ??
-        false;
-
     return ScrollableScaffold(
       iconGoBack: invoiceFormViewModel.formMode == FormMode.edit
           ? Icons.close
@@ -65,6 +61,7 @@ class _ServiceProvisionCityScreenState
       floatingActionButton: ButtonWidget(
         text: 'Continuar',
         onPressed: () {
+          final isEditing = invoiceFormViewModel.formMode == FormMode.edit;
           if (isEditing) {
             Navigator.of(context).pop();
             return;

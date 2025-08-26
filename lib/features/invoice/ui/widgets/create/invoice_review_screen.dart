@@ -158,7 +158,7 @@ class InvoiceReviewItemWidget extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: Tokens.typography.paragraph02Medium.copyWith(
+                  style: Tokens.typography.paragraph02Regular.copyWith(
                     color: Tokens.colors.neutralDark.s500,
                   ),
                 ),

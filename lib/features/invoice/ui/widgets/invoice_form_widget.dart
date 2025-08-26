@@ -49,7 +49,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
               direction: Axis.vertical,
               children: [
                 InvoiceReviewItemWidget(
-                  icon: Icons.local_hospital_outlined,
+                  icon: Icons.medical_services_outlined,
                   title: 'Cliente',
                   description: invoiceFormViewModel.invoice.payer.name,
                   onTapChange: () {
