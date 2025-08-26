@@ -1,0 +1,33 @@
+name: ci
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.22.2
+  ARCHITECTURE: x64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ci_checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📚 Git Checkout
+        uses: actions/checkout@v4
+
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: ${{ env.ARCHITECTURE }}
+          cache: true
+
+      - name: 📦 Install Dependencies
+        run: flutter pub get
+
+        
