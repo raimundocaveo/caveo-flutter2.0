@@ -7,6 +7,7 @@ class SchedulerActionWidget extends StatelessWidget {
   final bool isDisabled;
   final bool isLoading;
   final bool isValid;
+  final String text;
   final VoidCallback onSchedulePressed;
   final VoidCallback onEnterQueuePressed;
 
@@ -15,6 +16,7 @@ class SchedulerActionWidget extends StatelessWidget {
     required this.isDisabled,
     required this.isLoading,
     required this.isValid,
+    required this.text,
     required this.onSchedulePressed,
     required this.onEnterQueuePressed,
   });
@@ -25,7 +27,7 @@ class SchedulerActionWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ButtonWidget(
-          text: 'Fazer agendamento e-CPF',
+          text: text,
           isDisabled: isDisabled || !isValid,
           isLoading: isLoading,
           onPressed: onSchedulePressed,

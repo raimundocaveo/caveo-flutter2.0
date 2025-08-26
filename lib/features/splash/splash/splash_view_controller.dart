@@ -48,53 +48,14 @@ class _SplashViewControllerState extends State<SplashViewController> {
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
-
-      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
+      await Navigator.pushReplacementNamed(
+          context, '/digital_certificate_legal_person');
     };
 
     widget.viewModel.onHasSession = () async {
-      try {
-        final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
-
-        final remoteConfig = RemoteConfigProvider.instance;
-
-        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
-
-        final hasTerms = await widget.viewModel.verifyIfHasTerms();
-
-        if (!mounted) return;
-
-        if (hasTerms) {
-          await Navigator.pushReplacementNamed(context, '/terms');
-          return;
-        }
-
-        final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
-
-        if (!isPendingVerification || !isFeatureEnabled) {
-          await Navigator.pushReplacementNamed(
-            context,
-            HomeFactory.route,
-          );
-
-          return;
-        }
-
-        if (!mounted) return;
-
-        await Navigator.pushReplacementNamed(
-          context,
-          BankingFactory.onboardingBankingRoute,
-        );
-      } on Exception catch (e, s) {
-        debugPrint('error: $e');
-
-        debugPrint('stack trace: $s');
-
-        if (!mounted) return;
-
-        await Navigator.pushReplacementNamed(context, HomeFactory.route);
-      }
+      await Navigator.pushReplacementNamed(
+          context, '/digital_certificate_legal_person');
+      return;
     };
 
     // widget.viewModel.onHasSession = () async {

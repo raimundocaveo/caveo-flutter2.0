@@ -24,6 +24,10 @@ mixin _$ScheduleDigitalCertificateRequest {
   DigitalCertificateScheduleType get type => throw _privateConstructorUsedError;
   set type(DigitalCertificateScheduleType value) =>
       throw _privateConstructorUsedError;
+  DigitalCertificateType get digitalCertificateType =>
+      throw _privateConstructorUsedError;
+  set digitalCertificateType(DigitalCertificateType value) =>
+      throw _privateConstructorUsedError;
   DateTime get date => throw _privateConstructorUsedError;
   set date(DateTime value) => throw _privateConstructorUsedError;
   DateTime get time => throw _privateConstructorUsedError;
@@ -47,6 +51,7 @@ abstract class $ScheduleDigitalCertificateRequestCopyWith<$Res> {
   @useResult
   $Res call(
       {DigitalCertificateScheduleType type,
+      DigitalCertificateType digitalCertificateType,
       DateTime date,
       DateTime time,
       int? placeId});
@@ -67,6 +72,7 @@ class _$ScheduleDigitalCertificateRequestCopyWithImpl<$Res,
   @override
   $Res call({
     Object? type = null,
+    Object? digitalCertificateType = null,
     Object? date = null,
     Object? time = null,
     Object? placeId = freezed,
@@ -76,6 +82,10 @@ class _$ScheduleDigitalCertificateRequestCopyWithImpl<$Res,
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as DigitalCertificateScheduleType,
+      digitalCertificateType: null == digitalCertificateType
+          ? _value.digitalCertificateType
+          : digitalCertificateType // ignore: cast_nullable_to_non_nullable
+              as DigitalCertificateType,
       date: null == date
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
@@ -103,6 +113,7 @@ abstract class _$$ScheduleDigitalCertificateRequestImplCopyWith<$Res>
   @useResult
   $Res call(
       {DigitalCertificateScheduleType type,
+      DigitalCertificateType digitalCertificateType,
       DateTime date,
       DateTime time,
       int? placeId});
@@ -122,6 +133,7 @@ class __$$ScheduleDigitalCertificateRequestImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? type = null,
+    Object? digitalCertificateType = null,
     Object? date = null,
     Object? time = null,
     Object? placeId = freezed,
@@ -131,6 +143,10 @@ class __$$ScheduleDigitalCertificateRequestImplCopyWithImpl<$Res>
           ? _value.type
           : type // ignore: cast_nullable_to_non_nullable
               as DigitalCertificateScheduleType,
+      digitalCertificateType: null == digitalCertificateType
+          ? _value.digitalCertificateType
+          : digitalCertificateType // ignore: cast_nullable_to_non_nullable
+              as DigitalCertificateType,
       date: null == date
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
@@ -153,6 +169,7 @@ class _$ScheduleDigitalCertificateRequestImpl
     implements _ScheduleDigitalCertificateRequest {
   _$ScheduleDigitalCertificateRequestImpl(
       {required this.type,
+      required this.digitalCertificateType,
       required this.date,
       required this.time,
       this.placeId});
@@ -164,6 +181,8 @@ class _$ScheduleDigitalCertificateRequestImpl
   @override
   DigitalCertificateScheduleType type;
   @override
+  DigitalCertificateType digitalCertificateType;
+  @override
   DateTime date;
   @override
   DateTime time;
@@ -172,7 +191,7 @@ class _$ScheduleDigitalCertificateRequestImpl
 
   @override
   String toString() {
-    return 'ScheduleDigitalCertificateRequest(type: $type, date: $date, time: $time, placeId: $placeId)';
+    return 'ScheduleDigitalCertificateRequest(type: $type, digitalCertificateType: $digitalCertificateType, date: $date, time: $time, placeId: $placeId)';
   }
 
   @JsonKey(ignore: true)
@@ -195,6 +214,7 @@ abstract class _ScheduleDigitalCertificateRequest
     implements ScheduleDigitalCertificateRequest {
   factory _ScheduleDigitalCertificateRequest(
       {required DigitalCertificateScheduleType type,
+      required DigitalCertificateType digitalCertificateType,
       required DateTime date,
       required DateTime time,
       int? placeId}) = _$ScheduleDigitalCertificateRequestImpl;
@@ -206,6 +226,9 @@ abstract class _ScheduleDigitalCertificateRequest
   @override
   DigitalCertificateScheduleType get type;
   set type(DigitalCertificateScheduleType value);
+  @override
+  DigitalCertificateType get digitalCertificateType;
+  set digitalCertificateType(DigitalCertificateType value);
   @override
   DateTime get date;
   set date(DateTime value);

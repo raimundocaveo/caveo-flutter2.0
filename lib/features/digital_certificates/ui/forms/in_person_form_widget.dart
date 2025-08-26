@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/input_info/input_info_card_widget.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../personal/ui/personal_schedule_date_screen.dart';
-import '../../personal/ui/personal_schedule_place_screen.dart';
+import '../../legal_person/view_models/legal_person_viewmodel.dart';
+import '../../view_models/base_digital_certificate_viewmodel.dart';
+import '../digital_certificate_schedule_date_screen.dart';
+import '../digital_certificate_schedule_place_screen.dart';
 
 class InPersonFormWidget extends StatelessWidget {
   final DateTime? date;
@@ -26,12 +29,12 @@ class InPersonFormWidget extends StatelessWidget {
   void _handleDateTap(BuildContext context) {
     Navigator.of(context).push(
       context.createPageUpTransition(
-        PersonalScheduleDateScreen(
+        DigitalCertificateScheduleDateScreen(
           selectedDate: date,
           onDateConfirmed: onDateConfirmed,
           selectedTime: time,
           onTimeConfirmed: onTimeConfirmed,
-          type: PersonalScheduleDateScreenType.date,
+          type: DigitalCertificateScheduleDateScreenType.date,
         ),
       ),
     );
@@ -40,12 +43,12 @@ class InPersonFormWidget extends StatelessWidget {
   void _handleTimeTap(BuildContext context) {
     Navigator.of(context).push(
       context.createPageUpTransition(
-        PersonalScheduleDateScreen(
+        DigitalCertificateScheduleDateScreen(
           selectedDate: date,
           onDateConfirmed: onDateConfirmed,
           selectedTime: time,
           onTimeConfirmed: onTimeConfirmed,
-          type: PersonalScheduleDateScreenType.time,
+          type: DigitalCertificateScheduleDateScreenType.time,
         ),
       ),
     );
@@ -54,7 +57,10 @@ class InPersonFormWidget extends StatelessWidget {
   void _handlePlaceTap(BuildContext context) {
     Navigator.of(context).push(
       context.createPageUpTransition(
-        const PersonalSchedulePlaceScreen(),
+        DigitalCertificateSchedulePlaceScreen(
+          viewModel: context.read<LegalPersonViewModel>(),
+          
+        ),
       ),
     );
   }
