@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
 import '../../../../../support/utils/app_routes.dart';
@@ -36,6 +37,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
 
       setState(() {
         _formKey.currentState?.validate();
+        _wasEdited = _valueController.text.isNotEmpty;
       });
     });
   }
@@ -103,7 +105,12 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
             )
           ],
         ),
-        floatingFooter: ButtonWidget(
+        floatingActionButtonLocation:
+            FloatingActionButtonLocation.miniEndDocked,
+        floatingActionButton: IconButtonWidget(
+          icon: const Icon(
+            Icons.arrow_forward_outlined,
+          ),
           isDisabled: !_wasEdited || _formKey.currentState?.validate() == false,
           onPressed: () {
             final vm =
@@ -131,7 +138,6 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
 
             Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
           },
-          text: 'Continuar',
         ),
       ),
     );

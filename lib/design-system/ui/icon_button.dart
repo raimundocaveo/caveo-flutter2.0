@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'button.dart' as button_widget;
 
 class IconButtonWidget extends button_widget.ButtonWidget {
-  const IconButtonWidget(
-      {super.key,
-      required super.onPressed,
-      required super.icon,
-      super.isLoading});
+  const IconButtonWidget({
+    super.key,
+    required super.onPressed,
+    required super.icon,
+    super.isLoading,
+    super.isDisabled = false,
+  });
 
   @override
   Widget build(BuildContext context) {

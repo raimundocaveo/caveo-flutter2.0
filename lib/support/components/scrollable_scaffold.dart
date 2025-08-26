@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import '../../design-system/tokens.dart';
 import 'default_new_scaffold.dart';
@@ -7,6 +8,7 @@ class ScrollableScaffold extends StatelessWidget {
   final Widget? floatingFooter;
   final Widget? floatingActionButton;
   final String title;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
 
   const ScrollableScaffold({
     required this.body,
@@ -14,6 +16,7 @@ class ScrollableScaffold extends StatelessWidget {
     required this.title,
     this.floatingActionButton,
     super.key,
+    this.floatingActionButtonLocation,
   });
 
   @override
@@ -23,6 +26,7 @@ class ScrollableScaffold extends StatelessWidget {
     return DefaultNewScaffold(
       title: title,
       floatingActionButton: floatingActionButton,
+      floatingActionButtonLocation: floatingActionButtonLocation,
       body: Stack(
         children: [
           Positioned.fill(

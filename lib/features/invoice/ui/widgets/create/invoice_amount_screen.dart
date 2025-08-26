@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
@@ -39,6 +42,19 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
       listen: false,
     );
 
+    const debounceDuration = Duration(milliseconds: 300);
+    Timer? debounceTimer;
+
+    _valueController.addListener(() {
+      if (debounceTimer?.isActive ?? false) debounceTimer!.cancel();
+      debounceTimer = Timer(debounceDuration, () {
+        final total = _valueController.value.text.moneyToDouble();
+        if (total <= 0) return;
+
+        netIncomeViewModel.simulateCommand.execute(total);
+      });
+    });
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _valueController.value = TextEditingValue(
         text:
@@ -52,16 +68,6 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
       if (total <= 0) return;
 
       context.read<NetIncomeViewModel>().simulateCommand.execute(total);
-    });
-
-    _focusNode.addListener(() {
-      if (_focusNode.hasFocus) return;
-
-      final amount = context.read<InvoiceFormViewModel>().invoice.amount.value;
-
-      if (amount > 0) {
-        context.read<NetIncomeViewModel>().simulateCommand.execute(amount);
-      }
     });
   }
 
@@ -145,43 +151,47 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
               )
             ],
           ),
-          floatingFooter: AnimatedBuilder(
-              animation: netIncomeViewModel.simulateCommand,
-              builder: (context, snapshot) {
-                return ButtonWidget(
-                  isLoading: netIncomeViewModel.simulateCommand.isRunning,
-                  isDisabled:
-                      !_isValid || netIncomeViewModel.simulateCommand.isRunning,
-                  onPressed: () {
-                    final vm = Provider.of<InvoiceFormViewModel>(context,
-                        listen: false);
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.miniEndDocked,
+          floatingActionButton: AnimatedBuilder(
+            animation: netIncomeViewModel.simulateCommand,
+            builder: (context, snapshot) {
+              return IconButtonWidget(
+                icon: const Icon(
+                  Icons.arrow_forward_outlined,
+                ),
+                isLoading: netIncomeViewModel.simulateCommand.isRunning,
+                isDisabled:
+                    netIncomeViewModel.simulateCommand.isRunning || !_isValid,
+                onPressed: () {
+                  final vm =
+                      Provider.of<InvoiceFormViewModel>(context, listen: false);
 
-                    if (vm.formMode == FormMode.review) {
-                      Navigator.of(context).popUntil(
-                        ModalRoute.withName(AppRoutes.invoiceReview),
-                      );
-                      return;
-                    }
+                  if (vm.formMode == FormMode.review) {
+                    Navigator.of(context).popUntil(
+                      ModalRoute.withName(AppRoutes.invoiceReview),
+                    );
+                    return;
+                  }
 
-                    if (vm.formMode == FormMode.edit) {
-                      Navigator.of(context).popUntil(
-                        ModalRoute.withName(AppRoutes.invoiceEditReview),
-                      );
-                      return;
-                    }
+                  if (vm.formMode == FormMode.edit) {
+                    Navigator.of(context).popUntil(
+                      ModalRoute.withName(AppRoutes.invoiceEditReview),
+                    );
+                    return;
+                  }
 
-                    if (vm.formMode == FormMode.duplicate) {
-                      Navigator.of(context)
-                          .pushNamed(AppRoutes.invoiceDuplicateReview);
-                      return;
-                    }
-
+                  if (vm.formMode == FormMode.duplicate) {
                     Navigator.of(context)
-                        .pushNamed(AppRoutes.invoiceDescription);
-                  },
-                  text: 'Continuar',
-                );
-              }),
+                        .pushNamed(AppRoutes.invoiceDuplicateReview);
+                    return;
+                  }
+
+                  Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
+                },
+              );
+            },
+          ),
         ),
       ),
     );
