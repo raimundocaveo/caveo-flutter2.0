@@ -9,6 +9,7 @@ class ScrollableScaffold extends StatelessWidget {
   final Widget? floatingActionButton;
   final String title;
   final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final IconData? iconGoBack;
 
   const ScrollableScaffold({
     required this.body,
@@ -17,6 +18,7 @@ class ScrollableScaffold extends StatelessWidget {
     this.floatingActionButton,
     super.key,
     this.floatingActionButtonLocation,
+    this.iconGoBack,
   });
 
   @override
@@ -24,6 +26,7 @@ class ScrollableScaffold extends StatelessWidget {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
 
     return DefaultNewScaffold(
+      iconGoBack: iconGoBack,
       title: title,
       floatingActionButton: floatingActionButton,
       floatingActionButtonLocation: floatingActionButtonLocation,

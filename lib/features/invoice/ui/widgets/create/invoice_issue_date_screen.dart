@@ -19,6 +19,9 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
     return DefaultNewScaffold(
+      iconGoBack: invoiceViewModel.formMode == FormMode.edit
+          ? Icons.close
+          : Icons.arrow_back,
       title: 'Emitir nota fiscal',
       body: SingleChildScrollView(
         child: Padding(

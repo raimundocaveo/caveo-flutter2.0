@@ -19,6 +19,7 @@ class DefaultNewScaffold extends StatelessWidget {
   final Widget? goBackButton;
   final Widget? bottomSheet;
   final Widget? bottomNavigationBar;
+  final IconData? iconGoBack;
 
   const DefaultNewScaffold({
     super.key,
@@ -37,6 +38,7 @@ class DefaultNewScaffold extends StatelessWidget {
     this.goBackButton,
     this.bottomSheet,
     this.bottomNavigationBar,
+    this.iconGoBack,
   });
 
   @override
@@ -85,7 +87,10 @@ class DefaultNewScaffold extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.only(left: 16),
             child: canGoBack
-                ? PreviousButton(onTap: onTap)
+                ? PreviousButton(
+                    onTap: onTap,
+                    icon: iconGoBack,
+                  )
                 : goBackButton ?? const SizedBox.square(dimension: 30),
           ),
         ),

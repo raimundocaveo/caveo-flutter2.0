@@ -24,10 +24,6 @@ class NaturalPersonPayerTab extends StatefulWidget {
 class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
   late final PersonalPayerViewModel _viewModel;
 
-  late final bool isEditing = (ModalRoute.of(context)?.settings.arguments
-          as Map<String, dynamic>?)?['isEditing'] ??
-      false;
-
   late final String? returnTo = (ModalRoute.of(context)?.settings.arguments
       as Map<String, dynamic>?)?['returnTo'];
 

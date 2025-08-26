@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
-import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../../../shared/utils/currency _input_formatter.dart';
@@ -91,6 +90,9 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
       child: Form(
         key: _formKey,
         child: ScrollableScaffold(
+          iconGoBack: invoiceViewModel.formMode == FormMode.edit
+              ? Icons.close
+              : Icons.arrow_back,
           title: 'Emitir nota fiscal',
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -55,6 +55,9 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
     return Form(
       key: _formKey,
       child: ScrollableScaffold(
+        iconGoBack: invoiceViewModel.formMode == FormMode.edit
+            ? Icons.close
+            : Icons.arrow_back,
         title: 'Emitir nota fiscal',
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

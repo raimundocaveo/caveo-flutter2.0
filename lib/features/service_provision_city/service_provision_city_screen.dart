@@ -28,6 +28,9 @@ class _ServiceProvisionCityScreenState
         false;
 
     return ScrollableScaffold(
+      iconGoBack: invoiceFormViewModel.formMode == FormMode.edit
+          ? Icons.close
+          : Icons.arrow_back,
       title: 'Cidade prestadora de serviços',
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

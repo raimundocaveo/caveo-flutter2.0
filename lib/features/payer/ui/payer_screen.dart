@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../support/utils/app_routes.dart';
 import '../../business_payers/ui/widgets/business_payer_tab.dart';
+import '../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import '../../natural_person_payers/ui/widgets/personal_payer_tab.dart';
 import 'payer_tab_widget.dart';
 
@@ -37,8 +39,12 @@ class _PayerScreenState extends State<PayerScreen>
   @override
   Widget build(BuildContext context) {
     final isPJ = _tabController.index == 0;
+    final formViewModel = context.watch<InvoiceFormViewModel>();
 
     return DefaultNewScaffold(
+      iconGoBack: formViewModel.formMode == FormMode.edit
+          ? Icons.close
+          : Icons.arrow_back,
       title: 'Lista de clientes',
       bottomNavigationBar: SafeArea(
         minimum: EdgeInsets.all(Tokens.spacing.s20),

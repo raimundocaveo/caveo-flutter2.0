@@ -59,65 +59,64 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
           animation: invoiceViewModel.createInvoiceCommand,
           builder: (context, child) {
             return Padding(
-                padding: EdgeInsets.only(
-                  left: Tokens.spacing.s20,
-                  right: Tokens.spacing.s20,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ButtonWidget(
-                      text: 'Emitir nota fiscal',
-                      isLoading:
-                          invoiceViewModel.createInvoiceCommand.isRunning,
-                      isDisabled:
-                          invoiceViewModel.createInvoiceCommand.isRunning,
-                      onPressed: () {
-                        final validating = invoiceViewModel.invoice.validate();
+              padding: EdgeInsets.only(
+                left: Tokens.spacing.s20,
+                right: Tokens.spacing.s20,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ButtonWidget(
+                    text: 'Emitir nota fiscal',
+                    isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
+                    isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
+                    onPressed: () {
+                      final validating = invoiceViewModel.invoice.validate();
 
-                        if (validating.isError()) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                validating.exceptionOrNull()?.toString() ??
-                                    'Erro ao validar nota fiscal',
-                              ),
-                            ),
-                          );
-                          return;
-                        }
-                        invoiceViewModel.createInvoiceCommand.execute(
-                          timeout: const Duration(seconds: 10),
-                        );
-                        Navigator.of(context).push(
-                          context.createPageUpTransition(
-                            LoadingScreen(
-                              listenable: invoiceViewModel.createInvoiceCommand,
-                              command: invoiceViewModel.createInvoiceCommand,
-                              onCallback: () => handleEmissionSuccess(context),
-                              onErrorTitle: 'Erro na emissão',
-                              onErrorDescription:
-                                  'Não conseguimos fazer a emissão da nota fiscal, entre em contato com atendimento para resolvermos.',
-                              onSuccessTitle:
-                                  'Nota fiscal solicitada com sucesso!',
-                              onSuccessDescription:
-                                  'Sua solicitação de emissão de nota fiscal foi feita com sucesso.',
+                      if (validating.isError()) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              validating.exceptionOrNull()?.toString() ??
+                                  'Erro ao validar nota fiscal',
                             ),
                           ),
                         );
-                      },
-                    ),
-                    SizedBox(height: Tokens.spacing.s12),
-                    ButtonWidget(
-                      isFill: false,
-                      text: 'Emitir em outro momento',
-                      onPressed: () {
-                        Navigator.of(context).popUntil((route) =>
-                            route.settings.name == AppRoutes.invoice);
-                      },
-                    )
-                  ],
-                ));
+                        return;
+                      }
+                      invoiceViewModel.createInvoiceCommand.execute(
+                        timeout: const Duration(seconds: 10),
+                      );
+                      Navigator.of(context).push(
+                        context.createPageUpTransition(
+                          LoadingScreen(
+                            listenable: invoiceViewModel.createInvoiceCommand,
+                            command: invoiceViewModel.createInvoiceCommand,
+                            onCallback: () => handleEmissionSuccess(context),
+                            onErrorTitle: 'Erro na emissão',
+                            onErrorDescription:
+                                'Não conseguimos fazer a emissão da nota fiscal, entre em contato com atendimento para resolvermos.',
+                            onSuccessTitle:
+                                'Nota fiscal solicitada com sucesso!',
+                            onSuccessDescription:
+                                'Sua solicitação de emissão de nota fiscal foi feita com sucesso.',
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  SizedBox(height: Tokens.spacing.s12),
+                  ButtonWidget(
+                    isFill: false,
+                    text: 'Emitir em outro momento',
+                    onPressed: () {
+                      Navigator.of(context).popUntil(
+                          (route) => route.settings.name == AppRoutes.invoice);
+                    },
+                  )
+                ],
+              ),
+            );
           },
         ),
       ),
