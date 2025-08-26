@@ -72,9 +72,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Lockfiles
-pubspec.lock
-
 # FVM Version Cache
 .fvm/
 
