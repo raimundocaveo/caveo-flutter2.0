@@ -51,6 +51,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   title: 'Cliente',
                   description: invoiceFormViewModel.invoice.payer.name,
                   onTapChange: () {
+                    invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).pushNamed(
                       AppRoutes.payer,
                       arguments: {
@@ -72,6 +73,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                     description:
                         invoiceFormViewModel.invoice.serviceCity.display,
                     onTapChange: () {
+                      invoiceFormViewModel.formMode = FormMode.edit;
                       Navigator.of(context).pushNamed(
                         AppRoutes.serviceProvisionCity,
                         arguments: {
@@ -92,9 +94,9 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   description:
                       invoiceFormViewModel.invoice.amount.value.toMoney(),
                   onTapChange: () {
+                    invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).pushNamed(
                       AppRoutes.invoiceValue,
-                      arguments: {'isEditing': true},
                     );
                   },
                 ),
@@ -109,8 +111,10 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   description: invoiceFormViewModel.invoice.expectedDate.value
                       .toFormattedString(DateFormatType.shortDisplay),
                   onTapChange: () {
+                    invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).pushNamed(
                       AppRoutes.invoiceIssueDate,
+                      arguments: {'isEditing': true},
                     );
                   },
                 ),
@@ -125,6 +129,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   description:
                       invoiceFormViewModel.invoice.description.description,
                   onTapChange: () {
+                    invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).pushNamed(
                       AppRoutes.invoiceDescription,
                       arguments: {

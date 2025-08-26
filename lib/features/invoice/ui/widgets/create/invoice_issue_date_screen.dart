@@ -80,8 +80,12 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
                 return;
               }
 
-              if (vm.formMode == FormMode.create ||
-                  vm.formMode == FormMode.review) {
+              if (vm.formMode == FormMode.edit) {
+                Navigator.of(context).pop();
+                return;
+              }
+
+              if (vm.formMode == FormMode.create) {
                 Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
               } else {
                 Navigator.of(context).pushNamed(AppRoutes.invoiceEditReview);

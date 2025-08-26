@@ -88,19 +88,15 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                       ),
                     );
 
-                    if (!isEditing) {
+                    final isCreating =
+                        invoiceViewModel.formMode == FormMode.create;
+
+                    if (isCreating) {
                       _handleCreatingInvoice(
                         Provider.of<InvoiceViewModel>(
                           context,
                           listen: false,
                         ),
-                      );
-                      return;
-                    }
-
-                    if (returnTo != null) {
-                      Navigator.of(context).popUntil(
-                        ModalRoute.withName(returnTo!),
                       );
                       return;
                     }

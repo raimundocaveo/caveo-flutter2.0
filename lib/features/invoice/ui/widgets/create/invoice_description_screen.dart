@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
-import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
@@ -100,8 +99,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
                 }
               },
               keyboardType: TextInputType.multiline,
-              hintText:
-                  'Serviços médicos prestados durante o período de  xx/2025. Pagamento para o PIX: 000.000.000/0001-01.',
+              hintText: 'Descrição da nota...',
             )
           ],
         ),
@@ -116,18 +114,8 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
             final vm =
                 Provider.of<InvoiceFormViewModel>(context, listen: false);
 
-            if (vm.formMode == FormMode.review) {
-              Navigator.of(context).popUntil(
-                ModalRoute.withName(AppRoutes.invoiceReview),
-              );
-
-              return;
-            }
-
             if (vm.formMode == FormMode.edit) {
-              Navigator.of(context).popUntil(
-                ModalRoute.withName(AppRoutes.invoiceEditReview),
-              );
+              Navigator.of(context).pop();
               return;
             }
 

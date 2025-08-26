@@ -60,14 +60,15 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
         text:
             context.read<InvoiceFormViewModel>().invoice.amount.value.toMoney(),
       );
-      setState(() {
-        _formKey.currentState?.validate();
-      });
 
       final total = _valueController.value.text.moneyToDouble();
       if (total <= 0) return;
 
       context.read<NetIncomeViewModel>().simulateCommand.execute(total);
+
+      setState(() {
+        _isValid = _formKey.currentState?.validate() ?? false;
+      });
     });
   }
 
@@ -167,17 +168,8 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                   final vm =
                       Provider.of<InvoiceFormViewModel>(context, listen: false);
 
-                  if (vm.formMode == FormMode.review) {
-                    Navigator.of(context).popUntil(
-                      ModalRoute.withName(AppRoutes.invoiceReview),
-                    );
-                    return;
-                  }
-
                   if (vm.formMode == FormMode.edit) {
-                    Navigator.of(context).popUntil(
-                      ModalRoute.withName(AppRoutes.invoiceEditReview),
-                    );
+                    Navigator.of(context).pop();
                     return;
                   }
 
