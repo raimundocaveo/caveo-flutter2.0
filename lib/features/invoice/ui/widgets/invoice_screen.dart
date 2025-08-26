@@ -109,151 +109,159 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
           text: 'Emitir nota fiscal',
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          viewModel.pagingController.refresh();
-          await viewModel.getMostRecentCommand.execute();
-        },
-        child: CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  AnimatedBuilder(
-                    animation: viewModel.getMostRecentCommand,
-                    builder: (_, __) {
-                      if (viewModel.getMostRecentCommand.isRunning) {
+      body: Padding(
+        padding: EdgeInsets.only(
+          top: Tokens.spacing.s20,
+        ),
+        child: RefreshIndicator(
+          onRefresh: () async {
+            viewModel.pagingController.refresh();
+            await viewModel.getMostRecentCommand.execute();
+          },
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+                sliver: SliverList(
+                  delegate: SliverChildListDelegate([
+                    AnimatedBuilder(
+                      animation: viewModel.getMostRecentCommand,
+                      builder: (_, __) {
+                        if (viewModel.getMostRecentCommand.isRunning) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildSkeletonItem(1),
+                              SizedBox(height: Tokens.spacing.s32),
+                            ],
+                          );
+                        }
+
+                        final invoice = viewModel.mostRecentInvoice;
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _buildSkeletonItem(1),
+                            Text(
+                              'Última nota fiscal emitida',
+                              style: Tokens.typography.heading02Medium.copyWith(
+                                color: Tokens.colors.neutralDark.s600,
+                              ),
+                            ),
+                            SizedBox(height: Tokens.spacing.s12),
+                            if (invoice != null)
+                              InvoiceContainerWidget(
+                                expectedDate:
+                                    viewModel.handleExpectedDate(invoice),
+                                enterpriseName: invoice.businessPayer.name,
+                                amount: invoice.total.toMoney(),
+                                status: invoice.status,
+                                id: invoice.id,
+                                onTap: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    AppRoutes.invoiceDetail,
+                                    arguments: {
+                                      'id': invoice.id,
+                                    },
+                                  );
+                                },
+                              )
+                            else
+                              Text(
+                                'Nenhuma nota fiscal encontrada',
+                                style: Tokens.typography.paragraph01Regular
+                                    .copyWith(
+                                  color: Tokens.colors.neutral.s500,
+                                ),
+                              ),
                             SizedBox(height: Tokens.spacing.s32),
                           ],
                         );
-                      }
-
-                      final invoice = viewModel.mostRecentInvoice;
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Última nota fiscal emitida',
-                            style: Tokens.typography.heading02Medium.copyWith(
-                              color: Tokens.colors.neutralDark.s600,
-                            ),
-                          ),
-                          SizedBox(height: Tokens.spacing.s12),
-                          if (invoice != null)
-                            InvoiceContainerWidget(
-                              expectedDate: invoice.expectedDate,
-                              enterpriseName: invoice.businessPayer.name,
-                              amount: invoice.total.toMoney(),
-                              status: invoice.status,
-                              id: invoice.id,
-                              onTap: () {
-                                Navigator.pushNamed(
-                                  context,
-                                  AppRoutes.invoiceDetail,
-                                  arguments: {
-                                    'id': invoice.id,
-                                  },
-                                );
-                              },
-                            )
-                          else
+                      },
+                    ),
+                  ]),
+                ),
+              ),
+              SliverPadding(
+                padding: EdgeInsets.all(Tokens.spacing.s20),
+                sliver: SliverToBoxAdapter(
+                  child: Flex(
+                    direction: Axis.horizontal,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Histórico de Notas',
+                        style: Tokens.typography.heading02Medium.copyWith(
+                          color: Tokens.colors.neutralDark.s600,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => _selectMonthYear(context),
+                        style: TextButton.styleFrom(
+                          backgroundColor: Tokens.colors.lightBackground.s500,
+                          foregroundColor: Tokens.colors.neutralDark.s600,
+                          textStyle: Tokens.typography.paragraph01Regular,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
                             Text(
-                              'Nenhuma nota fiscal encontrada',
+                              viewModel.formatedSelectedDate(),
                               style:
-                                  Tokens.typography.paragraph01Regular.copyWith(
-                                color: Tokens.colors.neutral.s500,
+                                  Tokens.typography.paragraph02Medium.copyWith(
+                                color: Tokens.colors.neutralDark.s500,
                               ),
                             ),
-                          SizedBox(height: Tokens.spacing.s32),
-                        ],
-                      );
-                    },
-                  ),
-                ]),
-              ),
-            ),
-            SliverPadding(
-              padding: EdgeInsets.all(Tokens.spacing.s20),
-              sliver: SliverToBoxAdapter(
-                child: Flex(
-                  direction: Axis.horizontal,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Histórico de Notas',
-                      style: Tokens.typography.heading02Medium.copyWith(
-                        color: Tokens.colors.neutralDark.s600,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => _selectMonthYear(context),
-                      style: TextButton.styleFrom(
-                        backgroundColor: Tokens.colors.lightBackground.s500,
-                        foregroundColor: Tokens.colors.neutralDark.s600,
-                        textStyle: Tokens.typography.paragraph01Regular,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            viewModel.formatedSelectedDate(),
-                            style: Tokens.typography.paragraph02Medium.copyWith(
+                            SizedBox(width: Tokens.spacing.s4),
+                            Icon(
+                              Icons.calendar_month_outlined,
+                              size: Tokens.spacing.s20,
                               color: Tokens.colors.neutralDark.s500,
                             ),
-                          ),
-                          SizedBox(width: Tokens.spacing.s4),
-                          Icon(
-                            Icons.calendar_month_outlined,
-                            size: Tokens.spacing.s20,
-                            color: Tokens.colors.neutralDark.s500,
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
-            ),
-            SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-              sliver: PagedSliverList<int, InvoiceListItem>.separated(
-                separatorBuilder: (_, __) =>
-                    SizedBox(height: Tokens.spacing.s12),
-                pagingController: viewModel.pagingController,
-                builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
-                  animateTransitions: true,
-                  transitionDuration: const Duration(milliseconds: 600),
-                  itemBuilder: (_, item, __) => InvoiceContainerWidget(
-                      amount: item.total.toMoney(),
-                      expectedDate: item.expectedDate,
-                      enterpriseName: item.businessPayer.name,
-                      status: item.status,
-                      id: item.id,
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          AppRoutes.invoiceDetail,
-                          arguments: {
-                            'id': item.id,
-                          },
-                        );
-                      }),
-                  newPageProgressIndicatorBuilder: (_) =>
-                      _buildLoadingIndicator(),
-                  noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
-                  firstPageErrorIndicatorBuilder: (_) =>
-                      const _EmptyListWidget(),
-                  firstPageProgressIndicatorBuilder: (_) =>
-                      _buildSkeletonList(),
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+                sliver: PagedSliverList<int, InvoiceListItem>.separated(
+                  separatorBuilder: (_, __) =>
+                      SizedBox(height: Tokens.spacing.s12),
+                  pagingController: viewModel.pagingController,
+                  builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
+                    animateTransitions: true,
+                    transitionDuration: const Duration(milliseconds: 600),
+                    itemBuilder: (_, invoice, __) => InvoiceContainerWidget(
+                        amount: invoice.total.toMoney(),
+                        expectedDate: viewModel.handleExpectedDate(invoice),
+                        enterpriseName: invoice.businessPayer.name,
+                        status: invoice.status,
+                        id: invoice.id,
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.invoiceDetail,
+                            arguments: {
+                              'id': invoice.id,
+                            },
+                          );
+                        }),
+                    newPageProgressIndicatorBuilder: (_) =>
+                        _buildLoadingIndicator(),
+                    noItemsFoundIndicatorBuilder: (_) =>
+                        const _EmptyListWidget(),
+                    firstPageErrorIndicatorBuilder: (_) =>
+                        const _EmptyListWidget(),
+                    firstPageProgressIndicatorBuilder: (_) =>
+                        _buildSkeletonList(),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

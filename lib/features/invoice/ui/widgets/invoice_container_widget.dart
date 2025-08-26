@@ -44,17 +44,18 @@ class InvoiceContainerWidget extends StatelessWidget {
                 InvoiceContainerIcon(status: status),
                 SizedBox(width: Tokens.spacing.s12),
                 InvoiceContainerContent(
-                  expectedDate: expectedDate ?? 'Não faturada',
+                  expectedDate: expectedDate,
                   enterpriseName: enterpriseName,
                   status: status,
                 ),
+                SizedBox(width: Tokens.spacing.s16),
                 Text(
                   amount,
                   style: Tokens.typography.paragraph01Medium.copyWith(
-                    color: Tokens.colors.neutralDark.s600,
+                    color: Tokens.colors.neutralDark.s700,
                   ),
                 ),
-                SizedBox(width: Tokens.spacing.s8),
+                SizedBox(width: Tokens.spacing.s16),
                 Icon(
                   Icons.chevron_right,
                   color: Tokens.colors.neutral.s500,
@@ -108,7 +109,7 @@ class InvoiceContainerContent extends StatelessWidget {
               SizedBox(width: Tokens.spacing.s4),
               Expanded(
                 child: Text(
-                  expectedDate?.tryFormatDateString() ?? '-',
+                  expectedDate?.tryFormatDateString() ?? '',
                   style: Tokens.typography.paragraph03Regular.copyWith(
                     color: Tokens.colors.neutralDark.s600,
                   ),

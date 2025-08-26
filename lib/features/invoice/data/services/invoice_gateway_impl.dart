@@ -47,7 +47,7 @@ class InvoiceGatewayImpl implements InvoiceGateway {
     GetInvoiceListInput input,
   ) async {
     final response = await _httpClient.get(
-      '/invoice/enterprise/${input.documentNumber}/month/${input.date.month}/year/${input.date.year}',
+      '/invoice',
       queryParameters: {
         'page': input.page.toString(),
         'pageSize': input.pageSize.toString(),

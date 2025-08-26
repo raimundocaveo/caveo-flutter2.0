@@ -18,6 +18,7 @@ class InvoiceViewModel extends ChangeNotifier {
   final GetAllowedCitiesRepository _getAllowedCitiesRepository;
   late final getMostRecentCommand = Command0(_getMostRecentInvoices);
   late final getAllowedCitiesCommand = Command0(_getAllowedCities);
+
   DateTime _selectedDate = DateTime.now();
 
   DateTime get selectedDate => _selectedDate;
@@ -75,6 +76,16 @@ class InvoiceViewModel extends ChangeNotifier {
   void dispose() {
     pagingController.dispose();
     super.dispose();
+  }
+
+  String? handleExpectedDate(InvoiceListItem invoice) {
+    final isEmitted = invoice.status == InvoiceStatusValueObject.emitted();
+    final isCanceled = invoice.status == InvoiceStatusValueObject.canceled();
+    if (isEmitted || isCanceled) {
+      return invoice.expectedDate;
+    }
+
+    return null;
   }
 
   Map<String, Color> _titleColor() {
