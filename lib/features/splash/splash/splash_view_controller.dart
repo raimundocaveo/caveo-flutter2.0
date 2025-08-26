@@ -74,7 +74,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         if (!isPendingVerification || !isFeatureEnabled) {
           await Navigator.pushReplacementNamed(
             context,
-            HomeFactory.route,
+            '/digital_certificate_personal',
           );
 
           return;
