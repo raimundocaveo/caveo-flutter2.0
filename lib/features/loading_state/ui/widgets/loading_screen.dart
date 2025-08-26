@@ -201,7 +201,7 @@ class _ErrorState extends StatelessWidget {
             return ButtonWidget(
               isLoading: viewModel.helpCommand.isRunning,
               isDisabled: viewModel.helpCommand.isRunning,
-              text: 'Falar com o atendmento',
+              text: 'Falar com o atendimento',
               onPressed: viewModel.helpCommand.execute,
             );
           },

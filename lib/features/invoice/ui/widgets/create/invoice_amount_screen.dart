@@ -24,12 +24,20 @@ class InvoiceAmountScreen extends StatefulWidget {
 class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   final TextEditingController _valueController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool _isValid = false;
+
+  late final NetIncomeViewModel netIncomeViewModel;
   bool _wasEdited = false;
   final _focusNode = FocusNode();
 
   @override
   void initState() {
     super.initState();
+
+    netIncomeViewModel = Provider.of<NetIncomeViewModel>(
+      context,
+      listen: false,
+    );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _valueController.value = TextEditingValue(
@@ -60,6 +68,8 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
   @override
   void dispose() {
     _valueController.dispose();
+
+    super.dispose();
     super.dispose();
   }
 
@@ -96,7 +106,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                     setState(() => _wasEdited = true);
                   }
                   invoiceViewModel.updateAmount(value);
-
+                  _isValid = _formKey.currentState?.validate() ?? false;
                   setState(() {});
                 },
                 validator: (value) {
@@ -129,48 +139,49 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                 ),
               ),
               SizedBox(height: Tokens.spacing.s24),
-              AnimatedBuilder(
-                animation: netIncomeViewModel.simulateCommand,
-                builder: (context, snapshot) {
-                  return Visibility(
-                    visible: invoiceViewModel.invoice.amount.value > 0,
-                    child: const NetIncomeWidget(),
-                  );
-                },
+              Visibility(
+                visible: invoiceViewModel.invoice.amount.value >= 1,
+                child: const NetIncomeWidget(),
               )
             ],
           ),
-          floatingFooter: ButtonWidget(
-            isDisabled:
-                !_wasEdited || _formKey.currentState?.validate() == false,
-            onPressed: () {
-              final vm =
-                  Provider.of<InvoiceFormViewModel>(context, listen: false);
+          floatingFooter: AnimatedBuilder(
+              animation: netIncomeViewModel.simulateCommand,
+              builder: (context, snapshot) {
+                return ButtonWidget(
+                  isLoading: netIncomeViewModel.simulateCommand.isRunning,
+                  isDisabled:
+                      !_isValid || netIncomeViewModel.simulateCommand.isRunning,
+                  onPressed: () {
+                    final vm = Provider.of<InvoiceFormViewModel>(context,
+                        listen: false);
 
-              if (vm.formMode == FormMode.review) {
-                Navigator.of(context).popUntil(
-                  ModalRoute.withName(AppRoutes.invoiceReview),
+                    if (vm.formMode == FormMode.review) {
+                      Navigator.of(context).popUntil(
+                        ModalRoute.withName(AppRoutes.invoiceReview),
+                      );
+                      return;
+                    }
+
+                    if (vm.formMode == FormMode.edit) {
+                      Navigator.of(context).popUntil(
+                        ModalRoute.withName(AppRoutes.invoiceEditReview),
+                      );
+                      return;
+                    }
+
+                    if (vm.formMode == FormMode.duplicate) {
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.invoiceDuplicateReview);
+                      return;
+                    }
+
+                    Navigator.of(context)
+                        .pushNamed(AppRoutes.invoiceDescription);
+                  },
+                  text: 'Continuar',
                 );
-                return;
-              }
-
-              if (vm.formMode == FormMode.edit) {
-                Navigator.of(context).popUntil(
-                  ModalRoute.withName(AppRoutes.invoiceEditReview),
-                );
-                return;
-              }
-
-              if (vm.formMode == FormMode.duplicate) {
-                Navigator.of(context)
-                    .pushNamed(AppRoutes.invoiceDuplicateReview);
-                return;
-              }
-
-              Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
-            },
-            text: 'Continuar',
-          ),
+              }),
         ),
       ),
     );

@@ -14,14 +14,14 @@ class PayerEntity {
     required this.email,
   });
 
-  factory PayerEntity.createPersonaPayer({
-    required NaturalPersonPayerEntity personalPayer,
+  factory PayerEntity.createNaturalPersonPayer({
+    required NaturalPersonPayerEntity naturalPerson,
   }) {
     return PayerEntity._(
-      documentNumber: personalPayer.documentNumber.value,
-      name: personalPayer.name,
-      id: personalPayer.id,
-      email: personalPayer.email,
+      documentNumber: naturalPerson.documentNumber.value,
+      name: naturalPerson.name,
+      id: naturalPerson.id,
+      email: naturalPerson.email,
     );
   }
 

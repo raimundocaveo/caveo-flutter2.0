@@ -75,8 +75,8 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                 itemBuilder: (_, item, __) => NaturalPersonPayerItemWidget(
                   onTap: () {
                     invoiceViewModel.updatePayer(
-                      PayerEntity.createPersonaPayer(
-                        personalPayer: NaturalPersonPayerEntity.create(
+                      PayerEntity.createNaturalPersonPayer(
+                        naturalPerson: NaturalPersonPayerEntity.create(
                           id: item.id,
                           name: item.name,
                           documentNumber: item.documentNumber.formattedValue,

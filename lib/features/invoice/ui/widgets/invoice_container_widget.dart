@@ -51,7 +51,7 @@ class InvoiceContainerWidget extends StatelessWidget {
                 Text(
                   amount,
                   style: Tokens.typography.paragraph01Medium.copyWith(
-                    color: Tokens.colors.brand.s700,
+                    color: Tokens.colors.neutralDark.s600,
                   ),
                 ),
                 SizedBox(width: Tokens.spacing.s8),

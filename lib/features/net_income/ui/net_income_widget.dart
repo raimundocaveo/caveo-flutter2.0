@@ -44,7 +44,10 @@ class _NetIncomeWidgetState extends State<NetIncomeWidget> {
                   NetIncomeRowWidget(
                     icon: Icons.drive_folder_upload,
                     label: 'Valor da nota',
-                    value: vm.result?.value.toMoney() ?? 'R\$ 0,00',
+                    value: vm.simulateCommand.isSuccess ||
+                            vm.simulateCommand.isFailure
+                        ? vm.result?.value.toMoney() ?? 'R\$ 0,00'
+                        : '-',
                   ),
                   NetIncomeRowWidget(
                     icon: Icons.money_off_csred_outlined,

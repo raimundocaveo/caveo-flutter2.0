@@ -170,54 +170,53 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                               ),
                             ),
                           SizedBox(height: Tokens.spacing.s32),
-                          Flex(
-                            direction: Axis.horizontal,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'Histórico de Notas',
-                                style:
-                                    Tokens.typography.heading02Medium.copyWith(
-                                  color: Tokens.colors.neutralDark.s600,
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: () => _selectMonthYear(context),
-                                style: TextButton.styleFrom(
-                                  backgroundColor:
-                                      Tokens.colors.lightBackground.s500,
-                                  foregroundColor:
-                                      Tokens.colors.neutralDark.s600,
-                                  textStyle:
-                                      Tokens.typography.paragraph01Regular,
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      viewModel.formatedSelectedDate(),
-                                      style: Tokens.typography.paragraph02Medium
-                                          .copyWith(
-                                        color: Tokens.colors.neutralDark.s500,
-                                      ),
-                                    ),
-                                    SizedBox(width: Tokens.spacing.s4),
-                                    Icon(
-                                      Icons.calendar_month_outlined,
-                                      size: Tokens.spacing.s20,
-                                      color: Tokens.colors.neutralDark.s500,
-                                    ),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                          SizedBox(height: Tokens.spacing.s12),
                         ],
                       );
                     },
                   ),
                 ]),
+              ),
+            ),
+            SliverPadding(
+              padding: EdgeInsets.all(Tokens.spacing.s20),
+              sliver: SliverToBoxAdapter(
+                child: Flex(
+                  direction: Axis.horizontal,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Histórico de Notas',
+                      style: Tokens.typography.heading02Medium.copyWith(
+                        color: Tokens.colors.neutralDark.s600,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => _selectMonthYear(context),
+                      style: TextButton.styleFrom(
+                        backgroundColor: Tokens.colors.lightBackground.s500,
+                        foregroundColor: Tokens.colors.neutralDark.s600,
+                        textStyle: Tokens.typography.paragraph01Regular,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            viewModel.formatedSelectedDate(),
+                            style: Tokens.typography.paragraph02Medium.copyWith(
+                              color: Tokens.colors.neutralDark.s500,
+                            ),
+                          ),
+                          SizedBox(width: Tokens.spacing.s4),
+                          Icon(
+                            Icons.calendar_month_outlined,
+                            size: Tokens.spacing.s20,
+                            color: Tokens.colors.neutralDark.s500,
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
             SliverPadding(
