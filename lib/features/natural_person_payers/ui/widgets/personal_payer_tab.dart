@@ -66,7 +66,10 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
             sliver: PagedSliverList<int, NaturalPersonPayerItem>.separated(
-              separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
+              separatorBuilder: (_, __) => Divider(
+                height: 1,
+                color: Tokens.colors.darkBackground.s50,
+              ),
               pagingController: _viewModel.pagingController,
               builderDelegate:
                   PagedChildBuilderDelegate<NaturalPersonPayerItem>(

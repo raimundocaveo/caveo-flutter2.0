@@ -90,12 +90,12 @@ class InvoiceContainerIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Tokens.colors.brandGreen.s50,
+        color: Tokens.colors.lightBackground.s500,
         borderRadius: BorderRadius.circular(Tokens.spacing.s4),
       ),
       padding: EdgeInsets.all(Tokens.spacing.s8),
       child: Icon(
-        Icons.local_hospital_rounded,
+        Icons.domain_outlined,
         color: Tokens.colors.neutralDark.s500,
       ),
     );

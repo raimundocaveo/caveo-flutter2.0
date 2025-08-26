@@ -96,7 +96,7 @@ class _PayerScreenState extends State<PayerScreen>
                 ],
               ),
             ),
-            SizedBox(height: Tokens.spacing.s32),
+            SizedBox(height: Tokens.spacing.s16),
             Expanded(
               child: TabBarView(
                 controller: _tabController,
