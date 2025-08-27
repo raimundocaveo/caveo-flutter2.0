@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
-import '../../../invoice/domain/entities/payer.dart';
+import '../../../payer/ui/data/repository/check_payer_exist_repository.dart';
 import '../../data/repository/consult_enterprise_data_repository.dart';
 import '../../data/repository/create_enterprise_repository.dart';
 import '../model/consult_enterprise.dart';
@@ -10,9 +10,12 @@ import '../model/consult_enterprise.dart';
 class CreatePayerViewModel extends ChangeNotifier {
   final ConsultEnterpriseDataRepository _consultEnterpriseDataRepository;
   final CreateEnterpriseRepository _createEnterpriseRepository;
+  final CheckPayerExistRepository _checkPayerExistRepository;
   final UserProfile userProfile;
   late final consultEnterpriseCommand = Command1(_consultEnterprise);
   late final createPayerCommand = Command0(_createPayer);
+  late final canCreatePayerCommand = Command1(_checkPayerExist);
+
   late ConsultEnterprise _enterpriseData;
 
   String _email = '';
@@ -30,8 +33,10 @@ class CreatePayerViewModel extends ChangeNotifier {
     required ConsultEnterpriseDataRepository consultEnterpriseDataRepository,
     required CreateEnterpriseRepository createEnterpriseRepository,
     required this.userProfile,
+    required CheckPayerExistRepository checkPayerExistRepository,
   })  : _consultEnterpriseDataRepository = consultEnterpriseDataRepository,
-        _createEnterpriseRepository = createEnterpriseRepository;
+        _createEnterpriseRepository = createEnterpriseRepository,
+        _checkPayerExistRepository = checkPayerExistRepository;
 
   AsyncResult<Unit> _consultEnterprise(
     String documentNumber,
@@ -80,6 +85,27 @@ class CreatePayerViewModel extends ChangeNotifier {
 
     if (response.isError()) {
       return Failure(Exception('Erro ao criar pagador'));
+    }
+
+    return const Success(unit);
+  }
+
+  AsyncResult<Unit> _checkPayerExist(String payerDocumentNumber) async {
+    final documentNumber = userProfile.enterprises.first.documentNumber;
+
+    if (documentNumber == null) {
+      return Failure(Exception('Número do documento da empresa é vazio'));
+    }
+
+    final response = await _checkPayerExistRepository.canCreatePayer(
+      CheckPayerExistInputRepository(
+        documentNumber: documentNumber,
+        payerDocumentNumber: payerDocumentNumber,
+      ),
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao verificar se pagador existe'));
     }
 
     return const Success(unit);

@@ -67,11 +67,11 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     super.initState();
     viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     viewModel.getAllowedCitiesCommand.execute(
-      timeout: const Duration(seconds: 10),
+      timeout: const Duration(seconds: 5),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.getMostRecentCommand
-          .execute(timeout: const Duration(seconds: 10));
+          .execute(timeout: const Duration(seconds: 5));
     });
   }
 

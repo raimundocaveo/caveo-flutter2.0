@@ -98,7 +98,8 @@ class AppModule extends StatelessWidget {
         Provider<TaxSimulatorViewModel>(
             create: (context) => TaxSimulatorViewModel()),
         Provider<ContactButtonViewModel>(
-            create: (context) => ContactButtonViewModel()),
+          create: (context) => ContactButtonViewModel(),
+        ),
         ...OnboardingProviders().execute(),
         ...TermsProviders().execute(),
         ...NetIncomeProvider().execute(),

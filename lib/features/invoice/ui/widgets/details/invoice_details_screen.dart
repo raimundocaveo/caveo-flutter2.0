@@ -75,6 +75,8 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
 
+      Navigator.of(context).pop();
+
       return runGetDetails(invoiceId!);
     }
   }
@@ -203,7 +205,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                                     height: Tokens.spacing.s12,
                                   ),
                                   Text(
-                                    'Você está tentando cancelar a nota no valor de ${viewModel.invoice?.total.toMoney() ?? '-'} para o cliente Hospital Sírio-Libanês. Confirma que deseja cancelar?',
+                                    'Você está tentando cancelar a nota no valor de ${viewModel.invoice?.total.toMoney() ?? '-'} para o cliente ${viewModel.invoice?.businessPayer.name ?? 'N/a'}. Confirma que deseja cancelar?',
                                     style: Tokens.typography.paragraph01Regular
                                         .copyWith(
                                       color: Tokens.colors.neutralDark.s500,
