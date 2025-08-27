@@ -2,7 +2,6 @@ class InvoiceDetailApiModel {
   final int id;
   final double? total;
   final String? description;
-
   final String? pdfFile;
   final String? xmlFile;
   final String? ranfsFile;
@@ -33,7 +32,7 @@ class InvoiceDetailApiModel {
   factory InvoiceDetailApiModel.fromJson(Map<String, dynamic> json) {
     return InvoiceDetailApiModel(
       id: json['id'],
-      total: json['total'],
+      total: double.tryParse(json['total'].toString()) ?? 0.0,
       description: json['description'],
       pdfFile: json['pdfFile'],
       xmlFile: json['xmlFile'],

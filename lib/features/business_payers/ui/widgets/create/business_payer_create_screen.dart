@@ -83,6 +83,7 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
               variant: ButtonVariant.secondary,
               onPressed: () {
                 Navigator.of(context).pop();
+                Navigator.of(context).pop();
                 _viewModel.canCreatePayerCommand.reset();
               },
               text: 'Usar outro CNPJ',
