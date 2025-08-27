@@ -205,7 +205,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                                     height: Tokens.spacing.s12,
                                   ),
                                   Text(
-                                    'Você está tentando cancelar a nota no valor de ${viewModel.invoice?.total.toMoney() ?? '-'} para o cliente ${viewModel.invoice?.businessPayer.name ?? 'N/a'}. Confirma que deseja cancelar?',
+                                    'Você está tentando cancelar a nota no valor de ${viewModel.invoice?.amount.toMoney() ?? '-'} para o cliente ${viewModel.invoice?.serviceRecipient.name ?? 'N/a'}. Confirma que deseja cancelar?',
                                     style: Tokens.typography.paragraph01Regular
                                         .copyWith(
                                       color: Tokens.colors.neutralDark.s500,
@@ -308,7 +308,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                               height: Tokens.spacing.s16,
                             ),
                             Text(
-                              viewModel.invoice?.total.toMoney() ?? '-',
+                              viewModel.invoice?.amount.toMoney() ?? '-',
                               style:
                                   Tokens.typography.display01SemiBold.copyWith(
                                 color: Tokens.colors.lightBackground.s50,

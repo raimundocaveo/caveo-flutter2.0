@@ -98,27 +98,31 @@ class InvoiceFormViewModel extends ChangeNotifier {
   }
 
   AsyncResult<CreateInvoiceRepositoryOutput> _createInvoice() async {
-    final documentNumber = _userProfile.enterprises.first.documentNumber;
+    try {
+      final documentNumber = _userProfile.enterprises.first.documentNumber;
 
-    if (documentNumber == null) {
-      return Failure(Exception('CNPJ não encontrado'));
+      if (documentNumber == null) {
+        return Failure(Exception('CNPJ não encontrado'));
+      }
+
+      final response = await _createInvoiceRepository.createInvoice(
+        _userProfile,
+        _invoice,
+      );
+
+      return response.fold(
+        (success) {
+          notifyListeners();
+          return Success(success);
+        },
+        (error) {
+          notifyListeners();
+          return Failure(error);
+        },
+      );
+    } on Object {
+      return Failure(Exception('Erro ao criar a nota fiscal'));
     }
-
-    final response = await _createInvoiceRepository.createInvoice(
-      _userProfile,
-      _invoice,
-    );
-
-    return response.fold(
-      (success) {
-        notifyListeners();
-        return Success(success);
-      },
-      (error) {
-        notifyListeners();
-        return Failure(error);
-      },
-    );
   }
 
   AsyncResult<Unit> _updateInvoice() async {

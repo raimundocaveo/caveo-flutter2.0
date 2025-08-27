@@ -134,6 +134,7 @@ class InvoiceProviders {
       ),
       Provider<GetInvoiceRepository>(
         create: (context) => GetInvoiceRepositoryImpl(
+          userProfile: context.read<UserProfile>(),
           gateway: context.read<GetInvoiceGateway>(),
         ),
       ),

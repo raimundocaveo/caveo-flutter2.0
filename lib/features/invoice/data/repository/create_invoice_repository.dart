@@ -3,7 +3,7 @@ import '../../../../core/domain/entities/user_profile.dart';
 import '../../domain/entities/invoice.dart';
 
 class CreateInvoiceRepositoryOutput {
-  final int invoiceId;
+  final int? invoiceId;
 
   CreateInvoiceRepositoryOutput({required this.invoiceId});
 }

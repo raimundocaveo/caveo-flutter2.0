@@ -14,6 +14,7 @@ import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
 import '../../domain/value-object/invoice_status.dart';
+import '../model/invoice_detail.dart';
 import '../model/invoice_list_item.dart';
 
 class InvoiceDetailViewModel extends ChangeNotifier {
@@ -24,9 +25,9 @@ class InvoiceDetailViewModel extends ChangeNotifier {
   late final getInvoiceCommand = Command1(_getInvoice);
   late final downloadFileCommand = Command1(_downloadFile);
   late final cancelInvoiceCommand = Command1(_cancelInvoice);
-  InvoiceListItem? _invoice;
+  InvoiceDetail? _invoice;
 
-  InvoiceListItem? get invoice => _invoice;
+  InvoiceDetail? get invoice => _invoice;
 
   AsyncResult<Unit> _downloadFile(String? url) async {
     if (url == null || url.isEmpty) {
@@ -151,14 +152,14 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       id: invoice.id,
       payer: PayerEntity.createBusinessPayer(
         businessPayer: BusinessPayerEntity.create(
-          id: invoice.businessPayer.id,
-          name: invoice.businessPayer.name,
-          documentNumber: invoice.businessPayer.documentNumber.value,
-          email: invoice.businessPayer.email,
+          id: invoice.serviceRecipient.id,
+          name: invoice.serviceRecipient.name,
+          documentNumber: invoice.serviceRecipient.documentNumber.value,
+          email: invoice.serviceRecipient.email,
         ),
       ),
       amount: InvoiceAmountValueObject.create(
-        invoice.total,
+        invoice.amount,
       ),
       expectedDate: InvoiceExpectedDateValueObject.create(
         DateTime.now(),
@@ -180,18 +181,18 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       id: invoice.id,
       payer: PayerEntity.createBusinessPayer(
         businessPayer: BusinessPayerEntity.create(
-          id: invoice.businessPayer.id,
-          name: invoice.businessPayer.name,
-          documentNumber: invoice.businessPayer.documentNumber.value,
-          email: invoice.businessPayer.email,
+          id: invoice.serviceRecipient.id,
+          name: invoice.serviceRecipient.name,
+          documentNumber: invoice.serviceRecipient.documentNumber.value,
+          email: invoice.serviceRecipient.email,
         ),
       ),
-      amount: InvoiceAmountValueObject.empty()..value = invoice.total,
+      amount: InvoiceAmountValueObject.empty()..value = invoice.amount,
       description: InvoiceDescriptionValueObject.empty()
         ..description = invoice.description,
       expectedDate: InvoiceExpectedDateValueObject.empty()
         ..value =
-            DateTime.tryParse(invoice.expectedDate ?? '') ?? DateTime.now(),
+            DateTime.tryParse(invoice.formatedExpectedDate()) ?? DateTime.now(),
     );
   }
 }

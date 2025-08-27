@@ -1,18 +1,21 @@
 import 'package:result_dart/result_dart.dart';
-import '../../ui/model/invoice_list_item.dart';
-import '../mappers/invoice_mapper.dart';
+import '../../../../core/domain/entities/user_profile.dart';
+import '../../ui/model/invoice_detail.dart';
+import '../mappers/invoice_detail_mapper.dart';
 import '../services/get_invoice_gateway.dart';
 import 'get_invoice_repository.dart';
 
 class GetInvoiceRepositoryImpl implements GetInvoiceRepository {
   final GetInvoiceGateway _invoiceGateway;
+  final UserProfile userProfile;
 
   GetInvoiceRepositoryImpl({
     required GetInvoiceGateway gateway,
+    required this.userProfile,
   }) : _invoiceGateway = gateway;
 
   @override
-  AsyncResult<InvoiceListItem> getInvoiceById(String invoiceId) async {
+  AsyncResult<InvoiceDetail> getInvoiceById(String invoiceId) async {
     final response = await _invoiceGateway.getInvoice(invoiceId);
 
     if (response.isError()) {
@@ -29,6 +32,6 @@ class GetInvoiceRepositoryImpl implements GetInvoiceRepository {
       );
     }
 
-    return Success(invoice.toListItem());
+    return Success(invoice.toListItem(userProfile));
   }
 }

@@ -7,7 +7,6 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/default_new_scaffold.dart';
-import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
@@ -153,7 +152,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                                 expectedDate:
                                     viewModel.handleExpectedDate(invoice),
                                 enterpriseName: invoice.businessPayer.name,
-                                amount: invoice.total.toMoney(),
+                                amount: invoice.total?.toMoney() ?? 'N/A',
                                 status: invoice.status,
                                 id: invoice.id,
                                 onTap: () {

@@ -3,6 +3,7 @@ import '../../../../shared/services/v2/async_http_client.dart';
 
 import '../../model/invoice_api_list_model.dart';
 import '../../model/invoice_api_model.dart';
+import '../../model/invoice_detail_api_model.dart';
 import 'get_invoice_gateway.dart';
 
 class InvoiceModel {
@@ -21,19 +22,15 @@ class GetInvoiceGatewayImpl implements GetInvoiceGateway {
   }) : _httpClient = httpClient;
 
   @override
-  AsyncResult<InvoiceApiModel> getInvoice(String id) async {
+  AsyncResult<InvoiceDetailApiModel> getInvoice(String id) async {
     final response = await _httpClient.get(
-      '/invoice',
-      queryParameters: {
-        'id': id,
-        'relations': ['enterprise', 'payer'],
-      },
+      '/invoice/$id',
     );
 
     try {
       return response.fold(
         (data) {
-          final result = InvoiceApiListModel.fromJson(data.data).invoices.first;
+          final result = InvoiceDetailApiModel.fromJson(data.data);
 
           return Success(result);
         },

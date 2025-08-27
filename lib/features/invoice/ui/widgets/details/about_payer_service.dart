@@ -24,7 +24,7 @@ class _AboutPayerServiceState extends State<AboutPayerService> {
         InvoiceDescriptionItemContainerWidget(
           subtitle: 'Nome',
           child: AboutInvoiceTextWidget(
-            text: viewModel.invoice?.businessPayer.name ?? 'N/A',
+            text: viewModel.invoice?.serviceRecipient.name ?? 'N/A',
           ),
         ),
         SizedBox(
@@ -34,7 +34,7 @@ class _AboutPayerServiceState extends State<AboutPayerService> {
           subtitle: 'CNPJ',
           child: AboutInvoiceTextWidget(
             text: viewModel
-                    .invoice?.businessPayer.documentNumber.formattedValue ??
+                    .invoice?.serviceRecipient.documentNumber.formattedValue ??
                 'N/A',
           ),
         ),
@@ -44,7 +44,7 @@ class _AboutPayerServiceState extends State<AboutPayerService> {
         InvoiceDescriptionItemContainerWidget(
           subtitle: 'Email',
           child: AboutInvoiceTextWidget(
-            text: viewModel.invoice?.businessPayer.email ?? 'N/A',
+            text: viewModel.invoice?.serviceRecipient.email ?? 'N/A',
           ),
         ),
       ],

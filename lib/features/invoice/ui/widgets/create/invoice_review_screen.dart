@@ -30,13 +30,21 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
 
     void handleEmissionSuccess(BuildContext context) {
       final output = invoiceViewModel.createInvoiceCommand.value
-          as SuccessCommand<CreateInvoiceRepositoryOutput>;
+          as SuccessCommand<CreateInvoiceRepositoryOutput>?;
+
+      final id = output?.value.invoiceId;
+
+      if (id == null) {
+        Navigator.of(context).popUntil(
+          (route) => route.settings.name == AppRoutes.invoice,
+        );
+      }
 
       Navigator.of(context).pushNamedAndRemoveUntil(
         AppRoutes.invoiceDetail,
         ModalRoute.withName(AppRoutes.invoice),
         arguments: {
-          'id': output.value.invoiceId.toString(),
+          'id': id,
         },
       );
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
+import '../../model/service_provider.dart';
 import '../../viewmodel/invoice_detail_viewmodel.dart';
 import 'about_invoice_text_widget.dart';
 import 'invoice_description_container_widget.dart';
@@ -24,7 +25,7 @@ class _AboutUserServiceWidgetState extends State<AboutUserServiceWidget> {
         InvoiceDescriptionItemContainerWidget(
           subtitle: 'Nome',
           child: AboutInvoiceTextWidget(
-            text: viewModel.invoice?.personalPayer.name ?? 'N/A',
+            text: viewModel.invoice?.serviceProvider.name ?? 'N/A',
           ),
         ),
         SizedBox(
@@ -33,9 +34,9 @@ class _AboutUserServiceWidgetState extends State<AboutUserServiceWidget> {
         InvoiceDescriptionItemContainerWidget(
           subtitle: 'CNPJ',
           child: AboutInvoiceTextWidget(
-            text: viewModel
-                    .invoice?.personalPayer.documentNumber.formattedValue ??
-                'N/A',
+            text: ServiceProvider.formatDocumentNumber(
+              viewModel.invoice?.serviceProvider.documentNumber,
+            ),
           ),
         ),
         SizedBox(
@@ -44,7 +45,7 @@ class _AboutUserServiceWidgetState extends State<AboutUserServiceWidget> {
         InvoiceDescriptionItemContainerWidget(
           subtitle: 'E-mail',
           child: AboutInvoiceTextWidget(
-            text: viewModel.invoice?.personalPayer.email ?? 'N/A',
+            text: viewModel.invoice?.serviceProvider.email ?? 'N/A',
           ),
         ),
         SizedBox(
