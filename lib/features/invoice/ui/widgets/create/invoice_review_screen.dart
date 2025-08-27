@@ -44,7 +44,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
         AppRoutes.invoiceDetail,
         ModalRoute.withName(AppRoutes.invoice),
         arguments: {
-          'id': id,
+          'id': id.toString(),
         },
       );
 
