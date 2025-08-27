@@ -50,17 +50,22 @@ class _NaturalPersonPayerAddressScreenState
     viewModel.updateZipCodeCommand.addListener(_listenable);
     viewModel.confirmDataCommand.addListener(_createPersonalPayerListener);
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final address = viewModel.formEntityRaw.address;
+    _formKey.currentState?.reset();
 
-      _zipCodeController.text = address.zipCode;
-      _streetController.text = address.street;
-      _numberController.text = address.number.toString();
-      _complementController.text = address.complement ?? '';
-      _neighborhoodController.text = address.neighborhood;
-      _cityController.text = address.city;
-      _stateController.text = address.state;
-    });
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) {
+        final address = viewModel.formEntityRaw.address;
+
+        _zipCodeController.text = address.zipCode;
+        _streetController.text = address.street;
+        _numberController.text =
+            address.number != null ? address.number.toString() : '';
+        _complementController.text = address.complement ?? '';
+        _neighborhoodController.text = address.neighborhood;
+        _cityController.text = address.city;
+        _stateController.text = address.state;
+      },
+    );
   }
 
   void _createPersonalPayerListener() {

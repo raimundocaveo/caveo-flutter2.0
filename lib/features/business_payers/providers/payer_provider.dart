@@ -40,6 +40,7 @@ class PayerProvider {
           userProfile: context.read<UserProfile>(),
           createNaturalPersonRepository:
               context.read<CreateNaturalPersonRepository>(),
+          checkPayerExistRepository: context.read<CheckPayerExistRepository>(),
         ),
       ),
       Provider<ConsultEnterpriseDataRepository>(
