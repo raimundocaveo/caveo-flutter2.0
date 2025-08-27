@@ -106,8 +106,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
             )
           ],
         ),
-        floatingActionButtonLocation:
-            FloatingActionButtonLocation.miniEndDocked,
+        floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
         floatingActionButton: IconButtonWidget(
           icon: const Icon(
             Icons.arrow_forward_outlined,

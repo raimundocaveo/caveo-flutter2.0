@@ -155,7 +155,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
             ],
           ),
           floatingActionButtonLocation:
-              FloatingActionButtonLocation.miniEndDocked,
+              FloatingActionButtonLocation.miniEndFloat,
           floatingActionButton: AnimatedBuilder(
             animation: netIncomeViewModel.simulateCommand,
             builder: (context, snapshot) {

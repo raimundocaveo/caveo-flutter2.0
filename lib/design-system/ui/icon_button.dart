@@ -36,7 +36,7 @@ class IconButtonWidget extends button_widget.ButtonWidget {
               ),
             )
           : icon!,
-      onPressed: onPressed,
+      onPressed: isDisabled ? null : onPressed,
     );
   }
 }

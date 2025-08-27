@@ -212,6 +212,10 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
             runGetDetails(invoiceId);
           },
           child: SingleChildScrollView(
+            padding: EdgeInsets.only(
+              bottom:
+                  MediaQuery.of(context).padding.bottom + Tokens.spacing.s80,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisAlignment: MainAxisAlignment.center,

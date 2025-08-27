@@ -153,25 +153,29 @@ class InvoiceReviewItemWidget extends StatelessWidget {
               color: Tokens.colors.neutralDark.s500,
             ),
             SizedBox(width: Tokens.spacing.s12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: Tokens.typography.paragraph02Regular.copyWith(
-                    color: Tokens.colors.neutralDark.s500,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: Tokens.typography.paragraph02Regular.copyWith(
+                      color: Tokens.colors.neutralDark.s500,
+                    ),
                   ),
-                ),
-                SizedBox(height: Tokens.spacing.s8),
-                Text(
-                  description,
-                  style: Tokens.typography.paragraph01Medium.copyWith(
-                    color: Tokens.colors.neutralDark.s500,
+                  SizedBox(height: Tokens.spacing.s8),
+                  Text(
+                    description,
+                    style: Tokens.typography.paragraph01Medium.copyWith(
+                      color: Tokens.colors.neutralDark.s500,
+                    ),
+                    softWrap: true,
+                    overflow: TextOverflow.clip,
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-            const Spacer(),
+            SizedBox(width: Tokens.spacing.s12),
             InkWell(
               onTap: onTapChange,
               child: Text(
