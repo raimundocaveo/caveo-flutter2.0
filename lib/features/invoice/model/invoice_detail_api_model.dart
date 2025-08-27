@@ -10,25 +10,25 @@ class InvoiceDetailApiModel {
   final String? status;
   final String? expectedDate;
   final String? issueAt;
-
   final Enterprise enterprise;
   final Payer payer;
-  final City city;
+  final CityInfo cityInfo;
 
-  InvoiceDetailApiModel(
-      {required this.id,
-      this.total,
-      this.description,
-      this.pdfFile,
-      this.xmlFile,
-      this.ranfsFile,
-      this.log,
-      this.status,
-      this.expectedDate,
-      this.issueAt,
-      required this.enterprise,
-      required this.payer,
-      required this.city});
+  InvoiceDetailApiModel({
+    required this.id,
+    this.total,
+    this.description,
+    this.pdfFile,
+    this.xmlFile,
+    this.ranfsFile,
+    this.log,
+    this.status,
+    this.expectedDate,
+    this.issueAt,
+    required this.enterprise,
+    required this.payer,
+    required this.cityInfo,
+  });
 
   factory InvoiceDetailApiModel.fromJson(Map<String, dynamic> json) {
     return InvoiceDetailApiModel(
@@ -44,7 +44,7 @@ class InvoiceDetailApiModel {
       issueAt: json['issueAt'],
       enterprise: Enterprise.fromJson(json['enterprise']),
       payer: Payer.fromJson(json['payer']),
-      city: City.fromJson(json['city']),
+      cityInfo: CityInfo.fromJson(json['cityInfo']),
     );
   }
 }
@@ -89,19 +89,6 @@ class Payer {
       name: json['name'],
       documentNumber:
           json['documentNumber'] ?? json['cnpj'] ?? json['cpf'] ?? '',
-    );
-  }
-}
-
-class City {
-  final int id;
-  // Add other fields as needed
-
-  City({required this.id});
-
-  factory City.fromJson(Map<String, dynamic> json) {
-    return City(
-      id: json['id'],
     );
   }
 }

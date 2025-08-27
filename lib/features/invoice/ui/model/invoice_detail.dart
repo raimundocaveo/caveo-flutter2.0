@@ -1,5 +1,6 @@
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../domain/value-object/invoice_status.dart';
+import 'invoice_city.dart';
 import 'service_provider.dart';
 import 'service_recipient.dart';
 
@@ -10,6 +11,7 @@ class InvoiceDetail {
   final ServiceProvider serviceProvider;
   final ServiceRecipient serviceRecipient;
   final InvoiceStatusValueObject status;
+  final InvoiceServiceLocation cityDetail;
   final DateTime? expectedDate;
   final String? pdfFileUrl;
   final String? xmlFileUrl;
@@ -23,6 +25,7 @@ class InvoiceDetail {
     required this.amount,
     required this.status,
     required this.expectedDate,
+    required this.cityDetail,
     this.pdfFileUrl,
     this.xmlFileUrl,
     this.ranfsFileUrl,

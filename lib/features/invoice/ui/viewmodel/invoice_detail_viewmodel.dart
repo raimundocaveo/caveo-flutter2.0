@@ -15,7 +15,6 @@ import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_detail.dart';
-import '../model/invoice_list_item.dart';
 
 class InvoiceDetailViewModel extends ChangeNotifier {
   final GetInvoiceRepository _getInvoiceRepository;

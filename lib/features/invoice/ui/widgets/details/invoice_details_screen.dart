@@ -13,6 +13,7 @@ import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import 'about_invoice_widget.dart';
 import 'about_payer_service.dart';
+import 'about_service_location.dart';
 import 'about_user_service.dart';
 import 'invoice_detail_widget.dart';
 import 'invoice_download_section_widget.dart';
@@ -360,6 +361,16 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                                 height: Tokens.spacing.s20,
                               ),
                               const AboutUserServiceWidget(),
+                              SizedBox(
+                                height: Tokens.spacing.s20,
+                              ),
+                              Divider(
+                                color: Tokens.colors.darkBackground.s50,
+                              ),
+                              SizedBox(
+                                height: Tokens.spacing.s20,
+                              ),
+                              const AboutServiceLocation(),
                               SizedBox(
                                 height: Tokens.spacing.s20,
                               ),
