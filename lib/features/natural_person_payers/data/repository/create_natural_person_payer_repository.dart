@@ -5,10 +5,10 @@ class CreateNaturalPersonInput {
   final String name;
 
   final String street;
-  final int number;
+  final String number;
   final String neighborhood;
   final String uf;
-  final String cityCode;
+  final String city;
   final String cep;
 
   final String cnpj;
@@ -20,7 +20,7 @@ class CreateNaturalPersonInput {
     required this.number,
     required this.neighborhood,
     required this.uf,
-    required this.cityCode,
+    required this.city,
     required this.cep,
     required this.cnpj,
   });
@@ -30,12 +30,11 @@ class CreateNaturalPersonInput {
       'cnpj': '',
       'cpf': cpf,
       'name': name,
-      'email': '',
       'street': street,
       'number': number,
       'neighborhood': neighborhood,
       'uf': uf,
-      'cityCode': cityCode,
+      'city': city,
       'cep': cep,
       'municipalRegistration': '',
       'enterprise': {

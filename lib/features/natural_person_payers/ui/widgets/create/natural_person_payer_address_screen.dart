@@ -137,7 +137,7 @@ class _NaturalPersonPayerAddressScreenState
   }
 
   String? _validateUpdatedNumber(
-      NaturalPersonPayerFormEntityRaw model, int? number) {
+      NaturalPersonPayerFormEntityRaw model, String? number) {
     return validator.byField(
       model.copyWith(
         address: model.address.copyWith(
@@ -251,7 +251,7 @@ class _NaturalPersonPayerAddressScreenState
                       controller: _numberController,
                       validator: (value) => _validateUpdatedNumber(
                         viewModel.formEntityRaw,
-                        int.tryParse(value ?? ''),
+                        value,
                       ),
                       hintText: 'Número',
                     ),
@@ -326,7 +326,7 @@ class _NaturalPersonPayerAddressScreenState
                     address: viewModel.formEntityRaw.address.copyWith(
                       zipCode: _zipCodeController.text,
                       street: _streetController.text,
-                      number: int.tryParse(_numberController.text),
+                      number: _numberController.text,
                       complement: _complementController.text,
                       neighborhood: _neighborhoodController.text,
                       city: _cityController.text,

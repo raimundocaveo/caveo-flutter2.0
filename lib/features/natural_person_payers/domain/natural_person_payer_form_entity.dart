@@ -7,7 +7,7 @@ class NaturalPersonPayerAddress {
   final String state;
   final String zipCode;
   final String neighborhood;
-  final int? number;
+  final String number;
   final String? complement;
 
   NaturalPersonPayerAddress._({
@@ -26,7 +26,7 @@ class NaturalPersonPayerAddress {
     required String state,
     required String zipCode,
     required String neighborhood,
-    required int? number,
+    required String number,
     String? complement,
   }) {
     return NaturalPersonPayerAddress._(
@@ -47,7 +47,7 @@ class NaturalPersonPayerAddress {
       state: '',
       zipCode: '',
       neighborhood: '',
-      number: 0,
+      number: '',
     );
   }
 
@@ -57,7 +57,7 @@ class NaturalPersonPayerAddress {
     String? state,
     String? zipCode,
     String? neighborhood,
-    int? number,
+    String? number,
     String? complement,
   }) {
     return NaturalPersonPayerAddress.create(

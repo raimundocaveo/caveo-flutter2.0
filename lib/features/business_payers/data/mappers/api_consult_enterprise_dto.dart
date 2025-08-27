@@ -7,8 +7,8 @@ extension ConsultEnterpriseMapper on ApiConsultEnterpriseData {
     return ConsultEnterprise(
       name: name,
       activity: ConsultEnterpriseActivity(
-        code: principalActivities.activities.first.code,
-        description: principalActivities.activities.first.description,
+        code: principalActivities.code,
+        description: principalActivities.description,
       ),
       address: ConsultEnterpriseAddress(
         neighborhood: address.neighborhood,

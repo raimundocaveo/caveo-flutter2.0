@@ -19,13 +19,13 @@ class ApiEnterpriseAddress {
 
   factory ApiEnterpriseAddress.fromJson(Map<String, dynamic> json) {
     return ApiEnterpriseAddress(
-      street: json['logradouro'] ?? '',
-      number: json['numero'] ?? '',
-      complement: json['complemento'] ?? '',
-      city: json['municipio'] ?? '',
-      neighborhood: json['bairro'] ?? '',
-      state: json['uf'] ?? '',
-      zipCode: json['cep'] ?? '',
+      street: json['address']?['street'] ?? '',
+      number: json['address']?['number'] ?? '',
+      complement: json['address']?['complement'] ?? '',
+      city: json['address']?['city'] ?? '',
+      neighborhood: json['address']?['neighborhood'] ?? '',
+      state: json['address']?['uf'] ?? '',
+      zipCode: json['address']?['zipCode'] ?? '',
     );
   }
 }
@@ -39,10 +39,10 @@ class ApiConsultEnterpriseActivity {
     required this.description,
   });
 
-  factory ApiConsultEnterpriseActivity.fromJson(Map<String, dynamic> json) {
+  factory ApiConsultEnterpriseActivity.fromJson(Map<String, dynamic>? json) {
     return ApiConsultEnterpriseActivity(
-      code: json['code'] ?? '',
-      description: json['text'] ?? '',
+      code: json?['mainActivityCode'] ?? '',
+      description: json?['mainActivityDescription'] ?? '',
     );
   }
 }
@@ -64,7 +64,7 @@ class ApiConsultEnterpriseListActivity {
 class ApiConsultEnterpriseData {
   final String name;
   final String documentNumber;
-  final ApiConsultEnterpriseListActivity principalActivities;
+  final ApiConsultEnterpriseActivity principalActivities;
   final ApiEnterpriseAddress address;
 
   ApiConsultEnterpriseData({
@@ -76,9 +76,9 @@ class ApiConsultEnterpriseData {
 
   factory ApiConsultEnterpriseData.fromJson(Map<String, dynamic> json) {
     return ApiConsultEnterpriseData(
-      name: json['nome'] ?? '',
-      principalActivities: ApiConsultEnterpriseListActivity.fromJson(
-        json['atividade_principal'] ?? [],
+      name: json['legalName'] ?? '',
+      principalActivities: ApiConsultEnterpriseActivity.fromJson(
+        json,
       ),
       address: ApiEnterpriseAddress.fromJson(json),
       documentNumber: json['cnpj'] ?? '',

@@ -116,7 +116,7 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
     final response = await createNaturalPersonRepository.createPayer(
       CreateNaturalPersonInput(
         cep: person.address.zipCode,
-        cityCode: person.address.city,
+        city: person.address.city,
         cpf: person.taxId.unformattedValue,
         cnpj: documentNumber,
         name: person.name,

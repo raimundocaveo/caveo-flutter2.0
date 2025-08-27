@@ -31,8 +31,7 @@ class NaturalPersonPayerFormValidator
         .notEmpty(message: 'CEP é obrigatório')
         .minLength(8, message: 'CEP deve ter 8 dígitos');
 
-    ruleFor((entity) => entity.address.number, key: 'number').min(
-      1,
+    ruleFor((entity) => entity.address.number, key: 'number').notEmpty(
       message: 'Número é obrigatório',
     );
 
