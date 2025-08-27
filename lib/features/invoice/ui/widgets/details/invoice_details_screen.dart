@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
 import '../../../../../support/utils/app_routes.dart';
@@ -184,15 +185,71 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             return;
                           }
 
-                          try {
-                            viewModel.cancelInvoiceCommand.execute(
-                              invoiceId.toInteger(),
-                            );
-                          } on ArgumentError {
-                            navigateToErrorScreen();
-                          } on Exception {
-                            navigateToErrorScreen();
-                          }
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            elevation: 0,
+                            builder: (_) {
+                              return TrayWidget(
+                                children: [
+                                  Text(
+                                    'Tem certeza que deseja cancelar a nota?',
+                                    style: Tokens.typography.heading01Bold
+                                        .copyWith(
+                                      color: Tokens.colors.neutralDark.s600,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: Tokens.spacing.s12,
+                                  ),
+                                  Text(
+                                    'Você está tentando cancelar a nota no valor de ${viewModel.invoice?.total.toMoney() ?? '-'} para o cliente Hospital Sírio-Libanês. Confirma que deseja cancelar?',
+                                    style: Tokens.typography.paragraph01Regular
+                                        .copyWith(
+                                      color: Tokens.colors.neutralDark.s500,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: Tokens.spacing.s20,
+                                  ),
+                                  AnimatedBuilder(
+                                      animation: viewModel.cancelInvoiceCommand,
+                                      builder: (context, snapshot) {
+                                        return ButtonWidget(
+                                          variant: ButtonVariant.error,
+                                          isDisabled: viewModel
+                                              .cancelInvoiceCommand.isRunning,
+                                          text: 'Cancelar nota fiscal',
+                                          isLoading: viewModel
+                                              .cancelInvoiceCommand.isRunning,
+                                          onPressed: () {
+                                            try {
+                                              viewModel.cancelInvoiceCommand
+                                                  .execute(
+                                                invoiceId.toInteger(),
+                                              );
+                                            } on ArgumentError {
+                                              navigateToErrorScreen();
+                                            } on Exception {
+                                              navigateToErrorScreen();
+                                            }
+                                          },
+                                        );
+                                      }),
+                                  SizedBox(
+                                    height: Tokens.spacing.s12,
+                                  ),
+                                  ButtonWidget(
+                                    variant: ButtonVariant.secondary,
+                                    text: 'Voltar',
+                                    onPressed: () {
+                                      Navigator.of(context).pop();
+                                    },
+                                  ),
+                                ],
+                              );
+                            },
+                          );
                         },
                       ),
                     ),
