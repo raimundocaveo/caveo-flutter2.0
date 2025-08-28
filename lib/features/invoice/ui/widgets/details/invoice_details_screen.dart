@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../../design-system/tokens.dart';
@@ -99,9 +100,132 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<InvoiceDetailViewModel>();
     return Scaffold(
-      backgroundColor: Tokens.colors.neutralLight.s50,
-      extendBody: true,
-      extendBodyBehindAppBar: true,
+      backgroundColor: Tokens.colors.lightBackground.s50,
+      body: RefreshIndicator(
+        backgroundColor: Tokens.colors.lightBackground.s50,
+        onRefresh: () async {
+          runGetDetails(invoiceId);
+        },
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).padding.bottom + Tokens.spacing.s80,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AppBar(
+                foregroundColor: Colors.white,
+                backgroundColor: Tokens.colors.darkBackground.s500,
+                title: Text(
+                  'Detalhes da nota',
+                  style: Tokens.typography.heading02Medium
+                      .copyWith(color: Colors.white),
+                ),
+              ),
+              AnimatedBuilder(
+                animation: viewModel.getInvoiceCommand,
+                builder: (context, snapshot) {
+                  return Skeletonizer(
+                    enabled: viewModel.getInvoiceCommand.isRunning,
+                    child: HeaderBackgroundWidget(
+                      alignment: Alignment.topCenter,
+                      children: [
+                        SizedBox(
+                          height: Tokens.spacing.s20,
+                        ),
+                        const _Icon(),
+                        SizedBox(
+                          height: Tokens.spacing.s16,
+                        ),
+                        const InvoiceStatusLabelWidget(),
+                        SizedBox(
+                          height: Tokens.spacing.s16,
+                        ),
+                        Text(
+                          viewModel.invoice?.amount.toMoney() ?? '-',
+                          style: Tokens.typography.display01SemiBold.copyWith(
+                            color: Tokens.colors.lightBackground.s50,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(
+                          height: Tokens.spacing.s8,
+                        ),
+                        const InvoiceDetailWidget()
+                      ],
+                    ),
+                  );
+                },
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: Tokens.colors.neutralLight.s50,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Tokens.spacing.s20,
+                    vertical: Tokens.spacing.s20,
+                  ),
+                  child: AnimatedBuilder(
+                    animation: viewModel.getInvoiceCommand,
+                    builder: (context, snapshot) {
+                      return Skeletonizer(
+                        enabled: viewModel.getInvoiceCommand.isRunning,
+                        child: Column(
+                          children: [
+                            const AboutInvoiceWidget(),
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            Divider(
+                              color: Tokens.colors.darkBackground.s50,
+                            ),
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            const AboutPayerService(),
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            Divider(
+                              color: Tokens.colors.darkBackground.s50,
+                            ),
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            const AboutUserServiceWidget(),
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            Divider(
+                              color: Tokens.colors.darkBackground.s50,
+                            ),
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            const AboutServiceLocation(),
+                            SizedBox(
+                              height: Tokens.spacing.s20,
+                            ),
+                            Visibility(
+                              visible: viewModel.canDownloadFile(),
+                              child: const InvoiceDownloadSectionWidget(),
+                            ),
+                            SizedBox(
+                              height: Tokens.spacing.s80,
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Tokens.colors.neutralLight.s50,
@@ -263,143 +387,13 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
           },
         ),
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          color: Tokens.colors.darkBackground.s500,
-        ),
-        child: RefreshIndicator(
-          onRefresh: () async {
-            runGetDetails(invoiceId);
-          },
-          child: SingleChildScrollView(
-            padding: EdgeInsets.only(
-              bottom:
-                  MediaQuery.of(context).padding.bottom + Tokens.spacing.s80,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                AppBar(
-                  foregroundColor: Colors.white,
-                  backgroundColor: Tokens.colors.darkBackground.s500,
-                  title: Text(
-                    'Detalhes da nota',
-                    style: Tokens.typography.heading02Medium
-                        .copyWith(color: Colors.white),
-                  ),
-                ),
-                AnimatedBuilder(
-                    animation: viewModel.getInvoiceCommand,
-                    builder: (context, snapshot) {
-                      return Skeletonizer(
-                        enabled: viewModel.getInvoiceCommand.isRunning,
-                        child: HeaderBackgroundWidget(
-                          alignment: Alignment.topCenter,
-                          children: [
-                            SizedBox(
-                              height: Tokens.spacing.s20,
-                            ),
-                            const _Icon(),
-                            SizedBox(
-                              height: Tokens.spacing.s16,
-                            ),
-                            const InvoiceStatusLabelWidget(),
-                            SizedBox(
-                              height: Tokens.spacing.s16,
-                            ),
-                            Text(
-                              viewModel.invoice?.amount.toMoney() ?? '-',
-                              style:
-                                  Tokens.typography.display01SemiBold.copyWith(
-                                color: Tokens.colors.lightBackground.s50,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            SizedBox(
-                              height: Tokens.spacing.s8,
-                            ),
-                            const InvoiceDetailWidget()
-                          ],
-                        ),
-                      );
-                    }),
-                Container(
-                  decoration: BoxDecoration(
-                    color: Tokens.colors.neutralLight.s50,
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: Tokens.spacing.s20,
-                      vertical: Tokens.spacing.s20,
-                    ),
-                    child: AnimatedBuilder(
-                      animation: viewModel.getInvoiceCommand,
-                      builder: (context, snapshot) {
-                        return Skeletonizer(
-                          enabled: viewModel.getInvoiceCommand.isRunning,
-                          child: Column(
-                            children: [
-                              const AboutInvoiceWidget(),
-                              SizedBox(
-                                height: Tokens.spacing.s20,
-                              ),
-                              Divider(
-                                color: Tokens.colors.darkBackground.s50,
-                              ),
-                              SizedBox(
-                                height: Tokens.spacing.s20,
-                              ),
-                              const AboutPayerService(),
-                              SizedBox(
-                                height: Tokens.spacing.s20,
-                              ),
-                              Divider(
-                                color: Tokens.colors.darkBackground.s50,
-                              ),
-                              SizedBox(
-                                height: Tokens.spacing.s20,
-                              ),
-                              const AboutUserServiceWidget(),
-                              SizedBox(
-                                height: Tokens.spacing.s20,
-                              ),
-                              Divider(
-                                color: Tokens.colors.darkBackground.s50,
-                              ),
-                              SizedBox(
-                                height: Tokens.spacing.s20,
-                              ),
-                              const AboutServiceLocation(),
-                              SizedBox(
-                                height: Tokens.spacing.s20,
-                              ),
-                              Visibility(
-                                visible: viewModel.canDownloadFile(),
-                                child: const InvoiceDownloadSectionWidget(),
-                              ),
-                              SizedBox(
-                                height: Tokens.spacing.s80,
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
 
-class _TextOverflow extends StatelessWidget {
+class TextOverflowWidget extends StatelessWidget {
   final String text;
-  const _TextOverflow({
+  const TextOverflowWidget({
     super.key,
     required this.text,
   });
@@ -418,9 +412,7 @@ class _TextOverflow extends StatelessWidget {
 }
 
 class _Icon extends StatelessWidget {
-  const _Icon({
-    super.key,
-  });
+  const _Icon();
 
   @override
   Widget build(BuildContext context) {

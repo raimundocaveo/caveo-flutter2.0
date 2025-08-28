@@ -47,10 +47,6 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       return false;
     }
 
-    if (invoice?.pdfFileUrl == null || invoice?.xmlFileUrl == null) {
-      return false;
-    }
-
     return true;
   }
 

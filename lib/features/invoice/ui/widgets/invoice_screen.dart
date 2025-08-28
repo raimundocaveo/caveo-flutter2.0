@@ -234,7 +234,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                     animateTransitions: true,
                     transitionDuration: const Duration(milliseconds: 600),
                     itemBuilder: (_, invoice, __) => InvoiceContainerWidget(
-                        amount: invoice.total.toMoney(),
+                        amount: invoice.total?.toMoney() ?? 'N/A',
                         expectedDate: viewModel.handleExpectedDate(invoice),
                         enterpriseName: invoice.businessPayer.name,
                         status: invoice.status,

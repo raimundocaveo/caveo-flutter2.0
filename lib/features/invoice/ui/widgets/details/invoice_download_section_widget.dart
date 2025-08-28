@@ -34,6 +34,15 @@ class _InvoiceDownloadSectionWidgetState
                   null,
           child: _XMLSection(),
         ),
+        SizedBox(
+          height: Tokens.spacing.s8,
+        ),
+        Visibility(
+          visible:
+              context.watch<InvoiceDetailViewModel>().invoice?.ranfsFileUrl !=
+                  null,
+          child: _RanfsSection(),
+        ),
       ],
     );
   }
@@ -51,6 +60,32 @@ class _PDFSection extends StatelessWidget {
           onTap: () {
             viewModel.downloadFileCommand
                 .execute(viewModel.invoice?.pdfFileUrl);
+          },
+        ),
+        SizedBox(
+          height: Tokens.spacing.s8,
+        ),
+        Divider(
+          height: 1,
+          color: Tokens.colors.neutralDark.s50,
+        ),
+      ],
+    );
+  }
+}
+
+class _RanfsSection extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<InvoiceDetailViewModel>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        InvoiceDownloadItemWidget(
+          label: 'Baixar RANFS',
+          onTap: () {
+            viewModel.downloadFileCommand
+                .execute(viewModel.invoice?.ranfsFileUrl);
           },
         ),
         SizedBox(
