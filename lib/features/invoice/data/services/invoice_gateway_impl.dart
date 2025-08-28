@@ -27,7 +27,7 @@ class InvoiceGatewayImpl implements InvoiceGateway {
       final response = await _httpClient.get(
         '/invoice/most-recent',
         queryParameters: {
-          'documentNumber': input.documentNumber,
+          'enterprise.documentNumber': input.documentNumber,
           'relations': ['enterprise', 'payer'],
           'status': 'emitted'
         },

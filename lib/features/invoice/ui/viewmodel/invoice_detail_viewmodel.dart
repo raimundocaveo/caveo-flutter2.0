@@ -198,8 +198,7 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       description: InvoiceDescriptionValueObject.empty()
         ..description = invoice.description,
       expectedDate: InvoiceExpectedDateValueObject.empty()
-        ..value =
-            DateTime.tryParse(invoice.formatedExpectedDate()) ?? DateTime.now(),
+        ..value = invoice.expectedDate ?? DateTime.now(),
     );
   }
 }
