@@ -1,9 +1,9 @@
-import '../../../core/domain/value_object/enterprise_document_number.dart';
+import '../../invoice/ui/model/service_recipient.dart';
 
 class BusinessPayerEntity {
   final String id;
   final String name;
-  final EnterpriseDocumentNumberValueObject documentNumber;
+  final ServiceRecipientDocumentNumber documentNumber;
   final String email;
 
   BusinessPayerEntity._({
@@ -22,8 +22,7 @@ class BusinessPayerEntity {
     if (id.isEmpty || name.isEmpty || documentNumber.isEmpty) {
       throw ArgumentError('All fields must be provided');
     }
-    final docNumber =
-        EnterpriseDocumentNumberValueObject.create(documentNumber);
+    final docNumber = ServiceRecipientDocumentNumber.create(documentNumber);
 
     return BusinessPayerEntity._(
       id: id,
@@ -37,7 +36,7 @@ class BusinessPayerEntity {
     return BusinessPayerEntity._(
       id: '',
       name: '',
-      documentNumber: EnterpriseDocumentNumberValueObject.empty(),
+      documentNumber: ServiceRecipientDocumentNumber.empty(),
       email: '',
     );
   }

@@ -12,6 +12,10 @@ class ServiceRecipientDocumentNumber {
 
   String get cleaned => document.replaceAll(RegExp(r'\D'), '');
 
+  factory ServiceRecipientDocumentNumber.empty() {
+    return ServiceRecipientDocumentNumber._(document: '');
+  }
+
   factory ServiceRecipientDocumentNumber.create(String document) {
     final cleanedDocument = document.replaceAll(RegExp(r'\D'), '');
 

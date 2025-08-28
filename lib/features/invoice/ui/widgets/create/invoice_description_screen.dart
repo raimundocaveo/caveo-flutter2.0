@@ -41,6 +41,10 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
     });
   }
 
+  late final emitSuccess = (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['message'] as bool? ??
+      false;
+
   @override
   void dispose() {
     _valueController.dispose();
@@ -55,7 +59,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
     return Form(
       key: _formKey,
       child: ScrollableScaffold(
-        iconGoBack: invoiceViewModel.formMode == FormMode.edit
+        iconGoBack: invoiceViewModel.formMode == FormMode.edit || emitSuccess
             ? Icons.close
             : Icons.arrow_back,
         title: 'Emitir nota fiscal',

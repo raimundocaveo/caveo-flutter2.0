@@ -29,7 +29,7 @@ class PayerEntity {
     required BusinessPayerEntity businessPayer,
   }) {
     return PayerEntity._(
-      documentNumber: businessPayer.documentNumber.value,
+      documentNumber: businessPayer.documentNumber.document,
       name: businessPayer.name,
       id: businessPayer.id,
       email: businessPayer.email,

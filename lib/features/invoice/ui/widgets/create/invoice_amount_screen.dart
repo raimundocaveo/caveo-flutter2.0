@@ -76,7 +76,6 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
     _valueController.dispose();
 
     super.dispose();
-    super.dispose();
   }
 
   @override

@@ -33,6 +33,10 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   late InvoiceDetailViewModel viewModel;
   late String? invoiceId;
 
+  late final isEmitSuccess = (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['emitSuccess'] as bool? ??
+      false;
+
   @override
   void initState() {
     super.initState();
@@ -120,6 +124,15 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               AppBar(
+                leading: IconButton(
+                  icon: Icon(
+                    isEmitSuccess ? Icons.close : Icons.arrow_back,
+                    color: Colors.white,
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
                 foregroundColor: Colors.white,
                 backgroundColor: Tokens.colors.darkBackground.s500,
                 title: Text(
