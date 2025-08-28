@@ -39,7 +39,7 @@ abstract class TextInputWidget extends StatefulWidget {
   @protected
   InputBorder getDefaultBorder();
 
-  TextInputWidget({
+  const TextInputWidget({
     Key? key,
     this.label,
     this.helperText,
@@ -113,7 +113,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
 
     if (icon == null) return null;
 
-    Widget inner = widget.onTapIcon != null
+    final inner = widget.onTapIcon != null
         ? IconButton(
             visualDensity: VisualDensity.compact,
             iconSize: 24,
@@ -197,10 +197,16 @@ class _TextInputWidgetState extends State<TextInputWidget> {
             prefixIcon: _buildIcon(widget.leftIcon, true),
             suffixIcon: _buildIcon(widget.rightIcon, false),
             border: baseBorder,
+            focusColor: Tokens.colors.brand.s700,
             enabledBorder: enabledBorder,
             focusedBorder: focusedBorder,
             disabledBorder: enabledBorder,
             errorBorder: errorBorder,
+            labelStyle: Tokens.typography.paragraph02Regular.copyWith(
+              color: widget.disabled
+                  ? Tokens.colors.neutral.s500
+                  : Tokens.colors.neutralDark.s500,
+            ),
             focusedErrorBorder: focusedErrorBorder,
           ),
         ),

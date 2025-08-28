@@ -83,10 +83,10 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
               variant: ButtonVariant.secondary,
               onPressed: () {
                 Navigator.of(context).pop();
-                Navigator.of(context).pop();
+
                 _viewModel.canCreatePayerCommand.reset();
               },
-              text: 'Usar outro CNPJ',
+              text: 'Fechar',
             ),
           ]);
         },
@@ -166,7 +166,9 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
                     cnpj.replaceAll(RegExp(r'\D'), ''),
                   );
                 },
-                icon: const Icon(Icons.arrow_forward_ios_outlined),
+                icon: const Icon(
+                  Icons.arrow_forward_outlined,
+                ),
               );
             }),
       ),

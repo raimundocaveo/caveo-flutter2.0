@@ -93,9 +93,8 @@ class _NaturalPersonPayerDataScreenState
               variant: ButtonVariant.secondary,
               onPressed: () {
                 Navigator.of(context).pop();
-                Navigator.of(context).pop();
               },
-              text: 'Usar outro CPF',
+              text: 'Fechar',
             )
           ]);
         },

@@ -228,11 +228,10 @@ class _NaturalPersonPayerAddressScreenState
                       hintText: 'CEP',
                     );
                   }),
-              const SizedBox(height: 16),
+              SizedBox(height: Tokens.spacing.s16),
               Row(
                 children: [
                   Expanded(
-                    flex: 2,
                     child: OutlineTextInput(
                       controller: _streetController,
                       keyboardType: TextInputType.streetAddress,
@@ -244,8 +243,13 @@ class _NaturalPersonPayerAddressScreenState
                       hintText: 'Endereço',
                     ),
                   ),
-                  const SizedBox(width: 16),
+                ],
+              ),
+              SizedBox(height: Tokens.spacing.s16),
+              Row(
+                children: [
                   Expanded(
+                    flex: 2,
                     child: OutlineTextInput(
                       keyboardType: TextInputType.number,
                       controller: _numberController,
@@ -256,15 +260,17 @@ class _NaturalPersonPayerAddressScreenState
                       hintText: 'Número',
                     ),
                   ),
+                  SizedBox(width: Tokens.spacing.s16),
+                  Expanded(
+                    flex: 3,
+                    child: OutlineTextInput(
+                      controller: _complementController,
+                      hintText: 'Complemento (opcional)',
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 16),
-              OutlineTextInput(
-                controller: _complementController,
-                hintText: 'Complemento (opcional)',
-                helperText: 'Como bloco, casa, etc',
-              ),
-              const SizedBox(height: 16),
+              SizedBox(height: Tokens.spacing.s16),
               OutlineTextInput(
                 controller: _neighborhoodController,
                 validator: (value) => _validateUpdatedNeighborhood(
@@ -274,7 +280,7 @@ class _NaturalPersonPayerAddressScreenState
                 hintText: 'Bairro',
                 disabled: true,
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: Tokens.spacing.s16),
               Row(
                 children: [
                   Expanded(
@@ -289,7 +295,7 @@ class _NaturalPersonPayerAddressScreenState
                       hintText: 'Cidade',
                     ),
                   ),
-                  const SizedBox(width: 16),
+                  SizedBox(width: Tokens.spacing.s16),
                   Expanded(
                     child: OutlineTextInput(
                       controller: _stateController,
