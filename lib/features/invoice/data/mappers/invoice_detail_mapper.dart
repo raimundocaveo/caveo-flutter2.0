@@ -1,5 +1,4 @@
 import '../../../../core/domain/entities/user_profile.dart';
-import '../../../../core/domain/value_object/enterprise_document_number.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../../model/invoice_detail_api_model.dart';
 import '../../ui/model/invoice_city.dart';
@@ -23,8 +22,9 @@ extension InvoiceDetailApiModelMapper on InvoiceDetailApiModel {
       serviceRecipient: ServiceRecipient(
         id: payer.id.toString(),
         name: payer.name,
-        documentNumber:
-            EnterpriseDocumentNumberValueObject.create(payer.documentNumber),
+        documentNumber: ServiceRecipientDocumentNumber.safeCreate(
+          payer.documentNumber,
+        ),
         email: payer.email,
       ),
       cityDetail: InvoiceServiceLocation(

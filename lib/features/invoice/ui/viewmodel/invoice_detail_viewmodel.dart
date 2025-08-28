@@ -150,7 +150,7 @@ class InvoiceDetailViewModel extends ChangeNotifier {
         businessPayer: BusinessPayerEntity.create(
           id: invoice.serviceRecipient.id,
           name: invoice.serviceRecipient.name,
-          documentNumber: invoice.serviceRecipient.documentNumber.value,
+          documentNumber: invoice.serviceRecipient.documentNumber.document,
           email: invoice.serviceRecipient.email,
         ),
       ),
@@ -186,7 +186,7 @@ class InvoiceDetailViewModel extends ChangeNotifier {
         businessPayer: BusinessPayerEntity.create(
           id: invoice.serviceRecipient.id,
           name: invoice.serviceRecipient.name,
-          documentNumber: invoice.serviceRecipient.documentNumber.value,
+          documentNumber: invoice.serviceRecipient.documentNumber.document,
           email: invoice.serviceRecipient.email,
         ),
       ),

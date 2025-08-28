@@ -21,6 +21,12 @@ class _ErrorScreenState extends State<ErrorScreen> {
           as Map<String, dynamic>?)?['message'] ??
       'Verifique sua conexão com a internet e tente novamente!';
 
+  late final VoidCallback onError = (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['onError'] ??
+      () {
+        Navigator.pop(context);
+      };
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,10 +34,8 @@ class _ErrorScreenState extends State<ErrorScreen> {
         backgroundColor: Tokens.colors.darkBackground.s500,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.pop(
-            context,
-          ),
+          icon: const Icon(Icons.close, color: Colors.white),
+          onPressed: onError,
         ),
       ),
       extendBody: true,
@@ -97,9 +101,9 @@ class _ErrorScreenState extends State<ErrorScreen> {
                     minimum: EdgeInsets.only(bottom: Tokens.spacing.s16),
                     child: ButtonWidget(
                       variant: ButtonVariant.secondary,
-                      text: 'Recarregar',
+                      text: 'Fechar',
                       onPressed: () {
-                        Navigator.pop(context);
+                        onError();
                       },
                     ),
                   ),

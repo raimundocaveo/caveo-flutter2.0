@@ -62,6 +62,11 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
       arguments: {
         'title': 'Erro ao buscar nota fiscal',
         'message': 'Não foi possível carregar os detalhes da nota fiscal.',
+        'onError': () {
+          Navigator.of(context).popUntil(
+            ModalRoute.withName(AppRoutes.invoice),
+          );
+        }
       },
     );
   }

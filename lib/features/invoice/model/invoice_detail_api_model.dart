@@ -81,13 +81,22 @@ class Payer {
     required this.documentNumber,
   });
 
+  static String _firstNonEmpty(Map<String, dynamic> json, List<String> keys) {
+    for (final key in keys) {
+      final value = json[key];
+      if (value != null && value.toString().trim().isNotEmpty) {
+        return value.toString();
+      }
+    }
+    return '';
+  }
+
   factory Payer.fromJson(Map<String, dynamic> json) {
     return Payer(
       id: json['id'],
       email: json['email'],
       name: json['name'],
-      documentNumber:
-          json['documentNumber'] ?? json['cnpj'] ?? json['cpf'] ?? '',
+      documentNumber: _firstNonEmpty(json, ['documentNumber', 'cnpj', 'cpf']),
     );
   }
 }

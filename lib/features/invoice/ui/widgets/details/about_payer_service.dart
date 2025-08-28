@@ -31,11 +31,13 @@ class _AboutPayerServiceState extends State<AboutPayerService> {
           height: Tokens.spacing.s20,
         ),
         InvoiceDescriptionItemContainerWidget(
-          subtitle: 'CNPJ',
+          subtitle: viewModel
+                  .invoice?.serviceRecipient.documentNumber.labelDocument ??
+              '-',
           child: AboutInvoiceTextWidget(
-            text: viewModel
-                    .invoice?.serviceRecipient.documentNumber.formattedValue ??
-                'N/A',
+            text:
+                viewModel.invoice?.serviceRecipient.documentNumber.tryFormat ??
+                    'N/A',
           ),
         ),
         SizedBox(
