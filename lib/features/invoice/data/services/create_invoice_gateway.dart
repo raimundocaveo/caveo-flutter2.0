@@ -10,7 +10,7 @@ class Payer {
 
   Map<String, dynamic> toJson() {
     return {
-      'documentNumber': documentNumber,
+      'documentNumber': documentNumber.replaceAll(RegExp(r'\D'), ''),
     };
   }
 }
@@ -22,7 +22,7 @@ class ServiceTaker {
 
   Map<String, dynamic> toJson() {
     return {
-      'documentNumber': documentNumber,
+      'documentNumber': documentNumber.replaceAll(RegExp(r'\D'), ''),
     };
   }
 }

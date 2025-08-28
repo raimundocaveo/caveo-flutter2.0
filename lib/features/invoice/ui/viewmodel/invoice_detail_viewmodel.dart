@@ -10,6 +10,7 @@ import '../../data/repository/cancel_invoice_repository.dart';
 import '../../data/repository/get_invoice_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/payer.dart';
+import '../../domain/entities/service_city.dart';
 import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
@@ -156,6 +157,13 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       amount: InvoiceAmountValueObject.create(
         invoice.amount,
       ),
+      description: InvoiceDescriptionValueObject.create(
+        invoice.description,
+      ),
+      serviceCity: InvoiceServiceCityEntity(
+        uf: invoice.cityDetail.uf,
+        city: invoice.cityDetail.city,
+      ),
       expectedDate: InvoiceExpectedDateValueObject.create(
         DateTime.now(),
       ),
@@ -183,6 +191,10 @@ class InvoiceDetailViewModel extends ChangeNotifier {
         ),
       ),
       amount: InvoiceAmountValueObject.empty()..value = invoice.amount,
+      serviceCity: InvoiceServiceCityEntity(
+        uf: invoice.cityDetail.uf,
+        city: invoice.cityDetail.city,
+      ),
       description: InvoiceDescriptionValueObject.empty()
         ..description = invoice.description,
       expectedDate: InvoiceExpectedDateValueObject.empty()
