@@ -277,6 +277,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             Navigator.pushNamed(
                               context,
                               AppRoutes.invoiceDuplicateReview,
+                              arguments: {'invoice': vm.invoice},
                             );
                           } on ArgumentError {
                             navigateToErrorScreen();

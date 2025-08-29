@@ -3,11 +3,13 @@ import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
+import '../../../domain/entities/invoice.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';
@@ -26,6 +28,10 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
   @override
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
+
+    late final InvoiceEntity originalInvoice = (ModalRoute.of(context)
+        ?.settings
+        .arguments as Map<String, dynamic>?)?['invoice'];
 
     void handleEmissionSuccess(BuildContext context) {
       final output = invoiceViewModel.createInvoiceCommand.value
@@ -71,6 +77,52 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
                     isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
                     isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
                     onPressed: () {
+                      if (invoiceViewModel.isTheSameInvoice(originalInvoice)) {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          elevation: 0,
+                          builder: (_) {
+                            return TrayWidget(
+                              children: [
+                                Text(
+                                  'Você não pode duplicar essa nota',
+                                  style:
+                                      Tokens.typography.heading01Bold.copyWith(
+                                    color: Tokens.colors.neutralDark.s600,
+                                  ),
+                                ),
+                                SizedBox(height: Tokens.spacing.s8),
+                                Text(
+                                  'Para emitir esta nota fiscal, é necessário alterar a data, o cliente, a descrição ou o valor, pois os dados estão iguais a uma nota já existente.',
+                                  style: Tokens.typography.paragraph01Regular
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
+                                  ),
+                                ),
+                                SizedBox(height: Tokens.spacing.s24),
+                                ButtonWidget(
+                                  text: 'Desejo alterar',
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                ),
+                                SizedBox(height: Tokens.spacing.s12),
+                                ButtonWidget(
+                                  variant: ButtonVariant.secondary,
+                                  text: 'Cancelar',
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                ),
+                              ],
+                            );
+                          },
+                        );
+
+                        return;
+                      }
+
                       invoiceViewModel.createInvoiceCommand.execute(
                         timeout: const Duration(seconds: 10),
                       );
@@ -78,24 +130,24 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
                       Navigator.of(context).push(
                         context.createPageUpTransition(
                           AnimatedBuilder(
-                              animation: invoiceViewModel.createInvoiceCommand,
-                              builder: (context, snapshot) {
-                                return LoadingScreen(
-                                  listenable:
-                                      invoiceViewModel.createInvoiceCommand,
-                                  command:
-                                      invoiceViewModel.createInvoiceCommand,
-                                  onCallback: () =>
-                                      handleEmissionSuccess(context),
-                                  onErrorTitle: 'Erro na duplicação',
-                                  onErrorDescription: _getErrorMessage(
-                                    invoiceViewModel.createInvoiceCommand.value,
-                                  ),
-                                  onSuccessTitle: 'Nota emitida com sucesso!',
-                                  onSuccessDescription:
-                                      'Sua nota fiscal foi emitida com sucesso',
-                                );
-                              }),
+                            animation: invoiceViewModel.createInvoiceCommand,
+                            builder: (context, snapshot) {
+                              return LoadingScreen(
+                                listenable:
+                                    invoiceViewModel.createInvoiceCommand,
+                                command: invoiceViewModel.createInvoiceCommand,
+                                onCallback: () =>
+                                    handleEmissionSuccess(context),
+                                onErrorTitle: 'Erro na duplicação',
+                                onErrorDescription: _getErrorMessage(
+                                  invoiceViewModel.createInvoiceCommand.value,
+                                ),
+                                onSuccessTitle: 'Nota emitida com sucesso!',
+                                onSuccessDescription:
+                                    'Sua nota fiscal foi emitida com sucesso',
+                              );
+                            },
+                          ),
                         ),
                       );
                     },

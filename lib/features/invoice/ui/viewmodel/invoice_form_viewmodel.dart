@@ -97,6 +97,13 @@ class InvoiceFormViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool isTheSameInvoice(InvoiceEntity originalInvoice) {
+    return _invoice.amount == originalInvoice.amount &&
+        _invoice.description == originalInvoice.description &&
+        _invoice.payer == originalInvoice.payer &&
+        _invoice.expectedDate == originalInvoice.expectedDate;
+  }
+
   AsyncResult<CreateInvoiceRepositoryOutput> _createInvoice() async {
     try {
       final documentNumber = _userProfile.enterprises.first.documentNumber;
