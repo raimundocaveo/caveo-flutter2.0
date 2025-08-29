@@ -109,17 +109,8 @@ class InvoiceFormViewModel extends ChangeNotifier {
         _userProfile,
         _invoice,
       );
-
-      return response.fold(
-        (success) {
-          notifyListeners();
-          return Success(success);
-        },
-        (error) {
-          notifyListeners();
-          return Failure(error);
-        },
-      );
+      notifyListeners();
+      return response;
     } on Object {
       return Failure(Exception('Erro ao criar a nota fiscal'));
     }

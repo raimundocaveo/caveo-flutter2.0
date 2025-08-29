@@ -7,6 +7,7 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
+import '../../../data/services/create_invoice_gateway_impl.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';
@@ -69,25 +70,34 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
                     text: 'Emitir nota fiscal',
                     isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
                     isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
-                    onPressed: () => {
+                    onPressed: () {
                       invoiceViewModel.createInvoiceCommand.execute(
                         timeout: const Duration(seconds: 10),
-                      ),
+                      );
+
                       Navigator.of(context).push(
                         context.createPageUpTransition(
-                          LoadingScreen(
-                            listenable: invoiceViewModel.createInvoiceCommand,
-                            command: invoiceViewModel.createInvoiceCommand,
-                            onCallback: () => handleEmissionSuccess(context),
-                            onErrorTitle: 'Erro na duplicação',
-                            onErrorDescription:
-                                'Não conseguimos fazer a duplicação da nota fiscal, entre em contato com nosso atendimento para resolvermos esse problema.',
-                            onSuccessTitle: 'Nota emitida com sucesso!',
-                            onSuccessDescription:
-                                'Sua nota fiscal foi emitida com sucesso',
-                          ),
+                          AnimatedBuilder(
+                              animation: invoiceViewModel.createInvoiceCommand,
+                              builder: (context, snapshot) {
+                                return LoadingScreen(
+                                  listenable:
+                                      invoiceViewModel.createInvoiceCommand,
+                                  command:
+                                      invoiceViewModel.createInvoiceCommand,
+                                  onCallback: () =>
+                                      handleEmissionSuccess(context),
+                                  onErrorTitle: 'Erro na duplicação',
+                                  onErrorDescription: _getErrorMessage(
+                                    invoiceViewModel.createInvoiceCommand.value,
+                                  ),
+                                  onSuccessTitle: 'Nota emitida com sucesso!',
+                                  onSuccessDescription:
+                                      'Sua nota fiscal foi emitida com sucesso',
+                                );
+                              }),
                         ),
-                      )
+                      );
                     },
                   ),
                   SizedBox(height: Tokens.spacing.s12),
@@ -107,6 +117,19 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
         ),
       ),
     );
+  }
+
+  String _getErrorMessage(
+      CommandState<CreateInvoiceRepositoryOutput> createInvoiceResult) {
+    if (createInvoiceResult is! FailureCommand) {
+      return '';
+    }
+
+    final result = (createInvoiceResult as FailureCommand?)?.error;
+    if (result is InvoiceAlreadyExistsError) {
+      return result.message;
+    }
+    return 'Não conseguimos fazer a duplicação da nota fiscal, entre em contato com nosso atendimento para resolvermos esse problema.';
   }
 }
 

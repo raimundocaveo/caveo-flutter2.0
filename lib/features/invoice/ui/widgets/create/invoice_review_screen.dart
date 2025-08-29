@@ -7,6 +7,7 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
+import '../../../data/services/create_invoice_gateway_impl.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';
@@ -98,17 +99,25 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                       );
                       Navigator.of(context).push(
                         context.createPageUpTransition(
-                          LoadingScreen(
-                            listenable: invoiceViewModel.createInvoiceCommand,
-                            command: invoiceViewModel.createInvoiceCommand,
-                            onCallback: () => handleEmissionSuccess(context),
-                            onErrorTitle: 'Erro na emissão',
-                            onErrorDescription:
-                                'Não conseguimos fazer a emissão da nota fiscal, entre em contato com atendimento para resolvermos.',
-                            onSuccessTitle:
-                                'Nota fiscal solicitada com sucesso!',
-                            onSuccessDescription:
-                                'Sua solicitação de emissão de nota fiscal foi feita com sucesso.',
+                          AnimatedBuilder(
+                            animation: invoiceViewModel.createInvoiceCommand,
+                            builder: (context, snapshot) {
+                              return LoadingScreen(
+                                listenable:
+                                    invoiceViewModel.createInvoiceCommand,
+                                command: invoiceViewModel.createInvoiceCommand,
+                                onCallback: () =>
+                                    handleEmissionSuccess(context),
+                                onErrorTitle: 'Erro na emissão',
+                                onErrorDescription: _getErrorMessage(
+                                  invoiceViewModel.createInvoiceCommand.value,
+                                ),
+                                onSuccessTitle:
+                                    'Nota fiscal solicitada com sucesso!',
+                                onSuccessDescription:
+                                    'Sua solicitação de emissão de nota fiscal foi feita com sucesso.',
+                              );
+                            },
                           ),
                         ),
                       );
@@ -130,6 +139,20 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
         ),
       ),
     );
+  }
+
+  String _getErrorMessage(
+    CommandState<CreateInvoiceRepositoryOutput> createInvoiceResult,
+  ) {
+    if (createInvoiceResult is! FailureCommand) {
+      return '';
+    }
+
+    final result = (createInvoiceResult as FailureCommand?)?.error;
+    if (result is InvoiceAlreadyExistsError) {
+      return result.message;
+    }
+    return 'Não conseguimos fazer a emissão da nota fiscal, entre em contato com atendimento para resolvermos.';
   }
 }
 

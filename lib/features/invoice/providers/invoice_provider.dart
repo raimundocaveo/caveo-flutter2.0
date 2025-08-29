@@ -62,7 +62,7 @@ class InvoiceProviders {
       ),
       Provider<CreateInvoiceGateway>(
         create: (context) => CreateInvoiceGatewayImpl(
-          httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+          httpClient: AsyncHttpClientAccountingService(),
         ),
       ),
       Provider<CreateInvoiceRepository>(

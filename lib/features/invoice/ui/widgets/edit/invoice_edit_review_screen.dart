@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
@@ -8,6 +9,8 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
+import '../../../data/repository/create_invoice_repository.dart';
+import '../../../data/services/create_invoice_gateway_impl.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';
@@ -91,8 +94,9 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
                               command: invoiceViewModel.updateInvoiceCommand,
                               onCallback: () => handleEmissionSuccess(context),
                               onErrorTitle: 'Erro na edição',
-                              onErrorDescription:
-                                  'Não conseguimos fazer a duplicação da nota fiscal, entre em contato com nosso atendimento para resolvermos esse problema.',
+                              onErrorDescription: _getErrorMessage(
+                                invoiceViewModel.updateInvoiceCommand.value,
+                              ),
                               onSuccessTitle: 'Nota atualizada com sucesso!',
                               onSuccessDescription:
                                   'Sua nota fiscal foi atualizada com sucesso',
@@ -117,6 +121,20 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
         ),
       ),
     );
+  }
+
+  String _getErrorMessage(
+    CommandState<Unit> createInvoiceResult,
+  ) {
+    if (createInvoiceResult is! FailureCommand) {
+      return '';
+    }
+
+    final result = (createInvoiceResult as FailureCommand?)?.error;
+    if (result is InvoiceAlreadyExistsError) {
+      return result.message;
+    }
+    return 'Não conseguimos fazer a atualização da nota fiscal, entre em contato com nosso atendimento para resolvermos esse problema.';
   }
 }
 
