@@ -87,6 +87,21 @@ class _LoadingScreenState extends State<LoadingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: AnimatedBuilder(
+          animation: widget.listenable,
+          builder: (context, snapshot) {
+            return IconButton(
+              icon: Icon(
+                loadingState == LoadingState.error ? Icons.close : null,
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            );
+          },
+        ),
+      ),
       body: Center(
         child: AnimatedBuilder(
           animation: widget.listenable,
@@ -96,24 +111,6 @@ class _LoadingScreenState extends State<LoadingScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  AnimatedBuilder(
-                    animation: widget.listenable,
-                    builder: (context, snapshot) {
-                      return AppBar(
-                        leading: IconButton(
-                          icon: Icon(
-                            loadingState == LoadingState.error
-                                ? Icons.close
-                                : null,
-                            color: Colors.white,
-                          ),
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                      );
-                    },
-                  ),
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     child: Lottie.asset(

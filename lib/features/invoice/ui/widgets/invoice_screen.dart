@@ -123,6 +123,13 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                 padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
+                    Text(
+                      'Última nota fiscal emitida',
+                      style: Tokens.typography.heading02Medium.copyWith(
+                        color: Tokens.colors.neutralDark.s600,
+                      ),
+                    ),
+                    SizedBox(height: Tokens.spacing.s12),
                     AnimatedBuilder(
                       animation: viewModel.getMostRecentCommand,
                       builder: (_, __) {
@@ -140,13 +147,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'Última nota fiscal emitida',
-                              style: Tokens.typography.heading02Medium.copyWith(
-                                color: Tokens.colors.neutralDark.s600,
-                              ),
-                            ),
-                            SizedBox(height: Tokens.spacing.s12),
                             if (invoice != null)
                               InvoiceContainerWidget(
                                 expectedDate:
