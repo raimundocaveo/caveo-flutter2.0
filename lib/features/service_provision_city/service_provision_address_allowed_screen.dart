@@ -17,10 +17,19 @@ class ServiceProvisionAddressAllowedScreen extends StatefulWidget {
 
 class _ServiceProvisionAddressAllowedScreenState
     extends State<ServiceProvisionAddressAllowedScreen> {
+  String _query = '';
+
   @override
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceViewModel>();
     final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
+
+    final filteredCities = invoiceViewModel.allowedCities
+        .where((c) =>
+            c.displayName.toLowerCase().contains(_query.toLowerCase()) ||
+            c.name.toLowerCase().contains(_query.toLowerCase()))
+        .toList();
+
     return DefaultNewScaffold(
       title: '',
       body: Padding(
@@ -40,44 +49,42 @@ class _ServiceProvisionAddressAllowedScreenState
                 Icons.search_outlined,
                 color: Tokens.colors.neutralDark.s500,
               ),
+              onChanged: (value) => setState(() => _query = value),
             ),
             SizedBox(height: Tokens.spacing.s12),
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.zero,
-              itemBuilder: (context, index) {
-                final city = invoiceViewModel.allowedCities[index];
-                final selected =
-                    invoiceFormViewModel.invoice.serviceCity.city == city.name;
-                return ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  title: Text(
-                    city.displayName,
-                    style: Tokens.typography.paragraph01Medium.copyWith(
-                      color: selected
-                          ? Tokens.colors.brand.s700
-                          : Tokens.colors.neutralDark.s500,
+            Expanded(
+              child: ListView.separated(
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  final city = filteredCities[index];
+                  final selected =
+                      invoiceFormViewModel.invoice.serviceCity.city ==
+                          city.name;
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    title: Text(
+                      city.displayName,
+                      style: Tokens.typography.paragraph01Medium.copyWith(
+                        color: selected
+                            ? Tokens.colors.brand.s700
+                            : Tokens.colors.neutralDark.s500,
+                      ),
                     ),
-                  ),
-                  onTap: () {
-                    invoiceFormViewModel.updateServiceCity(city);
-                    Navigator.pop(context);
-                  },
-                  trailing: selected
-                      ? Icon(
-                          Icons.check,
-                          color: Tokens.colors.brand.s700,
-                        )
-                      : null,
-                );
-              },
-              separatorBuilder: (context, index) => SizedBox(
-                height: Tokens.spacing.s8,
+                    onTap: () {
+                      invoiceFormViewModel.updateServiceCity(city);
+                      Navigator.pop(context);
+                    },
+                    trailing: selected
+                        ? Icon(Icons.check, color: Tokens.colors.brand.s700)
+                        : null,
+                  );
+                },
+                separatorBuilder: (context, index) =>
+                    SizedBox(height: Tokens.spacing.s8),
+                itemCount: filteredCities.length,
               ),
-              itemCount: invoiceViewModel.allowedCities.length,
-            )
+            ),
           ],
         ),
       ),
