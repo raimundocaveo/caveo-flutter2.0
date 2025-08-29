@@ -26,8 +26,6 @@ class SplashViewModel extends SplashProtocol {
   void verifyIfHasSession(BuildContext context) {
     Timer(const Duration(milliseconds: 1500), () {
       sessionManager.verifySession().whenComplete(() async {
-        Navigator.pushNamed(context, '/home');
-        return;
         ForceUpdate.instance.verifyVersion(
           success: () async {
             await TrackingHandler.initTrackingRequest(context);

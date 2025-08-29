@@ -6,6 +6,7 @@ import '../../../../models/client.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/enums/nav_client_flow.dart';
+import '../../../../support/utils/app_routes.dart';
 import '../../../models/empresa_model.dart';
 import '../../../services/auth_service.dart';
 
@@ -40,8 +41,7 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
 
     if (!mounted) return;
 
-    await Navigator.pushNamed(context, 'InvoiceFactory.invoiceAddressRoute',
-        arguments: fatura);
+    await Navigator.pushNamed(context, AppRoutes.invoice, arguments: fatura);
   }
 
   Invoice _formatInvoice(Invoice fatura, Client client, Empresa? enterprise) {
