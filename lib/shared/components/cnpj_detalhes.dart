@@ -33,7 +33,11 @@ class CNPJDetalhes extends StatelessWidget {
     if (cnpjInfo.fantasia != null && cnpjInfo.fantasia!.isNotEmpty) {
       lines.addAll(
         [
-          Text(cnpjInfo.fantasia!, style: Theme.of(context).textTheme.bodyText1!.copyWith(fontWeight: FontWeight.bold)),
+          Text(cnpjInfo.fantasia!,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium!
+                  .copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(
             height: 4,
           ),
@@ -42,7 +46,10 @@ class CNPJDetalhes extends StatelessWidget {
     }
 
     lines.add(Text(cnpjInfo.nome ?? '',
-        style: Theme.of(context).textTheme.caption!.copyWith(fontWeight: FontWeight.bold, color: textColor)));
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall!
+            .copyWith(fontWeight: FontWeight.bold, color: textColor)));
 
     return _buildRow(
       context,
@@ -99,7 +106,8 @@ class CNPJDetalhes extends StatelessWidget {
     if (info == null) return Container();
 
     final situacaoTexto = info.isAtivo ? 'Ativo' : 'Inativo';
-    final situacaoCor = info.isAtivo ? const Color(0xFF12C869) : const Color(0xFFF24750);
+    final situacaoCor =
+        info.isAtivo ? const Color(0xFF12C869) : const Color(0xFFF24750);
 
     return _buildRow(context,
         icon: Icon(
@@ -133,7 +141,8 @@ class CNPJDetalhes extends StatelessWidget {
   Widget _buildAtividadePrincipal(BuildContext context) {
     final atividade = info.atividadePrincipal!;
 
-    final text = Text(atividade.text ?? '', style: Theme.of(context).textTheme.bodyText1);
+    final text = Text(atividade.text ?? '',
+        style: Theme.of(context).textTheme.bodyMedium);
 
     return _buildRow(
       context,
@@ -157,7 +166,8 @@ class CNPJDetalhes extends StatelessWidget {
     return Column(children: elements);
   }
 
-  Widget _buildAtividadeSecundariaRow(BuildContext context, Atividade atividade) {
+  Widget _buildAtividadeSecundariaRow(
+      BuildContext context, Atividade atividade) {
     return _buildRow(
       context,
       icon: Icon(
@@ -167,7 +177,8 @@ class CNPJDetalhes extends StatelessWidget {
       ),
       child: Text(
         atividade.text!,
-        style: Theme.of(context).textTheme.caption!.copyWith(color: textColor),
+        style:
+            Theme.of(context).textTheme.bodySmall!.copyWith(color: textColor),
       ),
     );
   }

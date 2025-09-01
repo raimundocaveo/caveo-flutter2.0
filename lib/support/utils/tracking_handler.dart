@@ -46,4 +46,9 @@ class TrackingHandler {
 
     return result ?? false;
   }
+
+  static Future<bool> isTrackingPermissionGranted() async {
+    final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+    return status == TrackingStatus.authorized;
+  }
 }

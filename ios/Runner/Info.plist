@@ -51,6 +51,7 @@
 		<array>
 			<string>fetch</string>
 			<string>remote-notification</string>
+			<string>location</string>
 		</array>
 		<key>UILaunchStoryboardName</key>
 		<string>LaunchScreen</string>
@@ -71,6 +72,13 @@
 		<false/>
 		<key>NSUserTrackingUsageDescription</key>
 		<string>Para melhorar sua experiência, precisamos da sua permissão para coletar dados de uso.</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Para melhorar sua experiência, precisamos da sua permissão para acessar sua localização.</string>
+		<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+		<dict>
+			<key>geolocator_apple</key>
+			<string>Para melhorar sua experiência, precisamos da sua permissão para acessar sua localização.</string>
+		</dict>
 		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>

@@ -53,6 +53,10 @@ class _SplashViewControllerState extends State<SplashViewController> {
     };
 
     widget.viewModel.onHasSession = () async {
+      await Navigator.pushReplacementNamed(context, '/permissions');
+
+      return;
+
       try {
         final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
 

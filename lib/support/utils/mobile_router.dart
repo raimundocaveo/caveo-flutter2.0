@@ -24,6 +24,7 @@ import '../../features/nps/nps_factory.dart';
 import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
+import '../../features/permissions/ui/permissions_screen.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
@@ -458,6 +459,7 @@ class MobileRouter {
     '/onboarding/legal_person/legal_resume/edit_enterprise_address/verification':
         (_) => const SelectPhysicalAddressScreenVerification(),
     '/terms': (_) => const TermsScreen(),
+    '/permissions': (_) => const PermissionsScreen(),
   };
 
   static void redirectToAuthentication() {

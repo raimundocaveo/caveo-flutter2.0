@@ -91,13 +91,17 @@ class GetBankAccountStatusUseCase extends GetBankAccountStatusUseCaseProtocol {
 
       return BankAccountStatus.fromMap(response).status;
     } on DioException catch (e) {
-      final responseMessage = e.response?.data?['message'];
-      
-      if (responseMessage == 'Account not found') {
-        return BankAccountStatusEnum.notFound;
-      }
+      try {
+        final responseMessage = e.response?.data?['message'];
 
-      return BankAccountStatusEnum.error;
+        if (responseMessage == 'Account not found') {
+          return BankAccountStatusEnum.notFound;
+        }
+
+        return BankAccountStatusEnum.error;
+      } on Object catch (_) {
+        return BankAccountStatusEnum.error;
+      }
     }
   }
 

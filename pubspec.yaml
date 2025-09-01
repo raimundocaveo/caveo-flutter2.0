@@ -12,7 +12,6 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # UI
-  fl_chart: ^0.61.0
   expandable: ^5.0.1
   flutter_svg: ^2.0.4
   flutter_svg_icons: any
@@ -87,10 +86,12 @@ dependencies:
   json_annotation: ^4.9.0
   timelines_plus: ^1.0.6
   flutter_native_splash: ^2.3.10
+  geolocator: ^11.1.0
 
 dependency_overrides:
   ffi: 2.0.1
   built_value: 8.6.3
+  intl: 0.19.0
 
 dev_dependencies:
   flutter_test:
