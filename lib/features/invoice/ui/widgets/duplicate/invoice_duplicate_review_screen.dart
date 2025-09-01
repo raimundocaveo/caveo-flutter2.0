@@ -10,6 +10,7 @@ import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
 import '../../../domain/entities/invoice.dart';
+import '../../model/invoice_detail.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
 import '../invoice_form_widget.dart';
@@ -29,7 +30,7 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
-    late final InvoiceEntity originalInvoice = (ModalRoute.of(context)
+    late final InvoiceDetail originalInvoice = (ModalRoute.of(context)
         ?.settings
         .arguments as Map<String, dynamic>?)?['invoice'];
 

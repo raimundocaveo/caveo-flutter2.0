@@ -12,6 +12,7 @@ import '../../domain/entities/service_city.dart';
 import '../../domain/value-object/invoice_amout.dart';
 import '../../domain/value-object/invoice_description.dart';
 import '../../domain/value-object/invoice_issue_date.dart';
+import '../model/invoice_detail.dart';
 
 enum FormMode { create, edit, review, duplicate }
 
@@ -97,11 +98,12 @@ class InvoiceFormViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool isTheSameInvoice(InvoiceEntity originalInvoice) {
-    return _invoice.amount == originalInvoice.amount &&
-        _invoice.description == originalInvoice.description &&
-        _invoice.payer == originalInvoice.payer &&
-        _invoice.expectedDate == originalInvoice.expectedDate;
+  bool isTheSameInvoice(InvoiceDetail originalInvoice) {
+    return _invoice.amount.value == originalInvoice.amount &&
+        _invoice.description.description == originalInvoice.description &&
+        _invoice.payer.documentNumber ==
+            originalInvoice.serviceRecipient.documentNumber.document &&
+        _invoice.expectedDate.value == originalInvoice.expectedDate;
   }
 
   AsyncResult<CreateInvoiceRepositoryOutput> _createInvoice() async {

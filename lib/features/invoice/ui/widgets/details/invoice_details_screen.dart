@@ -266,18 +266,20 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                       child: ButtonWidget(
                         text: 'Duplicar nota fiscal',
                         onPressed: () {
-                          final vm = Provider.of<InvoiceFormViewModel>(
+                          final formViewModel =
+                              Provider.of<InvoiceFormViewModel>(
                             context,
                             listen: false,
                           );
 
                           try {
-                            vm.update = viewModel.duplicateInvoiceEntity();
-                            vm.formMode = FormMode.duplicate;
+                            formViewModel.update =
+                                viewModel.duplicateInvoiceEntity();
+                            formViewModel.formMode = FormMode.duplicate;
                             Navigator.pushNamed(
                               context,
                               AppRoutes.invoiceDuplicateReview,
-                              arguments: {'invoice': vm.invoice},
+                              arguments: {'invoice': viewModel.invoice},
                             );
                           } on ArgumentError {
                             navigateToErrorScreen();
