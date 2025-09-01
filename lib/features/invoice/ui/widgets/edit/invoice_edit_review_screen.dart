@@ -89,17 +89,26 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
                         );
                         Navigator.of(context).push(
                           context.createPageUpTransition(
-                            LoadingScreen(
-                              listenable: invoiceViewModel.updateInvoiceCommand,
-                              command: invoiceViewModel.updateInvoiceCommand,
-                              onCallback: () => handleEmissionSuccess(context),
-                              onErrorTitle: 'Erro na edição',
-                              onErrorDescription: _getErrorMessage(
-                                invoiceViewModel.updateInvoiceCommand.value,
-                              ),
-                              onSuccessTitle: 'Nota atualizada com sucesso!',
-                              onSuccessDescription:
-                                  'Sua nota fiscal foi atualizada com sucesso',
+                            AnimatedBuilder(
+                              animation: invoiceViewModel.updateInvoiceCommand,
+                              builder: (context, snapshot) {
+                                return LoadingScreen(
+                                  listenable:
+                                      invoiceViewModel.updateInvoiceCommand,
+                                  command:
+                                      invoiceViewModel.updateInvoiceCommand,
+                                  onCallback: () =>
+                                      handleEmissionSuccess(context),
+                                  onErrorTitle: 'Erro na edição',
+                                  onErrorDescription: _getErrorMessage(
+                                    invoiceViewModel.updateInvoiceCommand.value,
+                                  ),
+                                  onSuccessTitle:
+                                      'Nota atualizada com sucesso!',
+                                  onSuccessDescription:
+                                      'Sua nota fiscal foi atualizada com sucesso',
+                                );
+                              },
                             ),
                           ),
                         );
