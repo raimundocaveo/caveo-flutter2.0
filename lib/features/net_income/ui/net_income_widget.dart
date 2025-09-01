@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
+import '../../../support/extensions/date_time_formatter.dart';
 import 'net_income_row_widget.dart';
 import 'net_income_viewmodel.dart';
 
@@ -18,6 +20,7 @@ class _NetIncomeWidgetState extends State<NetIncomeWidget> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<NetIncomeViewModel>();
+    final now = DateTime.now();
     return AnimatedBuilder(
         animation: vm.simulateCommand,
         builder: (context, snapshot) {
@@ -66,7 +69,7 @@ class _NetIncomeWidgetState extends State<NetIncomeWidget> {
                   SizedBox(height: Tokens.spacing.s8),
                   Center(
                     child: Text(
-                      'Seus tributos vencem em Agosto/2025',
+                      'Seus tributos vencem em ${DateFormat('MMMM/yyyy', Localizations.localeOf(context).languageCode).format(DateTime(now.year, now.month + 1, now.day))}',
                       textAlign: TextAlign.center,
                       style: Tokens.typography.paragraph01Regular.copyWith(
                         color: Tokens.colors.neutralDark.s500,

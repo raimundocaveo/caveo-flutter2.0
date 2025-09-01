@@ -325,7 +325,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                       child: ButtonWidget(
                         isLoading: viewModel.cancelInvoiceCommand.isRunning,
                         variant: ButtonVariant.secondary,
-                        text: 'Cancelar nota fiscal',
+                        text: viewModel.getCancelButtonLabel(),
                         onPressed: () {
                           final invoiceId = viewModel.invoice?.id;
                           if (invoiceId == null) {
@@ -367,7 +367,8 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                                           variant: ButtonVariant.error,
                                           isDisabled: viewModel
                                               .cancelInvoiceCommand.isRunning,
-                                          text: 'Cancelar nota fiscal',
+                                          text:
+                                              viewModel.getCancelButtonLabel(),
                                           isLoading: viewModel
                                               .cancelInvoiceCommand.isRunning,
                                           onPressed: () {

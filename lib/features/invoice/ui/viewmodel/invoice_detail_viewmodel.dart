@@ -76,6 +76,14 @@ class InvoiceDetailViewModel extends ChangeNotifier {
     return _statusBgColor()[status?.status] ?? Tokens.colors.brand.s700;
   }
 
+  String getCancelButtonLabel() {
+    if (InvoiceStatusValueObject.toEmit().status == invoice?.status.status) {
+      return 'Cancelar solicitação';
+    }
+
+    return 'Cancelar nota fiscal';
+  }
+
   InvoiceDetailViewModel({
     required GetInvoiceRepository getInvoiceRepository,
     required CancelInvoiceRepository cancelInvoiceRepository,

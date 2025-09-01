@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../tokens.dart';
 
 class TrayWidget extends StatelessWidget {
@@ -17,17 +16,16 @@ class TrayWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
-      minChildSize: minHeight,
-      maxChildSize: maxHeight,
+      minChildSize: 0.0,
       initialChildSize: minHeight,
+      maxChildSize: maxHeight,
       expand: false,
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
             color: Tokens.colors.neutralLight.s50,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(Tokens.spacing.s16),
-              topRight: Radius.circular(Tokens.spacing.s16),
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(Tokens.spacing.s16),
             ),
             boxShadow: [
               BoxShadow(
@@ -45,6 +43,7 @@ class TrayWidget extends StatelessWidget {
             ),
             child: CustomScrollView(
               controller: scrollController,
+              physics: const ClampingScrollPhysics(),
               slivers: [
                 SliverToBoxAdapter(
                   child: Center(

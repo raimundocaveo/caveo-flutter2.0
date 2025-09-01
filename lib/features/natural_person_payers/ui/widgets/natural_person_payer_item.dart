@@ -64,13 +64,13 @@ class InvoiceContainerContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            documentNumber,
+            enterpriseName,
             style: Tokens.typography.paragraph01Medium.copyWith(
               color: Tokens.colors.neutralDark.s800,
             ),
           ),
           Text(
-            enterpriseName,
+            documentNumber,
             style: Tokens.typography.paragraph02Medium.copyWith(
               color: Tokens.colors.neutralDark.s500,
             ),
