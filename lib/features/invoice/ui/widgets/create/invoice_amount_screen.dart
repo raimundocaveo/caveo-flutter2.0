@@ -41,7 +41,7 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
       listen: false,
     );
 
-    const debounceDuration = Duration(milliseconds: 300);
+    const debounceDuration = Duration(milliseconds: 350);
     Timer? debounceTimer;
 
     _valueController.addListener(() {
@@ -52,6 +52,19 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
 
         netIncomeViewModel.simulateCommand.execute(total);
       });
+    });
+
+    _focusNode.addListener(() {
+      if (!_focusNode.hasFocus) {
+        _valueController.value = TextEditingValue(
+          text: context
+              .read<InvoiceFormViewModel>()
+              .invoice
+              .amount
+              .value
+              .toMoney(),
+        );
+      }
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
