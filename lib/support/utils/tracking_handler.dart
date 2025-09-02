@@ -5,15 +5,20 @@ class TrackingHandler {
   TrackingHandler._();
 
   static Future<void> initTrackingRequest(BuildContext context) async {
-    final status = await AppTrackingTransparency.trackingAuthorizationStatus;
+    try {
+      final status = await AppTrackingTransparency.trackingAuthorizationStatus;
 
-    if (status != TrackingStatus.notDetermined || !context.mounted) return;
+      if (status != TrackingStatus.notDetermined || !context.mounted) return;
 
-    final shouldRequest = await _showCustomTrackingDialog(context);
+      final shouldRequest = await _showCustomTrackingDialog(context);
 
-    if (shouldRequest && context.mounted) {
-      await Future.delayed(const Duration(milliseconds: 200));
-      await AppTrackingTransparency.requestTrackingAuthorization();
+      if (shouldRequest && context.mounted) {
+        await Future.delayed(const Duration(milliseconds: 200));
+        await AppTrackingTransparency.requestTrackingAuthorization();
+      }
+    } on Exception catch (e, s) {
+      debugPrint('error: $e');
+      debugPrint('stack trace: $s');
     }
   }
 
