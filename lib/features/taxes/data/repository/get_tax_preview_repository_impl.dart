@@ -17,7 +17,7 @@ class GetTaxPreviewRepositoryImpl implements GetTaxPreviewRepository {
 
       debugPrint(response.getOrNull()?.data?.toString());
 
-      final data = response.getOrNull()?.data?['data'] as double?;
+      final data = response.getOrNull()?.data?['value'] as double?;
       if (data != null) {
         return Success(data);
       } else {

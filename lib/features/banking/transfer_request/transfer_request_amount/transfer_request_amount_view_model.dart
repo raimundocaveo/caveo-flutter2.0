@@ -298,8 +298,21 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
     try {
       final enterpriseDocumentNumber = await getEnterpriseDocumentNumber();
 
-      _taxSimulationResult = await taxSimulatorUseCase.execute(
-          value: 0, documentNumber: enterpriseDocumentNumber);
+      final result = await taxSimulatorWithoutBillingUseCase.execute(
+        value: 0,
+        documentNumber: enterpriseDocumentNumber,
+      );
+
+      _taxSimulationResult = TaxSimulateResponse(
+        value: result.value,
+        prolabore: result.prolabore,
+        das: result.das,
+        inss: result.inss,
+        irrf: result.irrf,
+        totalTaxes: result.totalTaxes,
+        taxPercentage: result.taxPercentage,
+        netIncome: result.netIncome,
+      );
 
       notifyListeners();
     } on Exception catch (e, stackTrace) {

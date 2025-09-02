@@ -7,16 +7,18 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import '../../../api/routes/profile_routes.dart';
 import '../../../api/routes/taxes_routes.dart';
 import '../use_cases/get_user_profile_use_case.dart';
+import '../use_cases/tax_simulate_calculator.dart';
 import '../use_cases/tax_simulator_use_case.dart';
 
 class TaxSimulatorViewModel extends ChangeNotifier {
   final TextEditingController incomeController = TextEditingController();
-  final TaxSimulatorWithoutBillingUseCase _useCase;
+  final TaxSimulateCalculatorUseCase _useCase;
   final GetUserProfileUseCase _getUserProfileUseCase;
+
   late final Command0 getUserProfileCommand = Command0(getUserProfile);
 
   TaxSimulatorViewModel()
-      : _useCase = TaxSimulatorWithoutBillingUseCase(
+      : _useCase = TaxSimulateCalculatorUseCase(
           routes: TaxesRoutes(),
         ),
         _getUserProfileUseCase = GetUserProfileUseCase(
@@ -28,14 +30,14 @@ class TaxSimulatorViewModel extends ChangeNotifier {
   String _rawIncome = '';
   bool _isLoading = false;
   String? _error;
-  TaxSimulateWithoutResponse? _response;
+  TaxSimulateCalculator? _response;
   bool _shouldShowResult = false;
   bool get isIncomeTooLow => getParsedIncome() < 177.64;
   bool get isButtonEnabled => getParsedIncome() >= 177.64;
   bool get hasUserStartedTyping => _rawIncome.isNotEmpty;
   bool get isLoading => _isLoading;
   String? get error => _error;
-  TaxSimulateWithoutResponse? get result => _response;
+  TaxSimulateCalculator? get result => _response;
   bool isNationalSimpleOptant = true;
 
   bool get shouldShowResult => _shouldShowResult;

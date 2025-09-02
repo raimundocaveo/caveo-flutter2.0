@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-
 import '../../../api/routes/taxes_routes.dart';
 
 class TaxSimulateWithoutResponse {
@@ -44,8 +42,10 @@ class TaxSimulateWithoutResponse {
 }
 
 abstract class TaxSimulatorWithoutBillingUseCaseProtocol {
-  Future<TaxSimulateWithoutResponse> execute(
-      {required double value, required String documentNumber});
+  Future<TaxSimulateWithoutResponse> execute({
+    required double value,
+    required String documentNumber,
+  });
 }
 
 class TaxSimulatorWithoutBillingUseCase

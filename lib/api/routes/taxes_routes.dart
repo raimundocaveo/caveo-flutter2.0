@@ -47,6 +47,12 @@ abstract class TaxesRoutesProtocol {
     required double value,
     required String documentNumber,
   });
+  Future<void> simulateTaxCalculator({
+    void Function(DioException)? failure,
+    void Function(dynamic)? success,
+    required String documentNumber,
+    required double value,
+  });
 }
 
 class TaxesRoutes extends TaxesRoutesProtocol {
@@ -87,9 +93,35 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }) async {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '${ApiHost.accountingBaseURL}/general/transfer-simulate',
+      path:
+          '${ApiHost.accountingBaseURL}/accounting/tax/$documentNumber/simulate',
       external: true,
       data: {
+        'value': value,
+      },
+    );
+
+    try {
+      final response = await _provider.requestAsync(endpoint: endpoint);
+      success?.call(response);
+    } on DioException catch (e) {
+      failure?.call(e);
+    }
+  }
+
+  @override
+  Future<void> simulateTaxCalculator({
+    void Function(DioException)? failure,
+    void Function(dynamic)? success,
+    required String documentNumber,
+    required double value,
+  }) async {
+    final endpoint = Endpoint(
+      method: Method.post,
+      path: '${ApiHost.accountingBaseURL}/accounting/tax/simulate',
+      external: true,
+      data: {
+        'documentNumber': documentNumber,
         'value': value,
       },
     );
@@ -111,10 +143,10 @@ class TaxesRoutes extends TaxesRoutesProtocol {
   }) async {
     final endpoint = Endpoint(
       method: Method.post,
-      path: '${ApiHost.accountingBaseURL}/accounting/tax/simulate',
+      path: '${ApiHost.accountingBaseURL}/general/transfer/simulate',
       external: true,
       data: {
-        'value': value,
+        'documentNumber': documentNumber,
       },
     );
 
