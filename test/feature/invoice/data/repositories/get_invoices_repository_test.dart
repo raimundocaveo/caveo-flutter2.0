@@ -1,9 +1,6 @@
 import 'package:caveo/core/data/api_pagination_metadata.dart';
 import 'package:caveo/features/invoice/data/repository/get_invoice_list_repository_impl.dart';
-import 'package:caveo/features/invoice/data/repository/get_most_recent_issue_invoice_repository.dart';
-import 'package:caveo/features/invoice/data/repository/get_most_recent_issue_invoice_repository_impl.dart';
 import 'package:caveo/features/invoice/data/services/invoice_gateway.dart';
-import 'package:caveo/features/invoice/domain/entities/invoice.dart';
 import 'package:caveo/features/invoice/model/invoice_api_list_model.dart';
 import 'package:caveo/features/invoice/model/invoice_api_model.dart';
 import 'package:caveo/features/invoice/ui/model/invoice_list_item.dart';
@@ -13,6 +10,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../helper/faker_enterprise_document_number.dart';
+import '../../../helper/faker_tax_id.dart';
 
 class MockInvoiceGateway extends Mock implements InvoiceGateway {}
 
@@ -26,7 +24,12 @@ void main() {
       gateway = MockInvoiceGateway();
 
       registerFallbackValue(
-        GetInvoiceListInput(page: 1, pageSize: 1),
+        GetInvoiceListInput(
+          page: 1,
+          pageSize: 1,
+          documentNumber: FakerEnterpriseDocumentNumber.generate(),
+          date: DateTime.now(),
+        ),
       );
     });
 
@@ -37,6 +40,15 @@ void main() {
           (index) => InvoiceApiModel(
             id: faker.randomGenerator.integer(100),
             total: faker.randomGenerator.decimal(min: 1.0),
+            expectedDate: DateTime.now().toString(),
+            payer: PayerApiModel.fromJson(
+              {
+                'id': faker.randomGenerator.integer(100),
+                'name': faker.person.name(),
+                'documentNumber': FakerTaxId.generate(),
+                'email': faker.internet.email(),
+              },
+            ),
             description: faker.lorem.sentence(),
             status: InvoiceStatusApiModel.fromJson({'status': 'pending'}),
             issueAt: DateTime.now().toString(),
@@ -60,7 +72,12 @@ void main() {
         gateway: gateway,
       );
 
-      final result = await repository.execute(page: 1, pageSize: 20);
+      final result = await repository.execute(
+        page: 1,
+        pageSize: 20,
+        documentNumber: FakerEnterpriseDocumentNumber.generate(),
+        date: DateTime.now(),
+      );
 
       expect(result, isA<Success>());
       expect(result, isA<Success<List<InvoiceListItem>, Object>>());

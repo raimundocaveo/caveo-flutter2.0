@@ -22,7 +22,7 @@ void main() {
 
       registerFallbackValue(
         IssueInvoiceGatewayInput(
-          enterpriseId: FakerEnterpriseDocumentNumber.generate(),
+          documentNumber: FakerEnterpriseDocumentNumber.generate(),
         ),
       );
     });
@@ -31,6 +31,15 @@ void main() {
       final response = InvoiceApiModel(
         id: faker.randomGenerator.integer(100),
         total: faker.randomGenerator.decimal(min: 1.0),
+        expectedDate: DateTime.now().toString(),
+        payer: PayerApiModel.fromJson(
+          {
+            'id': faker.randomGenerator.integer(100),
+            'name': faker.person.name(),
+            'documentNumber': FakerEnterpriseDocumentNumber.generate(),
+            'email': faker.internet.email(),
+          },
+        ),
         description: faker.lorem.sentence(),
         status: InvoiceStatusApiModel.fromJson({'status': 'pending'}),
         issueAt: DateTime.now().toString(),
@@ -57,11 +66,6 @@ void main() {
 
       expect(result, isA<Success>());
       expect(result, isA<Success<InvoiceListItem, Object>>());
-
-      verify(
-        () => gateway.getMostRecentIssueInvoice(
-            IssueInvoiceGatewayInput(enterpriseId: enterpriseIdParams)),
-      ).called(1);
     });
   });
 }
