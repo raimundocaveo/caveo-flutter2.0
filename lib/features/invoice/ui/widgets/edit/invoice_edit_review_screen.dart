@@ -58,74 +58,71 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
           animation: invoiceViewModel.updateInvoiceCommand,
           builder: (context, child) {
             return Padding(
-                padding: EdgeInsets.only(
-                  left: Tokens.spacing.s20,
-                  right: Tokens.spacing.s20,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ButtonWidget(
-                      text: 'Confirmar alterações',
-                      isLoading:
-                          invoiceViewModel.updateInvoiceCommand.isRunning,
-                      isDisabled:
-                          invoiceViewModel.updateInvoiceCommand.isRunning,
-                      onPressed: () {
-                        final validating = invoiceViewModel.invoice.validate();
+              padding: EdgeInsets.only(
+                left: Tokens.spacing.s20,
+                right: Tokens.spacing.s20,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ButtonWidget(
+                    text: 'Confirmar alterações',
+                    isLoading: invoiceViewModel.updateInvoiceCommand.isRunning,
+                    isDisabled: invoiceViewModel.updateInvoiceCommand.isRunning,
+                    onPressed: () {
+                      final validating = invoiceViewModel.invoice.validate();
 
-                        if (validating.isError()) {
-                          showDefaultBottomSheet(
-                            title: validating.exceptionOrNull()?.toString() ??
-                                'Erro ao validar',
-                            iconPath: Constants.icRedClosePath,
-                            cancelButtonLabel: 'Fechar',
-                            onTapCancelButton: Navigator.of(context).pop,
-                          );
-                          return;
-                        }
-                        invoiceViewModel.updateInvoiceCommand.execute(
-                          timeout: const Duration(seconds: 10),
+                      if (validating.isError()) {
+                        showDefaultBottomSheet(
+                          title: validating.exceptionOrNull()?.toString() ??
+                              'Erro ao validar',
+                          iconPath: Constants.icRedClosePath,
+                          cancelButtonLabel: 'Fechar',
+                          onTapCancelButton: Navigator.of(context).pop,
                         );
-                        Navigator.of(context).push(
-                          context.createPageUpTransition(
-                            AnimatedBuilder(
-                              animation: invoiceViewModel.updateInvoiceCommand,
-                              builder: (context, snapshot) {
-                                return LoadingScreen(
-                                  listenable:
-                                      invoiceViewModel.updateInvoiceCommand,
-                                  command:
-                                      invoiceViewModel.updateInvoiceCommand,
-                                  onCallback: () =>
-                                      handleEmissionSuccess(context),
-                                  onErrorTitle: 'Erro na edição',
-                                  onErrorDescription: _getErrorMessage(
-                                    invoiceViewModel.updateInvoiceCommand.value,
-                                  ),
-                                  onSuccessTitle:
-                                      'Nota atualizada com sucesso!',
-                                  onSuccessDescription:
-                                      'Sua nota fiscal foi atualizada com sucesso',
-                                );
-                              },
-                            ),
+                        return;
+                      }
+                      invoiceViewModel.updateInvoiceCommand.execute(
+                        timeout: const Duration(seconds: 10),
+                      );
+                      Navigator.of(context).push(
+                        context.createPageUpTransition(
+                          AnimatedBuilder(
+                            animation: invoiceViewModel.updateInvoiceCommand,
+                            builder: (context, snapshot) {
+                              return LoadingScreen(
+                                listenable:
+                                    invoiceViewModel.updateInvoiceCommand,
+                                command: invoiceViewModel.updateInvoiceCommand,
+                                onCallback: () =>
+                                    handleEmissionSuccess(context),
+                                onErrorTitle: 'Erro na edição',
+                                onErrorDescription: _getErrorMessage(
+                                  invoiceViewModel.updateInvoiceCommand.value,
+                                ),
+                                onSuccessTitle: 'Nota atualizada com sucesso!',
+                                onSuccessDescription:
+                                    'Sua nota fiscal foi atualizada com sucesso',
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
-                    SizedBox(height: Tokens.spacing.s12),
-                    ButtonWidget(
-                      isFill: false,
-                      text: 'Não desta vez',
-                      onPressed: () {
-                        Navigator.of(context).popUntil(
-                          (route) => route.settings.name == AppRoutes.invoice,
-                        );
-                      },
-                    )
-                  ],
-                ));
+                        ),
+                      );
+                    },
+                  ),
+                  SizedBox(height: Tokens.spacing.s12),
+                  ButtonWidget(
+                    isFill: false,
+                    text: 'Não desta vez',
+                    onPressed: () {
+                      Navigator.of(context).popUntil(
+                        (route) => route.settings.name == AppRoutes.invoice,
+                      );
+                    },
+                  )
+                ],
+              ),
+            );
           },
         ),
       ),

@@ -247,6 +247,15 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Tokens.colors.neutralLight.s50,
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(Tokens.spacing.s16),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.07),
+              blurRadius: 15,
+            ),
+          ],
         ),
         child: AnimatedBuilder(
           animation: Listenable.merge([

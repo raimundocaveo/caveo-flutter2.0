@@ -92,20 +92,34 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     final viewModel = context.watch<InvoiceViewModel>();
     return DefaultNewScaffold(
       title: 'Notas Fiscais',
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          bottom: Tokens.spacing.s32,
-          left: Tokens.spacing.s20,
-          right: Tokens.spacing.s20,
-          top: Tokens.spacing.s32,
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: Tokens.colors.neutralLight.s50,
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(Tokens.spacing.s16),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.07),
+              blurRadius: 15,
+            ),
+          ],
         ),
-        child: ButtonWidget(
-          isDisabled: viewModel.getAllowedCitiesCommand.isRunning,
-          isLoading: viewModel.getAllowedCitiesCommand.isRunning,
-          onPressed: () async {
-            await createInvoice();
-          },
-          text: 'Emitir nota fiscal',
+        child: Padding(
+          padding: EdgeInsets.only(
+            bottom: Tokens.spacing.s32,
+            left: Tokens.spacing.s20,
+            right: Tokens.spacing.s20,
+            top: Tokens.spacing.s32,
+          ),
+          child: ButtonWidget(
+            isDisabled: viewModel.getAllowedCitiesCommand.isRunning,
+            isLoading: viewModel.getAllowedCitiesCommand.isRunning,
+            onPressed: () async {
+              await createInvoice();
+            },
+            text: 'Emitir nota fiscal',
+          ),
         ),
       ),
       body: Padding(
