@@ -45,6 +45,8 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
     Timer? debounceTimer;
 
     _valueController.addListener(() {
+      if (!netIncomeViewModel.isNationalSimpleOptant()) return;
+
       if (debounceTimer?.isActive ?? false) debounceTimer!.cancel();
       debounceTimer = Timer(debounceDuration, () {
         final total = _valueController.value.text.moneyToDouble();
@@ -55,6 +57,8 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
     });
 
     _focusNode.addListener(() {
+      if (!netIncomeViewModel.isNationalSimpleOptant()) return;
+
       if (!_focusNode.hasFocus) {
         _valueController.value = TextEditingValue(
           text: context
@@ -68,6 +72,8 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!netIncomeViewModel.isNationalSimpleOptant()) return;
+
       _valueController.value = TextEditingValue(
         text:
             context.read<InvoiceFormViewModel>().invoice.amount.value.toMoney(),
@@ -161,7 +167,8 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
               ),
               SizedBox(height: Tokens.spacing.s24),
               Visibility(
-                visible: invoiceViewModel.invoice.amount.value >= 1,
+                visible: invoiceViewModel.invoice.amount.value >= 1 &&
+                    netIncomeViewModel.isNationalSimpleOptant(),
                 child: const NetIncomeWidget(),
               )
             ],

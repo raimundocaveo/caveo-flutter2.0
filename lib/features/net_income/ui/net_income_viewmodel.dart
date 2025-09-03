@@ -44,4 +44,8 @@ class NetIncomeViewModel extends ChangeNotifier {
 
     return const Success(unit);
   }
+
+  bool isNationalSimpleOptant() {
+    return _userProfile.enterprises.first.isNationalSimpleOptant;
+  }
 }
