@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../../shared/localization/localization_service.dart';
+import '../../../../../support/extensions/string_formatter.dart';
 import '../../services/onboarding_service.dart';
 import '../models/get_opening_cities_response.dart';
 import '../models/get_opening_step_answers_response.dart';
@@ -95,6 +96,23 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
 
     if (data == null) {
       return Failure(Exception('Erro ao buscar cidades'));
+    }
+
+    return Success(data);
+  }
+
+  @override
+  AsyncResult<OpeningCity> getCity(
+      {required String name, required String uf}) async {
+    final response = await _localizationService.getCity(name: name, uf: uf);
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar cidade'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar cidade'));
     }
 
     return Success(data);

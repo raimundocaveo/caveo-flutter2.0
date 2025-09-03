@@ -32,4 +32,8 @@ abstract interface class LocalizationService {
   AsyncResult<List<LocalizationServiceCitiesOutput>> getCities({
     String? name,
   });
+  AsyncResult<OpeningCity> getCity({
+    required String name,
+    required String uf,
+  });
 }
