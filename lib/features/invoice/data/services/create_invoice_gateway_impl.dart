@@ -35,7 +35,7 @@ class CreateInvoiceGatewayImpl implements CreateInvoiceGateway {
           if (error is AsyncResultException &&
               error.message.contains('Invoice already exists')) {
             return Failure(InvoiceAlreadyExistsError(
-              'Já existe uma nota fiscal com os mesmos dados. Para emitir esta, altere ao menos a data, o cliente, a descrição ou o valor.',
+              'Já existe uma nota fiscal com os mesmos dados. Para emitir esta nota fiscal, altere ao menos a data, o cliente, a descrição ou o valor.',
             ));
           }
           return Failure(

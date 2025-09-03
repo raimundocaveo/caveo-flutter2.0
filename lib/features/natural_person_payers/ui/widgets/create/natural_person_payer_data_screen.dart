@@ -65,6 +65,8 @@ class _NaturalPersonPayerDataScreenState
     if (viewModel.canCreatePayerCommand.isFailure) {
       showModalBottomSheet(
         context: context,
+        isScrollControlled: true,
+        elevation: 0,
         builder: (context) {
           return TrayWidget(children: [
             Text(

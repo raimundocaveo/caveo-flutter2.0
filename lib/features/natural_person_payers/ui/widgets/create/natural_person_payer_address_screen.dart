@@ -194,7 +194,6 @@ class _NaturalPersonPayerAddressScreenState
         reverse: true,
         padding: EdgeInsets.all(Tokens.spacing.s20),
         child: Form(
-          autovalidateMode: AutovalidateMode.onUserInteraction,
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

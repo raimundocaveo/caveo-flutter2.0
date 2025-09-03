@@ -55,40 +55,44 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
     if (_viewModel.canCreatePayerCommand.isFailure) {
       showModalBottomSheet(
         context: context,
+        isScrollControlled: true,
+        elevation: 0,
         builder: (context) {
-          return TrayWidget(children: [
-            Text(
-              'Esse cliente já está cadastrado!',
-              style: Tokens.typography.heading01Bold.copyWith(
-                color: Tokens.colors.neutralDark.s700,
+          return TrayWidget(
+            children: [
+              Text(
+                'Esse cliente já está cadastrado!',
+                style: Tokens.typography.heading01Bold.copyWith(
+                  color: Tokens.colors.neutralDark.s700,
+                ),
               ),
-            ),
-            SizedBox(height: Tokens.spacing.s12),
-            Text(
-              'O CNPJ que você cadastrou já está salvo na nossa base. Você quer continuar usando ele para emitir a nota fiscal ou prefere usar outro?',
-              style: Tokens.typography.paragraph02Regular.copyWith(
-                color: Tokens.colors.neutralDark.s500,
+              SizedBox(height: Tokens.spacing.s12),
+              Text(
+                'O CNPJ que você cadastrou já está salvo na nossa base. Você quer continuar usando ele para emitir a nota fiscal ou prefere usar outro?',
+                style: Tokens.typography.paragraph02Regular.copyWith(
+                  color: Tokens.colors.neutralDark.s500,
+                ),
               ),
-            ),
-            SizedBox(height: Tokens.spacing.s24),
-            ButtonWidget(
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.of(context).pop();
-              },
-              text: 'Emitir para esse CNPJ',
-            ),
-            SizedBox(height: Tokens.spacing.s12),
-            ButtonWidget(
-              variant: ButtonVariant.secondary,
-              onPressed: () {
-                Navigator.of(context).pop();
+              SizedBox(height: Tokens.spacing.s24),
+              ButtonWidget(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pop();
+                },
+                text: 'Emitir para esse CNPJ',
+              ),
+              SizedBox(height: Tokens.spacing.s12),
+              ButtonWidget(
+                variant: ButtonVariant.secondary,
+                onPressed: () {
+                  Navigator.of(context).pop();
 
-                _viewModel.canCreatePayerCommand.reset();
-              },
-              text: 'Fechar',
-            ),
-          ]);
+                  _viewModel.canCreatePayerCommand.reset();
+                },
+                text: 'Fechar',
+              ),
+            ],
+          );
         },
       );
     }
@@ -125,7 +129,7 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
                   hintText: '000.000.000/0001-01',
                   error: viewModel.consultEnterpriseCommand.isFailure,
                   errorText: viewModel.consultEnterpriseCommand.isFailure
-                      ? 'Não foi possível consultar o CNPJ'
+                      ? 'CNPJ inválido'
                       : null,
                   keyboardType: TextInputType.number,
                   controller: _cnpjController,
