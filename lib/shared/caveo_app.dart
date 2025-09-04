@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
-
-import '../features/splash/splash_factory.dart';
+import 'package:provider/provider.dart';
+import '../features/auth/services/auth_storage.dart';
+import '../features/splash/ui/splash_screen.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
 import '../features/terms/services/terms_service_impl.dart';
 import '../features/terms/terms_viewmodel.dart';
@@ -24,7 +25,7 @@ class CaveoApp extends StatelessWidget {
       routes: MobileRouter.routes,
       theme: ApplicationThemes.theme,
       debugShowCheckedModeBanner: false,
-      home: SplashFactory.splash(),
+      home: const SplashScreen(),
       navigatorKey: MobileRouter.navigatorKey,
       supportedLocales: Localization.supportedLocales,
       localizationsDelegates: Localization.localizationsDelegates,
@@ -34,7 +35,9 @@ class CaveoApp extends StatelessWidget {
           viewModel: TermsViewModel(
             termsRepository: TermsRepositoryImpl(
               termsService: TermsServiceImpl(
-                httpClient: AsyncHttpClientPainelAdmin(),
+                httpClient: AsyncHttpClientPainelAdmin(
+                  authStorage: context.read<AuthStorage>(),
+                ),
               ),
             ),
           ),

@@ -15,7 +15,7 @@ enum HttpClientType {
 final class AsyncHttpClient extends BaseAsyncResultDioClient {
   AsyncHttpClient({
     HttpClientType? type = HttpClientType.apiProd,
-    required authStorage,
+    required AuthStorage authStorage,
   }) : super(AsyncHttpClient._createBaseOptions(type), authStorage);
 
   static Map<HttpClientType, String> get baseUrl => {
@@ -40,20 +40,33 @@ final class AsyncHttpClient extends BaseAsyncResultDioClient {
 }
 
 final class AsyncHttpClientPainelAdmin extends AsyncHttpClient {
-  AsyncHttpClientPainelAdmin() : super(type: HttpClientType.painelAdmin);
+  AsyncHttpClientPainelAdmin({required AuthStorage authStorage})
+      : super(
+          type: HttpClientType.painelAdmin,
+          authStorage: authStorage,
+        );
 }
 
 final class AsyncHttpClientBankingAccounts extends AsyncHttpClient {
-  AsyncHttpClientBankingAccounts()
-      : super(type: HttpClientType.bankingAccounts);
+  AsyncHttpClientBankingAccounts({required AuthStorage authStorage})
+      : super(
+          type: HttpClientType.bankingAccounts,
+          authStorage: authStorage,
+        );
 }
 
 final class AsyncHttpClientBankingTransactions extends AsyncHttpClient {
-  AsyncHttpClientBankingTransactions()
-      : super(type: HttpClientType.bankingTransactions);
+  AsyncHttpClientBankingTransactions({required AuthStorage authStorage})
+      : super(
+          type: HttpClientType.bankingTransactions,
+          authStorage: authStorage,
+        );
 }
 
 final class AsyncHttpClientCommunicationService extends AsyncHttpClient {
-  AsyncHttpClientCommunicationService()
-      : super(type: HttpClientType.communicationService);
+  AsyncHttpClientCommunicationService({required AuthStorage authStorage})
+      : super(
+          type: HttpClientType.communicationService,
+          authStorage: authStorage,
+        );
 }

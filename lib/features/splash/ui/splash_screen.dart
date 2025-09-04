@@ -9,6 +9,7 @@ import '../../../support/utils/tracking_handler.dart';
 import '../../app_informations/data/model/required_version_response.dart';
 import '../../connection/di/connection_factory.dart';
 import '../../force_update/force_update_factory.dart';
+import '../../home/home_factory.dart';
 import '../view_model/splash_viewmodel.dart';
 import 'splash_animation_widget.dart';
 

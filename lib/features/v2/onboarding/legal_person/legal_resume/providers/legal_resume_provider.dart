@@ -4,6 +4,7 @@ import 'package:provider/single_child_widget.dart';
 import '../../../../../../shared/services/address/address-service.dart';
 import '../../../../../../shared/services/v2/async_http_client.dart';
 import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
+import '../../../../../auth/services/auth_storage.dart';
 import '../../../../../terms/repositories/terms_repository.dart';
 import '../../../../../terms/repositories/terms_repository_impl.dart';
 import '../../../../../terms/services/terms_service.dart';
@@ -17,7 +18,9 @@ class LegalResumeProviders {
   List<SingleChildWidget> execute() {
     return [
       Provider<AsyncHttpClientPainelAdmin>(
-        create: (context) => AsyncHttpClientPainelAdmin(),
+        create: (context) => AsyncHttpClientPainelAdmin(
+          authStorage: context.read<AuthStorage>(),
+        ),
       ),
       Provider<TermsService>(
         create: (context) => TermsServiceImpl(
