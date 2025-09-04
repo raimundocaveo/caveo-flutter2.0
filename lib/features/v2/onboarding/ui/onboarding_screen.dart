@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
@@ -5,8 +6,10 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../support/utils/constants.dart';
+import '../../../../../support/utils/event_trigger.dart';
 import '../../../../../support/utils/svg_viewer.dart';
 import '../../../../design-system/ui/button.dart';
+import '../../../../support/components/show_terms_modal.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../view_models/onboarding_viewmodel.dart';
 import 'onboarding_header_widget.dart';
@@ -33,6 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     viewModel.getUserDataCommand.addListener(_listenableGetUserData);
     viewModel.getUserDataCommand.execute();
     viewModel.loadCommand.execute();
+    EventTrigger.triggerEvent(event: Event.visualizou_etapas_processo_inicio);
   }
 
   Future<void> _listenableGetUserData() async {
@@ -46,6 +50,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         height: 350,
       );
     }
+  }
+
+  bool _isTermsChecked = false;
+
+  void _onTermsChecked(bool value) {
+    setState(() {
+      _isTermsChecked = value;
+    });
   }
 
   void _listenableSendDocuments() {
@@ -95,29 +107,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final viewModel = context.watch<OnboardingViewModel>();
 
     return Scaffold(
-      appBar: OnboardingHeaderWidget(
-        leading: const Padding(
+      appBar: const OnboardingHeaderWidget(
+        leading: Padding(
           padding: EdgeInsets.only(left: 16, top: 8, bottom: 8),
           child: OnboardingProfileButton(),
         ),
-        title: ShaderMask(
-          shaderCallback: (Rect bounds) {
-            return LinearGradient(
-              colors: [
-                Tokens.colors.brandGreen.s500,
-                Tokens.colors.digitalBlue.s500,
-              ],
-            ).createShader(bounds);
-          },
-          blendMode: BlendMode.srcIn,
-          child: const SvgViewer(
-            assetPath: Constants.icCaveoLogoPath,
-            color: Colors.white, // necessário para o shader funcionar
-            height: 35,
-            width: 35,
-          ),
+        title: SvgViewer(
+          assetPath: Constants.icCaveoLogoPathGradient,
+          height: 35,
+          width: 35,
         ),
-        actions: const [
+        actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(),
@@ -176,14 +176,104 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 minimum: const EdgeInsets.only(
                   bottom: 14,
                 ),
-                child: ButtonWidget(
-                  text: 'Enviar documentação',
-                  onPressed: viewModel.sendDocumentsCommand.execute,
-                  isDisabled: viewModel.sendDocumentsCommand.isRunning ||
-                      viewModel.loadCommand.isRunning,
-                  isLoading: viewModel.sendDocumentsCommand.isRunning ||
-                      viewModel.loadCommand.isRunning,
-                ).visibility(!viewModel.loadCommand.isRunning),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: Tokens.spacing.s16,
+                      ),
+                      child: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _isTermsChecked = !_isTermsChecked;
+                          });
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: Icon(
+                                _isTermsChecked
+                                    ? Icons.radio_button_checked
+                                    : Icons.radio_button_unchecked,
+                                color: _isTermsChecked
+                                    ? Tokens.colors.brandGreen.s500
+                                    : Tokens.colors.neutralDark.s300,
+                              ),
+                            ),
+                            SizedBox(width: Tokens.spacing.s16),
+                            Expanded(
+                              child: RichText(
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text:
+                                          'Declaro que li e estou de acordo com os ',
+                                      style: Tokens
+                                          .typography.paragraph02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text: 'termos de abertura',
+                                      style: Tokens
+                                          .typography.paragraph02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          final bankingTerm = viewModel
+                                              .onboardingModel.bankingTerm;
+
+                                          if (bankingTerm == null) {
+                                            return;
+                                          }
+
+                                          showTermsModal(
+                                            context,
+                                            'Termos de abertura da conta de pagamento PJ da Caveo',
+                                            bankingTerm.rawText,
+                                          );
+                                        },
+                                    ),
+                                    TextSpan(
+                                      text:
+                                          ' da conta de pagamento PJ da Caveo.',
+                                      style: Tokens
+                                          .typography.paragraph02Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ).visibility(
+                        viewModel.onboardingModel.bankingTerm != null &&
+                            !viewModel.loadCommand.isRunning),
+                    SizedBox(height: Tokens.spacing.s20),
+                    ButtonWidget(
+                      text: 'Enviar documentação',
+                      onPressed: viewModel.sendDocumentsCommand.execute,
+                      isDisabled: viewModel.sendDocumentsCommand.isRunning ||
+                          viewModel.loadCommand.isRunning ||
+                         (viewModel.onboardingModel.bankingTerm != null && !_isTermsChecked),
+                      isLoading: viewModel.sendDocumentsCommand.isRunning ||
+                          viewModel.loadCommand.isRunning,
+                    ).visibility(!viewModel.loadCommand.isRunning),
+                  ],
+                ),
               );
             },
           ),

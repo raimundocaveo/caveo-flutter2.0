@@ -149,5 +149,6 @@ Map<String, dynamic> _$$AddressImplToJson(_$AddressImpl instance) =>
 
 const _$EnterprisePropertyTypeEnumMap = {
   EnterprisePropertyType.commercial: 'COMMERCIAL',
+  EnterprisePropertyType.virtualOffice: 'VIRTUAL_OFFICE',
   EnterprisePropertyType.residential: 'RESIDENTIAL',
 };

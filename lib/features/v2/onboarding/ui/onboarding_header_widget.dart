@@ -20,13 +20,8 @@ class OnboardingHeaderWidget extends StatelessWidget
     return AppBar(
       backgroundColor: backgroundColor,
       surfaceTintColor: Colors.white,
-      leading: leading ??
-          IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
+      automaticallyImplyLeading: false,
+      leading: leading ?? const SizedBox.shrink(),
       title: title ?? const SizedBox.shrink(),
       actions: actions,
     );

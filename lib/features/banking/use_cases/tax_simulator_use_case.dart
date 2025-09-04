@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../api/routes/taxes_routes.dart';
 
-class TaxSimulateResponse {
+class TaxSimulateWithoutResponse {
   final double value;
   final double prolabore;
   final double das;
@@ -13,7 +13,7 @@ class TaxSimulateResponse {
   final double taxPercentage;
   final double netIncome;
 
-  TaxSimulateResponse(
+  TaxSimulateWithoutResponse(
       {required this.value,
       required this.prolabore,
       required this.das,
@@ -23,14 +23,14 @@ class TaxSimulateResponse {
       required this.taxPercentage,
       required this.netIncome});
 
-  factory TaxSimulateResponse.fromJson(Map<String, dynamic> json) {
+  factory TaxSimulateWithoutResponse.fromJson(Map<String, dynamic> json) {
     double parseDouble(dynamic value) {
       if (value is num) return value.toDouble();
-      if (value is String) return double.tryParse(value) ?? 0.0;
+      if (value is String) return double.tryParse(value.toString()) ?? 0.0;
       return 0.0;
     }
 
-    return TaxSimulateResponse(
+    return TaxSimulateWithoutResponse(
       value: parseDouble(json['value']),
       prolabore: parseDouble(json['prolabore']),
       das: parseDouble(json['das']),
@@ -43,22 +43,23 @@ class TaxSimulateResponse {
   }
 }
 
-abstract class TaxSimulatorUseCaseProtocol {
-  Future<TaxSimulateResponse> execute(
+abstract class TaxSimulatorWithoutBillingUseCaseProtocol {
+  Future<TaxSimulateWithoutResponse> execute(
       {required double value, required String documentNumber});
 }
 
-class TaxSimulatorUseCase extends TaxSimulatorUseCaseProtocol {
+class TaxSimulatorWithoutBillingUseCase
+    extends TaxSimulatorWithoutBillingUseCaseProtocol {
   final TaxesRoutesProtocol routes;
 
-  TaxSimulatorUseCase({required this.routes});
+  TaxSimulatorWithoutBillingUseCase({required this.routes});
 
   @override
-  Future<TaxSimulateResponse> execute(
+  Future<TaxSimulateWithoutResponse> execute(
       {required double value, required String documentNumber}) async {
     final completer = Completer<Map<String, dynamic>>();
 
-    await routes.simulateTax(
+    await routes.simulateTaxWithoutBilling(
       value: value,
       documentNumber: documentNumber,
       success: (result) {
@@ -77,6 +78,6 @@ class TaxSimulatorUseCase extends TaxSimulatorUseCaseProtocol {
       const Duration(seconds: 10),
       onTimeout: () => throw TimeoutException('Tax simulation timed out'),
     );
-    return TaxSimulateResponse.fromJson(response);
+    return TaxSimulateWithoutResponse.fromJson(response);
   }
 }

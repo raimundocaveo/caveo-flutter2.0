@@ -72,7 +72,7 @@ class _RegistrationStepsViewControllerState
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.goToHome = () {
-      Navigator.popUntil(context, ModalRoute.withName(HomeFactory.route));
+      Navigator.pushReplacementNamed(context, HomeFactory.route);
     };
 
     widget.viewModel.goToScheduling = () {
@@ -102,20 +102,6 @@ class _RegistrationStepsViewControllerState
           );
         },
       );
-
-      /*showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        elevation: 0,
-        builder: (_) {
-          return DefaultDialog(
-            title: l10n.alertStepsCertificateEmittedMessage,
-            description: l10n.alertStepsCertificateEmittedDescription,
-            textConfirm: l10n.defaultUnderstoodInputTitle,
-            onConfirm: () => Navigator.of(context).pop(),
-          );
-        },
-      );*/
     };
 
     widget.viewModel.showAgreementDialog = () {

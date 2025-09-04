@@ -38,3 +38,22 @@ final class AsyncHttpClient extends BaseAsyncResultDioClient {
     );
   }
 }
+
+final class AsyncHttpClientPainelAdmin extends AsyncHttpClient {
+  AsyncHttpClientPainelAdmin() : super(type: HttpClientType.painelAdmin);
+}
+
+final class AsyncHttpClientBankingAccounts extends AsyncHttpClient {
+  AsyncHttpClientBankingAccounts()
+      : super(type: HttpClientType.bankingAccounts);
+}
+
+final class AsyncHttpClientBankingTransactions extends AsyncHttpClient {
+  AsyncHttpClientBankingTransactions()
+      : super(type: HttpClientType.bankingTransactions);
+}
+
+final class AsyncHttpClientCommunicationService extends AsyncHttpClient {
+  AsyncHttpClientCommunicationService()
+      : super(type: HttpClientType.communicationService);
+}

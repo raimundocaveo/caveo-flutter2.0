@@ -40,6 +40,7 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   String get nextTaxDueDate;
   String pendingTaxesLabel();
   ListHomeAlerts get sortedHomeAlerts;
+  bool isNationalSimpleOptant();
 
   void didTapMenu();
   void refreshHome();

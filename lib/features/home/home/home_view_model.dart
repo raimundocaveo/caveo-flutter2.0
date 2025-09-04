@@ -18,6 +18,7 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../banking/models/taxes.dart';
 import '../../banking/use_cases/get_all_taxes_use_case.dart';
+import '../../banking/use_cases/get_automatic_payment_status_use_case.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../banking/use_cases/get_bank_account_use_case.dart';
 import '../../banking/use_cases/get_montly_invoices_data_use_case.dart';
@@ -67,6 +68,8 @@ class HomeViewModel extends HomeProtocol
 
   bool _userHasActiveBankingAccount = false;
 
+  bool _automaticPayment = false;
+  List<BankingTaxes> bankingTaxes = [];
   late String _expirationInvoiceDate;
 
   Myself? _profile;
@@ -91,6 +94,7 @@ class HomeViewModel extends HomeProtocol
   final GetPixKeyUseCase getPixKeyUseCase;
   final GetNotificationsCountUseCaseProtocol getNotificationsCountUseCase;
   final GetAllTaxesUseCase getTaxes;
+  final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
 
   HomeViewModel({
     required this.l10n,
@@ -108,6 +112,7 @@ class HomeViewModel extends HomeProtocol
     required this.getPixKeyUseCase,
     required this.getNotificationsCountUseCase,
     required this.getTaxes,
+    required this.getAutomaticPaymentStatusUseCase,
   }) {
     _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
   }
@@ -159,6 +164,8 @@ class HomeViewModel extends HomeProtocol
   bool get isCompanyExchange =>
       _profile?.businessProfile == BusinessProfile.accountingExchange;
 
+  bool get automaticPayment => _automaticPayment || false;
+
   @override
   double get cadastralStatus => _profile?.cadastralStatus ?? 0;
 
@@ -207,11 +214,12 @@ class HomeViewModel extends HomeProtocol
       startPollingForAccountStatus(),
       getNotificationsCount(),
       getTaxesUseCase(),
-      loadContent()
+      loadContent(),
     ];
 
     try {
       await Future.wait(futures);
+      _checkTaxesAlert(taxes: bankingTaxes);
     } on DioException catch (e) {
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ??
@@ -228,14 +236,16 @@ class HomeViewModel extends HomeProtocol
   Future<void> loadContent() async {
     final futures = [
       verifyIfUserHasBankingAccount(),
-      loadChartData(),
       startPollingForAccountStatus(),
-      startPollingForChartData(),
+      getAccountBalance(),
+      getMontlyInvoicesData(),
       getNotificationsCount(),
     ];
 
     try {
       await Future.wait(futures);
+      // is required to ensure that the account balance is fetched before checking the automatic payment status
+      await getAutomaticPaymentStatus();
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ??
           'Erro ao carregar o status da conta';
@@ -257,19 +267,6 @@ class HomeViewModel extends HomeProtocol
         timer.cancel();
       }
     });
-  }
-
-  Future<void> startPollingForChartData() async {
-    _pollingTimerChartData = Timer.periodic(
-        Duration(seconds: _poolingIntervalForChartData), (timer) async {
-      await loadChartData();
-      notifyListeners();
-    });
-  }
-
-  Future<void> loadChartData() async {
-    await getAccountBalance();
-    await getMontlyInvoicesData();
   }
 
   @override
@@ -501,7 +498,7 @@ class HomeViewModel extends HomeProtocol
 
   @override
   String issuedInvoicesLabel() => totalIssuedInvoices <= 0
-      ? 'Nenhuma Nota fiscal emitida'
+      ? 'Sem notas emitidas este mês'
       : 'Notas fiscais emitidas';
 
   @override
@@ -523,9 +520,7 @@ class HomeViewModel extends HomeProtocol
 
   @override
   String pendingTaxesLabel() {
-    return hasPendingTaxes()
-        ? 'Vence em $nextTaxDueDate'
-        : 'Nenhum tributo a ser pago';
+    return hasPendingTaxes() ? 'Ver detalhes' : 'Nenhum tributo a ser pago';
   }
 
   //Private Methods
@@ -551,6 +546,11 @@ class HomeViewModel extends HomeProtocol
     if (_profile?.enterprises?.isNotEmpty ?? false) {
       return _profile?.enterprises?.first;
     }
+  }
+
+  @override
+  bool isNationalSimpleOptant() {
+    return _company?.isNationalSimpleOptant ?? true;
   }
 
   Future<bool> _verifyTermsOfUse() async {
@@ -687,6 +687,7 @@ class HomeViewModel extends HomeProtocol
   Future<void> getAccountBalance() async {
     try {
       final balance = await getBankAccountStatusUseCase.getAccountBalance();
+
       _balance = balance;
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
@@ -745,6 +746,16 @@ class HomeViewModel extends HomeProtocol
     }
   }
 
+  Future<void> getAutomaticPaymentStatus() async {
+    try {
+      final response = await getAutomaticPaymentStatusUseCase.execute();
+
+      _automaticPayment = response.automaticPayment;
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
+    }
+  }
+
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
       final bankAccountStatus =
@@ -798,7 +809,13 @@ class HomeViewModel extends HomeProtocol
 
     if (result == PendingAlertType.regular) _homeAlerts.addPaidTax();
     if (result == PendingAlertType.paid) _homeAlerts.addPaidTax();
-    if (result == PendingAlertType.overdue) _homeAlerts.addOverdueTax();
+    if (result == PendingAlertType.overdue) {
+      _homeAlerts.addOverdueTax(
+        accountBalance: _balance.toDouble(),
+        automaticPayment: automaticPayment,
+        totalTaxValue: _totalPendingTaxes,
+      );
+    }
 
     final deadline = firstDeadline ?? PendingTaxesAlert.taxesDateLimit;
 
@@ -809,9 +826,16 @@ class HomeViewModel extends HomeProtocol
     );
 
     if (isProximoVencimento) {
-      _homeAlerts.addPendingClosingAlert(taxDueDate: deadline.mmmDD());
+      _homeAlerts.addPendingClosingAlert(
+          taxDueDate: deadline.mmmDD(),
+          accountBalance: _balance.toDouble(),
+          automaticPayment: automaticPayment,
+          totalTaxValue: _totalPendingTaxes);
     } else {
-      _homeAlerts.addPendingAlert();
+      _homeAlerts.addPendingAlert(
+        automaticPayment: automaticPayment,
+        taxDueDate: deadline.mmmDD(),
+      );
     }
 
     notifyListeners();
@@ -826,14 +850,14 @@ class HomeViewModel extends HomeProtocol
   Future<void> getTaxesUseCase() async {
     final result = await getTaxes.execute();
 
+    bankingTaxes = result;
+
     final pending = result.where((element) =>
         element.status == BankingTaxStatus.pending ||
         element.status == BankingTaxStatus.expired);
 
     _totalPendingTaxes = pending.fold(0,
         (previousValue, element) => previousValue + element.value.toDouble());
-
-    _checkTaxesAlert(taxes: result);
 
     notifyListeners();
   }

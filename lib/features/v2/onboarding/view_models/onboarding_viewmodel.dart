@@ -4,13 +4,13 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../models/user_session.dart';
-import '../../../../support/utils/mobile_router.dart';
 import '../../../../support/utils/session_manager.dart';
-import '../../../home/home_factory.dart';
 import '../../../auth/services/auth_storage.dart';
+import '../../../home/home_factory.dart';
 import '../../../menu/registration_steps/registration_steps_view_controller.dart';
-import '../../../register_company/di/register_company_factory.dart';
 import '../../../scheduling/di/scheduling_factory.dart';
+import '../../../terms/data/enums/terms_kind_enum.dart';
+import '../../../terms/repositories/terms_repository.dart';
 import '../data/models/onboarding_enums.dart';
 import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
@@ -19,6 +19,7 @@ class OnboardingViewModel extends ChangeNotifier {
   final OnboardingRepository onboardingRepository;
   final AuthStorage authStorage;
   final SessionManagerProtocol _sessionManager = SessionManager.instance;
+  final TermsRepository termsRepository;
 
   OnboardingModel onboardingModel;
 
@@ -31,6 +32,7 @@ class OnboardingViewModel extends ChangeNotifier {
     required this.onboardingRepository,
     required this.onboardingModel,
     required this.authStorage,
+    required this.termsRepository,
   });
 
   AsyncResult<Unit> logout() async {
@@ -49,12 +51,20 @@ class OnboardingViewModel extends ChangeNotifier {
     try {
       final response = await onboardingRepository.getCurrentOpeningStep();
 
+      final bankingTerms = await termsRepository.getLatestTermByKind(
+        TermsKindEnum.bankingTerms,
+      );
+
+      final bankingTerm = bankingTerms.getOrNull();
+
       final currentStep = response.getOrThrow().step;
+
       final currentAnswer = response.getOrThrow().currentQuestion;
 
       onboardingModel = onboardingModel.copyWith(
         currentStep: currentStep,
         currentAnswer: currentAnswer,
+        bankingTerm: bankingTerm,
       );
 
       notifyListeners();
@@ -86,6 +96,14 @@ class OnboardingViewModel extends ChangeNotifier {
 
       if (screen == null) {
         return Failure(Exception('Invalid onboarding step'));
+      }
+
+      final bankingTerm = onboardingModel.bankingTerm;
+
+      if (bankingTerm != null) {
+        await termsRepository.acceptTerms([
+          bankingTerm.id,
+        ]);
       }
 
       return Success(screen);

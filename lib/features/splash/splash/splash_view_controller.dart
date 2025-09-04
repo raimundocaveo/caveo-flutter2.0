@@ -5,6 +5,7 @@ import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
+import '../../connection/di/connection_factory.dart';
 import '../../home/home_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
@@ -18,6 +19,7 @@ abstract class SplashProtocol extends SplashViewModelProtocol {
   Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
+  Future<bool> verifyIfHasTerms();
   Future<void> Function()? initTracking;
 }
 
@@ -46,33 +48,53 @@ class _SplashViewControllerState extends State<SplashViewController> {
   void _bind() {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
+
+      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     };
 
     widget.viewModel.onHasSession = () async {
-      final bankAccountStatus =
-          await GetBankAccountStatusUseCase(routes: BankingRoutes())
-              .getBankAccountStatus();
+      try {
+        final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
 
-      final remoteConfig = RemoteConfigProvider.instance;
+        final remoteConfig = RemoteConfigProvider.instance;
 
-      final isFeatureEnabled = remoteConfig
-          .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
-      if (!mounted) return;
+        final hasTerms = await widget.viewModel.verifyIfHasTerms();
 
-      final isPendingVerification =
-          bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
-              bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+        if (!mounted) return;
 
-      if (!isPendingVerification || !isFeatureEnabled) {
+        if (hasTerms) {
+          await Navigator.pushReplacementNamed(context, '/terms');
+          return;
+        }
+
+        final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+
+        if (!isPendingVerification || !isFeatureEnabled) {
+          await Navigator.pushReplacementNamed(
+            context,
+            HomeFactory.route,
+          );
+
+          return;
+        }
+
+        if (!mounted) return;
+
+        await Navigator.pushReplacementNamed(
+          context,
+          BankingFactory.onboardingBankingRoute,
+        );
+      } on Exception catch (e, s) {
+        debugPrint('error: $e');
+
+        debugPrint('stack trace: $s');
+
+        if (!mounted) return;
+
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
-        return;
       }
-
-      if (!mounted) return;
-
-      await Navigator.pushReplacementNamed(
-          context, BankingFactory.onboardingBankingRoute);
     };
 
     widget.viewModel.onHasNotSession = () async {
@@ -89,7 +111,9 @@ class _SplashViewControllerState extends State<SplashViewController> {
       }
 
       await Navigator.pushReplacementNamed(
-          context, OnboardingFactory.onboardingRoute);
+        context,
+        OnboardingFactory.onboardingRoute,
+      );
     };
   }
 }

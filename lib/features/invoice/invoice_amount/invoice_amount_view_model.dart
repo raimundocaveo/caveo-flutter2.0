@@ -1,16 +1,15 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:flutter/material.dart';
-
+import 'package:sentry_flutter/sentry_flutter.dart';
+import '../../../api/routes/profile_routes.dart';
 import '../../../models/invoice.dart';
+import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
-import '../../banking/use_cases/tax_simulator_use_case.dart';
-import '../../client_flow/use_cases/update_client_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
-import '../../../api/routes/profile_routes.dart';
+import '../../banking/use_cases/tax_simulator_without_billing_use_case.dart';
+import '../../client_flow/use_cases/update_client_use_case.dart';
 import 'invoice_amount_view_controller.dart';
 
 class InvoiceAmountViewModel extends InvoiceAmountProtocol {
@@ -20,13 +19,26 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   final bool isEditable;
   final UpdateClientUseCaseProtocol updateClientUseCase;
   final TaxSimulatorUseCaseProtocol taxSimulatorUseCase;
+  final GetUserProfileUseCaseProtocol getUserProfileUseCase;
+  bool _isLoading = false;
+
   @override
-  TaxSimulateResponse? taxSimulationResult;
-  bool _shouldShowTaxSimulation = false;
+  ValueNotifier<TaxSimulateResponse?> taxSimulationResult =
+      ValueNotifier<TaxSimulateResponse?>(null);
+
+  Myself? profile;
+
   @override
-  bool get shouldShowTaxSimulation => _shouldShowTaxSimulation;
+  ValueNotifier<bool> isNationalSimpleOptantNotifier =
+      ValueNotifier<bool>(false);
+
+  final ValueNotifier<bool> _shouldShowTaxSimulation =
+      ValueNotifier<bool>(false);
+  @override
+  ValueNotifier<bool> get shouldShowTaxSimulation => _shouldShowTaxSimulation;
   @override
   final TextEditingController controller = TextEditingController();
+
   Timer? _debounce;
 
   InvoiceAmountViewModel({
@@ -34,6 +46,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     required this.isEditable,
     required this.updateClientUseCase,
     required this.taxSimulatorUseCase,
+    required this.getUserProfileUseCase,
   }) {
     controller.text = invoice.amount?.toMoney() ?? '';
 
@@ -52,35 +65,44 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
 
   Future<String?> getDocumentNumber() async {
     try {
-      final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      final userInfo =
+          await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
-    } on DioError catch (e, stackTrace) {
+    } on DioException catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
       return null;
     }
   }
 
   Future<void> simulateTaxes() async {
-    if (_invoiceAmount == 0) {
-      _shouldShowTaxSimulation = false;
+    debugPrint('Simulating taxes with amount: $_invoiceAmount');
+    if (invoiceAmount.moneyToDouble() <= 1.0) {
+      _shouldShowTaxSimulation.value = false;
       notifyListeners();
       return;
     }
 
+    _isLoading = true;
+
     try {
       final documentNumber = await getDocumentNumber();
       if (documentNumber == null) {
-        _shouldShowTaxSimulation = false;
+        _shouldShowTaxSimulation.value = false;
         notifyListeners();
         return;
       }
-      final result = await taxSimulatorUseCase.execute(value: _invoiceAmount, documentNumber: documentNumber );
-      taxSimulationResult = result;
-      _shouldShowTaxSimulation = true;
+      final result = await taxSimulatorUseCase.execute(
+        value: _invoiceAmount,
+        documentNumber: documentNumber,
+      );
+      taxSimulationResult.value = result;
+      _shouldShowTaxSimulation.value = true;
       notifyListeners();
-    } catch (e) {
-      _shouldShowTaxSimulation = false;
+    } on Exception catch (_) {
+      _shouldShowTaxSimulation.value = false;
       notifyListeners();
+    } finally {
+      _isLoading = false;
     }
   }
 
@@ -138,5 +160,19 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
   }
 
   @override
-  bool get isButtonDisabled => !_shouldShowTaxSimulation;
+  bool get isButtonDisabled => !_shouldShowTaxSimulation.value;
+  @override
+  bool get isLoading => _isLoading;
+
+  @override
+  Future<Myself> getUserProfile() async {
+    final response = await getUserProfileUseCase.execute();
+
+    isNationalSimpleOptantNotifier.value =
+        response.enterprises?.first.isNationalSimpleOptant ?? true;
+
+    notifyListeners();
+
+    return response;
+  }
 }

@@ -16,7 +16,9 @@ class StepRegistration {
         title = map['title'],
         description = map['description'],
         status = RegistrationStatusEnum.fromIndex(map['status']),
-        subSteps = map['substeps'] != null ? StepRegistration.fromMapList(map['substeps']) : null;
+        subSteps = map['substeps'] != null
+            ? StepRegistration.fromMapList(map['substeps'])
+            : null;
 
   static List<StepRegistration> fromMapList(List<dynamic> maps) {
     return maps.map((map) => StepRegistration.fromMap(map)).toList();
@@ -25,15 +27,27 @@ class StepRegistration {
 
 extension StepRegistrations on List<StepRegistration> {
   int get countCompleteRegistrations {
-    return where((registration) => registration.status == RegistrationStatusEnum.complete).length;
+    return where((registration) =>
+        registration.status == RegistrationStatusEnum.complete).length;
   }
 
   int? get currentStepIndex {
-    final currentIndex = indexWhere((step) => step.status == RegistrationStatusEnum.progress);
+    final currentIndex =
+        indexWhere((step) => step.status == RegistrationStatusEnum.progress);
     return currentIndex != -1 ? currentIndex : null;
   }
 
   int get lastStepIndex {
     return indexWhere((step) => step == last);
+  }
+}
+
+extension SeparatedExtension<E> on List<E> {
+  List<E> separated(E separator) {
+    if (isEmpty) return [];
+    return expand((e) sync* {
+      yield e;
+      if (e != last) yield separator;
+    }).toList();
   }
 }

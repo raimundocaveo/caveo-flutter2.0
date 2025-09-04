@@ -6,15 +6,16 @@ import '../features/app_informations/data/repositories/app_informations_reposito
 import '../features/auth/providers/auth_providers.dart';
 import '../features/auth/services/auth_storage.dart';
 import '../features/auth/services/auth_storage_impl.dart';
+import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
+import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../features/splash/view_model/splash_viewmodel.dart';
+import '../features/terms/providers/terms_providers.dart';
+import '../features/terms/repositories/terms_repository.dart';
 import '../features/user/data/repository/user_repository.dart';
 import '../features/user/data/repository/user_repository_impl.dart';
 import '../features/user/services/user_storage.dart';
 import '../features/user/services/user_storage_impl.dart';
 import '../features/v2/onboarding/providers/onboarding_providers.dart';
-import '../features/v2/onboarding/view_models/help_button_viewmodel.dart';
-import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
-import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../support/utils/push_notification.dart';
 import '../support/utils/session_manager.dart';
 import 'caveo_app.dart';
@@ -111,12 +112,14 @@ class AppModule extends StatelessWidget {
                 authStorage: context.read<AuthStorage>()),
           ),
         ),
+        ...TermsProviders().execute(),
         Provider<SplashViewModel>(
           create: (context) => SplashViewModel(
             context.read<AuthStorage>(),
             context.read<RedirectPageUseCase>(),
             context.read<UserStorage>(),
             context.read<AppInformationsRepository>(),
+            context.read<TermsRepository>(),
           ),
         ),
         ...OnboardingProviders().execute(),
