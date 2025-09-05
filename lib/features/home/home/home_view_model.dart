@@ -248,7 +248,8 @@ class HomeViewModel extends HomeProtocol
     try {
       await Future.wait(futures);
       _checkTaxesAlert(taxes: bankingTaxes);
-      await getTaxPreview(_profile);
+      // will be implemented later
+      // await getTaxPreview(_profile);
     } on DioException catch (e) {
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ??
@@ -866,6 +867,16 @@ class HomeViewModel extends HomeProtocol
         taxDueDate: deadline.monthName(),
       );
     }
+
+    final pending = taxes.where((element) =>
+        element.status == BankingTaxStatus.pending ||
+        element.status == BankingTaxStatus.expired);
+
+    // Calculate total value of pending taxes instead get previewTax(the feature will be implemented later)
+    _totalPendingTaxes = pending.fold(
+      0,
+      (previousValue, element) => previousValue + element.value.toDouble(),
+    );
 
     notifyListeners();
   }
