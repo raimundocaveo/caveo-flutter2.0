@@ -12,8 +12,10 @@ class PayerAPIModel {
   });
 
   factory PayerAPIModel.fromJson(Map<String, dynamic> json) {
+    final isNotEmptyCPF =
+        (json['cpf'] != null && json['cpf'].toString().isNotEmpty);
     return PayerAPIModel(
-      documentNumber: json['cpf'] ?? json['cnpj'],
+      documentNumber: isNotEmptyCPF ? json['cpf'] : json['cnpj'],
       name: json['name'],
       email: json['email'],
       id: json['id'],

@@ -74,6 +74,8 @@ class PayerProvider {
               context.read<CreateEnterpriseRepository>(),
           userProfile: context.read<UserProfile>(),
           checkPayerExistRepository: context.read<CheckPayerExistRepository>(),
+          getPayerByDocumentNumberRepository:
+              context.read<GetPayerByDocumentNumberRepository>(),
         ),
       ),
     ];

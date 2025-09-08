@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
+import '../../../payer/ui/data/get_payer_by_document_number_repository.dart';
+import '../../../payer/ui/data/models/payer_api_model.dart';
 import '../../../payer/ui/data/repository/check_payer_exist_repository.dart';
 import '../../data/repository/consult_enterprise_data_repository.dart';
 import '../../data/repository/create_enterprise_repository.dart';
@@ -11,10 +13,13 @@ class CreatePayerViewModel extends ChangeNotifier {
   final ConsultEnterpriseDataRepository _consultEnterpriseDataRepository;
   final CreateEnterpriseRepository _createEnterpriseRepository;
   final CheckPayerExistRepository _checkPayerExistRepository;
+  final GetPayerByDocumentNumberRepository getPayerByDocumentNumberRepository;
   final UserProfile userProfile;
   late final consultEnterpriseCommand = Command1(_consultEnterprise);
   late final createPayerCommand = Command0(_createPayer);
   late final canCreatePayerCommand = Command1(_checkPayerExist);
+  late final getPayerByDocumentNumberCommand =
+      Command1(_getPayerByDocumentNumber);
 
   late ConsultEnterprise _enterpriseData;
 
@@ -34,6 +39,7 @@ class CreatePayerViewModel extends ChangeNotifier {
     required CreateEnterpriseRepository createEnterpriseRepository,
     required this.userProfile,
     required CheckPayerExistRepository checkPayerExistRepository,
+    required this.getPayerByDocumentNumberRepository,
   })  : _consultEnterpriseDataRepository = consultEnterpriseDataRepository,
         _createEnterpriseRepository = createEnterpriseRepository,
         _checkPayerExistRepository = checkPayerExistRepository;
@@ -109,5 +115,32 @@ class CreatePayerViewModel extends ChangeNotifier {
     }
 
     return const Success(unit);
+  }
+
+  AsyncResult<PayerAPIModel> _getPayerByDocumentNumber(
+    String payerDocumentNumber,
+  ) async {
+    final documentNumber = userProfile.enterprises.first.documentNumber;
+
+    if (documentNumber == null) {
+      return Failure(Exception('Número do documento da empresa é vazio'));
+    }
+
+    final response = await getPayerByDocumentNumberRepository.execute(
+      documentNumber,
+      payerDocumentNumber,
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar pagador'));
+    }
+
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Pagador não encontrado'));
+    }
+
+    return Success(data);
   }
 }
