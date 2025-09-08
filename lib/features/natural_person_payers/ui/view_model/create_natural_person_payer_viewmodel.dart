@@ -3,6 +3,9 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../shared/services/address/address-service.dart';
+import '../../../invoice/model/invoice_api_model.dart';
+import '../../../payer/ui/data/get_payer_by_document_number_repository.dart';
+import '../../../payer/ui/data/models/payer_api_model.dart';
 import '../../../payer/ui/data/repository/check_payer_exist_repository.dart';
 import '../../data/repository/create_natural_person_payer_repository.dart';
 import '../../domain/natural_person_payer_form_entity.dart';
@@ -14,12 +17,16 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
   final AddressService addressService;
   final UserProfile userProfile;
   CreateNaturalPersonRepository createNaturalPersonRepository;
+  GetPayerByDocumentNumberRepository getPayerByDocumentNumberRepository;
   CheckPayerExistRepository checkPayerExistRepository;
   late final canCreatePayerCommand = Command1(_checkPayerExist);
 
   late final updateZipCodeCommand = Command1(_updateZipCode);
   late final confirmDataCommand = Command0(_confirmDataPersonalPayer);
   late final createPayerCommand = Command0(_createPayer);
+  late final getPayerByDocumentNumberCommand = Command1(
+    _getPayerByDocumentNumber,
+  );
 
   CreateNaturalPersonPayerViewModel({
     required NaturalPersonPayerFormEntityRaw formEntity,
@@ -27,6 +34,7 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
     required this.userProfile,
     required this.createNaturalPersonRepository,
     required this.checkPayerExistRepository,
+    required this.getPayerByDocumentNumberRepository,
   }) : _formEntityRaw = formEntity;
 
   NaturalPersonPayerFormEntityRaw get formEntityRaw => _formEntityRaw;
@@ -153,5 +161,32 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
     }
 
     return const Success(unit);
+  }
+
+  AsyncResult<PayerAPIModel> _getPayerByDocumentNumber(
+    String payerDocumentNumber,
+  ) async {
+    final documentNumber = userProfile.enterprises.first.documentNumber;
+
+    if (documentNumber == null) {
+      return Failure(Exception('Número do documento da empresa é vazio'));
+    }
+
+    final response = await getPayerByDocumentNumberRepository.execute(
+      documentNumber,
+      payerDocumentNumber,
+    );
+
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar pagador'));
+    }
+
+    final payer = response.getOrNull();
+
+    if (payer == null) {
+      return Failure(Exception('Pagador não encontrado'));
+    }
+
+    return Success(payer);
   }
 }
