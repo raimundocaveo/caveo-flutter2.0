@@ -226,6 +226,9 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             SizedBox(
                               height: Tokens.spacing.s20,
                             ),
+                            Divider(
+                              color: Tokens.colors.darkBackground.s50,
+                            ),
                             Visibility(
                               visible: viewModel.canDownloadFile(),
                               child: const InvoiceDownloadSectionWidget(),
