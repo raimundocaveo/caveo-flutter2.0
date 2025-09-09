@@ -8,6 +8,7 @@ import '../../../../design-system/tokens.dart';
 import '../../../business_payers/domain/business_payer_entity.dart';
 import '../../data/repository/cancel_invoice_repository.dart';
 import '../../data/repository/get_invoice_repository.dart';
+import '../../data/repository/send_invoice_communication_repository.dart';
 import '../../domain/entities/invoice.dart';
 import '../../domain/entities/payer.dart';
 import '../../domain/entities/service_city.dart';
@@ -20,14 +21,38 @@ import '../model/invoice_detail.dart';
 class InvoiceDetailViewModel extends ChangeNotifier {
   final GetInvoiceRepository _getInvoiceRepository;
   final CancelInvoiceRepository _cancelInvoiceRepository;
+  final SendInvoiceCommunicationRepository _sendInvoiceCommunicationRepository;
   final UserProfile _userProfile;
 
   late final getInvoiceCommand = Command1(_getInvoice);
   late final downloadFileCommand = Command1(_downloadFile);
   late final cancelInvoiceCommand = Command1(_cancelInvoice);
+  late final resendInvoiceCommand = Command0(_resendInvoice);
+
+  InvoiceDetailViewModel({
+    required GetInvoiceRepository getInvoiceRepository,
+    required CancelInvoiceRepository cancelInvoiceRepository,
+    required UserProfile userProfile,
+    required SendInvoiceCommunicationRepository
+        sendInvoiceCommunicationRepository,
+  })  : _getInvoiceRepository = getInvoiceRepository,
+        _cancelInvoiceRepository = cancelInvoiceRepository,
+        _sendInvoiceCommunicationRepository =
+            sendInvoiceCommunicationRepository,
+        _userProfile = userProfile;
+
   InvoiceDetail? _invoice;
 
   InvoiceDetail? get invoice => _invoice;
+
+  int _attempts = 0;
+
+  int get sendAttempts => _attempts;
+
+  void increaseSendAttempts() {
+    _attempts++;
+    notifyListeners();
+  }
 
   AsyncResult<Unit> _downloadFile(String? url) async {
     if (url == null || url.isEmpty) {
@@ -49,6 +74,14 @@ class InvoiceDetailViewModel extends ChangeNotifier {
     }
 
     return true;
+  }
+
+  bool get isSendAttemptingLimitExceeded {
+    if (invoice == null) {
+      return false;
+    }
+
+    return _attempts >= 3;
   }
 
   Map<String, Color> _statusTitleColor() {
@@ -84,14 +117,6 @@ class InvoiceDetailViewModel extends ChangeNotifier {
     return 'Cancelar nota fiscal';
   }
 
-  InvoiceDetailViewModel({
-    required GetInvoiceRepository getInvoiceRepository,
-    required CancelInvoiceRepository cancelInvoiceRepository,
-    required UserProfile userProfile,
-  })  : _getInvoiceRepository = getInvoiceRepository,
-        _cancelInvoiceRepository = cancelInvoiceRepository,
-        _userProfile = userProfile;
-
   AsyncResult<Unit> _getInvoice(String invoiceId) async {
     final result = await _getInvoiceRepository.getInvoiceById(invoiceId);
     if (result.isError()) {
@@ -107,6 +132,7 @@ class InvoiceDetailViewModel extends ChangeNotifier {
     }
 
     _invoice = response;
+    _attempts = _invoice?.sendCommunicationAttempt ?? 0;
 
     return const Success(unit);
   }
@@ -127,6 +153,38 @@ class InvoiceDetailViewModel extends ChangeNotifier {
 
     final status = _invoice?.status;
     return status == InvoiceStatusValueObject.emitted();
+  }
+
+  bool get canDownloadPDF {
+    if (_invoice == null) {
+      return false;
+    }
+
+    return _invoice?.pdfFileUrl != null;
+  }
+
+  bool get canDownloadXML {
+    if (_invoice == null) {
+      return false;
+    }
+
+    return _invoice?.xmlFileUrl != null;
+  }
+
+  bool get canDownloadRANFS {
+    if (_invoice == null) {
+      return false;
+    }
+
+    return _invoice?.ranfsFileUrl != null;
+  }
+
+  bool get canResendInvoice {
+    if (_invoice == null) {
+      return false;
+    }
+
+    return canDownloadPDF || canDownloadXML;
   }
 
   bool get canCancelInvoice {
@@ -208,5 +266,28 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       expectedDate: InvoiceExpectedDateValueObject.empty()
         ..value = invoice.expectedDate ?? DateTime.now(),
     );
+  }
+
+  AsyncResult<Unit> _resendInvoice() async {
+    if (_invoice == null) {
+      return Failure(Exception('No invoice to resend'));
+    }
+
+    final invoiceId = int.tryParse(_invoice!.id.toString());
+
+    if (invoiceId == null) {
+      return Failure(Exception('Invalid invoice ID'));
+    }
+
+    final response = await _sendInvoiceCommunicationRepository.send(
+      invoiceId,
+    );
+
+    if (response.isError()) {
+      return Failure(response.exceptionOrNull() ??
+          Exception('Erro ao reenviar nota fiscal'));
+    }
+
+    return const Success(unit);
   }
 }

@@ -12,6 +12,7 @@ class InvoiceDetail {
   final ServiceRecipient serviceRecipient;
   final InvoiceStatusValueObject status;
   final InvoiceServiceLocation cityDetail;
+  final int sendCommunicationAttempt;
   final DateTime? expectedDate;
   final String? pdfFileUrl;
   final String? xmlFileUrl;
@@ -26,6 +27,7 @@ class InvoiceDetail {
     required this.status,
     required this.expectedDate,
     required this.cityDetail,
+    required this.sendCommunicationAttempt,
     this.pdfFileUrl,
     this.xmlFileUrl,
     this.ranfsFileUrl,

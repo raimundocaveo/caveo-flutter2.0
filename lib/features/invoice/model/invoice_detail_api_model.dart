@@ -12,6 +12,7 @@ class InvoiceDetailApiModel {
   final Enterprise enterprise;
   final Payer payer;
   final CityInfo cityInfo;
+  final int sendCommunicationAttempt;
 
   InvoiceDetailApiModel({
     required this.id,
@@ -27,6 +28,7 @@ class InvoiceDetailApiModel {
     required this.enterprise,
     required this.payer,
     required this.cityInfo,
+    required this.sendCommunicationAttempt,
   });
 
   factory InvoiceDetailApiModel.fromJson(Map<String, dynamic> json) {
@@ -44,6 +46,7 @@ class InvoiceDetailApiModel {
       enterprise: Enterprise.fromJson(json['enterprise']),
       payer: Payer.fromJson(json['payer']),
       cityInfo: CityInfo.fromJson(json['cityInfo']),
+      sendCommunicationAttempt: json['sendCommunicationAttempt'] ?? 0,
     );
   }
 }

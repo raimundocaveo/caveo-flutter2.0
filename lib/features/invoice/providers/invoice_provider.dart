@@ -20,6 +20,8 @@ import '../data/repository/get_invoice_repository.dart';
 import '../data/repository/get_invoice_repository_impl.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../data/repository/get_most_recent_issue_invoice_repository_impl.dart';
+import '../data/repository/send_invoice_communication_repository.dart';
+import '../data/repository/send_invoice_communication_repository_impl.dart';
 import '../data/repository/update_invoice_repository.dart';
 import '../data/repository/update_invoice_repository_impl.dart';
 import '../data/services/cancel_invoice_gateway.dart';
@@ -147,11 +149,18 @@ class InvoiceProviders {
           gateway: context.read<CancelInvoiceGateway>(),
         ),
       ),
+      Provider<SendInvoiceCommunicationRepository>(
+        create: (context) => SendInvoiceCommunicationRepositoryImpl(
+          AsyncHttpClient(type: HttpClientType.accountingService),
+        ),
+      ),
       ChangeNotifierProvider<InvoiceDetailViewModel>(
         create: (context) => InvoiceDetailViewModel(
           getInvoiceRepository: context.read<GetInvoiceRepository>(),
           cancelInvoiceRepository: context.read<CancelInvoiceRepository>(),
           userProfile: context.read<UserProfile>(),
+          sendInvoiceCommunicationRepository:
+              context.read<SendInvoiceCommunicationRepository>(),
         ),
       ),
     ];
