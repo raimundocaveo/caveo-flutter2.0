@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 2.94.0+203
+version: 2.95.0+203
 description: A new Flutter project.
 
 environment:
@@ -12,7 +12,6 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   # UI
-  fl_chart: ^0.61.0
   expandable: ^5.0.1
   flutter_svg: ^2.0.4
   flutter_svg_icons: any
@@ -91,6 +90,7 @@ dependencies:
 dependency_overrides:
   ffi: 2.0.1
   built_value: 8.6.3
+  intl: 0.19.0
 
 dev_dependencies:
   flutter_test:
@@ -116,6 +116,7 @@ flutter:
     - assets/images/png/
     - assets/images/svg/
     - assets/animations/
+    - shorebird.yaml
   fonts:
     - family: CaveoIcons
       fonts:
