@@ -192,7 +192,12 @@ class _NaturalPersonPayerAddressScreenState
       title: '',
       body: SingleChildScrollView(
         reverse: true,
-        padding: EdgeInsets.all(Tokens.spacing.s20),
+        padding: EdgeInsets.only(
+          left: Tokens.spacing.s20,
+          right: Tokens.spacing.s20,
+          top: Tokens.spacing.s20,
+          bottom: MediaQuery.of(context).viewInsets.bottom + Tokens.spacing.s20,
+        ),
         child: Form(
           key: _formKey,
           child: Column(
