@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:provider/provider.dart';
+import 'package:result_dart/result_dart.dart' as result_dart;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../api/routes/banking_routes.dart';
@@ -37,6 +38,7 @@ import '../../billing_chart/uses_case/bar_chart_use_case.dart';
 import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
+import '../../invoice/data/repository/current_billing_repository.dart';
 import '../../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -98,25 +100,28 @@ class HomeViewModel extends HomeProtocol
   final GetNotificationsCountUseCaseProtocol getNotificationsCountUseCase;
   final GetAllTaxesUseCase getTaxes;
   final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
+  final CurrentBillingRepository currentBillingRepository;
 
-  HomeViewModel(
-      {required this.l10n,
-      required this.pageController,
-      required this.barChartUseCase,
-      required this.billingChartUseCase,
-      required this.profileAccountUseCase,
-      required this.validateDigitalCertificateUseCase,
-      required this.getOverdueTaxesUseCase,
-      required this.getBankAccountStatusUseCase,
-      required this.sendFaceRecognitionKeysUseCase,
-      required this.getProfileUseCase,
-      required this.getBankAccountUseCase,
-      required this.getMontlyInvoicesDatayUseCase,
-      required this.getPixKeyUseCase,
-      required this.getNotificationsCountUseCase,
-      required this.getTaxes,
-      required this.getAutomaticPaymentStatusUseCase,
-      required this.userProfile}) {
+  HomeViewModel({
+    required this.l10n,
+    required this.pageController,
+    required this.barChartUseCase,
+    required this.billingChartUseCase,
+    required this.profileAccountUseCase,
+    required this.validateDigitalCertificateUseCase,
+    required this.getOverdueTaxesUseCase,
+    required this.getBankAccountStatusUseCase,
+    required this.sendFaceRecognitionKeysUseCase,
+    required this.getProfileUseCase,
+    required this.getBankAccountUseCase,
+    required this.getMontlyInvoicesDatayUseCase,
+    required this.getPixKeyUseCase,
+    required this.getNotificationsCountUseCase,
+    required this.getTaxes,
+    required this.getAutomaticPaymentStatusUseCase,
+    required this.userProfile,
+    required this.currentBillingRepository,
+  }) {
     _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
   }
 
@@ -241,7 +246,7 @@ class HomeViewModel extends HomeProtocol
       verifyIfUserHasBankingAccount(),
       startPollingForAccountStatus(),
       getAccountBalance(),
-      getMontlyInvoicesData(),
+      getCurrentBilling(),
       getNotificationsCount(),
     ];
 
@@ -270,6 +275,28 @@ class HomeViewModel extends HomeProtocol
         timer.cancel();
       }
     });
+  }
+
+  result_dart.AsyncResult<result_dart.Unit> getCurrentBilling() async {
+    final enterpriseDocumentNumber =
+        _profile?.enterprises?.first.documentNumber;
+
+    if (enterpriseDocumentNumber == null || enterpriseDocumentNumber.isEmpty) {
+      return result_dart.Failure(
+        Exception('Número do documento da empresa é nulo ou vazio'),
+      );
+    }
+
+    return currentBillingRepository
+        .getCurrentBilling(documentNumber: enterpriseDocumentNumber)
+        .fold(
+      (data) {
+        _totalIssuedInvoices = data;
+        notifyListeners();
+        return const result_dart.Success(result_dart.unit);
+      },
+      (error) => result_dart.Failure(error),
+    );
   }
 
   @override
@@ -702,55 +729,55 @@ class HomeViewModel extends HomeProtocol
     }
   }
 
-  Future<void> getMontlyInvoicesData() async {
-    final date = DateTime.now();
+  // Future<void> getMontlyInvoicesData() async {
+  //   final date = DateTime.now();
 
-    barChartUseCase.execute(
-      starDate: DateTime(date.year).yyyyMMdd(),
-      endDate: date.yyyyMMdd(),
-      success: (listTotalBilling) {
-        _barChartData = listTotalBilling.map(
-          (amount) {
-            return BarChartBilling(
-                day: 1, duty: 0, billing: amount.amount, month: amount.month);
-          },
-        ).toList();
+  //   barChartUseCase.execute(
+  //     starDate: DateTime(date.year).yyyyMMdd(),
+  //     endDate: date.yyyyMMdd(),
+  //     success: (listTotalBilling) {
+  //       _barChartData = listTotalBilling.map(
+  //         (amount) {
+  //           return BarChartBilling(
+  //               day: 1, duty: 0, billing: amount.amount, month: amount.month);
+  //         },
+  //       ).toList();
 
-        _totalBarChart = listTotalBilling
-            .map((e) => e.amount)
-            .reduce((value, element) => value + element);
+  //       _totalBarChart = listTotalBilling
+  //           .map((e) => e.amount)
+  //           .reduce((value, element) => value + element);
 
-        _barChartData?.sort((a, b) => a.month.compareTo(b.month));
-      },
-      failure: (error) async {
-        await Sentry.captureException(error);
-      },
-    );
+  //       _barChartData?.sort((a, b) => a.month.compareTo(b.month));
+  //     },
+  //     failure: (error) async {
+  //       await Sentry.captureException(error);
+  //     },
+  //   );
 
-    try {
-      final invoices = await getMontlyInvoicesDatayUseCase.execute();
+  //   try {
+  //     final invoices = await getMontlyInvoicesDatayUseCase.execute();
 
-      if (invoices.faturado.isEmpty) {
-        return;
-      }
+  //     if (invoices.faturado.isEmpty) {
+  //       return;
+  //     }
 
-      final thisMonth = DateTime.now().month;
+  //     final thisMonth = DateTime.now().month;
 
-      final thisYear = DateTime.now().year;
+  //     final thisYear = DateTime.now().year;
 
-      final montlyTotal = invoices.faturado
-          .where(
-              (element) => element.mes == thisMonth && element.ano == thisYear)
-          .map((e) => e.valor)
-          .fold(0.0, (value, element) => value + element);
+  //     final montlyTotal = invoices.faturado
+  //         .where(
+  //             (element) => element.mes == thisMonth && element.ano == thisYear)
+  //         .map((e) => e.valor)
+  //         .fold(0.0, (value, element) => value + element);
 
-      _totalIssuedInvoices = montlyTotal;
-    } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'];
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting monthly invoices data');
-    }
-  }
+  //     _totalIssuedInvoices = montlyTotal;
+  //   } on DioException catch (e) {
+  //     final errorMessage = e.response?.data?['message'];
+  //     await Sentry.captureException(
+  //         errorMessage ?? 'Error getting monthly invoices data');
+  //   }
+  // }
 
   Future<void> getAutomaticPaymentStatus() async {
     try {
