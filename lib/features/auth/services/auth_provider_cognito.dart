@@ -101,7 +101,7 @@ class CognitoResponse {
 final class AuthProviderCognito implements AuthProvider {
   final Dio dio;
   final String _url = 'https://cognito-idp.us-east-1.amazonaws.com';
-  final String _clientId = '17vgaruvoknb2dk2mn78khvirk';
+  final String _clientId = '1nqkehivamfntd42se16qnhl3n';
 
   AuthProviderCognito({
     required this.dio,
