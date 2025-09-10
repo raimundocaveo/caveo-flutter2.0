@@ -16,5 +16,6 @@ abstract interface class OnboardingRepository {
     String? uf,
     String? name,
   });
+  AsyncResult<OpeningCity> getCity({required String name, required String uf});
   AsyncResult<Unit> saveOpeningStepAnswers(SaveAnswersRequest input);
 }

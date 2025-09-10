@@ -97,7 +97,7 @@ class BankDataViewModel extends BankDataProtocol {
     _account = response?.accountNumber ?? 'N/A';
     _accountDigit = response?.accountDigit ?? 'N/A';
     _pixKey = response?.accountPixKey ?? 'N/A';
-    _bankName = 'QI SOCIEDADE DE CRÉDITO DIRETO S.A.';
+    _bankName = '392 - QI SCD S.A.';
   }
 
   Future<void> getTransactionsLimits() async {

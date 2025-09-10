@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../api/routes/banking_routes.dart';
-import '../../api/routes/billing_chart_routes.dart';
 import '../../api/routes/notification_routes.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../api/routes/profile_routes.dart';
@@ -19,8 +18,6 @@ import '../banking/use_cases/get_montly_invoices_data_use_case.dart';
 import '../banking/use_cases/get_pix_key_use_case.dart';
 import '../banking/use_cases/get_user_profile_use_case.dart';
 import '../banking/use_cases/send_face_recognition_key_use_case.dart';
-import '../billing_chart/uses_case/bar_chart_use_case.dart';
-import '../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../invoice/data/repository/current_billing_repository_impl.dart';
 import '../notifications/use_cases/get_notifications_count_use_case.dart';
@@ -39,10 +36,7 @@ class HomeFactory {
     final paymentRoutes = PaymentRoutes();
     final l10n = Localize.instance.l10n;
     final pageController = PageController();
-    final billingChartRoutes = BillingChartRoutes();
     final profileAccountUseCase = ProfileUseCase(routes: routes);
-    final barChartUseCase = BarChartUseCase(routes: billingChartRoutes);
-    final billingChartUseCase = BillingChartUseCase(routes: billingChartRoutes);
     final remoteConfig = RemoteConfigProvider.instance;
     final validateDigitalCertificateUseCase =
         ValidateDigitalCertificateUseCase(remoteConfig);
@@ -69,8 +63,6 @@ class HomeFactory {
     final viewModel = HomeViewModel(
       l10n: l10n,
       pageController: pageController,
-      barChartUseCase: barChartUseCase,
-      billingChartUseCase: billingChartUseCase,
       profileAccountUseCase: profileAccountUseCase,
       validateDigitalCertificateUseCase: validateDigitalCertificateUseCase,
       getOverdueTaxesUseCase: getOverdueTaxesUseCase,

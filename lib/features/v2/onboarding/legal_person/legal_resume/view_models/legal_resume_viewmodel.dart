@@ -83,13 +83,20 @@ class LegalResumeViewModel extends ChangeNotifier {
 
     updateEnterpriseLegalName('$userName LTDA');
 
+    final city = data.enterpriseInformation.address?.city ?? '';
+    final state = data.enterpriseInformation.address?.state ?? '';
+
+    final isResidentialAvailable =
+        await updateResidentialAvailabilty(city, state)
+            .fold((output) => output, (_) => false);
+
     updateEnterpriseOpeningAddress(
       EnterpriseAddress(
         addressType: data.enterpriseInformation.address?.addressType ??
             EnterprisePropertyType.virtualOffice,
-        isResidentialAvailable: false,
-        city: data.enterpriseInformation.address?.city ?? '',
-        state: data.enterpriseInformation.address?.state ?? '',
+        city: city,
+        isResidentialAvailable: isResidentialAvailable,
+        state: state,
         street: data.enterpriseInformation.address?.street ?? '',
         number: data.enterpriseInformation.address?.number ?? '',
         neighborhood: data.enterpriseInformation.address?.neighborhood ?? '',
@@ -155,6 +162,39 @@ class LegalResumeViewModel extends ChangeNotifier {
     }
 
     return const Success(unit);
+  }
+
+  AsyncResult<bool> updateResidentialAvailabilty(String name, String uf) async {
+    final city = await _onboardingRepository.getCity(name: name, uf: uf);
+    return city.fold(
+      (cityOutput) {
+        final residentialAvailability = _getPropertyType(cityOutput);
+
+        final isResidentialAvailable =
+            residentialAvailability != PropertyType.coworking;
+
+        return Success(isResidentialAvailable);
+      },
+      (error) {
+        return Failure(Exception('Falha ao obter cidade'));
+      },
+    );
+  }
+
+  PropertyType _getPropertyType(OpeningCity city) {
+    if (city.addressType == null) {
+      return PropertyType.coworking;
+    }
+
+    if (city.addressType == PropertyType.physicalAddress) {
+      return PropertyType.physicalAddress;
+    }
+
+    if (city.addressType == PropertyType.both) {
+      return PropertyType.both;
+    }
+
+    return PropertyType.coworking;
   }
 
   void updateEnterpriseOpeningAddress(EnterpriseAddress address) {
@@ -251,6 +291,7 @@ class LegalResumeViewModel extends ChangeNotifier {
     final data = response.getOrNull();
 
     if (data == null) {
+
       return Failure(Exception('Erro ao salvar informações da empresa'));
     }
 

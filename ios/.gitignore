@@ -35,7 +35,6 @@ fastlane/test_output
 iOSInjectionProject/
 
 # Lockfiles
-Podfile.lock
 Gemfile.lock
 
 # Ruby Version Manager

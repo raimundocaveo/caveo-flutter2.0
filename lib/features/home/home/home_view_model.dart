@@ -4,13 +4,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:provider/provider.dart';
 import 'package:result_dart/result_dart.dart' as result_dart;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../api/routes/banking_routes.dart';
 import '../../../core/domain/entities/user_profile.dart';
-import '../../../models/graphic.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -29,13 +27,6 @@ import '../../banking/use_cases/get_pix_key_use_case.dart';
 import '../../banking/use_cases/get_unsigned_terms_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
-import '../../billing_chart/bar_chart/bar_chart_view.dart';
-import '../../billing_chart/bar_chart/bar_chart_view_model.dart';
-import '../../billing_chart/billing_chart/billing_chart_view.dart';
-import '../../billing_chart/billing_chart/billing_chart_view_model.dart';
-import '../../billing_chart/models/bar_chart_billing.dart';
-import '../../billing_chart/uses_case/bar_chart_use_case.dart';
-import '../../billing_chart/uses_case/billing_chart_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../invoice/data/repository/current_billing_repository.dart';
@@ -48,11 +39,8 @@ import 'domain/home_alerts.dart';
 import 'domain/pending_taxes_alert.dart';
 import 'home_view_controller.dart';
 
-class HomeViewModel extends HomeProtocol
-    implements BillingChartViewModelDelegate {
+class HomeViewModel extends HomeProtocol {
   int _currentChart = 0;
-  late int _currentSectionBillingChart;
-  List<bool> _isSelectedCharts = [true, false];
   final ListHomeAlerts _homeAlerts = ListHomeAlerts(alerts: []);
 
   bool? _isVisibleMoney;
@@ -78,17 +66,8 @@ class HomeViewModel extends HomeProtocol
 
   Myself? _profile;
 
-  double _totalBarChart = 0;
-
-  List<BillingChart>? _graphicMonth;
-  BillingChart? _currentDataBillingChart;
-  List<BarChartBilling>? _barChartData;
-  final UserProfile userProfile;
-
   final Localization l10n;
-  final BarCharttUseCaseProtocol barChartUseCase;
   final ProfileUseCaseProtocol profileAccountUseCase;
-  final BillingChartUseCaseProtocol billingChartUseCase;
   final ValidateDigitalCertificateUseCase validateDigitalCertificateUseCase;
   final GetOverdueTaxesUseCase getOverdueTaxesUseCase;
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
@@ -101,12 +80,11 @@ class HomeViewModel extends HomeProtocol
   final GetAllTaxesUseCase getTaxes;
   final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
   final CurrentBillingRepository currentBillingRepository;
+  final UserProfile userProfile;
 
   HomeViewModel({
     required this.l10n,
     required this.pageController,
-    required this.barChartUseCase,
-    required this.billingChartUseCase,
     required this.profileAccountUseCase,
     required this.validateDigitalCertificateUseCase,
     required this.getOverdueTaxesUseCase,
@@ -121,9 +99,7 @@ class HomeViewModel extends HomeProtocol
     required this.getAutomaticPaymentStatusUseCase,
     required this.userProfile,
     required this.currentBillingRepository,
-  }) {
-    _currentSectionBillingChart = userHasBankingAccount ? 0 : 1;
-  }
+  });
 
   @override
   final PageController pageController;
@@ -200,9 +176,6 @@ class HomeViewModel extends HomeProtocol
   Timer? _pollingTimerAccountStatus;
   final int _poolingIntervalForAccountStatus =
       60; // #TODO: Get it from a websocket
-
-  Timer? _pollingTimerChartData;
-  final int _poolingIntervalForChartData = 60; // #TODO: Get it from a websocket
 
   bool _hasPixKey = false;
 
@@ -300,32 +273,6 @@ class HomeViewModel extends HomeProtocol
   }
 
   @override
-  BillingChartViewModeProtocol get billingChartViewModel {
-    return BillingChartViewModel(
-      currentData: _currentDataBillingChart,
-      selectedCharts: _isSelectedCharts,
-      isVisible: isVisibleMoney,
-      billingViewModelDelegate: this,
-      currentSection: _currentSectionBillingChart,
-      balance: balance,
-      totalIssuedInvoices: totalIssuedInvoices,
-      userHasActiveBankingAccount: userHasActiveBankingAccount,
-    );
-  }
-
-  @override
-  void didTapSectionChart(int index) {
-    if (index != _currentSectionBillingChart) {
-      _currentSectionBillingChart = index;
-      _currentDataBillingChart = _graphicMonth?[index];
-      _isSelectedCharts = _isSelectedCharts.map((valueChart) => false).toList();
-      _isSelectedCharts[index] = true;
-
-      notifyListeners();
-    }
-  }
-
-  @override
   Future<void> didTapDiscoverMore(String link) async {
     if (await canLaunchUrl(Uri.parse(link))) {
       await launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication);
@@ -341,16 +288,6 @@ class HomeViewModel extends HomeProtocol
     await loadInitialContent();
 
     _changeChartLoading(false);
-  }
-
-  @override
-  BarChartViewModelProtocol get barChartViewModel {
-    return BarChartViewModel(
-      l10n: l10n,
-      total: _totalBarChart,
-      isVisible: isVisibleMoney,
-      barInformation: _barChartData ?? [],
-    );
   }
 
   void getProfile() {
@@ -729,56 +666,6 @@ class HomeViewModel extends HomeProtocol
     }
   }
 
-  // Future<void> getMontlyInvoicesData() async {
-  //   final date = DateTime.now();
-
-  //   barChartUseCase.execute(
-  //     starDate: DateTime(date.year).yyyyMMdd(),
-  //     endDate: date.yyyyMMdd(),
-  //     success: (listTotalBilling) {
-  //       _barChartData = listTotalBilling.map(
-  //         (amount) {
-  //           return BarChartBilling(
-  //               day: 1, duty: 0, billing: amount.amount, month: amount.month);
-  //         },
-  //       ).toList();
-
-  //       _totalBarChart = listTotalBilling
-  //           .map((e) => e.amount)
-  //           .reduce((value, element) => value + element);
-
-  //       _barChartData?.sort((a, b) => a.month.compareTo(b.month));
-  //     },
-  //     failure: (error) async {
-  //       await Sentry.captureException(error);
-  //     },
-  //   );
-
-  //   try {
-  //     final invoices = await getMontlyInvoicesDatayUseCase.execute();
-
-  //     if (invoices.faturado.isEmpty) {
-  //       return;
-  //     }
-
-  //     final thisMonth = DateTime.now().month;
-
-  //     final thisYear = DateTime.now().year;
-
-  //     final montlyTotal = invoices.faturado
-  //         .where(
-  //             (element) => element.mes == thisMonth && element.ano == thisYear)
-  //         .map((e) => e.valor)
-  //         .fold(0.0, (value, element) => value + element);
-
-  //     _totalIssuedInvoices = montlyTotal;
-  //   } on DioException catch (e) {
-  //     final errorMessage = e.response?.data?['message'];
-  //     await Sentry.captureException(
-  //         errorMessage ?? 'Error getting monthly invoices data');
-  //   }
-  // }
-
   Future<void> getAutomaticPaymentStatus() async {
     try {
       final response = await getAutomaticPaymentStatusUseCase.execute();
@@ -820,7 +707,6 @@ class HomeViewModel extends HomeProtocol
   @override
   void cancelPolling() {
     _pollingTimerAccountStatus?.cancel();
-    _pollingTimerChartData?.cancel();
   }
 
   Future<void> fetchPixKey() async {
