@@ -1,14 +1,14 @@
-const BASE_API_URL_STAGING = 'https://caveo-api-prod.dev.caveo.com.br';
+const BASE_API_URL_STAGING = 'https://api.rc.caveo.com.br/cognito-auth/caveo-api-prod';
 
 const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
 
 const BASE_ADMIN_URL_PRODUCTION = 'https://admin.caveo.com.br';
 
-const BASE_API_BANKING_ACCOUNTS_STAGING = 'https://api.dev.caveo.com.br/caveo-banking-accounts';
+const BASE_API_BANKING_ACCOUNTS_STAGING = 'https://api.rc.caveo.com.br/cognito-auth/caveo-banking-accounts';
 
 const BASE_API_BANKING_ACCOUNTS_PRODUCTION = 'https://api.caveo.com.br/caveo-banking-accounts';
 
-const BASE_API_BANKING_TRANSFERS_STAGING = 'https://api.dev.caveo.com.br/caveo-banking-transactions';
+const BASE_API_BANKING_TRANSFERS_STAGING = 'https://api.rc.caveo.com.br/cognito-auth/caveo-banking-transactions';
 
 const BASE_API_BANKING_TRANSFERS_PRODUCTION = 'https://api.caveo.com.br/caveo-banking-transactions';
 
@@ -20,15 +20,15 @@ const API_KEY_DEVICE_SCAN_STAGING = '46e0cdba-1b34-4821-966a-0b022a24cabb';
 
 const API_KEY_DEVICE_SCAN_PRODUCTION = 'b59dba62-7cc1-4275-9352-37846dd0b129';
 
-const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/communication-service';
+const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.rc.caveo.com.br/cognito-auth/communication-service';
 
 const BASE_API_COMMUNICATION_SERVICE_PRODUCTION = 'https://api.caveo.com.br/communication-service';
 
-const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://api.dev.caveo.com.br/painel-admin-api/api';
+const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://api.rc.caveo.com.br/cognito-auth/painel-admin-api/api';
 
 const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
 
-const BASE_API_ACCOUNTING_STAGING = 'https://api.dev.caveo.com.br/caveo-accounting';
+const BASE_API_ACCOUNTING_STAGING = 'https://api.rc.caveo.com.br/cognito-auth/caveo-accounting';
 
 const BASE_API_ACCOUNTING_PRODUCTION = 'https://api.caveo.com.br/caveo-accounting';
 
