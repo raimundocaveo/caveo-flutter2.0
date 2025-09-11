@@ -68,7 +68,6 @@ class _ResendInvoiceEmailState extends State<_ResendInvoiceEmail> {
     if (viewModel.resendInvoiceCommand.isSuccess) {
       Navigator.of(context).pop();
 
-      viewModel.increaseSendAttempts();
       viewModel.resendInvoiceCommand.reset();
     }
   }

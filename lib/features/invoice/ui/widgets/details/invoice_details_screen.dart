@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -344,7 +346,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             navigateToErrorScreen();
                             return;
                           }
-
+                          unawaited(HapticFeedback.heavyImpact());
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,

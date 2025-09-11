@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:lottie/lottie.dart';
@@ -6,15 +8,19 @@ import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
+import '../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/app_routes.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../v2/onboarding/view_models/help_button_viewmodel.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 import '../viewmodel/invoice_form_viewmodel.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
+
+import 'package:flutter/services.dart';
 
 class InvoiceScreen extends StatefulWidget {
   const InvoiceScreen({super.key});
@@ -116,7 +122,77 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
             isDisabled: viewModel.getAllowedCitiesCommand.isRunning,
             isLoading: viewModel.getAllowedCitiesCommand.isRunning,
             onPressed: () async {
-              await createInvoice();
+              if (viewModel.canEmitInvoice()) {
+                Navigator.of(context).pop();
+                unawaited(HapticFeedback.lightImpact());
+                await createInvoice();
+
+                return;
+              }
+
+              if (!mounted) return;
+
+              await showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                elevation: 0,
+                builder: (_) {
+                  return TrayWidget(
+                    children: [
+                      Text(
+                        viewModel.certificateTitle,
+                        style: Tokens.typography.heading01Bold.copyWith(
+                          color: Tokens.colors.neutralDark.s600,
+                        ),
+                      ),
+                      SizedBox(
+                        height: Tokens.spacing.s12,
+                      ),
+                      Text(
+                        viewModel.certificateDescription,
+                        style: Tokens.typography.paragraph01Regular.copyWith(
+                          color: Tokens.colors.neutralDark.s500,
+                        ),
+                      ),
+                      SizedBox(
+                        height: Tokens.spacing.s12,
+                      ),
+                      Visibility(
+                        visible: viewModel.canSeeCertificateButton,
+                        child: ButtonWidget(
+                          text: 'Fazer um novo certificado',
+                          onPressed: () {
+                            unawaited(HapticFeedback.lightImpact());
+                            Navigator.of(context).pop();
+                            context
+                                .read<HelpButtonViewModel>()
+                                .helpCommand
+                                .execute();
+                          },
+                        ),
+                      ),
+                      SizedBox(
+                        height: Tokens.spacing.s20,
+                      ),
+                      ButtonWidget(
+                        variant: ButtonVariant.secondary,
+                        text: viewModel.getInvoiceStatus() ==
+                                CertificateStatus.expiringSoon
+                            ? 'Continuar mesmo assim'
+                            : 'Voltar',
+                        onPressed: () {
+                          if (viewModel.getInvoiceStatus() ==
+                              CertificateStatus.expiringSoon) {
+                            createInvoice();
+                            return;
+                          }
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                    ],
+                  );
+                },
+              );
             },
             text: 'Emitir nota fiscal',
           ),

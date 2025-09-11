@@ -12,6 +12,14 @@ import '../../data/repository/get_most_recent_issue_invoice_repository.dart';
 import '../../domain/value-object/invoice_status.dart';
 import '../model/invoice_list_item.dart';
 
+enum CertificateStatus {
+  valid,
+  expiringSoon,
+  expired,
+  notFound,
+  invalidDeadline
+}
+
 class InvoiceViewModel extends ChangeNotifier {
   final GetMostRecentIssueInvoiceRepository _mostRecentIssueInvoiceRepository;
   final GetInvoiceListRepository _getInvoiceListUseCase;
@@ -125,6 +133,75 @@ class InvoiceViewModel extends ChangeNotifier {
 
   Color getBackgroundColor(InvoiceStatusValueObject status) {
     return _backgroundColor()[status.status] ?? Tokens.colors.brand.s50;
+  }
+
+  CertificateStatus getInvoiceStatus() {
+    final deadline = _userProfile.enterprises.first.digitalCertificateDeadline;
+
+    if (deadline == null) {
+      return CertificateStatus.expired;
+    }
+
+    final currentDate = DateTime.now();
+
+    final deadLineParsed = DateTime.tryParse(deadline);
+
+    if (deadLineParsed == null) {
+      return CertificateStatus.invalidDeadline;
+    }
+
+    if (currentDate.isAfter(deadLineParsed)) {
+      return CertificateStatus.expired;
+    }
+
+    return deadLineParsed.difference(currentDate).inDays <= 30
+        ? CertificateStatus.expiringSoon
+        : CertificateStatus.valid;
+  }
+
+  bool canEmitInvoice() {
+    final status = getInvoiceStatus();
+    return status == CertificateStatus.valid;
+  }
+
+  String get certificateTitle {
+    final status = getInvoiceStatus();
+    switch (status) {
+      case CertificateStatus.valid:
+        return 'Certificado Digital Válido';
+      case CertificateStatus.expiringSoon:
+        return 'Seu certificado digital está vencendo. Renove agora facilmente.';
+      case CertificateStatus.expired:
+        return 'Seu certificado digital venceu. Renove agora facilmente.';
+      case CertificateStatus.notFound:
+        return 'Certificado Digital não encontrado';
+      case CertificateStatus.invalidDeadline:
+        return 'Data de Validade Inválida';
+    }
+  }
+
+  bool get canSeeCertificateButton {
+    final status = getInvoiceStatus();
+    return status == CertificateStatus.expiringSoon ||
+        status == CertificateStatus.expired ||
+        status == CertificateStatus.notFound ||
+        status == CertificateStatus.invalidDeadline;
+  }
+
+  String get certificateDescription {
+    final status = getInvoiceStatus();
+    switch (status) {
+      case CertificateStatus.valid:
+        return 'Seu certificado digital está válido e pronto para uso.';
+      case CertificateStatus.expiringSoon:
+        return 'Seu certificado digital está expirando. Não corra o risco de ficar sem emitir Notas Fiscais, é só agendar a renovação rapidinho por aqui!';
+      case CertificateStatus.expired:
+        return 'Seu certificado digital expirou, e isso impede que você emita Notas Fiscais. Mas não se preocupe, é só agendar rapidinho por aqui.';
+      case CertificateStatus.notFound:
+        return 'Certificado Digital não Encontrado. Verifique suas informações.';
+      case CertificateStatus.invalidDeadline:
+        return 'Data de Validade Inválida. Verifique suas informações.';
+    }
   }
 
   AsyncResult<Unit> _getInvoiceList(int page, DateTime date) async {

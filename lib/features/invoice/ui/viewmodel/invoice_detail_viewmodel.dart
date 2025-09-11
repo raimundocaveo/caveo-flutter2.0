@@ -279,6 +279,8 @@ class InvoiceDetailViewModel extends ChangeNotifier {
       return Failure(Exception('Invalid invoice ID'));
     }
 
+    increaseSendAttempts();
+
     final response = await _sendInvoiceCommunicationRepository.send(
       invoiceId,
     );
