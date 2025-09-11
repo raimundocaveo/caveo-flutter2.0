@@ -123,7 +123,6 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
             isLoading: viewModel.getAllowedCitiesCommand.isRunning,
             onPressed: () async {
               if (viewModel.canEmitInvoice()) {
-                Navigator.of(context).pop();
                 unawaited(HapticFeedback.lightImpact());
                 await createInvoice();
 
@@ -181,12 +180,12 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                             ? 'Continuar mesmo assim'
                             : 'Voltar',
                         onPressed: () {
+                          Navigator.of(context).pop();
                           if (viewModel.getInvoiceStatus() ==
                               CertificateStatus.expiringSoon) {
                             createInvoice();
                             return;
                           }
-                          Navigator.of(context).pop();
                         },
                       ),
                     ],
