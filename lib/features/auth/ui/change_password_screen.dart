@@ -38,6 +38,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel = Provider.of<ChangePasswordViewModel>(context, listen: false);
+      viewModel.resetCommand();
       viewModel.updatePasswordCommand.addListener(_listenable);
     });
   }

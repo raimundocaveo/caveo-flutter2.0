@@ -1,4 +1,4 @@
-const BASE_API_URL_STAGING = 'http://localhost:3002/';
+const BASE_API_URL_STAGING = 'https://96rxp7cz-3001.brs.devtunnels.ms/';
 
 const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
 
@@ -24,7 +24,7 @@ const BASE_API_COMMUNICATION_SERVICE_STAGING = 'https://api.dev.caveo.com.br/com
 
 const BASE_API_COMMUNICATION_SERVICE_PRODUCTION = 'https://api.caveo.com.br/communication-service';
 
-const BASE_API_PAINEL_ADMIN_API_STAGING = 'http://localhost:3003/api';
+const BASE_API_PAINEL_ADMIN_API_STAGING = 'https://96rxp7cz-3000.brs.devtunnels.ms/api';
 
 const BASE_API_PAINEL_ADMIN_API_PRODUCTION = 'https://api.caveo.com.br/painel-admin-api/api';
 

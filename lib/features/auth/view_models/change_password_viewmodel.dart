@@ -29,7 +29,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
   final RedirectPageUseCase _redirectPageUseCase;
   final AuthStorage _authStorage;
 
-  late final updatePasswordCommand = Command1(_updatePassword);
+  late var updatePasswordCommand = Command1(_updatePassword);
 
   ChangePasswordValidator get validation => _validation;
   ChangePassword get changePasswordModel => _changePassword;
@@ -80,6 +80,17 @@ class ChangePasswordViewModel extends ChangeNotifier {
   void setConfirmPassword(String confirmPassword) {
     _changePassword.confirmPassword = confirmPassword;
     notifyListeners();
+  }
+
+  void resetCommand() {
+    updatePasswordCommand = Command1(_updatePassword);
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    updatePasswordCommand.removeListener(() {});
+    super.dispose();
   }
 
   AsyncResult<LoggedUser> _handleChangePasswordByOTP({
