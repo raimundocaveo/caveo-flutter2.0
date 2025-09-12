@@ -80,11 +80,7 @@ class SplashViewModel extends SplashProtocol {
       }
 
       return hasTerms;
-    } on Exception catch (e, s) {
-      debugPrint('error: $e');
-
-      debugPrint('stack trace: $s');
-
+    } on Exception catch (_) {
       return hasTerms;
     }
   }

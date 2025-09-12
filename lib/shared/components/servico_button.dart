@@ -53,7 +53,7 @@ class ServicoButton extends StatelessWidget {
   Padding _buildDescription(String descricao, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Text(descricao, style: Theme.of(context).textTheme.bodyText1!.copyWith(fontSize: 16.0)),
+      child: Text(descricao, style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 16.0)),
     );
   }
 
@@ -67,7 +67,7 @@ class ServicoButton extends StatelessWidget {
           StringUtils.getInitials(nome),
           style: Theme.of(context)
               .textTheme
-              .bodyText1!
+              .bodySmall!
               .copyWith(color: Theme.of(context).colorScheme.secondary, fontSize: 16.0),
         ),
       ),

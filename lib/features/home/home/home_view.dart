@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../../design-system/tokens.dart';
-import '../../../design-system/ui/button.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/utils/session_manager.dart';
-import '../../billing_chart/bar_chart/bar_chart_view.dart';
-import '../../billing_chart/billing_chart/billing_chart_view.dart';
 import 'domain/home_alerts.dart';
 import 'home_header_widget.dart';
 import 'home_main_content.dart';
@@ -25,8 +20,6 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   double get cadastralStatus;
   BusinessProfile get businessProfile;
   PageController get pageController;
-  BarChartViewModelProtocol get barChartViewModel;
-  BillingChartViewModeProtocol get billingChartViewModel;
   VoidCallback get showDialog;
   String get accountBalance;
   String get expirationInvoiceDate;

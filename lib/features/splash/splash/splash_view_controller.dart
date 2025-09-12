@@ -86,11 +86,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
           context,
           BankingFactory.onboardingBankingRoute,
         );
-      } on Exception catch (e, s) {
-        debugPrint('error: $e');
-
-        debugPrint('stack trace: $s');
-
+      } on Exception catch (_) {
         if (!mounted) return;
 
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
