@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:result_dart/result_dart.dart';
 
 import '../../../api/setup/api_host.dart';
+import '../../../support/extensions/async_result_exception.dart';
 import 'base_async_result_http_client.dart';
 
 enum HttpClientType {
@@ -8,20 +10,25 @@ enum HttpClientType {
   painelAdmin,
   bankingAccounts,
   bankingTransactions,
-  communicationService
+  communicationService,
+  accountingService,
 }
 
 final class AsyncHttpClient extends BaseAsyncResultDioClient {
   AsyncHttpClient({
     HttpClientType? type = HttpClientType.apiProd,
-  }) : super(AsyncHttpClient._createBaseOptions(type));
+  }) : super(
+          AsyncHttpClient._createBaseOptions(type),
+        );
 
   static Map<HttpClientType, String> get baseUrl => {
         HttpClientType.apiProd: ApiHost.baseURL,
         HttpClientType.painelAdmin: ApiHost.painelAdminApiBaseUrl,
         HttpClientType.bankingAccounts: ApiHost.bankingAccountsBaseURL,
         HttpClientType.bankingTransactions: ApiHost.bankingTransfesBaseURL,
-        HttpClientType.communicationService: ApiHost.communicationServiceBaseUrl
+        HttpClientType.communicationService:
+            ApiHost.communicationServiceBaseUrl,
+        HttpClientType.accountingService: ApiHost.accountingBaseURL,
       };
 
   static BaseOptions _createBaseOptions(HttpClientType? type) {
@@ -54,4 +61,32 @@ final class AsyncHttpClientBankingTransactions extends AsyncHttpClient {
 final class AsyncHttpClientCommunicationService extends AsyncHttpClient {
   AsyncHttpClientCommunicationService()
       : super(type: HttpClientType.communicationService);
+}
+
+final class AsyncHttpClientAccountingService extends AsyncHttpClient {
+  AsyncHttpClientAccountingService()
+      : super(type: HttpClientType.accountingService);
+
+  @override
+  AsyncResult<Response> post(
+    String resource, {
+    Map<String, String>? headers,
+    Object? body,
+  }) async {
+    try {
+      final response = await super.dio.post(
+            resource,
+            data: body,
+            options: Options(headers: headers),
+          );
+
+      return Success(response);
+    } on DioException catch (e) {
+      final errorMessage =
+          e.response?.data['error'] ?? 'Ocorreu um erro inesperado';
+      return Failure(AsyncResultException(errorMessage));
+    } on Exception catch (_) {
+      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    }
+  }
 }
