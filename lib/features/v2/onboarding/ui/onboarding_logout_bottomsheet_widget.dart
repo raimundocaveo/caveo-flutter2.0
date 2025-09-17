@@ -34,8 +34,10 @@ class _OnboardingLogoutBottomsheetWidgetState
 
   Future<void> _listenableLogout() async {
     if (onboardingViewModel.logoutCommand.isSuccess) {
-      await MobileRouter.navigatorKey.currentState
-          ?.pushReplacementNamed('/login');
+      await MobileRouter.navigatorKey.currentState?.pushNamedAndRemoveUntil(
+        '/login',
+        (_) => false,
+      );
     }
 
     if (onboardingViewModel.logoutCommand.isFailure) {
