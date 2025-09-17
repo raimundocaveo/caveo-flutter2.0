@@ -24,6 +24,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
   late final AnimationController _animationController;
   late final Animation<double> _animation;
+  late final AssetImage _image;
   bool _isImageLoaded = false;
 
   @override
@@ -36,8 +37,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     _animation =
         CurvedAnimation(parent: _animationController, curve: Curves.easeIn);
 
-    const image = AssetImage('assets/images/png/welcome_screen_1.png');
-    image.resolve(const ImageConfiguration()).addListener(
+    _image = const AssetImage('assets/images/png/welcome_screen_1.png');
+    _image.resolve(const ImageConfiguration()).addListener(
       ImageStreamListener((_, __) {
         setState(() => _isImageLoaded = true);
         _animationController.forward();

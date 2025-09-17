@@ -124,6 +124,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       size: 24,
                     ),
                     obscureText: _isObscuredOld,
+                    maxLines: 1,
                   ).visibility(widget.otp ?? false),
                   const SizedBox(height: 16),
                   OutlineTextInput(
@@ -143,6 +144,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       size: 24,
                     ),
                     obscureText: _isObscured,
+                    maxLines: 1,
                   ),
                   const SizedBox(height: 16),
                   OutlineTextInput(
@@ -163,6 +165,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       size: 24,
                     ),
                     obscureText: _isObscuredConfirm,
+                    maxLines: 1,
                   ),
                   const SizedBox(height: 16),
                   ListenableBuilder(
