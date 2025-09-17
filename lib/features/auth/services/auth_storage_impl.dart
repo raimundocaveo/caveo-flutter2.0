@@ -54,7 +54,6 @@ class AuthStorageImpl implements AuthStorage {
       final userMap = user.toJson();
 
       for (final entry in userMap.entries) {
-        debugPrint('Saving entry: $entry');
         await _storageService.setSecureValue(
             key: entry.key, value: entry.value.toString());
       }

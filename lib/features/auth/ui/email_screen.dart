@@ -75,6 +75,7 @@ class _EmailScreenState extends State<EmailScreen> {
                 keyboardType: TextInputType.emailAddress,
                 onChanged: viewModel.setEmail,
                 rightIcon: const Icon(Icons.close, size: 20),
+                autocorrect: false,
                 onTapIcon: () {
                   viewModel.emailController.clear();
                   viewModel.setEmail('');

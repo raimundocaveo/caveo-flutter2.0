@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:result_dart/result_dart.dart';
 
 import '../../../api/setup/api_host.dart';
 import '../../../features/auth/services/auth_storage.dart';
+import '../../../support/extensions/async_result_exception.dart';
 import 'base_async_result_http_client.dart';
 
 enum HttpClientType {
@@ -9,7 +11,8 @@ enum HttpClientType {
   painelAdmin,
   bankingAccounts,
   bankingTransactions,
-  communicationService
+  communicationService,
+  accountingService,
 }
 
 final class AsyncHttpClient extends BaseAsyncResultDioClient {
@@ -23,7 +26,9 @@ final class AsyncHttpClient extends BaseAsyncResultDioClient {
         HttpClientType.painelAdmin: ApiHost.painelAdminApiBaseUrl,
         HttpClientType.bankingAccounts: ApiHost.bankingAccountsBaseURL,
         HttpClientType.bankingTransactions: ApiHost.bankingTransfesBaseURL,
-        HttpClientType.communicationService: ApiHost.communicationServiceBaseUrl
+        HttpClientType.communicationService:
+            ApiHost.communicationServiceBaseUrl,
+        HttpClientType.accountingService: ApiHost.accountingBaseURL,
       };
 
   static BaseOptions _createBaseOptions(HttpClientType? type) {
@@ -69,4 +74,35 @@ final class AsyncHttpClientCommunicationService extends AsyncHttpClient {
           type: HttpClientType.communicationService,
           authStorage: authStorage,
         );
+}
+
+final class AsyncHttpClientAccountingService extends AsyncHttpClient {
+  AsyncHttpClientAccountingService({required AuthStorage authStorage})
+      : super(
+          type: HttpClientType.accountingService,
+          authStorage: authStorage,
+        );
+
+  @override
+  AsyncResult<Response> post(
+    String resource, {
+    Map<String, String>? headers,
+    Object? body,
+  }) async {
+    try {
+      final response = await super.dio.post(
+            resource,
+            data: body,
+            options: Options(headers: headers),
+          );
+
+      return Success(response);
+    } on DioException catch (e) {
+      final errorMessage =
+          e.response?.data['error'] ?? 'Ocorreu um erro inesperado';
+      return Failure(AsyncResultException(errorMessage));
+    } on Exception catch (_) {
+      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    }
+  }
 }

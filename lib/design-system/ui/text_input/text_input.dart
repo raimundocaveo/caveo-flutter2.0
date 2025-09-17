@@ -26,18 +26,21 @@ abstract class TextInputWidget extends StatefulWidget {
   final EdgeInsetsGeometry? prefixIconPadding;
   final EdgeInsetsGeometry? suffixIconPadding;
   final VoidCallback? onTap;
-  List<TextInputFormatter>? inputFormatters;
+  final List<TextInputFormatter>? inputFormatters;
   final bool readonly;
   final TextInputType keyboardType;
   final bool autocorrect;
   final bool obscureText;
   final FocusNode? focusNode;
+  final int? maxLines;
+  final int? maxLength;
+  final int? minLines;
 
   /// Returns the default border shape for this variant.
   @protected
   InputBorder getDefaultBorder();
 
-  TextInputWidget({
+  const TextInputWidget({
     Key? key,
     this.label,
     this.helperText,
@@ -61,11 +64,14 @@ abstract class TextInputWidget extends StatefulWidget {
     this.prefixIconPadding,
     this.suffixIconPadding,
     this.onTap,
+    this.autocorrect = true,
     this.inputFormatters = const [],
     this.readonly = false,
     this.keyboardType = TextInputType.text,
-    this.autocorrect = false,
     this.obscureText = false,
+    this.maxLines,
+    this.maxLength,
+    this.minLines,
     this.focusNode,
   }) : super(key: key);
 
@@ -75,23 +81,17 @@ abstract class TextInputWidget extends StatefulWidget {
 
 class _TextInputWidgetState extends State<TextInputWidget> {
   late final TextEditingController _controller;
-  late final FocusNode _focusNode;
-  bool _isFocused = false;
 
   @override
   void initState() {
     super.initState();
     _controller = widget.controller ?? TextEditingController();
-    _focusNode = FocusNode()..addListener(_handleFocusChange);
   }
-
-  void _handleFocusChange() => setState(() => _isFocused = _focusNode.hasFocus);
 
   @override
   void dispose() {
     if (widget.controller == null) _controller.dispose();
-    _focusNode.removeListener(_handleFocusChange);
-    _focusNode.dispose();
+
     super.dispose();
   }
 
@@ -115,7 +115,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
 
     if (icon == null) return null;
 
-    Widget inner = widget.onTapIcon != null
+    final inner = widget.onTapIcon != null
         ? IconButton(
             visualDensity: VisualDensity.compact,
             iconSize: 24,
@@ -135,7 +135,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
   Color _getBorderColor() {
     if (widget.error) return Tokens.colors.error.s500;
     if (widget.disabled) return Tokens.colors.neutral.s200;
-    if (_isFocused) return Tokens.colors.brand.s700;
+
     return Tokens.colors.neutral.s300;
   }
 
@@ -164,13 +164,16 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
-          autocorrect: widget.autocorrect ?? false,
+          autocorrect: widget.autocorrect,
+          minLines: widget.minLines,
+          maxLines: widget.maxLines,
+          maxLength: widget.maxLength,
           readOnly: widget.readonly,
           inputFormatters: widget.inputFormatters,
           onTap: widget.onTap,
           controller: _controller,
           keyboardType: widget.keyboardType,
-          focusNode: widget.focusNode ?? _focusNode,
+          focusNode: widget.focusNode,
           enabled: !widget.disabled,
           onChanged: widget.onChanged,
           validator: widget.validator,
@@ -197,10 +200,16 @@ class _TextInputWidgetState extends State<TextInputWidget> {
             prefixIcon: _buildIcon(widget.leftIcon, true),
             suffixIcon: _buildIcon(widget.rightIcon, false),
             border: baseBorder,
+            focusColor: Tokens.colors.brand.s700,
             enabledBorder: enabledBorder,
             focusedBorder: focusedBorder,
             disabledBorder: enabledBorder,
             errorBorder: errorBorder,
+            labelStyle: Tokens.typography.paragraph02Regular.copyWith(
+              color: widget.disabled
+                  ? Tokens.colors.neutral.s500
+                  : Tokens.colors.neutralDark.s500,
+            ),
             focusedErrorBorder: focusedErrorBorder,
           ),
         ),

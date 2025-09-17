@@ -7,7 +7,6 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../../invoice/components/description_tile.dart';
 
 class ServiceFormStep extends StatelessWidget {
   final String title;
@@ -52,17 +51,7 @@ class ServiceFormStep extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: Column(
-                    children: [
-                      DescriptionTile(
-                        title: serviceDate,
-                        iconPath: Constants.icDotPath,
-                      ),
-                      const SizedBox(height: 16),
-                      DescriptionTile(
-                        title: clientName,
-                        iconPath: Constants.icCompanyPath,
-                      ),
-                    ],
+                    children: [],
                   ),
                 ),
                 Expanded(
@@ -83,7 +72,8 @@ class ServiceFormStep extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(
                           serviceType,
-                          style: AppFonts.golosTextMedium(14, AppColors.blueHight),
+                          style:
+                              AppFonts.golosTextMedium(14, AppColors.blueHight),
                         ),
                       ],
                     ),

@@ -22,6 +22,11 @@ class OutlineTextInput extends TextInputWidget {
     List<TextInputFormatter>? inputFormatters,
     TextInputType keyboardType = TextInputType.text,
     bool obscureText = false,
+    int? maxLines,
+    int? maxLength,
+    int? minLines,
+    final EdgeInsetsGeometry? contentPadding,
+    FocusNode? focusNode,
   }) : super(
           key: key,
           label: label,
@@ -38,6 +43,10 @@ class OutlineTextInput extends TextInputWidget {
           validator: validator,
           onTapIcon: onTapIcon,
           keyboardType: keyboardType,
+          maxLength: maxLength,
+          maxLines: maxLines,
+          minLines: minLines,
+          focusNode: focusNode,
           prefixIconPadding: EdgeInsets.only(
             left: onTapIcon != null ? 0 : 12,
             right: onTapIcon != null ? 0 : 12,
