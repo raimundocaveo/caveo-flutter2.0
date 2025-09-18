@@ -154,7 +154,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  AsyncResult<Unit> recoveryPasswordRequest(String email) async {
+  AsyncResult<ResetPasswordResponse> recoveryPasswordRequest(String email) async {
     final provider = AuthProviderCognito(dio: Dio());
     final response = await provider.forgotPassword(email: email);
 
@@ -167,10 +167,10 @@ class AuthRepositoryImpl implements AuthRepository {
       if (responsePainelAdmin.isError()) {
         return Failure(responsePainelAdmin.exceptionOrNull()!);
       }
-      return const Success(unit);
+      return const Success(ResetPasswordResponse.changePassword);
     }
 
-    return const Success(unit);
+    return const Success(ResetPasswordResponse.confirmForgotPassword);
   }
 
   @override

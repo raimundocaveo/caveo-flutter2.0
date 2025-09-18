@@ -30,9 +30,10 @@ class _ResetPasswordSuccessScreenState
       child: Scaffold(
           appBar: AppBar(
             leading: IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.popUntil(
-                    context, (route) => '/login' == route.settings.name)),
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                  context, '/login', (route) => false),
+            ),
           ),
           body: SafeArea(
             minimum: const EdgeInsets.only(bottom: 48, left: 16, right: 16),

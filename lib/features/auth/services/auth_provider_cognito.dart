@@ -83,6 +83,11 @@ class CognitoAuthenticationResult {
   }
 }
 
+enum ResetPasswordResponse {
+  confirmForgotPassword,
+  changePassword,
+}
+
 class CognitoResponse {
   CognitoAuthenticationResult? cognitoauthenticationResult;
   CognitoResponse({
@@ -346,4 +351,5 @@ final class AuthProviderCognito implements AuthProvider {
       return Failure(e);
     }
   }
+
 }

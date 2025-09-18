@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../support/extensions/string_validations.dart';
+import '../services/auth_provider_cognito.dart';
 import '../view_models/forgot_password_viewmodel.dart';
 import 'auth_page_scaffold.dart';
 import 'auth_page_title.dart';
@@ -39,18 +40,30 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
 
   Future<void> _listenable() async {
     if (viewModel.forgotPasswordCommand.isSuccess) {
+      final response = viewModel.resetPasswordResponse;
+
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         viewModel.forgotPasswordCommand.reset();
         forgotError.value = null;
 
-        Navigator.pushReplacementNamed(
-          context,
-          '/reset-password/success',
-          arguments: {
-            'email': viewModel.email,
-          },
-        );
+        if (response == ResetPasswordResponse.changePassword) {
+          Navigator.pushReplacementNamed(
+            context,
+            '/login/password',
+            arguments: {
+              'email': viewModel.email,
+            },
+          );
+        } else {
+          Navigator.pushReplacementNamed(
+            context,
+            '/reset-password/success',
+            arguments: {
+              'email': viewModel.email,
+            },
+          );
+        }
       });
     }
     if (viewModel.forgotPasswordCommand.isFailure) {
