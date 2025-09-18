@@ -335,6 +335,13 @@ final class AuthProviderCognito implements AuthProvider {
         ),
       );
       return const Success(unit);
+    } on DioException catch (error) {
+      final response = jsonDecode(error.response?.data);
+      if (response['__type'] == 'UserNotFoundException') {
+        return Failure(UserNotFoundException('Usuário não encontrado'));
+      }
+      return Failure(
+          UserNotFoundException('Erro ao enviar código de recuperação'));
     } on Exception catch (e) {
       return Failure(e);
     }

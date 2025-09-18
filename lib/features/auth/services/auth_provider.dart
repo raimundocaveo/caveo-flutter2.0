@@ -19,6 +19,12 @@ final class PasswordResetRequiredException implements Exception {
   PasswordResetRequiredException(this.message);
 }
 
+final class UserNotFoundException implements Exception {
+  final String message;
+
+  UserNotFoundException(this.message);
+}
+
 class AuthProviderResponse {
   final String? accessToken;
   final String? idToken;

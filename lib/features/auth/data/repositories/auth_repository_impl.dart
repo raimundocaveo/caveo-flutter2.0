@@ -50,6 +50,11 @@ class AuthRepositoryImpl implements AuthRepository {
         response.exceptionOrNull() is PasswordResetRequiredException;
   }
 
+  bool _isUserNotFoundError(ResultDart<Unit, Exception> response) {
+    return response.isError() &&
+        response.exceptionOrNull() is UserNotFoundException;
+  }
+
   void redirectToChangePassword(
     String email,
     String? session,
@@ -148,17 +153,24 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-  AsyncResult<bool> _recoveryPasswordRequest(String email) async {
-    // final response =
-    //     await _painelAdminclient.post('/v3/user/reset-password', body: {
-    //   'email': email,
-    // });
+  @override
+  AsyncResult<Unit> recoveryPasswordRequest(String email) async {
+    final provider = AuthProviderCognito(dio: Dio());
+    final response = await provider.forgotPassword(email: email);
 
-    // if (response.isError()) {
-    //   return Failure(response.exceptionOrNull()!);
-    // }
+    if (_isUserNotFoundError(response)) {
+      final responsePainelAdmin =
+          await _painelAdminclient.post('/v3/user/reset-password', body: {
+        'email': email,
+      });
 
-    return const Success(true);
+      if (responsePainelAdmin.isError()) {
+        return Failure(responsePainelAdmin.exceptionOrNull()!);
+      }
+      return const Success(unit);
+    }
+
+    return const Success(unit);
   }
 
   @override
@@ -206,8 +218,7 @@ class AuthRepositoryImpl implements AuthRepository {
     return Failure(Exception('Error deleting user'));
   }
 
-  @override
-  AsyncResult<Unit> recoveryPassword(String email) async {
+  AsyncResult<Unit> _recoveryPassword(String email) async {
     final provider = AuthProviderCognito(dio: Dio());
     final response = await provider.forgotPassword(email: email);
 

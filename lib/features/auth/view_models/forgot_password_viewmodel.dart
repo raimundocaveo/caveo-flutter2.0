@@ -22,6 +22,6 @@ class ForgotPasswordViewModel extends ChangeNotifier {
   ForgotPasswordViewModel(this._authRepository);
 
   AsyncResult<Unit> sendInstructions(String email) async {
-    return await _authRepository.recoveryPassword(email);
+    return await _authRepository.recoveryPasswordRequest(email);
   }
 }
