@@ -86,7 +86,6 @@ class Constants {
   static const String imgStatusPaymentPath =
       '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
-  static const String lottieLoadingPath = 'assets/lottie_loading.json';
 
   static const String svgBorealDark = '$_svgImagesPath/boreal_dark.svg';
 

@@ -13,7 +13,6 @@ import '../../../shared/services/storage_service.dart';
 import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/popup_extensions.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
@@ -22,6 +21,7 @@ import '../../banking/banking_factory.dart';
 import '../../banking/list_taxes/list_taxes_view.dart';
 import '../../banking/models/terms.dart';
 import '../../extract/extract_factory.dart';
+import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
 import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
@@ -162,7 +162,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onTapInvoices = () {
-      Navigator.pushNamed(context, AppRoutes.invoice);
+      Navigator.pushNamed(context, InvoiceFactory.invoiceListRoute);
     };
 
     widget.viewModel.onTapTaxes = () {
