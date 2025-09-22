@@ -2,44 +2,28 @@ import 'package:flutter/material.dart';
 
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
-import '../../features/business_payers/ui/widgets/create/business_payer_create_feedback_screen.dart';
-import '../../features/business_payers/ui/widgets/create/business_payer_create_screen.dart';
-import '../../features/business_payers/ui/widgets/create/business_payer_email_screen.dart';
-import '../../features/business_payers/ui/widgets/create/business_payer_review_screen.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
 import '../../features/client_flow/select_client/select_client_view_controller.dart';
 import '../../features/connection/di/connection_factory.dart';
-import '../../features/error/error_screen.dart';
 import '../../features/extract/extract_factory.dart';
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home/widgets/home_loading_error_screen.dart';
 import '../../features/home/home_factory.dart';
-import '../../features/invoice/ui/widgets/create/invoice_amount_screen.dart';
-import '../../features/invoice/ui/widgets/create/invoice_description_screen.dart';
-import '../../features/invoice/ui/widgets/create/invoice_issue_date_screen.dart';
-import '../../features/invoice/ui/widgets/create/invoice_review_screen.dart';
-import '../../features/invoice/ui/widgets/details/invoice_details_screen.dart';
-import '../../features/invoice/ui/widgets/duplicate/invoice_duplicate_review_screen.dart';
-import '../../features/invoice/ui/widgets/edit/invoice_edit_review_screen.dart';
-import '../../features/invoice/ui/widgets/invoice_screen.dart';
+import '../../features/invoice/billing_date/invoice_date_view_controller.dart';
+import '../../features/invoice/invoice_factory.dart';
 import '../../features/menu/menu_factory.dart';
 import '../../features/menu/registration_steps/registration_steps_view_controller.dart';
 import '../../features/menu/signature/signature_view_controller.dart';
 import '../../features/month_closure/month_closure_factory.dart';
 import '../../features/monthly_report/monthly_report_factory.dart';
-import '../../features/natural_person_payers/ui/widgets/create/natural_perso_payer_feedback_screen.dart';
-import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_address_screen.dart';
-import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_data_screen.dart';
-import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_resume_screen.dart';
 import '../../features/notifications/notifications_factory.dart';
 import '../../features/nps/model/nps_arguments.dart';
 import '../../features/nps/nps_factory.dart';
 import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
-import '../../features/payer/ui/payer_screen.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
@@ -47,8 +31,6 @@ import '../../features/register_person/di/register_person_factory.dart';
 import '../../features/renewal_subscription/renewal_subscription_factory.dart';
 import '../../features/scheduling/di/scheduling_factory.dart';
 import '../../features/select_bank/di/select_bank_factory.dart';
-import '../../features/service_provision_city/service_provision_address_allowed_screen.dart';
-import '../../features/service_provision_city/service_provision_city_screen.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
 import '../../features/splash/splash_factory.dart';
@@ -75,11 +57,11 @@ import '../../features/wallet/wallet_factory.dart';
 import '../../models/client.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
+import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
-import 'app_routes.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -120,7 +102,7 @@ class MobileRouter {
     ConnectionFactory.route: (_) => ConnectionFactory.connectionState(),
 
     //HOME
-    HomeFactory.route: (context) => HomeFactory.home(context),
+    HomeFactory.route: (_) => HomeFactory.home(),
     'home/error': (_) => const HomeLoadingErrorScreen(),
 
     //SERVICE
@@ -216,36 +198,63 @@ class MobileRouter {
     },
 
     //INVOICE
-    AppRoutes.invoice: (_) => const InvoiceScreen(),
-    AppRoutes.invoiceValue: (_) => const InvoiceAmountScreen(),
-    AppRoutes.invoiceDescription: (_) => const InvoiceDescriptionScreen(),
-    AppRoutes.invoiceReview: (_) => const InvoiceReviewScreen(),
-    AppRoutes.invoiceIssueDate: (_) => const InvoiceIssueDateScreen(),
-    AppRoutes.invoiceDetail: (_) => const InvoiceDetailScreen(),
-    AppRoutes.error: (_) => const ErrorScreen(),
-    AppRoutes.invoiceEditReview: (_) => const InvoiceEditReviewScreen(),
-    AppRoutes.invoiceDuplicateReview: (_) =>
-        const InvoiceDuplicateReviewScreen(),
+    InvoiceDateViewController.route: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Invoice>;
 
-    AppRoutes.payer: (_) => const PayerScreen(),
-    AppRoutes.businessPayer: (_) => const BusinessPayerCreateScreen(),
-    AppRoutes.businessPayerResume: (_) => const BusinessPayerReviewScreen(),
-    AppRoutes.businessPayerEmail: (_) => const BusinessPayerEmailScreen(),
-    AppRoutes.businessPayerFeedback: (_) =>
-        const BusinessPayerCreateFeedbackScreen(),
+      return InvoiceFactory.selectBillingDate(argumentsInvoiceDate: arguments);
+    },
+    InvoiceFactory.serviceListingRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
 
-    AppRoutes.naturalPersonPayerData: (_) =>
-        const NaturalPersonPayerDataScreen(),
-    AppRoutes.naturalPersonPayerAddress: (_) =>
-        const NaturalPersonPayerAddressScreen(),
-    AppRoutes.naturalPersonPayerResume: (_) =>
-        const PersonalPayerResumeScreen(),
-    AppRoutes.naturalPersonPayerFeedback: (_) =>
-        const NaturalPersonPayerCreateFeedbackScreen(),
+      return InvoiceFactory.serviceListing(invoice: invoice);
+    },
 
-    AppRoutes.serviceProvisionCity: (_) => const ServiceProvisionCityScreen(),
-    AppRoutes.serviceProvisionAddressAllowed: (_) =>
-        const ServiceProvisionAddressAllowedScreen(),
+    InvoiceFactory.invoiceAmountRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Invoice>;
+
+      return InvoiceFactory.invoiceAmount(arguments: arguments);
+    },
+
+    InvoiceFactory.invoiceDescriptionRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceDescription(invoice: invoice);
+    },
+
+    InvoiceFactory.invoiceDescriptionEditRoute: (context) {
+      final arguments = ModalRoute.of(context)?.settings.arguments
+          as EditableFormArgument<Invoice>;
+      ;
+
+      return InvoiceFactory.invoiceDescriptionEdit(arguments: arguments);
+    },
+
+    InvoiceFactory.invoiceDetailsRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceDetails(invoice: invoice);
+    },
+    InvoiceFactory.invoiceAddressRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceAddress(invoice: invoice);
+    },
+    InvoiceFactory.invoiceAddressSearchRoute: (context) {
+      final invoice = ModalRoute.of(context)?.settings.arguments as Invoice;
+
+      return InvoiceFactory.invoiceAddressSearch(invoice: invoice);
+    },
+
+    InvoiceFactory.monthlyInvoicesRoute: (context) {
+      final dateRange = ModalRoute.of(context)?.settings.arguments as DateRange;
+
+      return InvoiceFactory.monthlyInvoices(dateRange: dateRange);
+    },
+
+    InvoiceFactory.invoiceListRoute: (_) => InvoiceFactory.invoiceList(),
+
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 
