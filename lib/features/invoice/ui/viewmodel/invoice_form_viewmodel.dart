@@ -98,6 +98,12 @@ class InvoiceFormViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateReceivedPreviewDate(DateTime newReceivedPreviewDate) {
+    _invoice = _invoice.copyWith(previewReceivedAt: newReceivedPreviewDate);
+
+    notifyListeners();
+  }
+
   bool isSameDate(DateTime a, DateTime b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
   }

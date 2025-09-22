@@ -35,6 +35,7 @@ class CreateInvoiceGatewayInput {
   final String expectedDate;
   final double total;
   final String? description;
+  final DateTime previewReceivedAt;
 
   CreateInvoiceGatewayInput({
     required this.serviceTaker,
@@ -44,6 +45,7 @@ class CreateInvoiceGatewayInput {
     required this.expectedDate,
     required this.total,
     this.description,
+    required this.previewReceivedAt,
   });
 
   Map<String, dynamic> toJson() {
@@ -55,6 +57,7 @@ class CreateInvoiceGatewayInput {
       'description': description,
       'enterprise': serviceTaker.toJson(),
       'payer': payer.toJson(),
+      'previewReceivedAt': previewReceivedAt,
     };
   }
 
@@ -78,6 +81,7 @@ class CreateInvoiceGatewayInput {
       expectedDate: invoice.expectedDate.value.toIsoDateString(),
       total: invoice.amount.value,
       description: invoice.description.description,
+      previewReceivedAt: invoice.previewReceivedAt,
     );
   }
 }

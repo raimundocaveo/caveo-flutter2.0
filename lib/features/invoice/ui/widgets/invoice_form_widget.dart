@@ -8,7 +8,6 @@ import '../../../../support/extensions/router_page_up_transition_extension.dart'
 import '../../../../support/utils/app_routes.dart';
 import '../viewmodel/invoice_form_viewmodel.dart';
 import '../viewmodel/invoice_viewmodel.dart';
-import 'create/invoice_issue_date_screen.dart';
 import 'create/invoice_review_screen.dart';
 
 class InvoiceFormWidget extends StatefulWidget {
@@ -116,6 +115,27 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                     Navigator.of(context).push(
                       context.createPageUpTransitionByName(
                         AppRoutes.invoiceIssueDate,
+                      ),
+                    );
+                  },
+                ),
+                Divider(
+                  color: Tokens.colors.lightBackground.s500,
+                  height: 1,
+                  thickness: 1,
+                ),
+                InvoiceReviewItemWidget(
+                  icon: Icons.calendar_month_outlined,
+                  title: 'Previsão de recebimento',
+                  description: invoiceFormViewModel.invoice.previewReceivedAt
+                      .toFormattedString(
+                    DateFormatType.shortDisplay,
+                  ),
+                  onTapChange: () {
+                    invoiceFormViewModel.formMode = FormMode.edit;
+                    Navigator.of(context).push(
+                      context.createPageUpTransitionByName(
+                        AppRoutes.invoicePreviewReceive,
                       ),
                     );
                   },

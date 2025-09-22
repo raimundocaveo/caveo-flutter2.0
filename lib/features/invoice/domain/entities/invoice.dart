@@ -16,6 +16,7 @@ class InvoiceEntity {
   InvoiceExpectedDateValueObject expectedDate;
   InvoiceServiceCityEntity serviceCity;
   String status;
+  DateTime previewReceivedAt;
 
   InvoiceEntity._({
     required this.id,
@@ -25,6 +26,7 @@ class InvoiceEntity {
     required this.expectedDate,
     required this.status,
     required this.serviceCity,
+    required this.previewReceivedAt,
   });
 
   factory InvoiceEntity.create({
@@ -35,6 +37,7 @@ class InvoiceEntity {
     required DateTime expectedDate,
     required String status,
     required InvoiceServiceCityEntity serviceCity,
+    required DateTime previewReceivedAt,
   }) {
     return InvoiceEntity._(
       id: id,
@@ -44,6 +47,7 @@ class InvoiceEntity {
       expectedDate: InvoiceExpectedDateValueObject.create(expectedDate),
       status: status,
       serviceCity: serviceCity,
+      previewReceivedAt: previewReceivedAt,
     );
   }
 
@@ -59,6 +63,7 @@ class InvoiceEntity {
         city: userProfile.enterprises.first.city ?? '-',
         uf: userProfile.enterprises.first.uf ?? '-',
       ),
+      previewReceivedAt: DateTime.now(),
     );
   }
 
@@ -70,6 +75,7 @@ class InvoiceEntity {
     InvoiceExpectedDateValueObject? expectedDate,
     String? status,
     InvoiceServiceCityEntity? serviceCity,
+    DateTime? previewReceivedAt,
   }) {
     return InvoiceEntity._(
       id: id ?? this.id,
@@ -79,6 +85,7 @@ class InvoiceEntity {
       expectedDate: expectedDate ?? this.expectedDate,
       status: status ?? this.status,
       serviceCity: serviceCity ?? this.serviceCity,
+      previewReceivedAt: previewReceivedAt ?? this.previewReceivedAt,
     );
   }
 
@@ -86,16 +93,18 @@ class InvoiceEntity {
     try {
       return Success(
         InvoiceEntity.create(
-            id: id,
-            payer: payer,
-            amount: InvoiceAmountValueObject.create(amount.value).value,
-            description:
-                InvoiceDescriptionValueObject.create(description.description)
-                    .description,
-            expectedDate:
-                InvoiceExpectedDateValueObject.create(expectedDate.value).value,
-            status: status,
-            serviceCity: serviceCity),
+          id: id,
+          payer: payer,
+          amount: InvoiceAmountValueObject.create(amount.value).value,
+          description:
+              InvoiceDescriptionValueObject.create(description.description)
+                  .description,
+          expectedDate:
+              InvoiceExpectedDateValueObject.create(expectedDate.value).value,
+          status: status,
+          serviceCity: serviceCity,
+          previewReceivedAt: previewReceivedAt,
+        ),
       );
     } on ArgumentError catch (e) {
       return Failure(ValidationException(e.message));

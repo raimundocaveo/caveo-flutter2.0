@@ -45,6 +45,7 @@ void main() {
         description: faker.lorem.sentence(),
         expectedDate: DateTime.now(),
         status: 'pending',
+        previewReceivedAt: DateTime.now(),
         serviceCity: InvoiceServiceCityEntity(
           city: 'SP',
           uf: 'São Paulo',
@@ -62,6 +63,7 @@ void main() {
       expect(
         () => InvoiceEntity.create(
           id: faker.guid.guid(),
+          previewReceivedAt: DateTime.now(),
           payer: PayerEntity.createBusinessPayer(
             businessPayer: BusinessPayerEntity.create(
               id: '',
@@ -100,6 +102,7 @@ void main() {
           amount: InvoiceAmountValueObject.empty(),
           description: InvoiceDescriptionValueObject.empty(),
           expectedDate: InvoiceExpectedDateValueObject.empty(),
+          previewReceivedAt: DateTime.now(),
           status: 'pending',
           serviceCity: InvoiceServiceCityEntity(
             city: 'SP',
@@ -116,5 +119,32 @@ void main() {
         );
       },
     );
+
+    test('Should create a invoice with preview receive at', () {
+      final previewDate = DateTime.now().add(const Duration(days: 10));
+      final invoice = InvoiceEntity.create(
+        id: faker.guid.guid(),
+        payer: PayerEntity.createBusinessPayer(
+          businessPayer: BusinessPayerEntity.create(
+            id: faker.guid.guid(),
+            name: faker.company.name(),
+            documentNumber: FakerEnterpriseDocumentNumber.generate(),
+            email: faker.internet.email(),
+          ),
+        ),
+        amount: faker.randomGenerator.decimal(min: 1.0),
+        description: faker.lorem.sentence(),
+        expectedDate: previewDate,
+        status: 'pending',
+        serviceCity: InvoiceServiceCityEntity(
+          city: 'SP',
+          uf: 'São Paulo',
+        ),
+        previewReceivedAt: previewDate,
+      );
+
+      expect(invoice, isA<InvoiceEntity>());
+      expect(invoice.previewReceivedAt, previewDate);
+    });
   });
 }
