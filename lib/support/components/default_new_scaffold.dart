@@ -18,8 +18,6 @@ class DefaultNewScaffold extends StatelessWidget {
   final bool? autoResize;
   final Widget? goBackButton;
   final Widget? bottomSheet;
-  final Widget? bottomNavigationBar;
-  final IconData? iconGoBack;
 
   const DefaultNewScaffold({
     super.key,
@@ -36,9 +34,7 @@ class DefaultNewScaffold extends StatelessWidget {
     required this.title,
     required this.body,
     this.goBackButton,
-    this.bottomSheet,
-    this.bottomNavigationBar,
-    this.iconGoBack,
+      this.bottomSheet
   });
 
   @override
@@ -51,7 +47,7 @@ class DefaultNewScaffold extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        surfaceTintColor: Colors.white,
+        surfaceTintColor: Colors.white, 
         automaticallyImplyLeading: false,
         flexibleSpace: _buildFlexibleAppBar(context, canGoBack),
         toolbarHeight: 50,
@@ -64,7 +60,6 @@ class DefaultNewScaffold extends StatelessWidget {
       floatingActionButtonLocation: floatingActionButtonLocation ??
           FloatingActionButtonLocation.centerFloat,
       bottomSheet: bottomSheet ?? const SizedBox.shrink(),
-      bottomNavigationBar: bottomNavigationBar ?? const SizedBox.shrink(),
     );
   }
 
@@ -87,13 +82,11 @@ class DefaultNewScaffold extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.only(left: 16),
             child: canGoBack
-                ? PreviousButton(
-                    onTap: onTap,
-                    icon: iconGoBack,
-                  )
+                ? PreviousButton(onTap: onTap)
                 : goBackButton ?? const SizedBox.square(dimension: 30),
           ),
         ),
+
         Center(
           child: _buildTitle(context),
         ),
