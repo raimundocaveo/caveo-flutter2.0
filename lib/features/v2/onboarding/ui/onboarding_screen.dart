@@ -267,8 +267,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       onPressed: viewModel.sendDocumentsCommand.execute,
                       isDisabled: viewModel.sendDocumentsCommand.isRunning ||
                           viewModel.loadCommand.isRunning ||
-                          (viewModel.onboardingModel.bankingTerm != null &&
-                              !_isTermsChecked),
+                         (viewModel.onboardingModel.bankingTerm != null && !_isTermsChecked),
                       isLoading: viewModel.sendDocumentsCommand.isRunning ||
                           viewModel.loadCommand.isRunning,
                     ).visibility(!viewModel.loadCommand.isRunning),

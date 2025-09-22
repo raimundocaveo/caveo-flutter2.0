@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
-import '../../features/v2/onboarding/natural_person/personal_resume/domain/entities/personal_resume_model.dart';
 
 enum ButtonVariant { primary, success, secondary, error, ghost }
 
@@ -19,7 +18,7 @@ class ButtonStyle {
 class ButtonWidget extends StatelessWidget {
   // Button properties
   final ButtonVariant variant;
-  final String? text;
+  final String text;
   final VoidCallback? onPressed;
   final bool isFill;
   final bool isDisabled;
@@ -31,7 +30,7 @@ class ButtonWidget extends StatelessWidget {
   const ButtonWidget({
     super.key,
     this.variant = ButtonVariant.primary,
-    this.text,
+    required this.text,
     required this.onPressed,
     this.isFill = true,
     this.isDisabled = false,
@@ -41,7 +40,7 @@ class ButtonWidget extends StatelessWidget {
     this.isInverted = false,
   });
 
-  ButtonStyle getButtonStyle() {
+  ButtonStyle _getButtonStyle() {
     // If button is disabled, return disabled style regardless of variant
     if (isDisabled) {
       return ButtonStyle(
@@ -130,7 +129,7 @@ class ButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final buttonStyle = getButtonStyle();
+    final buttonStyle = _getButtonStyle();
 
     return OutlinedButton(
       style: OutlinedButton.styleFrom(
@@ -150,13 +149,12 @@ class ButtonWidget extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (text != null)
-                  Text(
-                    text!,
-                    style: Tokens.typography.heading02Medium.copyWith(
-                      color: buttonStyle.textColor,
-                    ),
+                Text(
+                  text,
+                  style: Tokens.typography.heading02Medium.copyWith(
+                    color: buttonStyle.textColor,
                   ),
+                ),
                 if (icon != null)
                   Padding(
                     padding: const EdgeInsets.only(left: 8),

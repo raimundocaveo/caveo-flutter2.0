@@ -87,15 +87,6 @@ extension StringFormatter on String {
     return '${date.day} DE ${date.shortMonthName.toUpperCase()} ${date.year}';
   }
 
-  String tryFormatDateString() {
-    try {
-      final date = DateTime.parse(this);
-      return date.toFormattedString(DateFormatType.shortDisplay);
-    } on Object catch (_) {
-      return this;
-    }
-  }
-
   int toInteger() {
     return int.tryParse(this) ?? -1;
   }
