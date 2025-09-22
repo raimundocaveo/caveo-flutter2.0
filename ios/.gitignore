@@ -37,6 +37,8 @@ iOSInjectionProject/
 # Lockfiles
 Gemfile.lock
 
+Podfile.lock
+
 # Ruby Version Manager
 .ruby-gemset
 .ruby-version
