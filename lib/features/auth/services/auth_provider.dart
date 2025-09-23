@@ -68,6 +68,7 @@ class InitiateAuthResponse {
   }
 }
 
+
 abstract class AuthProvider {
   AsyncResult<AuthProviderResponse> initiateAuth({
     required String email,
@@ -92,4 +93,5 @@ abstract class AuthProvider {
   AsyncResult<Unit> forgotPassword({
     required String email,
   });
+
 }
