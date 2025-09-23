@@ -40,7 +40,7 @@ class _InvoiceDownloadSectionWidgetState
           child: _RanfsSection(),
         ),
         Visibility(
-          // visible: context.watch<InvoiceDetailViewModel>().canResendInvoice,
+          visible: context.watch<InvoiceDetailViewModel>().canResendInvoice,
           child: _ResendInvoiceEmail(),
         ),
       ],
