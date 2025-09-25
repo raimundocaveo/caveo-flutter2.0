@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../design-system/ui/switch_activator/switch_activator.dart';
-import '../../../support/components/gradient_text.dart';
+import 'permissions_description.dart';
+import 'permissions_title.dart';
+import 'permissions_tray.dart';
 
 class PermissionsScreen extends StatefulWidget {
   const PermissionsScreen({super.key, this.actions});
@@ -15,6 +17,30 @@ class PermissionsScreen extends StatefulWidget {
 }
 
 class _PermissionsScreenState extends State<PermissionsScreen> {
+  void _showTrayLocationModal() {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) => PermissionsTray(
+        title: 'Como permitir a localização no seu dispositivo',
+        description:
+            'No seu celular, abra as Configurações e procure pelo app Caveo. Toque nele e ative a opção Localização. Assim, o app consegue usar sua posição para funcionar do jeito certo.',
+        onButtonPressed: () {},
+      ),
+    );
+  }
+
+  void _showTrayActivityModal() {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) => PermissionsTray(
+        title: 'Como permitir o acompanhamento de atividade no seu dispositivo',
+        description:
+            'Abra as confirgurações, procure o app Caveo e ative a opção Acompanhamento de Atividade. Dessa forma, o aplicativo pode acompanhar suas atividades e entregar a experiência completa.',
+        onButtonPressed: () {},
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,47 +72,27 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                   ),
                   SizedBox(height: Tokens.spacing.s16),
                   const SwitchActivator(title: 'Localização'),
+                  SizedBox(height: Tokens.spacing.s12),
+                  PermissionsDescription(
+                    description:
+                        'Geolocalização do seu aparelho para acompanharmos e fornecermos serviços especializados. ',
+                    onLinkTap: _showTrayLocationModal,
+                  ),
+                  SizedBox(height: Tokens.spacing.s16),
+                  const SwitchActivator(title: 'Acompanhamento de atividade'),
+                  SizedBox(height: Tokens.spacing.s12),
+                  PermissionsDescription(
+                    description:
+                        'Monitoramento de atividades do aplicativo para melhorar sua experiência e fornecer insights personalizados. ',
+                    onLinkTap: _showTrayActivityModal,
+                  ),
                 ],
               ),
+              
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-class PermissionTitle extends StatelessWidget {
-  const PermissionTitle({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            GradientText(
-              'Ative as permissões ',
-              gradient: LinearGradient(colors: [
-                Tokens.colors.brandGreen.s500,
-                Tokens.colors.digitalBlue.s500
-              ]),
-              style: Tokens.typography.display01SemiBold.copyWith(
-                color: Tokens.colors.neutralLight.s500,
-              ),
-            ),
-            Text('para',
-                style: Tokens.typography.display01SemiBold.copyWith(
-                  color: Tokens.colors.neutralLight.s500,
-                )),
-          ],
-        ),
-        Text('continuar usando a Caveo',
-            style: Tokens.typography.display01SemiBold.copyWith(
-              color: Tokens.colors.neutralLight.s500,
-            )),
-      ],
     );
   }
 }
