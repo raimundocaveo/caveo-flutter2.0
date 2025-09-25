@@ -34,6 +34,9 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
     _controller = TextEditingController();
     viewModel = Provider.of<ForgotPasswordViewModel>(context, listen: false);
 
+    viewModel.email = widget.email ?? '';
+    _controller.text = widget.email ?? '';
+
     viewModel.forgotPasswordCommand.addListener(_listenable);
     viewModel.forgotPasswordCommand.reset();
   }
