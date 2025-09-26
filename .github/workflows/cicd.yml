@@ -123,82 +123,82 @@ jobs:
   # JOB 3: RELEASE - SHOREBIRD
   # ========================================
   release-shorebird:
-  name: 🚀 Release to Shorebird
-  runs-on: ubuntu-latest
-  needs: [ci, build-android]
-  if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
-  env:
+   name: 🚀 Release to Shorebird
+   runs-on: ubuntu-latest
+   needs: [ci, build-android]
+   if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
+   env:
     SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}  # ✅ Definido UMA vez aqui
-  steps:
-  - name: 📥 Checkout Code
-    uses: actions/checkout@v4
+   steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
     
-  - name: 🔍 Release Debug Info
-    run: |
-      echo "🔍 RELEASE DEBUG:"
-      echo "Branch: ${{ github.ref }}"
-      echo "Commit SHA: ${{ github.sha }}"
+    - name: 🔍 Release Debug Info
+      run: |
+        echo "🔍 RELEASE DEBUG:"
+        echo "Branch: ${{ github.ref }}"
+        echo "Commit SHA: ${{ github.sha }}"
       
-  - name: 📦 Download Android Artifacts
-    uses: actions/download-artifact@v4
-    with:
-      name: android-artifacts
-      path: ./build/app/outputs/
+    - name: 📦 Download Android Artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: android-artifacts
+        path: ./build/app/outputs/
       
-  - name: ☕ Setup Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: 'zulu'
-      java-version: '17'
+    - name: ☕ Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
       
-  - name: 🛠️ Setup Flutter
-    uses: subosito/flutter-action@v2
-    with:
-      flutter-version: ${{ env.FLUTTER_VERSION }}
-      channel: 'stable'
-      cache: true
+    - name: 🛠️ Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: ${{ env.FLUTTER_VERSION }}
+        channel: 'stable'
+        cache: true
       
-  - name: 📦 Install Dependencies
-    run: flutter pub get
+    - name: 📦 Install Dependencies
+      run: flutter pub get
     
-  - name: 🏗️ Setup Shorebird
-    uses: shorebirdtech/setup-shorebird@v1.0.1
-    with:
-      flutter-version: ${{ env.FLUTTER_VERSION }}
+    - name: 🏗️ Setup Shorebird
+      uses: shorebirdtech/setup-shorebird@v1.0.1
+      with:
+        flutter-version: ${{ env.FLUTTER_VERSION }}
       
   # ✅ CORRIGIDO: Autenticação simplificada
-  - name: 🔑 Authenticate Shorebird
-    run: |
-      if [ -z "$SHOREBIRD_TOKEN" ]; then
-        echo "❌ SHOREBIRD_TOKEN não configurado nos secrets"
-        exit 1
-      fi
-      echo "🔑 Token configurado via variável de ambiente"
-      echo "✅ Shorebird autenticado automaticamente"
+    - name: 🔑 Authenticate Shorebird
+      run: |
+        if [ -z "$SHOREBIRD_TOKEN" ]; then
+          echo "❌ SHOREBIRD_TOKEN não configurado nos secrets"
+          exit 1
+        fi
+         echo "🔑 Token configurado via variável de ambiente"
+         echo "✅ Shorebird autenticado automaticamente"
       
-  - name: 🚀 Initialize Shorebird (if needed)
-    run: |
-      if [ ! -f "shorebird.yaml" ]; then
-        echo "🔧 Inicializando projeto Shorebird..."
-        shorebird init --force
-      else
-        echo "✅ Projeto já inicializado"
-        cat shorebird.yaml
-      fi
+    - name: 🚀 Initialize Shorebird (if needed)
+      run: |
+        if [ ! -f "shorebird.yaml" ]; then
+          echo "🔧 Inicializando projeto Shorebird..."
+          shorebird init --force
+        else
+          echo "✅ Projeto já inicializado"
+          cat shorebird.yaml
+        fi
       
-  - name: 🚀 Deploy to Shorebird - Develop
-    if: github.ref == 'refs/heads/develop'
-    run: |
-      echo "🚀 Deploying to Shorebird STAGING (develop)..."
-      ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
-      shorebird release android
+    - name: 🚀 Deploy to Shorebird - Develop
+      if: github.ref == 'refs/heads/develop'
+      run: |
+        echo "🚀 Deploying to Shorebird STAGING (develop)..."
+        ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
+        shorebird release android
       
-  - name: 🚀 Deploy to Shorebird - Production
-    if: github.ref == 'refs/heads/main'
-    run: |
-      echo "🚀 Deploying to Shorebird PRODUCTION (main)..."
-      ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
-      shorebird release android
+    - name: 🚀 Deploy to Shorebird - Production
+      if: github.ref == 'refs/heads/main'
+      run: |
+        echo "🚀 Deploying to Shorebird PRODUCTION (main)..."
+        ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
+        shorebird release android
 
   # ========================================
   # JOB 4: SUMMARY
