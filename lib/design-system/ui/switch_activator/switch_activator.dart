@@ -3,16 +3,20 @@ import 'package:flutter/material.dart';
 import '../../tokens.dart';
 import '../switch/custom_switch.dart';
 
-class SwitchActivator extends StatefulWidget {
-  const SwitchActivator({super.key, required this.title});
+class SwitchActivator extends StatelessWidget {
+  const SwitchActivator({
+    super.key,
+    required this.title,
+    this.onTap,
+    required this.value,
+    required this.onChanged,
+  });
 
   final String title;
+  final VoidCallback? onTap;
+  final bool value;
+  final Function(bool) onChanged;
 
-  @override
-  State<SwitchActivator> createState() => _SwitchActivatorState();
-}
-
-class _SwitchActivatorState extends State<SwitchActivator> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,16 +31,18 @@ class _SwitchActivatorState extends State<SwitchActivator> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(widget.title,
+          Text(title,
               style: Tokens.typography.paragraph01Medium.copyWith(
                 color: Tokens.colors.neutralDark.s600,
               )),
           CustomSwitch(
-            value: false,
-            onChanged: (value) {
-              setState(() {
-                value = value;
-              });
+            value: value,
+            onChanged: (newValue) {
+              onChanged(newValue);
+              // Only trigger the modal if the switch is being turned ON
+              if (newValue && onTap != null) {
+                onTap!();
+              }
             },
           ),
         ],

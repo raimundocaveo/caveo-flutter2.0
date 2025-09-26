@@ -2,24 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../../tokens.dart';
 
-class CustomSwitch extends StatefulWidget {
+class CustomSwitch extends StatelessWidget {
   const CustomSwitch({super.key, required this.value, required this.onChanged});
 
   final bool value;
   final Function(bool) onChanged;
 
   @override
-  State<CustomSwitch> createState() => _CustomSwitchState();
-}
-
-class _CustomSwitchState extends State<CustomSwitch> {
-  bool light = false;
-  
-
-  @override
   Widget build(BuildContext context) {
     return Switch(
-      value: light,
+      value: value,
       activeColor: Tokens.colors.lightBackground.s50,
       activeTrackColor: Tokens.colors.brandGreen.s500,
       inactiveThumbColor: Tokens.colors.darkBackground.s500,
@@ -30,11 +22,7 @@ class _CustomSwitchState extends State<CustomSwitch> {
         }
         return Tokens.colors.darkBackground.s500;
       }),
-      onChanged: (value) {
-        setState(() {
-          light = value;
-        });
-      },
+      onChanged: onChanged,
     );
   }
 }

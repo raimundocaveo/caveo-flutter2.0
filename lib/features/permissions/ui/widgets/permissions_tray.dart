@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../design-system/tokens.dart';
-import '../../../design-system/ui/button.dart';
-import '../../../design-system/ui/tray/tray_widget.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
+import '../../../../design-system/ui/tray/tray_widget.dart';
 
 class PermissionsTray extends StatelessWidget {
   const PermissionsTray({

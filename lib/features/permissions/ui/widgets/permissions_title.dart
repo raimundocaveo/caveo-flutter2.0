@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../design-system/tokens.dart';
-import '../../../support/components/gradient_text.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../support/components/gradient_text.dart';
 
 class PermissionTitle extends StatelessWidget {
   const PermissionTitle({super.key});

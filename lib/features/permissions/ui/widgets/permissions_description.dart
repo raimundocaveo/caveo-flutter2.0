@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-import '../../../design-system/tokens.dart';
+import '../../../../design-system/tokens.dart';
 
 class PermissionsDescription extends StatelessWidget {
   const PermissionsDescription({

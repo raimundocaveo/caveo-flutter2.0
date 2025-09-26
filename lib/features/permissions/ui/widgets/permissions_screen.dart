@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../design-system/tokens.dart';
-import '../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../design-system/ui/rounded_footer/rounded_footer.dart';
-import '../../../design-system/ui/switch_activator/switch_activator.dart';
+import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
+import '../../../../design-system/ui/rounded_footer/rounded_footer.dart';
+import '../../../../design-system/ui/switch_activator/switch_activator.dart';
 import 'permissions_description.dart';
 import 'permissions_title.dart';
 import 'permissions_tray.dart';
@@ -18,6 +18,9 @@ class PermissionsScreen extends StatefulWidget {
 }
 
 class _PermissionsScreenState extends State<PermissionsScreen> {
+  bool _locationPermissionEnabled = false;
+  bool _activityPermissionEnabled = false;
+
   void _showTrayLocationModal() {
     showModalBottomSheet(
       context: context,
@@ -57,8 +60,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          physics: const ClampingScrollPhysics(), 
-
+          physics: const ClampingScrollPhysics(),
           child: Column(
             children: [
               HeaderBackground(
@@ -84,7 +86,17 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                       ),
                     ),
                     SizedBox(height: Tokens.spacing.s16),
-                    const SwitchActivator(title: 'Localização'),
+                    // switch activator triggers the modal when tapped and state becomes enabled
+                    SwitchActivator(
+                      title: 'Localização',
+                      onTap: _showTrayLocationModal,
+                      value: _locationPermissionEnabled,
+                      onChanged: (value) {
+                        setState(() {
+                          _locationPermissionEnabled = value;
+                        });
+                      },
+                    ),
                     SizedBox(height: Tokens.spacing.s12),
                     PermissionsDescription(
                       description:
@@ -92,7 +104,16 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                       onLinkTap: _showTrayLocationModal,
                     ),
                     SizedBox(height: Tokens.spacing.s16),
-                    const SwitchActivator(title: 'Acompanhamento de atividade'),
+                    SwitchActivator(
+                      title: 'Acompanhamento de atividade',
+                      onTap: _showTrayActivityModal,
+                      value: _activityPermissionEnabled,
+                      onChanged: (value) {
+                        setState(() {
+                          _activityPermissionEnabled = value;
+                        });
+                      },
+                    ),
                     SizedBox(height: Tokens.spacing.s12),
                     PermissionsDescription(
                       description:
@@ -110,7 +131,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       ),
       bottomNavigationBar: RoundedFooter(
         onButtonPressed: () {},
-        buttonText: 'Continuar',
+        buttonText: 'Concluir',
+        isButtonDisabled:
+            (_locationPermissionEnabled && _activityPermissionEnabled),
       ),
     );
   }
