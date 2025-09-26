@@ -160,6 +160,16 @@ jobs:
         fi
         echo "🔑 Configurando autenticação Shorebird..."
 
+        echo "🔑 Fazendo login no shorebird"
+        shorebird login --token "$SHOREBIRD_TOKEN"
+
+        echo "Verificando status da conta"
+        shorebird account || echo "Falha ao verificar conta"
+
+        echo "Listando apps disponiveis"
+        shorebird apps list || echo "Falha ao listar apps"
+        
+
     - name: 🚀 Initialize Shorebird (if needed)
       run: |
         export PATH="$HOME/.pub-cache/bin:$PATH"
