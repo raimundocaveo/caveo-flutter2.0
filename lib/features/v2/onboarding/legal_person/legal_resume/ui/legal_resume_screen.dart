@@ -40,7 +40,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     viewModel.loadCitiesCommand.addListener(_listenableCities);
     viewModel.saveCommand.addListener(_listenableSave);
     viewModel.loadCommand.execute();
-    EventTrigger.triggerEvent(event: Event.visualizou_revisao_dados_empresa);
+    EventTrigger.triggerEvent(event: Event.visualizouRevisaoDadosEmpresa);
   }
 
   void _listenable() {

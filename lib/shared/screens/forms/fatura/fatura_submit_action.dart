@@ -14,10 +14,10 @@ class FaturaSubmitAction extends StatefulWidget {
   const FaturaSubmitAction({super.key, this.fatura});
 
   @override
-  _FaturaSubmitActionState createState() => _FaturaSubmitActionState();
+  FaturaSubmitActionState createState() => FaturaSubmitActionState();
 }
 
-class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
+class FaturaSubmitActionState extends State<FaturaSubmitAction> {
   bool isLoading = false;
 
   @override
@@ -58,7 +58,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
               RoundedButton(
                 label: 'Faturar Agora',
                 onPressed: () {
-                  EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
+                  EventTrigger.triggerEvent(event: Event.solicitouNotaFiscal);
                   Navigator.pop(context, true);
                 },
               ),
@@ -68,7 +68,7 @@ class _FaturaSubmitActionState extends State<FaturaSubmitAction> {
               OutlinedButton(
                 onPressed: () {
                   Navigator.pop(context, false);
-                  EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
+                  EventTrigger.triggerEvent(event: Event.cancelouSolicitacaoNotaFiscal);
                 },
                 //TODO : Componentizar
                 style: OutlinedButton.styleFrom(

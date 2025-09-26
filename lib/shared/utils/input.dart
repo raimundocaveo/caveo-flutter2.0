@@ -45,10 +45,10 @@ class ClearableInput extends StatefulWidget {
   });
 
   @override
-  _ClearableInputState createState() => _ClearableInputState();
+  ClearableInputState createState() => ClearableInputState();
 }
 
-class _ClearableInputState extends State<ClearableInput> {
+class ClearableInputState extends State<ClearableInput> {
   bool showCancel = false;
 
   IconButton? clearContent() {
@@ -135,10 +135,10 @@ class PasswordInput extends StatefulWidget {
   });
 
   @override
-  _PasswordInputState createState() => _PasswordInputState();
+  PasswordInputState createState() => PasswordInputState();
 }
 
-class _PasswordInputState extends State<PasswordInput> {
+class PasswordInputState extends State<PasswordInput> {
   bool cachePassword = true;
 
   String? _validator(value) {

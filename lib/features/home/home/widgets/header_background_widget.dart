@@ -1,9 +1,6 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 
-import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/gradient_background.dart';
-import '../../../menu/menu/menu_view.dart';
 
 class BulbTopClipper extends CustomClipper<Path> {
   @override

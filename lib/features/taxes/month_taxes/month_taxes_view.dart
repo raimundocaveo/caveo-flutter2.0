@@ -199,8 +199,9 @@ class MonthTaxesView extends StatelessWidget {
   }
 
   int get _taxItemCount {
-    if (viewModel.isSelectable)
+    if (viewModel.isSelectable) {
       return viewModel.selectableTaxesViewModels.length;
+    }
 
     return viewModel.taxesViewModels.length;
   }

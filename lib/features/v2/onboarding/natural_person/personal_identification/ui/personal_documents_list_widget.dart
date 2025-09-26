@@ -27,7 +27,7 @@ class _PersonalDocumentsListWidgetState
             child: GestureDetector(
           onTap: () => {
             viewModel.changeDocumentType(DocumentType.drivingLicense),
-            EventTrigger.triggerEvent(event: Event.selecionou_cnh),
+            EventTrigger.triggerEvent(event: Event.selecionouCnh),
           },
           child: PersonalDocumentSelectWidget(
             isSelected: viewModel.isDrivingLicense,
@@ -40,7 +40,7 @@ class _PersonalDocumentsListWidgetState
           child: GestureDetector(
             onTap: () => {
               viewModel.changeDocumentType(DocumentType.idCard),
-              EventTrigger.triggerEvent(event: Event.selecionou_rg),
+              EventTrigger.triggerEvent(event: Event.selecionouRg),
             },
             child: PersonalDocumentSelectWidget(
               isSelected: viewModel.isIdCard,

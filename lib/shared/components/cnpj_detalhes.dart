@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../support/extensions/general_extensions.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/cnpj_info_model.dart';
 
@@ -96,7 +97,7 @@ class CNPJDetalhes extends StatelessWidget {
   }
 
   Widget _buildSituacao(BuildContext context) {
-    if (info == null) return Container();
+    if (info.isNull()) return Container();
 
     final situacaoTexto = info.isAtivo ? 'Ativo' : 'Inativo';
     final situacaoCor = info.isAtivo ? const Color(0xFF12C869) : const Color(0xFFF24750);

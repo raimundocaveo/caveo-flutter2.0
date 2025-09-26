@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -12,7 +13,7 @@ import '../repositories/apiclient.dart';
 import '../repositories/request.dart';
 import 'storage_service.dart';
 
-enum AuthenticationStatus { connected, never_connected, not_authorized, unknown }
+enum AuthenticationStatus { connected, neverConnected, notAuthorized, unknown }
 
 abstract class AuthServiceProtocol {
   Future<String> whatsAppNumber();
@@ -68,7 +69,8 @@ class AuthService extends AuthServiceProtocol {
       final request = Request(resource: 'auth/verify-email', body: {'email': email});
       final Response response = await client!.post(request);
       return response.statusCode == 200;
-    } catch (e) {
+    } on Exception catch (e) {
+      debugPrint('Erro ao verificar email: $e');
       return false;
     }
   }
@@ -130,7 +132,8 @@ class AuthService extends AuthServiceProtocol {
       final request = Request(resource: 'auth/password-reset', body: {'email': email});
       final Response response = await client!.post(request);
       return response.statusCode == 200;
-    } catch (e) {
+    } on Exception catch (e) {
+      debugPrint('Erro ao resetar senha: $e');
       return false;
     }
   }

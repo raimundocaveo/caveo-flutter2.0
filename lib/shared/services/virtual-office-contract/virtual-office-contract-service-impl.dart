@@ -1,4 +1,3 @@
-// ignore: file_names
 import 'package:result_dart/result_dart.dart';
 import '../../../.env.dart' as env;
 import '../../utils/launch_url.dart';

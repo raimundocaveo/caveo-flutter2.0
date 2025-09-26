@@ -4,11 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/gradient_background/gradient_background.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/components/portrait_video_player.dart';
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
@@ -26,7 +23,6 @@ class SchedulingInfoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return Scaffold(
       backgroundColor: Tokens.colors.darkBackground.s500,

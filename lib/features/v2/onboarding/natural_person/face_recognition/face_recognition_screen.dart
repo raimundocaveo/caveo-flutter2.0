@@ -30,7 +30,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     personalIdentificationModel =
         Provider.of<PersonalIdentificationModel>(context, listen: false);
     viewModel.faceRecognitionCommand.addListener(_listenable);
-    EventTrigger.triggerEvent(event: Event.visualizou_enviar_reconhecimento_facial);
+    EventTrigger.triggerEvent(event: Event.visualizouEnviarReconhecimentoFacial);
   }
 
   void _listenable() {
@@ -81,7 +81,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                 child: ButtonWidget(
                   isLoading: viewModel.faceRecognitionCommand.isRunning,
                   onPressed: () {
-                    EventTrigger.triggerEvent(event: Event.clicou_enviar_reconhecimento_facial);
+                    EventTrigger.triggerEvent(event: Event.clicouEnviarReconhecimentoFacial);
                     viewModel.faceRecognitionCommand.execute();
                   },
                   text: 'Continuar',

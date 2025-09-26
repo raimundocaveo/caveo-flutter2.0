@@ -15,7 +15,7 @@ class FinishedViewModel extends FinishedProtocol {
 
   @override
   void didTapCompletedForm() {
-    EventTrigger.triggerEvent(event: Event.finalizou_coleta_documentos);
+    EventTrigger.triggerEvent(event: Event.finalizouColetaDocumentos);
 
     if (isCompanyExchange) {
       onTapCompletedForm?.call();

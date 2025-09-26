@@ -6,8 +6,6 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
-import '../../../../shared/models/myself_model.dart';
-import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../profile/uses_cases/profile_use_case.dart';
 import '../../models/transactions_limits.dart';
@@ -45,7 +43,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   String _inputValue = 'R\$ 0,00';
   bool _isButtonDisabled = true;
   bool _isNationalSimpleOptant = true;
-  Myself? _profile;
+  // Myself? _profile; // Removed unused field to fix compile error
   num _balance = 0;
   double? _totalBilling;
   String? _billingError;
@@ -190,7 +188,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   Future<void> getProfile() async {
     final profile =
         await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
-    _profile = profile;
+    // _profile = profile; // Removed assignment to unused field
 
     setNationalSimpleOptant(
       profile.enterprises?.first.isNationalSimpleOptant ?? true,

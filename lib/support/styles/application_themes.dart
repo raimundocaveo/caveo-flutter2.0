@@ -44,7 +44,7 @@ class ApplicationThemes {
       shape: CircleBorder(),
     ),
     colorScheme: ColorScheme.fromSwatch()
-        .copyWith(background: ApplicationColors.white)
+        .copyWith(surface: ApplicationColors.white)
         .copyWith(error: ApplicationColors.lightRed),
     tabBarTheme: TabBarTheme(
       labelColor: AppColors.blue01,

@@ -105,9 +105,4 @@ class MonthClosureViewModel extends MonthClosureProtocol {
     _isLoading = isLoading;
     notifyListeners();
   }
-
-  void _setLoadingButton(bool isLoading) {
-    _isLoadingButton = isLoading;
-    notifyListeners();
-  }
 }

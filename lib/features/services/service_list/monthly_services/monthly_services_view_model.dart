@@ -83,7 +83,7 @@ class MonthlyServicesViewModel extends MonthlyServicesProtocol {
   @override
   void didTapService(Servico service) {
     EventTrigger.triggerEvent(
-      event: Event.visualizou_servicos,
+      event: Event.visualizouServicos,
       parameters: {'tipo_aba': service.status ?? ''},
     );
     onTapServiceItem?.call(service);

@@ -108,7 +108,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
         _businessDocuments = _walletStruct?.business;
         _personalDocuments = _walletStruct?.personal;
         _changeLoadingStatus(false);
-        EventTrigger.triggerEvent(event: Event.visualizou_carteira);
+        EventTrigger.triggerEvent(event: Event.visualizouCarteira);
       },
       failure: (error) {
         onFailureGetDocuments?.call(error.description);
@@ -129,7 +129,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
       hasEnablePayslip: _walletStruct?.hasEnablePayslip ?? false,
       limitSizeDocument: _walletStruct?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
     );
-    EventTrigger.triggerEvent(event: Event.clicou_add_doc_carteira);
+    EventTrigger.triggerEvent(event: Event.clicouAddDocCarteira);
 
     onTapAddDocument?.call(arguments);
   }
@@ -156,7 +156,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void didTapStatements() {
     onTapStatements?.call(_businessDocuments?.statements ?? []);
-    EventTrigger.triggerEvent(event: Event.visualizou_declaracoes);
+    EventTrigger.triggerEvent(event: Event.visualizouDeclaracoes);
   }
 
   @override
@@ -176,7 +176,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void didTapPayslip() {
     onTapPayslip?.call(_personalDocuments?.payslip ?? []);
-    EventTrigger.triggerEvent(event: Event.visualizou_holerite);
+    EventTrigger.triggerEvent(event: Event.visualizouHolerite);
   }
 
   @override
@@ -187,9 +187,9 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   @override
   void includeNewDocument(WalletDocument document) {
     if (document.type == DocumentType.personal) {
-      EventTrigger.triggerEvent(event: Event.adicionou_doc_pessoal);
+      EventTrigger.triggerEvent(event: Event.adicionouDocPessoal);
     } else {
-      EventTrigger.triggerEvent(event: Event.adicionou_doc_empresa);
+      EventTrigger.triggerEvent(event: Event.adicionouDocEmpresa);
     }
 
     getDocuments();
@@ -221,12 +221,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
           _personalDocuments?.documents.remove(_currentDocument);
         }
 
-        EventTrigger.triggerEvent(event: Event.excluiu_doc_pessoal);
+        EventTrigger.triggerEvent(event: Event.excluiuDocPessoal);
 
         break;
       case DocumentType.company:
         _businessDocuments?.documents.remove(_currentDocument);
-        EventTrigger.triggerEvent(event: Event.excluiu_doc_empresa);
+        EventTrigger.triggerEvent(event: Event.excluiuDocEmpresa);
 
         break;
     }

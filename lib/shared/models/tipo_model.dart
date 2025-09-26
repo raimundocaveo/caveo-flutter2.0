@@ -2,7 +2,6 @@ import '../../support/utils/constants.dart';
 import 'model.dart';
 
 class Tipo extends BaseType {
-  @override
   String? id;
 
   String? personKind;

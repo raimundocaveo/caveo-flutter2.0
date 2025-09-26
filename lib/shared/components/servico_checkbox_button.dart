@@ -18,10 +18,10 @@ class ServicoCheckboxButton extends StatefulWidget {
   });
 
   @override
-  _ServicoCheckboxButtonState createState() => _ServicoCheckboxButtonState();
+  ServicoCheckboxButtonState createState() => ServicoCheckboxButtonState();
 }
 
-class _ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
+class ServicoCheckboxButtonState extends State<ServicoCheckboxButton> {
   bool isChecked = true;
 
   @override

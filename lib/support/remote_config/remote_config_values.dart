@@ -21,11 +21,11 @@ enum RemoteConfigValues {
     'mobile_alert_provisioned_invoice_tributes',
     true,
   ),
-  alert_overdue_taxes(
+  alertOverdueTaxes(
     'mobile_alert_overdue_taxes',
     true,
   ),
-  welcome_screen_banking(
+  welcomeScreenBanking(
     'mobile_welcome_screen_banking',
     true,
   );

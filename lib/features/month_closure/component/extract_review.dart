@@ -21,7 +21,7 @@ class ExtractReview extends StatelessWidget {
           return ListTile(
             leading: SvgPicture.asset(
               item.iconPath,
-              color: ApplicationColors.grey,
+            color: ApplicationColors.grey,
             ),
             title: Text(
               item.typeDecription(Localize.instance.l10n),

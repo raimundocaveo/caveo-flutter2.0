@@ -26,10 +26,10 @@ class CompanyForm extends StatefulWidget {
   const CompanyForm({super.key});
 
   @override
-  _CompanyFormState createState() => _CompanyFormState();
+  CompanyFormState createState() => CompanyFormState();
 }
 
-class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin, FormProgressWizard {
+class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin, FormProgressWizard {
   late TextEditingController documentoController;
   late TextEditingController nomeResponsavelController;
   late TextEditingController telefoneController;
@@ -127,7 +127,8 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
         cepInfo = responseCep;
       });
       return true;
-    } catch (e) {
+    } on Exception catch (e) {
+      debugPrint('Erro ao validar CEP: $e');
       _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
       return false;
     }
@@ -209,8 +210,8 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
         });
         await Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const EmpresaSucesso()));
       }
-    } catch (e) {
-//await loadingBar.dismiss();
+    } on Exception catch (e) {
+      debugPrint('Erro ao cadastrar empresa: $e');
       // notifyFailure(context, 'Não foi possível cadastrar a empresa');
     }
   }
@@ -229,7 +230,9 @@ class _CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin
           } else {
             cepRequired = true;
           }
-        } catch (e) {}
+        } on Exception catch (e) {
+          debugPrint('Erro ao consultar CEP: $e');
+        }
       } else {
         cepRequired = true;
       }

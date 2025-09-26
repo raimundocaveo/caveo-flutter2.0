@@ -28,7 +28,7 @@ class _DocumentValidatedErrorScreenState
     _documentValidatedViewModel =
         Provider.of<DocumentValidatedViewModel>(context, listen: false);
     _documentValidatedViewModel.getDocumentCommand.execute();
-    EventTrigger.triggerEvent(event: Event.visualizou_pagina_documento_erro);
+    EventTrigger.triggerEvent(event: Event.visualizouPaginaDocumentoErro);
   }
 
   @override

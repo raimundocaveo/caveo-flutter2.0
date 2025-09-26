@@ -65,7 +65,7 @@ class _InvoiceDetailsViewControllerState
   void initState() {
     super.initState();
     _bind();
-    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_nota_fiscal);
+    EventTrigger.triggerEvent(event: Event.visualizouDetalheNotaFiscal);
     widget.viewModel.addScrollListener();
   }
 
@@ -221,9 +221,9 @@ class _InvoiceDetailsViewControllerState
             SizedBox(height: Tokens.spacing.s24),
             ButtonWidget(
               text: 'Continuar',
-              onPressed: () async {
-                Navigator.pop(context);
-                await widget.viewModel.createInvoice();
+              onPressed: () async{
+                Navigator.pop(context); 
+               await widget.viewModel.createInvoice();
               },
             ),
           ],
@@ -346,7 +346,7 @@ class _InvoiceDetailsViewControllerState
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 
     await EventTrigger.triggerEvent(
-        event: Event.clicou_em_emitir_certificado_digital);
+        event: Event.clicouEmEmitirCertificadoDigital);
 
     if (!mounted) {
       return;

@@ -136,8 +136,5 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
     widget.viewModel.updateTaxesStatus();
   }
 
-  void _confirmAlert() {
-    Navigator.pop(context);
-    widget.viewModel.getMonthTaxes();
-  }
+
 }

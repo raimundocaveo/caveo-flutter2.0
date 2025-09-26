@@ -64,8 +64,15 @@ class RegisterCompanyView extends StatelessWidget {
       title: l10n.registerPersonRegisterTitle,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: WillPopScope(
-          onWillPop: viewModel.didTapCloseForm,
+        child: PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        if (!didPop) {
+          await viewModel.didTapCloseForm();
+          
+          Navigator.of(context).pop();
+        }
+      },
           child: AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {

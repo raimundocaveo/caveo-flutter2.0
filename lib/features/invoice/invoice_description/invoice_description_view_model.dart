@@ -79,10 +79,10 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   }
 
   @override
-  void updateNSFE(String? observation) {
+  void updateNSFE(String? description) {
     setIsLoadingEditDescription(true);
 
-    invoice.observation = observation;
+    invoice.observation = description;
 
     updateClientUseCase.executeUpdateInvoice(
       invoice: invoice,

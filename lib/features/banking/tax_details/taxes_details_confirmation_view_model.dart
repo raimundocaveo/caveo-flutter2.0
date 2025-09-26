@@ -135,7 +135,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   @override
   Future<void> didTapGenerateBill() async {
     try {
-      await EventTrigger.triggerEvent(event: Event.gerou_boleto);
+      await EventTrigger.triggerEvent(event: Event.gerouBoleto);
       await LaunchUrl.launchInBrowser(_file);
     } on Exception catch (_) {
       onFailToLoadBillFile?.call();

@@ -47,7 +47,7 @@ class FormViewModel extends FormProtocol
 
   bool _isDisabledButton = true;
   bool _isLoadingUploadFile = false;
-  bool _isLoadingButton = false;
+  final bool _isLoadingButton = false;
   bool _signTerm = false;
 
   bool _sendFile = false;
@@ -186,7 +186,7 @@ class FormViewModel extends FormProtocol
 
   @override
   void formSetup() {
-    EventTrigger.triggerEvent(event: Event.iniciou_coleta_documentos);
+    EventTrigger.triggerEvent(event: Event.iniciouColetaDocumentos);
 
     final question = data.formHeader.currentQuestion;
     _lastId = _firstStepForm.id;
@@ -390,35 +390,6 @@ class FormViewModel extends FormProtocol
     );
   }
 
-  void _getAddress() {
-    _changeLoadingButton(true);
-
-    return zipCodeQuery.getAddress(
-      zipCode: _anwser?.response ?? '',
-      success: (address) {
-        _address = address;
-        _formVerifications();
-        _changeLoadingButton(false);
-      },
-      failure: (error) {
-        _address = null;
-        _formVerifications();
-        _changeLoadingButton(false);
-      },
-    );
-  }
-
-  void _zipCodeValidate() {
-    if (!isZipCodeField) return;
-
-    final zipCode = _anwser?.response ?? '';
-    _erroTextInput = zipCode.zipCodeValidation();
-    notifyListeners();
-
-    if (_erroTextInput != null) return;
-    _getAddress();
-  }
-
   void _stateFieldFilling() {
     if (_currentStep.kind != _dropdownType) return;
 
@@ -564,10 +535,6 @@ class FormViewModel extends FormProtocol
     _isDisabledButton = false;
   }
 
-  void _changeLoadingButton(bool isLoading) {
-    _isLoadingButton = isLoading;
-    notifyListeners();
-  }
 
   void _initializeProgressCount() {
     if (_isOldVersionAccountTransactionForm) {

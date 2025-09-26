@@ -75,7 +75,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     if (widget.onImageUpdated != null) {
       await widget.onImageUpdated!();
     } else {
-      Navigator.pushNamedAndRemoveUntil(
+      await Navigator.pushNamedAndRemoveUntil(
           context, HomeFactory.route, ModalRoute.withName('/'));
     }
   }

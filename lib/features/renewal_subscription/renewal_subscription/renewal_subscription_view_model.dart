@@ -37,7 +37,7 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
         _renewalLink = renewalLink;
         _isSecondLoading = true;
         _changeLoadingStatus(false);
-        EventTrigger.triggerEvent(event: Event.visualizou_renovacao_assinatura);
+        EventTrigger.triggerEvent(event: Event.visualizouRenovacaoAssinatura);
       },
       failure: (error) {
         onFailureGetLink?.call(error.description);

@@ -45,7 +45,7 @@ class RoundedButton extends StatelessWidget {
   }
 
   Widget buildContent(BuildContext context) {
-    final textScale = MediaQuery.textScaleFactorOf(context);
+    final textScale = MediaQuery.textScalerOf(context).scale(1.0);
 
     final textWidget = Text(
       label,
@@ -78,7 +78,7 @@ class RoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.of(context).textScaleFactor;
+    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
 
     return GradientButton(
       height: textScale > 1 ? (height ?? 50) * textScale : (height ?? 50),

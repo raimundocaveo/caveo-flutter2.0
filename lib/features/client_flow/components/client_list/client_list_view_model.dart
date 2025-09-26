@@ -18,11 +18,11 @@ class ClientListViewModel extends ClientListViewModelProtocol {
   Client client(int index) => clientList[index];
 
   @override
-  String clientName(int index) => clientList[index].name ?? '';
+  String clientName(int index) => clientList[index].name ;
 
   @override
   String formattedDocument(int index) {
-    final documentNumber = clientList[index].documentNumber ?? '';
+    final documentNumber = clientList[index].documentNumber;
 
     if (documentNumber.length == 11) return CPF.format(documentNumber) ?? '';
     return CNPJ.format(documentNumber) ?? '';

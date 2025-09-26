@@ -3,14 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
-import '../../../../design-system/ui/modal.dart';
 import '../../../../design-system/ui/alert/alert.dart';
+import '../../../../design-system/ui/modal.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
-import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
-import '../../use_cases/tax_simulator_use_case.dart';
 import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
@@ -57,8 +55,9 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
               return AnimatedBuilder(
                 animation: widget.viewModel,
                 builder: (_, __) {
-                  if (widget.viewModel.isLoading)
+                  if (widget.viewModel.isLoading) {
                     return const LoadingPlaceholder();
+                  }
 
                   return Consumer<TransferRequestAmountViewModelProtocol>(
                     builder: (context, viewModel, _) {

@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
+
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -52,7 +54,9 @@ String getTitle(String title, String deadline) {
   final day = deadline.split('/').first;
   final month = deadline.split('/').last;
 
-  print('$title $day/$month');
+  if (kDebugMode) {
+    print('$title $day/$month');
+  }
 
   return '$title $day/$month';
 }

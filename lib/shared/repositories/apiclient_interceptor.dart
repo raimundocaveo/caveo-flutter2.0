@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 class ApiClientInterceptor {
   static bool debugEnabled = true;
 
-  static interceptor() {
+  static InterceptorsWrapper interceptor() {
     return InterceptorsWrapper(
       /*
  method: method ?? this.method,
@@ -48,9 +48,9 @@ class ApiClientInterceptor {
   }
 
   static printWrapped(String text) {
-    final pattern = new RegExp('.{1,501}');
+    final pattern = RegExp('.{1,501}');
     if (debugEnabled) pattern.allMatches(text).forEach((match) => print(match.group(0)));
   }
 
-  static debugMessage(String msg) => debugEnabled ? print(msg) : '';
+  static void debugMessage(String msg) => debugEnabled ? print(msg) : '';
 }

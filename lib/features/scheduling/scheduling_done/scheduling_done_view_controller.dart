@@ -31,7 +31,7 @@ class _SchedulingDoneViewControllerState extends State<SchedulingDoneViewControl
 
   void _bind() {
     widget.viewModel.onTapRegistrationSteps = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_progresso_situacao_cadastro);
+      EventTrigger.triggerEvent(event: Event.visualizouProgressoSituacaoCadastro);
 
       Navigator.pushNamed(context, RegistrationStepsViewController.route);
     };

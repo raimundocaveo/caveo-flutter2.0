@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -8,8 +7,6 @@ import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/gradient_background/gradient_background.dart';
 import '../../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../../support/components/default_scroll_view.dart';
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
 import '../../../support/styles/application_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
@@ -150,21 +147,6 @@ class SignInView extends StatelessWidget {
     );
   }
 
-  Widget _textChild() {
-    if (viewModel.isLoading) {
-      return const FittedBox(
-        child: SpinKitThreeBounce(size: 30, color: ApplicationColors.white),
-      );
-    }
-
-    return Text(
-      Localize.instance.l10n.signInEnterLabel,
-      style: AppFonts.golosTextSemiBold(
-        16,
-        AppColors.white,
-      ),
-    );
-  }
 
   Widget _selectCaveoIconWidget() {
     if (viewModel.hasKeyboard) return const SizedBox.shrink();

@@ -53,7 +53,7 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
                           onChanged: _didUpdateSelection,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                           visualDensity: const VisualDensity(vertical: -4, horizontal: -4),
-                          fillColor: MaterialStateProperty.resolveWith<Color>((states) {
+                          fillColor: WidgetStateProperty.resolveWith<Color>((states) {
                             return ApplicationColors.green;
                           }),
                         ),

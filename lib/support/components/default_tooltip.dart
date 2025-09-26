@@ -49,6 +49,6 @@ class DefaultTooltip extends StatelessWidget {
   }
 
   void sendEventTooltip() {
-    EventTrigger.triggerEvent(event: Event.clicou_em_tooltip, parameters: {'mensagem': message});
+    EventTrigger.triggerEvent(event: Event.clicouEmTooltip, parameters: {'mensagem': message});
   }
 }

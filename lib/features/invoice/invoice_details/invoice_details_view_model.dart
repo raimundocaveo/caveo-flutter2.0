@@ -201,7 +201,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
 
   @override
   void didTapCreateInvoice() {
-    EventTrigger.triggerEvent(event: Event.tentou_solicitar_nota_fiscal);
+    EventTrigger.triggerEvent(event: Event.tentouSolicitarNotaFiscal);
 
     onTapCreateInvoice?.call();
   }
@@ -213,7 +213,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
     } else {
       onTapCancelInvoice?.call();
     }
-    EventTrigger.triggerEvent(event: Event.tentou_cancelar_nota_fiscal);
+    EventTrigger.triggerEvent(event: Event.tentouCancelarNotaFiscal);
   }
 
   @override
@@ -312,7 +312,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
       success: (invoice) {
         _changeLoadingButton(false);
 
-        EventTrigger.triggerEvent(event: Event.solicitou_nota_fiscal);
+        EventTrigger.triggerEvent(event: Event.solicitouNotaFiscal);
 
         getProvisionedInvoiceTribute();
       },
@@ -329,7 +329,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
       success: () {
         onSuccessCancelInvoice?.call();
         EventTrigger.triggerEvent(
-            event: Event.cancelou_solicitacao_nota_fiscal);
+            event: Event.cancelouSolicitacaoNotaFiscal);
       },
       failure: (error) {
         onFailureCancelInvoice?.call(error.description);

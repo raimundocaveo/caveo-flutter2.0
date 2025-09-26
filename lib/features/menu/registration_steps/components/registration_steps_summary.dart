@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
 import '../models/registration_status_enum.dart';
 import '../models/step_registration.dart';

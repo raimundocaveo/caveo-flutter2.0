@@ -46,7 +46,6 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
 
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return Scaffold(
       appBar: AppBar(
@@ -135,10 +134,10 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
 
   Widget get _dateSelectionWidget {
     final l10n = Localize.instance.l10n;
-    final textScale = MediaQuery.of(context).textScaleFactor;
+    final textScale = MediaQuery.of(context).textScaler;
 
     return Padding(
-        padding: EdgeInsets.only(bottom: textScale > 1 ? 230 : 0),
+        padding: EdgeInsets.only(bottom: textScale.scale(0) > 1 ? 230 : 0),
         child: Column(
           key: const Key('date'),
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,13 +153,13 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
               label: l10n.schedulingDateInformDateInputTitle,
               resultLabel: widget.viewModel.date,
               onTap: widget.viewModel.didTapDatePicker,
-              height: textScale > 1 ? textScale * 65 : 50,
+              height: textScale.scale(0) > 1 ? textScale.scale(1) * 65 : 50,
             ),
             const SizedBox(height: 24),
             InkWell(
               onTap: () {},
               child: Container(
-                height: textScale > 1 ? textScale * 70 : 50,
+                height: textScale.scale(0) > 1 ? textScale.scale(1) * 70 : 50,
                 width: double.maxFinite,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),

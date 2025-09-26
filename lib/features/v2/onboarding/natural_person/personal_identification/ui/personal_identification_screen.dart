@@ -46,7 +46,7 @@ class _PersonalIdentificationScreenState
     }
 
     if (viewModel.kycCommand.isFailure) {
-      EventTrigger.triggerEvent(event: Event.visualizou_modal_documento_erro);
+      EventTrigger.triggerEvent(event: Event.visualizouModalDocumentoErro);
       showDefaultBottomSheet(
         title: 'Falha ao validar o documento',
         iconPath: Constants.icRedClosePath,

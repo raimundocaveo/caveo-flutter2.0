@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -18,7 +17,6 @@ import '../../use_cases/get_pix_key_info_use_case.dart';
 import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/get_transactions_limits_use_case.dart';
 import '../../use_cases/get_user_profile_use_case.dart';
-import '../../use_cases/tax_simulator_use_case.dart';
 import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
@@ -260,7 +258,7 @@ class TransferRequestConfirmationViewModel
     num balance = 0;
     final now = DateTime.now();
     final formattedDate = now.yyyyMMdd();
-    double totalBilling = 0;
+    var totalBilling = 0.0;
     dynamic taxes;
     final profile =
         await GetUserProfileUseCase(routes: ProfileRoutes()).execute();

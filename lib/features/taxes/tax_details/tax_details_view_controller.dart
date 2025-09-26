@@ -54,7 +54,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     super.initState();
     _bind();
     widget.viewModel.getTaxesById();
-    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_imposto);
+    EventTrigger.triggerEvent(event: Event.visualizouDetalheImposto);
   }
 
   @override

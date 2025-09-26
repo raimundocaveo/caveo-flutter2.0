@@ -66,12 +66,11 @@ class TaxesExplanationScreenBody extends StatelessWidget {
               SizedBox(height: Tokens.spacing.s8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   SizedBox(
                     width: 16,
                     child: Transform.translate(
-                      offset: Offset(2, -4),
+                      offset: const Offset(2, -4),
                       child: Text(
                         '•',
                         style: Tokens.typography.paragraph01Regular.copyWith(
@@ -93,12 +92,11 @@ class TaxesExplanationScreenBody extends StatelessWidget {
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   SizedBox(
                     width: 16,
                     child: Transform.translate(
-                      offset: Offset(2, -4),
+                      offset: const Offset(2, -4),
                       child: Text(
                         '•',
                         style: Tokens.typography.paragraph01Regular.copyWith(

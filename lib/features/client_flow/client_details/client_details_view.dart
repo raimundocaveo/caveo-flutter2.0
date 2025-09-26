@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../design-system/ui/button.dart';
 import '../../../models/client.dart';
-import '../../../shared/components/rounded_button.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';

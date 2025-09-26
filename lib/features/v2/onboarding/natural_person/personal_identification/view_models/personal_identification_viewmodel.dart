@@ -148,10 +148,10 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
           isDrivingLicense ? DocumentType.drivingLicense : DocumentType.idCard;
 
       final eventType = isDrivingLicense
-          ? Event.clicou_tirar_foto_cnh
-          : Event.clicou_tirar_foto_rg;
+          ? Event.clicouTirarFotoCnh
+          : Event.clicouTirarFotoRg;
 
-      EventTrigger.triggerEvent(event: eventType);
+      await EventTrigger.triggerEvent(event: eventType);
 
       final result = await _ocrService.execute(
         type: ocrType,

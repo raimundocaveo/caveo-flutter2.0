@@ -56,10 +56,10 @@ class _LoadingPage extends State<LoadingPage> {
       icon = const CircularProgressIndicator();
       message = 'Carregando...';
     } else if (_isSuccess) {
-      icon = Icon(Icons.check_circle, color: Colors.green, size: 48);
+      icon = const Icon(Icons.check_circle, color: Colors.green, size: 48);
       message = 'Tudo certo!';
     } else if (_isError) {
-      icon = Icon(Icons.error, color: Colors.red, size: 48);
+      icon = const Icon(Icons.error, color: Colors.red, size: 48);
       message = 'Algo deu errado';
     } else {
       icon = const SizedBox.shrink();

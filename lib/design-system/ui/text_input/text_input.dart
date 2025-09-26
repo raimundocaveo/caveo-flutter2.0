@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import '../../tokens.dart';
 
-abstract class TextInputWidget extends StatefulWidget {
+abstract class TextInputWidget extends StatelessWidget {
   final String? label;
   final String? helperText;
   final Icon? leftIcon;
@@ -26,16 +25,18 @@ abstract class TextInputWidget extends StatefulWidget {
   final EdgeInsetsGeometry? prefixIconPadding;
   final EdgeInsetsGeometry? suffixIconPadding;
   final VoidCallback? onTap;
-  List<TextInputFormatter>? inputFormatters;
+  final List<TextInputFormatter> inputFormatters;
   final bool readonly;
   final TextInputType keyboardType;
+  final FocusNode? focusNode;
+  final bool isFocused;
 
   /// Returns the default border shape for this variant.
   @protected
   InputBorder getDefaultBorder();
 
-  TextInputWidget({
-    Key? key,
+  const TextInputWidget({
+    super.key,
     this.label,
     this.helperText,
     this.leftIcon,
@@ -61,39 +62,14 @@ abstract class TextInputWidget extends StatefulWidget {
     this.inputFormatters = const [],
     this.readonly = false,
     this.keyboardType = TextInputType.text,
-  }) : super(key: key);
+    this.focusNode,
+    this.isFocused = false,
+  });
 
-  @override
-  State<TextInputWidget> createState() => _TextInputWidgetState();
-}
-
-class _TextInputWidgetState extends State<TextInputWidget> {
-  late final TextEditingController _controller;
-  late final FocusNode _focusNode;
-  bool _isFocused = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = widget.controller ?? TextEditingController();
-    _focusNode = FocusNode()..addListener(_handleFocusChange);
-  }
-
-  void _handleFocusChange() => setState(() => _isFocused = _focusNode.hasFocus);
-
-  @override
-  void dispose() {
-    if (widget.controller == null) _controller.dispose();
-    _focusNode.removeListener(_handleFocusChange);
-    _focusNode.dispose();
-    super.dispose();
-  }
-
-  String? _getErrorText() =>
-      widget.error ? (widget.errorText ?? 'Error') : null;
+  String? _getErrorText() => error ? (errorText ?? 'Error') : null;
 
   Widget? _buildIcon(Icon? icon, bool isPrefix) {
-    if (widget.loading && !isPrefix) {
+    if (loading && !isPrefix) {
       return Padding(
         padding: const EdgeInsets.only(right: 8.0),
         child: SizedBox(
@@ -109,46 +85,51 @@ class _TextInputWidgetState extends State<TextInputWidget> {
 
     if (icon == null) return null;
 
-    Widget inner = widget.onTapIcon != null
+    final Widget inner = onTapIcon != null
         ? IconButton(
             visualDensity: VisualDensity.compact,
             iconSize: 24,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
             icon: icon,
-            onPressed: widget.onTapIcon,
+            onPressed: onTapIcon,
           )
         : icon;
 
     final padding = isPrefix
-        ? (widget.prefixIconPadding ?? EdgeInsets.zero)
-        : (widget.suffixIconPadding ?? EdgeInsets.zero);
+        ? (prefixIconPadding ?? EdgeInsets.zero)
+        : (suffixIconPadding ?? EdgeInsets.zero);
+    
     return Padding(padding: padding, child: inner);
   }
 
   Color _getBorderColor() {
-    if (widget.error) return Tokens.colors.error.s500;
-    if (widget.disabled) return Tokens.colors.neutral.s200;
-    if (_isFocused) return Tokens.colors.brand.s700;
+    if (error) return Tokens.colors.error.s500;
+    if (disabled) return Tokens.colors.neutral.s200;
+    if (isFocused) return Tokens.colors.brand.s700;
     return Tokens.colors.neutral.s300;
   }
 
   @override
   Widget build(BuildContext context) {
-    final baseBorder = widget.border ?? widget.getDefaultBorder();
-    final enabledBorder = widget.enabledBorder ??
+    final baseBorder = border ?? getDefaultBorder();
+    
+    final resolvedEnabledBorder = enabledBorder ??
         baseBorder.copyWith(
           borderSide: BorderSide(color: _getBorderColor()),
         );
-    final focusedBorder = widget.focusedBorder ??
+    
+    final resolvedFocusedBorder = focusedBorder ??
         baseBorder.copyWith(
           borderSide: BorderSide(color: Tokens.colors.brand.s700),
         );
-    final errorBorder = widget.errorBorder ??
+    
+    final resolvedErrorBorder = errorBorder ??
         baseBorder.copyWith(
           borderSide: BorderSide(color: Tokens.colors.error.s500),
         );
-    final focusedErrorBorder = widget.focusedErrorBorder ??
+    
+    final resolvedFocusedErrorBorder = focusedErrorBorder ??
         baseBorder.copyWith(
           borderSide: BorderSide(color: Tokens.colors.error.s700),
         );
@@ -158,22 +139,22 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       mainAxisSize: MainAxisSize.min,
       children: [
         TextFormField(
-          readOnly: widget.readonly,
-          inputFormatters: widget.inputFormatters,
-          onTap: widget.onTap,
-          controller: _controller,
-          keyboardType: widget.keyboardType,
-          focusNode: _focusNode,
-          enabled: !widget.disabled,
-          onChanged: widget.onChanged,
-          validator: widget.validator,
+          readOnly: readonly,
+          inputFormatters: inputFormatters,
+          onTap: onTap,
+          controller: controller,
+          keyboardType: keyboardType,
+          focusNode: focusNode,
+          enabled: !disabled,
+          onChanged: onChanged,
+          validator: validator,
           decoration: InputDecoration(
-            enabled: !widget.disabled,
-            filled: widget.disabled,
-            fillColor: widget.disabled
+            enabled: !disabled,
+            filled: disabled,
+            fillColor: disabled
                 ? Tokens.colors.neutral.s200
                 : Tokens.colors.neutral.s50,
-            contentPadding: widget.contentPadding ??
+            contentPadding: contentPadding ??
                 EdgeInsets.symmetric(vertical: Tokens.spacing.s16),
             hintStyle: Tokens.typography.heading02Regular.copyWith(
               color: Tokens.colors.neutral.s900.withOpacity(0.3),
@@ -183,23 +164,23 @@ class _TextInputWidgetState extends State<TextInputWidget> {
             ),
             prefixIconConstraints: const BoxConstraints(),
             suffixIconConstraints: const BoxConstraints(),
-            labelText: widget.label,
-            hintText: widget.hintText,
+            labelText: label,
+            hintText: hintText,
             errorText: _getErrorText(),
-            prefixIcon: _buildIcon(widget.leftIcon, true),
-            suffixIcon: _buildIcon(widget.rightIcon, false),
+            prefixIcon: _buildIcon(leftIcon, true),
+            suffixIcon: _buildIcon(rightIcon, false),
             border: baseBorder,
-            enabledBorder: enabledBorder,
-            focusedBorder: focusedBorder,
-            disabledBorder: enabledBorder,
-            errorBorder: errorBorder,
-            focusedErrorBorder: focusedErrorBorder,
+            enabledBorder: resolvedEnabledBorder,
+            focusedBorder: resolvedFocusedBorder,
+            disabledBorder: resolvedEnabledBorder,
+            errorBorder: resolvedErrorBorder,
+            focusedErrorBorder: resolvedFocusedErrorBorder,
           ),
         ),
-        if (widget.helperText != null) ...[
+        if (helperText != null) ...[
           SizedBox(height: Tokens.spacing.s4),
           Text(
-            widget.helperText!,
+            helperText!,
             style: Tokens.typography.paragraph02Regular.copyWith(
               color: Tokens.colors.neutral.s600,
             ),

@@ -7,6 +7,7 @@ import '../../support/utils/localize.dart';
 import 'bank_data_view.dart';
 
 abstract class BankDataProtocol extends BankDataViewModelProtocol {
+  @override
   Future<void> loadContent();
   Function(String error)? onFailureGetBankData;
   Function(String text)? onCopyToClipboard;

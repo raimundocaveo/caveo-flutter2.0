@@ -48,7 +48,7 @@ class ServiceListViewModel extends ServiceListProtocol {
   void loadContent() {
     _getRecentServices();
     _getServices();
-    EventTrigger.triggerEvent(event: Event.visualizou_servicos_listagem);
+    EventTrigger.triggerEvent(event: Event.visualizouServicosListagem);
   }
 
   @override

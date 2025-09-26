@@ -164,7 +164,7 @@ class ServiceReviewView extends StatelessWidget {
   }
 
   Color get _statusColor {
-    if (viewModel.status == ServicoStatus.NAO_PRESTADO.name) {
+    if (viewModel.status == ServicoStatus.naoPrestado.name) {
       return Tokens.colors.error.s500;
     }
     return Tokens.colors.brand.s700;
@@ -203,7 +203,7 @@ class ServiceReviewView extends StatelessWidget {
   }
 
   Widget get _statusButtons {
-    if (viewModel.status != ServicoStatus.PREVISTO.name) {
+    if (viewModel.status != ServicoStatus.previsto.name) {
       return const SizedBox.shrink();
     }
 
@@ -215,7 +215,7 @@ class ServiceReviewView extends StatelessWidget {
             text: l10n.serviceNotRealizedInputTitle,
             variant: ButtonVariant.error,
             onPressed: () {
-              viewModel.didTapChangeStatus(ServicoStatus.NAO_PRESTADO);
+              viewModel.didTapChangeStatus(ServicoStatus.naoPrestado);
             },
           ),
         ),
@@ -224,7 +224,7 @@ class ServiceReviewView extends StatelessWidget {
           child: ButtonWidget(
             text: l10n.serviceRealizedInputTitle,
             onPressed: () {
-              viewModel.didTapChangeStatus(ServicoStatus.NAO_FATURADO);
+              viewModel.didTapChangeStatus(ServicoStatus.naoFaturado);
             },
           ),
         ),

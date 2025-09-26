@@ -16,13 +16,13 @@ class ClientItemViewModel extends ClientItemViewModelProtocol {
   });
 
   @override
-  String get clientName => client.name ?? '';
+  String get clientName => client.name;
 
   @override
-  String get abbreviationName => client.name?.substring(0, 2) ?? '';
+  String get abbreviationName => client.name.substring(0, 2);
 
   @override
-  String get clientDocument => CNPJ.format(client.documentNumber ?? '') ?? '';
+  String get clientDocument => CNPJ.format(client.documentNumber) ?? '';
 
   @override
   void didTapClient() {

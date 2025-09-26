@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ffi';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -12,13 +11,11 @@ import '../../../design-system/ui/button.dart';
 import '../../../shared/utils/currency _input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
-import '../../../support/extensions/widget_extension.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/svg_viewer.dart';
-import '../../banking/use_cases/tax_simulator_use_case.dart';
 import '../../banking/use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class InvoiceAmountViewModelProtocol with ChangeNotifier {

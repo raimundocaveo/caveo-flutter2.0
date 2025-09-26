@@ -1,9 +1,9 @@
 class Crm {
   static bool isValid(String value) {
-    String crm = value.replaceAll(RegExp('/'), '');
-    String numero = crm.replaceAll(RegExp('[^0-9]'), '');
-    String estado = crm.substring(crm.length - 2);
-    RegExp letrasCrm = RegExp('^[a-zA-Z]');
+    final crm = value.replaceAll(RegExp('/'), '');
+    final numero = crm.replaceAll(RegExp('[^0-9]'), '');
+    final estado = crm.substring(crm.length - 2);
+    final letrasCrm = RegExp('^[a-zA-Z]');
 
     if (numero.length < 4 || numero.length > 6) {
       return false;

@@ -34,7 +34,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
 
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.of(context).textScaleFactor;
+    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
     return DefaultNewScaffold(
       title: l10n.myFilesTitle,
       floatingActionButton: FloatingActionButton(

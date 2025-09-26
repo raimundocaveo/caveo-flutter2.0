@@ -35,6 +35,6 @@ class MaskFormatters {
 
   final moneyFormatter = MaskTextInputFormatter(
     mask: 'R\$ ###.###.###,##',
-    filter: {"#": RegExp(r'[0-9]')},
+    filter: {'#': RegExp(r'[0-9]')},
   );
 }

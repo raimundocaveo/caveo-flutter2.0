@@ -21,7 +21,7 @@ class _SchedulingHomeViewControllerState extends State<SchedulingHomeViewControl
   @override
   void initState() {
     super.initState();
-    EventTrigger.triggerEvent(event: Event.iniciou_agendamento_assinatura_digital);
+    EventTrigger.triggerEvent(event: Event.iniciouAgendamentoAssinaturaDigital);
     _bind();
   }
 

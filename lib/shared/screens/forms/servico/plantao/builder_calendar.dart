@@ -16,11 +16,11 @@ import '../servico_cliente_form.dart';
 import 'calendar_controller.dart';
 
 class BuilderCalendar extends StatefulWidget {
-  CalendarController controller = CalendarController();
+  final CalendarController controller; // Tornado final
   final LinkedHashMap data;
   final Servico? servico;
 
-  BuilderCalendar({
+  const BuilderCalendar({ // Adicionado const
     super.key,
     this.servico,
     required this.controller,
@@ -52,11 +52,15 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
     );
   }
 
+  @override
+  void dispose() {
+    _selectedEvents.dispose();
+    super.dispose();
+  }
+
   List<Servico> _getEventsForDay(DateTime? day) {
     final events = (widget.data[day] ?? []) as List;
-
-    events.sort(((a, b) => a.status == 'PREVISTO' ? -1 : 1));
-
+    events.sort((a, b) => a.status == 'PREVISTO' ? -1 : 1);
     return events.cast<Servico>();
   }
 
@@ -66,34 +70,8 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
         _selectedDay = selectedDay;
         _focusedDay = focusedDay;
       });
-
       _selectedEvents.value = _getEventsForDay(selectedDay);
     }
-  }
-
-  Widget _buildContinueButton(BuildContext context) {
-    final l10n = Localize.instance.l10n;
-
-    return SafeArea(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: ButtonWidget(
-          text: l10n.calendarTypeLabel(widget.servico?.tipo?.description ?? ''),
-          onPressed: () {
-            _confirmTipoServico(_selectedDay ?? DateTime.now());
-          },
-        ),
-      ),
-    );
-  }
-
-  void _confirmTipoServico(DateTime date) {
-    widget.servico?.data =
-        DateTime(date.year, date.month, date.day).toIso8601String();
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => ServicoClienteForm(servico: widget.servico)));
   }
 
   @override
@@ -104,67 +82,106 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: EdgeInsets.all(Tokens.spacing.s20),
-              child: Text(
-                'Selecione a data de serviço',
-                style: Tokens.typography.heading01Medium
-                    .copyWith(color: Tokens.colors.neutralDark.s700),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-              child: DefaultCalendar<Servico>(viewModel: calendarViewModel),
-            ),
+            _buildHeader(),
+            _buildCalendar(),
             const SizedBox(height: 8.0),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: Divider(),
             ),
-            Expanded(
-              child: ValueListenableBuilder<List<Servico>>(
-                valueListenable: _selectedEvents,
-                builder: (context, value, _) {
-                  if (value.isEmpty) {
-                    return Center(
-                      child: Text(
-                        'Nenhum serviço aqui',
-                        style: Tokens.typography.paragraph01Regular
-                            .copyWith(color: Tokens.colors.neutralDark.s500),
-                      ),
-                    );
-                  }
-                  return ListView.builder(
-                    itemCount: value.length + 1,
-                    itemBuilder: (context, index) {
-                      if (index == value.length) {
-                        return const SizedBox(height: 70);
-                      }
-                      final service = value[index];
-
-                      return InkWell(
-                        onTap: () => _navigateDetailsServices(value[index]),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 8),
-                          child: ListTileServiceCalendar(
-                            priceService: service.valorServico,
-                            localServiceName: service.cliente?.name ?? '',
-                            observationService: service.observacoes,
-                            statusService: service.status,
-                            color: service.cor,
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
-            ),
+            _buildEventsList(),
           ],
         ),
-        _buildContinueButton(context),
+        _buildContinueButton(),
       ],
+    );
+  }
+
+  Widget _buildHeader() {
+    return Padding(
+      padding: EdgeInsets.all(Tokens.spacing.s20),
+      child: Text(
+        'Selecione a data de serviço',
+        style: Tokens.typography.heading01Medium
+            .copyWith(color: Tokens.colors.neutralDark.s700),
+      ),
+    );
+  }
+
+  Widget _buildCalendar() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
+      child: DefaultCalendar<Servico>(viewModel: calendarViewModel),
+    );
+  }
+
+  Widget _buildEventsList() {
+    return Expanded(
+      child: ValueListenableBuilder<List<Servico>>(
+        valueListenable: _selectedEvents,
+        builder: (context, value, _) {
+          if (value.isEmpty) {
+            return Center(
+              child: Text(
+                'Nenhum serviço aqui',
+                style: Tokens.typography.paragraph01Regular
+                    .copyWith(color: Tokens.colors.neutralDark.s500),
+              ),
+            );
+          }
+          return ListView.builder(
+            itemCount: value.length + 1,
+            itemBuilder: (context, index) {
+              if (index == value.length) {
+                return const SizedBox(height: 70);
+              }
+              final service = value[index];
+
+              return InkWell(
+                onTap: () => _navigateDetailsServices(service),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 12, vertical: 8),
+                  child: ListTileServiceCalendar(
+                    priceService: service.valorServico,
+                    localServiceName: service.cliente?.name ?? '',
+                    observationService: service.observacoes,
+                    statusService: service.status,
+                    color: service.cor,
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildContinueButton() {
+    final l10n = Localize.instance.l10n;
+
+    return SafeArea(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: ButtonWidget(
+          text: l10n.calendarTypeLabel(widget.servico?.tipo?.description ?? ''),
+          onPressed: () => _confirmTipoServico(_selectedDay ?? DateTime.now()),
+        ),
+      ),
+    );
+  }
+
+  void _confirmTipoServico(DateTime date) {
+    if (!mounted) return;
+    
+    widget.servico?.data =
+        DateTime(date.year, date.month, date.day).toIso8601String();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ServicoClienteForm(servico: widget.servico),
+      ),
     );
   }
 
@@ -183,10 +200,14 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   void _navigateDetailsServices(Servico service) {
+    if (!mounted) return;
+    
     final serviceArguments =
         EditableFormArgument<Servico>(value: service, isEditable: true);
-    Navigator.of(context).pushNamed(ServiceFactory.serviceReviewRoute,
-        arguments: serviceArguments);
+    Navigator.of(context).pushNamed(
+      ServiceFactory.serviceReviewRoute,
+      arguments: serviceArguments,
+    );
   }
 }
 
@@ -212,99 +233,114 @@ class ListTileServiceCalendar extends StatelessWidget {
       height: 70,
       child: Row(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: _delegateColor(color),
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(12),
-                bottomLeft: Radius.circular(12),
-              ),
-            ),
-            width: 4,
-          ),
-          Expanded(
-            child: Container(
-              decoration: _eventsContainerDecoration(context),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            localServiceName ?? 'Serviço',
-                            overflow: TextOverflow.ellipsis,
-                            style: Tokens.typography.paragraph01Bold.copyWith(
-                                color: Tokens.colors.neutralDark.s500),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 10.0),
-                            child: Text(
-                              observationService ?? '',
-                              overflow: TextOverflow.ellipsis,
-                              style: Tokens.typography.paragraph01Regular
-                                  .copyWith(
-                                      color: Tokens.colors.neutralDark.s500),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          _getPriceServiceTextWiget(priceService ?? 0.0),
-                          _delegateStatus(statusService ?? ''),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          _buildColorIndicator(),
+          _buildServiceContent(),
         ],
       ),
     );
   }
 
-  Color _delegateColor(String? color) {
-    if (color == null) {
-      return Tokens.colors.brand.s700;
-    } else if (color == '') {
-      return Tokens.colors.lightBackground.s600;
-    } else {
-      return Color(int.parse(color));
-    }
-  }
-
-  Widget _getPriceServiceTextWiget(double value) {
-    if (value == 0) {
-      return const SizedBox();
-    } else {
-      return Text(
-        CurrencyFormat.money(value) ?? '',
-        style: Tokens.typography.paragraph01Regular.copyWith(
-          color: Tokens.colors.neutralDark.s500,
+  Widget _buildColorIndicator() {
+    return Container(
+      decoration: BoxDecoration(
+        color: _delegateColor(color),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(12),
+          bottomLeft: Radius.circular(12),
         ),
-      );
-    }
+      ),
+      width: 4,
+    );
   }
 
-  BoxDecoration _eventsContainerDecoration(BuildContext context) {
-    return BoxDecoration(
-      color: Theme.of(context).hoverColor,
-      borderRadius: const BorderRadius.only(
+  Widget _buildServiceContent() {
+    return Expanded(
+      child: Container(
+        decoration: _eventsContainerDecoration(),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _buildServiceInfo(),
+            _buildPriceAndStatus(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildServiceInfo() {
+    return Expanded(
+      flex: 2,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              localServiceName ?? 'Serviço',
+              overflow: TextOverflow.ellipsis,
+              style: Tokens.typography.paragraph01Bold.copyWith(
+                color: Tokens.colors.neutralDark.s500,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 10.0),
+              child: Text(
+                observationService ?? '',
+                overflow: TextOverflow.ellipsis,
+                style: Tokens.typography.paragraph01Regular.copyWith(
+                  color: Tokens.colors.neutralDark.s500,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPriceAndStatus() {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            _getPriceServiceTextWidget(priceService ?? 0.0),
+            _delegateStatus(statusService ?? ''),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Color _delegateColor(String? color) {
+    if (color == null || color.isEmpty) {
+      return color == null 
+        ? Tokens.colors.brand.s700 
+        : Tokens.colors.lightBackground.s600;
+    }
+    return Color(int.parse(color));
+  }
+
+  Widget _getPriceServiceTextWidget(double value) {
+    if (value == 0) {
+      return const SizedBox.shrink();
+    }
+    return Text(
+      CurrencyFormat.money(value) ?? '',
+      style: Tokens.typography.paragraph01Regular.copyWith(
+        color: Tokens.colors.neutralDark.s500,
+      ),
+    );
+  }
+
+  BoxDecoration _eventsContainerDecoration() {
+    return const BoxDecoration(
+      color: Colors.white, // Use uma cor específica em vez de Theme
+      borderRadius: BorderRadius.only(
         bottomRight: Radius.circular(12),
         topRight: Radius.circular(12),
       ),
@@ -312,15 +348,24 @@ class ListTileServiceCalendar extends StatelessWidget {
   }
 
   Widget _delegateStatus(String status) {
-    if (status == 'NAO_PRESTADO') {
-      status = 'NÃO PRESTADO';
-    } else if (status != 'FATURADO' && status != 'PREVISTO') {
-      status = 'NÃO FATURADO';
+    var displayStatus = status;
+    
+    switch (status) {
+      case 'NAO_PRESTADO':
+        displayStatus = 'NÃO PRESTADO';
+        break;
+      case 'FATURADO':
+      case 'PREVISTO':
+        displayStatus = status;
+        break;
+      default:
+        displayStatus = 'NÃO FATURADO';
+        break;
     }
 
     return Container(
       decoration: BoxDecoration(
-        color: statusService == 'FATURADO'
+        color: status == 'FATURADO'
             ? Tokens.colors.brand.s700
             : Tokens.colors.neutralDark.s500,
         borderRadius: BorderRadius.all(
@@ -329,10 +374,12 @@ class ListTileServiceCalendar extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.all(Tokens.spacing.s4),
-        child: Text(status,
-            style: Tokens.typography.paragraph03Regular.copyWith(
-              color: Tokens.colors.lightBackground.s50,
-            )),
+        child: Text(
+          displayStatus,
+          style: Tokens.typography.paragraph03Regular.copyWith(
+            color: Tokens.colors.lightBackground.s50,
+          ),
+        ),
       ),
     );
   }

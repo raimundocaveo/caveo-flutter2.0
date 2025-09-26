@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/models/empresa_model.dart';
@@ -147,8 +146,9 @@ class MenuViewModel extends MenuProtocol {
 
   //Private Methods
   Empresa? get _company {
-    if (_profile.enterprises?.isNotEmpty ?? false)
+    if (_profile.enterprises?.isNotEmpty ?? false) {
       return _profile.enterprises?.first;
+    }
   }
 
   void _setIsLoading({required bool isLoading}) {

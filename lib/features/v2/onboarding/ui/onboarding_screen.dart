@@ -36,7 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     viewModel.getUserDataCommand.addListener(_listenableGetUserData);
     viewModel.getUserDataCommand.execute();
     viewModel.loadCommand.execute();
-    EventTrigger.triggerEvent(event: Event.visualizou_etapas_processo_inicio);
+    EventTrigger.triggerEvent(event: Event.visualizouEtapasProcessoInicio);
   }
 
   Future<void> _listenableGetUserData() async {
@@ -54,11 +54,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   bool _isTermsChecked = false;
 
-  void _onTermsChecked(bool value) {
-    setState(() {
-      _isTermsChecked = value;
-    });
-  }
+
 
   void _listenableSendDocuments() {
     if (viewModel.sendDocumentsCommand.isSuccess) {

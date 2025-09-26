@@ -55,10 +55,12 @@ class _NpsViewState extends State<NpsView> {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) {
+       if (!didPop) {
         widget.viewModel.didTapBack();
-        return false;
+        }
       },
       child: ListenableBuilder(
         listenable: widget.viewModel,

@@ -15,7 +15,7 @@ class CalendarBottomSheet extends StatelessWidget {
     final l10n = Localize.instance.l10n;
     return Container(
       decoration: BoxDecorationApp.containerTopRounded,
-      padding: EdgeInsets.all(20),
+      padding: const EdgeInsets.all(20),
       child: Column(
         children: [
           DefaultCalendar(viewModel: calendarViewModel),

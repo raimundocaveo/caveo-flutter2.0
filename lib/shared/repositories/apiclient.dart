@@ -38,9 +38,11 @@ class ApiClient {
     try {
       httpClient.options.baseUrl = httpClient.options.baseUrl;
       final response =
-          await httpClient.get("${request.resource}$queryFilter", options: Options(headers: request.headers));
+          await httpClient.get('${request.resource}$queryFilter', options: Options(headers: request.headers));
       return response.data;
-    } catch (err) {}
+    } on Exception catch (error) {
+      debugPrint(error as String?);
+    }
   }
 
   Future<dynamic> getById(Request request, String id) async {

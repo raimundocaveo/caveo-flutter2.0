@@ -145,39 +145,4 @@ Widget buildStatusText(BankingTaxStatus status) {
     ),
   );
 }
-
-  Widget _renderTotalPaidInfo() {
-    return Container(
-      padding: const EdgeInsets.all(10.0),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8.0),
-        border: Border.all(color: AppColors.baseGrayWithOpactity),
-      ),
-      child: Row(
-        children: [
-          const SvgIcon(
-            icon: SvgIconData(Constants.icMoneyBagPath),
-            size: 40.0,
-            color: AppColors.baseGrayWithOpactity,
-          ),
-          const SizedBox(width: 16.0),
-          Expanded(
-            child: RichText(
-              text: TextSpan(
-                style: AppFonts.golosTextRegular(14, AppColors.baseGrey),
-                children: [
-                  const TextSpan(text: 'Este mês você pagou '),
-                  TextSpan(
-                    text: viewModel.totalTaxesPaid,
-                    style: AppFonts.golosTextMedium(14, AppColors.greyHight),
-                ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }

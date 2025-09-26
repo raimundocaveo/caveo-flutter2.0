@@ -103,7 +103,7 @@ class TermsOfUseView extends StatelessWidget {
             ListenableBuilder(
               listenable: viewModel,
               builder: (_, __) {
-                final textScale = MediaQuery.textScaleFactorOf(_);
+                final textScale = MediaQuery.textScalerOf(_).scale(1.0);
 
                 return Column(
                   children: [

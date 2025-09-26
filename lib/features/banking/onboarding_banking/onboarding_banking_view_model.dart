@@ -96,8 +96,6 @@ class OnboardingBankingViewModel extends ChangeNotifier {
 
     return await showModalBottomSheet(
       context: context,
-      enableDrag: true,
-      isDismissible: true,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(

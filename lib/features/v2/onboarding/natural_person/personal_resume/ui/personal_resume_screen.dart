@@ -34,7 +34,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
     viewModel.resumeCommand.addListener(_listenable);
     viewModel.saveResumeCommand.addListener(_listenableSaveResume);
     viewModel.resumeCommand.execute();
-    EventTrigger.triggerEvent(event: Event.visualizou_revisao_dados_pessoais);
+    EventTrigger.triggerEvent(event: Event.visualizouRevisaoDadosPessoais);
   }
 
   void _listenable() {

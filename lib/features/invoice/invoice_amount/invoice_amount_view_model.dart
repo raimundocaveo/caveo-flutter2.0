@@ -125,20 +125,21 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     }
   }
 
-  @override
-  void updateNSFE(double? amount) {
-    invoice.amount = amount;
+@override
+void updateNSFE(double? amount) {
+  invoice.amount = amount;
 
-    updateClientUseCase.executeUpdateInvoice(
-      invoice: invoice,
-      success: (response) => {
-        print('Success'),
-      },
-      failure: (error) => {
-        print('Error'),
-      },
-    );
-  }
+  updateClientUseCase.executeUpdateInvoice(
+    invoice: invoice,
+    success: (response) => {
+      debugPrint('Success'),
+    },
+    failure: (error) => {
+      debugPrint('Error'),
+    },
+  );
+}
+
 
   @override
   void updateInvoiceAmount(String amount) {

@@ -49,8 +49,13 @@ class ProfileAccountView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: viewModel.didTapNavigatePrevious,
+    return PopScope(
+  canPop: false,
+  onPopInvoked: (didPop) {
+    if (!didPop) {
+      viewModel.didTapNavigatePrevious();
+    }
+  },
       child: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {

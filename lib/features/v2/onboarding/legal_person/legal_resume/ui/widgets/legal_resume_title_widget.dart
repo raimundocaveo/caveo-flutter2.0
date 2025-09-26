@@ -26,6 +26,6 @@ class LegalResumeTitle extends StatelessWidget {
         ),
       ],
     );
-    ;
+    
   }
 }

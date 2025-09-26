@@ -62,7 +62,7 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   late AutomaticPaymentResponse _settings;
 
-  TaxesListEnum _selectedSegment = TaxesListEnum.em_aberto;
+  TaxesListEnum _selectedSegment = TaxesListEnum.emAberto;
 
   List<BankingTaxes?> _pendingTaxes = [];
 

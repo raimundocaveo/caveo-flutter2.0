@@ -129,7 +129,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
 
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 
-    await EventTrigger.triggerEvent(event: Event.clicou_em_emitir_certificado_digital);
+    await EventTrigger.triggerEvent(event: Event.clicouEmEmitirCertificadoDigital);
 
     if(!mounted) {
       return;

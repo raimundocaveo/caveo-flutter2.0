@@ -35,7 +35,7 @@ class SubscriptionView extends StatelessWidget {
     if (!viewModel.hasWhatsAppNumber) return Container();
 
     return RoundedButton(
-      flat: true,
+    
       label: label,
       onPressed: viewModel.didTapWhatsApp,
       flatTextColor: ApplicationColors.white,

@@ -53,7 +53,7 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
   @override
   void initState() {
     super.initState();
-    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_servico);
+    EventTrigger.triggerEvent(event: Event.visualizouDetalheServico);
 
     _bind();
   }

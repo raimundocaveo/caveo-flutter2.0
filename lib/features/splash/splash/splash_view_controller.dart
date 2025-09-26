@@ -58,7 +58,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
         final remoteConfig = RemoteConfigProvider.instance;
 
-        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcomeScreenBanking.valueKey);
 
         final hasTerms = await widget.viewModel.verifyIfHasTerms();
 

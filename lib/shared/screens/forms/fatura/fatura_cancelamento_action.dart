@@ -17,15 +17,15 @@ class FaturaCancelamentoAction extends StatefulWidget {
   const FaturaCancelamentoAction({super.key, this.fatura, this.isExpired});
 
   @override
-  _FaturaCancelamentoActionState createState() => _FaturaCancelamentoActionState();
+  FaturaCancelamentoActionState createState() => FaturaCancelamentoActionState();
 }
 
-class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
+class FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
   bool isLoading = false;
 
   BoxDecoration _buildViewContainerDecoration(BuildContext context) {
     return BoxDecoration(
-      color: Theme.of(context).colorScheme.background,
+      color: Theme.of(context).colorScheme.surface,
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(15.0),
         topRight: Radius.circular(15.0),
@@ -128,12 +128,11 @@ class _FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
           Expanded(
             child: RoundedButton(
               label: 'Sim, desejo',
-              flat: true,
               flatColor: const Color(0xFFDF5060),
               flatBorderColor: const Color(0xFFDF5060),
               flatTextColor: Colors.white,
               onPressed: () {
-                EventTrigger.triggerEvent(event: Event.cancelou_solicitacao_nota_fiscal);
+                EventTrigger.triggerEvent(event: Event.cancelouSolicitacaoNotaFiscal);
                 Navigator.pop(context, true);
               },
             ),

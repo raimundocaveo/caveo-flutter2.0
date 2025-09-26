@@ -226,7 +226,7 @@ class MobileRouter {
     InvoiceFactory.invoiceDescriptionEditRoute: (context) {
       final arguments = ModalRoute.of(context)?.settings.arguments
           as EditableFormArgument<Invoice>;
-      ;
+      
 
       return InvoiceFactory.invoiceDescriptionEdit(arguments: arguments);
     },

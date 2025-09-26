@@ -88,8 +88,8 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
           Navigator.of(context).pop();
           try {
             await LaunchUrl.launchInBrowser(whatsappUrl);
-          } catch (e) {
-            debugPrint('Error launching whatsapp url: $error');
+          } on Exception catch (error) {
+            debugPrint('Error launching whatsapp url: $error',);
             ScaffoldMessenger.of(context).showSnackBar(
                 ToastAlerts.failureMessage(
                     message: 'Erro ao obter link do whatsapp: $error'));

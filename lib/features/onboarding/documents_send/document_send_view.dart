@@ -46,7 +46,7 @@ class DocumentSendView extends StatelessWidget {
           child: AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {
-              final textScale = MediaQuery.of(context).textScaleFactor;
+              final textScale = MediaQuery.of(context).textScaler.scale(1.0);
               return Column(
                 children: [
                   const SizedBox(height: 50),
@@ -183,7 +183,7 @@ double calculateButtonHeight(
   final textPainter = TextPainter(
     text: textSpan,
     textDirection: TextDirection.ltr,
-    maxLines: null, // ✅ Permite múltiplas linhas
+   // ✅ Permite múltiplas linhas
   )..layout(
       maxWidth: maxWidth); // 📏 Define largura máxima para quebra de linha
 

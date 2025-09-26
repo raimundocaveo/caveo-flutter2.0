@@ -225,7 +225,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   }
 
   void _openUrl(String url) {
-    EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
+    EventTrigger.triggerEvent(event: Event.visualizouAjuda);
 
     launchUrlProvider.redirectToExternalSite(
       urlPath: url,

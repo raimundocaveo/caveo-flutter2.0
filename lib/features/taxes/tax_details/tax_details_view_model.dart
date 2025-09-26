@@ -91,7 +91,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   @override
   void didTapCopyBillCode() {
     ClipboardUtils.copy(_tax.billCode);
-    EventTrigger.triggerEvent(event: Event.copiar_codigo);
+    EventTrigger.triggerEvent(event: Event.copiarCodigo);
     onTapCopyBillCode?.call();
   }
 
@@ -102,7 +102,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   @override
   void didTapGenerateBillTicket() {
-    EventTrigger.triggerEvent(event: Event.gerou_boleto);
+    EventTrigger.triggerEvent(event: Event.gerouBoleto);
     LaunchUrl.launchInBrowser(_tax.file);
   }
 

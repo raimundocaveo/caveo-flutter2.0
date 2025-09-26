@@ -94,7 +94,7 @@ class SelectClientViewModel extends SelectClientProtocol {
     _changeLoadingStatus(true);
     getAllClientUseCase.execute(
       success: (clients) {
-        EventTrigger.triggerEvent(event: Event.visualizou_clientes);
+        EventTrigger.triggerEvent(event: Event.visualizouClientes);
         _legalPerson = clients.legalPerson;
         _naturalPerson = clients.naturalPerson;
         _currentTypePerson = l10n.legalPersonLabel;

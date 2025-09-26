@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'text_input.dart';
 
 class OutlineTextInput extends TextInputWidget {
-  OutlineTextInput({
+ OutlineTextInput({
     Key? key,
     String? label,
     String? hintText,
@@ -45,7 +45,7 @@ class OutlineTextInput extends TextInputWidget {
             left: onTapIcon != null ? 0 : 12,
             right: onTapIcon != null ? 0 : 12,
           ),
-          inputFormatters: inputFormatters,
+          inputFormatters: inputFormatters ?? [],
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
             horizontal: 16,

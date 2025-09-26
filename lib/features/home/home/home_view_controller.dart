@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../design-system/tokens.dart';
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
@@ -12,13 +11,11 @@ import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../support/extensions/popup_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
 import '../../banking/banking_factory.dart';
-import '../../banking/list_taxes/list_taxes_view.dart';
 import '../../banking/models/terms.dart';
 import '../../extract/extract_factory.dart';
 import '../../invoice/invoice_factory.dart';
@@ -29,13 +26,9 @@ import '../../monthly_report/monthly_report_factory.dart';
 import '../../notifications/notifications_factory.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../nps/nps_factory.dart';
-import '../../onboarding/onboarding_factory.dart';
 import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
-import '../../taxes/month_taxes/month_taxes_view_controller.dart';
-import '../../taxes/overdue_taxes/overdue_taxes_view_controller.dart';
-import 'domain/home_alerts.dart';
 import 'home_view.dart';
 
 abstract class HomeProtocol extends HomeViewModelProtocol {
@@ -77,6 +70,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void verifyNextNps();
   void cancelPolling();
 
+  @override
   bool get hasPixKey;
 }
 
@@ -221,11 +215,11 @@ class _HomeViewControllerState extends State<HomeViewController>
         cancelButtonLabel: l10n.homeViewRenewalLateInputTitle,
         confirmButtonLabel: l10n.homeViewRenewalConfirmInputTitle,
         onTapConfirmButton: () {
-          EventTrigger.triggerEvent(event: Event.clicou_em_assinar_novamente);
+          EventTrigger.triggerEvent(event: Event.clicouEmAssinarNovamente);
           Navigator.pushNamed(context, RenewalSubscriptionFactory.route);
         },
         onTapCancelButton: () {
-          EventTrigger.triggerEvent(event: Event.clicou_em_assinar_depois);
+          EventTrigger.triggerEvent(event: Event.clicouEmAssinarDepois);
           Navigator.pop(context);
         },
       );
@@ -234,8 +228,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
       return await showModalBottomSheet(
         context: context,
-        enableDrag: true,
-        isDismissible: true,
+       
         isScrollControlled: true,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
@@ -369,7 +362,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 
     await EventTrigger.triggerEvent(
-        event: Event.clicou_em_emitir_certificado_digital);
+        event: Event.clicouEmEmitirCertificadoDigital);
 
     if (!mounted) {
       return;

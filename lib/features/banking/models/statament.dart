@@ -123,7 +123,7 @@ class Statement extends BaseTransaction {
   final String pixMessage;
   final String pixTransferType;
   final String endToEndId;
-  final SourceAccount sourceAccount;
+  final SourceAccount sourceAccounts;
   final TargetAccount targetAccount;
 
   Statement({
@@ -136,7 +136,7 @@ class Statement extends BaseTransaction {
     required this.pixMessage,
     required this.pixTransferType,
     required this.endToEndId,
-    required this.sourceAccount,
+    required this.sourceAccounts,
     required this.targetAccount,
   }) : super(
           transactionKey: transactionKey,
@@ -145,7 +145,7 @@ class Statement extends BaseTransaction {
           transactedAt: transactedAt,
           transactedAtBr: transactedAtBr,
           transactionAmount: transactionAmount,
-          sourceAccount: sourceAccount,
+          sourceAccount: sourceAccounts,
         );
 
   factory Statement.fromMap(Map<String, dynamic> map) {
@@ -159,7 +159,7 @@ class Statement extends BaseTransaction {
       pixMessage: map['pix_message'] ?? '',
       pixTransferType: map['pix_transfer_type'] ?? '',
       endToEndId: map['end_to_end_id'] ?? '',
-      sourceAccount: SourceAccount.fromMap(map['source_account'] ?? {}),
+      sourceAccounts: SourceAccount.fromMap(map['source_account'] ?? {}),
       targetAccount: TargetAccount.fromMap(map['target_account'] ?? {}),
     );
   }

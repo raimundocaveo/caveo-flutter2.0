@@ -44,8 +44,8 @@ class TransferRequestKeyOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return RadioTheme(
       data: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return AppColors.baseBlue01;
           }
           return AppColors.baseGrey;

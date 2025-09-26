@@ -80,7 +80,7 @@ class _RegistrationStepsViewControllerState
     };
 
     widget.viewModel.goToMyWallet = (enterpriseId) {
-      EventTrigger.triggerEvent(event: Event.visualizou_documentos);
+      EventTrigger.triggerEvent(event: Event.visualizouDocumentos);
 
       Navigator.pushNamed(context, WalletViewController.route,
           arguments: enterpriseId);

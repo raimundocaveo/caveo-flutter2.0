@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 import '../icons/caveo_icons_icons.dart';
 import '../models/cep_info_model.dart';
 
 class CEPDetalhes extends StatelessWidget {
-  final iconColor = const Color(0xFF77869E);
-  final iconSize = 20.0;
-  final textColor = const Color(0xFF707070);
-  late CEPInfo cepInfo;
+  static const Color _iconColor = Color(0xFF77869E);
+  static const double _iconSize = 20.0;
+  static const Color _textColor = Color(0xFF707070);
+  
+  final CEPInfo cepInfo; // Tornado final
 
-  CEPDetalhes({super.key, required this.cepInfo});
+  const CEPDetalhes({
+    super.key, 
+    required this.cepInfo,
+  });
 
-  CEPInfo get info {
-    return cepInfo;
-  }
+  CEPInfo get info => cepInfo;
 
   String get endereco {
     final linhas = [
@@ -22,12 +23,34 @@ class CEPDetalhes extends StatelessWidget {
       info.nomeLogradouro ?? '',
       info.nomeLocalidade ?? '',
       info.bairro ?? '',
-    ];
+    ].where((linha) => linha.isNotEmpty); // Filtra strings vazias
 
     return linhas.join(', ');
   }
 
-  Widget _buildRow(BuildContext context, {Widget? icon, Widget? child}) {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [_buildEndereco()],
+    );
+  }
+
+  Widget _buildEndereco() {
+    return _buildRow(
+      icon: const Icon(
+        CaveoIcons.clientes,
+        color: _iconColor,
+        size: _iconSize,
+      ),
+      child: Text(
+        endereco,
+        textAlign: TextAlign.left,
+        style: const TextStyle(color: _textColor),
+      ),
+    );
+  }
+
+  Widget _buildRow({Widget? icon, Widget? child}) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -43,31 +66,8 @@ class CEPDetalhes extends StatelessWidget {
             padding: const EdgeInsets.all(8),
             child: child,
           ),
-        )
+        ),
       ],
-    );
-  }
-
-  Widget _buildEndereco(BuildContext context) {
-    return _buildRow(
-      context,
-      icon: Icon(
-        CaveoIcons.clientes,
-        color: iconColor,
-        size: iconSize,
-      ),
-      child: Text(
-        endereco,
-        textAlign: TextAlign.left,
-        style: TextStyle(color: textColor),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [_buildEndereco(context)],
     );
   }
 }

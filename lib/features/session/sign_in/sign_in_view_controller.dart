@@ -119,7 +119,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
   void _showPasswordRecoveryDialog() {
     final l10n = Localize.instance.l10n;
     final recoveryFormKey = GlobalKey<FormState>();
-    EventTrigger.triggerEvent(event: Event.visualizou_recuperar_senha);
+    EventTrigger.triggerEvent(event: Event.visualizouRecuperarSenha);
 
     showDialog(
       context: context,

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../models/servico_model.dart';
 import '../models/servicos/sugestao_servico_model.dart';
 import '../repositories/apiclient.dart';
@@ -92,7 +94,9 @@ class ServicoService extends HttpEntityService<Servico> {
       final response = await client.deleteSimple(request);
       return response.statusCode == 200;
     } on Exception catch (e) {
-      print(e);
+      if (kDebugMode) {
+        print(e);
+      }
       return false;
     }
   }
@@ -116,6 +120,6 @@ class ServicoService extends HttpEntityService<Servico> {
 
   Future<List<Servico>> searchServiceByClientName(String clientName) async {
     return fetchAllServices().then((value) =>
-        value.where((element) => element.cliente!.name!.toLowerCase().contains(clientName.toLowerCase())).toList());
+        value.where((element) => element.cliente!.name.toLowerCase().contains(clientName.toLowerCase())).toList());
   }
 }

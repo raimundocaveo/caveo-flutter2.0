@@ -45,13 +45,13 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
 
     return OutlinedButton(
       style: ButtonStyle(
-        padding: MaterialStateProperty.all<EdgeInsetsGeometry>(
+        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
           const EdgeInsets.all(0),
         ),
-        side: MaterialStateProperty.all(BorderSide.none),
+        side: WidgetStateProperty.all(BorderSide.none),
         backgroundColor:
-            const MaterialStatePropertyAll<Color>(Colors.transparent),
-        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+            const WidgetStatePropertyAll<Color>(Colors.transparent),
+        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
           const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(8)),
           ),

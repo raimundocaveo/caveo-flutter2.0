@@ -197,7 +197,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   @override
   void didTapSupportLink() {
     if (!hasSupportLink) return;
-    EventTrigger.triggerEvent(event: Event.clicou_no_link_de_suporte_tributos);
+    EventTrigger.triggerEvent(event: Event.clicouNoLinkDeSuporteTributos);
 
     launchUrlString(_monthTaxes?.supportLink ?? '',
         mode: LaunchMode.externalApplication);
@@ -214,7 +214,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _hasExpiredTaxes = monthTaxes.totalOverdue > 0;
         _currentTaxStatus = TaxStatus.pending;
         _filterByTaxStatus();
-        EventTrigger.triggerEvent(event: Event.visualizou_impostos);
+        EventTrigger.triggerEvent(event: Event.visualizouImpostos);
         _changeLoadingStatus(false);
       },
       failure: (error) {

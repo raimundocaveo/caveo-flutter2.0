@@ -10,13 +10,12 @@ class HighlightedText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sentences = _checkText(text);
-    final textScale = MediaQuery.of(context).textScaleFactor;
+    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
 
     return Padding(
         padding:
             EdgeInsets.only(bottom: textScale > 1.0 ? 56.0 * textScale : 0.0),
         child: RichText(
-          textScaleFactor: textScale,
           text: TextSpan(
             children: sentences.map((sentence) {
               return TextSpan(
@@ -26,7 +25,7 @@ class HighlightedText extends StatelessWidget {
                     : AppFonts.golosTextRegular(14, AppColors.white01),
               );
             }).toList(),
-          ),
+          ), textScaler: TextScaler.linear(textScale),
         ));
   }
 

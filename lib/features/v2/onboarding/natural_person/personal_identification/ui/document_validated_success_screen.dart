@@ -28,7 +28,7 @@ class _DocumentValidatedSuccessScreenState
     _documentValidatedViewModel =
         Provider.of<DocumentValidatedViewModel>(context, listen: false);
     _documentValidatedViewModel.getDocumentCommand.execute();
-    EventTrigger.triggerEvent(event: Event.visualizou_documento_validado);
+    EventTrigger.triggerEvent(event: Event.visualizouDocumentoValidado);
   }
 
   @override

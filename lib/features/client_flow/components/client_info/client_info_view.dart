@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/detail_row.dart';
+import '../../../../shared/utils/phone_number_mask.dart';
 import '../../../../support/components/default_text_area.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
 import '../../../profile/components/text_field_visible.dart';
-import '../../../../shared/utils/phone_number_mask.dart';
 
 abstract class ClientInfoViewModelProtocol extends ChangeNotifier {
   String get showName;

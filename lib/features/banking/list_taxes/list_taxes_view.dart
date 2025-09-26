@@ -20,7 +20,7 @@ import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
 
 enum TaxesListEnum {
-  em_aberto,
+  emAberto,
   vencidos,
   pagos,
 }
@@ -28,7 +28,7 @@ enum TaxesListEnum {
 extension TaxesListEnumExtension on TaxesListEnum {
   String get label {
     switch (this) {
-      case TaxesListEnum.em_aberto:
+      case TaxesListEnum.emAberto:
         return 'Todos em Aberto';
       case TaxesListEnum.vencidos:
         return 'Vencidos';
@@ -266,7 +266,7 @@ class ListTaxesView extends StatelessWidget {
 
   StatelessWidget _renderContent(selectedSegment) {
     switch (selectedSegment) {
-      case TaxesListEnum.em_aberto:
+      case TaxesListEnum.emAberto:
         return TaxPendingListView(viewModel: viewModel);
       case TaxesListEnum.vencidos:
         return TaxOverdueListView(viewModel: viewModel);
@@ -279,7 +279,7 @@ class ListTaxesView extends StatelessWidget {
 
   bool actionVisibility(selectedSegment) {
     switch (selectedSegment) {
-      case TaxesListEnum.em_aberto:
+      case TaxesListEnum.emAberto:
         return viewModel.pendingTaxes.isNotEmpty;
       case TaxesListEnum.vencidos:
         return viewModel.overdueTaxes.isNotEmpty;
@@ -350,8 +350,8 @@ class AutomaticPaymentSwitch extends StatelessWidget {
                 isLoading ? Colors.blueGrey.shade200 : Tokens.colors.brand.s700,
             inactiveTrackColor:
                 isLoading ? Colors.blueGrey.shade600 : Colors.white,
-            trackOutlineColor: MaterialStateProperty.resolveWith((states) {
-              if (states.contains(MaterialState.selected)) {
+            trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+              if (states.contains(WidgetState.selected)) {
                 return Colors.transparent;
               }
               return Tokens.colors.brand.s700;

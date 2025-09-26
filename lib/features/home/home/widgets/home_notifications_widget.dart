@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter/material.dart';
+
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/constants.dart';
 import '../home_view.dart';
 
 class HomeNotificationsWidget extends StatelessWidget {

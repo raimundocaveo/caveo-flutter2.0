@@ -5,12 +5,10 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/gradient_background/gradient_background.dart';
-import '../../../support/components/shadow_separator.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../menu/menu_view.dart';
 import 'components/registration_congratulations.dart';
 import 'components/registration_drawer.dart';
 import 'components/registration_page_view.dart';

@@ -16,7 +16,7 @@ class FerramentaService {
     try {
       response = await client.getSimple(request);
       return CNPJInfo.fromJson(response.data);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       final companyNotExist = e.response?.data['message'];
       return CNPJInfo(nome: companyNotExist);
     }

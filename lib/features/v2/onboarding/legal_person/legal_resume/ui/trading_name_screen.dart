@@ -42,7 +42,7 @@ class _TradingNameScreenState extends State<TradingNameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<LegalResumeViewModel>();
+  
 
     return LegalResumeEditScaffoldWidget(
       title: 'Nome Fantasia da empresa',

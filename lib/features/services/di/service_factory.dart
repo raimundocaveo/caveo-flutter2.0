@@ -1,4 +1,3 @@
-import 'package:caveo/features/services/use_cases/delete_service_use_case.dart';
 import 'package:flutter/material.dart';
 
 import '../../../api/routes/services_routes.dart';
@@ -31,6 +30,7 @@ import '../service_type/service_type_view_controller.dart';
 import '../service_type/service_type_view_model.dart';
 import '../use_cases/create_service_use_case.dart';
 import '../use_cases/create_suggetion_description_use_case.dart';
+import '../use_cases/delete_service_use_case.dart';
 import '../use_cases/delete_suggetions_description_use_case.dart';
 import '../use_cases/edit_service_use_case.dart';
 import '../use_cases/get_recent_services_use_case.dart';

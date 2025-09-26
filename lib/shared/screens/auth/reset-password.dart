@@ -145,7 +145,8 @@ class LoginState extends State<ResetPassword> {
         if (response.statusCode == 200) {
           await Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
         }
-      } catch (e) {
+      } on Exception catch (e) {
+        debugPrint('Login error: $e');
         await _showLoginErrorDialog(context);
       }
       setState(() {

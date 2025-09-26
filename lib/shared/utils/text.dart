@@ -12,10 +12,10 @@ class HideableText extends StatefulWidget {
   const HideableText({super.key, this.data, this.style, this.textAlign});
 
   @override
-  _HideableTextState createState() => _HideableTextState();
+  HideableTextState createState() => HideableTextState();
 }
 
-class _HideableTextState extends State<HideableText> {
+class HideableTextState extends State<HideableText> {
   bool visible = true;
 
   Widget get _buildToggleButton {

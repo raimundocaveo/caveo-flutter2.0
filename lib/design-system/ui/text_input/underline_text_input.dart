@@ -39,7 +39,7 @@ class UnderlineTextInput extends TextInputWidget {
           onTapIcon: onTapIcon,
           onTap: onTap,
           readonly: readonly,
-          inputFormatters: inputFormatters,
+          inputFormatters: inputFormatters ?? const [],
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
           ),

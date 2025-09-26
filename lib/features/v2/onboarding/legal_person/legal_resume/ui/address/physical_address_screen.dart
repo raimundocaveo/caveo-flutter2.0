@@ -6,7 +6,6 @@ import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/text_input/outline_text_input.dart';
 
 import '../../../../../../../shared/services/address/address-service.dart';
-import '../../../../data/models/save_answers_request.dart';
 import '../../../domain/models/legal_person.dart';
 import '../../../domain/validators/physical_address_validator.dart';
 import '../../view_models/legal_resume_viewmodel.dart';

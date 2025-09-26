@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:result_dart/result_dart.dart';
 import '../../services/document_service.dart';
-import '../../services/ocr_service.dart';
 import '../model/process_document_request.dart';
 import 'personal_document_repository.dart';
 
