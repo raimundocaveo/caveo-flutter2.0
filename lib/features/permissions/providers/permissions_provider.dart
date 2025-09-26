@@ -57,6 +57,7 @@ class PermissionsProvider {
       ChangeNotifierProvider(
         create: (context) => PermissionsViewModel(
           locationRepository: context.read<GetLocationPermissionRepository>(),
+          activityRepository: context.read<GetActivityPermissionRepository>(),
           locationsStatusRepository:
               context.read<GetLocationPermissionStatusRepository>(),
           activityStatusRepository:

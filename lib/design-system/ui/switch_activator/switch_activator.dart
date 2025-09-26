@@ -9,13 +9,13 @@ class SwitchActivator extends StatelessWidget {
     required this.title,
     this.onTap,
     required this.value,
-    required this.onChanged,
+    this.onChanged,
   });
 
   final String title;
   final VoidCallback? onTap;
   final bool value;
-  final Function(bool) onChanged;
+  final Function(bool)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -37,13 +37,7 @@ class SwitchActivator extends StatelessWidget {
               )),
           CustomSwitch(
             value: value,
-            onChanged: (newValue) {
-              onChanged(newValue);
-              // Only trigger the modal if the switch is being turned ON
-              if (newValue && onTap != null) {
-                onTap!();
-              }
-            },
+            onChanged: onChanged ?? (_) {},
           ),
         ],
       ),

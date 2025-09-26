@@ -37,7 +37,7 @@ class PermissionsTray extends StatelessWidget {
         SizedBox(height: Tokens.spacing.s20),
         ButtonWidget(
           text: 'Acessar configurações',
-          onPressed: () {},
+          onPressed: onButtonPressed,
         ),
       ],
     );

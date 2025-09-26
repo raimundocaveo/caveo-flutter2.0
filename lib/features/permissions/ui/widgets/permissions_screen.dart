@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
@@ -11,17 +14,23 @@ import 'permissions_title.dart';
 import 'permissions_tray.dart';
 
 class PermissionsScreen extends StatefulWidget {
-  const PermissionsScreen({super.key, this.actions});
+  const PermissionsScreen({
+    super.key,
+    this.actions,
+    this.returnRoute,
+    this.returnArguments,
+  });
 
   final Widget? actions;
+  final String? returnRoute;
+  final Object? returnArguments;
 
   @override
   State<PermissionsScreen> createState() => _PermissionsScreenState();
 }
 
 class _PermissionsScreenState extends State<PermissionsScreen> {
-  // Remove late final and initialize in build method properly
-  PermissionsViewModel? _viewModel;
+  late final PermissionsViewModel viewModel;
 
   @override
   void initState() {
@@ -35,7 +44,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         title: 'Como permitir a localização no seu dispositivo',
         description:
             'No seu celular, abra as Configurações e procure pelo app Caveo. Toque nele e ative a opção Localização. Assim, o app consegue usar sua posição para funcionar do jeito certo.',
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          openAppSettings();
+        },
       ),
     );
   }
@@ -47,16 +58,33 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         title: 'Como permitir o acompanhamento de atividade no seu dispositivo',
         description:
             'Abra as confirgurações, procure o app Caveo e ative a opção Acompanhamento de Atividade. Dessa forma, o aplicativo pode acompanhar suas atividades e entregar a experiência completa.',
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          openAppSettings();
+        },
       ),
     );
+  }
+
+  void _handlePermissionsCompleted() {
+    // Set the permissions as completed in the ViewModel
+    final viewModel = context.read<PermissionsViewModel>();
+    viewModel.setHasPermissionsToTrue();
+
+    // Navigate to the intended screen or home
+    if (widget.returnRoute != null) {
+      Navigator.pushReplacementNamed(
+        context,
+        widget.returnRoute!,
+        arguments: widget.returnArguments,
+      );
+    } else {
+      Navigator.pushReplacementNamed(context, '/home');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PermissionsViewModel>();
-    var locationPermissionEnabled = viewModel.locationPermissionEnabled;
-    var activityPermissionEnabled = viewModel.activityPermissionEnabled;
 
     return Scaffold(
       backgroundColor: Tokens.colors.lightBackground.s500,
@@ -101,12 +129,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                     SwitchActivator(
                       title: 'Localização',
                       onTap: _showTrayLocationModal,
-                      value: locationPermissionEnabled,
-                      onChanged: (value) {
-                        setState(() {
-                          locationPermissionEnabled = value;
-                        });
-                      },
+                      value: viewModel.locationPermissionEnabled,
                     ),
                     SizedBox(height: Tokens.spacing.s12),
                     PermissionsDescription(
@@ -115,22 +138,19 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                       onLinkTap: _showTrayLocationModal,
                     ),
                     SizedBox(height: Tokens.spacing.s16),
-                    SwitchActivator(
-                      title: 'Acompanhamento de atividade',
-                      onTap: _showTrayActivityModal,
-                      value: activityPermissionEnabled,
-                      onChanged: (value) {
-                        setState(() {
-                          activityPermissionEnabled = value;
-                        });
-                      },
-                    ),
-                    SizedBox(height: Tokens.spacing.s12),
-                    PermissionsDescription(
-                      description:
-                          'Monitoramento de atividades do aplicativo para melhorar sua experiência e fornecer insights personalizados. ',
-                      onLinkTap: _showTrayActivityModal,
-                    ),
+                    if (Platform.isIOS) ...[
+                      SwitchActivator(
+                        title: 'Acompanhamento de atividade',
+                        onTap: _showTrayActivityModal,
+                        value: viewModel.activityPermissionEnabled,
+                      ),
+                      SizedBox(height: Tokens.spacing.s12),
+                      PermissionsDescription(
+                        description:
+                            'Acompanhamento de sua atividade no app para melhorarmos a experiência como um todo. ',
+                        onLinkTap: _showTrayActivityModal,
+                      ),
+                    ],
                     // Add bottom padding to account for the RoundedFooter
                     SizedBox(height: Tokens.spacing.s80),
                   ],
@@ -141,10 +161,21 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         ),
       ),
       bottomNavigationBar: RoundedFooter(
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          final allPermissionsGranted = Platform.isIOS
+              ? (viewModel.locationPermissionEnabled &&
+                  viewModel.activityPermissionEnabled)
+              : viewModel.locationPermissionEnabled;
+
+          if (allPermissionsGranted) {
+            _handlePermissionsCompleted();
+          }
+        },
         buttonText: 'Concluir',
-        isButtonDisabled:
-            (locationPermissionEnabled && activityPermissionEnabled),
+        isButtonDisabled: Platform.isIOS
+            ? !(viewModel.locationPermissionEnabled &&
+                viewModel.activityPermissionEnabled)
+            : !viewModel.locationPermissionEnabled,
       ),
     );
   }
