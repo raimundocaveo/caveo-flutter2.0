@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/gradient_background/header_backgroud.dart';
+import '../../../design-system/ui/rounded_footer/rounded_footer.dart';
 import '../../../design-system/ui/switch_activator/switch_activator.dart';
 import 'permissions_description.dart';
 import 'permissions_title.dart';
@@ -23,7 +24,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       builder: (context) => PermissionsTray(
         title: 'Como permitir a localização no seu dispositivo',
         description:
-            'No seu celular, abra as Configurações e procure pelo app Caveo. Toque nele e ative a opção Localização. Assim, o app consegue usar sua posição para funcionar do jeito certo.',
+            'No seu celular, abra as Configurações e procure pelo app Caveo. Toque nele e ative a opção Localização. Assim, o app consegue usar sua posição para funcionar do jeito certo.',
         onButtonPressed: () {},
       ),
     );
@@ -35,7 +36,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       builder: (context) => PermissionsTray(
         title: 'Como permitir o acompanhamento de atividade no seu dispositivo',
         description:
-            'Abra as confirgurações, procure o app Caveo e ative a opção Acompanhamento de Atividade. Dessa forma, o aplicativo pode acompanhar suas atividades e entregar a experiência completa.',
+            'Abra as confirgurações, procure o app Caveo e ative a opção Acompanhamento de Atividade. Dessa forma, o aplicativo pode acompanhar suas atividades e entregar a experiência completa.',
         onButtonPressed: () {},
       ),
     );
@@ -44,54 +45,72 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            HeaderBackground(
-              titleWidget: const PermissionTitle(),
-              backgroundColor: Tokens.colors.darkBackground.s500,
-              titleColor: Tokens.colors.neutralLight.s500,
-              descriptionColor: Tokens.colors.neutralLight.s600,
-            ),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: Tokens.spacing.s20,
-                vertical: Tokens.spacing.s32,
+      backgroundColor: Tokens.colors.lightBackground.s500,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Tokens.colors.darkBackground.s500,
+        surfaceTintColor: Tokens.colors.darkBackground.s500,
+        automaticallyImplyLeading: false,
+        elevation: 0,
+        toolbarHeight: 0,
+      ),
+      body: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          physics: const ClampingScrollPhysics(), 
+
+          child: Column(
+            children: [
+              HeaderBackground(
+                titleWidget: const PermissionTitle(),
+                backgroundColor: Tokens.colors.darkBackground.s500,
+                titleColor: Tokens.colors.neutralLight.s500,
+                descriptionColor: Tokens.colors.neutralLight.s600,
               ),
-              decoration: BoxDecoration(
-                color: Tokens.colors.neutralLight.s500,
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    'Ative as permissões abaixo para continuar usando o app Caveo.',
-                    style: Tokens.typography.paragraph01Regular.copyWith(
-                      color: Tokens.colors.neutralDark.s500,
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: Tokens.spacing.s20,
+                  vertical: Tokens.spacing.s32,
+                ),
+                decoration: BoxDecoration(
+                  color: Tokens.colors.neutralLight.s500,
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      'Ative as permissões abaixo para continuar usando o app Caveo.',
+                      style: Tokens.typography.paragraph01Regular.copyWith(
+                        color: Tokens.colors.neutralDark.s500,
+                      ),
                     ),
-                  ),
-                  SizedBox(height: Tokens.spacing.s16),
-                  const SwitchActivator(title: 'Localização'),
-                  SizedBox(height: Tokens.spacing.s12),
-                  PermissionsDescription(
-                    description:
-                        'Geolocalização do seu aparelho para acompanharmos e fornecermos serviços especializados. ',
-                    onLinkTap: _showTrayLocationModal,
-                  ),
-                  SizedBox(height: Tokens.spacing.s16),
-                  const SwitchActivator(title: 'Acompanhamento de atividade'),
-                  SizedBox(height: Tokens.spacing.s12),
-                  PermissionsDescription(
-                    description:
-                        'Monitoramento de atividades do aplicativo para melhorar sua experiência e fornecer insights personalizados. ',
-                    onLinkTap: _showTrayActivityModal,
-                  ),
-                ],
+                    SizedBox(height: Tokens.spacing.s16),
+                    const SwitchActivator(title: 'Localização'),
+                    SizedBox(height: Tokens.spacing.s12),
+                    PermissionsDescription(
+                      description:
+                          'Geolocalização do seu aparelho para acompanharmos e fornecermos serviços especializados. ',
+                      onLinkTap: _showTrayLocationModal,
+                    ),
+                    SizedBox(height: Tokens.spacing.s16),
+                    const SwitchActivator(title: 'Acompanhamento de atividade'),
+                    SizedBox(height: Tokens.spacing.s12),
+                    PermissionsDescription(
+                      description:
+                          'Monitoramento de atividades do aplicativo para melhorar sua experiência e fornecer insights personalizados. ',
+                      onLinkTap: _showTrayActivityModal,
+                    ),
+                    // Add bottom padding to account for the RoundedFooter
+                    SizedBox(height: Tokens.spacing.s80),
+                  ],
+                ),
               ),
-              
-            ),
-          ],
+            ],
+          ),
         ),
+      ),
+      bottomNavigationBar: RoundedFooter(
+        onButtonPressed: () {},
+        buttonText: 'Continuar',
       ),
     );
   }
