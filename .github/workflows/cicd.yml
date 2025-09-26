@@ -166,7 +166,7 @@ jobs:
         SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
       run: |
         echo "🚀 Deploying to Shorebird STAGING (develop)..."
-        shorebird release android --force
+        shorebird release android 
     
     - name: 🚀 Deploy to Shorebird - Production
       if: github.ref == 'refs/heads/main'
