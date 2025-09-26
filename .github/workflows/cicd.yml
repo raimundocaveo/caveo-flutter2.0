@@ -159,7 +159,19 @@ jobs:
           exit 1
         fi
         echo "🔑 Configurando autenticação Shorebird..."
-    
+
+    - name: 🚀 Initialize Shorebird (if needed)
+      run: |
+        export PATH="$HOME/.pub-cache/bin:$PATH"
+        
+        if [ ! -f "shorebird.yaml" ]; then
+          echo "🔧 Inicializando projeto Shorebird..."
+          shorebird init
+        else
+            echo "✅ Projeto já inicializado"
+            cat shorebird.yaml
+         fi     
+         
     - name: 🚀 Deploy to Shorebird - Develop
       if: github.ref == 'refs/heads/develop'
       env:
