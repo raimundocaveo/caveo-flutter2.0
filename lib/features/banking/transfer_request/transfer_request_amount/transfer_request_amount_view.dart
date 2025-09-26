@@ -238,41 +238,44 @@ class MaxTransferBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final totalTaxes = tax.totalTaxes.toMoney();
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(
-              'Reserve um valor para os tributos',
-              style: Tokens.typography.paragraph01Regular.copyWith(
-                color: Tokens.colors.neutralDark.s500,
-              ),
-            ),
-            IconButton(
-                icon: Icon(
-                  Icons.error,
-                  size: 18,
+    return InkWell(
+      onTap: () => Navigator.pushNamed(context, '/automatic_transfer'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                'Reserve um valor para os tributos',
+                style: Tokens.typography.paragraph01Regular.copyWith(
                   color: Tokens.colors.neutralDark.s500,
                 ),
-                onPressed: () => showModal(
-                      context: context,
-                      body: const ModalContent(),
-                    )),
-          ],
-        ),
-        Text(
-          totalTaxes,
-          style: Tokens.typography.paragraph01Medium.copyWith(
-              color: Tokens.colors.neutral.s800, fontWeight: FontWeight.w500),
-        ),
-        SizedBox(height: Tokens.spacing.s8),
-        Text(
-          'Com base nos tributos previstos referente as notas fiscais emitidas até o momento sugerimos que mantenha esse saldo em conta.',
-          style: Tokens.typography.paragraph02Regular
-              .copyWith(color: Tokens.colors.neutral.s500),
-        ),
-      ],
+              ),
+              IconButton(
+                  icon: Icon(
+                    Icons.error,
+                    size: 18,
+                    color: Tokens.colors.neutralDark.s500,
+                  ),
+                  onPressed: () => showModal(
+                        context: context,
+                        body: const ModalContent(),
+                      )),
+            ],
+          ),
+          Text(
+            totalTaxes,
+            style: Tokens.typography.paragraph01Medium.copyWith(
+                color: Tokens.colors.neutral.s800, fontWeight: FontWeight.w500),
+          ),
+          SizedBox(height: Tokens.spacing.s8),
+          Text(
+            'Com base nos tributos previstos referente as notas fiscais emitidas até o momento sugerimos que mantenha esse saldo em conta.',
+            style: Tokens.typography.paragraph02Regular
+                .copyWith(color: Tokens.colors.neutral.s500),
+          ),
+        ],
+      ),
     );
   }
 }
