@@ -39,8 +39,14 @@
 		<string>Para atualizar sua foto de perfil, conceda o acesso a sua câmera.</string>
 		<key>NSFaceIDUsageDescription</key>
 		<string>Por favor, faça a autenticação para ir a tela principal</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Este aplicativo precisa acessar sua localização para fornecer serviços baseados em localização.</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>Este aplicativo precisa acessar sua localização para fornecer serviços baseados em localização.</string>
 		<key>NSMicrophoneUsageDescription</key>
 		<string>Post videos to profile</string>
+		<key>NSMotionUsageDescription</key>
+		<string>Este aplicativo precisa acessar dados de movimento e fitness para acompanhar suas atividades.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Para atualizar sua foto de perfil, conceda o acesso a sua galeria de fotos.</string>
 		<key>NSUserNotificationsUsageDescription</key>

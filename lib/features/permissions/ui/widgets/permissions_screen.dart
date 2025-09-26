@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../design-system/ui/rounded_footer/rounded_footer.dart';
 import '../../../../design-system/ui/switch_activator/switch_activator.dart';
+import '../viewmodel/permissions_viewmodel.dart';
 import 'permissions_description.dart';
 import 'permissions_title.dart';
 import 'permissions_tray.dart';
@@ -18,8 +20,13 @@ class PermissionsScreen extends StatefulWidget {
 }
 
 class _PermissionsScreenState extends State<PermissionsScreen> {
-  bool _locationPermissionEnabled = false;
-  bool _activityPermissionEnabled = false;
+  // Remove late final and initialize in build method properly
+  PermissionsViewModel? _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   void _showTrayLocationModal() {
     showModalBottomSheet(
@@ -47,6 +54,10 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<PermissionsViewModel>();
+    var locationPermissionEnabled = viewModel.locationPermissionEnabled;
+    var activityPermissionEnabled = viewModel.activityPermissionEnabled;
+
     return Scaffold(
       backgroundColor: Tokens.colors.lightBackground.s500,
       extendBodyBehindAppBar: true,
@@ -90,10 +101,10 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                     SwitchActivator(
                       title: 'Localização',
                       onTap: _showTrayLocationModal,
-                      value: _locationPermissionEnabled,
+                      value: locationPermissionEnabled,
                       onChanged: (value) {
                         setState(() {
-                          _locationPermissionEnabled = value;
+                          locationPermissionEnabled = value;
                         });
                       },
                     ),
@@ -107,10 +118,10 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                     SwitchActivator(
                       title: 'Acompanhamento de atividade',
                       onTap: _showTrayActivityModal,
-                      value: _activityPermissionEnabled,
+                      value: activityPermissionEnabled,
                       onChanged: (value) {
                         setState(() {
-                          _activityPermissionEnabled = value;
+                          activityPermissionEnabled = value;
                         });
                       },
                     ),
@@ -133,7 +144,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         onButtonPressed: () {},
         buttonText: 'Concluir',
         isButtonDisabled:
-            (_locationPermissionEnabled && _activityPermissionEnabled),
+            (locationPermissionEnabled && activityPermissionEnabled),
       ),
     );
   }
