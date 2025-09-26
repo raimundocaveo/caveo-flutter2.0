@@ -103,21 +103,13 @@ jobs:
     - name: 📦 Build App Bundle
       run: flutter build appbundle --release
     
-    - name: 📤 Upload APK Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: android-apk-${{ github.run_number }}
-        path: |
-          build/app/outputs/flutter-apk/app-debug.apk
-          build/app/outputs/flutter-apk/app-release.apk
-        retention-days: 30
-    
+    # Alterar no build-android
     - name: 📤 Upload App Bundle Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: android-aab-${{ github.run_number }}
+        name: android-artifacts 
         path: build/app/outputs/bundle/release/app-release.aab
-        retention-days: 30
+        retention-days: 1 
 
   # ========================================
   # JOB 3: RELEASE - SHOREBIRD
