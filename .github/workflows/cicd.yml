@@ -146,19 +146,9 @@ jobs:
       run: flutter pub get
     
     - name: 🏗️ Setup Shorebird
-      run: |
-        echo "🏗️ Instalando Shorebird..."
-        curl -fsSL https://raw.githubusercontent.com/shorebirdtech/install/main/install.sh | bash
-
-        sleep 2
-
-        export PATH="$HOME/.shorebird/bin:$PATH"
-        echo "$HOME/.shorebird/bin" >> $GITHUB_PATH
-
-        echo "Verificando instalação"
-        ls -la $HOME/.shorebird/bin/
-
-        $HOME/.shorebird/bin/shorebird --version
+      uses: shorebirdtech/setup-shorebird@v1.0.1
+      with:
+        flutter-version: ${{ env.FLUTTER.VERSION }}
     
     - name: 🔑 Authenticate Shorebird
       env:
