@@ -86,7 +86,17 @@ jobs:
       with:
         api-level: 33
         build-tools: 33.0.0
-    
+
+    - name: Configuração Andrioid Enviroment
+      run: |
+      
+        echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+        echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+
+        yes | sdkmanager --licenses
+
+        flutter build apk 
+
     - name: 🔨 Build APK (Release)
       run: flutter build apk --release
     
@@ -165,25 +175,17 @@ jobs:
 
         echo "🔑 Fazendo login no shorebird"
         shorebird login "$SHOREBIRD_TOKEN"
-
-        echo "Verificando status da conta"
-        shorebird account || echo "Falha ao verificar conta"
-
-        echo "Listando apps disponiveis"
-        shorebird apps list || echo "Falha ao listar apps"
         
 
     - name: 🚀 Initialize Shorebird (if needed)
       run: |
-        export PATH="$HOME/.pub-cache/bin:$PATH"
-        
-        if [ ! -f "shorebird.yaml" ]; then
+       if [ ! -f "shorebird.yaml" ]; then
           echo "🔧 Inicializando projeto Shorebird..."
           shorebird init
-        else
+       else
             echo "✅ Projeto já inicializado"
             cat shorebird.yaml
-         fi     
+        fi     
          
     - name: 🚀 Deploy to Shorebird - Develop
       if: github.ref == 'refs/heads/develop'
