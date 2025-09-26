@@ -324,6 +324,8 @@ class MobileRouter {
 
     //
     '/automatic_transfer': (_) => const AutomaticTransferCarouselScreen(),
+    '/automatic_transfer/activation': (_) =>
+        const AutomaticTransferScreenContract(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),

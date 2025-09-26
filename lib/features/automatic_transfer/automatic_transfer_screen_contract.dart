@@ -4,12 +4,12 @@ import '../../design-system/tokens.dart';
 import '../../design-system/ui/button.dart';
 import '../../support/components/default_new_scaffold.dart';
 
-class AutomaticTransferScreen extends StatefulWidget {
-  const AutomaticTransferScreen({super.key});
+class AutomaticTransferScreenContract extends StatefulWidget {
+  const AutomaticTransferScreenContract({super.key});
 
   @override
-  State<AutomaticTransferScreen> createState() =>
-      _AutomaticTransferScreenState();
+  State<AutomaticTransferScreenContract> createState() =>
+      _AutomaticTransferScreenContractState();
 }
 
 class Items {
@@ -19,7 +19,8 @@ class Items {
   Items({required this.title, required this.description});
 }
 
-class _AutomaticTransferScreenState extends State<AutomaticTransferScreen> {
+class _AutomaticTransferScreenContractState
+    extends State<AutomaticTransferScreenContract> {
   final List<Items> items = [
     Items(
       title: 'Reserva para tributos',
