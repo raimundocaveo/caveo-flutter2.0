@@ -1,10 +1,7 @@
 name: CI/CD - Build & Release
 
 on:
-  push:
-    branches: [ develop, main ]
-  pull_request:
-    branches: [ develop, main ]
+  workflow_dispatch:
 
 env:
   FLUTTER_VERSION: '3.16.9'
