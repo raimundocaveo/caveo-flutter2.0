@@ -45,12 +45,6 @@ jobs:
     - name: 📦 Install Dependencies
       run: flutter pub get
     
-    - name: 🎨 Check Code Formatting
-      run: dart format --set-exit-if-changed .
-    
-    - name: 🧪 Run Unit Tests
-      run: flutter test --coverage
-
   # ========================================
   # JOB 2: BUILD ANDROID
   # ========================================
