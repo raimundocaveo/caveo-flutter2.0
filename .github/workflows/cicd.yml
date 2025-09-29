@@ -131,8 +131,8 @@ jobs:
     - name: 📦 Download Android Artifacts
       uses: actions/download-artifact@v4
       with:
-        name: android-aab-${{ github.run_number }} 
-        path: build/app/outputs/bundle/release/app-release.aab  
+        name: android-aab
+        path: build/app/outputs/bundle/release/
       
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
