@@ -5,13 +5,19 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/modal.dart';
 import '../../../../design-system/ui/alert/alert.dart';
+import '../../../../design-system/ui/switch/custom_switch.dart';
+import '../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
+import '../../../automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
+import '../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../use_cases/tax_simulator_use_case.dart';
 import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 
@@ -24,6 +30,8 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get balance;
   TaxSimulateResponse? get taxSimulationResult;
   String get availableBalanceAfterTaxes;
+  bool get isEnabledAutomaticTransfer;
+  set isEnabledAutomaticTransfer(bool value);
   AsyncResult<Unit> handleUpdateConfig(bool isEnabled);
 
   void updateInputValue(String value);
@@ -241,52 +249,184 @@ class MaxTransferAlert extends StatelessWidget {
   }
 }
 
-class MaxTransferBody extends StatelessWidget {
+class MaxTransferBody extends StatefulWidget {
   final TaxSimulateResponse tax;
   const MaxTransferBody({super.key, required this.tax});
+  final bool parametro = false;
 
   @override
-  Widget build(BuildContext context) {
-    final totalTaxes = tax.totalTaxes.toMoney();
+  State<MaxTransferBody> createState() => _MaxTransferBodyState();
+}
 
-    return InkWell(
-      onTap: () => Navigator.pushNamed(context, '/automatic_transfer'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                'Reserve um valor para os tributos',
-                style: Tokens.typography.paragraph01Regular.copyWith(
-                  color: Tokens.colors.neutralDark.s500,
-                ),
+class _MaxTransferBodyState extends State<MaxTransferBody> {
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
+    final totalTaxes = widget.tax.totalTaxes.toMoney();
+    final automaticTransferViewModel =
+        context.watch<AutomaticTransferViewModel>();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Reserve para tributos',
+              style: Tokens.typography.paragraph01Regular.copyWith(
+                color: Tokens.colors.neutralDark.s500,
               ),
-              IconButton(
-                  icon: Icon(
-                    Icons.error,
-                    size: 18,
-                    color: Tokens.colors.neutralDark.s500,
+            ),
+            SizedBox(width: Tokens.spacing.s8),
+            Expanded(
+              child: Text(
+                totalTaxes,
+                style: Tokens.typography.paragraph01Medium.copyWith(
+                  color: Tokens.colors.neutral.s800,
+                  fontWeight: FontWeight.w500,
+                ),
+                overflow: TextOverflow.ellipsis,
+                softWrap: true,
+                maxLines: 1,
+                textAlign: TextAlign.end,
+              ),
+            ),
+            SizedBox(width: Tokens.spacing.s4),
+            InkWell(
+              borderRadius: BorderRadius.circular(Tokens.borderRadius.r20),
+              onTap: () {
+                showModal(context: context, body: const ModalContent());
+              },
+              child: Icon(
+                Icons.info_outline,
+                color: Tokens.colors.neutralDark.s300,
+                size: Tokens.spacing.s20,
+              ),
+            )
+          ],
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        Divider(
+          color: Tokens.colors.darkBackground.s50,
+          height: 1,
+        ),
+        SizedBox(height: Tokens.spacing.s16),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Ative a transferência automática',
+                    style: Tokens.typography.heading02Medium.copyWith(
+                      color: Tokens.colors.neutralDark.s600,
+                    ),
                   ),
-                  onPressed: () => showModal(
-                        context: context,
-                        body: const ModalContent(),
-                      )),
-            ],
-          ),
-          Text(
-            totalTaxes,
-            style: Tokens.typography.paragraph01Medium.copyWith(
-                color: Tokens.colors.neutral.s800, fontWeight: FontWeight.w500),
-          ),
-          SizedBox(height: Tokens.spacing.s8),
-          Text(
-            'Com base nos tributos previstos referente as notas fiscais emitidas até o momento sugerimos que mantenha esse saldo em conta.',
-            style: Tokens.typography.paragraph02Regular
-                .copyWith(color: Tokens.colors.neutral.s500),
-          ),
-        ],
-      ),
+                  SizedBox(height: Tokens.spacing.s4),
+                  Text(
+                    'Não se preocupe em fazer transferências manuais para sua conta pessoal. Nós fazemos isso para você automaticamente e ainda reservamos o valor destinado para tributos.',
+                    style: Tokens.typography.paragraph02Regular.copyWith(
+                      color: Tokens.colors.neutralDark.s500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: Tokens.spacing.s16),
+            CustomSwitch(
+              value: automaticTransferViewModel.isEnabledAutomaticTransfer,
+              onChanged: (value) async {
+                if (value) {
+                  await Navigator.pushNamed(
+                    context,
+                    '/automatic_transfer',
+                  );
+                } else {
+                  await showModalBottomSheet(
+                    context: context,
+                    builder: (context) {
+                      return TrayWidget(
+                        maxHeight: 1.0,
+                        minHeight: 0.8,
+                        children: [
+                          Text(
+                            'Tem certeza que deseja desativar a transferência automática?',
+                            style: Tokens.typography.heading01Bold.copyWith(
+                              color: Tokens.colors.neutralDark.s600,
+                            ),
+                          ),
+                          SizedBox(height: Tokens.spacing.s16),
+                          Text(
+                            'Ao desativar a funcionalidade, a transferência não será realizada de forma automática e você deverá fazer manualmente.',
+                            style:
+                                Tokens.typography.paragraph01Regular.copyWith(
+                              color: Tokens.colors.neutralDark.s500,
+                            ),
+                          ),
+                          SizedBox(height: Tokens.spacing.s16),
+                          ButtonWidget(
+                            text: 'Desativar e não simplificar as finanças',
+                            onPressed: () {
+                              Navigator.pop(context);
+                              automaticTransferViewModel
+                                  .automaticTransferCommand
+                                  .execute(
+                                true,
+                              );
+
+                              Navigator.of(context).push(
+                                context.createPageUpTransition(
+                                  AnimatedBuilder(
+                                    animation: automaticTransferViewModel
+                                        .automaticTransferCommand,
+                                    builder: (context, child) {
+                                      return LoadingScreen(
+                                        listenable: automaticTransferViewModel
+                                            .automaticTransferCommand,
+                                        command: automaticTransferViewModel
+                                            .automaticTransferCommand,
+                                        onCallback: () {
+                                          Navigator.of(context).pop();
+                                          viewModel.loadContent();
+                                        },
+                                        onSuccessTitle:
+                                            'Transferência realizada com sucesso',
+                                        onSuccessDescription:
+                                            'O valor foi transferido com sucesso.',
+                                        onErrorTitle:
+                                            'Erro ao realizar transferência',
+                                        onErrorDescription:
+                                            'Ocorreu um erro ao realizar a transferência.',
+                                      );
+                                    },
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          SizedBox(height: Tokens.spacing.s8),
+                          ButtonWidget(
+                            text: 'Quero continuar a simplificar',
+                            variant: ButtonVariant.ghost,
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                          )
+                        ],
+                      );
+                    },
+                  );
+                }
+              },
+            ),
+          ],
+        )
+      ],
     );
   }
 }

@@ -78,7 +78,7 @@ class AppModule extends StatelessWidget {
             client: AsyncHttpClient(type: HttpClientType.accountingService),
           ),
         ),
-        Provider<AutomaticTransferViewModel>(
+        ChangeNotifierProvider<AutomaticTransferViewModel>(
           create: (context) => AutomaticTransferViewModel(
             saveAutomaticTransferConfig:
                 Provider.of<SaveAutomaticTransferConfig>(

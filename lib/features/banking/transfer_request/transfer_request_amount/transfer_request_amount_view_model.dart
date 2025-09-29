@@ -55,6 +55,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   double? _totalBilling;
   String? _billingError;
   TaxSimulateResponse? _taxSimulationResult;
+  bool _isEnabledAutomaticTransfer = false;
 
   @override
   final TextEditingController textController = TextEditingController();
@@ -322,5 +323,16 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   @override
   AsyncResult<Unit> handleUpdateConfig(bool isEnabled) async {
     return await saveAutomaticTransferConfig.update(isEnabled: isEnabled);
+  }
+
+  @override
+  bool get isEnabledAutomaticTransfer => _isEnabledAutomaticTransfer;
+
+  @override
+  set isEnabledAutomaticTransfer(bool value) {
+    if (_isEnabledAutomaticTransfer != value) {
+      _isEnabledAutomaticTransfer = value;
+      notifyListeners();
+    }
   }
 }

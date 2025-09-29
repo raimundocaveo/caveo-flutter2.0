@@ -6,7 +6,7 @@ import '../../design-system/ui/button.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/extensions/router_page_up_transition_extension.dart';
 import '../banking/banking_factory.dart';
-import '../banking/list_taxes/screens/loading_view.dart';
+import '../banking/transfer_request/transfer_request_amount/transfer_request_amount_view.dart';
 import '../loading_state/ui/widgets/loading_screen.dart';
 import 'viewmodel/automatic_transfer_viewmodel.dart';
 
@@ -51,52 +51,8 @@ class _AutomaticTransferScreenContractState
   ];
 
   late final AutomaticTransferViewModel viewModel;
-
-  @override
-  void initState() {
-    super.initState();
-    viewModel = context.read<AutomaticTransferViewModel>();
-
-    viewModel.automaticTransferCommand.addListener(_handleAutomaticTransfer);
-  }
-
-  void _handleAutomaticTransfer() {
-    if (viewModel.automaticTransferCommand.isRunning) {
-      return;
-    }
-
-    Navigator.of(context).push(
-      context.createPageUpTransition(
-        AnimatedBuilder(
-          animation: viewModel.automaticTransferCommand,
-          builder: (context, child) {
-            return LoadingScreen(
-              listenable: viewModel.automaticTransferCommand,
-              command: viewModel.automaticTransferCommand,
-              onCallback: () {
-                Navigator.of(context).popUntil(
-                  ModalRoute.withName(
-                    BankingFactory.transferRequestAmountRoute,
-                  ),
-                );
-              },
-              onSuccessTitle: 'Transferência realizada com sucesso',
-              onSuccessDescription: 'O valor foi transferido com sucesso.',
-              onErrorTitle: 'Erro ao realizar transferência',
-              onErrorDescription:
-                  'Ocorreu um erro ao realizar a transferência.',
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    viewModel.automaticTransferCommand.removeListener(_handleAutomaticTransfer);
-    super.dispose();
-  }
+  late final TransferRequestAmountViewModelProtocol
+      transferRequestAmountViewModel;
 
   @override
   Widget build(BuildContext context) {
@@ -207,10 +163,39 @@ class _AutomaticTransferScreenContractState
                     isLoading: viewModel.automaticTransferCommand.isRunning,
                     isDisabled: viewModel.automaticTransferCommand.isRunning,
                     text: 'Ativar e simplificar minhas finanças',
-                    onPressed: () => {
+                    onPressed: () {
                       viewModel.automaticTransferCommand.execute(
                         true,
-                      )
+                      );
+
+                      Navigator.of(context).push(
+                        context.createPageUpTransition(
+                          AnimatedBuilder(
+                            animation: viewModel.automaticTransferCommand,
+                            builder: (context, child) {
+                              return LoadingScreen(
+                                listenable: viewModel.automaticTransferCommand,
+                                command: viewModel.automaticTransferCommand,
+                                onCallback: () {
+                                  viewModel.isEnabledAutomaticTransfer = true;
+                                  Navigator.of(context).popUntil(
+                                    ModalRoute.withName(
+                                      BankingFactory.transferRequestAmountRoute,
+                                    ),
+                                  );
+                                },
+                                onSuccessTitle:
+                                    'Transferência realizada com sucesso',
+                                onSuccessDescription:
+                                    'O valor foi transferido com sucesso.',
+                                onErrorTitle: 'Erro ao realizar transferência',
+                                onErrorDescription:
+                                    'Ocorreu um erro ao realizar a transferência.',
+                              );
+                            },
+                          ),
+                        ),
+                      );
                     },
                   );
                 },
@@ -220,6 +205,7 @@ class _AutomaticTransferScreenContractState
                 text: 'Não desta vez',
                 variant: ButtonVariant.ghost,
                 onPressed: () {
+                  viewModel.isEnabledAutomaticTransfer = false;
                   Navigator.pop(context);
                 },
               ),
