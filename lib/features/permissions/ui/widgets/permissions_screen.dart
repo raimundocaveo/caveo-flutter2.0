@@ -86,19 +86,19 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<PermissionsViewModel>();
 
-    return Scaffold(
-      backgroundColor: Tokens.colors.lightBackground.s500,
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Tokens.colors.darkBackground.s500,
-        surfaceTintColor: Tokens.colors.darkBackground.s500,
-        automaticallyImplyLeading: false,
-        elevation: 0,
-        toolbarHeight: 0,
-      ),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
+    return SafeArea(
+      top: false,
+      child: Scaffold(
+        backgroundColor: Tokens.colors.lightBackground.s50,
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          backgroundColor: Tokens.colors.darkBackground.s500,
+          surfaceTintColor: Tokens.colors.darkBackground.s500,
+          automaticallyImplyLeading: false,
+          elevation: 0,
+          toolbarHeight: 0,
+        ),
+        body: SingleChildScrollView(
           physics: const ClampingScrollPhysics(),
           child: Column(
             children: [
@@ -113,9 +113,6 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                   horizontal: Tokens.spacing.s20,
                   vertical: Tokens.spacing.s32,
                 ),
-                decoration: BoxDecoration(
-                  color: Tokens.colors.neutralLight.s500,
-                ),
                 child: Column(
                   children: [
                     Text(
@@ -126,17 +123,23 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                     ),
                     SizedBox(height: Tokens.spacing.s16),
                     // switch activator triggers the modal when tapped and state becomes enabled
-                    SwitchActivator(
-                      title: 'Localização',
-                      onTap:
-                          _showTrayLocationModal, // Tapping anywhere shows the modal
-                      value: viewModel
-                          .locationPermissionEnabled, // Read-only from ViewModel
-                      onChanged: (value) {
-                        // Always show the modal regardless of the value
-                        // Don't change any state here - let the ViewModel control it
-                        _showTrayLocationModal();
-                      },
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Tokens.colors.lightBackground.s500,
+                        borderRadius: BorderRadius.circular(Tokens.borderRadius.r8),
+                      ),
+                      child: SwitchActivator(
+                        title: 'Localização',
+                        onTap:
+                            _showTrayLocationModal, // Tapping anywhere shows the modal
+                        value: viewModel
+                            .locationPermissionEnabled, // Read-only from ViewModel
+                        onChanged: (value) {
+                          // Always show the modal regardless of the value
+                          // Don't change any state here - let the ViewModel control it
+                          _showTrayLocationModal();
+                        },
+                      ),
                     ),
                     SizedBox(height: Tokens.spacing.s12),
                     PermissionsDescription(
@@ -146,15 +149,21 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                     ),
                     SizedBox(height: Tokens.spacing.s16),
                     if (Platform.isIOS) ...[
-                      SwitchActivator(
-                        title: 'Acompanhamento de atividade',
-                        onTap: _showTrayActivityModal,
-                        value: viewModel
-                            .activityPermissionEnabled, // Read-only from ViewModel
-                        onChanged: (value) {
-                          // Always show the modal regardless of the value
-                          _showTrayActivityModal();
-                        },
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Tokens.colors.lightBackground.s500,
+                          borderRadius: BorderRadius.circular(Tokens.borderRadius.r8),
+                        ),
+                        child: SwitchActivator(
+                          title: 'Acompanhamento de atividade',
+                          onTap: _showTrayActivityModal,
+                          value: viewModel
+                              .activityPermissionEnabled, // Read-only from ViewModel
+                          onChanged: (value) {
+                            // Always show the modal regardless of the value
+                            _showTrayActivityModal();
+                          },
+                        ),
                       ),
                       SizedBox(height: Tokens.spacing.s12),
                       PermissionsDescription(
@@ -171,23 +180,23 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
             ],
           ),
         ),
-      ),
-      bottomNavigationBar: RoundedFooter(
-        onButtonPressed: () {
-          final allPermissionsGranted = Platform.isIOS
-              ? (viewModel.locationPermissionEnabled &&
-                  viewModel.activityPermissionEnabled)
-              : viewModel.locationPermissionEnabled;
+        bottomNavigationBar: RoundedFooter(
+          onButtonPressed: () {
+            final allPermissionsGranted = Platform.isIOS
+                ? (viewModel.locationPermissionEnabled &&
+                    viewModel.activityPermissionEnabled)
+                : viewModel.locationPermissionEnabled;
 
-          if (allPermissionsGranted) {
-            _handlePermissionsCompleted();
-          }
-        },
-        buttonText: 'Concluir',
-        isButtonDisabled: Platform.isIOS
-            ? !(viewModel.locationPermissionEnabled &&
-                viewModel.activityPermissionEnabled)
-            : !viewModel.locationPermissionEnabled,
+            if (allPermissionsGranted) {
+              _handlePermissionsCompleted();
+            }
+          },
+          buttonText: 'Concluir',
+          isButtonDisabled: Platform.isIOS
+              ? !(viewModel.locationPermissionEnabled &&
+                  viewModel.activityPermissionEnabled)
+              : !viewModel.locationPermissionEnabled,
+        ),
       ),
     );
   }
