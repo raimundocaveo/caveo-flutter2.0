@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
+import 'package:result_dart/result_dart.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/modal.dart';
@@ -22,6 +24,7 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get balance;
   TaxSimulateResponse? get taxSimulationResult;
   String get availableBalanceAfterTaxes;
+  AsyncResult<Unit> handleUpdateConfig(bool isEnabled);
 
   void updateInputValue(String value);
   void onPressContinue();
@@ -33,9 +36,12 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
 class TransferRequestAmountView extends StatefulWidget {
   final TransferRequestAmountViewModelProtocol viewModel;
 
+  final Command1<Object, bool> handleUpdateConfig;
+
   const TransferRequestAmountView({
     super.key,
     required this.viewModel,
+    required this.handleUpdateConfig,
   });
 
   @override
@@ -44,6 +50,11 @@ class TransferRequestAmountView extends StatefulWidget {
 }
 
 class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(

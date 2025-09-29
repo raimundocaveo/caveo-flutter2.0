@@ -17,6 +17,11 @@ abstract interface class AsyncResultClient {
     Map<String, String>? headers,
     Object? body,
   });
+  AsyncResult<Response> patch(
+    String resource, {
+    Map<String, String>? headers,
+    Object? body,
+  });
   AsyncResult<Response> delete(
     String resource, {
     Map<String, String>? headers,

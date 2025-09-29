@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config.dart';
+import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config_impl.dart';
+import '../features/automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../features/terms/providers/terms_providers.dart';
@@ -70,6 +73,20 @@ class AppModule extends StatelessWidget {
             create: (context) => ContactButtonViewModel()),
         ...OnboardingProviders().execute(),
         ...TermsProviders().execute(),
+        Provider<SaveAutomaticTransferConfig>(
+          create: (context) => SaveAutomaticTransferConfigImpl(
+            client: AsyncHttpClient(type: HttpClientType.accountingService),
+          ),
+        ),
+        Provider<AutomaticTransferViewModel>(
+          create: (context) => AutomaticTransferViewModel(
+            saveAutomaticTransferConfig:
+                Provider.of<SaveAutomaticTransferConfig>(
+              context,
+              listen: false,
+            ),
+          ),
+        ),
       ],
       child: const CaveoApp(),
     );

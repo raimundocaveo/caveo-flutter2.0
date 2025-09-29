@@ -3,6 +3,9 @@ import 'package:flutter/widgets.dart';
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/taxes_routes.dart';
+import '../../shared/services/v2/async_http_client.dart';
+import '../automatic_transfer/data/repositories/save_automatic_transfer_config.dart';
+import '../automatic_transfer/data/repositories/save_automatic_transfer_config_impl.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import '../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import 'account_details/account_details_view.dart';
@@ -207,15 +210,23 @@ class BankingFactory {
     final getBankAccountStatusUseCase =
         GetBankAccountStatusUseCase(routes: bankingRoutes);
 
-    final viewModel = TransferRequestAmountViewModel(
-      getBankDetailsUseCase: getBankDetailsUseCase,
-      getBankAccountStatusUseCase: getBankAccountStatusUseCase,
-      getMonthlyBillingUseCase: GetMonthlyBillingUseCase(routes: bankingRoutes),
-      taxSimulatorUseCase: TaxSimulatorUseCase(routes: taxesRoutes),
-      taxSimulatorWithoutBillingUseCase:
-          TaxSimulatorWithoutBillingUseCase(routes: taxesRoutes),
-      profileUseCase: ProfileUseCase(routes: profileRoutes),
+    final SaveAutomaticTransferConfig saveAutomaticTransferConfig =
+        SaveAutomaticTransferConfigImpl(
+      client: AsyncHttpClient(
+        type: HttpClientType.accountingService,
+      ),
     );
+
+    final viewModel = TransferRequestAmountViewModel(
+        getBankDetailsUseCase: getBankDetailsUseCase,
+        getBankAccountStatusUseCase: getBankAccountStatusUseCase,
+        getMonthlyBillingUseCase:
+            GetMonthlyBillingUseCase(routes: bankingRoutes),
+        taxSimulatorUseCase: TaxSimulatorUseCase(routes: taxesRoutes),
+        taxSimulatorWithoutBillingUseCase:
+            TaxSimulatorWithoutBillingUseCase(routes: taxesRoutes),
+        profileUseCase: ProfileUseCase(routes: profileRoutes),
+        saveAutomaticTransferConfig: saveAutomaticTransferConfig);
 
     return TransferRequestAmountViewController(viewModel: viewModel);
   }
