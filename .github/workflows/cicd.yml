@@ -127,6 +127,18 @@ jobs:
         echo "🔍 RELEASE DEBUG:"
         echo "Branch: ${{ github.ref }}"
         echo "Commit SHA: ${{ github.sha }}"
+
+    - name: 🔧 Fix Gradlew Permissions
+      run: |
+        echo "🔧 Corrigindo permissões..."
+        if [ -f "android/gradlew" ]; then
+         chmod +x android/gradlew
+         echo "✅ Permissões corrigidas"
+         ls -la android/gradlew
+        else
+         echo "⚠️ gradlew não encontrado"
+        fi   
+        
       
     - name: 📦 Download Android Artifacts
       uses: actions/download-artifact@v4
@@ -182,12 +194,12 @@ jobs:
         ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
         shorebird release android
       
-    - name: 🚀 Deploy to Shorebird - Production
-      if: github.ref == 'refs/heads/main'
-      run: |
-        echo "🚀 Deploying to Shorebird PRODUCTION (main)..."
-        ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
-        shorebird release android
+    #- name: 🚀 Deploy to Shorebird - Production
+      #if: github.ref == 'refs/heads/main'
+      #run: |
+        #echo "🚀 Deploying to Shorebird PRODUCTION (main)..."
+        #ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
+        #shorebird release android
 
   # ========================================
   # JOB 4: SUMMARY
