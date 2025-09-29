@@ -13,7 +13,7 @@ class PermissionsTray extends StatelessWidget {
   });
 
   final String title;
-  final String description;
+  final Widget description;
   final VoidCallback onButtonPressed;
 
   @override
@@ -28,12 +28,7 @@ class PermissionsTray extends StatelessWidget {
           ),
         ),
         SizedBox(height: Tokens.spacing.s12),
-        Text(
-          description,
-            style: Tokens.typography.paragraph01Regular.copyWith(
-            color: Tokens.colors.neutralDark.s500,
-          ),
-        ),
+        description,
         SizedBox(height: Tokens.spacing.s20),
         ButtonWidget(
           text: 'Acessar configurações',

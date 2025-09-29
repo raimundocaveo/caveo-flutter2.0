@@ -9,6 +9,8 @@ import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../design-system/ui/rounded_footer/rounded_footer.dart';
 import '../../../../design-system/ui/switch_activator/switch_activator.dart';
 import '../viewmodel/permissions_viewmodel.dart';
+import 'activity_permissions_tray_description.dart';
+import 'location_permissions_tray_description.dart';
 import 'permissions_description.dart';
 import 'permissions_title.dart';
 import 'permissions_tray.dart';
@@ -42,8 +44,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       context: context,
       builder: (context) => PermissionsTray(
         title: 'Como permitir a localização no seu dispositivo',
-        description:
-            'No seu celular, abra as Configurações e procure pelo app Caveo. Toque nele e ative a opção Localização. Assim, o app consegue usar sua posição para funcionar do jeito certo.',
+        description: const LocationPermissionsTrayDescription(),
         onButtonPressed: () {
           openAppSettings();
         },
@@ -56,8 +57,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
       context: context,
       builder: (context) => PermissionsTray(
         title: 'Como permitir o acompanhamento de atividade no seu dispositivo',
-        description:
-            'Abra as confirgurações, procure o app Caveo e ative a opção Acompanhamento de Atividade. Dessa forma, o aplicativo pode acompanhar suas atividades e entregar a experiência completa.',
+        description: const ActivityPermissionsTrayDescription(),
         onButtonPressed: () {
           openAppSettings();
         },
@@ -128,8 +128,15 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                     // switch activator triggers the modal when tapped and state becomes enabled
                     SwitchActivator(
                       title: 'Localização',
-                      onTap: _showTrayLocationModal,
-                      value: viewModel.locationPermissionEnabled,
+                      onTap:
+                          _showTrayLocationModal, // Tapping anywhere shows the modal
+                      value: viewModel
+                          .locationPermissionEnabled, // Read-only from ViewModel
+                      onChanged: (value) {
+                        // Always show the modal regardless of the value
+                        // Don't change any state here - let the ViewModel control it
+                        _showTrayLocationModal();
+                      },
                     ),
                     SizedBox(height: Tokens.spacing.s12),
                     PermissionsDescription(
@@ -142,7 +149,12 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                       SwitchActivator(
                         title: 'Acompanhamento de atividade',
                         onTap: _showTrayActivityModal,
-                        value: viewModel.activityPermissionEnabled,
+                        value: viewModel
+                            .activityPermissionEnabled, // Read-only from ViewModel
+                        onChanged: (value) {
+                          // Always show the modal regardless of the value
+                          _showTrayActivityModal();
+                        },
                       ),
                       SizedBox(height: Tokens.spacing.s12),
                       PermissionsDescription(
