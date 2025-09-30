@@ -31,12 +31,34 @@ class PermissionsScreen extends StatefulWidget {
   State<PermissionsScreen> createState() => _PermissionsScreenState();
 }
 
-class _PermissionsScreenState extends State<PermissionsScreen> {
+class _PermissionsScreenState extends State<PermissionsScreen>
+    with WidgetsBindingObserver {
   late final PermissionsViewModel viewModel;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+
+    // When the app resumes (user comes back from settings), refresh permission status
+    if (state == AppLifecycleState.resumed) {
+      final viewModel = context.read<PermissionsViewModel>();
+      viewModel.getLocationPermissionStatus();
+      if (Platform.isIOS) {
+        viewModel.getActivityPermissionStatus();
+      }
+    }
   }
 
   void _showTrayLocationModal() {
@@ -126,14 +148,15 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                     Container(
                       decoration: BoxDecoration(
                         color: Tokens.colors.lightBackground.s500,
-                        borderRadius: BorderRadius.circular(Tokens.borderRadius.r8),
+                        borderRadius:
+                            BorderRadius.circular(Tokens.borderRadius.r8),
                       ),
                       child: SwitchActivator(
                         title: 'Localização',
                         onTap:
                             _showTrayLocationModal, // Tapping anywhere shows the modal
                         value: viewModel
-                            .locationPermissionEnabled, // Read-only from ViewModel
+                            .locationPermissionDisabled, // Read-only from ViewModel
                         onChanged: (value) {
                           // Always show the modal regardless of the value
                           // Don't change any state here - let the ViewModel control it
@@ -152,13 +175,14 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
                       Container(
                         decoration: BoxDecoration(
                           color: Tokens.colors.lightBackground.s500,
-                          borderRadius: BorderRadius.circular(Tokens.borderRadius.r8),
+                          borderRadius:
+                              BorderRadius.circular(Tokens.borderRadius.r8),
                         ),
                         child: SwitchActivator(
                           title: 'Acompanhamento de atividade',
                           onTap: _showTrayActivityModal,
                           value: viewModel
-                              .activityPermissionEnabled, // Read-only from ViewModel
+                              .activityPermissionDisabled, // Read-only from ViewModel
                           onChanged: (value) {
                             // Always show the modal regardless of the value
                             _showTrayActivityModal();
@@ -183,9 +207,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
         bottomNavigationBar: RoundedFooter(
           onButtonPressed: () {
             final allPermissionsGranted = Platform.isIOS
-                ? (viewModel.locationPermissionEnabled &&
-                    viewModel.activityPermissionEnabled)
-                : viewModel.locationPermissionEnabled;
+                ? (viewModel.locationPermissionDisabled &&
+                    viewModel.activityPermissionDisabled)
+                : viewModel.locationPermissionDisabled;
 
             if (allPermissionsGranted) {
               _handlePermissionsCompleted();
@@ -193,9 +217,9 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
           },
           buttonText: 'Concluir',
           isButtonDisabled: Platform.isIOS
-              ? !(viewModel.locationPermissionEnabled &&
-                  viewModel.activityPermissionEnabled)
-              : !viewModel.locationPermissionEnabled,
+              ? (viewModel.locationPermissionDisabled &&
+                  viewModel.activityPermissionDisabled)
+              : viewModel.locationPermissionDisabled,
         ),
       ),
     );

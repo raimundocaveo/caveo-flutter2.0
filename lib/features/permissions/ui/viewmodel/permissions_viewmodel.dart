@@ -13,8 +13,8 @@ class PermissionsViewModel extends ChangeNotifier {
   final GetLocationPermissionStatusRepository locationsStatusRepository;
   final GetActivityPermissionStatusRepository activityStatusRepository;
   final GetActivityPermissionRepository activityRepository;
-  bool locationPermissionEnabled = false;
-  bool activityPermissionEnabled = false;
+  bool locationPermissionDisabled = false;
+  bool activityPermissionDisabled = false;
   bool hasPermissions = false;
 
   PermissionsViewModel({
@@ -37,12 +37,12 @@ class PermissionsViewModel extends ChangeNotifier {
   AsyncResult<bool> getLocationPermissionStatus() {
     return locationsStatusRepository.getLocationPermissionStatus().fold(
       (success) {
-        locationPermissionEnabled = true;
+        locationPermissionDisabled = true;
         notifyListeners();
         return const Success(true);
       },
       (failure) {
-        locationPermissionEnabled = false;
+        locationPermissionDisabled = false;
         notifyListeners();
         return Failure(failure);
       },
@@ -52,16 +52,15 @@ class PermissionsViewModel extends ChangeNotifier {
   AsyncResult<bool> getActivityPermissionStatus() {
     return activityStatusRepository.getActivityPermissionStatus().fold(
       (success) {
-        activityPermissionEnabled = true;
+        activityPermissionDisabled = true;
         notifyListeners();
         return const Success(true);
       },
       (failure) {
-        activityPermissionEnabled = false;
+        activityPermissionDisabled = false;
         notifyListeners();
         return Failure(failure);
       },
     );
   }
-
 }

@@ -8,7 +8,7 @@ import 'session_manager.dart';
 
 class PermissionsRouterObserver extends RouteObserver<PageRoute<dynamic>> {
   final PermissionsViewModel viewModel;
-  final SessionManager sessionManager;
+  final SessionManagerProtocol sessionManager;
   bool _isShowingPermissions = false;
 
   PermissionsRouterObserver(
@@ -27,14 +27,14 @@ class PermissionsRouterObserver extends RouteObserver<PageRoute<dynamic>> {
 
     final hasCompletedPermissions = viewModel.hasPermissions;
 
-    if (hasCompletedPermissions) return;
-
-    final hasLocationPermission = viewModel.locationPermissionEnabled;
-    final hasActivityPermission = viewModel.activityPermissionEnabled;
+    final hasLocationPermission = viewModel.locationPermissionDisabled;
+    final hasActivityPermission = viewModel.activityPermissionDisabled;
 
     final allRequiredPermissionsGranted = Platform.isIOS
         ? (hasLocationPermission && hasActivityPermission)
         : hasLocationPermission;
+
+    if (hasCompletedPermissions && allRequiredPermissionsGranted) return;
 
     if (allRequiredPermissionsGranted) return;
 
@@ -43,15 +43,19 @@ class PermissionsRouterObserver extends RouteObserver<PageRoute<dynamic>> {
     final intendedRoute = route.settings.name;
     final intendedArguments = route.settings.arguments;
 
-    await route.navigator?.pushReplacement(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: AppRoutes.permissions),
-        builder: (_) => PermissionsScreen(
-          returnRoute: intendedRoute,
-          returnArguments: intendedArguments,
+    print('Is coming here');
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      route.navigator?.pushReplacement(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: AppRoutes.permissions),
+          builder: (_) => PermissionsScreen(
+            returnRoute: intendedRoute,
+            returnArguments: intendedArguments,
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   @override
