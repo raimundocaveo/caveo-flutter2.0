@@ -83,7 +83,7 @@ class _TermsScreenState extends State<TermsScreen> {
         lastStep: LastNavigationStep(
           condition: _viewModel.hasPendingBankingOnboarding,
           pageBuilder: (ctx) => const OnboardingBankingView(),
-          fallbackPageBuilder: (ctx) => HomeFactory.home(),
+          fallbackPageBuilder: (ctx) => HomeFactory.home(context),
         ),
       ).start();
 
