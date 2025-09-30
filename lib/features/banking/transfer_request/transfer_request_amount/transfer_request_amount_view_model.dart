@@ -2,14 +2,11 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:result_command/result_command.dart';
-import 'package:result_dart/result_dart.dart';
+import 'package:result_dart/result_dart.dart' as result_dart;
 import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
 import '../../../../shared/models/myself_model.dart';
-import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../automatic_transfer/data/repositories/save_automatic_transfer_config.dart';
 import '../../../profile/uses_cases/profile_use_case.dart';
@@ -55,7 +52,6 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   double? _totalBilling;
   String? _billingError;
   TaxSimulateResponse? _taxSimulationResult;
-  bool _isEnabledAutomaticTransfer = false;
 
   @override
   final TextEditingController textController = TextEditingController();
@@ -321,18 +317,8 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   bool get isNationalSimpleOptant => _isNationalSimpleOptant;
 
   @override
-  AsyncResult<Unit> handleUpdateConfig(bool isEnabled) async {
+  result_dart.AsyncResult<result_dart.Unit> handleUpdateConfig(
+      bool isEnabled) async {
     return await saveAutomaticTransferConfig.update(isEnabled: isEnabled);
-  }
-
-  @override
-  bool get isEnabledAutomaticTransfer => _isEnabledAutomaticTransfer;
-
-  @override
-  set isEnabledAutomaticTransfer(bool value) {
-    if (_isEnabledAutomaticTransfer != value) {
-      _isEnabledAutomaticTransfer = value;
-      notifyListeners();
-    }
   }
 }

@@ -6,7 +6,9 @@ import 'save_automatic_transfer_config.dart';
 class SaveAutomaticTransferConfigImpl implements SaveAutomaticTransferConfig {
   final AsyncHttpClient client;
 
-  SaveAutomaticTransferConfigImpl({required this.client});
+  SaveAutomaticTransferConfigImpl({
+    required this.client,
+  });
 
   @override
   AsyncResult<Unit> update({required bool isEnabled}) {

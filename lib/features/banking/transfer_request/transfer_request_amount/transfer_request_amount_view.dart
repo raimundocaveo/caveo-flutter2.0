@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
@@ -14,11 +15,9 @@ import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../support/extensions/widget_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
 import '../../../loading_state/ui/widgets/loading_screen.dart';
-import '../../use_cases/tax_simulator_use_case.dart';
 import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
@@ -30,8 +29,6 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
   String get balance;
   TaxSimulateResponse? get taxSimulationResult;
   String get availableBalanceAfterTaxes;
-  bool get isEnabledAutomaticTransfer;
-  set isEnabledAutomaticTransfer(bool value);
   AsyncResult<Unit> handleUpdateConfig(bool isEnabled);
 
   void updateInputValue(String value);
@@ -259,6 +256,20 @@ class MaxTransferBody extends StatefulWidget {
 }
 
 class _MaxTransferBodyState extends State<MaxTransferBody> {
+  late final AutomaticTransferViewModel viewModel;
+  late final Command0<bool> getAutomaticTransferConfig;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = context.read<AutomaticTransferViewModel>();
+    getAutomaticTransferConfig = Command0(() async {
+      return await viewModel.loadAutomaticTransferConfig();
+    });
+
+    getAutomaticTransferConfig.execute();
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
@@ -314,117 +325,135 @@ class _MaxTransferBodyState extends State<MaxTransferBody> {
           height: 1,
         ),
         SizedBox(height: Tokens.spacing.s16),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
+        AnimatedBuilder(
+          animation: getAutomaticTransferConfig,
+          builder: (context, snapshot) {
+            return Skeletonizer(
+              enabled: getAutomaticTransferConfig.isRunning,
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Ative a transferência automática',
-                    style: Tokens.typography.heading02Medium.copyWith(
-                      color: Tokens.colors.neutralDark.s600,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Ative a transferência automática',
+                          style: Tokens.typography.heading02Medium.copyWith(
+                            color: Tokens.colors.neutralDark.s600,
+                          ),
+                        ),
+                        SizedBox(height: Tokens.spacing.s4),
+                        Text(
+                          'Não se preocupe em fazer transferências manuais para sua conta pessoal. Nós fazemos isso para você automaticamente e ainda reservamos o valor destinado para tributos.',
+                          style: Tokens.typography.paragraph02Regular.copyWith(
+                            color: Tokens.colors.neutralDark.s500,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  SizedBox(height: Tokens.spacing.s4),
-                  Text(
-                    'Não se preocupe em fazer transferências manuais para sua conta pessoal. Nós fazemos isso para você automaticamente e ainda reservamos o valor destinado para tributos.',
-                    style: Tokens.typography.paragraph02Regular.copyWith(
-                      color: Tokens.colors.neutralDark.s500,
+                  SizedBox(width: Tokens.spacing.s16),
+                  Skeletonizer(
+                    ignoreContainers: true,
+                    enabled: getAutomaticTransferConfig.isRunning,
+                    child: CustomSwitch(
+                      value:
+                          automaticTransferViewModel.isEnabledAutomaticTransfer,
+                      onChanged: (value) async {
+                        if (value) {
+                          await Navigator.pushNamed(
+                            context,
+                            '/automatic_transfer',
+                          );
+                        } else {
+                          await showModalBottomSheet(
+                            context: context,
+                            builder: (context) {
+                              return TrayWidget(
+                                maxHeight: 1.0,
+                                minHeight: 0.8,
+                                children: [
+                                  Text(
+                                    'Tem certeza que deseja desativar a transferência automática?',
+                                    style: Tokens.typography.heading01Bold
+                                        .copyWith(
+                                      color: Tokens.colors.neutralDark.s600,
+                                    ),
+                                  ),
+                                  SizedBox(height: Tokens.spacing.s16),
+                                  Text(
+                                    'Ao desativar a funcionalidade, a transferência não será realizada de forma automática e você deverá fazer manualmente.',
+                                    style: Tokens.typography.paragraph01Regular
+                                        .copyWith(
+                                      color: Tokens.colors.neutralDark.s500,
+                                    ),
+                                  ),
+                                  SizedBox(height: Tokens.spacing.s16),
+                                  ButtonWidget(
+                                    text:
+                                        'Desativar e não simplificar as finanças',
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                      automaticTransferViewModel
+                                          .automaticTransferCommand
+                                          .execute(
+                                        false,
+                                      );
+
+                                      Navigator.of(context).push(
+                                        context.createPageUpTransition(
+                                          AnimatedBuilder(
+                                            animation:
+                                                automaticTransferViewModel
+                                                    .automaticTransferCommand,
+                                            builder: (context, child) {
+                                              return LoadingScreen(
+                                                listenable:
+                                                    automaticTransferViewModel
+                                                        .automaticTransferCommand,
+                                                command:
+                                                    automaticTransferViewModel
+                                                        .automaticTransferCommand,
+                                                onCallback: () {
+                                                  Navigator.of(context).pop();
+                                                  viewModel.loadContent();
+                                                },
+                                                onSuccessTitle:
+                                                    'Transferência realizada com sucesso',
+                                                onSuccessDescription:
+                                                    'O valor foi transferido com sucesso.',
+                                                onErrorTitle:
+                                                    'Erro ao realizar transferência',
+                                                onErrorDescription:
+                                                    'Ocorreu um erro ao realizar a transferência.',
+                                              );
+                                            },
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  SizedBox(height: Tokens.spacing.s8),
+                                  ButtonWidget(
+                                    text: 'Quero continuar a simplificar',
+                                    variant: ButtonVariant.ghost,
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                  )
+                                ],
+                              );
+                            },
+                          );
+                        }
+                      },
                     ),
                   ),
                 ],
               ),
-            ),
-            SizedBox(width: Tokens.spacing.s16),
-            CustomSwitch(
-              value: automaticTransferViewModel.isEnabledAutomaticTransfer,
-              onChanged: (value) async {
-                if (value) {
-                  await Navigator.pushNamed(
-                    context,
-                    '/automatic_transfer',
-                  );
-                } else {
-                  await showModalBottomSheet(
-                    context: context,
-                    builder: (context) {
-                      return TrayWidget(
-                        maxHeight: 1.0,
-                        minHeight: 0.8,
-                        children: [
-                          Text(
-                            'Tem certeza que deseja desativar a transferência automática?',
-                            style: Tokens.typography.heading01Bold.copyWith(
-                              color: Tokens.colors.neutralDark.s600,
-                            ),
-                          ),
-                          SizedBox(height: Tokens.spacing.s16),
-                          Text(
-                            'Ao desativar a funcionalidade, a transferência não será realizada de forma automática e você deverá fazer manualmente.',
-                            style:
-                                Tokens.typography.paragraph01Regular.copyWith(
-                              color: Tokens.colors.neutralDark.s500,
-                            ),
-                          ),
-                          SizedBox(height: Tokens.spacing.s16),
-                          ButtonWidget(
-                            text: 'Desativar e não simplificar as finanças',
-                            onPressed: () {
-                              Navigator.pop(context);
-                              automaticTransferViewModel
-                                  .automaticTransferCommand
-                                  .execute(
-                                true,
-                              );
-
-                              Navigator.of(context).push(
-                                context.createPageUpTransition(
-                                  AnimatedBuilder(
-                                    animation: automaticTransferViewModel
-                                        .automaticTransferCommand,
-                                    builder: (context, child) {
-                                      return LoadingScreen(
-                                        listenable: automaticTransferViewModel
-                                            .automaticTransferCommand,
-                                        command: automaticTransferViewModel
-                                            .automaticTransferCommand,
-                                        onCallback: () {
-                                          Navigator.of(context).pop();
-                                          viewModel.loadContent();
-                                        },
-                                        onSuccessTitle:
-                                            'Transferência realizada com sucesso',
-                                        onSuccessDescription:
-                                            'O valor foi transferido com sucesso.',
-                                        onErrorTitle:
-                                            'Erro ao realizar transferência',
-                                        onErrorDescription:
-                                            'Ocorreu um erro ao realizar a transferência.',
-                                      );
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                          SizedBox(height: Tokens.spacing.s8),
-                          ButtonWidget(
-                            text: 'Quero continuar a simplificar',
-                            variant: ButtonVariant.ghost,
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                          )
-                        ],
-                      );
-                    },
-                  );
-                }
-              },
-            ),
-          ],
+            );
+          },
         )
       ],
     );

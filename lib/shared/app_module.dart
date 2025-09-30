@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/automatic_transfer/data/repositories/get_configs.dart';
+import '../features/automatic_transfer/data/repositories/get_configs_impl.dart';
 import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config.dart';
 import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config_impl.dart';
 import '../features/automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
@@ -73,18 +75,22 @@ class AppModule extends StatelessWidget {
             create: (context) => ContactButtonViewModel()),
         ...OnboardingProviders().execute(),
         ...TermsProviders().execute(),
+        Provider<GetAutomaticTransferConfig>(
+          create: (context) => GetAutomaticTransferConfigImpl(
+            client: AsyncHttpClient(type: HttpClientType.bankingAccounts),
+          ),
+        ),
         Provider<SaveAutomaticTransferConfig>(
           create: (context) => SaveAutomaticTransferConfigImpl(
-            client: AsyncHttpClient(type: HttpClientType.accountingService),
+            client: AsyncHttpClient(type: HttpClientType.bankingAccounts),
           ),
         ),
         ChangeNotifierProvider<AutomaticTransferViewModel>(
           create: (context) => AutomaticTransferViewModel(
             saveAutomaticTransferConfig:
-                Provider.of<SaveAutomaticTransferConfig>(
-              context,
-              listen: false,
-            ),
+                context.read<SaveAutomaticTransferConfig>(),
+            getAutomaticTransferConfig:
+                context.read<GetAutomaticTransferConfig>(),
           ),
         ),
       ],
