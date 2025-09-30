@@ -28,6 +28,10 @@ enum RemoteConfigValues {
   welcome_screen_banking(
     'mobile_welcome_screen_banking',
     true,
+  ),
+  automaticPayment(
+    'debito_automatico',
+    false,
   );
 
   final String key;

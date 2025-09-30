@@ -250,15 +250,16 @@ class MaxTransferBody extends StatelessWidget {
               ),
             ),
             IconButton(
-                icon: Icon(
-                  Icons.error,
-                  size: 18,
-                  color: Tokens.colors.neutralDark.s500,
-                ),
-                onPressed: () => showModal(
-                      context: context,
-                      body: const ModalContent(),
-                    )),
+              icon: Icon(
+                Icons.error,
+                size: 18,
+                color: Tokens.colors.neutralDark.s500,
+              ),
+              onPressed: () => showModal(
+                context: context,
+                body: const ModalContent(),
+              ),
+            ),
           ],
         ),
         Text(
