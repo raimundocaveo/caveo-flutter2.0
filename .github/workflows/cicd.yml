@@ -177,16 +177,6 @@ jobs:
          echo "🔑 Token configurado via variável de ambiente"
          echo "✅ Shorebird autenticado automaticamente"
       
-    - name: 🚀 Initialize Shorebird (if needed)
-      run: |
-        if [ ! -f "shorebird.yaml" ]; then
-          echo "🔧 Inicializando projeto Shorebird..."
-          shorebird init --verbose --force
-        else
-          echo "✅ Projeto já inicializado"
-          cat shorebird.yaml
-        fi
-      
     - name: 🚀 Deploy to Shorebird - Develop
       if: github.ref == 'refs/heads/develop'
       run: |
