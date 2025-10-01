@@ -115,7 +115,7 @@ jobs:
    name: 🚀 Release to Shorebird
    runs-on: ubuntu-latest
    needs: [ci, build-android]
-   if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
+   if: github.ref == 'refs/heads/develop'
    env:
     SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}  # ✅ Definido UMA vez aqui
    steps:
@@ -144,7 +144,7 @@ jobs:
       uses: actions/download-artifact@v4
       with:
         name: android-artifacts
-        path: build/app/outputs/bundle/release/app-release.aab
+        path: build/app/outputs/bundle/release/
       
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
@@ -176,12 +176,22 @@ jobs:
         fi
          echo "🔑 Token configurado via variável de ambiente"
          echo "✅ Shorebird autenticado automaticamente"
+    
+    - name: 🚀 Initialize Shorebird (if needed)
+      run: |
+        if [ ! -f "shorebird.yaml" ]; then
+          echo "🔧 Inicializando projeto Shorebird..."
+          shorebird init --verbose
+        else
+          echo "✅ Projeto já inicializado"
+          cat shorebird.yaml
+        fi     
       
     - name: 🚀 Deploy to Shorebird - Develop
       if: github.ref == 'refs/heads/develop'
       run: |
         echo "🚀 Deploying to Shorebird STAGING (develop)..."
-        ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
+        ls -la build/app/outputs/bundle/release/ || echo "⚠️ Verificando estrutura de build"
         shorebird release android
       
     #- name: 🚀 Deploy to Shorebird - Production
