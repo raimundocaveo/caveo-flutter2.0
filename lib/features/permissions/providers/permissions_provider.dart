@@ -9,14 +9,14 @@ import '../data/repository/get_location_permission_repository.dart';
 import '../data/repository/get_location_permission_repository_impl.dart';
 import '../data/repository/get_location_permission_status_repository.dart';
 import '../data/repository/get_location_permission_status_repository_impl.dart';
-import '../data/service/get_activity_permission_gateway.dart';
-import '../data/service/get_activity_permission_gateway_impl.dart';
-import '../data/service/get_activity_permission_status_gateway.dart';
-import '../data/service/get_activity_permission_status_gateway_impl.dart';
-import '../data/service/get_location_permission_gateway.dart';
-import '../data/service/get_location_permission_gateway_impl.dart';
-import '../data/service/get_location_permission_status_gateway.dart';
-import '../data/service/get_location_permission_status_gateway_impl.dart';
+import '../data/services/get_activity_permission_gateway.dart';
+import '../data/services/get_activity_permission_gateway_impl.dart';
+import '../data/services/get_activity_permission_status_gateway.dart';
+import '../data/services/get_activity_permission_status_gateway_impl.dart';
+import '../data/services/get_location_permission_gateway.dart';
+import '../data/services/get_location_permission_gateway_impl.dart';
+import '../data/services/get_location_permission_status_gateway.dart';
+import '../data/services/get_location_permission_status_gateway_impl.dart';
 import '../ui/viewmodel/permissions_viewmodel.dart';
 
 class PermissionsProvider {

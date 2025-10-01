@@ -1,6 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../service/get_activity_permission_gateway.dart';
+import '../services/get_activity_permission_gateway.dart';
 import 'get_activity_permission_repository.dart';
 
 class GetActivityPermissionRepositoryImpl

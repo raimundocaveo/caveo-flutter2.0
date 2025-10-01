@@ -5,12 +5,11 @@ import '../features/permissions/data/repository/get_activity_permission_reposito
 import '../features/permissions/data/repository/get_activity_permission_status_repository_impl.dart';
 import '../features/permissions/data/repository/get_location_permission_repository_impl.dart';
 import '../features/permissions/data/repository/get_location_permission_status_repository_impl.dart';
-import '../features/permissions/data/service/get_activity_permission_gateway_impl.dart';
-import '../features/permissions/data/service/get_activity_permission_status_gateway_impl.dart';
-import '../features/permissions/data/service/get_location_permission_gateway_impl.dart';
-import '../features/permissions/data/service/get_location_permission_status_gateway_impl.dart';
+import '../features/permissions/data/services/get_activity_permission_gateway_impl.dart';
+import '../features/permissions/data/services/get_activity_permission_status_gateway_impl.dart';
+import '../features/permissions/data/services/get_location_permission_gateway_impl.dart';
+import '../features/permissions/data/services/get_location_permission_status_gateway_impl.dart';
 import '../features/permissions/ui/viewmodel/permissions_viewmodel.dart';
-import '../features/permissions/ui/widgets/permissions_screen.dart';
 import '../features/splash/splash_factory.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
 import '../features/terms/services/terms_service_impl.dart';
