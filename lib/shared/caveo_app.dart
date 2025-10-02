@@ -2,13 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../features/permissions/data/repository/get_activity_permission_repository_impl.dart';
-import '../features/permissions/data/repository/get_activity_permission_status_repository_impl.dart';
 import '../features/permissions/data/repository/get_location_permission_repository_impl.dart';
-import '../features/permissions/data/repository/get_location_permission_status_repository_impl.dart';
 import '../features/permissions/data/services/get_activity_permission_gateway_impl.dart';
-import '../features/permissions/data/services/get_activity_permission_status_gateway_impl.dart';
 import '../features/permissions/data/services/get_location_permission_gateway_impl.dart';
-import '../features/permissions/data/services/get_location_permission_status_gateway_impl.dart';
 import '../features/permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../features/splash/splash_factory.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
@@ -40,10 +36,6 @@ class CaveoApp extends StatelessWidget {
         viewModel: PermissionsViewModel(
           locationRepository: GetLocationPermissionRepositoryImpl(
               gateway: GetLocationPermissionGatewayImpl()),
-          locationsStatusRepository: GetLocationPermissionStatusRepositoryImpl(
-              gateway: GetLocationPermissionStatusGatewayImpl()),
-          activityStatusRepository: GetActivityPermissionStatusRepositoryImpl(
-              gateway: GetActivityPermissionStatusGatewayImpl()),
           activityRepository: GetActivityPermissionRepositoryImpl(
               gateway: GetActivityPermissionGatewayImpl()),
         ),
@@ -67,11 +59,6 @@ class CaveoApp extends StatelessWidget {
           viewModel: PermissionsViewModel(
             locationRepository: GetLocationPermissionRepositoryImpl(
                 gateway: GetLocationPermissionGatewayImpl()),
-            locationsStatusRepository:
-                GetLocationPermissionStatusRepositoryImpl(
-                    gateway: GetLocationPermissionStatusGatewayImpl()),
-            activityStatusRepository: GetActivityPermissionStatusRepositoryImpl(
-                gateway: GetActivityPermissionStatusGatewayImpl()),
             activityRepository: GetActivityPermissionRepositoryImpl(
                 gateway: GetActivityPermissionGatewayImpl()),
           ),

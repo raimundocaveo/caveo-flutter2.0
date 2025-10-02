@@ -4,14 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../data/repository/get_activity_permission_repository.dart';
-import '../../data/repository/get_activity_permission_status_repository.dart';
 import '../../data/repository/get_location_permission_repository.dart';
-import '../../data/repository/get_location_permission_status_repository.dart';
 
 class PermissionsViewModel extends ChangeNotifier {
   final GetLocationPermissionRepository locationRepository;
-  final GetLocationPermissionStatusRepository locationsStatusRepository;
-  final GetActivityPermissionStatusRepository activityStatusRepository;
   final GetActivityPermissionRepository activityRepository;
   bool locationPermissionDisabled = false;
   bool activityPermissionDisabled = false;
@@ -19,13 +15,11 @@ class PermissionsViewModel extends ChangeNotifier {
 
   PermissionsViewModel({
     required this.locationRepository,
-    required this.locationsStatusRepository,
-    required this.activityStatusRepository,
     required this.activityRepository,
   }) {
     getLocationPermission();
     if (Platform.isIOS) {
-      getActivityPermissionStatus();
+      getActivityPermission();
     }
   }
 
@@ -49,8 +43,8 @@ class PermissionsViewModel extends ChangeNotifier {
     );
   }
 
-  AsyncResult<bool> getActivityPermissionStatus() async {
-    return await activityStatusRepository.getActivityPermissionStatus().fold(
+  AsyncResult<bool> getActivityPermission() async {
+    return await activityRepository.getActivityPermission().fold(
       (success) {
         activityPermissionDisabled = true;
         notifyListeners();
