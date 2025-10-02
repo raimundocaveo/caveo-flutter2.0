@@ -17,10 +17,20 @@ jobs:
     steps:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
+
+
+
     
     - name: 🔍 Debug Info
       run: |
         echo "🔍 DEBUG INFORMATION:"
+        echo "Diretório atual: $(pwd)"
+        echo "Arquivos na raiz"
+        ls -la
+        echo "Verificando pubspec.yaml:"
+        [ -f "pubspec.yaml" ] && echo "pubspec.yaml encontrado" || echo "pubspec.yaml não encontrado"
+        echo "Verificando android/gradlew:"
+        [ -f "android/gradlew" ] && echo "gradlew encontrado" || echo "gradlew não encontrado"
         echo "github.ref: ${{ github.ref }}"
         echo "github.ref_name: ${{ github.ref_name }}"
         echo "github.event_name: ${{ github.event_name }}"
@@ -84,15 +94,22 @@ jobs:
         api-level: 33
         build-tools: 33.0.0
 
+    - name: Fix Gradlew Permissions
+      run: |
+        echo "Corrigindo permissões do gradlew"
+        if [ -f "android/gradlew" ]; then
+          chmod +x android/gradlew
+          echo " Permissões corrigidas"
+          ls -la android/ || echo "Pasta android não existe"
+          exit 1
+        fi
+
     - name: Configuração Andrioid Enviroment
       run: |
       
         echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
         echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
-
         yes | sdkmanager --licenses
-
-        flutter build apk 
 
     - name: 🔨 Build APK (Release)
       run: flutter build apk --release
@@ -127,7 +144,10 @@ jobs:
         echo "🔍 RELEASE DEBUG:"
         echo "Branch: ${{ github.ref }}"
         echo "Commit SHA: ${{ github.sha }}"
-
+        echo "Verificando estruturas do projeto"
+        [ -f "pubspec.yaml" ] && echo "pubspec.yaml OK" || echo "pubspec.yaml MISSING"
+        [ -f "android/gradlew" ] && echo "gradlew OK" || echo "gradlew MISSING"
+        
     - name: 🔧 Fix Gradlew Permissions
       run: |
         echo "🔧 Corrigindo permissões..."
