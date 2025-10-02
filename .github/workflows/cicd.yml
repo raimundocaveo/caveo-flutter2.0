@@ -17,10 +17,13 @@ jobs:
     steps:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
+   
+    - name: ☕ Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
 
-
-
-    
     - name: 🔍 Debug Info
       run: |
         echo "🔍 DEBUG INFORMATION:"
@@ -30,17 +33,11 @@ jobs:
         echo "Verificando pubspec.yaml:"
         [ -f "pubspec.yaml" ] && echo "pubspec.yaml encontrado" || echo "pubspec.yaml não encontrado"
         echo "Verificando android/gradlew:"
-        [ -f "android/gradlew" ] && echo "gradlew encontrado" || echo "gradlew não encontrado"
+        [ -f "android/gradle" ] && echo "gradle encontrado" || echo "gradle não encontrado"
         echo "github.ref: ${{ github.ref }}"
         echo "github.ref_name: ${{ github.ref_name }}"
         echo "github.event_name: ${{ github.event_name }}"
         echo "Runner OS: ${{ runner.os }}"
-    
-    - name: ☕ Setup Java
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'zulu'
-        java-version: '17'
     
     - name: 🛠️ Setup Flutter
       uses: subosito/flutter-action@v2
@@ -98,9 +95,9 @@ jobs:
       run: |
         echo "Corrigindo permissões do gradlew"
         if [ -f "android/gradlew" ]; then
-          chmod +x android/gradlew
+          chmod +x android/gradle
           echo " Permissões corrigidas"
-          ls -la android/ || echo "Pasta android não existe"
+          ls -la android/gradle || echo "Pasta android não existe"
           exit 1
         fi
 
@@ -139,6 +136,18 @@ jobs:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
     
+    - name: 📦 Download Android Artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: android-artifacts
+        path: build/app/outputs/bundle/release/
+    
+    - name: ☕ Setup Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'  
+    
     - name: 🔍 Release Debug Info
       run: |
         echo "🔍 RELEASE DEBUG:"
@@ -146,32 +155,19 @@ jobs:
         echo "Commit SHA: ${{ github.sha }}"
         echo "Verificando estruturas do projeto"
         [ -f "pubspec.yaml" ] && echo "pubspec.yaml OK" || echo "pubspec.yaml MISSING"
-        [ -f "android/gradlew" ] && echo "gradlew OK" || echo "gradlew MISSING"
+        [ -f "android/gradle" ] && echo "gradle OK" || echo "gradle MISSING"
         
     - name: 🔧 Fix Gradlew Permissions
       run: |
         echo "🔧 Corrigindo permissões..."
         if [ -f "android/gradlew" ]; then
-         chmod +x android/gradlew
+         chmod +x android/gradle
          echo "✅ Permissões corrigidas"
-         ls -la android/gradlew
+         ls -la android/gradle
         else
          echo "⚠️ gradlew não encontrado"
         fi   
         
-      
-    - name: 📦 Download Android Artifacts
-      uses: actions/download-artifact@v4
-      with:
-        name: android-artifacts
-        path: build/app/outputs/bundle/release/
-      
-    - name: ☕ Setup Java
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'zulu'
-        java-version: '17'
-      
     - name: 🛠️ Setup Flutter
       uses: subosito/flutter-action@v2
       with:
