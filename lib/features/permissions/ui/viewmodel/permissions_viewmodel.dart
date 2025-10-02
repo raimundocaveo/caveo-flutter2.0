@@ -34,8 +34,8 @@ class PermissionsViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  AsyncResult<bool> getLocationPermission() {
-    return locationRepository.getLocationPermission().fold(
+  AsyncResult<bool> getLocationPermission() async {
+    return await locationRepository.getLocationPermission().fold(
       (success) {
         locationPermissionDisabled = true;
         notifyListeners();
@@ -49,8 +49,8 @@ class PermissionsViewModel extends ChangeNotifier {
     );
   }
 
-  AsyncResult<bool> getActivityPermissionStatus() {
-    return activityStatusRepository.getActivityPermissionStatus().fold(
+  AsyncResult<bool> getActivityPermissionStatus() async {
+    return await activityStatusRepository.getActivityPermissionStatus().fold(
       (success) {
         activityPermissionDisabled = true;
         notifyListeners();
