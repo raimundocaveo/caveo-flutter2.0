@@ -102,9 +102,9 @@ jobs:
       run: |
         echo "Corrigindo permissões do gradlew"
         if [ -f "android/gradlew" ]; then
-          chmod +x android/gradle
+          chmod +x android/gradlew
           echo " Permissões corrigidas"
-          ls -la android/gradle || echo "Pasta android não existe"
+          ls -la android/gradlew || echo "Pasta android não existe"
           exit 1
         fi
 
