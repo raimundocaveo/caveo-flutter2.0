@@ -1,11 +1,8 @@
 name: CI/CD - Build & Release
-
 on:
   workflow_dispatch:
-
 env:
   FLUTTER_VERSION: '3.16.9'
-  PROJECT_PATH: 'caveo-flutter'
 
 jobs:
   # ========================================
@@ -14,45 +11,48 @@ jobs:
   ci:
     name: 🧪 Continuous Integration
     runs-on: ubuntu-latest
-    defaults:
-      run: 
-        working-directory: ${{ env.PROJECT_PATH }}
-    
     steps:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
-   
+      
+    - name: 🔍 Debug Info
+      run: |
+        echo "🔍 DEBUG INFORMATION:"
+        echo "Working Directory: $(pwd)"
+        echo "Estrutura completa:"
+        echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
+        echo "Conteúdo da raiz atual:"
+        ls -la
+        echo ""
+        echo "Verificando pubspec.yaml:"
+        [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado na raiz" || echo "❌ pubspec.yaml não encontrado"
+        echo ""
+        echo "Verificando android/:"
+        [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"
+        if [ -d "android" ]; then
+          echo "Conteúdo de android/:"
+          ls -la android/
+          echo ""
+          echo "Verificando android/gradlew:"
+          [ -f "android/gradlew" ] && echo "✅ gradlew encontrado" || echo "❌ gradlew não encontrado"
+        fi
+        
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
       with:
         distribution: 'zulu'
         java-version: '17'
-
-    - name: 🔍 Debug Info
-      run: |
-        echo "🔍 DEBUG INFORMATION:"
-        echo "Diretório atual: $(pwd)"
-        echo "Arquivos na raiz"
-        ls -la
-        echo "Verificando pubspec.yaml:"
-        [ -f "pubspec.yaml" ] && echo "pubspec.yaml encontrado" || echo "pubspec.yaml não encontrado"
-        echo "Verificando android/gradlew:"
-        [ -f "android/gradle" ] && echo "gradle encontrado" || echo "gradle não encontrado"
-        echo "github.ref: ${{ github.ref }}"
-        echo "github.ref_name: ${{ github.ref_name }}"
-        echo "github.event_name: ${{ github.event_name }}"
-        echo "Runner OS: ${{ runner.os }}"
-    
+        
     - name: 🛠️ Setup Flutter
       uses: subosito/flutter-action@v2
       with:
         flutter-version: ${{ env.FLUTTER_VERSION }}
         channel: 'stable'
         cache: true
-    
+        
     - name: 📦 Install Dependencies
       run: flutter pub get
-    
+
   # ========================================
   # JOB 2: BUILD ANDROID
   # ========================================
@@ -61,133 +61,101 @@ jobs:
     runs-on: ubuntu-latest
     needs: ci
     if: github.ref == 'refs/heads/develop'
-    defaults:
-      run:
-        working-directory: ${{ env.PROJECT_PATH }}  
-    
     steps:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
-    
-    - name: 🔍 Build Debug Info
-      run: |
-        echo "🔍 BUILD DEBUG:"
-        echo "Rodando build Android..."
-        echo "Branch: ${{ github.ref }}"
-        echo "Event: ${{ github.event_name }}"
-    
+      
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
       with:
         distribution: 'zulu'
         java-version: '17'
-    
+        
     - name: 🛠️ Setup Flutter
       uses: subosito/flutter-action@v2
       with:
         flutter-version: ${{ env.FLUTTER_VERSION }}
         channel: 'stable'
         cache: true
-    
-    - name: 📦 Install Dependencies
-      run: flutter pub get
-    
+        
     - name: 🤖 Setup Android SDK
       uses: android-actions/setup-android@v3
       with:
         api-level: 33
         build-tools: 33.0.0
-
-    - name: Fix Gradlew Permissions
+        
+    - name: 🔧 Setup Project & Build
       run: |
-        echo "Corrigindo permissões do gradlew"
+        echo "🔍 Verificando estrutura atual:"
+        echo "PWD: $(pwd)"
+        echo "Conteúdo:"
+        ls -la
+        
+        echo ""
+        echo "📦 Instalando dependências..."
+        flutter pub get
+        
+        echo ""
+        echo "🔧 Verificando Gradle..."
         if [ -f "android/gradlew" ]; then
+          echo "✅ gradlew encontrado"
           chmod +x android/gradlew
-          echo " Permissões corrigidas"
-          ls -la android/gradlew || echo "Pasta android não existe"
-          exit 1
+          ls -la android/gradlew
+        else
+          echo "⚠️ gradlew não encontrado, Flutter gerenciará automaticamente"
         fi
-
-    - name: Configuração Andrioid Enviroment
-      run: |
-      
-        echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
-        echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+        
+        echo ""
+        echo "🔧 Configurando Android Environment..."
+        export ANDROID_HOME=$ANDROID_SDK_ROOT
+        export ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT
         yes | sdkmanager --licenses
-
-    - name: 🔨 Build APK (Release)
-      run: flutter build apk --release
-    
-    - name: 📦 Build App Bundle
-      run: flutter build appbundle --release
-    
-    # Alterar no build-android
+        
+        echo ""
+        echo "🔨 Building APK..."
+        flutter build apk --release --verbose
+        
+        echo ""
+        echo "📦 Building App Bundle..."
+        flutter build appbundle --release --verbose
+        
+        echo ""
+        echo "✅ Verificando arquivos gerados:"
+        ls -la build/app/outputs/bundle/release/ || echo "❌ Bundle não encontrado"
+        ls -la build/app/outputs/flutter-apk/ || echo "❌ APK não encontrado"
+        
     - name: 📤 Upload App Bundle Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: android-artifacts 
-        path: ${{ env.PROJECT_PATH }}/build/app/outputs/bundle/release/app-release.aab
-        retention-days: 1 
+        name: android-artifacts
+        path: build/app/outputs/bundle/release/app-release.aab
+        retention-days: 1
 
   # ========================================
   # JOB 3: RELEASE - SHOREBIRD
   # ========================================
   release-shorebird:
-   name: 🚀 Release to Shorebird
-   runs-on: ubuntu-latest
-   needs: [ci, build-android]
-   if: github.ref == 'refs/heads/develop'
-   defaults:
-     run:
-       working-directory: ${{ env.PROJECT_PATH }} # ✅ Working directory   
-   env:
-    SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }} # ✅ Definido UMA vez aqui
-   steps:
+    name: 🚀 Release to Shorebird
+    runs-on: ubuntu-latest
+    needs: [ci, build-android]
+    if: github.ref == 'refs/heads/develop'
+    env:
+      SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+    steps:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
-    
+      
     - name: 📦 Download Android Artifacts
       uses: actions/download-artifact@v4
       with:
         name: android-artifacts
-        path: ${{ env.PROJECT_PATH }}/build/app/outputs/bundle/release/
-    
+        path: build/app/outputs/bundle/release/
+        
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
       with:
         distribution: 'zulu'
-        java-version: '17'  
-    
-    - name: 🔍 Release Debug Info
-      run: |
-        echo "🔍 RELEASE DEBUG:"
-        echo "Branch: ${{ github.ref }}"
-        echo "Commit SHA: ${{ github.sha }}"
-        echo "Verificando estruturas do projeto"
-        [ -f "pubspec.yaml" ] && echo "pubspec.yaml OK" || echo "pubspec.yaml MISSING"
-        [ -f "android/gradle" ] && echo "gradle OK" || echo "gradle MISSING"
-        [ -f "android/gradlew"] && echo "gradlew OK" || echo "gradle MISSING"
-        
-    - name: 🔧 Fix Gradlew Permissions
-      run: |
-        echo "🔧 Verificando e corrigindo permissões..."
-        echo "Working directory: $(pwd)"
-
-        if [ -f "android/gradlew" ]; then
-          echo "✅ Encontrado android/gradlew"
-          chmod +x android/gradlew
-          ls -la android/gradlew
-        else
-          echo "❌ android/gradlew não encontrado"
-          echo "Estrutura da pasta android:"
-          ls -la android/ || echo "Pasta android não existe"
-          
-          # Verificar se existe gradle wrapper
-          if [ -f "android/gradle/wrapper/gradle-wrapper.properties" ]; then
-            echo "✅ Gradle wrapper properties encontrado"
-            cat android/gradle/wrapper/gradle-wrapper.properties
-          fi
-        fi
+        java-version: '17'
         
     - name: 🛠️ Setup Flutter
       uses: subosito/flutter-action@v2
@@ -195,48 +163,43 @@ jobs:
         flutter-version: ${{ env.FLUTTER_VERSION }}
         channel: 'stable'
         cache: true
-      
-    - name: 📦 Install Dependencies
-      run: flutter pub get
-    
+        
     - name: 🏗️ Setup Shorebird
       uses: shorebirdtech/setup-shorebird@v1.0.1
       with:
         flutter-version: ${{ env.FLUTTER_VERSION }}
-      
-  # ✅ CORRIGIDO: Autenticação simplificada
-    - name: 🔑 Authenticate Shorebird
+        
+    - name: 🚀 Deploy to Shorebird
       run: |
+        echo "🔍 Verificando estrutura atual:"
+        echo "PWD: $(pwd)"
+        ls -la
+        
+        echo ""
+        echo "🔑 Verificando autenticação..."
         if [ -z "$SHOREBIRD_TOKEN" ]; then
-          echo "❌ SHOREBIRD_TOKEN não configurado nos secrets"
+          echo "❌ SHOREBIRD_TOKEN não configurado"
           exit 1
         fi
-         echo "🔑 Token configurado via variável de ambiente"
-         echo "✅ Shorebird autenticado automaticamente"
-    
-    - name: 🚀 Initialize Shorebird (if needed)
-      run: |
+        echo "✅ Token configurado"
+        
+        echo ""
+        echo "📦 Instalando dependências..."
+        flutter pub get
+        
+        echo ""
+        echo "🚀 Verificando inicialização do Shorebird..."
         if [ ! -f "shorebird.yaml" ]; then
           echo "🔧 Inicializando projeto Shorebird..."
           shorebird init --verbose
         else
           echo "✅ Projeto já inicializado"
           cat shorebird.yaml
-        fi     
-      
-    - name: 🚀 Deploy to Shorebird - Develop
-      if: github.ref == 'refs/heads/develop'
-      run: |
-        echo "🚀 Deploying to Shorebird STAGING (develop)..."
-        ls -la build/app/outputs/bundle/release/ || echo "⚠️ Verificando estrutura de build"
-        shorebird release android
-      
-    #- name: 🚀 Deploy to Shorebird - Production
-      #if: github.ref == 'refs/heads/main'
-      #run: |
-        #echo "🚀 Deploying to Shorebird PRODUCTION (main)..."
-        #ls -la build/app/outputs/flutter-apk/ || echo "⚠️ Verificando estrutura de build"
-        #shorebird release android
+        fi
+        
+        echo ""
+        echo "🚀 Fazendo deploy para Shorebird..."
+        shorebird release android --verbose
 
   # ========================================
   # JOB 4: SUMMARY
@@ -246,7 +209,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: [ci, build-android, release-shorebird]
     if: always()
-    
     steps:
     - name: 📊 Pipeline Results
       run: |
@@ -255,7 +217,7 @@ jobs:
         echo "CI Status: ${{ needs.ci.result }}"
         echo "Build Status: ${{ needs.build-android.result }}"
         echo "Release Status: ${{ needs.release-shorebird.result }}"
-        echo "Environment: GitHub Actions"
+        echo "Repository: ${{ github.repository }}"
         echo "Branch: ${{ github.ref }}"
         echo "Commit: ${{ github.sha }}"
         echo "==================="
@@ -264,6 +226,6 @@ jobs:
           echo "🎉 PIPELINE EXECUTADO COM SUCESSO!"
           exit 0
         else
-          echo "❌ Pipeline teve falhas - verifique os logs"
+          echo "❌ Pipeline teve falhas - verifique os logs acima"
           exit 1
         fi
