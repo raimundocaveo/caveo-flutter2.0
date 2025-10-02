@@ -23,7 +23,7 @@ class PermissionsViewModel extends ChangeNotifier {
     required this.activityStatusRepository,
     required this.activityRepository,
   }) {
-    getLocationPermissionStatus();
+    getLocationPermission();
     if (Platform.isIOS) {
       getActivityPermissionStatus();
     }
@@ -34,8 +34,8 @@ class PermissionsViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  AsyncResult<bool> getLocationPermissionStatus() {
-    return locationsStatusRepository.getLocationPermissionStatus().fold(
+  AsyncResult<bool> getLocationPermission() {
+    return locationRepository.getLocationPermission().fold(
       (success) {
         locationPermissionDisabled = true;
         notifyListeners();

@@ -39,6 +39,8 @@
 	<string>Por favor, faça a autenticação para acessar a tela principal.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Usamos sua localização para mostrar serviços próximos e melhorar sua experiência no app.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Usamos sua localização para mostrar serviços próximos e melhorar sua experiência no app.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Usamos sua localização mesmo em segundo plano para fornecer serviços baseados em localização.</string>
 	<key>NSMicrophoneUsageDescription</key>
@@ -55,6 +57,7 @@
 	<array>
 		<string>fetch</string>
 		<string>remote-notification</string>
+		<string>location</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>

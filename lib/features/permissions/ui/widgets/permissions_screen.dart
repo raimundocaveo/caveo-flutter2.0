@@ -52,7 +52,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
     if (state == AppLifecycleState.resumed) {
       final viewModel = context.read<PermissionsViewModel>();
-      viewModel.getLocationPermissionStatus();
+      viewModel.getLocationPermission();
       if (Platform.isIOS) {
         viewModel.getActivityPermissionStatus();
       }
