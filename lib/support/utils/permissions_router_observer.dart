@@ -43,8 +43,6 @@ class PermissionsRouterObserver extends RouteObserver<PageRoute<dynamic>> {
     final intendedRoute = route.settings.name;
     final intendedArguments = route.settings.arguments;
 
-    print('Is coming here');
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       route.navigator?.pushReplacement(
         MaterialPageRoute(
