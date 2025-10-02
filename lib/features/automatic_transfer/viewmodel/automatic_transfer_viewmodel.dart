@@ -4,10 +4,12 @@ import 'package:result_dart/result_dart.dart';
 
 import '../data/repositories/get_configs.dart';
 import '../data/repositories/save_automatic_transfer_config.dart';
+import '../data/repositories/to_be_received.dart';
 
 class AutomaticTransferViewModel extends ChangeNotifier {
   final SaveAutomaticTransferConfig _saveAutomaticTransferConfig;
   final GetAutomaticTransferConfig _getAutomaticTransferConfig;
+  final InvoiceToBeReceivedRepository _invoiceToBeReceivedRepository;
   bool _isEnabledAutomaticTransfer = false;
 
   bool get isEnabledAutomaticTransfer => _isEnabledAutomaticTransfer;
@@ -21,11 +23,17 @@ class AutomaticTransferViewModel extends ChangeNotifier {
     _updateAutomaticTransferConfig,
   );
 
+  late final invoicesToReceiveCommand = Command0(
+    _fetchInvoicesToBeReceived,
+  );
+
   AutomaticTransferViewModel({
     required SaveAutomaticTransferConfig saveAutomaticTransferConfig,
     required GetAutomaticTransferConfig getAutomaticTransferConfig,
+    required InvoiceToBeReceivedRepository invoiceToBeReceivedRepository,
   })  : _saveAutomaticTransferConfig = saveAutomaticTransferConfig,
-        _getAutomaticTransferConfig = getAutomaticTransferConfig;
+        _getAutomaticTransferConfig = getAutomaticTransferConfig,
+        _invoiceToBeReceivedRepository = invoiceToBeReceivedRepository;
 
   AsyncResult<Unit> _updateAutomaticTransferConfig(bool isEnabled) async {
     await Future.delayed(const Duration(seconds: 1));
@@ -45,5 +53,9 @@ class AutomaticTransferViewModel extends ChangeNotifier {
     _isEnabledAutomaticTransfer = result;
 
     return Success(result);
+  }
+
+  AsyncResult<Unit> _fetchInvoicesToBeReceived() async {
+    return await _invoiceToBeReceivedRepository.fetchInvoicesToBeReceived();
   }
 }

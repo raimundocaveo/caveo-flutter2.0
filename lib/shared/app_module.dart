@@ -5,6 +5,8 @@ import '../features/automatic_transfer/data/repositories/get_configs.dart';
 import '../features/automatic_transfer/data/repositories/get_configs_impl.dart';
 import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config.dart';
 import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config_impl.dart';
+import '../features/automatic_transfer/data/repositories/to_be_received.dart';
+import '../features/automatic_transfer/data/repositories/to_be_received_impl.dart';
 import '../features/automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
@@ -85,12 +87,19 @@ class AppModule extends StatelessWidget {
             client: AsyncHttpClient(type: HttpClientType.bankingAccounts),
           ),
         ),
+        Provider<InvoiceToBeReceivedRepository>(
+          create: (context) => InvoiceToBeReceivedRepositoryImpl(
+            httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+          ),
+        ),
         ChangeNotifierProvider<AutomaticTransferViewModel>(
           create: (context) => AutomaticTransferViewModel(
             saveAutomaticTransferConfig:
                 context.read<SaveAutomaticTransferConfig>(),
             getAutomaticTransferConfig:
                 context.read<GetAutomaticTransferConfig>(),
+            invoiceToBeReceivedRepository:
+                context.read<InvoiceToBeReceivedRepository>(),
           ),
         ),
       ],

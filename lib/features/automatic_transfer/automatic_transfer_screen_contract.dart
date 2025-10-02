@@ -184,13 +184,12 @@ class _AutomaticTransferScreenContractState
                                     ),
                                   );
                                 },
-                                onSuccessTitle:
-                                    'Transferência realizada com sucesso',
+                                onSuccessTitle: 'Ativado com sucesso!',
                                 onSuccessDescription:
-                                    'O valor foi transferido com sucesso.',
-                                onErrorTitle: 'Erro ao realizar transferência',
+                                    'A transferência automática foi ativada com sucesso.',
+                                onErrorTitle: 'Ocorreu um erro na ativação',
                                 onErrorDescription:
-                                    'Ocorreu um erro ao realizar a transferência.',
+                                    'Ocorrreu um erro na ativação, tente novamente.',
                               );
                             },
                           ),

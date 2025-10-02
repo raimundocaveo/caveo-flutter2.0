@@ -14,10 +14,8 @@ import '../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
-import '../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
-import '../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 
 abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
@@ -272,7 +270,6 @@ class _MaxTransferBodyState extends State<MaxTransferBody> {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = context.watch<TransferRequestAmountViewModelProtocol>();
     final totalTaxes = widget.tax.totalTaxes.toMoney();
     final automaticTransferViewModel =
         context.watch<AutomaticTransferViewModel>();
@@ -394,43 +391,9 @@ class _MaxTransferBodyState extends State<MaxTransferBody> {
                                     text:
                                         'Desativar e não simplificar as finanças',
                                     onPressed: () {
-                                      Navigator.pop(context);
-                                      automaticTransferViewModel
-                                          .automaticTransferCommand
-                                          .execute(
-                                        false,
-                                      );
-
-                                      Navigator.of(context).push(
-                                        context.createPageUpTransition(
-                                          AnimatedBuilder(
-                                            animation:
-                                                automaticTransferViewModel
-                                                    .automaticTransferCommand,
-                                            builder: (context, child) {
-                                              return LoadingScreen(
-                                                listenable:
-                                                    automaticTransferViewModel
-                                                        .automaticTransferCommand,
-                                                command:
-                                                    automaticTransferViewModel
-                                                        .automaticTransferCommand,
-                                                onCallback: () {
-                                                  Navigator.of(context).pop();
-                                                  viewModel.loadContent();
-                                                },
-                                                onSuccessTitle:
-                                                    'Transferência realizada com sucesso',
-                                                onSuccessDescription:
-                                                    'O valor foi transferido com sucesso.',
-                                                onErrorTitle:
-                                                    'Erro ao realizar transferência',
-                                                onErrorDescription:
-                                                    'Ocorreu um erro ao realizar a transferência.',
-                                              );
-                                            },
-                                          ),
-                                        ),
+                                      Navigator.popAndPushNamed(
+                                        context,
+                                        '/automatic_transfer/deactivation',
                                       );
                                     },
                                   ),
