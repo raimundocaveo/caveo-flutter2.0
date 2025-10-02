@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: ci
     if: github.ref == 'refs/heads/develop'
-    default:
+    defaults:
       run:
         working-directory: ${{ env.PROJECT_PATH }}  
     
