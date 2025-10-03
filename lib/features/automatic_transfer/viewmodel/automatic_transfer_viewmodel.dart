@@ -2,17 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../data/repositories/get_configs.dart';
 import '../data/repositories/save_automatic_transfer_config.dart';
 import '../data/repositories/to_be_received.dart';
+import '../ui/model/invoice_to_receive.dart';
 
 class AutomaticTransferViewModel extends ChangeNotifier {
   final SaveAutomaticTransferConfig _saveAutomaticTransferConfig;
   final GetAutomaticTransferConfig _getAutomaticTransferConfig;
   final InvoiceToBeReceivedRepository _invoiceToBeReceivedRepository;
   bool _isEnabledAutomaticTransfer = false;
+  List<InvoiceToReceiveUiModel> invoicesToReceive = [];
 
   bool get isEnabledAutomaticTransfer => _isEnabledAutomaticTransfer;
+
+  RemoteConfigProviderProtocol get remoteConfigProvider =>
+      RemoteConfigProvider.instance;
 
   set isEnabledAutomaticTransfer(bool value) {
     _isEnabledAutomaticTransfer = value;
@@ -56,6 +63,21 @@ class AutomaticTransferViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _fetchInvoicesToBeReceived() async {
-    return await _invoiceToBeReceivedRepository.fetchInvoicesToBeReceived();
+    final response =
+        await _invoiceToBeReceivedRepository.fetchInvoicesToBeReceived();
+
+    invoicesToReceive = response.fold(
+      (data) => data.map(InvoiceToReceiveUiModel.fromDto).toList(),
+      (error) => [],
+    );
+
+    notifyListeners();
+    return const Success(unit);
+  }
+
+  bool isEnabledAutomaticTransferFeature() {
+    return remoteConfigProvider.getBoolean(
+      RemoteConfigValues.automaticTransfer.valueKey,
+    );
   }
 }

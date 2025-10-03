@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../features/automatic_transfer/automatic_transfer_carousel.dart';
-import '../../features/automatic_transfer/automatic_transfer_deactivate_screen.dart';
-import '../../features/automatic_transfer/automatic_transfer_screen_contract.dart';
+import '../../features/automatic_transfer/ui/automatic_transfer_carousel.dart';
+import '../../features/automatic_transfer/ui/automatic_transfer_deactivate_screen.dart';
+import '../../features/automatic_transfer/ui/automatic_transfer_screen_contract.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';

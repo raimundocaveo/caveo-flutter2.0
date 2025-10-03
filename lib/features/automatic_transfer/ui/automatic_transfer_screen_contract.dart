@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../design-system/tokens.dart';
-import '../../design-system/ui/button.dart';
-import '../../support/components/default_new_scaffold.dart';
-import '../../support/extensions/router_page_up_transition_extension.dart';
-import '../banking/banking_factory.dart';
-import '../banking/transfer_request/transfer_request_amount/transfer_request_amount_view.dart';
-import '../loading_state/ui/widgets/loading_screen.dart';
-import 'viewmodel/automatic_transfer_viewmodel.dart';
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/router_page_up_transition_extension.dart';
+import '../../banking/banking_factory.dart';
+import '../../banking/transfer_request/transfer_request_amount/transfer_request_amount_view.dart';
+import '../../loading_state/ui/widgets/loading_screen.dart';
+import '../viewmodel/automatic_transfer_viewmodel.dart';
 
 class AutomaticTransferScreenContract extends StatefulWidget {
   const AutomaticTransferScreenContract({super.key});

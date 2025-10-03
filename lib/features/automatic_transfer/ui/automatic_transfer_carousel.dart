@@ -1,10 +1,10 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../design-system/tokens.dart';
-import '../../design-system/ui/button.dart';
-import '../../design-system/ui/carousel/carousel_widget.dart';
-import '../../support/utils/constants.dart';
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../design-system/ui/carousel/carousel_widget.dart';
+import '../../../support/utils/constants.dart';
 
 class AutomaticTransferCarouselScreen extends StatefulWidget {
   const AutomaticTransferCarouselScreen({super.key});

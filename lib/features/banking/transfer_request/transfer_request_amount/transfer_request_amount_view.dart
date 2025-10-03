@@ -265,7 +265,9 @@ class _MaxTransferBodyState extends State<MaxTransferBody> {
       return await viewModel.loadAutomaticTransferConfig();
     });
 
-    getAutomaticTransferConfig.execute();
+    if (viewModel.isEnabledAutomaticTransferFeature()) {
+      getAutomaticTransferConfig.execute();
+    }
   }
 
   @override
@@ -351,66 +353,74 @@ class _MaxTransferBodyState extends State<MaxTransferBody> {
                     ),
                   ),
                   SizedBox(width: Tokens.spacing.s16),
-                  Skeletonizer(
-                    ignoreContainers: true,
-                    enabled: getAutomaticTransferConfig.isRunning,
-                    child: CustomSwitch(
-                      value:
-                          automaticTransferViewModel.isEnabledAutomaticTransfer,
-                      onChanged: (value) async {
-                        if (value) {
-                          await Navigator.pushNamed(
-                            context,
-                            '/automatic_transfer',
-                          );
-                        } else {
-                          await showModalBottomSheet(
-                            context: context,
-                            builder: (context) {
-                              return TrayWidget(
-                                maxHeight: 1.0,
-                                minHeight: 0.8,
-                                children: [
-                                  Text(
-                                    'Tem certeza que deseja desativar a transferência automática?',
-                                    style: Tokens.typography.heading01Bold
-                                        .copyWith(
-                                      color: Tokens.colors.neutralDark.s600,
+                  Visibility(
+                    visible: automaticTransferViewModel
+                        .isEnabledAutomaticTransferFeature(),
+                    child: Skeletonizer(
+                      ignoreContainers: true,
+                      enabled: getAutomaticTransferConfig.isRunning,
+                      child: CustomSwitch(
+                        value: automaticTransferViewModel
+                                .isEnabledAutomaticTransferFeature()
+                            ? automaticTransferViewModel
+                                .isEnabledAutomaticTransfer
+                            : false,
+                        onChanged: (value) async {
+                          if (value) {
+                            await Navigator.pushNamed(
+                              context,
+                              '/automatic_transfer',
+                            );
+                          } else {
+                            await showModalBottomSheet(
+                              context: context,
+                              builder: (context) {
+                                return TrayWidget(
+                                  maxHeight: 1.0,
+                                  minHeight: 0.8,
+                                  children: [
+                                    Text(
+                                      'Tem certeza que deseja desativar a transferência automática?',
+                                      style: Tokens.typography.heading01Bold
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s600,
+                                      ),
                                     ),
-                                  ),
-                                  SizedBox(height: Tokens.spacing.s16),
-                                  Text(
-                                    'Ao desativar a funcionalidade, a transferência não será realizada de forma automática e você deverá fazer manualmente.',
-                                    style: Tokens.typography.paragraph01Regular
-                                        .copyWith(
-                                      color: Tokens.colors.neutralDark.s500,
+                                    SizedBox(height: Tokens.spacing.s16),
+                                    Text(
+                                      'Ao desativar a funcionalidade, a transferência não será realizada de forma automática e você deverá fazer manualmente.',
+                                      style: Tokens
+                                          .typography.paragraph01Regular
+                                          .copyWith(
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
                                     ),
-                                  ),
-                                  SizedBox(height: Tokens.spacing.s16),
-                                  ButtonWidget(
-                                    text:
-                                        'Desativar e não simplificar as finanças',
-                                    onPressed: () {
-                                      Navigator.popAndPushNamed(
-                                        context,
-                                        '/automatic_transfer/deactivation',
-                                      );
-                                    },
-                                  ),
-                                  SizedBox(height: Tokens.spacing.s8),
-                                  ButtonWidget(
-                                    text: 'Quero continuar a simplificar',
-                                    variant: ButtonVariant.ghost,
-                                    onPressed: () {
-                                      Navigator.pop(context);
-                                    },
-                                  )
-                                ],
-                              );
-                            },
-                          );
-                        }
-                      },
+                                    SizedBox(height: Tokens.spacing.s16),
+                                    ButtonWidget(
+                                      text:
+                                          'Desativar e não simplificar as finanças',
+                                      onPressed: () {
+                                        Navigator.popAndPushNamed(
+                                          context,
+                                          '/automatic_transfer/deactivation',
+                                        );
+                                      },
+                                    ),
+                                    SizedBox(height: Tokens.spacing.s8),
+                                    ButtonWidget(
+                                      text: 'Quero continuar a simplificar',
+                                      variant: ButtonVariant.ghost,
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                    )
+                                  ],
+                                );
+                              },
+                            );
+                          }
+                        },
+                      ),
                     ),
                   ),
                 ],

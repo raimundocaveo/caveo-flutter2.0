@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../design-system/tokens.dart';
-import '../../design-system/ui/button.dart';
-import '../../support/components/default_new_scaffold.dart';
-import '../../support/extensions/router_page_up_transition_extension.dart';
-import '../loading_state/ui/widgets/loading_screen.dart';
-import 'viewmodel/automatic_transfer_viewmodel.dart';
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
+import '../../../support/components/default_new_scaffold.dart';
+import '../../../support/extensions/router_page_up_transition_extension.dart';
+import '../../loading_state/ui/widgets/loading_screen.dart';
+import '../viewmodel/automatic_transfer_viewmodel.dart';
 
 class AutomaticTransferDeactivateScreen extends StatefulWidget {
   const AutomaticTransferDeactivateScreen({super.key});
@@ -31,8 +32,7 @@ class _AutomaticTransferDeactivateScreenState
 
   @override
   Widget build(BuildContext context) {
-    final automaticTransferViewModel =
-        context.watch<AutomaticTransferViewModel>();
+    final viewModel = context.watch<AutomaticTransferViewModel>();
     return DefaultNewScaffold(
       title: 'Transferências',
       body: SafeArea(
@@ -71,41 +71,38 @@ class _AutomaticTransferDeactivateScreenState
                       ),
                     ),
                     SizedBox(height: Tokens.spacing.s16),
-                    ListView.separated(
-                      padding: EdgeInsets.zero,
-                      separatorBuilder: (context, index) => Divider(
-                        color: Tokens.colors.lightBackground.s600,
-                        height: 1,
-                        thickness: 1,
-                      ),
-                      itemCount: 20,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return Padding(
+                    AnimatedBuilder(
+                      animation: viewModel.invoicesToReceiveCommand,
+                      builder: (context, _) {
+                        if (viewModel.invoicesToReceiveCommand.isRunning) {
+                          return const Skeletonizer(
+                            child: InvoiceDetailsWidget(
+                              payerName: 'Loading',
+                              expectedDate: 'Loading',
+                              total: 'Loading',
+                            ),
+                          );
+                        }
+
+                        return ListView.separated(
                           padding: EdgeInsets.zero,
-                          child: ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: Text(
-                              'Hospital',
-                              style: Tokens.typography.paragraph01Bold.copyWith(
-                                color: Tokens.colors.neutralDark.s600,
-                              ),
-                            ),
-                            subtitle: Text(
-                              'Hospital',
-                              style:
-                                  Tokens.typography.paragraph01Regular.copyWith(
-                                color: Tokens.colors.neutralDark.s500,
-                              ),
-                            ),
-                            trailing: Text(
-                              'R\$ 1.200,00',
-                              style: Tokens.typography.paragraph01Bold.copyWith(
-                                color: Tokens.colors.neutralDark.s600,
-                              ),
-                            ),
+                          separatorBuilder: (context, index) => Divider(
+                            color: Tokens.colors.lightBackground.s600,
+                            height: 1,
+                            thickness: 1,
                           ),
+                          itemCount: viewModel.invoicesToReceive.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return InvoiceDetailsWidget(
+                              payerName:
+                                  viewModel.invoicesToReceive[index].payer.name,
+                              expectedDate: viewModel
+                                  .invoicesToReceive[index].expectedDate,
+                              total: viewModel.invoicesToReceive[index].total,
+                            );
+                          },
                         );
                       },
                     ),
@@ -132,21 +129,18 @@ class _AutomaticTransferDeactivateScreenState
           ButtonWidget(
             text: 'Desativar transferência automática',
             onPressed: () {
-              automaticTransferViewModel.automaticTransferCommand.execute(
+              viewModel.automaticTransferCommand.execute(
                 false,
               );
 
               Navigator.of(context).push(
                 context.createPageUpTransition(
                   AnimatedBuilder(
-                    animation:
-                        automaticTransferViewModel.automaticTransferCommand,
+                    animation: viewModel.automaticTransferCommand,
                     builder: (context, child) {
                       return LoadingScreen(
-                        listenable:
-                            automaticTransferViewModel.automaticTransferCommand,
-                        command:
-                            automaticTransferViewModel.automaticTransferCommand,
+                        listenable: viewModel.automaticTransferCommand,
+                        command: viewModel.automaticTransferCommand,
                         onCallback: () {
                           Navigator.of(context).pushNamedAndRemoveUntil(
                             '/transfer-request-amount',
@@ -178,6 +172,46 @@ class _AutomaticTransferDeactivateScreenState
             },
           ),
         ]),
+      ),
+    );
+  }
+}
+
+class InvoiceDetailsWidget extends StatelessWidget {
+  final String payerName;
+  final String expectedDate;
+  final String total;
+  const InvoiceDetailsWidget({
+    super.key,
+    required this.payerName,
+    required this.expectedDate,
+    required this.total,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.zero,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(
+          payerName,
+          style: Tokens.typography.paragraph01Bold.copyWith(
+            color: Tokens.colors.neutralDark.s600,
+          ),
+        ),
+        subtitle: Text(
+          'Nota fiscal em $expectedDate',
+          style: Tokens.typography.paragraph01Regular.copyWith(
+            color: Tokens.colors.neutralDark.s500,
+          ),
+        ),
+        trailing: Text(
+          total,
+          style: Tokens.typography.paragraph01Bold.copyWith(
+            color: Tokens.colors.neutralDark.s600,
+          ),
+        ),
       ),
     );
   }
