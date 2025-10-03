@@ -4,6 +4,7 @@ import 'package:provider/single_child_widget.dart';
 import '../../../../../../shared/services/address/address-service.dart';
 import '../../../../../../shared/services/v2/async_http_client.dart';
 import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
+import '../../../../../geolocation/data/repository/geolocator_repository_impl.dart';
 import '../../../../../terms/repositories/terms_repository.dart';
 import '../../../../../terms/repositories/terms_repository_impl.dart';
 import '../../../../../terms/services/terms_service.dart';
@@ -26,6 +27,7 @@ class LegalResumeProviders {
       ),
       Provider<TermsRepository>(
         create: (context) => TermsRepositoryImpl(
+          getGeolocationRepository: GeolocatorRepositoryImpl(),
           termsService: context.read<TermsService>(),
         ),
       ),

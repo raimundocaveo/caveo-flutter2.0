@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../features/geolocation/data/repository/geolocator_repository_impl.dart';
 import '../features/splash/splash_factory.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
 import '../features/terms/services/terms_service_impl.dart';
@@ -28,6 +29,7 @@ class CaveoApp extends StatelessWidget {
       home: TermsGuardedRouteWrapper(
         sessionManager: SessionManager.instance,
         termsRepository: TermsRepositoryImpl(
+          getGeolocationRepository: GeolocatorRepositoryImpl(),
           termsService: TermsServiceImpl(
             httpClient: AsyncHttpClientPainelAdmin(),
           ),
@@ -42,6 +44,7 @@ class CaveoApp extends StatelessWidget {
         TermsRouteObserver(
           viewModel: TermsViewModel(
             termsRepository: TermsRepositoryImpl(
+              getGeolocationRepository: GeolocatorRepositoryImpl(),
               termsService: TermsServiceImpl(
                 httpClient: AsyncHttpClientPainelAdmin(),
               ),

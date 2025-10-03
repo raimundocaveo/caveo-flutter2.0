@@ -2,11 +2,11 @@ import 'package:geolocator/geolocator.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../domain/entity/location.dart';
-import 'get_latitude.dart';
+import 'get_geolocation_repository.dart';
 
-class GeolocatorLocationRepositoryImpl implements GetLocationRepository {
+class GeolocatorRepositoryImpl implements GetGeolocationRepository {
   @override
-  AsyncResult<Location> getLocation() async {
+  AsyncResult<Location> getGeolocation() async {
     final position = await Geolocator.getCurrentPosition();
     final latitude = position.latitude;
     final longitude = position.longitude;
