@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/notification_routes.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../api/routes/profile_routes.dart';
+import '../../core/domain/entities/user_profile.dart';
+import '../../shared/services/v2/async_http_client.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
@@ -16,6 +19,7 @@ import '../banking/use_cases/get_pix_key_use_case.dart';
 import '../banking/use_cases/get_user_profile_use_case.dart';
 import '../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
+import '../invoice/data/repository/current_billing_repository_impl.dart';
 import '../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import '../taxes/use_cases/get_overdue_statements_use_case.dart';
@@ -25,7 +29,7 @@ import 'home/home_view_model.dart';
 class HomeFactory {
   static const String route = '/home';
 
-  static StatefulWidget home() {
+  static StatefulWidget home(BuildContext context) {
     final routes = ProfileRoutes();
     final bankingRoutes = BankingRoutes();
     final notificationRoutes = NotificationRoutes();
@@ -54,6 +58,8 @@ class HomeFactory {
         GetNotificationsCountUseCase(routes: notificationRoutes);
     final getTaxes = GetAllTaxesUseCase(routes: bankingRoutes);
 
+    final userProfile = Provider.of<UserProfile>(context, listen: false);
+
     final viewModel = HomeViewModel(
       l10n: l10n,
       pageController: pageController,
@@ -70,6 +76,10 @@ class HomeFactory {
       getTaxes: getTaxes,
       getAutomaticPaymentStatusUseCase: GetAutomaticPaymentStatusUseCase(
         routes: bankingRoutes,
+      ),
+      userProfile: userProfile,
+      currentBillingRepository: CurrentBillingRepositoryImpl(
+        httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
       ),
     );
 

@@ -9,7 +9,6 @@ import '../../../../../../../../design-system/ui/text_input/outline_text_input.d
 import '../../../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../../../../support/utils/constants.dart';
-import '../../../../../../../invoice/models/city.dart';
 import '../../../../../data/models/get_opening_cities_response.dart';
 import '../../../../../ui/onboarding_header_widget.dart';
 import '../../../../domain/models/legal_person.dart';
