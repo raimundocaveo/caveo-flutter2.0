@@ -45,18 +45,8 @@ class TermsServiceImpl implements TermsService {
         return Failure(AsyncResultException('Erro ao buscar IP'));
       }
 
-      final ipInfo = await Dio().get(
-        'http://www.geoplugin.net/json.gp?ip=${result.data['ip']}',
-      );
-
-      if (ipInfo.statusCode != 200) {
-        return Failure(AsyncResultException('Erro ao buscar IP'));
-      }
-
       return Success({
         'ip': result.data['ip'],
-        'lat': ipInfo.data['geoplugin_latitude'],
-        'long': ipInfo.data['geoplugin_longitude'],
       });
     } on DioException catch (e) {
       return Failure(AsyncResultException('Erro ao buscar IP: $e'));
@@ -66,7 +56,7 @@ class TermsServiceImpl implements TermsService {
   }
 
   @override
-  AsyncResult<void> acceptTerms(List<int> termIds) async {
+  AsyncResult<void> acceptTerms(List<int> termIds, double latitude, double longitude) async {
     try {
       final ipAddress = await getIpInfo();
 
@@ -75,8 +65,8 @@ class TermsServiceImpl implements TermsService {
       await _httpClient.post('/terms/accept', body: {
         'termIds': termIds,
         'ip_address': ipInfo['ip'],
-        'lat': ipInfo['lat'],
-        'long': ipInfo['long'],
+        'lat': latitude,
+        'long': longitude,
       });
 
       return const Success(unit);

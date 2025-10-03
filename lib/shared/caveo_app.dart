@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../features/geolocation/data/repository/geolocator_repository_impl.dart';
 import '../features/permissions/data/repository/get_activity_permission_repository_impl.dart';
 import '../features/permissions/data/repository/get_location_permission_repository_impl.dart';
 import '../features/permissions/data/services/get_activity_permission_gateway_impl.dart';
@@ -43,6 +44,7 @@ class CaveoApp extends StatelessWidget {
         child: TermsGuardedRouteWrapper(
           sessionManager: SessionManager.instance,
           termsRepository: TermsRepositoryImpl(
+            getGeolocationRepository: GeolocatorRepositoryImpl(),
             termsService: TermsServiceImpl(
               httpClient: AsyncHttpClientPainelAdmin(),
             ),
@@ -67,6 +69,7 @@ class CaveoApp extends StatelessWidget {
         TermsRouteObserver(
           viewModel: TermsViewModel(
             termsRepository: TermsRepositoryImpl(
+              getGeolocationRepository: GeolocatorRepositoryImpl(),
               termsService: TermsServiceImpl(
                 httpClient: AsyncHttpClientPainelAdmin(),
               ),
