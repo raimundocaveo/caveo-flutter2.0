@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../design-system/ui/rounded_footer/rounded_footer.dart';
+import '../../../splash/splash_factory.dart';
 import '../viewmodel/permissions_viewmodel.dart';
 import 'activity_permissions_tray_description.dart';
 import 'location_permissions_tray_description.dart';
@@ -38,6 +39,14 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+
+    final viewModel = context.read<PermissionsViewModel>();
+    viewModel.getLocationPermission();
+    if (Platform.isIOS) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        viewModel.getActivityPermission();
+      });
+    }
   }
 
   @override
@@ -88,16 +97,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   void _handlePermissionsCompleted() {
     final viewModel = context.read<PermissionsViewModel>();
     viewModel.setHasPermissionsToTrue();
-
-    if (widget.returnRoute != null) {
-      Navigator.pushReplacementNamed(
-        context,
-        widget.returnRoute!,
-        arguments: widget.returnArguments,
-      );
-    } else {
-      Navigator.pushReplacementNamed(context, '/home');
-    }
+    Navigator.pushReplacementNamed(context, SplashFactory.route);
   }
 
   @override

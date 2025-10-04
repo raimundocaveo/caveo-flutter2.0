@@ -4,9 +4,11 @@ import 'package:provider/provider.dart';
 import '../../../design-system/elements/fail_to_load_bottomsheet.dart';
 import '../../../design-system/tokens.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/condition_navigation_pipe.dart';
 import '../../banking/onboarding_banking/onboarding_banking_view.dart';
 import '../../home/home_factory.dart';
+import '../../permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../../v2/onboarding/ui/onboarding_screen.dart';
 import '../terms_viewmodel.dart';
 import 'terms_bottombar.dart';
@@ -22,12 +24,16 @@ class TermsScreen extends StatefulWidget {
   State<TermsScreen> createState() => _TermsScreenState();
 }
 
-class _TermsScreenState extends State<TermsScreen> {
+class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
   late TermsViewModel _viewModel;
+  late PermissionsViewModel _permissionsViewModel;
 
   @override
   void initState() {
     super.initState();
+
+    WidgetsBinding.instance.addObserver(this);
+    _permissionsViewModel = context.read<PermissionsViewModel>();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _viewModel = context.read<TermsViewModel>();
@@ -39,9 +45,23 @@ class _TermsScreenState extends State<TermsScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _viewModel.loadCommand.removeListener(_listenableLoad);
     _viewModel.acceptTermsCommand.removeListener(_listenableAcceptTerms);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _checkPermissions();
+    }
+  }
+
+  void _checkPermissions() {
+    if (_permissionsViewModel.locationPermissionDisabled) {
+      Navigator.pushReplacementNamed(context, AppRoutes.permissions);
+    }
   }
 
   Future<void> _listenableLoad() async {
