@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../domain/entities/user.entity.dart';
-import '../../../models/user_session.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/utils/session_manager.dart';
 import 'auth_storage.dart';
@@ -99,7 +97,6 @@ class AuthStorageImpl implements AuthStorage {
   }) async {
     try {
       await _storageService.setSecureValue(key: 'token', value: token);
-      debugPrint('savedrefreshToken: $refreshToken');
       await _storageService.setSecureValue(
         key: 'refreshToken',
         value: refreshToken,

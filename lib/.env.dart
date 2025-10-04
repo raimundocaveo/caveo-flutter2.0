@@ -1,6 +1,6 @@
-const BASE_API_URL_STAGING = 'https://caveo-api-prod.dev.caveo.com.br';
+const BASE_API_URL_STAGING = 'https://admin.dev.caveo.com.br';
 
-const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
+const BASE_API_URL_PRODUCTION = 'https://admin.caveo.com.br';
 
 const BASE_ADMIN_URL_PRODUCTION = 'https://admin.caveo.com.br';
 

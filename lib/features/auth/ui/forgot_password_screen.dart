@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
+
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../support/extensions/string_validations.dart';
+import '../services/auth_provider.dart';
 import '../services/auth_provider_cognito.dart';
 import '../view_models/forgot_password_viewmodel.dart';
 import 'auth_page_scaffold.dart';
 import 'auth_page_title.dart';
+import 'bottomsheets/code_mismatch_bottomsheet.dart';
+import 'bottomsheets/expired_code_bottomsheet.dart';
+import 'bottomsheets/limit_exceeded_bottomsheet.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   final String? email;
@@ -42,35 +48,70 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
   }
 
   Future<void> _listenable() async {
+    final viewModel =
+        Provider.of<ForgotPasswordViewModel>(context, listen: false);
+
     if (viewModel.forgotPasswordCommand.isSuccess) {
       final response = viewModel.resetPasswordResponse;
 
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
         viewModel.forgotPasswordCommand.reset();
         forgotError.value = null;
 
         if (response == ResetPasswordResponse.changePassword) {
-          Navigator.pushReplacementNamed(
+          await Navigator.pushReplacementNamed(
             context,
-            '/login/password',
+            '/temporary-password/success',
             arguments: {
               'email': viewModel.email,
             },
           );
-        } else {
-          Navigator.pushReplacementNamed(
+          return;
+        }
+
+        if (response == ResetPasswordResponse.confirmForgotPassword) {
+          await Navigator.pushReplacementNamed(
             context,
             '/reset-password/success',
             arguments: {
               'email': viewModel.email,
             },
           );
+          return;
         }
+
+        await Navigator.pushReplacementNamed(
+          context,
+          '/reset-password/success',
+          arguments: {
+            'email': viewModel.email,
+          },
+        );
       });
     }
+
     if (viewModel.forgotPasswordCommand.isFailure) {
-      forgotError.value = 'Ocorreu um erro ao enviar o e-mail';
+      final response = viewModel.forgotPasswordCommand.value as FailureCommand;
+
+      debugPrint('response of forgot password ${response.error}');
+
+      if (response.error is NotAuthorizedException) {
+        // here we explain to user to login with the password that was sent to the email
+        await Navigator.pushReplacementNamed(
+          context,
+          '/temporary-password/success',
+          arguments: {
+            'email': viewModel.email,
+          },
+        );
+      } else if (response.error is LimitExceededException) {
+        await showLimitExceededModal(
+          context,
+        );
+      } else {
+        forgotError.value = 'Ocorreu um erro ao enviar o e-mail';
+      }
     }
   }
 
@@ -114,7 +155,8 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
           listenable: viewModel.forgotPasswordCommand,
           builder: (context, snapshot) {
             return ButtonWidget(
-              isDisabled: viewModel.email.isEmail == false,
+              isDisabled: viewModel.email.isEmail == false ||
+                  viewModel.forgotPasswordCommand.isRunning,
               isLoading: viewModel.forgotPasswordCommand.isRunning,
               variant: ButtonVariant.success,
               onPressed: () =>
@@ -157,6 +199,39 @@ void showInstructionModal(BuildContext context) {
   );
 }
 
+Future<void> showLimitExceededModal(BuildContext context) async {
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    elevation: 0,
+    builder: (_) {
+      return const LimitExceededBottomsheetWidget();
+    },
+  );
+}
+
+Future<void> showExpiredCodeModal(BuildContext context) async {
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    elevation: 0,
+    builder: (_) {
+      return const ExpiredCodeBottomsheetWidget();
+    },
+  );
+}
+
+Future<void> showCodeMismatchModal(BuildContext context) async {
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    elevation: 0,
+    builder: (_) {
+      return const CodeMismatchBottomsheetWidget();
+    },
+  );
+}
+
 class InstructionModalContent extends StatelessWidget {
   const InstructionModalContent({super.key});
 
@@ -165,6 +240,7 @@ class InstructionModalContent extends StatelessWidget {
     return DraggableScrollableSheet(
       initialChildSize: 1.0,
       minChildSize: 0.5,
+      expand: true,
       builder: (context, scrollController) {
         return Scaffold(
           appBar: AppBar(
@@ -186,28 +262,36 @@ class InstructionModalContent extends StatelessWidget {
                   Expanded(
                     child: ListView(
                       controller: scrollController,
+                      padding: const EdgeInsets.all(24),
                       children: const [
-                        SafeArea(
-                            child: Center(
+                        Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Flexible(
-                                  child: Column(
-                                children: [
-                                  Text(
-                                    'E-mail enviado!',
-                                  ),
-                                  SizedBox(height: 16),
-                                  Text(
-                                    'f um e-mail com instruções para você redefinir sua senha.',
-                                  ),
-                                ],
-                              ))
+                              Text(
+                                'E-mail enviado!',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                'Foi enviado um e-mail com instruções para você redefinir sua senha.',
+                                textAlign: TextAlign.center,
+                              ),
                             ],
                           ),
-                        ))
+                        ),
                       ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text("Fechar"),
                     ),
                   ),
                 ],

@@ -9,7 +9,6 @@ import '../features/terms/terms_viewmodel.dart';
 import '../support/styles/application_themes.dart';
 import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
-import '../support/utils/session_manager.dart';
 import '../support/utils/terms_router_observer.dart';
 import 'services/v2/async_http_client.dart';
 
@@ -41,7 +40,7 @@ class CaveoApp extends StatelessWidget {
               ),
             ),
           ),
-          sessionManager: SessionManager.instance,
+          authStorage: context.read<AuthStorage>(),
         ),
         routeObserver,
       ],

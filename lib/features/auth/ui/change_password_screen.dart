@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
+
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/utils/constants.dart';
-
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../support/extensions/widget_extension.dart';
+import '../ui/forgot_password_screen.dart';
 import '../view_models/change_password_viewmodel.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
@@ -47,10 +49,29 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     final viewModel = context.read<ChangePasswordViewModel>();
 
     if (viewModel.updatePasswordCommand.isFailure) {
+      final response = viewModel.updatePasswordCommand.value as FailureCommand;
+      final error = response.error;
+
+      if (error.toString().contains('Limite de tentativas excedido')) {
+        showLimitExceededModal(context);
+        return;
+      }
+
+      if (error.toString().contains('Código expirado')) {
+        showExpiredCodeModal(context);
+        return;
+      }
+
+      if (error.toString().contains('Código de confirmação incorreto')) {
+        showCodeMismatchModal(context);
+        return;
+      }
+
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
+
         showDefaultBottomSheet(
-          title: 'Erro atualizar senha',
+          title: 'Erro ao atualizar a senha',
           iconPath: Constants.icRedClosePath,
           message:
               'Ocorreu um erro ao atualizar sua senha. Tente novamente mais tarde.',
@@ -74,6 +95,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<ChangePasswordViewModel>();
+
+    final isFormKeyValid = _formKey.currentState?.validate() ?? false;
+    final isFormValid =
+        viewModel.validation.validate(viewModel.changePasswordModel).isValid;
 
     return Scaffold(
       appBar: AppBar(
@@ -169,22 +194,25 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   ),
                   const SizedBox(height: 16),
                   ListenableBuilder(
-                      listenable: viewModel.updatePasswordCommand,
+                      listenable:
+                          Listenable.merge([viewModel.updatePasswordCommand]),
                       builder: (context, snapshot) {
                         return ButtonWidget(
+                          isDisabled: isFormKeyValid == false ||
+                              isFormValid == false ||
+                              viewModel.updatePasswordCommand.isRunning,
                           isLoading: viewModel.updatePasswordCommand.isRunning,
                           onPressed: () async {
-                            if (!_formKey.currentState!.validate()) return;
-                            if (!viewModel.validation
-                                .validate(viewModel.changePasswordModel)
-                                .isValid) return;
-
                             await viewModel.updatePasswordCommand.execute(
                               UpdatePasswordParams(
-                                email: widget.email,
+                                email: widget.email ?? '',
                                 password:
                                     viewModel.changePasswordModel.newPassword!,
-                                session: widget.session,
+                                session:
+                                    widget.otp == true ? null : widget.session,
+                                otpCode: widget.otp == true
+                                    ? viewModel.changePasswordModel.otpCode
+                                    : null,
                               ),
                             );
                           },

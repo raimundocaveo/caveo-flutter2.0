@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:result_dart/result_dart.dart';
 import 'auth_provider.dart';
 
@@ -86,6 +87,7 @@ class CognitoAuthenticationResult {
 enum ResetPasswordResponse {
   confirmForgotPassword,
   changePassword,
+  forceChangePassword,
 }
 
 class CognitoResponse {
@@ -140,6 +142,7 @@ final class AuthProviderCognito implements AuthProvider {
       final cognitoResponse = CognitoResponse.fromJson(
         jsonDecode(response.data),
       );
+
       final authResponse = AuthProviderResponse(
         accessToken: cognitoResponse.cognitoauthenticationResult?.accessToken,
         idToken: cognitoResponse.cognitoauthenticationResult?.idToken,
@@ -317,6 +320,18 @@ final class AuthProviderCognito implements AuthProvider {
           tokenType: authDTO.tokenType,
         ),
       );
+    } on DioException catch (e) {
+      final response = jsonDecode(e.response?.data);
+
+      if (response['__type'] == 'LimitExceededException') {
+        return Failure(Exception('Limite de tentativas excedido'));
+      }
+
+      if (response['__type'] == 'ExpiredCodeException') {
+        return Failure(Exception('Código expirado, solicite um novo código'));
+      }
+
+      return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
     }
@@ -342,14 +357,23 @@ final class AuthProviderCognito implements AuthProvider {
       return const Success(unit);
     } on DioException catch (error) {
       final response = jsonDecode(error.response?.data);
+
+      if (response['__type'] == 'NotAuthorizedException') {
+        return Failure(NotAuthorizedException('Usuário não confirmado'));
+      }
+
       if (response['__type'] == 'UserNotFoundException') {
         return Failure(UserNotFoundException('Usuário não encontrado'));
       }
+
+      if (response['__type'] == 'LimitExceededException') {
+        return Failure(LimitExceededException('Limite de tentativas excedido'));
+      }
+
       return Failure(
           UserNotFoundException('Erro ao enviar código de recuperação'));
     } on Exception catch (e) {
       return Failure(e);
     }
   }
-
 }

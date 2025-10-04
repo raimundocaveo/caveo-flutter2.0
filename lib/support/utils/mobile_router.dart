@@ -5,6 +5,7 @@ import '../../features/auth/ui/email_screen.dart';
 import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/auth/ui/password_screen.dart';
 import '../../features/auth/ui/reset_password_success_screen.dart';
+import '../../features/auth/ui/temporary_password_success_screen.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_create_feedback_screen.dart';
@@ -121,6 +122,16 @@ class MobileRouter {
       final email = arguments != null ? arguments['email'] as String? : null;
 
       return ResetPasswordSuccessScreen(
+        email: email,
+      );
+    },
+    '/temporary-password/success': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      final email = arguments != null ? arguments['email'] as String? : null;
+
+      return TemporaryPasswordSuccessScreen(
         email: email,
       );
     },

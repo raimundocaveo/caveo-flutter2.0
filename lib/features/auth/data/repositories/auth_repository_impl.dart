@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../domain/entities/user.entity.dart';
 import '../../../../shared/services/v2/async_result_client.dart';
@@ -53,6 +52,16 @@ class AuthRepositoryImpl implements AuthRepository {
   bool _isUserNotFoundError(ResultDart<Unit, Exception> response) {
     return response.isError() &&
         response.exceptionOrNull() is UserNotFoundException;
+  }
+
+  bool _isNotAuthorizedError(ResultDart<Unit, Exception> response) {
+    return response.isError() &&
+        response.exceptionOrNull() is NotAuthorizedException;
+  }
+
+  bool _isLimitExceededError(ResultDart<Unit, Exception> response) {
+    return response.isError() &&
+        response.exceptionOrNull() is LimitExceededException;
   }
 
   void redirectToChangePassword(
@@ -154,9 +163,14 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  AsyncResult<ResetPasswordResponse> recoveryPasswordRequest(String email) async {
+  AsyncResult<ResetPasswordResponse> recoveryPasswordRequest(
+      String email) async {
     final provider = AuthProviderCognito(dio: Dio());
     final response = await provider.forgotPassword(email: email);
+
+    if (_isNotAuthorizedError(response)) {
+      return Failure(response.exceptionOrNull()!);
+    }
 
     if (_isUserNotFoundError(response)) {
       final responsePainelAdmin =
@@ -167,7 +181,12 @@ class AuthRepositoryImpl implements AuthRepository {
       if (responsePainelAdmin.isError()) {
         return Failure(responsePainelAdmin.exceptionOrNull()!);
       }
+
       return const Success(ResetPasswordResponse.changePassword);
+    }
+
+    if (_isLimitExceededError(response)) {
+      return Failure(LimitExceededException('Limite de tentativas excedido'));
     }
 
     return const Success(ResetPasswordResponse.confirmForgotPassword);

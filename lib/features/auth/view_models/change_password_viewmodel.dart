@@ -11,14 +11,16 @@ import '../domain/validators/chnage_password_validator.dart';
 import '../services/auth_storage.dart';
 
 final class UpdatePasswordParams {
-  final String? email;
+  final String email;
   final String password;
   final String? session;
+  final String? otpCode;
 
   UpdatePasswordParams({
     required this.email,
     required this.password,
-    required this.session,
+    this.session,
+    this.otpCode,
   });
 }
 
@@ -93,59 +95,46 @@ class ChangePasswordViewModel extends ChangeNotifier {
     super.dispose();
   }
 
-  AsyncResult<LoggedUser> _handleChangePasswordByOTP({
-    required ChangePassword changePasswordModel,
-    required String password,
-    required String email,
-  }) async {
-    if (_changePassword.otpCode == null || _changePassword.otpCode!.isEmpty) {
-      return Failure(Exception('Senha temporária não informada'));
-    }
-
-    final response = await _authRepository.updateUserPasswordByAccessToken(
-      otpCode: changePasswordModel.otpCode!,
-      password: password,
-      email: email,
-    );
-
-    return response;
-  }
-
   AsyncResult<Unit> _updatePassword(
     UpdatePasswordParams params,
   ) async {
     final email = params.email;
     final password = params.password;
     final session = params.session;
+    final otpCode = params.otpCode;
 
     ResultDart<LoggedUser, Exception>? updatedResult;
 
-    if (email == null || email.isEmpty) {
+    if (email.isEmpty) {
       return Failure(Exception('Erro ao buscar o usuário'));
     }
 
-    if (_changePassword.otpCode != null &&
-        _changePassword.otpCode!.isNotEmpty) {
-      updatedResult = await _handleChangePasswordByOTP(
-        changePasswordModel: _changePassword,
+    // Branch based on the provided parameters
+    if (otpCode != null && otpCode.isNotEmpty) {
+      // OTP flow - use the OTP code from params
+      updatedResult = await _authRepository.updateUserPasswordByAccessToken(
+        otpCode: otpCode,
         password: password,
         email: email,
       );
-    }
-
-    if (session != null) {
+    } else if (session != null && session.isNotEmpty) {
+      // Session flow - use the session token
       updatedResult = await _authRepository.updateUserPassword(
         session,
         email,
         password,
       );
+    } else {
+      return Failure(
+          Exception('Nenhum método de autenticação fornecido (OTP ou sessão)'));
     }
 
-    final updatedResultData = updatedResult?.getOrNull();
+    final updatedResultData = updatedResult.getOrNull();
 
     if (updatedResult is Failure || updatedResultData == null) {
-      return Failure(Exception('Falha ao atualizar a senha'));
+      return Failure(updatedResult.exceptionOrNull() as Exception);
     }
+
     final loggedUser = LoggedUser(
       id: updatedResultData.id,
       name: updatedResultData.name,

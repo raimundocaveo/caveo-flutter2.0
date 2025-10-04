@@ -25,6 +25,30 @@ final class UserNotFoundException implements Exception {
   UserNotFoundException(this.message);
 }
 
+final class LimitExceededException implements Exception {
+  final String message;
+
+  LimitExceededException(this.message);
+}
+
+final class NotAuthorizedException implements Exception {
+  final String message;
+
+  NotAuthorizedException(this.message);
+}
+
+final class ExpiredCodeException implements Exception {
+  final String message;
+
+  ExpiredCodeException(this.message);
+}
+
+final class CodeMismatchException implements Exception {
+  final String message;
+
+  CodeMismatchException(this.message);
+}
+
 class AuthProviderResponse {
   final String? accessToken;
   final String? idToken;
@@ -68,7 +92,6 @@ class InitiateAuthResponse {
   }
 }
 
-
 abstract class AuthProvider {
   AsyncResult<AuthProviderResponse> initiateAuth({
     required String email,
@@ -93,5 +116,4 @@ abstract class AuthProvider {
   AsyncResult<Unit> forgotPassword({
     required String email,
   });
-
 }
