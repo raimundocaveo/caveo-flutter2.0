@@ -1,7 +1,10 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:result_dart/result_dart.dart';
+
+import '../../../../.env.dart' as env;
 import 'auth_provider.dart';
 
 final class _CognitoHeaders {
@@ -108,7 +111,10 @@ class CognitoResponse {
 final class AuthProviderCognito implements AuthProvider {
   final Dio dio;
   final String _url = 'https://cognito-idp.us-east-1.amazonaws.com';
-  final String _clientId = '17vgaruvoknb2dk2mn78khvirk';
+
+  final String _clientId = kDebugMode
+      ? env.COGNITO_CLIENT_ID_STAGING
+      : env.COGNITO_CLIENT_ID_PRODUCTION;
 
   AuthProviderCognito({
     required this.dio,

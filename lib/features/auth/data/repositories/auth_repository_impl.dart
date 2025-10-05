@@ -85,6 +85,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
       if (_isChangePasswordError(response)) {
         final exception = response.exceptionOrNull() as ChangePasswordException;
+
         MobileRouter.pushNamed('/change-password', arguments: {
           'email': credentials.email,
           'session': exception.session,
@@ -98,8 +99,9 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       if (_isPasswordResetRequiredError(response)) {
-        final responseForgotPassowrd =
-            await provider.forgotPassword(email: credentials.email);
+        final responseForgotPassowrd = await provider.forgotPassword(
+          email: credentials.email,
+        );
 
         if (responseForgotPassowrd.isError()) {
           return Failure(responseForgotPassowrd.exceptionOrNull()!);
@@ -112,6 +114,7 @@ class AuthRepositoryImpl implements AuthRepository {
             'otp': true,
           },
         );
+
         return Failure(response.exceptionOrNull()!);
       }
 

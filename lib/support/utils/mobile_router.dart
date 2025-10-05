@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../features/auth/ui/change_password_screen.dart';
+import '../../features/auth/ui/change_password_success_screen.dart';
 import '../../features/auth/ui/email_screen.dart';
 import '../../features/auth/ui/forgot_password_screen.dart';
 import '../../features/auth/ui/password_screen.dart';
@@ -57,7 +58,6 @@ import '../../features/service_provision_city/service_provision_address_allowed_
 import '../../features/service_provision_city/service_provision_city_screen.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
-
 import '../../features/splash/ui/splash_screen.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
@@ -150,7 +150,19 @@ class MobileRouter {
         otp: otp,
       );
     },
-
+    '/change-password/success': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+      final email = arguments != null ? arguments['email'] as String? : null;
+      final session =
+          arguments != null ? arguments['session'] as String? : null;
+      final otp = arguments != null ? arguments['otp'] as bool? : false;
+      return ChangePasswordSuccessScreen(
+        email: email,
+        session: session,
+        otp: otp,
+      );
+    },
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;
 
