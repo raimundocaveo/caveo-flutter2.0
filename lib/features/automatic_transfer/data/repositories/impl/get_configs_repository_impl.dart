@@ -1,12 +1,12 @@
 import 'package:result_dart/result_dart.dart';
+import '../../../../../shared/services/v2/async_http_client.dart';
+import '../repository.dart';
 
-import '../../../../shared/services/v2/async_http_client.dart';
-import 'get_configs.dart';
-
-class GetAutomaticTransferConfigImpl implements GetAutomaticTransferConfig {
+class GetAutomaticTransferConfigRepositoryImpl
+    implements GetAutomaticTransferConfigRepository {
   final AsyncHttpClient client;
 
-  GetAutomaticTransferConfigImpl({required this.client});
+  GetAutomaticTransferConfigRepositoryImpl({required this.client});
 
   @override
   AsyncResult<bool> execute() async {

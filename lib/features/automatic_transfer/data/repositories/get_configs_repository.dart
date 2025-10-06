@@ -1,5 +1,5 @@
 import 'package:result_dart/result_dart.dart';
 
-abstract class GetAutomaticTransferConfig {
+abstract class GetAutomaticTransferConfigRepository {
   AsyncResult<bool> execute();
 }

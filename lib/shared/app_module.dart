@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../features/automatic_transfer/data/repositories/get_configs.dart';
-import '../features/automatic_transfer/data/repositories/get_configs_impl.dart';
-import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config.dart';
-import '../features/automatic_transfer/data/repositories/save_automatic_transfer_config_impl.dart';
-import '../features/automatic_transfer/data/repositories/to_be_received.dart';
-import '../features/automatic_transfer/data/repositories/to_be_received_impl.dart';
+import '../features/automatic_transfer/data/repositories/repository.dart';
 import '../features/automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
@@ -77,13 +72,13 @@ class AppModule extends StatelessWidget {
             create: (context) => ContactButtonViewModel()),
         ...OnboardingProviders().execute(),
         ...TermsProviders().execute(),
-        Provider<GetAutomaticTransferConfig>(
-          create: (context) => GetAutomaticTransferConfigImpl(
+        Provider<GetAutomaticTransferConfigRepository>(
+          create: (context) => GetAutomaticTransferConfigRepositoryImpl(
             client: AsyncHttpClient(type: HttpClientType.bankingAccounts),
           ),
         ),
-        Provider<SaveAutomaticTransferConfig>(
-          create: (context) => SaveAutomaticTransferConfigImpl(
+        Provider<SaveAutomaticTransferConfigRepository>(
+          create: (context) => SaveAutomaticTransferConfigRepositoryImpl(
             client: AsyncHttpClient(type: HttpClientType.bankingAccounts),
           ),
         ),
@@ -95,9 +90,9 @@ class AppModule extends StatelessWidget {
         ChangeNotifierProvider<AutomaticTransferViewModel>(
           create: (context) => AutomaticTransferViewModel(
             saveAutomaticTransferConfig:
-                context.read<SaveAutomaticTransferConfig>(),
+                context.read<SaveAutomaticTransferConfigRepository>(),
             getAutomaticTransferConfig:
-                context.read<GetAutomaticTransferConfig>(),
+                context.read<GetAutomaticTransferConfigRepository>(),
             invoiceToBeReceivedRepository:
                 context.read<InvoiceToBeReceivedRepository>(),
           ),

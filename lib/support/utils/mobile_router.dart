@@ -323,7 +323,6 @@ class MobileRouter {
     SchedulingFactory.schedulingDoneRoute: (_) =>
         SchedulingFactory.schedulingDone(),
 
-    //
     '/automatic_transfer': (_) => const AutomaticTransferCarouselScreen(),
     '/automatic_transfer/activation': (_) =>
         const AutomaticTransferScreenContract(),

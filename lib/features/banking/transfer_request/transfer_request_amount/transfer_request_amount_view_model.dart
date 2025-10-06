@@ -8,7 +8,7 @@ import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
 import '../../../../shared/models/myself_model.dart';
 import '../../../../support/extensions/double_formatter.dart';
-import '../../../automatic_transfer/data/repositories/save_automatic_transfer_config.dart';
+import '../../../automatic_transfer/data/repositories/save_automatic_transfer_config_repository.dart';
 import '../../../profile/uses_cases/profile_use_case.dart';
 import '../../models/transactions_limits.dart';
 import '../../use_cases/get_bank_account_status_use_case.dart';
@@ -30,7 +30,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   final TaxSimulatorUseCase taxSimulatorUseCase;
   final TaxSimulatorWithoutBillingUseCase taxSimulatorWithoutBillingUseCase;
   final ProfileUseCase profileUseCase;
-  final SaveAutomaticTransferConfig saveAutomaticTransferConfig;
+  final SaveAutomaticTransferConfigRepository saveAutomaticTransferConfig;
 
   TransferRequestAmountViewModel({
     required this.getBankDetailsUseCase,

@@ -1,12 +1,13 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../../../../shared/services/v2/async_http_client.dart';
-import 'save_automatic_transfer_config.dart';
+import '../../../../../shared/services/v2/async_http_client.dart';
+import '../save_automatic_transfer_config_repository.dart';
 
-class SaveAutomaticTransferConfigImpl implements SaveAutomaticTransferConfig {
+class SaveAutomaticTransferConfigRepositoryImpl
+    implements SaveAutomaticTransferConfigRepository {
   final AsyncHttpClient client;
 
-  SaveAutomaticTransferConfigImpl({
+  SaveAutomaticTransferConfigRepositoryImpl({
     required this.client,
   });
 

@@ -1,17 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
-
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
-import '../data/repositories/get_configs.dart';
-import '../data/repositories/save_automatic_transfer_config.dart';
-import '../data/repositories/to_be_received.dart';
+import '../data/repositories/repository.dart';
 import '../ui/model/invoice_to_receive.dart';
 
 class AutomaticTransferViewModel extends ChangeNotifier {
-  final SaveAutomaticTransferConfig _saveAutomaticTransferConfig;
-  final GetAutomaticTransferConfig _getAutomaticTransferConfig;
+  final SaveAutomaticTransferConfigRepository _saveAutomaticTransferConfig;
+  final GetAutomaticTransferConfigRepository _getAutomaticTransferConfig;
   final InvoiceToBeReceivedRepository _invoiceToBeReceivedRepository;
   bool _isEnabledAutomaticTransfer = false;
   List<InvoiceToReceiveUiModel> invoicesToReceive = [];
@@ -35,8 +32,8 @@ class AutomaticTransferViewModel extends ChangeNotifier {
   );
 
   AutomaticTransferViewModel({
-    required SaveAutomaticTransferConfig saveAutomaticTransferConfig,
-    required GetAutomaticTransferConfig getAutomaticTransferConfig,
+    required SaveAutomaticTransferConfigRepository saveAutomaticTransferConfig,
+    required GetAutomaticTransferConfigRepository getAutomaticTransferConfig,
     required InvoiceToBeReceivedRepository invoiceToBeReceivedRepository,
   })  : _saveAutomaticTransferConfig = saveAutomaticTransferConfig,
         _getAutomaticTransferConfig = getAutomaticTransferConfig,

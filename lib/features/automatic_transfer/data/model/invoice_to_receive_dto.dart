@@ -1,3 +1,5 @@
+import 'model.dart';
+
 class InvoiceToReceiveDTO {
   int id;
   num total;
@@ -28,19 +30,5 @@ class InvoiceToReceiveDTO {
           ),
         )
         .toList();
-  }
-}
-
-class PayerDTO {
-  String name;
-
-  PayerDTO({
-    required this.name,
-  });
-
-  factory PayerDTO.fromJson(Map<String, dynamic> json) {
-    return PayerDTO(
-      name: json['name'],
-    );
   }
 }

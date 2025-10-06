@@ -1,8 +1,8 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../../../../shared/services/v2/async_http_client.dart';
-import '../model/invoice_to_receive_dto.dart';
-import 'to_be_received.dart';
+import '../../../../../shared/services/v2/async_http_client.dart';
+import '../../model/invoice_to_receive_dto.dart';
+import '../to_be_received_repository.dart';
 
 class InvoiceToBeReceivedRepositoryImpl
     implements InvoiceToBeReceivedRepository {
