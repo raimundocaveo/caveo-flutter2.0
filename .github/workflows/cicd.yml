@@ -40,7 +40,7 @@ jobs:
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
       with:
-        distribution: 'zulu'
+        distribution: 'temurin'
         java-version: '17'
         
     - name: 🛠️ Setup Flutter
@@ -68,7 +68,7 @@ jobs:
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
       with:
-        distribution: 'zulu'
+        distribution: 'temurin'
         java-version: '17'
         
     - name: 🛠️ Setup Flutter
@@ -104,11 +104,14 @@ jobs:
         # Debug extra: Verifica se o script existe no path derivado
         SCRIPT_PATH="$FLUTTER_SDK/packages/flutter_tools/gradle/app_plugin_loader.gradle"
         [ -f "$SCRIPT_PATH" ] && echo "✅ Script app_plugin_loader.gradle encontrado em $SCRIPT_PATH" || echo "❌ Script não encontrado - verifique FLUTTER_SDK"
+
+    - name: Generate Gradle wrapper
+      working-directory: android
+      run: |
+        gradle wrapper
         
     - name: 🔧 Setup Project & Build
       run: |
-        cd android/
-        gradle wrapper --gradle-version=7.5
         echo "🔍 Verificando estrutura atual:"
         echo "PWD: $(pwd)"
         echo "Conteúdo:"
