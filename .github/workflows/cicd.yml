@@ -1,6 +1,7 @@
 name: CI/CD - Build & Release
 on:
   workflow_dispatch:
+
 env:
   FLUTTER_VERSION: '3.16.9'
 
@@ -12,46 +13,47 @@ jobs:
     name: 🧪 Continuous Integration
     runs-on: ubuntu-latest
     steps:
-    - name: 📥 Checkout Code
-      uses: actions/checkout@v4
-      
-    - name: 🔍 Debug Info
-      run: |
-        echo "🔍 DEBUG INFORMATION:"
-        echo "Working Directory: $(pwd)"
-        echo "Estrutura completa:"
-        echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
-        echo "Conteúdo da raiz atual:"
-        ls -la
-        echo ""
-        echo "Verificando pubspec.yaml:"
-        [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado na raiz" || echo "❌ pubspec.yaml não encontrado"
-        echo ""
-        echo "Verificando android/:"
-        [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"
-        if [ -d "android" ]; then
-          echo "Conteúdo de android/:"
-          ls -la android/
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🔍 Debug Info
+        run: |
+          echo "🔍 DEBUG INFORMATION:"
+          echo "Working Directory: $(pwd)"
+          echo "Estrutura completa:"
+          echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
+          echo "Conteúdo da raiz atual:"
+          ls -la
           echo ""
-          echo "Verificando android/gradlew:"
-          [ -f "android/gradlew" ] && echo "✅ gradlew encontrado" || echo "❌ gradlew não encontrado"
-        fi
-        
-    - name: ☕ Setup Java
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '17'
-        
-    - name: 🛠️ Setup Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        channel: 'stable'
-        cache: true
-        
-    - name: 📦 Install Dependencies
-      run: flutter pub get
+          echo "Verificando pubspec.yaml:"
+          [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado na raiz" || echo "❌ pubspec.yaml não encontrado"
+          echo ""
+          echo "Verificando android/:"
+          [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"
+          if [ -d "android" ]; then
+            echo "Conteúdo de android/:"
+            ls -la android/
+            echo ""
+            echo "Verificando android/gradlew:"
+            [ -f "android/gradlew" ] && echo "✅ gradlew encontrado" || echo "❌ gradlew não encontrado"
+          fi
+
+      - name: ☕ Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 🛠️ Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 📦 Install Dependencies
+        run: flutter pub get
+
 
   # ========================================
   # JOB 2: BUILD ANDROID
@@ -62,120 +64,135 @@ jobs:
     needs: ci
     if: github.ref == 'refs/heads/develop'
     steps:
-    - name: 📥 Checkout Code
-      uses: actions/checkout@v4
-      
-    - name: ☕ Setup Java
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '17'
-        
-    - name: 🛠️ Setup Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        channel: 'stable'
-        cache: true
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
 
-# Cache e configuração do Gradle
-    - name: 📦 Setup Gradle cache
-      uses: gradle/actions/setup-gradle@v3
+      - name: ☕ Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
-    - name: 🔒 Pin Gradle Wrapper to 7.5
-      run: |
-        echo "Forçando Gradle Wrapper 7.5"
-        sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
-        chmod +x android/gradlew
-        (cd android && ./gradlew -v)
-        
-    - name: 🤖 Setup Android SDK
-      uses: android-actions/setup-android@v3
-      with:
-        api-level: 26
-        build-tools: 26.0.0
+      - name: 🛠️ Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
 
-    - name: 🔧 Install Gradle via SDKMAN
-      run: |
-        if ! command -v gradle &> /dev/null; then
-          echo "⚠️ Gradle não encontrado - instalando versão 7.5 via SDKMAN..."
-          curl -s "https://get.sdkman.io" | bash
-          source "$HOME/.sdkman/bin/sdkman-init.sh"
-          sdk install gradle 7.5  # Instala a versão específica solicitada
-          echo "✅ Gradle 7.5 instalado com sucesso!"
-        else
-          echo "✅ Gradle já instalado (versão: $(gradle --version | grep 'Gradle'))"
-        fi
-        # Debug: Confirma instalação
-        gradle --version || echo "❌ Erro ao verificar Gradle   
+      - name: 🤖 Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 26
+          build-tools: 26.0.0
 
-    - name: 🔧 Generate local.properties
-      run: |
-        LOCAL_PROPERTIES_PATH="android/local.properties"
-        # Derive FLUTTER_SDK dinamicamente (após setup do Flutter)
-        export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))  # Ex: /opt/hostedtoolcache/flutter/3.16.9-stable/x64
-        echo "🔍 FLUTTER_SDK derivado: $FLUTTER_SDK"
-        if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
-          echo "⚠️ local.properties não encontrado - gerando automaticamente..."
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
-          echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
-          echo "✅ local.properties gerado:"
-          cat $LOCAL_PROPERTIES_PATH
-        else
-          echo "✅ local.properties já existe (atualizando flutter.sdk se necessário):"
-          sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH  # Atualiza se já existir
-          cat $LOCAL_PROPERTIES_PATH
-        fi
-        # Debug extra: Verifica se o script existe no path derivado
-        SCRIPT_PATH="$FLUTTER_SDK/packages/flutter_tools/gradle/app_plugin_loader.gradle"
-        [ -f "$SCRIPT_PATH" ] && echo "✅ Script app_plugin_loader.gradle encontrado em $SCRIPT_PATH" || echo "❌ Script não encontrado - verifique FLUTTER_SDK"
-        
-    - name: 🔧 Setup Project & Build
-      run: |
-        echo "🔍 Verificando estrutura atual:"
-        echo "PWD: $(pwd)"
-        echo "Conteúdo:"
-        ls -la
-        
-        echo ""
-        echo "📦 Instalando dependências..."
-        flutter pub get
-        
-        echo ""
-        echo "🔧 Verificando Gradle..."
-        if [ -f "android/gradlew" ]; then
-          echo "✅ gradlew encontrado"
+      # Bootstrap do Gradle 7.5 e geração do wrapper se não existir
+      - name: 🧰 Ensure Gradle Wrapper 7.5 (bootstrap sem SDKMAN)
+        run: |
+          set -e
+          if [ ! -d "android" ]; then
+            echo "❌ Pasta android/ não encontrada. Gere-a localmente e faça commit."
+            exit 1
+          fi
+
+          GRADLE_VERSION=7.5
+          if [ ! -f "android/gradlew" ]; then
+            echo "⚠️ gradlew ausente -> baixando Gradle ${GRADLE_VERSION} e gerando wrapper"
+            curl -Ls -o gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
+            unzip -q gradle.zip -d "$HOME/gradle"
+            export PATH="$HOME/gradle/gradle-${GRADLE_VERSION}/bin:$PATH"
+            (cd android && gradle wrapper --gradle-version ${GRADLE_VERSION} --distribution-type bin)
+          else
+            echo "✅ gradlew já presente"
+          fi
+
+          # Garante que o wrapper use 7.5
+          sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties || true
           chmod +x android/gradlew
-          ls -la android/gradlew
-        else
-          echo "⚠️ gradlew não encontrado, Flutter gerenciará automaticamente"
-        fi
-        
-        echo ""
-        echo "🔧 Configurando Android Environment..."
-        export ANDROID_HOME=$ANDROID_SDK_ROOT
-        export ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT
-        yes | sdkmanager --licenses
-        
-        echo ""
-        echo "🔨 Building APK..."
-        flutter build apk --release --verbose
-        
-        echo ""
-        echo "📦 Building App Bundle..."
-        flutter build appbundle --release --verbose
-        
-        echo ""
-        echo "✅ Verificando arquivos gerados:"
-        ls -la build/app/outputs/bundle/release/ || echo "❌ Bundle não encontrado"
-        ls -la build/app/outputs/flutter-apk/ || echo "❌ APK não encontrado"
-        
-    - name: 📤 Upload App Bundle Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: android-artifacts
-        path: build/app/outputs/bundle/release/app-release.aab
-        retention-days: 1
+          (cd android && ./gradlew -v)
+
+      # Cache do Gradle (após o wrapper existir)
+      - name: 📦 Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: 🔧 Generate local.properties
+        run: |
+          LOCAL_PROPERTIES_PATH="android/local.properties"
+          export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
+          echo "🔍 FLUTTER_SDK derivado: $FLUTTER_SDK"
+          if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
+            echo "⚠️ local.properties não encontrado - gerando automaticamente..."
+            echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
+            echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
+            echo "✅ local.properties gerado:"
+            cat $LOCAL_PROPERTIES_PATH
+          else
+            echo "✅ local.properties já existe (atualizando flutter.sdk se necessário):"
+            sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH
+            cat $LOCAL_PROPERTIES_PATH
+          fi
+          SCRIPT_PATH="$FLUTTER_SDK/packages/flutter_tools/gradle/app_plugin_loader.gradle"
+          [ -f "$SCRIPT_PATH" ] && echo "✅ Script app_plugin_loader.gradle encontrado em $SCRIPT_PATH" || echo "❌ Script não encontrado - verifique FLUTTER_SDK"
+
+      - name: 🔧 Setup Project & Build
+        run: |
+          echo "🔍 Verificando estrutura atual:"
+          echo "PWD: $(pwd)"
+          ls -la
+
+          echo ""
+          echo "📦 Instalando dependências..."
+          flutter pub get
+
+          echo ""
+          echo "🔧 Verificando Gradle..."
+          if [ -f "android/gradlew" ]; then
+            echo "✅ gradlew encontrado"
+            chmod +x android/gradlew
+            ls -la android/gradlew
+          else
+            echo "❌ gradlew não encontrado após geração"
+            exit 1
+          fi
+
+          echo ""
+          echo "🔧 Aceitando licenças do SDK..."
+          export ANDROID_HOME=$ANDROID_SDK_ROOT
+          export ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT
+          yes | sdkmanager --licenses
+
+          echo ""
+          echo "🔨 Building APK..."
+          flutter build apk --release --verbose
+
+          echo ""
+          echo "📦 Building App Bundle..."
+          flutter build appbundle --release --verbose
+
+          echo ""
+          echo "✅ Verificando arquivos gerados:"
+          ls -la build/app/outputs/bundle/release/ || echo "❌ Bundle não encontrado"
+          ls -la build/app/outputs/flutter-apk/ || echo "❌ APK não encontrado"
+
+      - name: 📤 Upload App Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-artifacts
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 1
+
+      # Publica o wrapper gerado para ser reutilizado no release
+      - name: 📤 Upload Android Directory Artifact (wrapper only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-dir-artifact
+          path: |
+            android/gradlew
+            android/gradlew.bat
+            android/gradle/wrapper/gradle-wrapper.jar
+            android/gradle/wrapper/gradle-wrapper.properties
+          retention-days: 1
+
 
   # ========================================
   # JOB 3: RELEASE - SHOREBIRD
@@ -188,102 +205,96 @@ jobs:
     env:
       SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
     steps:
-    - name: 📥 Checkout Code
-      uses: actions/checkout@v4
-      
-    - name: 📦 Download Android Directory Artifact
-      uses: actions/download-artifact@v4
-      with:
-        name: android-dir-artifact
-        path: android/
-    # NOVO: Debug após download
-    - name: 🔍 Debug Android Directory After Download
-      run: |
-        echo "🔍 Verificando android/ após persistência:"
-        ls -la android/
-        [ -f "android/gradlew" ] && echo "✅ gradlew persistido com sucesso" || echo "❌ gradlew não encontrado"
-        chmod +x android/gradlew  # Reaplica permissões se necessário
-    # NOVO: Gera local.properties se não existir (após persistência, para garantir)
-    - name: 🔧 Generate local.properties in Release Job
-      run: |
-        LOCAL_PROPERTIES_PATH="android/local.properties"
-        if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
-          echo "⚠️ local.properties não encontrado - gerando automaticamente..."
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
-          echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
-          echo "✅ local.properties gerado:"
-          cat $LOCAL_PROPERTIES_PATH
-        else
-          echo "✅ local.properties já existe:"
-          cat $LOCAL_PROPERTIES_PATH
-        fi
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
 
-    - name: 📦 Download Android Directory Artifact
-      uses: actions/download-artifact@v4
-      with:
-         name: android-dir-artifact
-         path: android/
-        
-    - name: ☕ Setup Java
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'zulu'
-        java-version: '17'
-        
-    - name: 🛠️ Setup Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        channel: 'stable'
-        cache: true
+      - name: 📦 Download Android Directory Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-dir-artifact
+          path: android/
 
-     # Cache e pin do Gradle também no release
-    - name: 📦 Setup Gradle cache
-      uses: gradle/actions/setup-gradle@v3
+      - name: ☕ Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
-    - name: 🔒 Pin Gradle Wrapper to 7.5 (Release)
-      run: |
-        echo "Forçando Gradle Wrapper 7.5"
-        sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
-        chmod +x android/gradlew
-        (cd android && ./gradlew -v)   
-        
-    - name: 🏗️ Setup Shorebird
-      uses: shorebirdtech/setup-shorebird@v1.0.1
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        
-    - name: 🚀 Deploy to Shorebird
-      run: |
-        echo "🔍 Verificando estrutura atual:"
-        echo "PWD: $(pwd)"
-        ls -la
-        
-        echo ""
-        echo "🔑 Verificando autenticação..."
-        if [ -z "$SHOREBIRD_TOKEN" ]; then
-          echo "❌ SHOREBIRD_TOKEN não configurado"
-          exit 1
-        fi
-        echo "✅ Token configurado"
-        
-        echo ""
-        echo "📦 Instalando dependências..."
-        flutter pub get
-        
-        echo ""
-        echo "🚀 Verificando inicialização do Shorebird..."
-        if [ ! -f "shorebird.yaml" ]; then
-          echo "🔧 Inicializando projeto Shorebird..."
-          shorebird init --verbose
-        else
-          echo "✅ Projeto já inicializado"
-          cat shorebird.yaml
-        fi
-        
-        echo ""
-        echo "🚀 Fazendo deploy para Shorebird..."
-        shorebird release android --verbose
+      - name: 🛠️ Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      # Cache do Gradle (wrapper já presente via artifact)
+      - name: 📦 Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v3
+
+      # Garante (idempotente) o uso do Gradle 7.5
+      - name: 🔒 Ensure Gradle Wrapper uses 7.5 (Release)
+        run: |
+          set -e
+          if [ ! -f "android/gradlew" ]; then
+            echo "❌ gradlew não encontrado mesmo após download do artifact"
+            exit 1
+          fi
+          sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties || true
+          chmod +x android/gradlew
+          (cd android && ./gradlew -v)
+
+      - name: 🔧 Generate local.properties in Release Job
+        run: |
+          LOCAL_PROPERTIES_PATH="android/local.properties"
+          export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
+          if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
+            echo "⚠️ local.properties não encontrado - gerando automaticamente..."
+            echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
+            echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
+            echo "✅ local.properties gerado:"
+            cat $LOCAL_PROPERTIES_PATH
+          else
+            echo "✅ local.properties já existe:"
+            cat $LOCAL_PROPERTIES_PATH
+          fi
+
+      - name: 🏗️ Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1.0.1
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: 🚀 Deploy to Shorebird
+        run: |
+          echo "🔍 Verificando estrutura atual:"
+          echo "PWD: $(pwd)"
+          ls -la
+
+          echo ""
+          echo "🔑 Verificando autenticação..."
+          if [ -z "$SHOREBIRD_TOKEN" ]; then
+            echo "❌ SHOREBIRD_TOKEN não configurado"
+            exit 1
+          fi
+          echo "✅ Token configurado"
+
+          echo ""
+          echo "📦 Instalando dependências..."
+          flutter pub get
+
+          echo ""
+          echo "🚀 Verificando inicialização do Shorebird..."
+          if [ ! -f "shorebird.yaml" ]; then
+            echo "🔧 Inicializando projeto Shorebird..."
+            shorebird init --verbose
+          else
+            echo "✅ Projeto já inicializado"
+            cat shorebird.yaml
+          fi
+
+          echo ""
+          echo "🚀 Fazendo deploy para Shorebird..."
+          shorebird release android --verbose
+
 
   # ========================================
   # JOB 4: SUMMARY
@@ -294,22 +305,21 @@ jobs:
     needs: [ci, build-android, release-shorebird]
     if: always()
     steps:
-    - name: 📊 Pipeline Results
-      run: |
-        echo "📊 PIPELINE SUMMARY"
-        echo "==================="
-        echo "CI Status: ${{ needs.ci.result }}"
-        echo "Build Status: ${{ needs.build-android.result }}"
-        echo "Release Status: ${{ needs.release-shorebird.result }}"
-        echo "Repository: ${{ github.repository }}"
-        echo "Branch: ${{ github.ref }}"
-        echo "Commit: ${{ github.sha }}"
-        echo "==================="
-        
-        if [[ "${{ needs.ci.result }}" == "success" && "${{ needs.build-android.result }}" == "success" && "${{ needs.release-shorebird.result }}" == "success" ]]; then
-          echo "🎉 PIPELINE EXECUTADO COM SUCESSO!"
-          exit 0
-        else
-          echo "❌ Pipeline teve falhas - verifique os logs acima"
-          exit 1
-        fi
+      - name: 📊 Pipeline Results
+        run: |
+          echo "📊 PIPELINE SUMMARY"
+          echo "==================="
+          echo "CI Status: ${{ needs.ci.result }}"
+          echo "Build Status: ${{ needs.build-android.result }}"
+          echo "Release Status: ${{ needs.release-shorebird.result }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "==================="
+
+          if [[ "${{ needs.ci.result }}" == "success" && "${{ needs.build-android.result }}" == "success" && "${{ needs.release-shorebird.result }}" == "success" ]]; then
+            echo "🎉 PIPELINE EXECUTADO COM SUCESSO!"
+            exit 0
+          else
+            echo "❌ Pipeline teve falhas - verifique os logs acima"
+            exit 1
