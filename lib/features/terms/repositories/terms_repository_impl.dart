@@ -1,6 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../../geolocation/data/repository/get_geolocation_repository.dart';
+import '../../geolocation/domain/repository/get_geolocation_repository.dart';
 import '../data/enums/terms_kind_enum.dart';
 import '../data/models/get_terms_response.dart';
 import '../services/terms_service.dart';

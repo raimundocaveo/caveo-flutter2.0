@@ -1,7 +1,7 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../services/get_location_permission_gateway.dart';
-import 'get_location_permission_repository.dart';
+import '../../domain/repository/get_location_permission_repository.dart';
+import '../../domain/services/get_location_permission_gateway.dart';
 
 class GetLocationPermissionRepositoryImpl
     implements GetLocationPermissionRepository {

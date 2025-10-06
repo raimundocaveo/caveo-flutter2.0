@@ -1,7 +1,7 @@
 import 'package:permission_handler/permission_handler.dart';
 import 'package:result_dart/result_dart.dart';
 
-import 'get_location_permission_gateway.dart';
+import '../../domain/services/get_location_permission_gateway.dart';
 
 class GetLocationPermissionGatewayImpl implements GetLocationPermissionGateway {
 

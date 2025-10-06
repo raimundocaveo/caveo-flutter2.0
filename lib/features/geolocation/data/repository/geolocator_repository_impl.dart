@@ -2,7 +2,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../domain/entity/location.dart';
-import 'get_geolocation_repository.dart';
+import '../../domain/repository/get_geolocation_repository.dart';
 
 class GeolocatorRepositoryImpl implements GetGeolocationRepository {
   @override

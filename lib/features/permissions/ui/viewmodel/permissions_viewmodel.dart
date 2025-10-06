@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
-import '../../data/repository/get_activity_permission_repository.dart';
-import '../../data/repository/get_location_permission_repository.dart';
+import '../../domain/repository/get_activity_permission_repository.dart';
+import '../../domain/repository/get_location_permission_repository.dart';
 
 class PermissionsViewModel extends ChangeNotifier {
   final GetLocationPermissionRepository locationRepository;
