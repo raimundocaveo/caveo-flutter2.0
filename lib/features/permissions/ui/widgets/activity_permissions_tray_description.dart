@@ -19,9 +19,8 @@ class ActivityPermissionsTrayDescription extends StatelessWidget {
           ),
           TextSpan(
             text: 'Acompanhamento de Atividade. ',
-            style: Tokens.typography.paragraph01Regular.copyWith(
+            style: Tokens.typography.paragraph01Bold.copyWith(
               color: Tokens.colors.neutralDark.s500,
-              fontWeight: FontWeight.bold,
             ),
           ),
           TextSpan(

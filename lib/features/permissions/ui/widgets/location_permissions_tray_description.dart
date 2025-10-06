@@ -20,9 +20,8 @@ class LocationPermissionsTrayDescription extends StatelessWidget {
           TextSpan(
             text:
                 'ative a opção Localização. ',
-            style: Tokens.typography.paragraph01Regular.copyWith(
+            style: Tokens.typography.paragraph01Bold.copyWith(
               color: Tokens.colors.neutralDark.s500,
-              fontWeight: FontWeight.bold,
             ),
           ),
           TextSpan(
