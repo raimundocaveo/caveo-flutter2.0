@@ -85,6 +85,25 @@ jobs:
         with:
           api-level: 26
           build-tools: 26.0.0
+       
+      - name: 🔧 Generate local.properties
+        run: |
+          LOCAL_PROPERTIES_PATH="android/local.properties"
+          export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
+          echo "🔍 FLUTTER_SDK derivado: $FLUTTER_SDK"
+          if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
+            echo "⚠️ local.properties não encontrado - gerando automaticamente..."
+            echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
+            echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
+            echo "✅ local.properties gerado:"
+            cat $LOCAL_PROPERTIES_PATH
+          else
+            echo "✅ local.properties já existe (atualizando flutter.sdk se necessário):"
+            sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH
+            cat $LOCAL_PROPERTIES_PATH
+          fi
+          SCRIPT_PATH="$FLUTTER_SDK/packages/flutter_tools/gradle/app_plugin_loader.gradle"
+          [ -f "$SCRIPT_PATH" ] && echo "✅ Script app_plugin_loader.gradle encontrado em $SCRIPT_PATH" || echo "❌ Script não encontrado - verifique FLUTTER_SDK"
 
       # Bootstrap do Gradle 7.5 e geração do wrapper se não existir
       - name: 🧰 Ensure Gradle Wrapper 7.5 (bootstrap sem SDKMAN)
@@ -115,25 +134,7 @@ jobs:
       - name: 📦 Setup Gradle cache
         uses: gradle/actions/setup-gradle@v3
 
-      - name: 🔧 Generate local.properties
-        run: |
-          LOCAL_PROPERTIES_PATH="android/local.properties"
-          export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
-          echo "🔍 FLUTTER_SDK derivado: $FLUTTER_SDK"
-          if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
-            echo "⚠️ local.properties não encontrado - gerando automaticamente..."
-            echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
-            echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
-            echo "✅ local.properties gerado:"
-            cat $LOCAL_PROPERTIES_PATH
-          else
-            echo "✅ local.properties já existe (atualizando flutter.sdk se necessário):"
-            sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH
-            cat $LOCAL_PROPERTIES_PATH
-          fi
-          SCRIPT_PATH="$FLUTTER_SDK/packages/flutter_tools/gradle/app_plugin_loader.gradle"
-          [ -f "$SCRIPT_PATH" ] && echo "✅ Script app_plugin_loader.gradle encontrado em $SCRIPT_PATH" || echo "❌ Script não encontrado - verifique FLUTTER_SDK"
-
+     
       - name: 🔧 Setup Project & Build
         run: |
           echo "🔍 Verificando estrutura atual:"
