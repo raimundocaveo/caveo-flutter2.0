@@ -20,9 +20,9 @@ class ClientItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CardButton(
-      icon: Text(
-        viewModel.abbreviationName,
-        style: AppFonts.golosTextSemiBold(14, AppColors.blueHight),
+      icon: Icon(
+        Icons.person,
+        color: AppColors.blueHight,
       ),
       labelText: viewModel.clientName,
       subtitleText: viewModel.clientDocument,

@@ -23,8 +23,8 @@ class _CustomSwitchState extends State<CustomSwitch> {
       activeTrackColor: Tokens.colors.brandGreen.s500,
       inactiveThumbColor: Tokens.colors.darkBackground.s500,
       inactiveTrackColor: Tokens.colors.lightBackground.s500,
-      trackOutlineColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) {
+      trackOutlineColor: MaterialStateProperty.resolveWith((states) {
+        if (states.contains(MaterialState.selected)) {
           return Tokens.colors.brandGreen.s500;
         }
         return Tokens.colors.darkBackground.s500;

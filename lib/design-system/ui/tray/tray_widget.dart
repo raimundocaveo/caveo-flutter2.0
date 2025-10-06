@@ -16,6 +16,7 @@ class TrayWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
+      minChildSize: 0.0,
       initialChildSize: minHeight,
       maxChildSize: maxHeight,
       expand: false,

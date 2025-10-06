@@ -74,7 +74,7 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 35
+        minSdkVersion 26
         multiDexEnabled true
         versionName flutterVersionName
         applicationId "br.com.caveo.app"
@@ -103,6 +103,8 @@ android {
             signingConfig signingConfigs.release
         }
     }
+
+    
 }
 
 flutter {

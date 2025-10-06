@@ -6,18 +6,18 @@ import '../../../support/utils/session_manager.dart';
 import 'async_result_client.dart';
 
 base class BaseAsyncResultDioClient implements AsyncResultClient {
-  final Dio _dio;
+  final Dio dio;
 
-  BaseAsyncResultDioClient(BaseOptions options) : _dio = Dio(options) {
-    _dio.options = options;
+  BaseAsyncResultDioClient(BaseOptions options) : dio = Dio(options) {
+    dio.options = options;
 
-    _dio.interceptors.add(LogInterceptor(
+    dio.interceptors.add(LogInterceptor(
       request: false,
       requestHeader: false,
       responseHeader: false,
     ));
 
-    _dio.interceptors.add(
+    dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           final token = SessionManager.instance.user?.token;
@@ -37,7 +37,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Map<String, dynamic>? queryParameters,
   }) async {
     try {
-      final response = await _dio.get(
+      final response = await dio.get(
         resource,
         queryParameters: queryParameters,
         options: Options(
@@ -60,7 +60,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Object? body,
   }) async {
     try {
-      final response = await _dio.post(
+      final response = await dio.post(
         resource,
         data: body,
         options: Options(headers: headers),
@@ -71,7 +71,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       final errorMessage =
           e.response?.data['error']?['message'] ?? 'Ocorreu um erro inesperado';
       return Failure(AsyncResultException(errorMessage));
-    } on Exception catch (_) {
+    } on Exception catch (error) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }
   }
@@ -83,7 +83,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Object? body,
   }) async {
     try {
-      final response = await _dio.patch(
+      final response = await dio.patch(
         resource,
         data: body,
         options: Options(headers: headers),
@@ -104,7 +104,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Object? body,
   }) async {
     try {
-      final response = await _dio.patch(
+      final response = await dio.patch(
         resource,
         data: body,
         options: Options(headers: headers),
@@ -124,7 +124,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Map<String, String>? headers,
   }) async {
     try {
-      final response = await _dio.delete(
+      final response = await dio.delete(
         resource,
         options: Options(headers: headers),
       );
