@@ -84,6 +84,20 @@ jobs:
         api-level: 26
         build-tools: 26.0.0
 
+    - name: 🔧 Install Gradle via SDKMAN
+      run: |
+        if ! command -v gradle &> /dev/null; then
+          echo "⚠️ Gradle não encontrado - instalando versão 7.5 via SDKMAN..."
+          curl -s "https://get.sdkman.io" | bash
+          source "$HOME/.sdkman/bin/sdkman-init.sh"
+          sdk install gradle 7.5  # Instala a versão específica solicitada
+          echo "✅ Gradle 7.5 instalado com sucesso!"
+        else
+          echo "✅ Gradle já instalado (versão: $(gradle --version | grep 'Gradle'))"
+        fi
+        # Debug: Confirma instalação
+        gradle --version || echo "❌ Erro ao verificar Gradle   
+
     - name: 🔧 Generate local.properties
       run: |
         LOCAL_PROPERTIES_PATH="android/local.properties"
@@ -104,10 +118,6 @@ jobs:
         # Debug extra: Verifica se o script existe no path derivado
         SCRIPT_PATH="$FLUTTER_SDK/packages/flutter_tools/gradle/app_plugin_loader.gradle"
         [ -f "$SCRIPT_PATH" ] && echo "✅ Script app_plugin_loader.gradle encontrado em $SCRIPT_PATH" || echo "❌ Script não encontrado - verifique FLUTTER_SDK"
-
-    - name: Generate Gradle wrapper
-      working-directory: android
-      run: gradle wrapper --gradle-version 7.5
         
     - name: 🔧 Setup Project & Build
       run: |
