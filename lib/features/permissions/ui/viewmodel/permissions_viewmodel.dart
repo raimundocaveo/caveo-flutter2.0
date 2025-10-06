@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
-import '../../domain/repository/get_activity_permission_repository.dart';
-import '../../domain/repository/get_location_permission_repository.dart';
+import '../../domain/use_cases/get_activity_permission_use_case.dart';
+import '../../domain/use_cases/get_location_permission_use_case.dart';
 
 class PermissionsViewModel extends ChangeNotifier {
-  final GetLocationPermissionRepository locationRepository;
-  final GetActivityPermissionRepository activityRepository;
+  final GetLocationPermissionUseCase locationRepository;
+  final GetActivityPermissionUseCase activityRepository;
   bool locationPermissionDisabled = false;
   bool activityPermissionDisabled = false;
   bool hasPermissions = false;

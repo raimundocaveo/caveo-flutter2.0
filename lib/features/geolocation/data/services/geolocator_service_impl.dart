@@ -2,9 +2,9 @@ import 'package:geolocator/geolocator.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../domain/entity/location.dart';
-import '../../domain/repository/get_geolocation_repository.dart';
+import '../../domain/services/get_geolocation_service.dart';
 
-class GeolocatorRepositoryImpl implements GetGeolocationRepository {
+class GeolocatorServiceImpl implements GetGeolocationService {
   @override
   AsyncResult<Location> getGeolocation() async {
     final position = await Geolocator.getCurrentPosition();

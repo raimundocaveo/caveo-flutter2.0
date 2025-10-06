@@ -1,6 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../../geolocation/domain/repository/get_geolocation_repository.dart';
+import '../../geolocation/domain/services/get_geolocation_service.dart';
 import '../data/enums/terms_kind_enum.dart';
 import '../data/models/get_terms_response.dart';
 import '../services/terms_service.dart';
@@ -8,11 +8,11 @@ import 'terms_repository.dart';
 
 class TermsRepositoryImpl implements TermsRepository {
   final TermsService _termsService;
-  final GetGeolocationRepository _getGeolocationRepository;
+  final GetGeolocationService _getGeolocationRepository;
 
   TermsRepositoryImpl({
     required TermsService termsService,
-    required GetGeolocationRepository getGeolocationRepository,
+    required GetGeolocationService getGeolocationRepository,
   })  : _termsService = termsService,
         _getGeolocationRepository = getGeolocationRepository;
 

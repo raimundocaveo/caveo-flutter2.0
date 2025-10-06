@@ -1,12 +1,12 @@
 import 'package:permission_handler/permission_handler.dart';
 import 'package:result_dart/result_dart.dart';
 
-import '../../domain/services/get_activity_permission_gateway.dart';
+import '../../domain/services/get_location_permission_service.dart';
 
-class GetActivityPermissionGatewayImpl implements GetActivityPermissionGateway {
+class GetLocationPermissionServiceImpl implements GetLocationPermissionService {
   @override
-  AsyncResult<bool> getActivityPermission() async {
-    final response = await Permission.appTrackingTransparency.request();
+  AsyncResult<bool> getLocationPermission() async {
+    final response = await Permission.location.request();
     if (response.isGranted) {
       return const Success(true);
     } else {

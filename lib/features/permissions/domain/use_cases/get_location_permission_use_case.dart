@@ -1,5 +1,5 @@
 import 'package:result_dart/result_dart.dart';
 
-abstract interface class GetLocationPermissionRepository {
+abstract interface class GetLocationPermissionUseCase {
   AsyncResult<bool> getLocationPermission();
 }
