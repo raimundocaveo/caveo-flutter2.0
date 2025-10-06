@@ -86,6 +86,8 @@ jobs:
         
     - name: 🔧 Setup Project & Build
       run: |
+        cd android/
+        gradle wrapper
         echo "🔍 Verificando estrutura atual:"
         echo "PWD: $(pwd)"
         echo "Conteúdo:"
