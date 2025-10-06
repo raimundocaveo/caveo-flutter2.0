@@ -1,37 +1,17 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design-system/tokens.dart';
+import 'permissions_tray_description.dart';
 
 class LocationPermissionsTrayDescription extends StatelessWidget {
   const LocationPermissionsTrayDescription({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return RichText(
-      text: TextSpan(
-        children: [
-          TextSpan(
-            text:
-                'No seu celular, abra as Configurações e procure pelo app Caveo. Toque nele e ',
-            style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
-          ),
-          TextSpan(
-            text:
-                'ative a opção Localização. ',
-            style: Tokens.typography.paragraph01Bold.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
-          ),
-          TextSpan(
-            text: 'Assim, o app consegue usar sua posição para funcionar do jeito certo.',
-            style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
-          ),
-        ],
-      ),
+    return const PermissionsTrayDescription(
+      firstText:
+          'No seu celular, abra as Configurações e procure pelo app Caveo. Toque nele e ',
+      secondText: 'ative a opção Localização. ',
+      thirdText: 'Assim, o app consegue usar sua posição para funcionar do jeito certo.',
     );
   }
 }

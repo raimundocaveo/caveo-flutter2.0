@@ -6,12 +6,12 @@ import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../../design-system/ui/rounded_footer/rounded_footer.dart';
 import '../../../splash/splash_factory.dart';
 import '../viewmodel/permissions_viewmodel.dart';
 import 'activity_permissions_tray_description.dart';
 import 'location_permissions_tray_description.dart';
 import 'permissions_list.dart';
+import 'permissions_rouded_footer.dart';
 import 'permissions_title.dart';
 import 'permissions_tray.dart';
 
@@ -138,22 +138,10 @@ class _PermissionsScreenState extends State<PermissionsScreen>
             ],
           ),
         ),
-        bottomNavigationBar: RoundedFooter(
-          onButtonPressed: () {
-            final allPermissionsGranted = Platform.isIOS
-                ? (viewModel.locationPermissionDisabled &&
-                    viewModel.activityPermissionDisabled)
-                : viewModel.locationPermissionDisabled;
-
-            if (allPermissionsGranted) {
-              _handlePermissionsCompleted();
-            }
-          },
-          buttonText: 'Concluir',
-          isButtonDisabled: Platform.isIOS
-              ? (viewModel.locationPermissionDisabled &&
-                  viewModel.activityPermissionDisabled)
-              : viewModel.locationPermissionDisabled,
+        bottomNavigationBar: PermissionsRoundedFooter(
+          locationPermissionDisabled: viewModel.locationPermissionDisabled,
+          activityPermissionDisabled: viewModel.activityPermissionDisabled,
+          handlePermissionsCompleted: _handlePermissionsCompleted,
         ),
       ),
     );

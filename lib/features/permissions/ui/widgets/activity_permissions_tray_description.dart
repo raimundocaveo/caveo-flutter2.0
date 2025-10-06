@@ -1,36 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
+import 'permissions_tray_description.dart';
 
 class ActivityPermissionsTrayDescription extends StatelessWidget {
   const ActivityPermissionsTrayDescription({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return RichText(
-      text: TextSpan(
-        children: [
-          TextSpan(
-            text:
-                'Abra as confirgurações, procure o app Caveo e ative a opção ',
-            style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
-          ),
-          TextSpan(
-            text: 'Acompanhamento de Atividade. ',
-            style: Tokens.typography.paragraph01Bold.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
-          ),
-          TextSpan(
-            text: 'Dessa forma, o aplicativo pode acompanhar suas atividades e entregar a experiência completa.',
-            style: Tokens.typography.paragraph01Regular.copyWith(
-              color: Tokens.colors.neutralDark.s500,
-            ),
-          ),
-        ],
-      ),
+
+    return const PermissionsTrayDescription(
+      firstText:
+          'Abra as confirgurações, procure o app Caveo e ative a opção ',
+      secondText: 'Acompanhamento de Atividade. ',
+      thirdText:
+          'Dessa forma, o aplicativo pode acompanhar suas atividades e entregar a experiência completa.',
     );
   }
 }
