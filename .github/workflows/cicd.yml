@@ -108,7 +108,7 @@ jobs:
     - name: 🔧 Setup Project & Build
       run: |
         cd android/
-        gradle wrapper
+        gradle wrapper --gradle-version=7.5
         echo "🔍 Verificando estrutura atual:"
         echo "PWD: $(pwd)"
         echo "Conteúdo:"
