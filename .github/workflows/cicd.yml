@@ -68,7 +68,7 @@ jobs:
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
       with:
-        distribution: 'zulu'
+        distribution: 'Temurin'
         java-version: '17'
         
     - name: 🛠️ Setup Flutter
