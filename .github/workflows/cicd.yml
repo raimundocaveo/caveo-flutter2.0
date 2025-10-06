@@ -83,6 +83,20 @@ jobs:
       with:
         api-level: 33
         build-tools: 33.0.0
+
+    - name: 🔧 Generate local.properties
+      run: |
+        LOCAL_PROPERTIES_PATH="android/local.properties"
+        if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
+          echo "⚠️ local.properties não encontrado - gerando automaticamente..."
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH  # Define o path do Android SDK
+          echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH  # Define o path do Flutter SDK (se necessário; FLUTTER_SDK é definido pelo flutter-action)
+          echo "✅ local.properties gerado:"
+          cat $LOCAL_PROPERTIES_PATH
+        else
+          echo "✅ local.properties já existe:"
+          cat $LOCAL_PROPERTIES_PATH
+        fi
         
     - name: 🔧 Setup Project & Build
       run: |
@@ -147,11 +161,38 @@ jobs:
     - name: 📥 Checkout Code
       uses: actions/checkout@v4
       
-    - name: 📦 Download Android Artifacts
+    - name: 📦 Download Android Directory Artifact
       uses: actions/download-artifact@v4
       with:
-        name: android-artifacts
-        path: build/app/outputs/bundle/release/
+        name: android-dir-artifact
+        path: android/
+    # NOVO: Debug após download
+    - name: 🔍 Debug Android Directory After Download
+      run: |
+        echo "🔍 Verificando android/ após persistência:"
+        ls -la android/
+        [ -f "android/gradlew" ] && echo "✅ gradlew persistido com sucesso" || echo "❌ gradlew não encontrado"
+        chmod +x android/gradlew  # Reaplica permissões se necessário
+    # NOVO: Gera local.properties se não existir (após persistência, para garantir)
+    - name: 🔧 Generate local.properties in Release Job
+      run: |
+        LOCAL_PROPERTIES_PATH="android/local.properties"
+        if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
+          echo "⚠️ local.properties não encontrado - gerando automaticamente..."
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
+          echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
+          echo "✅ local.properties gerado:"
+          cat $LOCAL_PROPERTIES_PATH
+        else
+          echo "✅ local.properties já existe:"
+          cat $LOCAL_PROPERTIES_PATH
+        fi
+
+    - name: 📦 Download Android Directory Artifact
+      uses: actions/download-artifact@v4
+      with:
+         name: android-dir-artifact
+         path: android/
         
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
