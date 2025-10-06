@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../support/extensions/widget_extension.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/svg_viewer.dart';
 import '../../banking/tax_simulator/tax_simulator_view.dart';
@@ -181,37 +183,42 @@ class _HomeMainContentState extends State<HomeMainContent> {
             color: Tokens.colors.neutral.s200,
             thickness: 1,
           ),
-          HomeActionSection(
-            padding: EdgeInsets.only(
-              bottom: Tokens.spacing.s20,
+          Visibility(
+            visible: RemoteConfigProvider.instance.getBoolean(
+              RemoteConfigValues.descubraMais.valueKey,
             ),
-            title: 'Descubra mais',
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxHeight: 146,
+            child: HomeActionSection(
+              padding: EdgeInsets.only(
+                bottom: Tokens.spacing.s20,
               ),
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.only(
-                  left: Tokens.spacing.s20,
-                  right: Tokens.spacing.s20,
-                  bottom: Tokens.spacing.s4,
+              title: 'Descubra mais',
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxHeight: 146,
                 ),
-                physics: const ClampingScrollPhysics(),
-                itemCount: items.length,
-                separatorBuilder: (_, __) =>
-                    SizedBox(width: Tokens.spacing.s12),
-                itemBuilder: (_, index) => SizedBox(
-                  width: 330,
-                  child: HomeCardWidget(
-                    title: items[index].title,
-                    subtitle: items[index].subtitle,
-                    imageUrl: items[index].imageUrl,
-                    onTap: () => {
-                      widget.vm.didTapDiscoverMore(
-                        items[index].link,
-                      )
-                    },
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.only(
+                    left: Tokens.spacing.s20,
+                    right: Tokens.spacing.s20,
+                    bottom: Tokens.spacing.s4,
+                  ),
+                  physics: const ClampingScrollPhysics(),
+                  itemCount: items.length,
+                  separatorBuilder: (_, __) =>
+                      SizedBox(width: Tokens.spacing.s12),
+                  itemBuilder: (_, index) => SizedBox(
+                    width: 330,
+                    child: HomeCardWidget(
+                      title: items[index].title,
+                      subtitle: items[index].subtitle,
+                      imageUrl: items[index].imageUrl,
+                      onTap: () => {
+                        widget.vm.didTapDiscoverMore(
+                          items[index].link,
+                        )
+                      },
+                    ),
                   ),
                 ),
               ),
