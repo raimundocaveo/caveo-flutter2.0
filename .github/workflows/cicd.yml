@@ -77,6 +77,17 @@ jobs:
         flutter-version: ${{ env.FLUTTER_VERSION }}
         channel: 'stable'
         cache: true
+
+# Cache e configuração do Gradle
+    - name: 📦 Setup Gradle cache
+      uses: gradle/actions/setup-gradle@v3
+
+    - name: 🔒 Pin Gradle Wrapper to 7.5
+      run: |
+        echo "Forçando Gradle Wrapper 7.5"
+        sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
+        chmod +x android/gradlew
+        (cd android && ./gradlew -v)
         
     - name: 🤖 Setup Android SDK
       uses: android-actions/setup-android@v3
@@ -225,6 +236,17 @@ jobs:
         flutter-version: ${{ env.FLUTTER_VERSION }}
         channel: 'stable'
         cache: true
+
+     # Cache e pin do Gradle também no release
+    - name: 📦 Setup Gradle cache
+      uses: gradle/actions/setup-gradle@v3
+
+    - name: 🔒 Pin Gradle Wrapper to 7.5 (Release)
+      run: |
+        echo "Forçando Gradle Wrapper 7.5"
+        sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties
+        chmod +x android/gradlew
+        (cd android && ./gradlew -v)   
         
     - name: 🏗️ Setup Shorebird
       uses: shorebirdtech/setup-shorebird@v1.0.1
