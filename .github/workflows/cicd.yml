@@ -263,38 +263,15 @@ jobs:
         uses: shorebirdtech/setup-shorebird@v1.0.1
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
+      - name: Initilizate Shorebird
+        run: shorebird init
 
-      - name: 🚀 Deploy to Shorebird
-        run: |
-          echo "🔍 Verificando estrutura atual:"
-          echo "PWD: $(pwd)"
-          ls -la
-
-          echo ""
-          echo "🔑 Verificando autenticação..."
-          if [ -z "$SHOREBIRD_TOKEN" ]; then
-            echo "❌ SHOREBIRD_TOKEN não configurado"
-            exit 1
-          fi
-          echo "✅ Token configurado"
-
-          echo ""
-          echo "📦 Instalando dependências..."
-          flutter pub get
-
-          echo ""
-          echo "🚀 Verificando inicialização do Shorebird..."
-          if [ ! -f "shorebird.yaml" ]; then
-            echo "🔧 Inicializando projeto Shorebird..."
-            shorebird init --verbose
-          else
-            echo "✅ Projeto já inicializado"
-            cat shorebird.yaml
-          fi
-
-          echo ""
-          echo "🚀 Fazendo deploy para Shorebird..."
-          shorebird release android --verbose
+      - name: 🚀 Shorebird Release
+        uses: shorebirdtech/shorebird-release@v1
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          platform: android
+          args: "--verbose --artifact=apk"
 
 
   # ========================================
