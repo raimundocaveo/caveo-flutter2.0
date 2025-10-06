@@ -5,7 +5,10 @@ import '../../../design-system/ui/button.dart';
 
 class RoundedFooter extends StatefulWidget {
   const RoundedFooter(
-      {super.key, required this.onButtonPressed, required this.buttonText, required this.isButtonDisabled});
+      {super.key,
+      required this.onButtonPressed,
+      required this.buttonText,
+      required this.isButtonDisabled});
 
   final VoidCallback onButtonPressed;
   final String buttonText;
@@ -16,8 +19,6 @@ class RoundedFooter extends StatefulWidget {
 }
 
 class _RoundedFooterState extends State<RoundedFooter> {
-  bool isButtonEnabled = false;
-
   @override
   Widget build(BuildContext context) {
     return Container(

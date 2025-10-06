@@ -35,10 +35,10 @@ class CaveoApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: PermissionsGuardedRouteWrapper(
         viewModel: PermissionsViewModel(
-          locationRepository: GetLocationPermissionUseCaseImpl(
-              gateway: GetLocationPermissionServiceImpl()),
-          activityRepository: GetActivityPermissionUseCaseImpl(
-              gateway: GetActivityPermissionServiceImpl()),
+          locationUseCase: GetLocationPermissionUseCaseImpl(
+              service: GetLocationPermissionServiceImpl()),
+          activityUseCase: GetActivityPermissionUseCaseImpl(
+              service: GetActivityPermissionServiceImpl()),
         ),
         sessionManager: SessionManager.instance,
         child: TermsGuardedRouteWrapper(
@@ -59,10 +59,10 @@ class CaveoApp extends StatelessWidget {
       navigatorObservers: [
         PermissionsRouterObserver(
           viewModel: PermissionsViewModel(
-            locationRepository: GetLocationPermissionUseCaseImpl(
-                gateway: GetLocationPermissionServiceImpl()),
-            activityRepository: GetActivityPermissionUseCaseImpl(
-                gateway: GetActivityPermissionServiceImpl()),
+            locationUseCase: GetLocationPermissionUseCaseImpl(
+                service: GetLocationPermissionServiceImpl()),
+            activityUseCase: GetActivityPermissionUseCaseImpl(
+                service: GetActivityPermissionServiceImpl()),
           ),
           sessionManager: SessionManager.instance,
         ),

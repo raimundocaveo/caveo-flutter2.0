@@ -28,10 +28,10 @@ class SplashFactory {
     );
 
     final permissionsViewModel = PermissionsViewModel(
-      locationRepository: GetLocationPermissionUseCaseImpl(
-          gateway: GetLocationPermissionServiceImpl()),
-      activityRepository: GetActivityPermissionUseCaseImpl(
-          gateway: GetActivityPermissionServiceImpl()),
+      locationUseCase: GetLocationPermissionUseCaseImpl(
+          service: GetLocationPermissionServiceImpl()),
+      activityUseCase: GetActivityPermissionUseCaseImpl(
+          service: GetActivityPermissionServiceImpl()),
     );
 
     final viewModel = SplashViewModel(

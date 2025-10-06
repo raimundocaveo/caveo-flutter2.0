@@ -8,13 +8,13 @@ import 'terms_repository.dart';
 
 class TermsRepositoryImpl implements TermsRepository {
   final TermsService _termsService;
-  final GetGeolocationService _getGeolocationRepository;
+  final GetGeolocationService _getGeolocationService;
 
   TermsRepositoryImpl({
     required TermsService termsService,
     required GetGeolocationService getGeolocationRepository,
   })  : _termsService = termsService,
-        _getGeolocationRepository = getGeolocationRepository;
+        _getGeolocationService = getGeolocationRepository;
 
   @override
   AsyncResult<GetTermsResponse> getTerms() async {
@@ -35,7 +35,7 @@ class TermsRepositoryImpl implements TermsRepository {
 
   @override
   AsyncResult<void> acceptTerms(List<int> termIds) async {
-    final geolocation = await _getGeolocationRepository.getGeolocation();
+    final geolocation = await _getGeolocationService.getGeolocation();
 
     if (geolocation.isError()) {
       return Failure(Exception('Erro ao buscar geolocalização'));

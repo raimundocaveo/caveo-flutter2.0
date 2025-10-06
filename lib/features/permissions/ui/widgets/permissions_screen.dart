@@ -121,9 +121,8 @@ class _PermissionsScreenState extends State<PermissionsScreen>
           child: Column(
             children: [
               HeaderBackground(
-                titleWidget: const PermissionTitle(),
+                title: const PermissionTitle(),
                 backgroundColor: Tokens.colors.darkBackground.s500,
-                titleColor: Tokens.colors.neutralLight.s500,
                 descriptionColor: Tokens.colors.neutralLight.s600,
               ),
               Container(

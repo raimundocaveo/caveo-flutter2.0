@@ -7,15 +7,15 @@ import '../../domain/use_cases/get_activity_permission_use_case.dart';
 import '../../domain/use_cases/get_location_permission_use_case.dart';
 
 class PermissionsViewModel extends ChangeNotifier {
-  final GetLocationPermissionUseCase locationRepository;
-  final GetActivityPermissionUseCase activityRepository;
+  final GetLocationPermissionUseCase locationUseCase;
+  final GetActivityPermissionUseCase activityUseCase;
   bool locationPermissionDisabled = false;
   bool activityPermissionDisabled = false;
   bool hasPermissions = false;
 
   PermissionsViewModel({
-    required this.locationRepository,
-    required this.activityRepository,
+    required this.locationUseCase,
+    required this.activityUseCase,
   }) {
     getLocationPermission();
     if (Platform.isIOS) {
@@ -29,7 +29,7 @@ class PermissionsViewModel extends ChangeNotifier {
   }
 
   AsyncResult<bool> getLocationPermission() async {
-    return await locationRepository.getLocationPermission().fold(
+    return await locationUseCase.getLocationPermission().fold(
       (success) {
         locationPermissionDisabled = true;
         notifyListeners();
@@ -44,7 +44,7 @@ class PermissionsViewModel extends ChangeNotifier {
   }
 
   AsyncResult<bool> getActivityPermission() async {
-    return await activityRepository.getActivityPermission().fold(
+    return await activityUseCase.getActivityPermission().fold(
       (success) {
         activityPermissionDisabled = true;
         notifyListeners();

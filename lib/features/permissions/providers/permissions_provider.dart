@@ -22,18 +22,18 @@ class PermissionsProvider {
       ),
       Provider<GetLocationPermissionUseCase>(
         create: (context) => GetLocationPermissionUseCaseImpl(
-          gateway: context.read<GetLocationPermissionService>(),
+          service: context.read<GetLocationPermissionService>(),
         ),
       ),
       Provider<GetActivityPermissionUseCase>(
         create: (context) => GetActivityPermissionUseCaseImpl(
-          gateway: context.read<GetActivityPermissionService>(),
+          service: context.read<GetActivityPermissionService>(),
         ),
       ),
       ChangeNotifierProvider(
         create: (context) => PermissionsViewModel(
-          locationRepository: context.read<GetLocationPermissionUseCase>(),
-          activityRepository: context.read<GetActivityPermissionUseCase>(),
+          locationUseCase: context.read<GetLocationPermissionUseCase>(),
+          activityUseCase: context.read<GetActivityPermissionUseCase>(),
         ),
       ),
     ];

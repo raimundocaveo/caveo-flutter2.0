@@ -4,14 +4,14 @@ import '../services/get_location_permission_service.dart';
 import 'get_location_permission_use_case.dart';
 
 class GetLocationPermissionUseCaseImpl implements GetLocationPermissionUseCase {
-  final GetLocationPermissionService gateway;
+  final GetLocationPermissionService service;
 
   GetLocationPermissionUseCaseImpl({
-    required this.gateway,
+    required this.service,
   });
 
   @override
   AsyncResult<bool> getLocationPermission() async {
-    return await gateway.getLocationPermission();
+    return await service.getLocationPermission();
   }
 }
