@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design-system/tokens.dart';
 import 'permissions_tray_description.dart';
 
 class ActivityPermissionsTrayDescription extends StatelessWidget {
