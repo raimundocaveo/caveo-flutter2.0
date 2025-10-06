@@ -68,7 +68,7 @@ jobs:
     - name: ☕ Setup Java
       uses: actions/setup-java@v4
       with:
-        distribution: 'Temurin'
+        distribution: 'Zulu'
         java-version: '17'
         
     - name: 🛠️ Setup Flutter
@@ -81,8 +81,8 @@ jobs:
     - name: 🤖 Setup Android SDK
       uses: android-actions/setup-android@v3
       with:
-        api-level: 33
-        build-tools: 33.0.0
+        api-level: 26
+        build-tools: 26.0.0
 
     - name: 🔧 Generate local.properties
       run: |
