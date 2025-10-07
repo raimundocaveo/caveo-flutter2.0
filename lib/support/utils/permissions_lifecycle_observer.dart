@@ -58,8 +58,11 @@ class _PermissionsLifecycleObserverState
         ? (hasLocationPermission && hasActivityPermission)
         : hasLocationPermission;
 
-    if (!allRequiredPermissionsGranted && widget.sessionManager.hasSession && mounted) {
-      await Navigator.of(context).pushNamedAndRemoveUntil(
+    if (!mounted) return;
+
+    if (!allRequiredPermissionsGranted && widget.sessionManager.hasSession) {
+      await Navigator.pushNamedAndRemoveUntil(
+        context,
         AppRoutes.permissions,
         (_) => false,
       );
