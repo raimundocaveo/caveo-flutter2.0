@@ -272,32 +272,3 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           platform: android
           args: "--verbose --artifact=apk"
-
-
-  # ========================================
-  # JOB 4: SUMMARY
-  # ========================================
-  summary:
-    name: 📊 Pipeline Summary
-    runs-on: ubuntu-latest
-    needs: [ci, build-android, release-shorebird]
-    if: always()
-    steps:
-      - name: 📊 Pipeline Results
-        run: |
-          echo "📊 PIPELINE SUMMARY"
-          echo "==================="
-          echo "CI Status: ${{ needs.ci.result }}"
-          echo "Build Status: ${{ needs.build-android.result }}"
-          echo "Release Status: ${{ needs.release-shorebird.result }}"
-          echo "Repository: ${{ github.repository }}"
-          echo "Branch: ${{ github.ref }}"
-          echo "Commit: ${{ github.sha }}"
-          echo "==================="
-
-          if [[ "${{ needs.ci.result }}" == "success" && "${{ needs.build-android.result }}" == "success" && "${{ needs.release-shorebird.result }}" == "success" ]]; then
-            echo "🎉 PIPELINE EXECUTADO COM SUCESSO!"
-            exit 0
-          else
-            echo "❌ Pipeline teve falhas - verifique os logs acima"
-            exit 1
