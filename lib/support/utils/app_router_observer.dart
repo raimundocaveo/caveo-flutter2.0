@@ -36,14 +36,23 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
     if (_isShowingTerms) return;
     if (route.settings.name == AppRoutes.terms) return;
 
-    // Checa permissões antes de redirecionar para termos
     final locationResult = await permissionsViewModel.getLocationPermission();
     final activityResult = await permissionsViewModel.getActivityPermission();
-    final hasLocation = locationResult.fold((s) => s, (f) => false);
-    final hasActivity = activityResult.fold((s) => s, (f) => false);
+    final hasLocation =
+        locationResult.fold((success) => success, (failure) => false);
+    final hasActivity =
+        activityResult.fold((success) => success, (failure) => false);
     final allGranted =
         Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
-    if (!allGranted) return; // Prioridade para tela de permissões
+
+    if (!allGranted) {
+      if (route.settings.name == AppRoutes.permissions) return;
+      await route.navigator?.pushNamedAndRemoveUntil(
+        AppRoutes.permissions,
+        (_) => false,
+      );
+      return;
+    }
 
     await viewModel.loadCommand.execute();
     if (viewModel.terms.isEmpty) return;

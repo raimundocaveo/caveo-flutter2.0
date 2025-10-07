@@ -128,7 +128,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
       await Navigator.pushReplacementNamed(
         context,
         OnboardingFactory.onboardingRoute,
-      );
+      ); 
     };
   }
 }

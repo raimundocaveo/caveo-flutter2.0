@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -10,13 +12,16 @@ import '../../../shared/utils/validators.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
+import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../home/home_factory.dart';
+import '../../permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../../subscription/subscription_view_controller.dart';
+import '../../terms/terms_viewmodel.dart';
 import 'sign_in_view.dart';
 
 abstract class SignInProtocol extends SignInViewModelProtocol {
@@ -69,11 +74,13 @@ class _SignInViewControllerState extends State<SignInViewController> {
     };
 
     widget.viewModel.onTapSubscription = () {
-      Navigator.pushNamedAndRemoveUntil(context, SubscriptionViewController.route, ModalRoute.withName('/'));
+      Navigator.pushNamedAndRemoveUntil(
+          context, SubscriptionViewController.route, ModalRoute.withName('/'));
     };
 
     widget.viewModel.onTapResetPassword = () {
-      Navigator.pushNamedAndRemoveUntil(context, ResetPassword.route, ModalRoute.withName('/'));
+      Navigator.pushNamedAndRemoveUntil(
+          context, ResetPassword.route, ModalRoute.withName('/'));
     };
 
     widget.viewModel.onFailureSignIn = (message) {
@@ -90,23 +97,58 @@ class _SignInViewControllerState extends State<SignInViewController> {
 
     widget.viewModel.onSuccessSignIn = () async {
       final storage = context.read<StorageService>();
-      final isFirstTimeSeeingOnboardingBankingStorage = await storage.getSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage);
-      final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
+      final permissionsViewModel = context.read<PermissionsViewModel>();
+      final termsViewModel = context.read<TermsViewModel>();
+      final isFirstTimeSeeingOnboardingBankingStorage =
+          await storage.getSecureValue(
+              key: Constants.isFirstTimeSeeingOnboardingBankingStorage);
+      final bankAccountStatus =
+          await GetBankAccountStatusUseCase(routes: BankingRoutes())
+              .getBankAccountStatus();
 
-      if(!mounted) return;
+      final locationResult = await permissionsViewModel.getLocationPermission();
+      final activityResult = await permissionsViewModel.getActivityPermission();
 
-      if(bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition && bankAccountStatus != BankAccountStatusEnum.pendingContractSign || isFirstTimeSeeingOnboardingBankingStorage == 'false') {
+      final hasLocation =
+          locationResult.fold((success) => success, (failure) => false);
+      final hasActivity =
+          activityResult.fold((success) => success, (failure) => false);
+      final allGranted =
+          Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
+
+      if (!allGranted) {
+        if (!mounted) return;
+        await Navigator.pushReplacementNamed(context, AppRoutes.permissions);
+        return;
+      }
+
+      await termsViewModel.loadCommand.execute();
+      final hasUnsignedTerms = termsViewModel.terms.isNotEmpty;
+      if (hasUnsignedTerms) {
+        if (!mounted) return;
+        await Navigator.pushReplacementNamed(context, AppRoutes.terms);
+        return;
+      }
+
+      if (!mounted) return;
+
+      if (bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition &&
+              bankAccountStatus != BankAccountStatusEnum.pendingContractSign ||
+          isFirstTimeSeeingOnboardingBankingStorage == 'false') {
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
         return;
       }
 
-      if(isFirstTimeSeeingOnboardingBankingStorage == null) {
-        await storage.setSecureValue(key: Constants.isFirstTimeSeeingOnboardingBankingStorage, value: 'false');
+      if (isFirstTimeSeeingOnboardingBankingStorage == null) {
+        await storage.setSecureValue(
+            key: Constants.isFirstTimeSeeingOnboardingBankingStorage,
+            value: 'false');
       }
 
-      if(!mounted) return;
+      if (!mounted) return;
 
-      await Navigator.pushReplacementNamed(context, BankingFactory.onboardingBankingRoute);
+      await Navigator.pushReplacementNamed(
+          context, BankingFactory.onboardingBankingRoute);
     };
 
     widget.viewModel.verifyKeyboard = () {
@@ -127,7 +169,8 @@ class _SignInViewControllerState extends State<SignInViewController> {
         return Form(
           key: recoveryFormKey,
           child: AlertDialog(
-            title: Text(l10n.signInRecoveryPasswordLabel, style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
+            title: Text(l10n.signInRecoveryPasswordLabel,
+                style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -152,19 +195,24 @@ class _SignInViewControllerState extends State<SignInViewController> {
             actions: <Widget>[
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: Text(l10n.signInCancelInputTitle, style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
+                child: Text(l10n.signInCancelInputTitle,
+                    style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: Colors.black),
-                child: Text(l10n.signInIGetItInputTitle, style: AppFonts.golosTextRegular(18, AppColors.grey01)),
+                child: Text(l10n.signInIGetItInputTitle,
+                    style: AppFonts.golosTextRegular(18, AppColors.grey01)),
                 onPressed: () {
                   if (recoveryFormKey.currentState?.validate() == true) {
-                    final authService = Provider.of<AuthService>(context, listen: false);
+                    final authService =
+                        Provider.of<AuthService>(context, listen: false);
                     recoveryFormKey.currentState?.save();
-                    authService.passwordReset(recoveryTextController.text.trim()).then((hasEmail) {
+                    authService
+                        .passwordReset(recoveryTextController.text.trim())
+                        .then((hasEmail) {
                       Navigator.of(context).pop();
 
                       if (hasEmail) {
