@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -58,9 +60,21 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
     }
   }
 
-  void _checkPermissions() {
-    if (_permissionsViewModel.locationPermissionDisabled) {
-      Navigator.pushReplacementNamed(context, AppRoutes.permissions);
+  Future<void> _checkPermissions() async {
+    final locationResult = await _permissionsViewModel.getLocationPermission();
+    final activityResult = await _permissionsViewModel.getActivityPermission();
+
+    final hasLocation =
+        locationResult.fold((success) => success, (failure) => false);
+    final hasActivity =
+        activityResult.fold((success) => success, (failure) => false);
+    final allGranted =
+        Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
+
+    if (!mounted) return;
+
+    if (!allGranted) {
+      await Navigator.pushReplacementNamed(context, AppRoutes.permissions);
     }
   }
 

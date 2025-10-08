@@ -14,13 +14,12 @@ import '../features/terms/repositories/terms_repository_impl.dart';
 import '../features/terms/services/terms_service_impl.dart';
 import '../features/terms/terms_viewmodel.dart';
 import '../support/styles/application_themes.dart';
-import '../support/utils/app_routes.dart';
+import '../support/utils/app_router_observer.dart';
 import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
 import '../support/utils/permissions_lifecycle_observer.dart';
 import '../support/utils/session_manager.dart';
 import '../support/utils/terms_guarded_route_wrapper.dart';
-import '../support/utils/app_router_observer.dart';
 import 'services/v2/async_http_client.dart';
 
 final RouteObserver<ModalRoute<dynamic>> routeObserver =
@@ -48,47 +47,11 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
         service: GetActivityPermissionServiceImpl(),
       ),
     );
-
-    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      _checkPermissions();
-    }
-  }
-
-  Future<void> _checkPermissions() async {
-    final locationResult = await permissionsViewModel.getLocationPermission();
-    final activityResult = await permissionsViewModel.getActivityPermission();
-
-    if (!mounted) return;
-
-    final hasLocationPermission =
-        locationResult.fold((success) => success, (failure) => false);
-    final hasActivityPermission =
-        activityResult.fold((success) => success, (failure) => false);
-
-    final allRequiredPermissionsGranted = Platform.isIOS
-        ? (hasLocationPermission && hasActivityPermission)
-        : hasLocationPermission;
-
-    if (!allRequiredPermissionsGranted &&
-        SessionManager.instance.hasSession &&
-        mounted) {
-      final navigator = MobileRouter.navigatorKey.currentState;
-      if (navigator != null) {
-        await navigator.pushNamedAndRemoveUntil(
-            AppRoutes.permissions, (_) => false);
-      }
-    }
   }
 
   @override
