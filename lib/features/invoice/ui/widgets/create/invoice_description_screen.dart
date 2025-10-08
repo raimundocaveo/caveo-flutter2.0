@@ -82,8 +82,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
             SizedBox(height: Tokens.spacing.s8),
             OutlineTextInput(
               minLines: 4,
-              maxLength: 255,
-              maxLines: 8,
+              maxLines: 16,
               controller: _valueController,
               onChanged: (value) {
                 if (!_wasEdited) {
