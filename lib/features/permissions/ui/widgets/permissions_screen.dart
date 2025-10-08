@@ -31,9 +31,9 @@ class PermissionsScreen extends StatefulWidget {
   State<PermissionsScreen> createState() => _PermissionsScreenState();
 }
 
- class _PermissionsScreenState extends State<PermissionsScreen>
+class _PermissionsScreenState extends State<PermissionsScreen>
     with WidgetsBindingObserver {
-  late final PermissionsViewModel viewModel;
+  //final PermissionsViewModel viewModel;
 
   @override
   void initState() {
@@ -41,12 +41,13 @@ class PermissionsScreen extends StatefulWidget {
     WidgetsBinding.instance.addObserver(this);
 
     final viewModel = context.read<PermissionsViewModel>();
-    viewModel.getLocationPermission();
-    if (Platform.isIOS) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        viewModel.getActivityPermission();
-      });
-    }
+    viewModel.checkExistingPermissions();
+    // viewModel.getLocationPermission();
+    // if (Platform.isIOS) {
+    //   WidgetsBinding.instance.addPostFrameCallback((_) {
+    //     viewModel.getActivityPermission();
+    //   });
+    // }
   }
 
   @override
@@ -100,6 +101,28 @@ class PermissionsScreen extends StatefulWidget {
     Navigator.pushReplacementNamed(context, SplashFactory.route);
   }
 
+  Future<void> _requestPermissions() async {
+    final viewModel = context.read<PermissionsViewModel>();
+
+    // Request location first
+    await viewModel.getLocationPermission();
+
+    // Then request activity on iOS
+    if (Platform.isIOS) {
+      await viewModel.getActivityPermission();
+    }
+
+    // Check if all are granted after requesting
+    final allGranted = Platform.isIOS
+        ? (viewModel.locationPermissionDisabled &&
+            viewModel.activityPermissionDisabled)
+        : viewModel.locationPermissionDisabled;
+
+    if (allGranted) {
+      _handlePermissionsCompleted();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PermissionsViewModel>();
@@ -141,7 +164,7 @@ class PermissionsScreen extends StatefulWidget {
         bottomNavigationBar: PermissionsRoundedFooter(
           locationPermissionDisabled: viewModel.locationPermissionDisabled,
           activityPermissionDisabled: viewModel.activityPermissionDisabled,
-          handlePermissionsCompleted: _handlePermissionsCompleted,
+          handlePermissionsCompleted: _requestPermissions,
         ),
       ),
     );

@@ -5,8 +5,12 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../features/geolocation/data/services/geolocator_service_impl.dart';
 import '../features/permissions/data/services/get_activity_permission_service_impl.dart';
+import '../features/permissions/data/services/get_activity_permission_status_service_impl.dart';
 import '../features/permissions/data/services/get_location_permission_service_impl.dart';
+import '../features/permissions/data/services/get_location_permission_status_service_impl.dart';
+import '../features/permissions/domain/use_cases/get_activity_permission_status_use_case_impl.dart';
 import '../features/permissions/domain/use_cases/get_activity_permission_use_case_impl.dart';
+import '../features/permissions/domain/use_cases/get_location_permission_status_use_case_impl.dart';
 import '../features/permissions/domain/use_cases/get_location_permission_use_case_impl.dart';
 import '../features/permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../features/splash/splash_factory.dart';
@@ -21,6 +25,7 @@ import '../support/utils/permissions_lifecycle_observer.dart';
 import '../support/utils/session_manager.dart';
 import '../support/utils/terms_guarded_route_wrapper.dart';
 import 'services/v2/async_http_client.dart';
+
 
 final RouteObserver<ModalRoute<dynamic>> routeObserver =
     RouteObserver<ModalRoute<dynamic>>();
@@ -46,6 +51,12 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
       activityUseCase: GetActivityPermissionUseCaseImpl(
         service: GetActivityPermissionServiceImpl(),
       ),
+      locationStatusUseCase: GetLocationPermissionStatusUseCaseImpl(
+        service: GetLocationPermissionStatusServiceImpl(),
+      ),
+      activityStatusUseCase: GetActivityPermissionStatusUseCaseImpl(
+        service: GetActivityPermissionStatusServiceImpl(),
+      ),
     );
   }
 
@@ -62,6 +73,12 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
       ),
       activityUseCase: GetActivityPermissionUseCaseImpl(
         service: GetActivityPermissionServiceImpl(),
+      ),
+      locationStatusUseCase: GetLocationPermissionStatusUseCaseImpl(
+        service: GetLocationPermissionStatusServiceImpl(),
+      ),
+      activityStatusUseCase: GetActivityPermissionStatusUseCaseImpl(
+        service: GetActivityPermissionStatusServiceImpl(),
       ),
     );
 
