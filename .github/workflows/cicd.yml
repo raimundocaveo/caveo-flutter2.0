@@ -182,6 +182,13 @@ jobs:
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 1
 
+      - name: 📤 Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk-artifact
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 1
+
       # Publica o wrapper gerado para ser reutilizado no release
       - name: 📤 Upload Android Directory Artifact (wrapper only)
         uses: actions/upload-artifact@v4
@@ -214,6 +221,18 @@ jobs:
         with:
           name: android-dir-artifact
           path: android/
+
+      - name: 📦 Download App Bundle Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-artifacts
+          path: build/app/outputs/bundle/release/
+          
+      - name: 📦 Download APK Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk-artifact
+          path: build/app/outputs/flutter-apk/
 
       - name: ☕ Setup Java
         uses: actions/setup-java@v4
