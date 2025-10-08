@@ -3,6 +3,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../../../support/extensions/async_result_exception.dart';
+import '../../../.env.dart' as env;
 import '../data/enums/terms_kind_enum.dart';
 import '../data/models/get_terms_response.dart';
 import 'terms_service.dart';
@@ -39,7 +40,12 @@ class TermsServiceImpl implements TermsService {
 
   AsyncResult<Map<String, dynamic>> getIpInfo() async {
     try {
-      final result = await Dio().get('https://ipinfo.io/json');
+      final dio = Dio();
+      const token = env.IP_INFO_TOKEN;
+
+      dio.options.headers['Authorization'] = 'Bearer $token';
+
+      final result = await dio.get('https://ipinfo.io/json');
 
       if (result.statusCode != 200) {
         return Failure(AsyncResultException('Erro ao buscar IP'));
@@ -56,7 +62,8 @@ class TermsServiceImpl implements TermsService {
   }
 
   @override
-  AsyncResult<void> acceptTerms(List<int> termIds, double latitude, double longitude) async {
+  AsyncResult<void> acceptTerms(
+      List<int> termIds, double latitude, double longitude) async {
     try {
       final ipAddress = await getIpInfo();
 
