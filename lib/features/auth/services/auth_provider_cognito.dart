@@ -337,6 +337,10 @@ final class AuthProviderCognito implements AuthProvider {
         return Failure(Exception('Código expirado, solicite um novo código'));
       }
 
+      if (response['__type'] == 'CodeMismatchException') {
+        return Failure(Exception('Código de confirmação incorreto'));
+      }
+      
       return Failure(e);
     } on Exception catch (e) {
       return Failure(e);

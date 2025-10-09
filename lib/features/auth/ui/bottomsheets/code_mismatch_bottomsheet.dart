@@ -18,11 +18,11 @@ class CodeMismatchBottomsheetWidget extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Tokens.colors.success.s500,
+              color: Tokens.colors.error.s500,
               shape: BoxShape.circle,
             ),
             child: Icon(
-              Icons.check_circle,
+              Icons.error_outline,
               color: Tokens.colors.brandWhite.s100,
               size: 64,
             ),
