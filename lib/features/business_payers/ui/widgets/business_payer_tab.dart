@@ -59,6 +59,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
+                  trayOptions: [Text('teste')],
                   onTap: () {
                     invoiceFormViewModel.updatePayer(
                       PayerEntity.createBusinessPayer(
@@ -146,6 +147,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
       child: BusinessPayerItemWidget(
         documentNumber: 'Carregando...',
         enterpriseName: 'Carregando...',
+        trayOptions: const [],
         onTap: () {},
       ),
     );
