@@ -1,3 +1,5 @@
+import '../entity/permission_status_entity.dart';
+
 abstract interface class GetActivityPermissionStatusService {
-  Future<bool> getActivityPermissionStatus();
+  Future<PermissionEntity> getActivityPermissionStatus();
 }

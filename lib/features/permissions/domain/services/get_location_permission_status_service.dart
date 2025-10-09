@@ -1,3 +1,5 @@
+import '../entity/permission_status_entity.dart';
+
 abstract interface class GetLocationPermissionStatusService {
-  Future<bool> getLocationPermissionStatus();
+  Future<PermissionEntity> getLocationPermissionStatus();
 }

@@ -106,13 +106,9 @@ class _SignInViewControllerState extends State<SignInViewController> {
           await GetBankAccountStatusUseCase(routes: BankingRoutes())
               .getBankAccountStatus();
 
-      final locationResult = await permissionsViewModel.getLocationPermission();
-      final activityResult = await permissionsViewModel.getActivityPermission();
+      final hasLocation = permissionsViewModel.locationPermissionStatus.statusGranted;
+      final hasActivity = permissionsViewModel.activityPermissionStatus.statusGranted;
 
-      final hasLocation =
-          locationResult.fold((success) => success, (failure) => false);
-      final hasActivity =
-          activityResult.fold((success) => success, (failure) => false);
       final allGranted =
           Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
 

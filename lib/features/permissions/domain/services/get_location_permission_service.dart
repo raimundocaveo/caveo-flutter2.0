@@ -1,5 +1,3 @@
-import 'package:result_dart/result_dart.dart';
-
 abstract interface class GetLocationPermissionService {
-  AsyncResult<bool> getLocationPermission();
+  Future<bool> getLocationPermission();
 }

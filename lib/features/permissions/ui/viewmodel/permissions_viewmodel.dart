@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:result_dart/result_dart.dart';
 
+import '../../domain/entity/permission_status_entity.dart';
 import '../../domain/use_cases/get_activity_permission_status_use_case.dart';
 import '../../domain/use_cases/get_activity_permission_use_case.dart';
 import '../../domain/use_cases/get_location_permission_status_use_case.dart';
@@ -14,8 +14,9 @@ class PermissionsViewModel extends ChangeNotifier {
   final GetLocationPermissionStatusUseCase locationStatusUseCase;
   final GetActivityPermissionStatusUseCase activityStatusUseCase;
 
-  bool locationPermissionDisabled = false;
-  bool activityPermissionDisabled = false;
+  late PermissionEntity locationPermissionStatus;
+  late PermissionEntity activityPermissionStatus;
+
   bool hasPermissions = false;
 
   PermissionsViewModel({
@@ -33,51 +34,51 @@ class PermissionsViewModel extends ChangeNotifier {
   }
 
   Future<void> checkExistingPermissions() async {
-    await _checkLocationPermissionStatus();
+    await checkLocationPermissionStatus();
     if (Platform.isIOS) {
-      await _checkActivityPermissionStatus();
+      await checkActivityPermissionStatus();
     }
   }
 
-  Future<void> _checkLocationPermissionStatus() async {
+  Future<void> checkLocationPermissionStatus() async {
     final status = await locationStatusUseCase.getLocationPermissionStatus();
-    locationPermissionDisabled = status;
+    locationPermissionStatus = status;
     notifyListeners();
   }
 
-  Future<void> _checkActivityPermissionStatus() async {
+  Future<void> checkActivityPermissionStatus() async {
     final status = await activityStatusUseCase.getActivityPermissionStatus();
-    activityPermissionDisabled = status;
+    activityPermissionStatus = status;
     notifyListeners();
   }
 
-  AsyncResult<bool> getLocationPermission() async {
-    return await locationUseCase.getLocationPermission().fold(
-      (success) {
-        locationPermissionDisabled = true;
-        notifyListeners();
-        return const Success(true);
-      },
-      (failure) {
-        locationPermissionDisabled = false;
-        notifyListeners();
-        return Failure(failure);
-      },
-    );
+  Future<void> requestPermission(PermissionType type) async {
+    if (type == PermissionType.location) {
+      await getLocationPermission();
+    } else {
+      await getActivityPermission();
+    }
   }
 
-  AsyncResult<bool> getActivityPermission() async {
-    return await activityUseCase.getActivityPermission().fold(
-      (success) {
-        activityPermissionDisabled = true;
-        notifyListeners();
-        return const Success(true);
-      },
-      (failure) {
-        activityPermissionDisabled = false;
-        notifyListeners();
-        return Failure(failure);
-      },
+  Future<bool> getLocationPermission() async {
+    final result = await locationUseCase.getLocationPermission();
+    locationPermissionStatus = PermissionEntity(
+      type: PermissionType.location,
+      statusPermanentlyDenied: false,
+      statusGranted: result,
     );
+    notifyListeners();
+    return result;
+  }
+
+  Future<bool> getActivityPermission() async {
+    final result = await activityUseCase.getActivityPermission();
+    activityPermissionStatus = PermissionEntity(
+      type: PermissionType.activity,
+      statusPermanentlyDenied: false,
+      statusGranted: result,
+    );
+    notifyListeners();
+    return result;
   }
 }

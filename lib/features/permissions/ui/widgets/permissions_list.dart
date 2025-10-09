@@ -34,7 +34,7 @@ class PermissionsList extends StatelessWidget {
           title: 'Localização',
           description:
               'Geolocalização do seu aparelho para acompanharmos e fornecermos serviços especializados. ',
-          value: viewModel.locationPermissionDisabled,
+          value: viewModel.locationPermissionStatus.statusGranted,
           onTap: onLocationTap,
           onChanged: (value) => onLocationTap(),
         ),
@@ -44,7 +44,7 @@ class PermissionsList extends StatelessWidget {
             title: 'Acompanhamento de atividade',
             description:
                 'Acompanhamento de sua atividade no app para melhorarmos a experiência como um todo. ',
-            value: viewModel.activityPermissionDisabled,
+            value: viewModel.activityPermissionStatus.statusGranted,
             onTap: onActivityTap,
             onChanged: (value) => onActivityTap(),
           ),

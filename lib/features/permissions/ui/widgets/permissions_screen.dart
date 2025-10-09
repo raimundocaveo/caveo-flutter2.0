@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../splash/splash_factory.dart';
+import '../../domain/entity/permission_status_entity.dart';
 import '../viewmodel/permissions_viewmodel.dart';
 import 'activity_permissions_tray_description.dart';
 import 'location_permissions_tray_description.dart';
@@ -33,21 +34,17 @@ class PermissionsScreen extends StatefulWidget {
 
 class _PermissionsScreenState extends State<PermissionsScreen>
     with WidgetsBindingObserver {
-  //final PermissionsViewModel viewModel;
+  late final PermissionsViewModel viewModel;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
 
-    final viewModel = context.read<PermissionsViewModel>();
-    viewModel.checkExistingPermissions();
-    // viewModel.getLocationPermission();
-    // if (Platform.isIOS) {
-    //   WidgetsBinding.instance.addPostFrameCallback((_) {
-    //     viewModel.getActivityPermission();
-    //   });
-    // }
+    viewModel = context.read<PermissionsViewModel>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      viewModel.checkExistingPermissions();
+    });
   }
 
   @override
@@ -61,10 +58,9 @@ class _PermissionsScreenState extends State<PermissionsScreen>
     super.didChangeAppLifecycleState(state);
 
     if (state == AppLifecycleState.resumed) {
-      final viewModel = context.read<PermissionsViewModel>();
-      viewModel.getLocationPermission();
+      viewModel.checkLocationPermissionStatus();
       if (Platform.isIOS) {
-        viewModel.getActivityPermission();
+        viewModel.checkActivityPermissionStatus();
       }
     }
   }
@@ -76,7 +72,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
         title: 'Como permitir a localização no seu dispositivo',
         description: const LocationPermissionsTrayDescription(),
         onButtonPressed: () {
-          openAppSettings();
+          _handlePermissionsRequest(viewModel.locationPermissionStatus);
         },
       ),
     );
@@ -89,34 +85,35 @@ class _PermissionsScreenState extends State<PermissionsScreen>
         title: 'Como permitir o acompanhamento de atividade no seu dispositivo',
         description: const ActivityPermissionsTrayDescription(),
         onButtonPressed: () {
-          openAppSettings();
+          _handlePermissionsRequest(viewModel.activityPermissionStatus);
         },
       ),
     );
   }
 
+  void _handlePermissionsRequest(PermissionEntity permission) {
+    if (permission.statusPermanentlyDenied) {
+      openAppSettings();
+    }
+    viewModel.requestPermission(permission.type);
+  }
+
   void _handlePermissionsCompleted() {
-    final viewModel = context.read<PermissionsViewModel>();
     viewModel.setHasPermissionsToTrue();
     Navigator.pushReplacementNamed(context, SplashFactory.route);
   }
 
   Future<void> _requestPermissions() async {
-    final viewModel = context.read<PermissionsViewModel>();
+    await viewModel.checkLocationPermissionStatus();
 
-    // Request location first
-    await viewModel.getLocationPermission();
-
-    // Then request activity on iOS
     if (Platform.isIOS) {
-      await viewModel.getActivityPermission();
+      await viewModel.checkActivityPermissionStatus();
     }
 
-    // Check if all are granted after requesting
     final allGranted = Platform.isIOS
-        ? (viewModel.locationPermissionDisabled &&
-            viewModel.activityPermissionDisabled)
-        : viewModel.locationPermissionDisabled;
+        ? (viewModel.locationPermissionStatus.statusGranted &&
+            viewModel.activityPermissionStatus.statusGranted)
+        : viewModel.locationPermissionStatus.statusGranted;
 
     if (allGranted) {
       _handlePermissionsCompleted();
@@ -126,7 +123,6 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PermissionsViewModel>();
-
     return SafeArea(
       top: false,
       child: Scaffold(
@@ -162,8 +158,10 @@ class _PermissionsScreenState extends State<PermissionsScreen>
           ),
         ),
         bottomNavigationBar: PermissionsRoundedFooter(
-          locationPermissionDisabled: viewModel.locationPermissionDisabled,
-          activityPermissionDisabled: viewModel.activityPermissionDisabled,
+          locationPermissionDisabled:
+              viewModel.locationPermissionStatus.statusGranted,
+          activityPermissionDisabled:
+              viewModel.activityPermissionStatus.statusGranted,
           handlePermissionsCompleted: _requestPermissions,
         ),
       ),

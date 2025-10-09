@@ -19,13 +19,12 @@ import '../features/terms/services/terms_service_impl.dart';
 import '../features/terms/terms_viewmodel.dart';
 import '../support/styles/application_themes.dart';
 import '../support/utils/app_router_observer.dart';
+import '../support/utils/app_routes.dart';
 import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
-import '../support/utils/permissions_lifecycle_observer.dart';
 import '../support/utils/session_manager.dart';
 import '../support/utils/terms_guarded_route_wrapper.dart';
 import 'services/v2/async_http_client.dart';
-
 
 final RouteObserver<ModalRoute<dynamic>> routeObserver =
     RouteObserver<ModalRoute<dynamic>>();
@@ -43,6 +42,8 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+
+    WidgetsBinding.instance.addObserver(this);
 
     permissionsViewModel = PermissionsViewModel(
       locationUseCase: GetLocationPermissionUseCaseImpl(
@@ -62,30 +63,46 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    final permissionsViewModel = PermissionsViewModel(
-      locationUseCase: GetLocationPermissionUseCaseImpl(
-        service: GetLocationPermissionServiceImpl(),
-      ),
-      activityUseCase: GetActivityPermissionUseCaseImpl(
-        service: GetActivityPermissionServiceImpl(),
-      ),
-      locationStatusUseCase: GetLocationPermissionStatusUseCaseImpl(
-        service: GetLocationPermissionStatusServiceImpl(),
-      ),
-      activityStatusUseCase: GetActivityPermissionStatusUseCaseImpl(
-        service: GetActivityPermissionStatusServiceImpl(),
-      ),
-    );
+  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed) {
+      await permissionsViewModel.checkExistingPermissions();
 
+      if (!mounted) return;
+      if (!SessionManager.instance.hasSession) return;
+
+      final locationGranted =
+          permissionsViewModel.locationPermissionStatus.statusGranted;
+      final activityGranted =
+          permissionsViewModel.activityPermissionStatus.statusGranted;
+
+      final allGranted = Platform.isIOS
+          ? (locationGranted && activityGranted)
+          : locationGranted;
+
+      if (!allGranted) {
+        final navigator = MobileRouter.navigatorKey.currentState;
+        if (navigator != null) {
+          await navigator.pushNamedAndRemoveUntil(
+            AppRoutes.permissions,
+            (_) => false,
+          );
+        }
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     bool canShowTerms() {
-      final locationDisabled = !permissionsViewModel.locationPermissionDisabled;
+      final locationDisabled =
+          !permissionsViewModel.locationPermissionStatus.statusGranted;
       final activityDisabled = Platform.isIOS
-          ? !permissionsViewModel.activityPermissionDisabled
+          ? !permissionsViewModel.activityPermissionStatus.statusGranted
           : false;
       return !(locationDisabled || activityDisabled);
     }
@@ -95,20 +112,17 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
       navigatorKey: MobileRouter.navigatorKey,
       theme: ApplicationThemes.theme,
       debugShowCheckedModeBanner: false,
-      home: PermissionsLifecycleObserver(
-          viewModel: permissionsViewModel,
-          sessionManager: SessionManager.instance,
-          child: TermsGuardedRouteWrapper(
-            sessionManager: SessionManager.instance,
-            termsRepository: TermsRepositoryImpl(
-              getGeolocationRepository: GeolocatorServiceImpl(),
-              termsService: TermsServiceImpl(
-                httpClient: AsyncHttpClientPainelAdmin(),
-              ),
-            ),
-            canShowTerms: canShowTerms,
-            child: SplashFactory.splash(),
-          )),
+      home: TermsGuardedRouteWrapper(
+        sessionManager: SessionManager.instance,
+        termsRepository: TermsRepositoryImpl(
+          getGeolocationRepository: GeolocatorServiceImpl(),
+          termsService: TermsServiceImpl(
+            httpClient: AsyncHttpClientPainelAdmin(),
+          ),
+        ),
+        canShowTerms: canShowTerms,
+        child: SplashFactory.splash(),
+      ),
       supportedLocales: Localization.supportedLocales,
       localizationsDelegates: Localization.localizationsDelegates,
       onGenerateTitle: (context) => Localize.instance.of(context).appTitle,

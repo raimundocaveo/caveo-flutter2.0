@@ -88,8 +88,8 @@ class SplashViewModel extends SplashProtocol {
 
   @override
   Future<bool> verifyIfHasPermissions() async {
-    final activityPermission = permissionsViewModel.activityPermissionDisabled;
-    final locationPermission = permissionsViewModel.locationPermissionDisabled;
+    final activityPermission = permissionsViewModel.activityPermissionStatus.statusGranted;
+    final locationPermission = permissionsViewModel.locationPermissionStatus.statusGranted;
 
     final allRequiredPermissionsGranted = Platform.isIOS
         ? (activityPermission && locationPermission)

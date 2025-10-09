@@ -64,17 +64,15 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
     final locationResult = await _permissionsViewModel.getLocationPermission();
     final activityResult = await _permissionsViewModel.getActivityPermission();
 
-    final hasLocation =
-        locationResult.fold((success) => success, (failure) => false);
-    final hasActivity =
-        activityResult.fold((success) => success, (failure) => false);
+    final hasLocation = locationResult;
+    final hasActivity = activityResult;
     final allGranted =
         Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
 
     if (!mounted) return;
 
     if (!allGranted) {
-      await Navigator.pushReplacementNamed(context, AppRoutes.permissions);
+      await Navigator.of(context).pushReplacementNamed(AppRoutes.permissions);
     }
   }
 
