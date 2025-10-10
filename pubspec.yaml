@@ -88,10 +88,12 @@ dependencies:
   flutter_native_splash: ^2.3.10
   carousel_slider: ^5.0.0
   amazon_cognito_identity_dart_2: ^3.8.1
+  permission_handler: ^11.3.1
   mocktail: ^1.0.4
   skeletonizer: ^1.4.3
   infinite_scroll_pagination: ^4.1.0
   month_picker_dialog: ^2.12.0
+  geolocator: ^11.1.0
 
 dependency_overrides:
   ffi: 2.0.1

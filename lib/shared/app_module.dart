@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/domain/entities/user_profile.dart';
-import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
-import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
-import '../features/business_payers/providers/payer_provider.dart';
-import '../features/invoice/providers/invoice_provider.dart';
-import '../features/net_income/providers/net_income_provider.dart';
 import '../features/app_informations/data/repositories/app_informations_repository.dart';
 import '../features/app_informations/data/repositories/app_informations_repository_impl.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/auth/services/auth_storage.dart';
 import '../features/auth/services/auth_storage_impl.dart';
+import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
+import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
+import '../features/business_payers/providers/payer_provider.dart';
+import '../features/invoice/providers/invoice_provider.dart';
+import '../features/net_income/providers/net_income_provider.dart';
+import '../features/permissions/providers/permissions_provider.dart';
 import '../features/splash/view_model/splash_viewmodel.dart';
 import '../features/terms/providers/terms_providers.dart';
 import '../features/terms/repositories/terms_repository.dart';
@@ -153,6 +154,7 @@ class AppModule extends StatelessWidget {
             context.read<TermsRepository>(),
           ),
         ),
+        ...PermissionsProvider().execute(),
         ...OnboardingProviders().execute(),
         ...authProviders,
         ...NetIncomeProvider().execute(),

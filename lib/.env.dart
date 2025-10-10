@@ -43,3 +43,5 @@ const API_KEY_OCR_PRODUCTION = '0b8582b8-3dcc-449f-be42-c4c49bc46b1c';
 const COGNITO_CLIENT_ID_STAGING = '17vgaruvoknb2dk2mn78khvirk';
 
 const COGNITO_CLIENT_ID_PRODUCTION = '54g2s7kdtf9p0mfp2cau2unq7s';
+
+const IP_INFO_TOKEN = 'e008bc4f1a00f0';

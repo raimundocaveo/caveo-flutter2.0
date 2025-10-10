@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter_svg/svg.dart';
 
-import '../../../design-system/tokens.dart';
-import '../../../support/utils/constants.dart';
 import '../widgets/splash_animation_widget.dart';
 
 abstract class SplashViewModelProtocol {}
