@@ -35,6 +35,9 @@ class PermissionsScreen extends StatefulWidget {
 class _PermissionsScreenState extends State<PermissionsScreen>
     with WidgetsBindingObserver {
   late final PermissionsViewModel viewModel;
+  bool _isModalShowing = false;
+  bool _previousLocationStatus = false;
+  bool _previousActivityStatus = false;
 
   @override
   void initState() {
@@ -44,14 +47,21 @@ class _PermissionsScreenState extends State<PermissionsScreen>
     viewModel = context.read<PermissionsViewModel>();
     viewModel.isPermissionsScreenActive = true;
 
+    viewModel.addListener(_onPermissionStatusChanged);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.checkExistingPermissions();
+      _previousLocationStatus =
+          viewModel.locationPermissionStatus.statusGranted;
+      _previousActivityStatus =
+          viewModel.activityPermissionStatus.statusGranted;
     });
   }
 
   @override
   void dispose() {
     viewModel.isPermissionsScreenActive = false;
+    viewModel.removeListener(_onPermissionStatusChanged);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -68,7 +78,34 @@ class _PermissionsScreenState extends State<PermissionsScreen>
     }
   }
 
+  void _onPermissionStatusChanged() {
+    final currentLocationStatus =
+        viewModel.locationPermissionStatus.statusGranted;
+    final currentActivityStatus =
+        viewModel.activityPermissionStatus.statusGranted;
+
+    // Check if location permission changed from false to true
+    if (!_previousLocationStatus && currentLocationStatus && _isModalShowing) {
+      Navigator.of(context).pop();
+      _isModalShowing = false;
+    }
+
+    // Check if activity permission changed from false to true (iOS only)
+    if (Platform.isIOS &&
+        !_previousActivityStatus &&
+        currentActivityStatus &&
+        _isModalShowing) {
+      Navigator.of(context).pop();
+      _isModalShowing = false;
+    }
+
+    // Update previous states
+    _previousLocationStatus = currentLocationStatus;
+    _previousActivityStatus = currentActivityStatus;
+  }
+
   void _showTrayLocationModal() {
+    _isModalShowing = true;
     showModalBottomSheet(
       context: context,
       builder: (context) => PermissionsTray(
@@ -78,10 +115,13 @@ class _PermissionsScreenState extends State<PermissionsScreen>
           _handlePermissionsRequest(viewModel.locationPermissionStatus);
         },
       ),
-    );
+    ).then((_) {
+      _isModalShowing = true;
+    });
   }
 
   void _showTrayActivityModal() {
+    _isModalShowing = true;
     showModalBottomSheet(
       context: context,
       builder: (context) => PermissionsTray(
@@ -91,7 +131,9 @@ class _PermissionsScreenState extends State<PermissionsScreen>
           _handlePermissionsRequest(viewModel.activityPermissionStatus);
         },
       ),
-    );
+    ).then((_) {
+      _isModalShowing = true;
+    });
   }
 
   void _handlePermissionsRequest(PermissionEntity permission) {
