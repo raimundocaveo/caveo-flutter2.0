@@ -47,6 +47,7 @@ import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
 import '../../features/payer/ui/payer_screen.dart';
+import '../../features/permissions/ui/widgets/permissions_screen.dart';
 import '../../features/profile/profile_account_factory.dart';
 import '../../features/register_company/di/register_company_factory.dart';
 import '../../features/register_company/models/register_arguments.dart';
@@ -87,7 +88,7 @@ import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
-import 'app_routes.dart';
+import '../../support/utils/app_routes.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -99,6 +100,9 @@ class MobileRouter {
   static final removeAllPredicate = ((Route route) => false);
 
   static final Map<String, WidgetBuilder> routes = {
+    //PERMISSIONS
+    AppRoutes.permissions: (_) => const PermissionsScreen(),
+
     //ONBOARDING
     // OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
 

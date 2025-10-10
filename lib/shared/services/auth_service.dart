@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../.env.dart' as env;
 import '../../api/setup/api_host.dart';
 import '../../api/setup/api_provider.dart';
 import '../../api/setup/endpoint.dart';
@@ -16,6 +17,8 @@ enum AuthenticationStatus {
   connected,
   never_connected,
   not_authorized,
+  neverConnected,
+  notAuthorized,
   unknown
 }
 
@@ -191,7 +194,10 @@ class AuthService extends AuthServiceProtocol {
     var ipAddress = '';
 
     try {
-      final response = await Dio().get('https://ipinfo.io/json');
+      final dio = Dio();
+      const token = env.IP_INFO_TOKEN;
+      dio.options.headers['Authorization'] = 'Bearer $token';
+      final response = await dio.get('https://ipinfo.io/json');
       ipAddress = response.data['ip'];
     } on DioException catch (e) {
       final message = e.response?.data['message'] ?? 'Erro ao obter o IP';

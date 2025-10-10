@@ -1,5 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 
+import '../../geolocation/domain/services/get_geolocation_service.dart';
 import '../data/enums/terms_kind_enum.dart';
 import '../data/models/get_terms_response.dart';
 import '../services/terms_service.dart';
@@ -7,10 +8,13 @@ import 'terms_repository.dart';
 
 class TermsRepositoryImpl implements TermsRepository {
   final TermsService _termsService;
+  final GetGeolocationService _getGeolocationService;
 
   TermsRepositoryImpl({
     required TermsService termsService,
-  }) : _termsService = termsService;
+    required GetGeolocationService getGeolocationRepository,
+  })  : _termsService = termsService,
+        _getGeolocationService = getGeolocationRepository;
 
   @override
   AsyncResult<GetTermsResponse> getTerms() async {
@@ -31,7 +35,17 @@ class TermsRepositoryImpl implements TermsRepository {
 
   @override
   AsyncResult<void> acceptTerms(List<int> termIds) async {
-    final response = await _termsService.acceptTerms(termIds);
+    final geolocation = await _getGeolocationService.getGeolocation();
+
+    if (geolocation.isError()) {
+      return Failure(Exception('Erro ao buscar geolocalização'));
+    }
+
+    final latitude = geolocation.getOrThrow().latitude;
+    final longitude = geolocation.getOrThrow().longitude;
+
+    final response =
+        await _termsService.acceptTerms(termIds, latitude, longitude);
 
     if (response.isError()) {
       return Failure(Exception('Erro ao aceitar termos'));
