@@ -96,7 +96,6 @@ dependencies:
 dependency_overrides:
   ffi: 2.0.1
   built_value: 8.6.3
-  intl: 0.19.0
 
 dev_dependencies:
   flutter_test:
@@ -123,7 +122,6 @@ flutter:
     - assets/images/png/
     - assets/images/svg/
     - assets/animations/
-    - shorebird.yaml
   fonts:
     - family: CaveoIcons
       fonts:

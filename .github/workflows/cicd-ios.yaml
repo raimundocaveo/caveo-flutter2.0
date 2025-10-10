@@ -1,0 +1,110 @@
+name: 🍎 CI/CD - iOS Build & Release
+
+on:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: "3.16.9" # ajuste conforme seu projeto
+
+jobs:
+  # ========================================
+  # JOB 1: CONTINUOUS INTEGRATION (CI)
+  # ========================================
+  ci-ios:
+    name: 🧪 Continuous Integration (iOS)
+    runs-on: macos-latest
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🔍 Debug Info
+        run: |
+          echo "🔍 DEBUG INFORMATION:"
+          echo "Working Directory: $(pwd)"
+          echo "Estrutura completa:"
+          ls -la
+          echo ""
+          echo "Verificando pubspec.yaml:"
+          [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado" || echo "❌ pubspec.yaml não encontrado"
+          echo ""
+          echo "Verificando ios/:"
+          [ -d "ios" ] && echo "✅ Pasta ios encontrada" || echo "❌ Pasta ios não encontrada"
+          if [ -d "ios" ]; then
+            echo "Conteúdo de ios/:"
+            ls -la ios/
+            echo ""
+            echo "Verificando Podfile:"
+            [ -f "ios/Podfile" ] && echo "✅ Podfile encontrado" || echo "❌ Podfile não encontrado"
+          fi
+
+      - name: 🛠️ Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 🧪 Flutter Doctor
+        run: flutter doctor -v
+
+      - name: 📦 Install Dependencies
+        run: flutter pub get
+
+  # ========================================
+  # JOB 2: BUILD & RELEASE IOS (SHOREBIRD)
+  # ========================================
+  build-and-release-ios:
+    name: 🍎 Build & Release iOS (Shorebird)
+    runs-on: macos-latest
+    needs: ci-ios
+    if: github.ref == 'refs/heads/develop'
+    env:
+      SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🛠️ Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 🧰 Setup Xcode & CocoaPods
+        run: |
+          echo "📦 Atualizando CocoaPods..."
+          sudo gem install cocoapods
+          pod --version
+          echo "📦 Instalando pods do projeto..."
+          cd ios && pod install && cd ..
+
+      - name: 🏗️ Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1.0.1
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: 🔐 Authenticate Shorebird
+        run: shorebird login --token "$SHOREBIRD_TOKEN"
+
+      - name: ⚙️ Initialize Shorebird
+        run: shorebird init
+
+      - name: 🏗️ Build iOS (no-sign)
+        run: shorebird build ios --release --no-codesign --verbose
+
+      - name: 🚀 Release iOS to Shorebird
+        uses: shorebirdtech/shorebird-release@v1
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          platform: ios
+          args: "--verbose"
+
+      - name: 📤 Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa-artifact
+          path: build/ios/ipa/
+          retention-days: 1
