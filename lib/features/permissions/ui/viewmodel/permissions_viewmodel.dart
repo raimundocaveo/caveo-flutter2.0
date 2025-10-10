@@ -16,6 +16,7 @@ class PermissionsViewModel extends ChangeNotifier {
 
   late PermissionEntity locationPermissionStatus;
   late PermissionEntity activityPermissionStatus;
+  bool isPermissionsScreenActive = false;
 
   bool hasPermissions = false;
 

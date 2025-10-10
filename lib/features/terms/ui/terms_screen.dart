@@ -70,7 +70,8 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
         Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
 
     if (!mounted) return;
-
+    final currentRouteName = ModalRoute.of(context)?.settings.name;
+    if (currentRouteName == AppRoutes.permissions) return;
     if (!allGranted) {
       await Navigator.of(context).pushReplacementNamed(AppRoutes.permissions);
     }

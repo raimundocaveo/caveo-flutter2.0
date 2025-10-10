@@ -42,6 +42,8 @@ class _PermissionsScreenState extends State<PermissionsScreen>
     WidgetsBinding.instance.addObserver(this);
 
     viewModel = context.read<PermissionsViewModel>();
+    viewModel.isPermissionsScreenActive = true;
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.checkExistingPermissions();
     });
@@ -49,6 +51,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
   @override
   void dispose() {
+    viewModel.isPermissionsScreenActive = false;
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -92,7 +95,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   }
 
   void _handlePermissionsRequest(PermissionEntity permission) {
-    if (permission.statusPermanentlyDenied) {
+    if (permission.statusPermanentlyDenied || permission.statusGranted) {
       openAppSettings();
     }
     viewModel.requestPermission(permission.type);
@@ -123,47 +126,44 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PermissionsViewModel>();
-    return SafeArea(
-      top: false,
-      child: Scaffold(
-        backgroundColor: Tokens.colors.lightBackground.s50,
-        extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          backgroundColor: Tokens.colors.darkBackground.s500,
-          surfaceTintColor: Tokens.colors.darkBackground.s500,
-          automaticallyImplyLeading: false,
-          elevation: 0,
-          toolbarHeight: 0,
-        ),
-        body: SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
-          child: Column(
-            children: [
-              HeaderBackground(
-                title: const PermissionTitle(),
-                backgroundColor: Tokens.colors.darkBackground.s500,
-                descriptionColor: Tokens.colors.neutralLight.s600,
+    return Scaffold(
+      backgroundColor: Tokens.colors.lightBackground.s50,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Tokens.colors.darkBackground.s500,
+        surfaceTintColor: Tokens.colors.darkBackground.s500,
+        automaticallyImplyLeading: false,
+        elevation: 0,
+        toolbarHeight: 0,
+      ),
+      body: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(),
+        child: Column(
+          children: [
+            HeaderBackground(
+              title: const PermissionTitle(),
+              backgroundColor: Tokens.colors.darkBackground.s500,
+              descriptionColor: Tokens.colors.neutralLight.s600,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: Tokens.spacing.s20,
+                vertical: Tokens.spacing.s32,
               ),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: Tokens.spacing.s20,
-                  vertical: Tokens.spacing.s32,
-                ),
-                child: PermissionsList(
-                  onLocationTap: _showTrayLocationModal,
-                  onActivityTap: _showTrayActivityModal,
-                ),
+              child: PermissionsList(
+                onLocationTap: _showTrayLocationModal,
+                onActivityTap: _showTrayActivityModal,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-        bottomNavigationBar: PermissionsRoundedFooter(
-          locationPermissionDisabled:
-              viewModel.locationPermissionStatus.statusGranted,
-          activityPermissionDisabled:
-              viewModel.activityPermissionStatus.statusGranted,
-          handlePermissionsCompleted: _requestPermissions,
-        ),
+      ),
+      bottomNavigationBar: PermissionsRoundedFooter(
+        locationPermissionDisabled:
+            viewModel.locationPermissionStatus.statusGranted,
+        activityPermissionDisabled:
+            viewModel.activityPermissionStatus.statusGranted,
+        handlePermissionsCompleted: _requestPermissions,
       ),
     );
   }

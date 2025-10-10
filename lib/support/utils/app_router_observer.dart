@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../features/permissions/ui/viewmodel/permissions_viewmodel.dart';
+import '../../features/permissions/ui/widgets/permissions_screen.dart';
 import '../../features/terms/terms_viewmodel.dart';
 import '../../features/terms/ui/terms_screen.dart';
 import 'app_routes.dart';
@@ -14,6 +15,7 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
   final PermissionsViewModel permissionsViewModel;
 
   bool _isShowingTerms = false;
+  String? currentRouteName;
 
   AppRouteObserver({
     required this.viewModel,
@@ -23,10 +25,16 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
 
   @override
   void didPush(Route route, Route? previousRoute) {
+    if (route.settings.name != null) {
+      currentRouteName = route.settings.name;
+    }
     _handleRoute(route);
   }
 
   void didPopNext(Route route, Route? previousRoute) {
+    if (route.settings.name != null) {
+      currentRouteName = route.settings.name;
+    }
     _handleRoute(route);
   }
 
@@ -36,18 +44,24 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
     if (_isShowingTerms) return;
     if (route.settings.name == AppRoutes.terms) return;
 
-    final locationResult = permissionsViewModel.locationPermissionStatus.statusGranted;
-    final activityResult = permissionsViewModel.activityPermissionStatus.statusGranted;
+    final locationResult =
+        permissionsViewModel.locationPermissionStatus.statusGranted;
+    final activityResult =
+        permissionsViewModel.activityPermissionStatus.statusGranted;
 
     final allGranted =
         Platform.isIOS ? (locationResult && activityResult) : locationResult;
 
     if (!allGranted) {
       if (route.settings.name == AppRoutes.permissions) return;
-      await route.navigator?.pushNamedAndRemoveUntil(
-        AppRoutes.permissions,
-        (_) => false,
+      route.navigator?.pop();
+      await route.navigator?.push(
+        MaterialPageRoute(
+          settings: const RouteSettings(name: AppRoutes.permissions),
+          builder: (_) => const PermissionsScreen(),
+        ),
       );
+      currentRouteName = AppRoutes.permissions;
       return;
     }
 
