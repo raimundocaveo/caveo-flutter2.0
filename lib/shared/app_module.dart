@@ -7,6 +7,7 @@ import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../features/business_payers/providers/payer_provider.dart';
 import '../features/invoice/providers/invoice_provider.dart';
 import '../features/net_income/providers/net_income_provider.dart';
+import '../features/permissions/providers/permissions_provider.dart';
 import '../features/terms/providers/terms_providers.dart';
 import '../features/v2/onboarding/providers/onboarding_providers.dart';
 import '../support/utils/push_notification.dart';
@@ -98,8 +99,8 @@ class AppModule extends StatelessWidget {
         Provider<TaxSimulatorViewModel>(
             create: (context) => TaxSimulatorViewModel()),
         Provider<ContactButtonViewModel>(
-          create: (context) => ContactButtonViewModel(),
-        ),
+            create: (context) => ContactButtonViewModel()),
+        ...PermissionsProvider().execute(),
         ...OnboardingProviders().execute(),
         ...TermsProviders().execute(),
         ...NetIncomeProvider().execute(),
