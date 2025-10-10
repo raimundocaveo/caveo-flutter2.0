@@ -1,6 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../../../../../../shared/services/v2/async_http_client.dart';
+import '../../../../../auth/services/auth_storage.dart';
 import '../data/repositories/personal_document_repository.dart';
 import '../data/repositories/personal_document_repository_impl.dart';
 
@@ -19,8 +20,9 @@ class PersonalIdentificationProviders {
         create: (context) => OCRQitechImpl(),
       ),
       Provider<DocumentService>(
-          create: (context) => DocumentServiceImpl(
-              AsyncHttpClient(type: HttpClientType.painelAdmin))),
+          create: (context) => DocumentServiceImpl(AsyncHttpClient(
+              type: HttpClientType.painelAdmin,
+              authStorage: context.read<AuthStorage>()))),
       Provider<PersonalDocumentRepository>(
         create: (context) => PersonalDocumentRepositoryImpl(
           context.read<DocumentService>(),

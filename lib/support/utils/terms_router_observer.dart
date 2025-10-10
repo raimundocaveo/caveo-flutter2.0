@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/services/auth_storage.dart';
 import '../../features/terms/terms_viewmodel.dart';
 import '../../features/terms/ui/terms_screen.dart';
-import 'session_manager.dart';
 
 class TermsRouteObserver extends RouteObserver<PageRoute<dynamic>> {
   final TermsViewModel viewModel;
-  final SessionManagerProtocol sessionManager;
   bool _isShowingTerms = false;
+  final AuthStorage authStorage;
 
   TermsRouteObserver({
     required this.viewModel,
-    required this.sessionManager,
+    required this.authStorage,
   });
 
   @override
@@ -25,7 +25,11 @@ class TermsRouteObserver extends RouteObserver<PageRoute<dynamic>> {
 
   Future<void> _handleRoute(Route route) async {
     if (route is! PageRoute) return;
-    if (!sessionManager.hasSession) return;
+
+    final user = await authStorage.getUser();
+
+    if (user.isError()) return;
+
     if (_isShowingTerms) return;
     if (route.settings.name == '/terms') return;
 

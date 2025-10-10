@@ -14,7 +14,8 @@ class SessionFactory {
   static StatefulWidget signIn() {
     final routes = ProfileRoutes();
     final l10n = Localize.instance.l10n;
-    final storageService = StorageService();
+    final storageService =
+        StorageService(SessionManager.instance.secureStorage);
     final sessionManager = SessionManager.instance;
 
     final signInUseCase = SignInUseCase(routes: routes);

@@ -1,6 +1,6 @@
-const BASE_API_URL_STAGING = 'https://caveo-api-prod.dev.caveo.com.br';
+const BASE_API_URL_STAGING = 'https://admin.dev.caveo.com.br';
 
-const BASE_API_URL_PRODUCTION = 'https://api.caveo.jera.com.br';
+const BASE_API_URL_PRODUCTION = 'https://admin.caveo.com.br';
 
 const BASE_ADMIN_URL_PRODUCTION = 'https://admin.caveo.com.br';
 
@@ -39,3 +39,7 @@ const API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION_PRODUCTION = 'b3f6d6a4-46ff-4a06-
 const API_KEY_OCR_STAGING = '49a000e6-0385-4d26-bfef-3ead996b1f6c';
 
 const API_KEY_OCR_PRODUCTION = '0b8582b8-3dcc-449f-be42-c4c49bc46b1c';
+
+const COGNITO_CLIENT_ID_STAGING = '17vgaruvoknb2dk2mn78khvirk';
+
+const COGNITO_CLIENT_ID_PRODUCTION = '54g2s7kdtf9p0mfp2cau2unq7s';

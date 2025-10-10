@@ -2,6 +2,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../../../core/domain/entities/user_profile.dart';
 import '../../../shared/services/v2/async_http_client.dart';
+import '../../auth/services/auth_storage.dart';
 import '../../business_payers/data/repository/get_business_payer_repository.dart';
 import '../../business_payers/data/repository/get_business_payer_repository_impl.dart';
 import '../../business_payers/ui/view_model/business_payer_viewmodel.dart';
@@ -44,7 +45,10 @@ class InvoiceProviders {
     return [
       Provider<InvoiceGateway>(
         create: (context) => InvoiceGatewayImpl(
-          httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+          httpClient: AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       Provider<GetMostRecentIssueInvoiceRepository>(
@@ -64,7 +68,9 @@ class InvoiceProviders {
       ),
       Provider<CreateInvoiceGateway>(
         create: (context) => CreateInvoiceGatewayImpl(
-          httpClient: AsyncHttpClientAccountingService(),
+          httpClient: AsyncHttpClientAccountingService(
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       Provider<CreateInvoiceRepository>(
@@ -74,7 +80,10 @@ class InvoiceProviders {
       ),
       Provider<UpdateInvoiceGateway>(
         create: (context) => UpdateInvoiceGatewayImpl(
-          httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+          httpClient: AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       Provider<UpdateInvoiceRepository>(
@@ -92,7 +101,10 @@ class InvoiceProviders {
       ),
       Provider<GetAllowedCitiesRepository>(
         create: (context) => GetAllowedCitiesRepositoryImpl(
-          AsyncHttpClient(type: HttpClientType.accountingService),
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       ChangeNotifierProvider<InvoiceViewModel>(
@@ -108,7 +120,11 @@ class InvoiceProviders {
       ),
       Provider<GetBusinessPayerRepository>(
         create: (context) => GetBusinessPayerRepositoryImpl(
-            AsyncHttpClient(type: HttpClientType.accountingService)),
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
+        ),
       ),
       ChangeNotifierProvider<BusinessPayerViewModel>(
         create: (context) => BusinessPayerViewModel(
@@ -119,7 +135,10 @@ class InvoiceProviders {
       ),
       Provider<GetNaturalPersonPayerRepository>(
         create: (context) => GetPersonalPayerRepositoryImpl(
-          AsyncHttpClient(type: HttpClientType.accountingService),
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       ChangeNotifierProvider<PersonalPayerViewModel>(
@@ -131,7 +150,10 @@ class InvoiceProviders {
       ),
       Provider<GetInvoiceGateway>(
         create: (context) => GetInvoiceGatewayImpl(
-          httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+          httpClient: AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       Provider<GetInvoiceRepository>(
@@ -142,7 +164,11 @@ class InvoiceProviders {
       ),
       Provider<CancelInvoiceGateway>(
         create: (context) => CancelInvoiceGatewayImpl(
-            client: AsyncHttpClient(type: HttpClientType.accountingService)),
+          client: AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
+        ),
       ),
       Provider<CancelInvoiceRepository>(
         create: (context) => CancelInvoiceRepositoryImpl(
@@ -151,7 +177,10 @@ class InvoiceProviders {
       ),
       Provider<SendInvoiceCommunicationRepository>(
         create: (context) => SendInvoiceCommunicationRepositoryImpl(
-          AsyncHttpClient(type: HttpClientType.accountingService),
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       ChangeNotifierProvider<InvoiceDetailViewModel>(

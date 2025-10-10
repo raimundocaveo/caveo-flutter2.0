@@ -21,6 +21,7 @@ class OutlineTextInput extends TextInputWidget {
     VoidCallback? onTapIcon,
     List<TextInputFormatter>? inputFormatters,
     TextInputType keyboardType = TextInputType.text,
+    bool obscureText = false,
     int? maxLines,
     int? maxLength,
     int? minLines,
@@ -59,6 +60,7 @@ class OutlineTextInput extends TextInputWidget {
             vertical: 16,
             horizontal: 16,
           ),
+          obscureText: obscureText,
         );
 
   @override

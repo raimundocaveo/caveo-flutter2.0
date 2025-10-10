@@ -22,10 +22,12 @@ class SubscriptionViewController extends StatefulWidget {
   const SubscriptionViewController({super.key, required this.viewModel});
 
   @override
-  State<SubscriptionViewController> createState() => _SubscriptionViewControllerState();
+  State<SubscriptionViewController> createState() =>
+      _SubscriptionViewControllerState();
 }
 
-class _SubscriptionViewControllerState extends State<SubscriptionViewController> {
+class _SubscriptionViewControllerState
+    extends State<SubscriptionViewController> {
   @override
   void initState() {
     widget.viewModel.getWhatsAppNumber();
@@ -40,7 +42,8 @@ class _SubscriptionViewControllerState extends State<SubscriptionViewController>
 
   void _bind() {
     widget.viewModel.onTapSignOut = () {
-      Navigator.pushNamedAndRemoveUntil(context, SessionFactory.signInRoute, ModalRoute.withName('/'));
+      Navigator.pushNamedAndRemoveUntil(
+          context, '/login', ModalRoute.withName('/'));
     };
 
     widget.viewModel.onFailure = (error) {
