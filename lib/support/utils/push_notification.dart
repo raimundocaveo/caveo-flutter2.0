@@ -10,6 +10,7 @@ import '../../shared/services/auth_service.dart';
 import '../../shared/services/notification/local_notification.dart';
 import '../../shared/utils/launch_url.dart';
 import 'mobile_router.dart';
+import 'simulator_detector.dart';
 
 class PushNotification {
   final messaging = FirebaseMessaging.instance;
@@ -27,6 +28,10 @@ class PushNotification {
   }
 
   Future<void> saveToken(BuildContext context) async {
+    final isSimulator = await SimulatorDetector.isSimulator;
+    
+    if (isSimulator) return;
+
     try {
       final authService = Provider.of<AuthService>(context, listen: false);
 
@@ -77,6 +82,10 @@ class PushNotification {
   }
 
   Future<void> _configureForeground() async {
+    final isSimulator = await SimulatorDetector.isSimulator;
+
+    if (isSimulator) return;
+
     final isAuthorized = await requestAuthentication();
 
     if (!isAuthorized) return;

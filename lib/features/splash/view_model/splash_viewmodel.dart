@@ -8,7 +8,6 @@ import '../../../shared/use-cases/redirect_page_usecase.dart';
 import '../../app_informations/data/model/required_version_response.dart';
 import '../../app_informations/data/repositories/app_informations_repository.dart';
 import '../../auth/services/auth_storage.dart';
-import '../../terms/repositories/terms_repository.dart';
 import '../../user/services/user_storage.dart';
 
 class SplashViewModel {
@@ -16,14 +15,12 @@ class SplashViewModel {
   final RedirectPageUseCase redirectPageUseCase;
   final UserStorage _userStorage;
   final AppInformationsRepository _appInformationsRepository;
-  final TermsRepository _termsRepository;
 
   SplashViewModel(
     this._authStorage,
     this.redirectPageUseCase,
     this._userStorage,
     this._appInformationsRepository,
-    this._termsRepository,
   );
 
   late final isAuthenticatedUserCommand = Command0(_handleUser);

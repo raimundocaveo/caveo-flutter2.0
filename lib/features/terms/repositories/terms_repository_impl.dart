@@ -44,8 +44,7 @@ class TermsRepositoryImpl implements TermsRepository {
     final latitude = geolocation.getOrThrow().latitude;
     final longitude = geolocation.getOrThrow().longitude;
 
-    final response =
-        await _termsService.acceptTerms(termIds, latitude, longitude);
+    final response = await _termsService.acceptTerms(termIds, latitude, longitude);
 
     if (response.isError()) {
       return Failure(Exception('Erro ao aceitar termos'));
