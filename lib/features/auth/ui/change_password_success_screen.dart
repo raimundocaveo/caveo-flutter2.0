@@ -177,8 +177,14 @@ class _ChangePasswordSuccessScreenState
                   OutlineTextInput(
                     hintText: 'Confirmar senha',
                     onChanged: viewModel.setConfirmPassword,
-                    validator: viewModel.validation.byField(
-                        viewModel.changePasswordModel, 'confirmPassword'),
+                    validator: (value) {
+                      if (!viewModel.hasTypedConfirmPassword) return null;
+
+                      return viewModel.validation.byField(
+                        viewModel.changePasswordModel, 
+                        'confirmPassword',
+                      )(value);
+                    },
                     onTapIcon: () => {
                       setState(() {
                         _isObscuredConfirm = !_isObscuredConfirm;
