@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../splash/splash_factory.dart';
 import '../../domain/entity/permission_status_entity.dart';
 import '../viewmodel/permissions_viewmodel.dart';
 import 'activity_permissions_tray_description.dart';
@@ -145,7 +144,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
   void _handlePermissionsCompleted() {
     viewModel.setHasPermissionsToTrue();
-    Navigator.pushReplacementNamed(context, SplashFactory.route);
+    Navigator.pushReplacementNamed(context, '/splash');
   }
 
   Future<void> _requestPermissions() async {
