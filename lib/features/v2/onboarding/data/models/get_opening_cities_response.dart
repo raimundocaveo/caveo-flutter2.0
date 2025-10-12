@@ -45,13 +45,26 @@ class CapitalCity with _$CapitalCity {
 }
 
 @freezed
+class PriorityCity with _$PriorityCity {
+  const factory PriorityCity({
+    required int id,
+    required String name,
+  }) = _PriorityCity;
+
+  factory PriorityCity.fromJson(Map<String, dynamic> json) =>
+      _$PriorityCityFromJson(json);
+}
+
+@freezed
 class OpeningState with _$OpeningState {
   const factory OpeningState({
     required int id,
     required String name,
+    required String uf,
     required String isoCode,
     required bool isSupported,
     required CapitalCity capitalCity,
+    PriorityCity? priorityCity,
   }) = _OpeningState;
 
   factory OpeningState.fromJson(Map<String, dynamic> json) =>

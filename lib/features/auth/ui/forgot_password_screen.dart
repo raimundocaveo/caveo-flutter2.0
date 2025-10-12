@@ -73,14 +73,15 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
         if (response == ResetPasswordResponse.confirmForgotPassword) {
           await Navigator.pushReplacementNamed(
             context,
-            '/reset-password/success',
+            '/change-password',
             arguments: {
               'email': viewModel.email,
+              'otp': true,
             },
           );
           return;
         }
-
+        
         await Navigator.pushReplacementNamed(
           context,
           '/reset-password/success',
@@ -94,10 +95,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
     if (viewModel.forgotPasswordCommand.isFailure) {
       final response = viewModel.forgotPasswordCommand.value as FailureCommand;
 
-      debugPrint('response of forgot password ${response.error}');
-
       if (response.error is NotAuthorizedException) {
-        // here we explain to user to login with the password that was sent to the email
         await Navigator.pushReplacementNamed(
           context,
           '/temporary-password/success',

@@ -8,7 +8,6 @@ import '../../../shared/use-cases/redirect_page_usecase.dart';
 import '../../app_informations/data/model/required_version_response.dart';
 import '../../app_informations/data/repositories/app_informations_repository.dart';
 import '../../auth/services/auth_storage.dart';
-import '../../terms/repositories/terms_repository.dart';
 import '../../user/services/user_storage.dart';
 
 class SplashViewModel {
@@ -16,14 +15,12 @@ class SplashViewModel {
   final RedirectPageUseCase redirectPageUseCase;
   final UserStorage _userStorage;
   final AppInformationsRepository _appInformationsRepository;
-  final TermsRepository _termsRepository;
 
   SplashViewModel(
     this._authStorage,
     this.redirectPageUseCase,
     this._userStorage,
     this._appInformationsRepository,
-    this._termsRepository,
   );
 
   late final isAuthenticatedUserCommand = Command0(_handleUser);
@@ -31,23 +28,33 @@ class SplashViewModel {
 
   AsyncResult<Myself> get myself async => await _userStorage.getMySelfData();
 
-  int _parseInt(String version) {
-    if (version.isEmpty) return 0;
-
-    return int.parse(version.replaceAll('.', ''));
-  }
-
   String _currentVersion(String actualVersion) {
     if (kDebugMode) return actualVersion.split('-').first;
 
     return actualVersion;
   }
 
-  bool _isValidVersion(
-      RequiredVersionResponse minimumVersion, PackageInfo currentVersion) {
+  bool _isValidVersion(RequiredVersionResponse minimumVersion, PackageInfo currentVersion) {
     final actualVersion = _currentVersion(currentVersion.version);
+    final minVersion = minimumVersion.versionNumber;
 
-    return _parseInt(actualVersion) >= _parseInt(minimumVersion.versionNumber);
+    final actualParts = actualVersion.split('.').map(int.parse).toList();
+    final minParts = minVersion.split('.').map(int.parse).toList();
+
+    while (actualParts.length < 3) {
+      actualParts.add(0);
+    }
+
+    while (minParts.length < 3) {
+      minParts.add(0);
+    }
+
+    for (var i = 0; i < 3; i++) {
+      if (actualParts[i] > minParts[i]) return true;
+      if (actualParts[i] < minParts[i]) return false;
+    }
+
+    return true;
   }
 
   AsyncResult<bool> _handleForceUpdate() async {
@@ -89,6 +96,7 @@ class SplashViewModel {
       resetPassword: user.resetPassword,
       refreshToken: user.refreshToken,
     );
+    
     final savedUserResult = await _authStorage.saveUser(loggedUser);
 
     if (savedUserResult.isError()) {

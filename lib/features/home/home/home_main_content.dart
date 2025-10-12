@@ -171,12 +171,17 @@ class _HomeMainContentState extends State<HomeMainContent> {
                     ),
                   ),
                 ),
-                _ExpandedButton(
-                  title: 'Pix',
-                  icon: Constants.pixIcon,
-                  onTap: widget.vm.didTapTransfers,
-                ).visibility(!widget.vm.userHasActiveBankingAccount),
-              ].separated(SizedBox(height: Tokens.spacing.s12)),
+                Visibility(
+                  visible: !widget.vm.userHasActiveBankingAccount && widget.vm.userHasBankingAccount,
+                  child: _ExpandedButton(
+                    title: 'Pix',
+                    icon: Constants.pixIcon,
+                    onTap: widget.vm.didTapTransfers,
+                  ),
+                ),
+              ].separated(
+                SizedBox(height: Tokens.spacing.s12),
+              ),
             ),
           ).visibility(!widget.vm.userHasActiveBankingAccount),
           Divider(

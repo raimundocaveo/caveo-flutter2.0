@@ -55,21 +55,39 @@ Map<String, dynamic> _$$CapitalCityImplToJson(_$CapitalCityImpl instance) =>
       'name': instance.name,
     };
 
+_$PriorityCityImpl _$$PriorityCityImplFromJson(Map<String, dynamic> json) =>
+    _$PriorityCityImpl(
+      id: (json['id'] as num).toInt(),
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic> _$$PriorityCityImplToJson(_$PriorityCityImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+    };
+
 _$OpeningStateImpl _$$OpeningStateImplFromJson(Map<String, dynamic> json) =>
     _$OpeningStateImpl(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
+      uf: json['uf'] as String,
       isoCode: json['isoCode'] as String,
       isSupported: json['isSupported'] as bool,
       capitalCity:
           CapitalCity.fromJson(json['capitalCity'] as Map<String, dynamic>),
+      priorityCity: json['priorityCity'] == null
+          ? null
+          : PriorityCity.fromJson(json['priorityCity'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$OpeningStateImplToJson(_$OpeningStateImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
+      'uf': instance.uf,
       'isoCode': instance.isoCode,
       'isSupported': instance.isSupported,
       'capitalCity': instance.capitalCity,
+      'priorityCity': instance.priorityCity,
     };

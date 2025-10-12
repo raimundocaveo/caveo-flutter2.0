@@ -24,7 +24,6 @@ import '../support/utils/app_router_observer.dart';
 import '../support/utils/app_routes.dart';
 import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
-import '../support/utils/session_manager.dart';
 import '../support/utils/terms_guarded_route_wrapper.dart';
 import 'services/v2/async_http_client.dart';
 
@@ -40,7 +39,7 @@ class CaveoApp extends StatefulWidget {
 
 class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
   late final PermissionsViewModel permissionsViewModel;
-  late final AppRouteObserver appRouteObserver;
+  AppRouteObserver? appRouteObserver;
   final bool _isNavigatingToPermissions = false;
 
   @override
@@ -63,15 +62,14 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
         service: GetActivityPermissionStatusServiceImpl(),
       ),
     );
-    appRouteObserver = AppRouteObserver(
-      viewModel: TermsViewModel(
-        termsRepository: TermsRepositoryImpl(
-          getGeolocationRepository: GeolocatorServiceImpl(),
-          termsService:
-              TermsServiceImpl(httpClient: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>())),
-        ),
-      ),
-      sessionManager: SessionManager.instance,
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    appRouteObserver ??= AppRouteObserver(
+      termsViewModel: context.read<TermsViewModel>(),
+      authStorage: context.read<AuthStorage>(),
       permissionsViewModel: permissionsViewModel,
     );
   }
@@ -95,52 +93,52 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
         return;
       }
 
-      if (!SessionManager.instance.hasSession) {
+      final userResult = await context.read<AuthStorage>().getUser();
+
+      if (userResult.isError()) {
         return;
       }
 
-      final locationGranted =
-          permissionsViewModel.locationPermissionStatus.statusGranted;
-      final activityGranted =
-          permissionsViewModel.activityPermissionStatus.statusGranted;
+      final locationGranted = permissionsViewModel.locationPermissionStatus.statusGranted;
 
-      final allGranted = Platform.isIOS
-          ? (locationGranted && activityGranted)
-          : locationGranted;
+      final activityGranted = permissionsViewModel.activityPermissionStatus.statusGranted;
+
+      final allGranted = Platform.isIOS ? (locationGranted && activityGranted) : locationGranted;
 
       final navigator = MobileRouter.navigatorKey.currentState;
-      if (navigator != null) {
-        final lastRouteName = appRouteObserver.currentRouteName;
 
-        if (permissionsViewModel.isPermissionsScreenActive) {
-          appRouteObserver.currentRouteName = AppRoutes.permissions;
-        }
-
-        if (!allGranted) {
-          if (lastRouteName == AppRoutes.permissions ||
-              permissionsViewModel.isPermissionsScreenActive) {
-            return;
-          }
-
-          await navigator.pushNamedAndRemoveUntil(
-            AppRoutes.permissions,
-            (_) => false,
-          );
-
-          appRouteObserver.currentRouteName = AppRoutes.permissions;
-        }
+      if (navigator == null) {
+        return;
       }
+
+      final lastRouteName = appRouteObserver?.currentRouteName;
+
+      if (permissionsViewModel.isPermissionsScreenActive) {
+        appRouteObserver?.currentRouteName = AppRoutes.permissions;
+      }
+
+      if (allGranted) {
+        return;
+      }
+
+      if (lastRouteName == AppRoutes.permissions || permissionsViewModel.isPermissionsScreenActive) {
+        return;
+      }
+
+      await navigator.pushNamedAndRemoveUntil(
+        AppRoutes.permissions,
+        (_) => false,
+      );
+
+      appRouteObserver?.currentRouteName = AppRoutes.permissions;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     bool canShowTerms() {
-      final locationDisabled =
-          !permissionsViewModel.locationPermissionStatus.statusGranted;
-      final activityDisabled = Platform.isIOS
-          ? !permissionsViewModel.activityPermissionStatus.statusGranted
-          : false;
+      final locationDisabled = !permissionsViewModel.locationPermissionStatus.statusGranted;
+      final activityDisabled = Platform.isIOS ? !permissionsViewModel.activityPermissionStatus.statusGranted : false;
       return !(locationDisabled || activityDisabled);
     }
 
@@ -152,7 +150,7 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
         theme: ApplicationThemes.theme,
         debugShowCheckedModeBanner: false,
         home: TermsGuardedRouteWrapper(
-          sessionManager: SessionManager.instance,
+          authStorage: context.read<AuthStorage>(),
           termsRepository: TermsRepositoryImpl(
             getGeolocationRepository: GeolocatorServiceImpl(),
             termsService: TermsServiceImpl(
@@ -166,7 +164,7 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
         localizationsDelegates: Localization.localizationsDelegates,
         onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
         navigatorObservers: [
-          appRouteObserver,
+          if (appRouteObserver != null) appRouteObserver!,
           routeObserver,
         ],
       ),

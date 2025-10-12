@@ -68,11 +68,13 @@ class AppModule extends StatelessWidget {
             AsyncHttpClient(authStorage: context.read<AuthStorage>()),
           ),
         ),
+        ...TermsProviders().execute(),
         Provider<RedirectPageUseCase>(
           create: (context) => RedirectPageUseCase(
             context.read<AuthStorage>(),
             context.read<UserRepository>(),
             context.read<UserStorage>(),
+              context.read<TermsRepository>(),
           ),
         ),
         Provider<PushNotification>(create: (_) => PushNotification()),
@@ -144,14 +146,12 @@ class AppModule extends StatelessWidget {
                 authStorage: context.read<AuthStorage>()),
           ),
         ),
-        ...TermsProviders().execute(),
         Provider<SplashViewModel>(
           create: (context) => SplashViewModel(
             context.read<AuthStorage>(),
             context.read<RedirectPageUseCase>(),
             context.read<UserStorage>(),
             context.read<AppInformationsRepository>(),
-            context.read<TermsRepository>(),
           ),
         ),
         ...PermissionsProvider().execute(),

@@ -6,10 +6,8 @@ import 'package:result_command/result_command.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../../support/utils/tracking_handler.dart';
 
-import '../../app_informations/data/model/required_version_response.dart';
 import '../../connection/di/connection_factory.dart';
 import '../../force_update/force_update_factory.dart';
-import '../../home/home_factory.dart';
 import '../view_model/splash_viewmodel.dart';
 import 'splash_animation_widget.dart';
 
@@ -77,10 +75,9 @@ class SplashScreenState extends State<SplashScreen>
       }
 
       if (viewModel.isAuthenticatedUserCommand.isSuccess) {
-        final result = viewModel.isAuthenticatedUserCommand.value
-            as SuccessCommand<LoggedUser>;
-        final response =
-            await viewModel.redirectPageUseCase.execute(result.value);
+        final result = viewModel.isAuthenticatedUserCommand.value as SuccessCommand<LoggedUser>;
+        
+        final response = await viewModel.redirectPageUseCase.execute(result.value);
 
         if (response.isError()) {
           await handleFallbackPage();

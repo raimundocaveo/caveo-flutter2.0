@@ -15,10 +15,8 @@ import '../../../api/routes/profile_routes.dart';
 import '../../../qitech_keys.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/utils/app_routes.dart';
-import '../../../support/utils/constants.dart';
 import '../../home/home_factory.dart';
 import '../banking_factory.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
@@ -41,18 +39,27 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   BankAccountStatusEnum get bankingAccountStatus => _bankingAccountStatus;
 
   Future<BankAccountStatusEnum> getBankAccountStatus() async {
+    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: BankingRoutes());
+
     try {
-      final bankAccountRoutes = BankingRoutes();
-      final response =
-          await GetBankAccountStatusUseCase(routes: bankAccountRoutes)
-              .execute();
-      return response.status;
+      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
+
+      final isBankingAccountPendingBackoffice = getBankAccountStatusUseCase.isBankingAccountPendingBackOffice(bankAccountStatus);
+
+      final isBankingAccountNotAvailable = getBankAccountStatusUseCase.isBankingAccountNotAvailable(bankAccountStatus);
+
+      if (isBankingAccountPendingBackoffice || isBankingAccountNotAvailable) {
+        return BankAccountStatusEnum.notFound;
+      }
+
+      return bankAccountStatus;
     } on Exception catch (e, stackTrace) {
       if (e is DioException && e.response?.statusCode == 404) {
         return BankAccountStatusEnum.notFound;
       }
 
       await Sentry.captureException(e, stackTrace: stackTrace);
+      
       return BankAccountStatusEnum.error;
     } finally {
       notifyListeners();
@@ -63,6 +70,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
     loadingNotifier.setLoadingState('page_loader', true);
 
     final accountStatus = await getBankAccountStatus();
+
     _bankingAccountStatus = accountStatus;
 
     loadingNotifier.setLoadingState('page_loader', false);

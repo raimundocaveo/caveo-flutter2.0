@@ -36,6 +36,10 @@ enum RemoteConfigValues {
   automaticPayment(
     'debito_automatico',
     false,
+  ),
+  useCognitoAuth(
+    'mobile_use_cognito_auth',
+    false,
   );
 
   final String key;

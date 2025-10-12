@@ -122,7 +122,8 @@ class _SignInViewControllerState extends State<SignInViewController> {
       final hasUnsignedTerms = termsViewModel.terms.isNotEmpty;
       if (hasUnsignedTerms) {
         if (!mounted) return;
-        await Navigator.pushReplacementNamed(context, AppRoutes.terms);
+        
+        await Navigator.pushNamedAndRemoveUntil(context, AppRoutes.terms, (route) => false);
         return;
       }
 

@@ -101,9 +101,7 @@ class OnboardingViewModel extends ChangeNotifier {
       final bankingTerm = onboardingModel.bankingTerm;
 
       if (bankingTerm != null) {
-        await termsRepository.acceptTerms([
-          bankingTerm.id,
-        ]);
+        await termsRepository.acceptTerms([bankingTerm.id]);
       }
 
       return Success(screen);

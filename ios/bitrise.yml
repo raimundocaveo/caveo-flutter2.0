@@ -60,4 +60,4 @@ app:
     BITRISE_SCHEME: Runner
   - opts:
       is_expand: false
-    BITRISE_EXPORT_METHOD: app-store
+    BITRISE_EXPORT_METHOD: app-store-connect

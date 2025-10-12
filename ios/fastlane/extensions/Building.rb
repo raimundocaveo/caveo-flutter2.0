@@ -8,7 +8,7 @@ platform :ios do
   end
   
   def build_appstore_ipa(config)
-    build_ipa(config, "app-store", config.profile_appstore)
+    build_ipa(config, "app-store-connect", config.profile_appstore)
   end
 
   def build_ipa(config, method, profile)    
