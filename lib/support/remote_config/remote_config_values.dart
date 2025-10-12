@@ -38,7 +38,7 @@ enum RemoteConfigValues {
     false,
   ),
   useCognitoAuth(
-    'use_cognito_auth',
+    'mobile_use_cognito_auth',
     false,
   );
 
