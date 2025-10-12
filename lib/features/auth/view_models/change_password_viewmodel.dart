@@ -33,34 +33,11 @@ class ChangePasswordViewModel extends ChangeNotifier {
 
   late var updatePasswordCommand = Command1(_updatePassword);
 
+  bool _hasTypedConfirmPassword = false;
+
   ChangePasswordValidator get validation => _validation;
   ChangePassword get changePasswordModel => _changePassword;
-
-  bool _validate(String code) {
-    return !_validation
-        .getExceptions(_changePassword)
-        .any((element) => element.code == code);
-  }
-
-  bool get isValidLessThan8 {
-    return _validate('minLength');
-  }
-
-  bool get isValidHaveNumber {
-    return _validate('mustHaveNumber');
-  }
-
-  bool get isValidHaveSpecialCharacter {
-    return _validate('mustHaveSpecialCharacter');
-  }
-
-  bool get isValidHaveUppercase {
-    return _validate('mustHaveUppercase');
-  }
-
-  bool get isValidHaveLowercase {
-    return _validate('mustHaveLowercase');
-  }
+  bool get hasTypedConfirmPassword => _hasTypedConfirmPassword;
 
   ChangePasswordViewModel(
       this._authRepository, this._redirectPageUseCase, this._authStorage) {
@@ -69,8 +46,29 @@ class ChangePasswordViewModel extends ChangeNotifier {
     _changePassword.otpCode = '';
   }
 
+  bool get isValidLessThan8 => !_validation.getExceptions(_changePassword).any((e) => e.code == 'minLength');
+  bool get isValidHaveNumber => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveNumber');
+  bool get isValidHaveSpecialCharacter => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveSpecialCharacter');
+  bool get isValidHaveUppercase => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveUppercase');
+  bool get isValidHaveLowercase => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveLowercase');
+
+  bool get isValidConfirmPassword {
+    if (!_hasTypedConfirmPassword) return true;
+    return !_validation.getExceptions(_changePassword).any((e) => e.code == 'confirmPasswordMismatch');
+  }
+
   void setNewPassword(String password) {
     _changePassword.newPassword = password;
+    notifyListeners();
+  }
+
+  void setConfirmPassword(String confirmPassword) {
+    _changePassword.confirmPassword = confirmPassword;
+
+    if (!_hasTypedConfirmPassword && confirmPassword.isNotEmpty) {
+      _hasTypedConfirmPassword = true;
+    }
+
     notifyListeners();
   }
 
@@ -79,13 +77,9 @@ class ChangePasswordViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setConfirmPassword(String confirmPassword) {
-    _changePassword.confirmPassword = confirmPassword;
-    notifyListeners();
-  }
-
   void resetCommand() {
     updatePasswordCommand = Command1(_updatePassword);
+    _hasTypedConfirmPassword = false;
     notifyListeners();
   }
 
@@ -95,9 +89,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
     super.dispose();
   }
 
-  AsyncResult<Unit> _updatePassword(
-    UpdatePasswordParams params,
-  ) async {
+  AsyncResult<Unit> _updatePassword(UpdatePasswordParams params) async {
     final email = params.email;
     final password = params.password;
     final session = params.session;
@@ -105,32 +97,25 @@ class ChangePasswordViewModel extends ChangeNotifier {
 
     ResultDart<LoggedUser, Exception>? updatedResult;
 
-    if (email.isEmpty) {
-      return Failure(Exception('Erro ao buscar o usuário'));
-    }
+    if (email.isEmpty) return Failure(Exception('Erro ao buscar o usuário'));
 
-    // Branch based on the provided parameters
     if (otpCode != null && otpCode.isNotEmpty) {
-      // OTP flow - use the OTP code from params
       updatedResult = await _authRepository.updateUserPasswordByAccessToken(
         otpCode: otpCode,
         password: password,
         email: email,
       );
     } else if (session != null && session.isNotEmpty) {
-      // Session flow - use the session token
       updatedResult = await _authRepository.updateUserPassword(
         session,
         email,
         password,
       );
     } else {
-      return Failure(
-          Exception('Nenhum método de autenticação fornecido (OTP ou sessão)'));
+      return Failure(Exception('Nenhum método de autenticação fornecido (OTP ou sessão)'));
     }
 
     final updatedResultData = updatedResult.getOrNull();
-
     if (updatedResult is Failure || updatedResultData == null) {
       return Failure(updatedResult.exceptionOrNull() as Exception);
     }
