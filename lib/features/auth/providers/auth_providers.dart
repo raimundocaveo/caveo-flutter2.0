@@ -22,6 +22,9 @@ final authProviders = [
         type: HttpClientType.painelAdmin,
         authStorage: context.read<AuthStorage>(),
       ),
+      apiClient: AsyncHttpClient(
+        authStorage: context.read<AuthStorage>(),
+      ),
     ),
   ),
   ChangeNotifierProvider<LoginViewModel>(

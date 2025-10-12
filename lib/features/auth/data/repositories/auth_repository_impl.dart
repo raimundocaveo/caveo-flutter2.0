@@ -3,10 +3,13 @@ import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../domain/entities/user.entity.dart';
 import '../../../../shared/services/v2/async_result_client.dart';
+import '../../../../support/remote_config/remote_config_provider.dart';
+import '../../../../support/remote_config/remote_config_values.dart';
 import '../../../../support/utils/mobile_router.dart';
 import '../../domain/dtos/credentials.dart';
 import '../../services/auth_provider.dart';
 import '../../services/auth_provider_cognito.dart';
+import '../../services/auth_provider_legacy.dart';
 import '../../services/auth_storage.dart';
 import '../model/auth_response.dart';
 import 'auth_repository.dart';
@@ -17,13 +20,16 @@ class AuthRepositoryImpl implements AuthRepository {
   final Dio _dio;
   final AuthStorage _authStorage;
   final AsyncResultClient _painelAdminclient;
+  final AsyncResultClient _apiClient;
 
   AuthRepositoryImpl({
     required Dio dio,
     required AuthStorage authStorage,
     required AsyncResultClient painelAdminclient,
+    required AsyncResultClient apiClient,
   })  : _dio = dio,
         _painelAdminclient = painelAdminclient,
+        _apiClient = apiClient,
         _authStorage = authStorage;
 
   @override
@@ -76,7 +82,17 @@ class AuthRepositoryImpl implements AuthRepository {
 
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
     try {
-      final provider = AuthProviderCognito(dio: _dio);
+      final remoteConfig = RemoteConfigProvider.instance;
+      final useCognitoAuth =
+          remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+
+      AuthProvider provider;
+
+      if (useCognitoAuth) {
+        provider = AuthProviderCognito(dio: _dio);
+      } else {
+        provider = AuthProviderLegacy(dio: _dio);
+      }
 
       final response = await provider.initiateAuth(
         email: credentials.email,
@@ -130,36 +146,75 @@ class AuthRepositoryImpl implements AuthRepository {
         return Failure(Exception('Authentication failed'));
       }
 
-      final authResponse = await _painelAdminclient.post(
-        '/v3/auth/login',
-        body: {
-          'email': credentials.email,
-          'password': credentials.password,
-        },
-      );
-
-      final authResponseData = authResponse.getOrNull();
-
-      if (authResponseData == null || authResponse.isError()) {
-        return Failure(
-          Exception(authResponse.exceptionOrNull()),
+      // For Cognito auth, we still need to call the legacy endpoint to get user data
+      // For legacy auth, we already have the user data from the auth response
+      if (useCognitoAuth) {
+        final authResponse = await _painelAdminclient.post(
+          '/v3/auth/login',
+          body: {
+            'email': credentials.email,
+            'password': credentials.password,
+          },
         );
+
+        final authResponseData = authResponse.getOrNull();
+
+        if (authResponseData == null || authResponse.isError()) {
+          return Failure(
+            Exception(authResponse.exceptionOrNull()),
+          );
+        }
+
+        final authDTO = AuthResponse(
+          avatar: authResponseData.data['data']['avatar'] ?? '',
+          crm: authResponseData.data['data']['crm'] ?? '',
+          email: credentials.email,
+          id: authResponseData.data['data']['id'].toString(),
+          name: authResponseData.data['data']['name'] ?? '',
+          resetPassword:
+              authResponseData.data['data']['resetPassword'] ?? false,
+          token: accessToken,
+          refreshToken: refreshToken,
+        );
+
+        return Success(authDTO);
+      } else {
+        // For legacy auth, we need to get user data from the /auth/myself endpoint
+        try {
+          final myselfResponse = await _apiClient.get('/v3/auth/myself');
+
+          if (myselfResponse.isError()) {
+            return Failure(Exception('Failed to get user data'));
+          }
+
+          if (myselfResponse.isError()) {
+            return Failure(Exception('Failed to get user data'));
+          }
+
+          final myselfData = myselfResponse.getOrNull()?.data;
+
+          if (myselfData == null) {
+            return Failure(Exception('Invalid user data format'));
+          }
+
+          final authDTO = AuthResponse(
+            avatar: myselfData['avatar'] ?? '',
+            crm: myselfData['crm'] ?? '',
+            email: credentials.email,
+            id: myselfData['id']?.toString() ?? '',
+            name: myselfData['name'] ?? '',
+            resetPassword: myselfData['resetPassword'] ?? false,
+            token: accessToken,
+            refreshToken: refreshToken,
+          );
+
+          return Success(authDTO);
+        } on Exception catch (e) {
+          return Failure(e);
+        } on Object catch (e) {
+          return Failure(Exception('Unexpected error getting user data: $e'));
+        }
       }
-
-      final authDTO = AuthResponse(
-        avatar: authResponseData.data['data']['avatar'] ?? '',
-        crm: authResponseData.data['data']['crm'] ?? '',
-        email: credentials.email,
-        id: authResponseData.data['data']['id'].toString(),
-        name: authResponseData.data['data']['name'] ?? '',
-        resetPassword: authResponseData.data['data']['resetPassword'] ?? false,
-        token: accessToken,
-        refreshToken: refreshToken,
-      );
-
-      return Success(
-        authDTO,
-      );
     } on Exception catch (e) {
       return Failure(e);
     }
@@ -168,31 +223,54 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   AsyncResult<ResetPasswordResponse> recoveryPasswordRequest(
       String email) async {
-    final provider = AuthProviderCognito(dio: Dio());
-    final response = await provider.forgotPassword(email: email);
+    final remoteConfig = RemoteConfigProvider.instance;
+    final useCognitoAuth =
+        remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
 
-    if (_isNotAuthorizedError(response)) {
-      return Failure(response.exceptionOrNull()!);
-    }
+    if (useCognitoAuth) {
+      final provider = AuthProviderCognito(dio: Dio());
+      final response = await provider.forgotPassword(email: email);
 
-    if (_isUserNotFoundError(response)) {
-      final responsePainelAdmin =
-          await _painelAdminclient.post('/v3/user/reset-password', body: {
-        'email': email,
-      });
-
-      if (responsePainelAdmin.isError()) {
-        return Failure(responsePainelAdmin.exceptionOrNull()!);
+      if (_isNotAuthorizedError(response)) {
+        return Failure(response.exceptionOrNull()!);
       }
 
-      return const Success(ResetPasswordResponse.changePassword);
-    }
+      if (_isUserNotFoundError(response)) {
+        final responsePainelAdmin =
+            await _painelAdminclient.post('/v3/user/reset-password', body: {
+          'email': email,
+        });
 
-    if (_isLimitExceededError(response)) {
-      return Failure(LimitExceededException('Limite de tentativas excedido'));
-    }
+        if (responsePainelAdmin.isError()) {
+          return Failure(responsePainelAdmin.exceptionOrNull()!);
+        }
 
-    return const Success(ResetPasswordResponse.confirmForgotPassword);
+        return const Success(ResetPasswordResponse.changePassword);
+      }
+
+      if (_isLimitExceededError(response)) {
+        return Failure(LimitExceededException('Limite de tentativas excedido'));
+      }
+
+      return const Success(ResetPasswordResponse.confirmForgotPassword);
+    } else {
+      try {
+        final responsePainelAdmin =
+            await _painelAdminclient.post('/v3/user/reset-password', body: {
+          'email': email,
+        });
+
+        if (responsePainelAdmin.isError()) {
+          return Failure(responsePainelAdmin.exceptionOrNull()!);
+        }
+
+        return const Success(ResetPasswordResponse.changePassword);
+      } on Exception catch (e) {
+        return Failure(e);
+      } on Object catch (e) {
+        return Failure(Exception('Unexpected error in password reset: $e'));
+      }
+    }
   }
 
   @override
@@ -257,43 +335,94 @@ class AuthRepositoryImpl implements AuthRepository {
     String email,
     String password,
   ) async {
-    final provider = AuthProviderCognito(dio: _dio);
+    final remoteConfig = RemoteConfigProvider.instance;
+    final useCognitoAuth =
+        remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
 
-    final response = await provider.respondToAuthChallenge(
-      email: email,
-      password: password,
-      session: session,
-    );
+    if (useCognitoAuth) {
+      final provider = AuthProviderCognito(dio: _dio);
 
-    if (response.isError()) {
-      return Failure(response.exceptionOrNull()!);
-    }
-
-    final authResponse = response.getOrNull();
-
-    if (authResponse == null) {
-      return Failure(Exception('Error updating password'));
-    }
-
-    await _authStorage.saveToken(
-      refreshToken: authResponse.refreshToken,
-      token: authResponse.accessToken,
-    );
-
-    final loginResponse = await login(
-      Credentials(
+      final response = await provider.respondToAuthChallenge(
         email: email,
         password: password,
-      ),
-    );
+        session: session,
+      );
 
-    final loginData = loginResponse.getOrNull();
+      if (response.isError()) {
+        return Failure(response.exceptionOrNull()!);
+      }
 
-    if (loginResponse.isError() || loginData == null) {
-      return Failure(loginResponse.exceptionOrNull()!);
+      final authResponse = response.getOrNull();
+
+      if (authResponse == null) {
+        return Failure(Exception('Error updating password'));
+      }
+
+      await _authStorage.saveToken(
+        refreshToken: authResponse.refreshToken,
+        token: authResponse.accessToken,
+      );
+
+      final loginResponse = await login(
+        Credentials(
+          email: email,
+          password: password,
+        ),
+      );
+
+      final loginData = loginResponse.getOrNull();
+
+      if (loginResponse.isError() || loginData == null) {
+        return Failure(loginResponse.exceptionOrNull()!);
+      }
+
+      return Success(loginData);
+    } else {
+      try {
+        final response = await _painelAdminclient
+            .post('/v3/user/update-temporary-password', body: {
+          'email': email,
+          'temporaryPassword':
+              session, // In legacy, session contains the temporary password
+          'newPassword': password,
+        });
+
+        if (response.isError()) {
+          final error = response.exceptionOrNull();
+
+          if (error.toString().contains('Senha temporária inválida')) {
+            return Failure(Exception(
+                'Senha temporária inválida. Verifique se a senha está correta.'));
+          } else if (error.toString().contains('Senha temporária expirada')) {
+            return Failure(Exception(
+                'Senha temporária expirada. Solicite uma nova senha temporária.'));
+          } else if (error.toString().contains('Usuário não encontrado')) {
+            return Failure(Exception('Usuário não encontrado.'));
+          }
+
+          return Failure(error!);
+        }
+
+        final loginResponse = await login(
+          Credentials(
+            email: email,
+            password: password,
+          ),
+        );
+
+        final loginData = loginResponse.getOrNull();
+
+        if (loginResponse.isError() || loginData == null) {
+          return Failure(loginResponse.exceptionOrNull()!);
+        }
+
+        return Success(loginData);
+      } on Exception catch (e) {
+        return Failure(e);
+      } on Object catch (e) {
+        return Failure(Exception('Unexpected error in password change: $e'));
+      }
     }
-
-    return Success(loginData);
   }
 
   @override
@@ -312,42 +441,92 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     required String email,
   }) async {
-    final provider = AuthProviderCognito(dio: _dio);
+    final remoteConfig = RemoteConfigProvider.instance;
+    final useCognitoAuth =
+        remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
 
-    final response = await provider.confirmForgotPassword(
-      otpCode: otpCode,
-      newPassword: password,
-      email: email,
-    );
+    if (useCognitoAuth) {
+      final provider = AuthProviderCognito(dio: _dio);
 
-    if (response.isError()) {
-      return Failure(response.exceptionOrNull()!);
-    }
-
-    final authResponse = response.getOrNull();
-
-    if (authResponse == null) {
-      return Failure(Exception('Error updating password'));
-    }
-
-    await _authStorage.saveToken(
-      refreshToken: authResponse.refreshToken,
-      token: authResponse.accessToken,
-    );
-
-    final loginResponse = await login(
-      Credentials(
+      final response = await provider.confirmForgotPassword(
+        otpCode: otpCode,
+        newPassword: password,
         email: email,
-        password: password,
-      ),
-    );
+      );
 
-    final loginData = loginResponse.getOrNull();
+      if (response.isError()) {
+        return Failure(response.exceptionOrNull()!);
+      }
 
-    if (loginResponse.isError() || loginData == null) {
-      return Failure(loginResponse.exceptionOrNull()!);
+      final authResponse = response.getOrNull();
+
+      if (authResponse == null) {
+        return Failure(Exception('Error updating password'));
+      }
+
+      await _authStorage.saveToken(
+        refreshToken: authResponse.refreshToken,
+        token: authResponse.accessToken,
+      );
+
+      final loginResponse = await login(
+        Credentials(
+          email: email,
+          password: password,
+        ),
+      );
+
+      final loginData = loginResponse.getOrNull();
+
+      if (loginResponse.isError() || loginData == null) {
+        return Failure(loginResponse.exceptionOrNull()!);
+      }
+
+      return Success(loginData);
+    } else {
+      try {
+        final response = await _painelAdminclient
+            .post('/v3/user/update-temporary-password', body: {
+          'email': email,
+          'temporaryPassword': otpCode,
+          'newPassword': password,
+        });
+
+        if (response.isError()) {
+          final error = response.exceptionOrNull();
+
+          if (error.toString().contains('Senha temporária inválida')) {
+            return Failure(Exception(
+                'Senha temporária inválida. Verifique se a senha está correta.'));
+          } else if (error.toString().contains('Senha temporária expirada')) {
+            return Failure(Exception(
+                'Senha temporária expirada. Solicite uma nova senha temporária.'));
+          } else if (error.toString().contains('Usuário não encontrado')) {
+            return Failure(Exception('Usuário não encontrado.'));
+          }
+
+          return Failure(error!);
+        }
+
+        final loginResponse = await login(
+          Credentials(
+            email: email,
+            password: password,
+          ),
+        );
+
+        final loginData = loginResponse.getOrNull();
+
+        if (loginResponse.isError() || loginData == null) {
+          return Failure(loginResponse.exceptionOrNull()!);
+        }
+
+        return Success(loginData);
+      } on Exception catch (e) {
+        return Failure(e);
+      } on Object catch (e) {
+        return Failure(Exception('Unexpected error in password change: $e'));
+      }
     }
-
-    return Success(loginData);
   }
 }

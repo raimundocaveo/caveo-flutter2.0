@@ -10,7 +10,7 @@ class TemporaryPasswordSuccessScreen extends StatefulWidget {
       : super(key: key);
 
   @override
-  _TemporaryPasswordSuccessScreenState createState() =>
+  State<TemporaryPasswordSuccessScreen> createState() =>
       _TemporaryPasswordSuccessScreenState();
 }
 
@@ -54,13 +54,16 @@ class _TemporaryPasswordSuccessScreenState
                   const SizedBox(height: 24),
                   ButtonWidget(
                     text: 'Entendi',
-                    onPressed: () => Navigator.pushReplacementNamed(
-                      context,
-                      '/login/password',
-                      arguments: {
-                        'email': widget.email,
-                      },
-                    ),
+                    onPressed: () {
+                      Navigator.pushReplacementNamed(
+                        context,
+                        '/change-password/success',
+                        arguments: {
+                          'email': widget.email,
+                          'otp': false,
+                        },
+                      );
+                    },
                   ),
                   const SizedBox(height: 24),
                   const DidntReceive(),
