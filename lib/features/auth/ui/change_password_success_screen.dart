@@ -135,7 +135,9 @@ class _ChangePasswordSuccessScreenState
                   PasswordSteps(viewModel: viewModel),
                   const SizedBox(height: 16),
                   OutlineTextInput(
-                    hintText: 'Código de verificação',
+                    hintText: widget.otp == true
+                        ? 'Código de verificação'
+                        : 'Senha temporária',
                     onChanged: viewModel.setOTPCode,
                     keyboardType: TextInputType.visiblePassword,
                     onTapIcon: () => {
@@ -181,7 +183,7 @@ class _ChangePasswordSuccessScreenState
                       if (!viewModel.hasTypedConfirmPassword) return null;
 
                       return viewModel.validation.byField(
-                        viewModel.changePasswordModel, 
+                        viewModel.changePasswordModel,
                         'confirmPassword',
                       )(value);
                     },
