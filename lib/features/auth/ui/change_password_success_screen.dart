@@ -16,12 +16,14 @@ class ChangePasswordSuccessScreen extends StatefulWidget {
   final String? email;
   final String? session;
   final bool? otp;
+  final String? temporaryPassword;
 
   const ChangePasswordSuccessScreen({
     super.key,
     required this.email,
     required this.session,
     required this.otp,
+    this.temporaryPassword,
   });
 
   @override
@@ -44,6 +46,12 @@ class _ChangePasswordSuccessScreenState
       viewModel = Provider.of<ChangePasswordViewModel>(context, listen: false);
       viewModel.resetCommand();
       viewModel.updatePasswordCommand.addListener(_listenable);
+
+      // Preset the temporary password if provided
+      if (widget.temporaryPassword != null &&
+          widget.temporaryPassword!.isNotEmpty) {
+        viewModel.setOTPCode(widget.temporaryPassword);
+      }
     });
   }
 
@@ -154,7 +162,7 @@ class _ChangePasswordSuccessScreenState
                     ),
                     obscureText: _isObscuredOld,
                     maxLines: 1,
-                  ).visibility(widget.otp ?? false),
+                  ).visibility(true),
                   const SizedBox(height: 16),
                   OutlineTextInput(
                     hintText: 'Nova senha',
@@ -218,9 +226,10 @@ class _ChangePasswordSuccessScreenState
                                 email: widget.email ?? '',
                                 password:
                                     viewModel.changePasswordModel.newPassword!,
-                                session:
-                                    widget.otp == true ? null : widget.session,
-                                otpCode: widget.otp == true
+                                session: widget.session,
+                                otpCode: viewModel.changePasswordModel.otpCode
+                                            ?.isNotEmpty ==
+                                        true
                                     ? viewModel.changePasswordModel.otpCode
                                     : null,
                               ),

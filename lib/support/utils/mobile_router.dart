@@ -161,10 +161,13 @@ class MobileRouter {
       final session =
           arguments != null ? arguments['session'] as String? : null;
       final otp = arguments != null ? arguments['otp'] as bool? : false;
+      final temporaryPassword =
+          arguments != null ? arguments['temporaryPassword'] as String? : null;
       return ChangePasswordSuccessScreen(
         email: email,
         session: session,
         otp: otp,
+        temporaryPassword: temporaryPassword,
       );
     },
     OnboardingFactory.documentSendRoute: (context) {
