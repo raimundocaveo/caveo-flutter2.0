@@ -91,7 +91,7 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
 
       - name: ⚙️ Initialize Shorebird
-        run: shorebird init
+        run: shorebird init --platforms ios
 
       - name: 🏗️ Build iOS (no-sign)
         run: shorebird build ios --release --no-codesign --verbose
