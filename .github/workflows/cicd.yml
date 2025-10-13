@@ -387,8 +387,8 @@ jobs:
          with:
            flutter-version: ${{ env.FLUTTER_VERSION }}
 
-       - name: 🏗️ Build iOS (no-sign)
-         run: shorebird build ios --release --no-codesign --verbose
+       - name: 🏗️ Build iOS 
+         run: shorebird release ios --verbose
 
        - name: 🚀 Release iOS to Shorebird
          uses: shorebirdtech/shorebird-release@v1
