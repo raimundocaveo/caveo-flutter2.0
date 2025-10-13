@@ -90,9 +90,6 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
 
-      - name: 🔐 Authenticate Shorebird
-        run: shorebird login --token "$SHOREBIRD_TOKEN"
-
       - name: ⚙️ Initialize Shorebird
         run: shorebird init
 
