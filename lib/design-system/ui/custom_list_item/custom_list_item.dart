@@ -58,7 +58,7 @@ class CustomListItem extends StatelessWidget {
                   width: Tokens.spacing.s28,
                   height: Tokens.spacing.s28,
                   child: Icon(
-                    Icons.chevron_right,
+                    Icons.more_vert_outlined,
                     color: Tokens.colors.neutral.s500,
                   ),
                 ),

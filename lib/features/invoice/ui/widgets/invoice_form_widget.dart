@@ -5,7 +5,7 @@ import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../support/utils/app_routes.dart';
+import '../../../../support/utils/invoice_app_routes.dart';
 import '../viewmodel/invoice_form_viewmodel.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'create/invoice_issue_date_screen.dart';
@@ -56,7 +56,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                     invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).push(
                       context.createPageUpTransitionByName(
-                        AppRoutes.payer,
+                        AccountingAppRoutes.payer,
                       ),
                     );
                   },
@@ -76,7 +76,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                       invoiceFormViewModel.formMode = FormMode.edit;
                       Navigator.of(context).push(
                         context.createPageUpTransitionByName(
-                          AppRoutes.serviceProvisionCity,
+                          AccountingAppRoutes.serviceProvisionCity,
                         ),
                       );
                     },
@@ -96,7 +96,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                     invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).push(
                       context.createPageUpTransitionByName(
-                        AppRoutes.invoiceValue,
+                        AccountingAppRoutes.invoiceValue,
                       ),
                     );
                   },
@@ -115,7 +115,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                     invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).push(
                       context.createPageUpTransitionByName(
-                        AppRoutes.invoiceIssueDate,
+                        AccountingAppRoutes.invoiceIssueDate,
                       ),
                     );
                   },
@@ -134,7 +134,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                     invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).push(
                       context.createPageUpTransitionByName(
-                        AppRoutes.invoiceDescription,
+                        AccountingAppRoutes.invoiceDescription,
                       ),
                     );
                   },

@@ -8,7 +8,7 @@ import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/invoice_app_routes.dart';
 import '../../../../invoice/domain/entities/payer.dart';
 import '../../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import '../../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
@@ -70,7 +70,7 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
 
   void _listenableCanCreatePayer() {
     if (_viewModel.canCreatePayerCommand.isSuccess) {
-      Navigator.of(context).pushNamed(AppRoutes.businessPayerResume);
+      Navigator.of(context).pushNamed(AccountingAppRoutes.businessPayerResume);
     }
 
     if (_viewModel.canCreatePayerCommand.isFailure) {
@@ -151,8 +151,8 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
     if (invoiceViewModel.canChangeServiceCity) {
       Navigator.pushNamedAndRemoveUntil(
         context,
-        AppRoutes.serviceProvisionCity,
-        ModalRoute.withName(AppRoutes.payer),
+        AccountingAppRoutes.serviceProvisionCity,
+        ModalRoute.withName(AccountingAppRoutes.payer),
       );
 
       return;
@@ -160,8 +160,8 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
 
     Navigator.pushNamedAndRemoveUntil(
       context,
-      AppRoutes.invoiceValue,
-      ModalRoute.withName(AppRoutes.payer),
+      AccountingAppRoutes.invoiceValue,
+      ModalRoute.withName(AccountingAppRoutes.payer),
     );
   }
 

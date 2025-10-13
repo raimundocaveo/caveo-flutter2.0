@@ -4,11 +4,12 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/app_routes.dart';
+import '../../../../support/utils/invoice_app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+import '../../../payer/ui/widgets/payer_edit_options.dart';
 import '../../domain/natural_person_payer_entity.dart';
 import '../model/natural_person_payer_item.dart';
 import '../view_model/natural_person_payer_viewmodel.dart';
@@ -37,13 +38,13 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
     if (invoiceViewModel.canChangeServiceCity) {
       Navigator.pushNamed(
         context,
-        AppRoutes.serviceProvisionCity,
+        AccountingAppRoutes.serviceProvisionCity,
       );
 
       return;
     }
 
-    Navigator.pushNamed(context, AppRoutes.invoiceValue);
+    Navigator.pushNamed(context, AccountingAppRoutes.invoiceValue);
   }
 
   @override
@@ -72,6 +73,9 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => NaturalPersonPayerItemWidget(
+                  trayOptions: const [
+                    PayerEditOptions(),
+                  ],
                   onTap: () {
                     invoiceViewModel.updatePayer(
                       PayerEntity.createNaturalPersonPayer(
@@ -139,6 +143,7 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
   Widget _buildSkeletonItem() {
     return Skeletonizer(
       child: NaturalPersonPayerItemWidget(
+        trayOptions: const [],
         documentNumber: 'Carregando...',
         enterpriseName: 'Carregando...',
         onTap: () {},

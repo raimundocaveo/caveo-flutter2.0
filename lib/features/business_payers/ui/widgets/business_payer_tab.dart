@@ -4,7 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/app_routes.dart';
+import '../../../../support/utils/invoice_app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
@@ -112,13 +112,13 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
     if (invoiceViewModel.canChangeServiceCity) {
       Navigator.pushNamed(
         context,
-        AppRoutes.serviceProvisionCity,
+        AccountingAppRoutes.serviceProvisionCity,
       );
 
       return;
     }
 
-    Navigator.pushNamed(context, AppRoutes.invoiceValue);
+    Navigator.pushNamed(context, AccountingAppRoutes.invoiceValue);
   }
 
   Widget _buildLoadingIndicator() {

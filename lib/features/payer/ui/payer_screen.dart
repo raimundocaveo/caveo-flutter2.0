@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../design-system/ui/button.dart';
-import '../../../support/utils/app_routes.dart';
+import '../../../support/utils/invoice_app_routes.dart';
 import '../../business_payers/ui/widgets/business_payer_tab.dart';
 import '../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import '../../natural_person_payers/ui/widgets/personal_payer_tab.dart';
@@ -57,11 +57,11 @@ class _PayerScreenState extends State<PayerScreen>
             onPressed: () {
               if (isPJ) {
                 Navigator.of(context).pushNamed(
-                  AppRoutes.businessPayer,
+                  AccountingAppRoutes.businessPayer,
                 );
               } else {
                 Navigator.of(context).pushNamed(
-                  AppRoutes.naturalPersonPayerData,
+                  AccountingAppRoutes.naturalPersonPayerData,
                 );
               }
             },

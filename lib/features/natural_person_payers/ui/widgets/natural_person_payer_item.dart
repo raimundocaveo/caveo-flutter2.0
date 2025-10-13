@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/custom_list_item/custom_list_item.dart';
 
 class NaturalPersonPayerItemWidget extends StatelessWidget {
   final String? documentNumber;
   final String enterpriseName;
   final VoidCallback onTap;
+  final List<Widget> trayOptions;
 
   const NaturalPersonPayerItemWidget({
     super.key,
     required this.documentNumber,
     required this.enterpriseName,
     required this.onTap,
+    required this.trayOptions,
   });
 
   @override
@@ -27,20 +30,11 @@ class NaturalPersonPayerItemWidget extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.all(Tokens.spacing.s12),
-            child: Row(
-              children: [
-                const InvoiceContainerIcon(),
-                SizedBox(width: Tokens.spacing.s12),
-                InvoiceContainerContent(
-                  documentNumber: documentNumber ?? 'Não faturada',
-                  enterpriseName: enterpriseName,
-                ),
-                Icon(
-                  Icons.chevron_right,
-                  color: Tokens.colors.neutral.s500,
-                ),
-              ],
-            ),
+            child: CustomListItem(
+                onTap: onTap,
+                title: documentNumber ?? '-',
+                description: enterpriseName,
+                trayOptions: trayOptions),
           ),
         ),
       ),

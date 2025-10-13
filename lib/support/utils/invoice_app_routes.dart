@@ -1,4 +1,4 @@
-class AppRoutes {
+class AccountingAppRoutes {
   static const String invoice = 'invoice';
   static const String invoiceValue = 'invoice/value';
   static const String invoiceDescription = 'invoice/description';
@@ -24,4 +24,5 @@ class AppRoutes {
   static const String serviceProvisionCity = 'service/provision/city';
   static const String serviceProvisionAddressAllowed =
       'service/provision/cities/allowed';
+  static const String updateBusinessPayer = 'business/payer/update';
 }

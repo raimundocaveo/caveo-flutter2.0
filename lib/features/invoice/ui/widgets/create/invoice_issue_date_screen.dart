@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/invoice_app_routes.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 
 class InvoiceIssueDateScreen extends StatefulWidget {
@@ -79,7 +79,7 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
 
               if (vm.formMode == FormMode.duplicate) {
                 Navigator.of(context)
-                    .pushNamed(AppRoutes.invoiceDuplicateReview);
+                    .pushNamed(AccountingAppRoutes.invoiceDuplicateReview);
                 return;
               }
 
@@ -89,9 +89,11 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
               }
 
               if (vm.formMode == FormMode.create) {
-                Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
+                Navigator.of(context)
+                    .pushNamed(AccountingAppRoutes.invoiceReview);
               } else {
-                Navigator.of(context).pushNamed(AppRoutes.invoiceEditReview);
+                Navigator.of(context)
+                    .pushNamed(AccountingAppRoutes.invoiceEditReview);
               }
             },
             text: 'Salvar',

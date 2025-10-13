@@ -13,7 +13,7 @@ import '../../../shared/services/storage_service.dart';
 import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/popup_extensions.dart';
-import '../../../support/utils/app_routes.dart';
+import '../../../support/utils/invoice_app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
@@ -162,7 +162,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onTapInvoices = () {
-      Navigator.pushNamed(context, AppRoutes.invoice);
+      Navigator.pushNamed(context, AccountingAppRoutes.invoice);
     };
 
     widget.viewModel.onTapTaxes = () {
