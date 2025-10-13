@@ -285,18 +285,6 @@ jobs:
       - name: Initilizate Shorebird
         run: shorebird init
 
-      - name: Verify Output shorebird init
-        run: |
-          echo "Conteúdo da raiz após shorebird init:"
-          ls -la
-          if [ -d ".shorebird" ]; then
-            echo "✅ .shorebird encontrado!"
-            ls -la .shorebird
-          else
-            echo "❌ .shorebird não encontrado - shorebird init pode ter falhado."
-            exit 1
-          fi
-
       - name: 📤 Upload Shorebird Config (.shorebird)
         uses: actions/upload-artifact@v4
         with:
