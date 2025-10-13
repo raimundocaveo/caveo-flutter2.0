@@ -348,7 +348,7 @@ jobs:
   build-and-release-ios:
     name: 🍎 Build & Release iOS (Shorebird)
     runs-on: macos-latest
-    needs: ci-ios
+    needs: [release-shorebird, ci-ios]
     if: github.ref == 'refs/heads/develop'
     env:
       SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
