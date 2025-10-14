@@ -20,6 +20,7 @@ class ChangePasswordSuccessScreen extends StatefulWidget {
   final bool? otp;
   final String? temporaryPassword;
   final bool? isNewPasswordRequired;
+  final bool? isForgotPasswordLegacy;
 
   const ChangePasswordSuccessScreen({
     super.key,
@@ -28,6 +29,7 @@ class ChangePasswordSuccessScreen extends StatefulWidget {
     required this.otp,
     this.temporaryPassword,
     this.isNewPasswordRequired = false,
+    this.isForgotPasswordLegacy = false,
   });
 
   @override
@@ -144,9 +146,11 @@ class _ChangePasswordSuccessScreenState
                   const ChangePasswordDescription(),
                   PasswordSteps(viewModel: viewModel),
                   const SizedBox(height: 16),
-                  if (widget.isNewPasswordRequired != true &&  widget.otp == true && (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty))
+                  if (widget.isNewPasswordRequired != true && 
+                      widget.otp == true && 
+                      (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty))
                     OutlineTextInput(
-                      hintText: widget.otp == true ? 'Código de verificação' : 'Senha temporária',
+                      hintText: 'Código de verificação',
                       onChanged: (value) {
                         viewModel.setOTPCode(value);
                       },
@@ -166,9 +170,44 @@ class _ChangePasswordSuccessScreenState
                       obscureText: _isObscuredOld,
                       maxLines: 1,
                     ).visibility(true),
+                  
                   if (widget.isNewPasswordRequired != true && 
-                      widget.otp == true && 
-                      (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty))
+                      widget.otp == false && 
+                      widget.isForgotPasswordLegacy == true)
+                    OutlineTextInput(
+                      hintText: 'Senha temporária',
+                      onChanged: (value) {
+                        viewModel.setOTPCode(value);
+                      },
+                      validator: (value) {
+                        return viewModel.validation.byField(
+                          viewModel.changePasswordModel,
+                          'otpCode',
+                        )(value);
+                      },
+                      keyboardType: TextInputType.visiblePassword,
+                      onTapIcon: () => {
+                        setState(() {
+                          _isObscuredOld = !_isObscuredOld;
+                        })
+                      },
+                      rightIcon: Icon(
+                        _isObscuredOld
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: Tokens.colors.neutral.s400,
+                        size: 24,
+                      ),
+                      obscureText: _isObscuredOld,
+                      maxLines: 1,
+                    ).visibility(true),
+                  
+                  if ((widget.isNewPasswordRequired != true && 
+                       widget.otp == true && 
+                       (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty)) ||
+                      (widget.isNewPasswordRequired != true && 
+                       widget.otp == false && 
+                       widget.isForgotPasswordLegacy == true))
                     const SizedBox(height: 16),
                   OutlineTextInput(
                     hintText: 'Nova senha',

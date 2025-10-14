@@ -55,12 +55,13 @@ class _TemporaryPasswordSuccessScreenState
                   ButtonWidget(
                     text: 'Entendi',
                     onPressed: () {
-                      Navigator.pushReplacementNamed(
+                      Navigator.pushNamed(
                         context,
                         '/change-password/success',
                         arguments: {
                           'email': widget.email,
                           'otp': false,
+                          'isForgotPasswordLegacy': true,
                         },
                       );
                     },

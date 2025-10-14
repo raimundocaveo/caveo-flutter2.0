@@ -171,12 +171,16 @@ class MobileRouter {
           arguments != null ? arguments['temporaryPassword'] as String? : null;
       final isNewPasswordRequired =
           arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
+      final isForgotPasswordLegacy =
+          arguments != null ? arguments['isForgotPasswordLegacy'] as bool? : false;
+      
       return ChangePasswordSuccessScreen(
         email: email,
         session: session,
         otp: otp,
         temporaryPassword: temporaryPassword,
         isNewPasswordRequired: isNewPasswordRequired,
+        isForgotPasswordLegacy: isForgotPasswordLegacy,
       );
     },
     OnboardingFactory.documentSendRoute: (context) {
