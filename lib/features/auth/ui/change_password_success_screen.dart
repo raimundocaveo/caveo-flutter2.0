@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../../support/remote_config/remote_config_provider.dart';
+import '../../../../support/remote_config/remote_config_values.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../design-system/tokens.dart';
@@ -17,6 +19,7 @@ class ChangePasswordSuccessScreen extends StatefulWidget {
   final String? session;
   final bool? otp;
   final String? temporaryPassword;
+  final bool? isNewPasswordRequired;
 
   const ChangePasswordSuccessScreen({
     super.key,
@@ -24,6 +27,7 @@ class ChangePasswordSuccessScreen extends StatefulWidget {
     required this.session,
     required this.otp,
     this.temporaryPassword,
+    this.isNewPasswordRequired = false,
   });
 
   @override
@@ -47,9 +51,7 @@ class _ChangePasswordSuccessScreenState
       viewModel.resetCommand();
       viewModel.updatePasswordCommand.addListener(_listenable);
 
-      // Preset the temporary password if provided
-      if (widget.temporaryPassword != null &&
-          widget.temporaryPassword!.isNotEmpty) {
+      if (widget.temporaryPassword != null && widget.temporaryPassword!.isNotEmpty) {
         viewModel.setOTPCode(widget.temporaryPassword);
       }
     });
@@ -142,28 +144,32 @@ class _ChangePasswordSuccessScreenState
                   const ChangePasswordDescription(),
                   PasswordSteps(viewModel: viewModel),
                   const SizedBox(height: 16),
-                  OutlineTextInput(
-                    hintText: widget.otp == true
-                        ? 'Código de verificação'
-                        : 'Senha temporária',
-                    onChanged: viewModel.setOTPCode,
-                    keyboardType: TextInputType.visiblePassword,
-                    onTapIcon: () => {
-                      setState(() {
-                        _isObscuredOld = !_isObscuredOld;
-                      })
-                    },
-                    rightIcon: Icon(
-                      _isObscuredOld
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                      color: Tokens.colors.neutral.s400,
-                      size: 24,
-                    ),
-                    obscureText: _isObscuredOld,
-                    maxLines: 1,
-                  ).visibility(true),
-                  const SizedBox(height: 16),
+                  if (widget.isNewPasswordRequired != true &&  widget.otp == true && (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty))
+                    OutlineTextInput(
+                      hintText: widget.otp == true ? 'Código de verificação' : 'Senha temporária',
+                      onChanged: (value) {
+                        viewModel.setOTPCode(value);
+                      },
+                      keyboardType: TextInputType.visiblePassword,
+                      onTapIcon: () => {
+                        setState(() {
+                          _isObscuredOld = !_isObscuredOld;
+                        })
+                      },
+                      rightIcon: Icon(
+                        _isObscuredOld
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: Tokens.colors.neutral.s400,
+                        size: 24,
+                      ),
+                      obscureText: _isObscuredOld,
+                      maxLines: 1,
+                    ).visibility(true),
+                  if (widget.isNewPasswordRequired != true && 
+                      widget.otp == true && 
+                      (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty))
+                    const SizedBox(height: 16),
                   OutlineTextInput(
                     hintText: 'Nova senha',
                     onChanged: viewModel.setNewPassword,
@@ -221,17 +227,26 @@ class _ChangePasswordSuccessScreenState
                               viewModel.updatePasswordCommand.isRunning,
                           isLoading: viewModel.updatePasswordCommand.isRunning,
                           onPressed: () async {
+                            final remoteConfig = RemoteConfigProvider.instance;
+                            final useCognitoAuth = remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+                          
+                            var sessionParam = widget.session;
+                            
+                            var otpParam = viewModel.changePasswordModel.otpCode?.isNotEmpty == true
+                                ? viewModel.changePasswordModel.otpCode
+                                : null;
+                            
+                            if (!useCognitoAuth) {
+                              sessionParam = widget.temporaryPassword ?? viewModel.changePasswordModel.otpCode;
+                              otpParam = null; 
+                            }
+                            
                             await viewModel.updatePasswordCommand.execute(
                               UpdatePasswordParams(
                                 email: widget.email ?? '',
-                                password:
-                                    viewModel.changePasswordModel.newPassword!,
-                                session: widget.session,
-                                otpCode: viewModel.changePasswordModel.otpCode
-                                            ?.isNotEmpty ==
-                                        true
-                                    ? viewModel.changePasswordModel.otpCode
-                                    : null,
+                                password: viewModel.changePasswordModel.newPassword!,
+                                session: sessionParam,
+                                otpCode: otpParam,
                               ),
                             );
                           },

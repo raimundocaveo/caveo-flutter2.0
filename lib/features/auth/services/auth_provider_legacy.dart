@@ -47,10 +47,16 @@ final class AuthProviderLegacy implements AuthProvider {
       }
 
       if (responseData['user']?['resetPassword'] == true) {
+        
+        final temporaryPassword = responseData['user']?['temporaryPassword'] ?? 
+                                 responseData['temporaryPassword'] ?? 
+                                 responseData['tempPassword'] ?? '';
+        
+        
         return Failure(
           ChangePasswordException(
             'Change password required',
-            '',
+            temporaryPassword, 
           ),
         );
       }
@@ -78,6 +84,8 @@ final class AuthProviderLegacy implements AuthProvider {
       );
 
       return Success(authResponse);
+    } on DioException catch (e) {
+      return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
     } on Object catch (e) {
@@ -108,6 +116,7 @@ final class AuthProviderLegacy implements AuthProvider {
   @override
   AsyncResult<Unit> forgotPassword({required String email}) async {
     try {
+      
       final endpoint = Endpoint(
         version: 'v3',
         path: '/user/reset-password',
@@ -124,7 +133,9 @@ final class AuthProviderLegacy implements AuthProvider {
       }
 
       return const Success(unit);
-    } on Exception catch (e) {
+    } on DioException catch (e) {
+      return Failure(e);
+    } on Exception catch (e) {  
       return Failure(e);
     } on Object catch (e) {
       return Failure(Exception('Unexpected error during password reset: $e'));
