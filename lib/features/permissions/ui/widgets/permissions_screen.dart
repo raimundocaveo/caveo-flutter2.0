@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
@@ -141,16 +139,13 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   }
 
   Future<void> _requestPermissions() async {
-    await viewModel.checkLocationPermissionStatus();
+    await Future.wait([
+      viewModel.checkLocationPermissionStatus(),
+      viewModel.checkActivityPermissionStatus(),
+    ]);
 
-    if (Platform.isIOS) {
-      await viewModel.checkActivityPermissionStatus();
-    }
-
-    final allGranted = Platform.isIOS
-        ? (viewModel.locationPermissionStatus.statusGranted &&
-            viewModel.activityPermissionStatus.statusGranted)
-        : viewModel.locationPermissionStatus.statusGranted;
+    final allGranted = (viewModel.locationPermissionStatus.statusGranted &&
+        viewModel.activityPermissionStatus.statusGranted);
 
     if (allGranted) {
       _handlePermissionsCompleted();
