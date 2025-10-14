@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../geolocation/domain/services/get_geolocation_service.dart';
@@ -36,11 +35,7 @@ class TermsRepositoryImpl implements TermsRepository {
 
   @override
   AsyncResult<void> acceptTerms(List<int> termIds) async {
-    debugPrint('acceptTerms: $termIds');
-    
     final geolocation = await _getGeolocationService.getGeolocation();
-
-    debugPrint('geolocation: $geolocation');
 
     if (geolocation.isError()) {
       return Failure(Exception('Erro ao buscar geolocalização'));
@@ -48,22 +43,15 @@ class TermsRepositoryImpl implements TermsRepository {
 
     final location = geolocation.getOrNull();
 
-    debugPrint('geolocation: $geolocation');
-
     if (location == null) {
       return Failure(Exception('Erro ao buscar geolocalização'));
     }
-
-    debugPrint('location: $location');
     
     final locationString = location.loc;
 
     final latitude = locationString.split(',')[0];
     
     final longitude = locationString.split(',')[1];
-
-    debugPrint('latitude: $latitude');
-    debugPrint('longitude: $longitude');
     
     final response = await _termsService.acceptTerms(termIds, double.parse(latitude), double.parse(longitude));
 
