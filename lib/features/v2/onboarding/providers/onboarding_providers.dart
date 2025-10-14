@@ -43,7 +43,9 @@ class OnboardingProviders {
       ),
       Provider<TermsRepository>(
         create: (context) => TermsRepositoryImpl(
-          getGeolocationRepository: GeolocatorServiceImpl(),
+          getGeolocationRepository: GeolocatorServiceImpl(
+            httpClient: context.read<AsyncHttpClientPainelAdmin>(),
+          ),
           termsService: context.read<TermsService>(),
         ),
       ),

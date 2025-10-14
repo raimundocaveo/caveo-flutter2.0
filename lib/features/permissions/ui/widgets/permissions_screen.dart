@@ -35,7 +35,6 @@ class _PermissionsScreenState extends State<PermissionsScreen>
     with WidgetsBindingObserver {
   late final PermissionsViewModel viewModel;
   bool _isModalShowing = false;
-  bool _previousLocationStatus = false;
   bool _previousActivityStatus = false;
 
   @override
@@ -50,8 +49,6 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.checkExistingPermissions();
-      _previousLocationStatus =
-          viewModel.locationPermissionStatus.statusGranted;
       _previousActivityStatus =
           viewModel.activityPermissionStatus.statusGranted;
     });
@@ -70,7 +67,6 @@ class _PermissionsScreenState extends State<PermissionsScreen>
     super.didChangeAppLifecycleState(state);
 
     if (state == AppLifecycleState.resumed) {
-      viewModel.checkLocationPermissionStatus();
       if (Platform.isIOS) {
         viewModel.checkActivityPermissionStatus();
       }
@@ -78,13 +74,11 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   }
 
   void _onPermissionStatusChanged() {
-    final currentLocationStatus =
-        viewModel.locationPermissionStatus.statusGranted;
     final currentActivityStatus =
         viewModel.activityPermissionStatus.statusGranted;
 
     // Check if location permission changed from false to true
-    if (!_previousLocationStatus && currentLocationStatus && _isModalShowing) {
+    if (_isModalShowing) {
       Navigator.of(context).pop();
       _isModalShowing = false;
     }
@@ -98,25 +92,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
       _isModalShowing = false;
     }
 
-    // Update previous states
-    _previousLocationStatus = currentLocationStatus;
     _previousActivityStatus = currentActivityStatus;
-  }
-
-  void _showTrayLocationModal() {
-    _isModalShowing = true;
-    showModalBottomSheet(
-      context: context,
-      builder: (context) => PermissionsTray(
-        title: 'Como permitir a localização no seu dispositivo',
-        description: const LocationPermissionsTrayDescription(),
-        onButtonPressed: () {
-          _handlePermissionsRequest(viewModel.locationPermissionStatus);
-        },
-      ),
-    ).then((_) {
-      _isModalShowing = true;
-    });
   }
 
   void _showTrayActivityModal() {
@@ -148,16 +124,11 @@ class _PermissionsScreenState extends State<PermissionsScreen>
   }
 
   Future<void> _requestPermissions() async {
-    await viewModel.checkLocationPermissionStatus();
-
     if (Platform.isIOS) {
       await viewModel.checkActivityPermissionStatus();
     }
 
-    final allGranted = Platform.isIOS
-        ? (viewModel.locationPermissionStatus.statusGranted &&
-            viewModel.activityPermissionStatus.statusGranted)
-        : viewModel.locationPermissionStatus.statusGranted;
+    final allGranted = Platform.isIOS ? viewModel.activityPermissionStatus.statusGranted : true;
 
     if (allGranted) {
       _handlePermissionsCompleted();
@@ -192,7 +163,6 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                 vertical: Tokens.spacing.s32,
               ),
               child: PermissionsList(
-                onLocationTap: _showTrayLocationModal,
                 onActivityTap: _showTrayActivityModal,
               ),
             ),
@@ -200,8 +170,6 @@ class _PermissionsScreenState extends State<PermissionsScreen>
         ),
       ),
       bottomNavigationBar: PermissionsRoundedFooter(
-        locationPermissionDisabled:
-            viewModel.locationPermissionStatus.statusGranted,
         activityPermissionDisabled:
             viewModel.activityPermissionStatus.statusGranted,
         handlePermissionsCompleted: _requestPermissions,

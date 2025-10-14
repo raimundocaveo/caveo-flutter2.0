@@ -49,14 +49,8 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
 
     permissionsViewModel = PermissionsViewModel(
-      locationUseCase: GetLocationPermissionUseCaseImpl(
-        service: GetLocationPermissionServiceImpl(),
-      ),
       activityUseCase: GetActivityPermissionUseCaseImpl(
         service: GetActivityPermissionServiceImpl(),
-      ),
-      locationStatusUseCase: GetLocationPermissionStatusUseCaseImpl(
-        service: GetLocationPermissionStatusServiceImpl(),
       ),
       activityStatusUseCase: GetActivityPermissionStatusUseCaseImpl(
         service: GetActivityPermissionStatusServiceImpl(),
@@ -99,11 +93,10 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
         return;
       }
 
-      final locationGranted = permissionsViewModel.locationPermissionStatus.statusGranted;
 
       final activityGranted = permissionsViewModel.activityPermissionStatus.statusGranted;
 
-      final allGranted = Platform.isIOS ? (locationGranted && activityGranted) : locationGranted;
+      final allGranted = Platform.isIOS ? (activityGranted) : true;
 
       final navigator = MobileRouter.navigatorKey.currentState;
 
@@ -137,9 +130,8 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     bool canShowTerms() {
-      final locationDisabled = !permissionsViewModel.locationPermissionStatus.statusGranted;
       final activityDisabled = Platform.isIOS ? !permissionsViewModel.activityPermissionStatus.statusGranted : false;
-      return !(locationDisabled || activityDisabled);
+      return !activityDisabled;
     }
 
     return ChangeNotifierProvider<PermissionsViewModel>.value(
@@ -152,7 +144,9 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
         home: TermsGuardedRouteWrapper(
           authStorage: context.read<AuthStorage>(),
           termsRepository: TermsRepositoryImpl(
-            getGeolocationRepository: GeolocatorServiceImpl(),
+            getGeolocationRepository: GeolocatorServiceImpl(
+              httpClient: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>()),
+            ),
             termsService: TermsServiceImpl(
               httpClient: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>()),
             ),

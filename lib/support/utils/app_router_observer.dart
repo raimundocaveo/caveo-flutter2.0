@@ -48,11 +48,9 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
 
     await permissionsViewModel.checkExistingPermissions();
 
-    final locationResult = permissionsViewModel.locationPermissionStatus.statusGranted;
-
     final activityResult = permissionsViewModel.activityPermissionStatus.statusGranted;
 
-    final allGranted = Platform.isIOS ? (locationResult && activityResult) : locationResult;
+    final allGranted = Platform.isIOS ? activityResult : true;
 
     if (!allGranted) {
       if (route.settings.name == AppRoutes.permissions) return;

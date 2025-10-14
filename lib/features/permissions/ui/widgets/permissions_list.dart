@@ -10,11 +10,9 @@ import 'permission_item.dart';
 class PermissionsList extends StatelessWidget {
   const PermissionsList({
     super.key,
-    required this.onLocationTap,
     required this.onActivityTap,
   });
 
-  final VoidCallback onLocationTap;
   final VoidCallback onActivityTap;
 
   @override
@@ -28,15 +26,6 @@ class PermissionsList extends StatelessWidget {
           style: Tokens.typography.paragraph01Regular.copyWith(
             color: Tokens.colors.neutralDark.s500,
           ),
-        ),
-        SizedBox(height: Tokens.spacing.s16),
-        PermissionItem(
-          title: 'Localização',
-          description:
-              'Geolocalização do seu aparelho para acompanharmos e fornecermos serviços especializados. ',
-          value: viewModel.locationPermissionStatus.statusGranted,
-          onTap: onLocationTap,
-          onChanged: (value) => onLocationTap(),
         ),
         SizedBox(height: Tokens.spacing.s16),
         if (Platform.isIOS) ...[

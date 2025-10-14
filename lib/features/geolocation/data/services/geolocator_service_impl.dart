@@ -1,26 +1,43 @@
-import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:result_dart/result_dart.dart';
 
-import '../../../../support/utils/simulator_detector.dart';
+import '../../../../.env.dart' as env;
+import '../../../../shared/services/v2/async_http_client.dart';
 import '../../domain/entity/location.dart';
 import '../../domain/services/get_geolocation_service.dart';
 
 class GeolocatorServiceImpl implements GetGeolocationService {
+  final AsyncHttpClientPainelAdmin _httpClient;
+
+  GeolocatorServiceImpl({
+    required AsyncHttpClientPainelAdmin httpClient,
+  }) : _httpClient = httpClient;
+
   @override
   AsyncResult<Location> getGeolocation() async {
-    final isSimulator = await SimulatorDetector.isSimulator;
+    final ipAddress = await getIpInfo();
 
-    if (isSimulator) {
-      return Success(Location(latitude: 0, longitude: 0));
+    final data = ipAddress.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar geolocalização'));
     }
 
-    final position = await Geolocator.getCurrentPosition();
+    return Success(data);
+  }
 
-    final latitude = position.latitude;
+  AsyncResult<Location> getIpInfo() async {
+    final response = await _httpClient.get('https://ipinfo.io/json?token=${env.IP_INFO_TOKEN}');
     
-    final longitude = position.longitude;
+    if (response.isError()) {
+      return Failure(Exception('Erro ao buscar geolocalização'));
+    }
 
-    return Success(Location(latitude: latitude, longitude: longitude));
+    final data = response.getOrNull();
+
+    if (data == null) {
+      return Failure(Exception('Erro ao buscar geolocalização'));
+    }
+
+    return Success(Location.fromJson(data.data));
   }
 }

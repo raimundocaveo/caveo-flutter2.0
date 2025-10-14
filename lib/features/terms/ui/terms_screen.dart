@@ -61,13 +61,10 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _checkPermissions() async {
-    final locationResult = await _permissionsViewModel.getLocationPermission();
     final activityResult = await _permissionsViewModel.getActivityPermission();
 
-    final hasLocation = locationResult;
     final hasActivity = activityResult;
-    final allGranted =
-        Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
+    final allGranted = Platform.isIOS ? hasActivity : true;
 
     if (!mounted) return;
     final currentRouteName = ModalRoute.of(context)?.settings.name;
