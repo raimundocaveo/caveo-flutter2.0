@@ -289,7 +289,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shorebird-config
-          path: .
+          path: shorebird.yaml
           retention-days: 1
 
       - name: 🚀 Shorebird Release
@@ -380,15 +380,12 @@ jobs:
          uses: actions/download-artifact@v4
          with:
            name: shorebird-config
-           path: shorebird.yaml
+           path: .
        
        - name: 🏗️ Setup Shorebird
          uses: shorebirdtech/setup-shorebird@v1.0.1
          with:
            flutter-version: ${{ env.FLUTTER_VERSION }}
-
-       - name: 🏗️ Build iOS 
-         run: shorebird release ios --verbose
 
        - name: 🚀 Release iOS to Shorebird
          uses: shorebirdtech/shorebird-release@v1
