@@ -15,17 +15,21 @@ import '../view_models/login_viewmodel.dart';
 final authProviders = [
   Provider<Credentials>.value(value: Credentials()),
   Provider<AuthRepository>(
-    create: (context) => AuthRepositoryImpl(
-      dio: Dio(),
-      authStorage: context.read<AuthStorage>(),
-      painelAdminclient: AsyncHttpClient(
-        type: HttpClientType.painelAdmin,
+    create: (context) {
+      final dio = Dio();
+      
+      return AuthRepositoryImpl(
+        dio: dio,
         authStorage: context.read<AuthStorage>(),
-      ),
-      apiClient: AsyncHttpClient(
-        authStorage: context.read<AuthStorage>(),
-      ),
-    ),
+        painelAdminclient: AsyncHttpClient(
+          type: HttpClientType.painelAdmin,
+          authStorage: context.read<AuthStorage>(),
+        ),
+        apiClient: AsyncHttpClient(
+          authStorage: context.read<AuthStorage>(),
+        ),
+      );
+    },
   ),
   ChangeNotifierProvider<LoginViewModel>(
     create: (context) => LoginViewModel(

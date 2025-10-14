@@ -145,6 +145,10 @@ class MobileRouter {
       final email = arguments != null ? arguments['email'] as String? : null;
       final session =
           arguments != null ? arguments['session'] as String? : null;
+      final temporaryPassword =
+          arguments != null ? arguments['temporaryPassword'] as String? : null;
+      final isNewPasswordRequired =
+          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
 
       final otp = arguments != null ? arguments['otp'] as bool? : false;
 
@@ -152,6 +156,8 @@ class MobileRouter {
         email: email,
         session: session,
         otp: otp,
+        temporaryPassword: temporaryPassword,
+        isNewPasswordRequired: isNewPasswordRequired,
       );
     },
     '/change-password/success': (context) {
@@ -163,11 +169,18 @@ class MobileRouter {
       final otp = arguments != null ? arguments['otp'] as bool? : false;
       final temporaryPassword =
           arguments != null ? arguments['temporaryPassword'] as String? : null;
+      final isNewPasswordRequired =
+          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
+      final isForgotPasswordLegacy =
+          arguments != null ? arguments['isForgotPasswordLegacy'] as bool? : false;
+      
       return ChangePasswordSuccessScreen(
         email: email,
         session: session,
         otp: otp,
         temporaryPassword: temporaryPassword,
+        isNewPasswordRequired: isNewPasswordRequired,
+        isForgotPasswordLegacy: isForgotPasswordLegacy,
       );
     },
     OnboardingFactory.documentSendRoute: (context) {

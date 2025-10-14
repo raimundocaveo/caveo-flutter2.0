@@ -16,5 +16,8 @@ class ChangePasswordValidator extends LucidValidator<ChangePassword> {
         .notEmpty(message: 'Senha é obrigatória')
         .equalTo((entity) => entity.newPassword,
             message: 'As senhas não são iguais');
+
+    ruleFor((entity) => entity.otpCode, key: 'otpCode')
+        .notEmpty(message: 'Senha temporária é obrigatória');
   }
 }

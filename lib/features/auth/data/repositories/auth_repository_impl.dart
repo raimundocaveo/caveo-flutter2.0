@@ -83,8 +83,7 @@ class AuthRepositoryImpl implements AuthRepository {
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
     try {
       final remoteConfig = RemoteConfigProvider.instance;
-      final useCognitoAuth =
-          remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+      final useCognitoAuth = remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
 
       AuthProvider provider;
 
@@ -102,10 +101,19 @@ class AuthRepositoryImpl implements AuthRepository {
       if (_isChangePasswordError(response)) {
         final exception = response.exceptionOrNull() as ChangePasswordException;
 
-        MobileRouter.pushNamed('/change-password', arguments: {
-          'email': credentials.email,
-          'session': exception.session,
-        });
+        if (!useCognitoAuth) {
+          MobileRouter.pushNamed('/change-password/success', arguments: {
+            'email': credentials.email,
+            'temporaryPassword': credentials.password,
+            'otp': false,
+          });
+        } else {
+          MobileRouter.pushNamed('/change-password', arguments: {
+            'email': credentials.email,
+            'session': exception.session,
+            'isNewPasswordRequired': true,
+          });
+        }
 
         return Failure(response.exceptionOrNull()!);
       }
@@ -146,8 +154,6 @@ class AuthRepositoryImpl implements AuthRepository {
         return Failure(Exception('Authentication failed'));
       }
 
-      // For Cognito auth, we still need to call the legacy endpoint to get user data
-      // For legacy auth, we already have the user data from the auth response
       if (useCognitoAuth) {
         final authResponse = await _painelAdminclient.post(
           '/v3/auth/login',
@@ -179,7 +185,6 @@ class AuthRepositoryImpl implements AuthRepository {
 
         return Success(authDTO);
       } else {
-        // For legacy auth, we need to get user data from the /auth/myself endpoint
         try {
           final myselfResponse = await _apiClient.get('/v3/auth/myself');
 
@@ -382,8 +387,7 @@ class AuthRepositoryImpl implements AuthRepository {
         final response = await _painelAdminclient
             .post('/v3/user/update-temporary-password', body: {
           'email': email,
-          'temporaryPassword':
-              session, // In legacy, session contains the temporary password
+          'temporaryPassword': session,
           'newPassword': password,
         });
 
@@ -392,7 +396,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
           if (error.toString().contains('Senha temporária inválida')) {
             return Failure(Exception(
-                'Senha temporária inválida. Verifique se a senha está correta.'));
+                'Senha temporária inválida. Verifique se a senha está correta.'),
+            );
           } else if (error.toString().contains('Senha temporária expirada')) {
             return Failure(Exception(
                 'Senha temporária expirada. Solicite uma nova senha temporária.'));
