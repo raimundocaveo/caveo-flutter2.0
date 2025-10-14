@@ -232,44 +232,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
-      return await showModalBottomSheet(
-        context: context,
-        enableDrag: true,
-        isDismissible: true,
-        isScrollControlled: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(16),
-          ),
-        ),
-        builder: (context) => PopScope(
-          onPopInvoked: (didPop) {},
-          child: Wrap(
-            children: [
-              PrivacyPolicyV2(
-                  title: 'Termos de uso e\npolíticade privacidade',
-                  iconPath: Constants.icTerms,
-                  onComplete: () async {
-                    try {
-                      final authService =
-                          Provider.of<AuthService>(context, listen: false);
-
-                      await authService.saveAcceptedTermsOfServiceBanking();
-                    } on DioException catch (e) {
-                      final message = e.response?.data['message'];
-
-                      await Sentry.captureException(
-                        message,
-                        stackTrace: e.stackTrace,
-                      );
-                    }
-                  },
-                  terms: terms),
-            ],
-          ),
-        ),
-      );
+      await Navigator.pushNamedAndRemoveUntil(context, AppRoutes.terms, (route) => false);
     };
 
     widget.viewModel.showDocumentCollector = (profile) {

@@ -33,7 +33,7 @@ class FailToLoadBottomsheetWidget extends StatelessWidget {
           SizedBox(height: Tokens.spacing.s24),
           Text(
             'Erro ao carregar as informações',
-            style: Tokens.typography.paragraph01Bold.copyWith(
+            style: Tokens.typography.paragraph01Medium.copyWith(
               color: Tokens.colors.neutralDark.s900,
             ),
           ),

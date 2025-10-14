@@ -11,14 +11,13 @@ enum PaddingSize {
 }
 
 class HeaderBackground extends StatelessWidget {
-  final String title;
+  final Widget title;
   final String? description;
   final IconData? icon;
   final VoidCallback? onBackPressed;
   final bool withGradient;
   final Color? backgroundColor;
   final PaddingSize paddingSize;
-  final Color? titleColor;
   final Color? descriptionColor;
   final Color? iconColor;
 
@@ -31,52 +30,9 @@ class HeaderBackground extends StatelessWidget {
     this.withGradient = true,
     this.backgroundColor,
     this.paddingSize = PaddingSize.large,
-    this.titleColor,
     this.descriptionColor,
     this.iconColor,
   });
-
-  factory HeaderBackground.gradient({
-    Key? key,
-    required String title,
-    String? description,
-    IconData? icon,
-    VoidCallback? onBackPressed,
-  }) {
-    return HeaderBackground(
-      key: key,
-      title: title,
-      description: description,
-      icon: icon,
-      onBackPressed: onBackPressed,
-      backgroundColor: Tokens.colors.darkBackground.s500,
-      titleColor: Tokens.colors.neutralDark.s50,
-      descriptionColor: Tokens.colors.neutralLight.s600,
-      iconColor: Tokens.colors.neutralLight.s500,
-    );
-  }
-
-  factory HeaderBackground.defaultStyle({
-    Key? key,
-    required String title,
-    String? description,
-    IconData? icon,
-    VoidCallback? onBackPressed,
-  }) {
-    return HeaderBackground(
-      key: key,
-      title: title,
-      description: description,
-      icon: icon,
-      onBackPressed: onBackPressed,
-      withGradient: false,
-      backgroundColor: Tokens.colors.lightBackground.s100,
-      paddingSize: PaddingSize.small,
-      titleColor: Tokens.colors.neutralDark.s500,
-      descriptionColor: Tokens.colors.neutralDark.s600,
-      iconColor: Tokens.colors.neutralDark.s500,
-    );
-  }
 
   double _getVerticalSpacing() {
     switch (paddingSize) {
@@ -116,12 +72,7 @@ class HeaderBackground extends StatelessWidget {
             assetPath: Constants.icCaveoSmilePath,
           ),
           SizedBox(height: Tokens.spacing.s12),
-          Text(
-            title,
-            style: Tokens.typography.display01SemiBold.copyWith(
-              color: titleColor,
-            ),
-          ),
+          title,
           if (description != null) ...[
             SizedBox(height: Tokens.spacing.s12),
             Text(

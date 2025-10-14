@@ -2,6 +2,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
 import '../../../../shared/services/v2/async_http_client.dart';
+import '../../geolocation/data/services/geolocator_service_impl.dart';
 import '../repositories/terms_repository.dart';
 import '../repositories/terms_repository_impl.dart';
 import '../services/terms_service.dart';
@@ -21,6 +22,7 @@ class TermsProviders {
       ),
       Provider<TermsRepository>(
         create: (context) => TermsRepositoryImpl(
+          getGeolocationRepository: GeolocatorServiceImpl(),
           termsService: context.read<TermsService>(),
         ),
       ),
