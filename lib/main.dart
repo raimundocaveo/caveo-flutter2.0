@@ -5,12 +5,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import 'config/config_provider.dart';
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
 import 'support/remote_config/remote_config_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Inicializa ambiente seguro
+  ConfigProvider.init();
 
   await Firebase.initializeApp(
     name: 'caveo',

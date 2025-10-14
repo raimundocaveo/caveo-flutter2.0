@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../.env.dart' as env;
+import '../../../../config/config_provider.dart';
 import '../../../../shared/utils/launch_url.dart';
 import '../../models/step_form.dart';
 import '../../use_cases/sign_document_use_case.dart';
@@ -88,10 +88,9 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
   @override
   void didTapConditions() {
-    final conditionsUrl =
-        kDebugMode ? '${env.BASE_API_URL_STAGING}${stepForm.link}' : '${env.BASE_ADMIN_URL_PRODUCTION}${stepForm.link}';
-
-    LaunchUrl.launchInBrowser(conditionsUrl);
+  final adminUrl = ConfigProvider.I.baseAdminUrl.toString();
+  final conditionsUrl = '$adminUrl${stepForm.link}';
+  LaunchUrl.launchInBrowser(conditionsUrl);
   }
 
   void _signDocument({required bool hasUse, required VoidCallback? onTap}) {

@@ -44,6 +44,29 @@ apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
 android {
     compileSdkVersion 34
 
+    flavorDimensions "env"
+    productFlavors {
+        local {
+            dimension "env"
+            versionNameSuffix "-local"
+        }
+        develop {
+            dimension "env"
+            versionNameSuffix "-develop"
+        }
+        sandbox {
+            dimension "env"
+            versionNameSuffix "-sandbox"
+        }
+        staging {
+            dimension "env"
+            versionNameSuffix "-staging"
+        }
+        production {
+            dimension "env"
+        }
+    }
+
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }

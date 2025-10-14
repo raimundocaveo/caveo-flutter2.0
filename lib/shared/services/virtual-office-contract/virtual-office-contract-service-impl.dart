@@ -1,6 +1,6 @@
 // ignore: file_names
 import 'package:result_dart/result_dart.dart';
-import '../../../.env.dart' as env;
+import '../../../config/config_provider.dart';
 import '../../utils/launch_url.dart';
 import '../v2/async_result_client.dart';
 import 'virtual-office-contract-service.dart';
@@ -14,8 +14,9 @@ final class VirtualOfficeContractServiceImpl
 
   @override
   AsyncResult<Unit> getVirtualOfficeContract() async {
+    final adminUrl = ConfigProvider.I.baseAdminUrl.toString();
     await LaunchUrl.launchInBrowser(
-      '${env.BASE_ADMIN_URL_PRODUCTION}/contrato-endereco-virtual-geral',
+      '$adminUrl/contrato-endereco-virtual-geral',
     );
 
     return const Success(unit);

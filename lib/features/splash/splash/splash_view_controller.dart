@@ -9,7 +9,11 @@ import '../../connection/di/connection_factory.dart';
 import '../../home/home_factory.dart';
 import '../../onboarding/onboarding_factory.dart';
 import '../../session/session_factory.dart';
+
 import 'splash_view.dart';
+
+// Interface base para ViewModel da Splash
+abstract class SplashViewModelProtocol {}
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
   Future<void> Function()? onHasSession;

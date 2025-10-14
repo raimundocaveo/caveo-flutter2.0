@@ -1,55 +1,32 @@
 import 'package:flutter/foundation.dart';
 
-import '../../.env.dart' as env;
+import '../../config/config_provider.dart';
 import '../../support/utils/session_manager.dart';
 
 class ApiHost {
   static String get baseURL {
-    if (kDebugMode) {
-      return '${env.BASE_API_URL_STAGING}/api';
-    }
-
-    return '${env.BASE_API_URL_PRODUCTION}/api';
+    // BASE_API_URL já vem do ambiente
+    return '${ConfigProvider.I.baseUrl}/api';
   }
 
   static String get bankingAccountsBaseURL {
-    if (kDebugMode) {
-      return env.BASE_API_BANKING_ACCOUNTS_STAGING;
-    }
-
-    return env.BASE_API_BANKING_ACCOUNTS_PRODUCTION;
+    return const String.fromEnvironment('BASE_API_BANKING_ACCOUNTS');
   }
 
   static String get bankingTransfesBaseURL {
-    if (kDebugMode) {
-      return env.BASE_API_BANKING_TRANSFERS_STAGING;
-    }
-
-    return env.BASE_API_BANKING_TRANSFERS_PRODUCTION;
+    return const String.fromEnvironment('BASE_API_BANKING_TRANSFERS');
   }
 
   static String get accountingBaseURL {
-    if (kDebugMode) {
-      return env.BASE_API_ACCOUNTING_STAGING;
-    }
-
-    return env.BASE_API_ACCOUNTING_PRODUCTION;
+    return const String.fromEnvironment('BASE_API_ACCOUNTING');
   }
 
   static String get communicationServiceBaseUrl {
-    if (kDebugMode) {
-      return env.BASE_API_COMMUNICATION_SERVICE_STAGING;
-    }
-
-    return env.BASE_API_COMMUNICATION_SERVICE_PRODUCTION;
+    return const String.fromEnvironment('BASE_API_COMMUNICATION_SERVICE');
   }
 
   static String get painelAdminApiBaseUrl {
-    if (kDebugMode) {
-      return env.BASE_API_PAINEL_ADMIN_API_STAGING;
-    }
-
-    return env.BASE_API_PAINEL_ADMIN_API_PRODUCTION;
+    return const String.fromEnvironment('BASE_API_PAINEL_ADMIN_API');
   }
 
   static Future<Map<String, dynamic>> get sessionHeaders async {

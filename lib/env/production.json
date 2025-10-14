@@ -1,0 +1,14 @@
+{
+  "ENV": "production",
+  "BASE_URL": "https://admin.caveo.com.br",
+  "BASE_ADMIN_URL": "https://admin.caveo.com.br",
+  "BASE_API_BANKING_ACCOUNTS": "https://api.caveo.com.br/caveo-banking-accounts",
+  "BASE_API_BANKING_TRANSFERS": "https://api.caveo.com.br/caveo-banking-transactions",
+  "API_KEY_FACE_RECON": "b59dba62-7cc1-4275-9352-37846dd0b129",
+  "API_KEY_DEVICE_SCAN": "b59dba62-7cc1-4275-9352-37846dd0b129",
+  "BASE_API_COMMUNICATION_SERVICE": "https://api.caveo.com.br/communication-service",
+  "BASE_API_PAINEL_ADMIN_API": "https://api.caveo.com.br/painel-admin-api/api",
+  "BASE_API_ACCOUNTING": "https://api.caveo.com.br/caveo-accounting",
+  "API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION": "b3f6d6a4-46ff-4a06-98d3-0c7d262e1f07",
+  "API_KEY_OCR": "0b8582b8-3dcc-449f-be42-c4c49bc46b1c"
+}

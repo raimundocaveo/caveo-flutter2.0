@@ -1,0 +1,14 @@
+{
+  "ENV": "sandbox",
+  "BASE_URL": "https://admin.sandbox.caveo.com.br",
+  "BASE_ADMIN_URL": "https://admin.sandbox.caveo.com.br",
+  "BASE_API_BANKING_ACCOUNTS": "https://api.sandbox.caveo.com.br/caveo-banking-accounts",
+  "BASE_API_BANKING_TRANSFERS": "https://api.sandbox.caveo.com.br/caveo-banking-transactions",
+  "API_KEY_FACE_RECON": "95ffca18-9345-41c6-b6b8-f4eb7f4d37c5",
+  "API_KEY_DEVICE_SCAN": "46e0cdba-1b34-4821-966a-0b022a24cabb",
+  "BASE_API_COMMUNICATION_SERVICE": "https://api.sandbox.caveo.com.br/communication-service",
+  "BASE_API_PAINEL_ADMIN_API": "https://api.sandbox.caveo.com.br/painel-admin-api/api",
+  "BASE_API_ACCOUNTING": "https://api.sandbox.caveo.com.br/caveo-accounting",
+  "API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION": "23feb744-9cfb-4901-99d6-08d7caf88ec2",
+  "API_KEY_OCR": "49a000e6-0385-4d26-bfef-3ead996b1f6c"
+}

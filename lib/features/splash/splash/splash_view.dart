@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter_svg/svg.dart';
-
-import '../../../design-system/tokens.dart';
-import '../../../support/utils/constants.dart';
+// ...existing code...
 import '../widgets/splash_animation_widget.dart';
+import 'splash_view_controller.dart';
 
-abstract class SplashViewModelProtocol {}
+// ...existing code...
 
 class SplashView extends StatefulWidget {
-  final SplashViewModelProtocol viewModel;
+  final SplashProtocol viewModel;
 
   const SplashView({super.key, required this.viewModel});
 
@@ -44,6 +41,6 @@ class _SplashViewState extends State<SplashView>
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: SplashAnimationWidget());
+  return const Scaffold(body: SplashAnimationWidget());
   }
 }

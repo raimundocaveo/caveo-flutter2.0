@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../.env.dart' as env;
+import '../../config/config_provider.dart';
 
 class Constants {
   static const String playStore = 'market://details?id=br.com.caveo.app';
@@ -45,14 +45,14 @@ class Constants {
   static const String schedulingVideoLink =
       'https://caveo-production.s3.amazonaws.com/video_agendamento_certificado_digital.mp4';
 
-  static const String termsOfUse =
+  static String get termsOfUse =>
       '$linkPdf/Termos_de_Uso_Caveo_Versao6_12-11-2024.pdf';
-  static const String contractOfUse =
+  static String get contractOfUse =>
       'https://admin.caveo.com.br/contrato-prestacao-servico';
 
-  static const String linkPdf =
-      '${env.BASE_API_URL_STAGING}/termsOfUseAndPrivacyPolicies';
-  static const String privacyPolicy =
+  static String get linkPdf =>
+      '${ConfigProvider.I.baseUrl}/termsOfUseAndPrivacyPolicies';
+  static String get privacyPolicy =>
       '$linkPdf/Politica_de_Privacidade_CAVEO_Versao4_12-11-2024.pdf';
   static const String stripeSuccessParam = '/successful-subscription-renewal';
 

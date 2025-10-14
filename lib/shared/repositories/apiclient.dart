@@ -1,31 +1,28 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
-import '../../.env.dart' as env;
+import '../../config/config_provider.dart';
 import 'apiclient_interceptor.dart';
 import 'request.dart';
 
 class ApiClient {
   late String baseUrl;
-  late String apiKey;
+  late String apiKeyFaceRecon;
   late BaseOptions options;
   late Dio httpClient;
 
   static String get baseURL {
-    if (kDebugMode) {
-      return '${env.BASE_API_URL_STAGING}/api/v3';
-    }
-
-    return '${env.BASE_API_URL_PRODUCTION}/api/v3';
+    // Usa baseUrl do ambiente atual
+    return '${ConfigProvider.I.baseUrl}/api/v3';
   }
 
   ApiClient({httpClient, baseUrl}) {
-    apiKey = 'apikey';
+    apiKeyFaceRecon = ConfigProvider.I.apiKeyFaceRecon;
     this.baseUrl = baseURL;
     options = BaseOptions(
       baseUrl: this.baseUrl,
       headers: {
         'Content-Type': 'application/json',
+        'x-api-key-face-recon': apiKeyFaceRecon,
       },
     );
     this.httpClient = httpClient ?? Dio(options);

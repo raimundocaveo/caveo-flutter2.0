@@ -27,8 +27,9 @@ class BankAccountStatus {
   BankAccountStatus({required this.status});
 
   factory BankAccountStatus.fromMap(Map<String, dynamic> map) {
+    final statusValue = map['status'];
     return BankAccountStatus(
-      status: _parseStatus(map['status']),
+      status: _parseStatus(statusValue?.toString()),
     );
   }
 
