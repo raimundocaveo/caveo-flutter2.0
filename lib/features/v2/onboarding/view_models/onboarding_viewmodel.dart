@@ -60,7 +60,7 @@ class OnboardingViewModel extends ChangeNotifier {
       final currentStep = response.getOrThrow().step;
 
       final currentAnswer = response.getOrThrow().currentQuestion;
-
+      
       onboardingModel = onboardingModel.copyWith(
         currentStep: currentStep,
         currentAnswer: currentAnswer,
@@ -90,9 +90,17 @@ class OnboardingViewModel extends ChangeNotifier {
     OpeningStep.onboardingFinished: HomeFactory.route
   };
 
+  final answerToScreenMap = {
+    OpeningQuestion.personalIdentification: '/onboarding/personal_document',
+    OpeningQuestion.faceRecognition: '/onboarding/personal_document/face_recognition',
+    OpeningQuestion.personalInformation: '/onboarding/legal_person/legal_resume',
+    OpeningQuestion.enterpriseInformation: '/onboarding/personal_document/face_recognition',
+    OpeningQuestion.onboardingFinished: '/onboarding/personal_document/face_recognition',
+  };
+
   AsyncResult<String> _handleSendDocuments() async {
     try {
-      final screen = stepToScreenMap[onboardingModel.currentStep];
+      final screen = answerToScreenMap[onboardingModel.currentAnswer];
 
       if (screen == null) {
         return Failure(Exception('Invalid onboarding step'));
