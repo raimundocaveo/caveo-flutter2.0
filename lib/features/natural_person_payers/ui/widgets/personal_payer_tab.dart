@@ -73,8 +73,10 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => NaturalPersonPayerItemWidget(
-                  trayOptions: const [
-                    PayerEditOptions(),
+                  trayOptions: [
+                    PayerEditOptions(
+                      payerId: item.id,
+                    ),
                   ],
                   onTap: () {
                     invoiceViewModel.updatePayer(

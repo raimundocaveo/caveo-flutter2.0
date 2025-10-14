@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../../../../design-system/tokens.dart';
+import 'package:provider/provider.dart';
+import '../../view_model/business_payer_viewmodel.dart';
 import 'business_payer_edit_item.dart';
 
 class BusinessPayerListItem extends StatelessWidget {
@@ -10,33 +10,35 @@ class BusinessPayerListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final viewModel = context.watch<BusinessPayerViewModel>();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const BusinessPayerItem(
+        BusinessPayerItem(
           icon: Icons.local_hospital_outlined,
           title: 'Nome',
-          description: 'Empresa XYZ Ltda',
+          description: viewModel.payerAPIModel?.name ?? '',
         ),
-        const BusinessPayerItem(
+        BusinessPayerItem(
           icon: Icons.business_center_outlined,
           title: 'CNPJ',
-          description: '',
+          description: viewModel.payerAPIModel?.documentNumber ?? '',
         ),
-        const BusinessPayerItem(
+        BusinessPayerItem(
           icon: Icons.check_outlined,
           title: 'Descrição da atividade',
-          description: 'Servico de saúde hospitalar',
+          description: viewModel.payerAPIModel?.email ?? '',
         ),
         const BusinessPayerItem(
           icon: Icons.location_on_outlined,
           title: 'Endereço',
-          description: 'Rua das Flores, 123',
+          description: 'Av. Paulista, 1000 - São Paulo, SP',
         ),
         BusinessPayerItem(
           icon: Icons.email_outlined,
           title: 'Email',
-          description: 'contato@empresa.com',
+          description: viewModel.payerAPIModel?.email ?? '',
           onTap: () {},
         ),
       ],

@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
-import '../../../../shared/services/v2/async_http_client.dart';
-import '../../ui/model/business_payer_item.dart';
-import '../model/api_business_payer_item_dto.dart';
+
+import '../../../../../shared/services/v2/async_http_client.dart';
+import '../models/payer_api_model.dart';
 import 'get_business_payer_repository.dart';
 
 final class GetBusinessPayerRepositoryImpl
@@ -12,28 +12,19 @@ final class GetBusinessPayerRepositoryImpl
   GetBusinessPayerRepositoryImpl(this.httpClient);
 
   @override
-  AsyncResult<List<BusinessPayerItem>> getBusinessPayers(
+  AsyncResult<PayerAPIModel> getBusinessPayer(
     GetBusinessPayerRepositoryInput input,
   ) async {
     try {
       final response = await httpClient.get(
-        '/general/enterprise/${input.enterpriseId}/payers',
-        queryParameters: {
-          'page': input.page,
-          'pageSize': input.pageSize,
-          'kind': input.payerKind?.value ?? PayerKind.business.value,
-        },
+        '/general/payer/${input.payerId}',
       );
 
       return response.fold(
         (success) {
-          final list = (success.data?['data'] as List? ?? [])
-              .cast<Map<String, dynamic>>()
-              .map((data) => ApiBusinessPayerItemDTO.fromJson(data).toDomain())
-              .cast<BusinessPayerItem>()
-              .toList();
+          final item = PayerAPIModel.fromJson(success.data);
 
-          return Success(list);
+          return Success(item);
         },
         (error) => Failure(error),
       );

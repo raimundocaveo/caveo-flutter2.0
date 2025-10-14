@@ -5,7 +5,11 @@ import '../../../../support/utils/invoice_app_routes.dart';
 import 'payer_edit_options_item.dart';
 
 class PayerEditOptions extends StatelessWidget {
-  const PayerEditOptions({super.key});
+  final String payerId;
+  const PayerEditOptions({
+    super.key,
+    required this.payerId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +22,7 @@ class PayerEditOptions extends StatelessWidget {
             Navigator.pushNamed(
               context,
               AccountingAppRoutes.updateBusinessPayer,
+              arguments: payerId,
             );
           },
           icon: Icons.more_vert,

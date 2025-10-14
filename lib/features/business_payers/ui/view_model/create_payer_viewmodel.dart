@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
-import '../../../payer/ui/data/get_payer_by_document_number_repository.dart';
+
 import '../../../payer/ui/data/models/payer_api_model.dart';
 import '../../../payer/ui/data/repository/check_payer_exist_repository.dart';
+import '../../../payer/ui/data/repository/get_payer_by_document_number_repository.dart';
 import '../../data/repository/consult_enterprise_data_repository.dart';
 import '../../data/repository/create_enterprise_repository.dart';
 import '../model/consult_enterprise.dart';

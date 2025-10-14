@@ -3,23 +3,32 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
-import '../../data/repository/get_business_payer_repository.dart';
+import '../../../payer/ui/data/models/payer_api_model.dart';
+import '../../../payer/ui/data/repository/get_business_payer_repository.dart';
+import '../../data/repository/get_business_payer_list_repository.dart';
 import '../model/business_payer_item.dart';
 
 class BusinessPayerViewModel extends ChangeNotifier {
-  final GetBusinessPayerRepository _getBusinessPayerRepository;
+  final GetBusinessPayerListRepository _getBusinessPayerRepository;
+  final GetBusinessPayerRepository _getBusinessPayerDetailRepository;
 
   late final getBusinessPayerListCommand = Command1(_getBusinessPayerList);
+  late final getBusinessPayerDetailCommand = Command1(_getBusinessPayerDetail);
   final UserProfile userProfile;
+  PayerAPIModel? _payerAPIModel;
+
+  PayerAPIModel? get payerAPIModel => _payerAPIModel;
 
   BusinessPayerItem? mostRecentInvoice;
   final PagingController<int, BusinessPayerItem> pagingController =
       PagingController(firstPageKey: 1);
 
   BusinessPayerViewModel({
-    required GetBusinessPayerRepository getBusinessPayerRepository,
+    required GetBusinessPayerListRepository getBusinessPayerRepository,
+    required GetBusinessPayerRepository getBusinessPayerDetailRepository,
     required this.userProfile,
-  }) : _getBusinessPayerRepository = getBusinessPayerRepository {
+  })  : _getBusinessPayerRepository = getBusinessPayerRepository,
+        _getBusinessPayerDetailRepository = getBusinessPayerDetailRepository {
     pagingController.addPageRequestListener((pageKey) async {
       try {
         final result = await _getBusinessPayerList(pageKey);
@@ -51,7 +60,7 @@ class BusinessPayerViewModel extends ChangeNotifier {
     }
 
     final response = await _getBusinessPayerRepository.getBusinessPayers(
-      GetBusinessPayerRepositoryInput(
+      GetBusinessPayerListRepositoryInput(
         enterpriseId: enterpriseId,
         page: page,
         pageSize: 20,
@@ -69,6 +78,27 @@ class BusinessPayerViewModel extends ChangeNotifier {
         }
 
         notifyListeners();
+        return const Success(unit);
+      },
+      (error) {
+        notifyListeners();
+        return Failure(error);
+      },
+    );
+  }
+
+  AsyncResult<Unit> _getBusinessPayerDetail(String payerId) async {
+    final response = await _getBusinessPayerDetailRepository.getBusinessPayer(
+      GetBusinessPayerRepositoryInput(
+        payerId: payerId,
+      ),
+    );
+
+    return response.fold(
+      (payer) {
+        _payerAPIModel = payer;
+        notifyListeners();
+
         return const Success(unit);
       },
       (error) {

@@ -8,10 +8,10 @@ import '../../natural_person_payers/data/repository/create_natural_person_payer_
 import '../../natural_person_payers/data/repository/create_natural_person_payer_repository_impl.dart';
 import '../../natural_person_payers/ui/model/natural_person_payer_form_raw.dart';
 import '../../natural_person_payers/ui/view_model/create_natural_person_payer_viewmodel.dart';
-import '../../payer/ui/data/get_payer_by_document_number_repository.dart';
-import '../../payer/ui/data/get_payer_by_document_number_repository_impl.dart';
 import '../../payer/ui/data/repository/check_payer_exist_repository.dart';
 import '../../payer/ui/data/repository/check_payer_exist_repository_impl.dart';
+import '../../payer/ui/data/repository/get_payer_by_document_number_repository.dart';
+import '../../payer/ui/data/repository/get_payer_by_document_number_repository_impl.dart';
 import '../data/repository/consult_enterprise_data_impl.dart';
 import '../data/repository/consult_enterprise_data_repository.dart';
 import '../data/repository/create_enterprise_repository.dart';
