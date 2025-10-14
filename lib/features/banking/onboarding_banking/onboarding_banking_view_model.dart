@@ -17,7 +17,6 @@ import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/general_extensions.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../home/home_factory.dart';
 import '../banking_factory.dart';
@@ -33,8 +32,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
 
   bool get isLoading => loadingNotifier.getLoadingState('page_loader');
 
-  bool get isAccountOpeningLoading =>
-      loadingNotifier.getLoadingState('account_opening_loader');
+  bool get isAccountOpeningLoading => loadingNotifier.getLoadingState('account_opening_loader');
 
   BankAccountStatusEnum _bankingAccountStatus = BankAccountStatusEnum.notFound;
 
@@ -43,9 +41,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   Future<BankAccountStatusEnum> getBankAccountStatus() async {
     try {
       final bankAccountRoutes = BankingRoutes();
-      final response =
-          await GetBankAccountStatusUseCase(routes: bankAccountRoutes)
-              .execute();
+      final response = await GetBankAccountStatusUseCase(routes: bankAccountRoutes).execute();
       return response.status;
     } on Exception catch (e, stackTrace) {
       if (e is DioException && e.response?.statusCode == 404) {
@@ -67,38 +63,64 @@ class OnboardingBankingViewModel extends ChangeNotifier {
 
     loadingNotifier.setLoadingState('page_loader', false);
   }
+  
 
   Future<void> startAccountOpening(BuildContext context) async {
     switch (_bankingAccountStatus) {
       case BankAccountStatusEnum.pendingContractSign:
         loadingNotifier.setLoadingState('account_opening_loader', true);
-        if (!context.mounted) return;
+        if(!context.mounted) return;
         await showTermsOfServiceModal(context, () => confirmContractSign(context));
         break;
       case BankAccountStatusEnum.pendingFaceRecognition:
         loadingNotifier.setLoadingState('account_opening_loader', true);
-        if (!context.mounted) return;
+        if(!context.mounted) return;
         await showFaceRecognition(context, confirmFaceRecognition);
         break;
       default:
         break;
-    }
+    } 
   }
+  
 
-  Future<void> showTermsOfServiceModal(
-      BuildContext context, AsyncCallback onComplete) async {
-    final termsResponse =
-        await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();
+  Future<void> showTermsOfServiceModal(BuildContext context, AsyncCallback onComplete) async {
+    final termsResponse = await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();
 
-    if (!context.mounted) return;
+    if(!context.mounted) return;
 
-    if (termsResponse.isEmpty) {
+    if(termsResponse.isEmpty) {
       await confirmContractSign(context);
       return;
     }
 
-    await Navigator.of(context)
-        .pushNamedAndRemoveUntil(AppRoutes.terms, (route) => false);
+
+    return await showModalBottomSheet(
+      context: context,
+      enableDrag: true,
+      isDismissible: true,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+        ),
+      ),
+      builder: (context) => PopScope(
+        onPopInvoked: (didPop) {
+          loadingNotifier.setLoadingState('account_opening_loader', false);
+        },
+        child: Wrap(
+          children: [
+            PrivacyPolicyV2(
+              title: 'Termos de uso e\npolíticade privacidade',
+              iconPath: Constants.icTerms,
+              onComplete: onComplete,
+              terms: termsResponse
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> confirmContractSign(BuildContext context) async {
@@ -110,8 +132,8 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       await authService.saveAcceptedTermsOfServiceBanking();
 
       _bankingAccountStatus = BankAccountStatusEnum.pendingFaceRecognition;
-
-      if (!context.mounted) return;
+      
+      if(!context.mounted) return;
 
       await showFaceRecognition(context, confirmFaceRecognition);
     } on DioException catch (e) {
@@ -128,7 +150,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
     loadingNotifier.setLoadingState('account_opening_loader', true);
     _bankingAccountStatus = BankAccountStatusEnum.pending;
     notifyListeners();
-
+    
     await Future.delayed(const Duration(seconds: 120));
 
     final accountStatus = await getBankAccountStatus();
@@ -136,13 +158,11 @@ class OnboardingBankingViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> showFaceRecognition(
-      BuildContext context, AsyncCallback onComplete) async {
-    try {
+  Future<void> showFaceRecognition(BuildContext context, AsyncCallback onComplete) async {
+    try {   
       final sessionId = const Uuid().v4();
 
-      final user =
-          await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      final user = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
 
       if (user.cpf.isNull() || user.cpf == null) {
         throw Exception('CPF is null');
@@ -208,7 +228,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   Future<void> onActiveAccountPressed(BuildContext context) async {
     await Navigator.of(context).pushNamedAndRemoveUntil(
       BankingFactory.accountDetailsRoute,
-      (route) => HomeFactory.route == route.settings.name,
+      (route) => HomeFactory.route == route.settings.name, 
     );
   }
 }

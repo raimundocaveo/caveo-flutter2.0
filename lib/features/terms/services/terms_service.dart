@@ -5,6 +5,6 @@ import '../data/models/get_terms_response.dart';
 
 abstract interface class TermsService {
   AsyncResult<GetTermsResponse> getTerms();
-  AsyncResult<void> acceptTerms(List<int> termIds, double latitude, double longitude);
+  AsyncResult<void> acceptTerms(List<int> termIds);
   AsyncResult<Term> getLatestTermByKind(TermsKindEnum kind);
 }

@@ -86,7 +86,7 @@ class FileInput extends StatelessWidget {
             : Center(
                 child: Text(
                   placeholder ?? 'Selecionar arquivo',
-                  style: Tokens.typography.paragraph01Medium.copyWith(
+                  style: Tokens.typography.paragraph01Bold.copyWith(
                     color: Tokens.colors.brand.s500,
                   ),
                   overflow: TextOverflow.ellipsis,

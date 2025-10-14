@@ -5,7 +5,6 @@ import '../../../../shared/localization/localization_service.dart';
 
 import '../../../../shared/localization/localization_service_impl.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
-import '../../../geolocation/data/services/geolocator_service_impl.dart';
 import '../../../terms/repositories/terms_repository.dart';
 import '../../../terms/repositories/terms_repository_impl.dart';
 import '../../../terms/services/terms_service.dart';
@@ -37,7 +36,6 @@ class OnboardingProviders {
       ),
       Provider<TermsRepository>(
         create: (context) => TermsRepositoryImpl(
-          getGeolocationRepository: GeolocatorServiceImpl(),
           termsService: context.read<TermsService>(),
         ),
       ),

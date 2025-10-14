@@ -10,14 +10,12 @@ class TermsGuardedRouteWrapper extends StatefulWidget {
   final Widget child;
   final TermsRepository termsRepository;
   final SessionManagerProtocol sessionManager;
-  final bool Function()? canShowTerms;
 
   const TermsGuardedRouteWrapper({
     super.key,
     required this.child,
     required this.termsRepository,
     required this.sessionManager,
-    this.canShowTerms,
   });
 
   @override
@@ -61,8 +59,6 @@ class _TermsGuardedRouteWrapperState extends State<TermsGuardedRouteWrapper>
     final isLogged = widget.sessionManager.hasSession;
 
     if (route == null || !isLogged) return;
-
-    if (widget.canShowTerms != null && !widget.canShowTerms!()) return;
 
     await _viewModel.loadCommand.execute();
 

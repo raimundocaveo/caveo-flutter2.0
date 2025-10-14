@@ -239,7 +239,7 @@ class ListTileServiceCalendar extends StatelessWidget {
                           Text(
                             localServiceName ?? 'Serviço',
                             overflow: TextOverflow.ellipsis,
-                            style: Tokens.typography.paragraph01Medium.copyWith(
+                            style: Tokens.typography.paragraph01Bold.copyWith(
                                 color: Tokens.colors.neutralDark.s500),
                           ),
                           Padding(

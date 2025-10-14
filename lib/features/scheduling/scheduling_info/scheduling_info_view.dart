@@ -47,7 +47,7 @@ class SchedulingInfoView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(l10n.schedulingInfoLabel,
-                          style: Tokens.typography.paragraph01Medium
+                          style: Tokens.typography.paragraph01Bold
                               .copyWith(color: Tokens.colors.brandWhite.s50)),
                       Padding(
                         padding: const EdgeInsets.all(24),

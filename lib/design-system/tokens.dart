@@ -346,7 +346,7 @@ class BaseTypography {
 
   final paragraph01Bold = const TextStyle(
     fontFamily: 'BasierSquare',
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w500,
     fontSize: 14,
     letterSpacing: 0,
   );

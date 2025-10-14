@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../api/routes/banking_routes.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../connection/di/connection_factory.dart';
@@ -20,7 +19,6 @@ abstract class SplashProtocol extends SplashViewModelProtocol {
   Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
-  Future<bool> verifyIfHasPermissions();
   Future<bool> verifyIfHasTerms();
   Future<void> Function()? initTracking;
 }
@@ -56,26 +54,11 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
     widget.viewModel.onHasSession = () async {
       try {
-        final bankAccountStatus =
-            await GetBankAccountStatusUseCase(routes: BankingRoutes())
-                .getBankAccountStatus();
+        final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
 
         final remoteConfig = RemoteConfigProvider.instance;
 
-        final isFeatureEnabled = remoteConfig
-            .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
-
-        final hasPermissions = await widget.viewModel.verifyIfHasPermissions();
-
-        if (!mounted) return;
-
-        if (!hasPermissions) {
-          await Navigator.pushReplacementNamed(
-            context,
-            AppRoutes.permissions,
-          );
-          return;
-        }
+        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
         final hasTerms = await widget.viewModel.verifyIfHasTerms();
 
@@ -86,9 +69,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
           return;
         }
 
-        final isPendingVerification =
-            bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
-                bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+        final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
 
         if (!isPendingVerification || !isFeatureEnabled) {
           await Navigator.pushReplacementNamed(
@@ -128,7 +109,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
       await Navigator.pushReplacementNamed(
         context,
         OnboardingFactory.onboardingRoute,
-      ); 
+      );
     };
   }
 }
