@@ -438,9 +438,7 @@ class DeactivateAutomaticPaymentModal {
               SizedBox(height: Tokens.spacing.s12),
               Text(
                 'Você quer desativar o seu débito automático de tributos? ',
-                style: Tokens.typography.paragraph01Bold.copyWith(
-                  fontSize: 16,
-                ),
+                style: Tokens.typography.heading02Medium
               ),
               SizedBox(height: Tokens.spacing.s8),
               Text(
