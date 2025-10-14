@@ -76,6 +76,7 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                   trayOptions: [
                     PayerEditOptions(
                       payerId: item.id,
+                      onEditTap: () {},
                     ),
                   ],
                   onTap: () {

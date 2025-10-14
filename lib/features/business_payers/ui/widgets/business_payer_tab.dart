@@ -10,6 +10,7 @@ import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+import '../../../payer/ui/widgets/payer_edit_options.dart';
 import '../../domain/business_payer_entity.dart';
 import '../model/business_payer_item.dart';
 import '../view_model/business_payer_viewmodel.dart';
@@ -59,7 +60,18 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
-                  trayOptions: [Text('teste')],
+                  trayOptions: [
+                    PayerEditOptions(
+                      payerId: item.id,
+                      onEditTap: () {
+                        Navigator.pushNamed(
+                          context,
+                          AccountingAppRoutes.updateBusinessPayer,
+                          arguments: item.id,
+                        );
+                      },
+                    )
+                  ],
                   onTap: () {
                     invoiceFormViewModel.updatePayer(
                       PayerEntity.createBusinessPayer(

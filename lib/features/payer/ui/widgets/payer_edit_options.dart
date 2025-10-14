@@ -6,9 +6,11 @@ import 'payer_edit_options_item.dart';
 
 class PayerEditOptions extends StatelessWidget {
   final String payerId;
+  final VoidCallback onEditTap;
   const PayerEditOptions({
     super.key,
     required this.payerId,
+    required this.onEditTap,
   });
 
   @override
@@ -18,13 +20,7 @@ class PayerEditOptions extends StatelessWidget {
       children: [
         PayerEditOptionsItem(
           title: 'Editar cliente',
-          onTap: () {
-            Navigator.pushNamed(
-              context,
-              AccountingAppRoutes.updateBusinessPayer,
-              arguments: payerId,
-            );
-          },
+          onTap: onEditTap,
           icon: Icons.more_vert,
         ),
         SizedBox(height: Tokens.spacing.s8),
