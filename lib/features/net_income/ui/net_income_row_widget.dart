@@ -37,7 +37,7 @@ class _NetIncomeRowWidgetState extends State<NetIncomeRowWidget> {
             ),
             Text(
               widget.value,
-              style: Tokens.typography.paragraph01Medium.copyWith(
+              style: Tokens.typography.paragraph01Bold.copyWith(
                 color: Tokens.colors.neutral.s500,
               ),
               overflow: TextOverflow.ellipsis,
