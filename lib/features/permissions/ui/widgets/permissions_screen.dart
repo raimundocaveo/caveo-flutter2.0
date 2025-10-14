@@ -72,9 +72,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
     if (state == AppLifecycleState.resumed) {
       viewModel.checkLocationPermissionStatus();
-      if (Platform.isIOS) {
-        viewModel.checkActivityPermissionStatus();
-      }
+      viewModel.checkActivityPermissionStatus();
     }
   }
 
@@ -84,22 +82,16 @@ class _PermissionsScreenState extends State<PermissionsScreen>
     final currentActivityStatus =
         viewModel.activityPermissionStatus.statusGranted;
 
-    // Check if location permission changed from false to true
     if (!_previousLocationStatus && currentLocationStatus && _isModalShowing) {
       Navigator.of(context).pop();
       _isModalShowing = false;
     }
 
-    // Check if activity permission changed from false to true (iOS only)
-    if (Platform.isIOS &&
-        !_previousActivityStatus &&
-        currentActivityStatus &&
-        _isModalShowing) {
+    if (!_previousActivityStatus && currentActivityStatus && _isModalShowing) {
       Navigator.of(context).pop();
       _isModalShowing = false;
     }
 
-    // Update previous states
     _previousLocationStatus = currentLocationStatus;
     _previousActivityStatus = currentActivityStatus;
   }

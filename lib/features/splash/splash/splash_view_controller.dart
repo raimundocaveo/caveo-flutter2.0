@@ -106,7 +106,14 @@ class _SplashViewControllerState extends State<SplashViewController> {
           BankingFactory.onboardingBankingRoute,
         );
       } on Exception catch (_) {
+        final hasPermissions = await widget.viewModel.verifyIfHasPermissions();
+
         if (!mounted) return;
+
+        if (!hasPermissions) {
+          await Navigator.pushReplacementNamed(context, AppRoutes.permissions);
+          return;
+        }
 
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
       }
@@ -128,7 +135,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
       await Navigator.pushReplacementNamed(
         context,
         OnboardingFactory.onboardingRoute,
-      ); 
+      );
     };
   }
 }

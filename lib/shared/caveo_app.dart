@@ -91,22 +91,12 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
 
       await permissionsViewModel.checkExistingPermissions();
 
-      if (!mounted) {
-        return;
-      }
-
-      if (!SessionManager.instance.hasSession) {
-        return;
-      }
-
       final locationGranted =
           permissionsViewModel.locationPermissionStatus.statusGranted;
       final activityGranted =
           permissionsViewModel.activityPermissionStatus.statusGranted;
 
-      final allGranted = Platform.isIOS
-          ? (locationGranted && activityGranted)
-          : locationGranted;
+      final allGranted = (locationGranted && activityGranted);
 
       final navigator = MobileRouter.navigatorKey.currentState;
       if (navigator != null) {
@@ -138,10 +128,16 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
     bool canShowTerms() {
       final locationDisabled =
           !permissionsViewModel.locationPermissionStatus.statusGranted;
-      final activityDisabled = Platform.isIOS
-          ? !permissionsViewModel.activityPermissionStatus.statusGranted
-          : false;
-      return !(locationDisabled || activityDisabled);
+
+      if (Platform.isAndroid) {
+        return !locationDisabled;
+      }
+
+      if (locationDisabled) {
+        return false;
+      }
+
+      return !permissionsViewModel.activityPermissionStatus.statusGranted;
     }
 
     return ChangeNotifierProvider<PermissionsViewModel>.value(

@@ -16,9 +16,8 @@ class PermissionsRoundedFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isIos = (locationPermissionDisabled && activityPermissionDisabled);
     final allPermissionsGranted =
-        Platform.isIOS ? isIos : locationPermissionDisabled;
+        (locationPermissionDisabled && activityPermissionDisabled);
 
     return RoundedFooter(
       onButtonPressed: () {

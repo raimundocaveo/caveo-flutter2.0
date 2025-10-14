@@ -35,10 +35,10 @@ class PermissionsViewModel extends ChangeNotifier {
   }
 
   Future<void> checkExistingPermissions() async {
-    await checkLocationPermissionStatus();
-    if (Platform.isIOS) {
-      await checkActivityPermissionStatus();
-    }
+    await Future.wait([
+      checkLocationPermissionStatus(),
+      checkActivityPermissionStatus(),
+    ]);
   }
 
   Future<void> checkLocationPermissionStatus() async {
