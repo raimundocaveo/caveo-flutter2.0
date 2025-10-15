@@ -282,15 +282,6 @@ jobs:
         uses: shorebirdtech/setup-shorebird@v1.0.1
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
-      - name: Initilizate Shorebird
-        run: shorebird init
-
-      - name: 📤 Upload Shorebird Config (.shorebird)
-        uses: actions/upload-artifact@v4
-        with:
-          name: shorebird-config
-          path: shorebird.yaml
-          retention-days: 1
 
       - name: 🚀 Shorebird Release
         uses: shorebirdtech/shorebird-release@v1
@@ -375,12 +366,6 @@ jobs:
            pod --version
            echo "📦 Instalando pods do projeto..."
            cd ios && pod install && cd ..
-       
-       - name: 📦 Download Shorebird Config
-         uses: actions/download-artifact@v4
-         with:
-           name: shorebird-config
-           path: .
        
        - name: 🏗️ Setup Shorebird
          uses: shorebirdtech/setup-shorebird@v1.0.1
