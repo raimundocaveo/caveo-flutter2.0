@@ -11,7 +11,7 @@ import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
-import '../../../../support/utils/invoice_app_routes.dart';
+import '../../../../support/utils/accounting_app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../v2/onboarding/view_models/help_button_viewmodel.dart';
 import '../../domain/value-object/invoice_status.dart';

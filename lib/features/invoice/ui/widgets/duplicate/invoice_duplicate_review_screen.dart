@@ -5,7 +5,7 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';

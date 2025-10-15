@@ -7,7 +7,7 @@ import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/dialog_confirmation_message.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../support/utils/invoice_app_routes.dart';
+import '../../../support/utils/accounting_app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/invoice_app_routes.dart';
+import '../../../../support/utils/accounting_app_routes.dart';
 import 'payer_edit_options_item.dart';
 
 class PayerEditOptions extends StatelessWidget {

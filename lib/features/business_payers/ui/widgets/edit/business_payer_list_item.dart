@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/domain/value_object/enterprise_document_number.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../view_model/business_payer_viewmodel.dart';
 import 'business_payer_edit_item.dart';
 
@@ -37,7 +38,12 @@ class BusinessPayerListItem extends StatelessWidget {
           icon: Icons.email_outlined,
           title: 'Email',
           description: viewModel.payerAPIModel?.email ?? '-',
-          onTap: () {},
+          onTap: () {
+            Navigator.pushNamed(
+              context,
+              AccountingAppRoutes.businessPayerEditEmail,
+            );
+          },
         ),
       ],
     );

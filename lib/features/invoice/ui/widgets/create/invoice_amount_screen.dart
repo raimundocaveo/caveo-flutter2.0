@@ -10,7 +10,7 @@ import '../../../../../shared/utils/currency _input_formatter.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../net_income/ui/net_income_viewmodel.dart';
 import '../../../../net_income/ui/net_income_widget.dart';
 import '../../../domain/value-object/invoice_amout.dart';

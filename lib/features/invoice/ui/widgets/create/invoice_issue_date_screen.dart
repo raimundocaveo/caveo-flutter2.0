@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 
 class InvoiceIssueDateScreen extends StatefulWidget {

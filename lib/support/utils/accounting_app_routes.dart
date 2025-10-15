@@ -15,6 +15,7 @@ class AccountingAppRoutes {
   static const String businessPayerResume = 'business/payer/resume';
   static const String businessPayerEmail = 'business/payer/email';
   static const String businessPayerFeedback = 'business/payer/feedback';
+  static const String businessPayerEditEmail = 'business/payer/edit/email';
 
   static const String naturalPersonPayerData = 'personal/payer/data';
   static const String naturalPersonPayerAddress = 'personal/payer/address';

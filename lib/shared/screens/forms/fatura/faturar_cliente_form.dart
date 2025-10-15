@@ -6,7 +6,7 @@ import '../../../../models/client.dart';
 import '../../../../models/invoice.dart';
 import '../../../../support/enums/invoice_status.dart';
 import '../../../../support/enums/nav_client_flow.dart';
-import '../../../../support/utils/invoice_app_routes.dart';
+import '../../../../support/utils/accounting_app_routes.dart';
 import '../../../models/empresa_model.dart';
 import '../../../services/auth_service.dart';
 

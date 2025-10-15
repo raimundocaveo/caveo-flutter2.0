@@ -6,7 +6,7 @@ import '../../../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../support/extensions/string_validations.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../view_model/business_payer_viewmodel.dart';
 import '../../view_model/create_payer_viewmodel.dart';

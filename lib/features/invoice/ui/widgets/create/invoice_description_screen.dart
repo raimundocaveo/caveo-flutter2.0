@@ -4,7 +4,7 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../domain/value-object/invoice_description.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 

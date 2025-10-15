@@ -8,7 +8,7 @@ import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../shared/services/address/address-service.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../validator/natural_person_payer_form_validator_raw.dart';
 import '../../model/natural_person_payer_form_raw.dart';

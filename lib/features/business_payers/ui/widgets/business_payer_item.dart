@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/custom_list_item/custom_list_item.dart';
-import '../../../../design-system/ui/tray/tray_widget.dart';
 
 class BusinessPayerItemWidget extends StatelessWidget {
   final String? documentNumber;

@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../design-system/tokens.dart';
 import '../../design-system/ui/button.dart';
 import '../../support/components/scrollable_scaffold.dart';
-import '../../support/utils/invoice_app_routes.dart';
+import '../../support/utils/accounting_app_routes.dart';
 import '../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import 'widgets/location_checkbox_widget.dart';
 

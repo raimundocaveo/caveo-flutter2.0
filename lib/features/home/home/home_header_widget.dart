@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
 import '../../../support/extensions/double_formatter.dart';
-import '../../../support/utils/invoice_app_routes.dart';
+import '../../../support/utils/accounting_app_routes.dart';
 import '../../banking/banking_factory.dart';
 import 'home_view.dart';
 import 'widgets/header_background_widget.dart';

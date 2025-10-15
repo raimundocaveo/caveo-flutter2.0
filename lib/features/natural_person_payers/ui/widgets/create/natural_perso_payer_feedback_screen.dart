@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 
 class NaturalPersonPayerCreateFeedbackScreen extends StatefulWidget {
   const NaturalPersonPayerCreateFeedbackScreen({super.key});

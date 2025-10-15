@@ -9,7 +9,7 @@ import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
-import '../../../../../support/utils/invoice_app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
 import '../../viewmodel/invoice_detail_viewmodel.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';

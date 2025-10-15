@@ -6,6 +6,7 @@ import '../../features/business_payers/ui/widgets/create/business_payer_create_f
 import '../../features/business_payers/ui/widgets/create/business_payer_create_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_email_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_review_screen.dart';
+import '../../features/business_payers/ui/widgets/edit/business_payer_edit_email_screen.dart';
 import '../../features/business_payers/ui/widgets/edit/business_payer_edit_screen.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
@@ -80,7 +81,7 @@ import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
-import 'invoice_app_routes.dart';
+import 'accounting_app_routes.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -240,6 +241,8 @@ class MobileRouter {
         const BusinessPayerCreateFeedbackScreen(),
     AccountingAppRoutes.updateBusinessPayer: (_) =>
         const BusinessPayerEditScreen(),
+    AccountingAppRoutes.businessPayerEditEmail: (_) =>
+        const BusinessPayerEditEmailScreen(),
 
     AccountingAppRoutes.naturalPersonPayerData: (_) =>
         const NaturalPersonPayerDataScreen(),
