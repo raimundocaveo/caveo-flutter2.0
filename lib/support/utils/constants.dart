@@ -51,7 +51,7 @@ class Constants {
       'https://admin.caveo.com.br/contrato-prestacao-servico';
 
   static String get linkPdf =>
-      '${ConfigProvider.I.baseUrl}/termsOfUseAndPrivacyPolicies';
+      '${ConfigProvider.instance.baseUrl}/termsOfUseAndPrivacyPolicies';
   static String get privacyPolicy =>
       '$linkPdf/Politica_de_Privacidade_CAVEO_Versao4_12-11-2024.pdf';
   static const String stripeSuccessParam = '/successful-subscription-renewal';

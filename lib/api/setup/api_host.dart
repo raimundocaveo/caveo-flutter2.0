@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 
 import '../../config/config_provider.dart';
 import '../../support/utils/session_manager.dart';
@@ -6,7 +5,7 @@ import '../../support/utils/session_manager.dart';
 class ApiHost {
   static String get baseURL {
     // BASE_API_URL já vem do ambiente
-    return '${ConfigProvider.I.baseUrl}/api';
+    return '${ConfigProvider.instance.baseUrl}/api';
   }
 
   static String get bankingAccountsBaseURL {

@@ -33,7 +33,7 @@ class _TermsOfUsePageState extends State<TermsOfUsePage> {
         ),
       ),
       body: WebView(
-  initialUrl: '${ConfigProvider.I.baseAdminUrl.toString()}/terms',
+  initialUrl: '${ConfigProvider.instance.baseAdminUrl.toString()}/terms',
         javascriptMode: JavascriptMode.unrestricted,
         onPageStarted: (url) {},
       ),

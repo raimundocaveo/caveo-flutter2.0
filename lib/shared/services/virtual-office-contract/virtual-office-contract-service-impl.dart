@@ -14,7 +14,7 @@ final class VirtualOfficeContractServiceImpl
 
   @override
   AsyncResult<Unit> getVirtualOfficeContract() async {
-    final adminUrl = ConfigProvider.I.baseAdminUrl.toString();
+    final adminUrl = ConfigProvider.instance.baseAdminUrl.toString();
     await LaunchUrl.launchInBrowser(
       '$adminUrl/contrato-endereco-virtual-geral',
     );

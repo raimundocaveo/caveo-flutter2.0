@@ -7,7 +7,7 @@ class ConfigProvider {
   static late final AppConfig _instance;
 
   /// Getter para acessar configuração
-  static AppConfig get I => _instance;
+  static AppConfig get instance => _instance;
 
   /// Inicializa a configuração a partir do dart-define
   static void init() {

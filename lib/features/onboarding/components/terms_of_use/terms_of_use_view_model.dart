@@ -88,7 +88,7 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
   @override
   void didTapConditions() {
-  final adminUrl = ConfigProvider.I.baseAdminUrl.toString();
+  final adminUrl = ConfigProvider.instance.baseAdminUrl.toString();
   final conditionsUrl = '$adminUrl${stepForm.link}';
   LaunchUrl.launchInBrowser(conditionsUrl);
   }

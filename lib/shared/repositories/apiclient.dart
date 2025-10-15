@@ -12,11 +12,11 @@ class ApiClient {
 
   static String get baseURL {
     // Usa baseUrl do ambiente atual
-    return '${ConfigProvider.I.baseUrl}/api/v3';
+    return '${ConfigProvider.instance.baseUrl}/api/v3';
   }
 
   ApiClient({httpClient, baseUrl}) {
-    apiKeyFaceRecon = ConfigProvider.I.apiKeyFaceRecon;
+    apiKeyFaceRecon = ConfigProvider.instance.apiKeyFaceRecon;
     this.baseUrl = baseURL;
     options = BaseOptions(
       baseUrl: this.baseUrl,
