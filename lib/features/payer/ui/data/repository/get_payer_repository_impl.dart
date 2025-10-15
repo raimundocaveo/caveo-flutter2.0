@@ -3,17 +3,16 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../../shared/services/v2/async_http_client.dart';
 import '../models/payer_api_model.dart';
-import 'get_business_payer_repository.dart';
+import 'get_payer_repository.dart';
 
-final class GetBusinessPayerRepositoryImpl
-    implements GetBusinessPayerRepository {
+final class GetPayerRepositoryImpl implements GetPayerRepository {
   final AsyncHttpClient httpClient;
 
-  GetBusinessPayerRepositoryImpl(this.httpClient);
+  GetPayerRepositoryImpl(this.httpClient);
 
   @override
-  AsyncResult<PayerAPIModel> getBusinessPayer(
-    GetBusinessPayerRepositoryInput input,
+  AsyncResult<PayerAPIModel> getPayer(
+    GetPayerRepositoryInput input,
   ) async {
     try {
       final response = await httpClient.get(
@@ -29,7 +28,7 @@ final class GetBusinessPayerRepositoryImpl
         (error) => Failure(error),
       );
     } on DioException catch (e) {
-      return Failure(Exception('Failed to fetch business payers list: $e'));
+      return Failure(Exception('Failed to fetch  payers list: $e'));
     } on Object catch (e) {
       return Failure(Exception('Unexpected error: $e'));
     }

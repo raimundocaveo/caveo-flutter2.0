@@ -10,8 +10,8 @@ import '../../natural_person_payers/data/repository/get_personal_payer_repositor
 import '../../natural_person_payers/ui/view_model/natural_person_payer_viewmodel.dart';
 import '../../payer/ui/data/repository/delete_payer_repository.dart';
 import '../../payer/ui/data/repository/delete_payer_repository_impl.dart';
-import '../../payer/ui/data/repository/get_business_payer_repository.dart';
-import '../../payer/ui/data/repository/get_business_payer_repository_impl.dart';
+import '../../payer/ui/data/repository/get_payer_repository.dart';
+import '../../payer/ui/data/repository/get_payer_repository_impl.dart';
 import '../data/repository/cancel_invoice_repository.dart';
 import '../data/repository/cancel_invoice_repository_impl.dart';
 import '../data/repository/create_invoice_repository.dart';
@@ -110,8 +110,8 @@ class InvoiceProviders {
               context.read<GetAllowedCitiesRepository>(),
         ),
       ),
-      Provider<GetBusinessPayerRepository>(
-        create: (context) => GetBusinessPayerRepositoryImpl(
+      Provider<GetPayerRepository>(
+        create: (context) => GetPayerRepositoryImpl(
           AsyncHttpClient(type: HttpClientType.accountingService),
         ),
       ),
@@ -133,8 +133,7 @@ class InvoiceProviders {
         create: (context) => BusinessPayerViewModel(
           getBusinessPayerRepository:
               context.read<GetBusinessPayerListRepository>(),
-          getBusinessPayerDetailRepository:
-              context.read<GetBusinessPayerRepository>(),
+          getBusinessPayerDetailRepository: context.read<GetPayerRepository>(),
           userProfile: context.read<UserProfile>(),
           deletePayerRepository: context.read<DeletePayerRepository>(),
         ),
@@ -144,11 +143,17 @@ class InvoiceProviders {
           AsyncHttpClient(type: HttpClientType.accountingService),
         ),
       ),
+      Provider<GetPayerRepository>(
+        create: (context) => GetPayerRepositoryImpl(
+          AsyncHttpClient(type: HttpClientType.accountingService),
+        ),
+      ),
       ChangeNotifierProvider<PersonalPayerViewModel>(
         create: (context) => PersonalPayerViewModel(
           getPersonalPayerRepository:
               context.read<GetNaturalPersonPayerRepository>(),
           userProfile: context.read<UserProfile>(),
+          getPayerRepository: context.read<GetPayerRepository>(),
         ),
       ),
       Provider<GetInvoiceGateway>(

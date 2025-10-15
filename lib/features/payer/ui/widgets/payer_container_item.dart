@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../../../../design-system/tokens.dart';
 
-class BusinessPayerItem extends StatelessWidget {
+class PayerContainerItem extends StatelessWidget {
   final String title;
   final String description;
   final IconData icon;
   final VoidCallback? onTap;
-  const BusinessPayerItem({
+  const PayerContainerItem({
     super.key,
     required this.title,
     required this.description,

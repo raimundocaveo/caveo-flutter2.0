@@ -3,14 +3,21 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
-
+import '../../../payer/ui/data/models/payer_api_model.dart';
+import '../../../payer/ui/data/repository/get_payer_repository.dart';
 import '../../data/repository/get_natural_person_payer_repository.dart';
 import '../model/natural_person_payer_item.dart';
 
 class PersonalPayerViewModel extends ChangeNotifier {
   final GetNaturalPersonPayerRepository _getPersonalPayerRepository;
+  final GetPayerRepository _getPayerRepository;
   late final getPersonalPayerListCommand = Command1(_getPersonalPayerList);
+  late final getNaturalPersonPayerCommand = Command1(_getNaturalPersonPayer);
+
   final UserProfile userProfile;
+  PayerAPIModel? _payerAPIModel;
+
+  PayerAPIModel? get payerAPIModel => _payerAPIModel;
 
   NaturalPersonPayerItem? mostRecentInvoice;
   List<NaturalPersonPayerItem> invoiceList = [];
@@ -19,8 +26,10 @@ class PersonalPayerViewModel extends ChangeNotifier {
 
   PersonalPayerViewModel({
     required GetNaturalPersonPayerRepository getPersonalPayerRepository,
+    required GetPayerRepository getPayerRepository,
     required this.userProfile,
-  }) : _getPersonalPayerRepository = getPersonalPayerRepository {
+  })  : _getPersonalPayerRepository = getPersonalPayerRepository,
+        _getPayerRepository = getPayerRepository {
     pagingController.addPageRequestListener((pageKey) async {
       try {
         final result = await _getPersonalPayerList(pageKey);
@@ -55,7 +64,7 @@ class PersonalPayerViewModel extends ChangeNotifier {
       GetNaturalPersonPayerRepositoryInput(
         enterpriseId: enterpriseId,
         page: page,
-        pageSize: 20, // Adjust page size as needed
+        pageSize: 20,
       ),
     );
 
@@ -69,6 +78,24 @@ class PersonalPayerViewModel extends ChangeNotifier {
           pagingController.appendPage(payers, nextPageKey);
         }
 
+        notifyListeners();
+        return const Success(unit);
+      },
+      (error) {
+        notifyListeners();
+        return Failure(error);
+      },
+    );
+  }
+
+  AsyncResult<Unit> _getNaturalPersonPayer(
+    GetPayerRepositoryInput input,
+  ) async {
+    final response = await _getPayerRepository.getPayer(input);
+
+    return response.fold(
+      (payer) {
+        _payerAPIModel = payer;
         notifyListeners();
         return const Success(unit);
       },

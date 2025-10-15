@@ -58,9 +58,7 @@ class _DeletePayerWidgetState extends State<DeletePayerWidget> {
             return ButtonWidget(
               variant: ButtonVariant.error,
               isDisabled: payerViewModel.deletePayerCommand.isRunning,
-              text: payerViewModel.deletePayerCommand.isRunning
-                  ? 'Deletando...'
-                  : 'Deletar cliente',
+              text: 'Deletar cliente',
               isLoading: payerViewModel.deletePayerCommand.isRunning,
               onPressed: () async {
                 try {
@@ -71,8 +69,6 @@ class _DeletePayerWidgetState extends State<DeletePayerWidget> {
 
                   Navigator.of(context).pop();
                   Navigator.of(context).pop();
-                } on ArgumentError {
-                  navigateToErrorScreen();
                 } on Exception {
                   navigateToErrorScreen();
                 }

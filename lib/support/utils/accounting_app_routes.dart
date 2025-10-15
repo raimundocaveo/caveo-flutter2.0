@@ -21,6 +21,7 @@ class AccountingAppRoutes {
   static const String naturalPersonPayerAddress = 'personal/payer/address';
   static const String naturalPersonPayerResume = 'personal/payer/resume';
   static const String naturalPersonPayerFeedback = 'personal/payer/feedback';
+  static const String naturalPersonPayerEdit = 'personal/payer/edit';
 
   static const String serviceProvisionCity = 'service/provision/city';
   static const String serviceProvisionAddressAllowed =

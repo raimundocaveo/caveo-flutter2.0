@@ -5,13 +5,13 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../payer/ui/data/models/payer_api_model.dart';
 import '../../../payer/ui/data/repository/delete_payer_repository.dart';
-import '../../../payer/ui/data/repository/get_business_payer_repository.dart';
+import '../../../payer/ui/data/repository/get_payer_repository.dart';
 import '../../data/repository/get_business_payer_list_repository.dart';
 import '../model/business_payer_item.dart';
 
 class BusinessPayerViewModel extends ChangeNotifier {
   final GetBusinessPayerListRepository _getBusinessPayerRepository;
-  final GetBusinessPayerRepository _getBusinessPayerDetailRepository;
+  final GetPayerRepository _getBusinessPayerDetailRepository;
   final DeletePayerRepository _deletePayerRepository;
 
   late final getBusinessPayerListCommand = Command1(_getBusinessPayerList);
@@ -28,7 +28,7 @@ class BusinessPayerViewModel extends ChangeNotifier {
 
   BusinessPayerViewModel({
     required GetBusinessPayerListRepository getBusinessPayerRepository,
-    required GetBusinessPayerRepository getBusinessPayerDetailRepository,
+    required GetPayerRepository getBusinessPayerDetailRepository,
     required DeletePayerRepository deletePayerRepository,
     required this.userProfile,
   })  : _getBusinessPayerRepository = getBusinessPayerRepository,
@@ -109,8 +109,8 @@ class BusinessPayerViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _getBusinessPayerDetail(String payerId) async {
-    final response = await _getBusinessPayerDetailRepository.getBusinessPayer(
-      GetBusinessPayerRepositoryInput(
+    final response = await _getBusinessPayerDetailRepository.getPayer(
+      GetPayerRepositoryInput(
         payerId: payerId,
       ),
     );

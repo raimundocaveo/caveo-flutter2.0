@@ -76,7 +76,13 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                   trayOptions: [
                     PayerEditOptions(
                       payerId: item.id,
-                      onEditTap: () {},
+                      onEditTap: () {
+                        Navigator.popAndPushNamed(
+                          context,
+                          AccountingAppRoutes.naturalPersonPayerEdit,
+                          arguments: item.id,
+                        );
+                      },
                       onDeleteTap: () {},
                     ),
                   ],
