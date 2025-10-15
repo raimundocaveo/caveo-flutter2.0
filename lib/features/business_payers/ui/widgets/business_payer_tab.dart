@@ -4,6 +4,8 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
+import '../../../../design-system/ui/button.dart';
+import '../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../support/utils/accounting_app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
@@ -33,6 +35,27 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
   void initState() {
     super.initState();
     _viewModel = context.read<BusinessPayerViewModel>();
+    _viewModel.deletePayerCommand.addListener(_listenerDeletePayer);
+  }
+
+  void _listenerDeletePayer() {
+    if (_viewModel.deletePayerCommand.isSuccess) {
+      _viewModel.pagingController.refresh();
+    }
+  }
+
+  void navigateToErrorScreen() {
+    Navigator.of(context).pop();
+    Navigator.pushNamed(
+      context,
+      AccountingAppRoutes.error,
+    );
+  }
+
+  @override
+  void dispose() {
+    _viewModel.deletePayerCommand.removeListener(_listenerDeletePayer);
+    super.dispose();
   }
 
   @override
@@ -68,6 +91,80 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                           context,
                           AccountingAppRoutes.updateBusinessPayer,
                           arguments: item.id,
+                        );
+                      },
+                      onDeleteTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          elevation: 0,
+                          builder: (_) {
+                            return TrayWidget(
+                              children: [
+                                Text(
+                                  'Tem certeza que deseja deletar esse cliente?',
+                                  style:
+                                      Tokens.typography.heading01Bold.copyWith(
+                                    color: Tokens.colors.neutralDark.s600,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: Tokens.spacing.s12,
+                                ),
+                                Text(
+                                  'Você está tentando apagar o cliente ${item.name}. Confirma que deseja apagar?',
+                                  style: Tokens.typography.paragraph01Regular
+                                      .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: Tokens.spacing.s20,
+                                ),
+                                AnimatedBuilder(
+                                    animation: _viewModel.deletePayerCommand,
+                                    builder: (context, snapshot) {
+                                      return ButtonWidget(
+                                        variant: ButtonVariant.error,
+                                        isDisabled: _viewModel
+                                            .deletePayerCommand.isRunning,
+                                        text: _viewModel
+                                                .deletePayerCommand.isRunning
+                                            ? 'Deletando...'
+                                            : 'Deletar cliente',
+                                        isLoading: _viewModel
+                                            .deletePayerCommand.isRunning,
+                                        onPressed: () async {
+                                          try {
+                                            await _viewModel.deletePayerCommand
+                                                .execute(
+                                              item.id,
+                                            );
+                                            if (!mounted) return;
+
+                                            Navigator.of(context).pop();
+                                            Navigator.of(context).pop();
+                                          } on ArgumentError {
+                                            navigateToErrorScreen();
+                                          } on Exception {
+                                            navigateToErrorScreen();
+                                          }
+                                        },
+                                      );
+                                    }),
+                                SizedBox(
+                                  height: Tokens.spacing.s12,
+                                ),
+                                ButtonWidget(
+                                  variant: ButtonVariant.secondary,
+                                  text: 'Voltar',
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                ),
+                              ],
+                            );
+                          },
                         );
                       },
                     )

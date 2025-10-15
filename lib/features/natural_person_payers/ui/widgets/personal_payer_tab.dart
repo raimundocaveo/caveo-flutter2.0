@@ -77,6 +77,7 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                     PayerEditOptions(
                       payerId: item.id,
                       onEditTap: () {},
+                      onDeleteTap: () {},
                     ),
                   ],
                   onTap: () {

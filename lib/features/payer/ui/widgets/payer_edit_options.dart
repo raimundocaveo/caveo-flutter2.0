@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/accounting_app_routes.dart';
 import 'payer_edit_options_item.dart';
 
 class PayerEditOptions extends StatelessWidget {
   final String payerId;
   final VoidCallback onEditTap;
+  final VoidCallback onDeleteTap;
+
   const PayerEditOptions({
     super.key,
     required this.payerId,
     required this.onEditTap,
+    required this.onDeleteTap,
   });
 
   @override
@@ -26,7 +27,7 @@ class PayerEditOptions extends StatelessWidget {
         SizedBox(height: Tokens.spacing.s8),
         PayerEditOptionsItem(
           title: 'Excluir cliente',
-          onTap: () {},
+          onTap: onDeleteTap,
           icon: Icons.delete_outline,
         ),
       ],

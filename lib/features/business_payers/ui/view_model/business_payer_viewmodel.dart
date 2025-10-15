@@ -4,6 +4,7 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
 import '../../../payer/ui/data/models/payer_api_model.dart';
+import '../../../payer/ui/data/repository/delete_payer_repository.dart';
 import '../../../payer/ui/data/repository/get_business_payer_repository.dart';
 import '../../data/repository/get_business_payer_list_repository.dart';
 import '../model/business_payer_item.dart';
@@ -11,9 +12,11 @@ import '../model/business_payer_item.dart';
 class BusinessPayerViewModel extends ChangeNotifier {
   final GetBusinessPayerListRepository _getBusinessPayerRepository;
   final GetBusinessPayerRepository _getBusinessPayerDetailRepository;
+  final DeletePayerRepository _deletePayerRepository;
 
   late final getBusinessPayerListCommand = Command1(_getBusinessPayerList);
   late final getBusinessPayerDetailCommand = Command1(_getBusinessPayerDetail);
+  late final deletePayerCommand = Command1(_deletePayer);
   final UserProfile userProfile;
   PayerAPIModel? _payerAPIModel;
 
@@ -26,9 +29,11 @@ class BusinessPayerViewModel extends ChangeNotifier {
   BusinessPayerViewModel({
     required GetBusinessPayerListRepository getBusinessPayerRepository,
     required GetBusinessPayerRepository getBusinessPayerDetailRepository,
+    required DeletePayerRepository deletePayerRepository,
     required this.userProfile,
   })  : _getBusinessPayerRepository = getBusinessPayerRepository,
-        _getBusinessPayerDetailRepository = getBusinessPayerDetailRepository {
+        _getBusinessPayerDetailRepository = getBusinessPayerDetailRepository,
+        _deletePayerRepository = deletePayerRepository {
     pagingController.addPageRequestListener((pageKey) async {
       try {
         final result = await _getBusinessPayerList(pageKey);
@@ -77,6 +82,22 @@ class BusinessPayerViewModel extends ChangeNotifier {
           pagingController.appendPage(payers, nextPageKey);
         }
 
+        notifyListeners();
+        return const Success(unit);
+      },
+      (error) {
+        notifyListeners();
+        return Failure(error);
+      },
+    );
+  }
+
+  AsyncResult<Unit> _deletePayer(String payerId) async {
+    final response = await _deletePayerRepository.deletePayer(payerId);
+
+    return response.fold(
+      (success) {
+        pagingController.refresh();
         notifyListeners();
         return const Success(unit);
       },
