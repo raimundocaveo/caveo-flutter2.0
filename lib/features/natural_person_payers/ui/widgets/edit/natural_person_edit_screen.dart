@@ -98,6 +98,12 @@ class _NaturalPersonEditScreenState extends State<NaturalPersonEditScreen> {
                                 viewModel.payerAPIModel?.documentNumber ?? '',
                               ).formattedValue,
                               icon: Icons.badge_outlined,
+                              onTap: () {
+                                Navigator.of(context).pushNamed(
+                                  AccountingAppRoutes
+                                      .naturalPersonPayerEditPersonalData,
+                                );
+                              },
                             ),
                             PayerContainerItem(
                               title: 'Endereço',

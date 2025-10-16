@@ -116,10 +116,6 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
 
     final addressNumber = person.address.number;
 
-    if (addressNumber == null) {
-      return Failure(Exception('Número do endereço é obrigatório'));
-    }
-
     final response = await createNaturalPersonRepository.createPayer(
       CreateNaturalPersonInput(
         cep: person.address.zipCode,
