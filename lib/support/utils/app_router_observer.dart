@@ -1,10 +1,7 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 
 import '../../features/auth/services/auth_storage.dart';
-import '../../features/permissions/ui/viewmodel/permissions_viewmodel.dart';
-import '../../features/permissions/ui/widgets/permissions_screen.dart';
 import '../../features/terms/terms_viewmodel.dart';
 import '../../features/terms/ui/terms_screen.dart';
 import 'app_routes.dart';
@@ -12,14 +9,12 @@ import 'app_routes.dart';
 class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
   final TermsViewModel termsViewModel;
   final AuthStorage authStorage;
-  final PermissionsViewModel permissionsViewModel;
 
   String? currentRouteName;
 
   AppRouteObserver({
     required this.termsViewModel,
     required this.authStorage,
-    required this.permissionsViewModel,
   });
 
   @override
@@ -45,31 +40,6 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
     if (userResult.isError()) return;
     
     if (route.settings.name == AppRoutes.terms) return;
-
-    await permissionsViewModel.checkExistingPermissions();
-
-    final activityResult = permissionsViewModel.activityPermissionStatus.statusGranted;
-
-    final allGranted = Platform.isIOS ? activityResult : true;
-
-    if (!allGranted) {
-      if (route.settings.name == AppRoutes.permissions) return;
-      
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (route.navigator != null && route.navigator!.mounted) {
-          route.navigator!.pop();
-          route.navigator!.push(
-            MaterialPageRoute(
-              settings: const RouteSettings(name: AppRoutes.permissions),
-              builder: (_) => const PermissionsScreen(),
-            ),
-          );
-        }
-      });
-
-      currentRouteName = AppRoutes.permissions;
-      return;
-    }
 
     await termsViewModel.loadCommand.execute();
 

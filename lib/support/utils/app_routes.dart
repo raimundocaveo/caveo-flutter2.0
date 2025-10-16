@@ -1,6 +1,5 @@
 class AppRoutes {
   static const String terms = '/terms';
-  static const String permissions = 'permissions';
   static const String invoice = 'invoice';
   static const String invoiceValue = 'invoice/value';
   static const String invoiceDescription = 'invoice/description';
