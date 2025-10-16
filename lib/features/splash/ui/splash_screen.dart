@@ -66,8 +66,6 @@ class SplashScreenState extends State<SplashScreen>
 
   Future<void> _listenable() async {
     try {
-      await TrackingHandler.initTrackingRequest(context);
-
       if (!mounted) return;
 
       if (viewModel.isAuthenticatedUserCommand.isFailure) {
