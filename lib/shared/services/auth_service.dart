@@ -15,6 +15,8 @@ import 'storage_service.dart';
 
 enum AuthenticationStatus {
   connected,
+  never_connected,
+  not_authorized,
   neverConnected,
   notAuthorized,
   unknown
@@ -41,7 +43,7 @@ class AuthService extends AuthServiceProtocol {
   ApiClient? client;
   final ApiProvider _provider = ApiProvider();
   Myself? _myselfCache;
-  final storageService = StorageService();
+  final storageService = StorageService(SessionManager.instance.secureStorage);
 
   AuthService({this.client});
 

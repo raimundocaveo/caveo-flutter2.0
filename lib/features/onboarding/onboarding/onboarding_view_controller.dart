@@ -16,7 +16,8 @@ class OnboardingViewController extends StatefulWidget {
   const OnboardingViewController({super.key, required this.viewModel});
 
   @override
-  State<OnboardingViewController> createState() => _OnboardingViewControllerState();
+  State<OnboardingViewController> createState() =>
+      _OnboardingViewControllerState();
 }
 
 class _OnboardingViewControllerState extends State<OnboardingViewController> {
@@ -41,12 +42,13 @@ class _OnboardingViewControllerState extends State<OnboardingViewController> {
   void _bind() {
     widget.viewModel.onTapOnboardingClose = () {
       _setStorageOnboarding();
-      Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
+      Navigator.pushReplacementNamed(context, '/login');
     };
   }
 
   Future<void> _setStorageOnboarding() async {
     final storage = Provider.of<StorageService>(context, listen: false);
-    await storage.setSecureValue(key: Constants.isFirstAccessKeyStorage, value: 'false');
+    await storage.setSecureValue(
+        key: Constants.isFirstAccessKeyStorage, value: 'false');
   }
 }

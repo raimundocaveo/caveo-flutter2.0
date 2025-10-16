@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import 'registration_status_enum.dart';
 
 class StepRegistration {
@@ -42,12 +44,14 @@ extension StepRegistrations on List<StepRegistration> {
   }
 }
 
-extension SeparatedExtension<E> on List<E> {
-  List<E> separated(E separator) {
+extension WidgetListExtensions on List<Widget> {
+  List<Widget> separated(Widget separator) {
     if (isEmpty) return [];
-    return expand((e) sync* {
-      yield e;
-      if (e != last) yield separator;
-    }).toList();
+    return [
+      for (int i = 0; i < length; i++) ...[
+        this[i],
+        if (i < length - 1) separator,
+      ]
+    ];
   }
 }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../api/routes/banking_routes.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../connection/di/connection_factory.dart';
@@ -22,7 +21,6 @@ abstract class SplashProtocol extends SplashViewModelProtocol {
   void verifyIfHasSession(BuildContext context);
   Future<bool> verifyIfHasPermissions();
   Future<bool> verifyIfHasTerms();
-  Future<void> Function()? initTracking;
 }
 
 class SplashViewController extends StatefulWidget {
@@ -65,17 +63,9 @@ class _SplashViewControllerState extends State<SplashViewController> {
         final isFeatureEnabled = remoteConfig
             .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
-        final hasPermissions = await widget.viewModel.verifyIfHasPermissions();
-
         if (!mounted) return;
 
-        if (!hasPermissions) {
-          await Navigator.pushReplacementNamed(
-            context,
-            AppRoutes.permissions,
-          );
-          return;
-        }
+        // Permissions logic removed
 
         final hasTerms = await widget.viewModel.verifyIfHasTerms();
 

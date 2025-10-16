@@ -4,16 +4,17 @@ import 'package:provider/provider.dart';
 import '../../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../../design-system/ui/bottom_sheet.dart';
 import '../../../../../../../../../design-system/ui/button.dart';
+import '../../../../../../data/models/get_opening_cities_response.dart';
 import '../../../../view_models/legal_resume_viewmodel.dart';
 
 class NotSupportedCityBottomSheet extends StatefulWidget {
-  final String state;
-  final String city;
+  final OpeningState state;
+  final CapitalCity capitalCity;
 
   const NotSupportedCityBottomSheet({
     super.key,
     required this.state,
-    required this.city,
+    required this.capitalCity,
   });
 
   @override
@@ -62,7 +63,7 @@ class _NotSupportedCityBottomSheetState
                     text: 'Mas você pode selecionar a capital do seu estado,\n',
                   ),
                   TextSpan(
-                    text: widget.state,
+                    text: widget.state.name,
                     style: Tokens.typography.paragraph01Regular.copyWith(
                       color: Tokens.colors.brand.s700,
                     ),
@@ -100,8 +101,8 @@ class _NotSupportedCityBottomSheetState
               onPressed: () {
                 viewModel.updateEnterpriseOpeningAddress(
                   viewModel.legalPerson.enterpriseOpeningAddress.copyWith(
-                    city: widget.city,
-                    state: widget.state,
+                    city: widget.capitalCity.name,
+                    state: widget.state.uf,
                   ),
                 );
                 Navigator.of(context).popUntil(

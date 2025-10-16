@@ -5,6 +5,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../models/user_session.dart';
 import '../../../../support/utils/session_manager.dart';
+import '../../../auth/services/auth_storage.dart';
 import '../../../home/home_factory.dart';
 import '../../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../scheduling/di/scheduling_factory.dart';
@@ -16,6 +17,7 @@ import '../data/repositories/onboarding_repository.dart';
 
 class OnboardingViewModel extends ChangeNotifier {
   final OnboardingRepository onboardingRepository;
+  final AuthStorage authStorage;
   final SessionManagerProtocol _sessionManager = SessionManager.instance;
   final TermsRepository termsRepository;
 
@@ -29,12 +31,13 @@ class OnboardingViewModel extends ChangeNotifier {
   OnboardingViewModel({
     required this.onboardingRepository,
     required this.onboardingModel,
+    required this.authStorage,
     required this.termsRepository,
   });
 
   AsyncResult<Unit> logout() async {
     try {
-      await _sessionManager.removeSession();
+      await authStorage.deleteUser();
 
       return const Success(unit);
     } on Exception {
@@ -57,7 +60,7 @@ class OnboardingViewModel extends ChangeNotifier {
       final currentStep = response.getOrThrow().step;
 
       final currentAnswer = response.getOrThrow().currentQuestion;
-
+      
       onboardingModel = onboardingModel.copyWith(
         currentStep: currentStep,
         currentAnswer: currentAnswer,
@@ -87,9 +90,17 @@ class OnboardingViewModel extends ChangeNotifier {
     OpeningStep.onboardingFinished: HomeFactory.route
   };
 
+  final answerToScreenMap = {
+    OpeningQuestion.personalIdentification: '/onboarding/personal_document',
+    OpeningQuestion.faceRecognition: '/onboarding/personal_document/face_recognition',
+    OpeningQuestion.personalInformation: '/onboarding/legal_person/legal_resume',
+    OpeningQuestion.enterpriseInformation: '/onboarding/personal_document/face_recognition',
+    OpeningQuestion.onboardingFinished: '/onboarding/personal_document/face_recognition',
+  };
+
   AsyncResult<String> _handleSendDocuments() async {
     try {
-      final screen = stepToScreenMap[onboardingModel.currentStep];
+      final screen = answerToScreenMap[onboardingModel.currentAnswer];
 
       if (screen == null) {
         return Failure(Exception('Invalid onboarding step'));
@@ -98,9 +109,7 @@ class OnboardingViewModel extends ChangeNotifier {
       final bankingTerm = onboardingModel.bankingTerm;
 
       if (bankingTerm != null) {
-        await termsRepository.acceptTerms([
-          bankingTerm.id,
-        ]);
+        await termsRepository.acceptTerms([bankingTerm.id]);
       }
 
       return Success(screen);

@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -191,8 +190,6 @@ class HomeViewModel extends HomeProtocol {
     final futures = [
       Future(() => getProfile()),
       fetchPixKey(),
-      verifyIfUserHasBankingAccount(),
-      startPollingForAccountStatus(),
       getNotificationsCount(),
       getTaxesUseCase(),
       loadContent(),
@@ -201,13 +198,9 @@ class HomeViewModel extends HomeProtocol {
     try {
       await Future.wait(futures);
       _checkTaxesAlert(taxes: bankingTaxes);
-    } on DioException catch (e) {
-      debugPrint('Error: $e');
-      final message = e.response?.data['message'] as String? ??
-          'Erro ao carregar o status da conta';
-      debugPrint('Error: $e');
+    } on DioException catch (error) {
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
-      await Sentry.captureException(message);
+      await Sentry.captureException(error);
     } finally {
       _changeChartLoading(false);
     }
@@ -326,7 +319,6 @@ class HomeViewModel extends HomeProtocol {
     if (_verifyDocuments()) return;
     if (_verifyScheduling()) return;
     if (_verifyStatusCompany()) return;
-    if (await _verifyTermsOfUse()) return;
     if (_verifySubscription()) return;
 
     if (_verifyScheduling()) return;
@@ -678,17 +670,22 @@ class HomeViewModel extends HomeProtocol {
 
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final bankAccountStatus =
-          await getBankAccountStatusUseCase.getBankAccountStatus();
+      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
 
-      if (bankAccountStatus == BankAccountStatusEnum.notFound ||
-          bankAccountStatus == BankAccountStatusEnum.pendingDocuments) {
+      final isBankingAccountPendingBackoffice = getBankAccountStatusUseCase.isBankingAccountPendingBackOffice(bankAccountStatus);
+
+      final isBankingAccountNotAvailable = getBankAccountStatusUseCase.isBankingAccountNotAvailable(bankAccountStatus);
+      
+      if (isBankingAccountPendingBackoffice || isBankingAccountNotAvailable) {
+        _userHasBankingAccount = false;
+        _userHasActiveBankingAccount = false;
+        notifyListeners();
         return;
       }
 
       _userHasBankingAccount = true;
-      _userHasActiveBankingAccount =
-          bankAccountStatus == BankAccountStatusEnum.active;
+      _userHasActiveBankingAccount = bankAccountStatus == BankAccountStatusEnum.active;
+      notifyListeners();
     } on Error catch (e, stackTrace) {
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
@@ -710,10 +707,12 @@ class HomeViewModel extends HomeProtocol {
   }
 
   Future<void> fetchPixKey() async {
-    final response = await getPixKeyUseCase.execute();
-    _hasPixKey = response.key.isNotNull();
-    _pixKey = response.key ?? '';
-    notifyListeners();
+    try {
+      final response = await getPixKeyUseCase.execute();
+      _hasPixKey = response.key.isNotNull();
+      _pixKey = response.key ?? '';
+      notifyListeners();
+    } on DioException catch (_) {}
   }
 
   void _checkTaxesAlert({required List<BankingTaxes> taxes}) {

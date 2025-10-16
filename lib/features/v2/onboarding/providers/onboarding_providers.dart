@@ -5,6 +5,7 @@ import '../../../../shared/localization/localization_service.dart';
 
 import '../../../../shared/localization/localization_service_impl.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
+import '../../../auth/services/auth_storage.dart';
 import '../../../geolocation/data/services/geolocator_service_impl.dart';
 import '../../../terms/repositories/terms_repository.dart';
 import '../../../terms/repositories/terms_repository_impl.dart';
@@ -27,8 +28,13 @@ class OnboardingProviders {
       Provider<HelpButtonViewModel>(
         create: (context) => HelpButtonViewModel(),
       ),
+      Provider<AsyncHttpClient>(
+        create: (context) => AsyncHttpClient(authStorage: context.read<AuthStorage>()),
+      ),
       Provider<AsyncHttpClientPainelAdmin>(
-        create: (context) => AsyncHttpClientPainelAdmin(),
+        create: (context) => AsyncHttpClientPainelAdmin(
+          authStorage: context.read<AuthStorage>(),
+        ),
       ),
       Provider<TermsService>(
         create: (context) => TermsServiceImpl(
@@ -37,18 +43,24 @@ class OnboardingProviders {
       ),
       Provider<TermsRepository>(
         create: (context) => TermsRepositoryImpl(
-          getGeolocationRepository: GeolocatorServiceImpl(),
+          getGeolocationRepository: GeolocatorServiceImpl(
+            httpClient: context.read<AsyncHttpClientPainelAdmin>(),
+          ),
           termsService: context.read<TermsService>(),
         ),
       ),
       Provider<LocalizationService>(
         create: (context) => LocalizationServiceImpl(
-          httpClient: AsyncHttpClient(type: HttpClientType.painelAdmin),
+          httpClient: AsyncHttpClient(
+              type: HttpClientType.painelAdmin,
+              authStorage: context.read<AuthStorage>()),
         ),
       ),
       Provider<OnboardingService>(
         create: (context) => OnboardingServiceImpl(
-          httpClient: AsyncHttpClient(type: HttpClientType.painelAdmin),
+          httpClient: AsyncHttpClient(
+              type: HttpClientType.painelAdmin,
+              authStorage: context.read<AuthStorage>()),
         ),
       ),
       Provider<OnboardingRepository>(
@@ -68,6 +80,7 @@ class OnboardingProviders {
         create: (context) => OnboardingViewModel(
           onboardingRepository: context.read<OnboardingRepository>(),
           onboardingModel: context.read<OnboardingModel>(),
+          authStorage: context.read<AuthStorage>(),
           termsRepository: context.read<TermsRepository>(),
         ),
       ),

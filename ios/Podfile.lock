@@ -295,13 +295,13 @@ PODS:
   - PromisesObjC (2.4.0)
   - PromisesSwift (2.4.0):
     - PromisesObjC (= 2.4.0)
-  - Protobuf (4.32.0)
+  - Protobuf (4.32.1)
   - qitech_device_scan (0.0.1):
     - Flutter
     - ZaigIosDeviceScan (= 1.3.7)
-  - SDWebImage (5.21.1):
-    - SDWebImage/Core (= 5.21.1)
-  - SDWebImage/Core (5.21.1)
+  - SDWebImage (5.21.3):
+    - SDWebImage/Core (= 5.21.3)
+  - SDWebImage/Core (5.21.3)
   - Sentry/HybridSDK (8.46.0)
   - sentry_flutter (8.14.2):
     - Flutter
@@ -540,9 +540,9 @@ SPEC CHECKSUMS:
   PLCrashReporter: 97cef386c199b54662e744d1a62c19f7bfe08e90
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
-  Protobuf: 327cd1bb45735fc0766d8c073151e966b89d2723
+  Protobuf: 19ac8864550efbdbc2269473d57ed73d545d0f8f
   qitech_device_scan: b44d98f108bcf9ddbd635e4f82331ac40db7dbcd
-  SDWebImage: f29024626962457f3470184232766516dee8dfea
+  SDWebImage: 16309af6d214ba3f77a7c6f6fdda888cb313a50a
   Sentry: da60d980b197a46db0b35ea12cb8f39af48d8854
   sentry_flutter: 27892878729f42701297c628eb90e7c6529f3684
   share_plus: 4dfe6f47fc3248e89b3eea0be59a95d0433ebe1a
@@ -556,6 +556,6 @@ SPEC CHECKSUMS:
   ZaigIosFaceRecon: 382f39ba167b16e75463cc76e54d77a35b1da080
   ZaigIosOCR: f869876df627ed51f85acb35f212548dfebdc087
 
-PODFILE CHECKSUM: da311044d08c62898b1b1c561d06cf326b420331
+PODFILE CHECKSUM: 726a7f63618266edc027566dd40cb44257a9dc79
 
 COCOAPODS: 1.16.2

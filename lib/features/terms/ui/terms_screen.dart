@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -6,11 +5,9 @@ import 'package:provider/provider.dart';
 import '../../../design-system/elements/fail_to_load_bottomsheet.dart';
 import '../../../design-system/tokens.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/condition_navigation_pipe.dart';
 import '../../banking/onboarding_banking/onboarding_banking_view.dart';
 import '../../home/home_factory.dart';
-import '../../permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../../v2/onboarding/ui/onboarding_screen.dart';
 import '../terms_viewmodel.dart';
 import 'terms_bottombar.dart';
@@ -28,14 +25,12 @@ class TermsScreen extends StatefulWidget {
 
 class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
   late TermsViewModel _viewModel;
-  late PermissionsViewModel _permissionsViewModel;
 
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addObserver(this);
-    _permissionsViewModel = context.read<PermissionsViewModel>();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _viewModel = context.read<TermsViewModel>();
@@ -61,20 +56,8 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _checkPermissions() async {
-    final locationResult = await _permissionsViewModel.getLocationPermission();
-    final activityResult = await _permissionsViewModel.getActivityPermission();
-
-    final hasLocation = locationResult;
-    final hasActivity = activityResult;
-    final allGranted =
-        Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
-
     if (!mounted) return;
-    final currentRouteName = ModalRoute.of(context)?.settings.name;
-    if (currentRouteName == AppRoutes.permissions) return;
-    if (!allGranted) {
-      await Navigator.of(context).pushReplacementNamed(AppRoutes.permissions);
-    }
+    // Permissions logic removed
   }
 
   Future<void> _listenableLoad() async {

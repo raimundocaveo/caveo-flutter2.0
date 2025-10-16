@@ -15,7 +15,7 @@ final class VirtualOfficeContractServiceImpl
   @override
   AsyncResult<Unit> getVirtualOfficeContract() async {
     await LaunchUrl.launchInBrowser(
-      '${env.BASE_ADMIN_URL_PRODUCTION}/contrato-endereco-virtual-geral',
+      '${env.BASE_API_URL_PRODUCTION}/contrato-endereco-virtual-geral',
     );
 
     return const Success(unit);

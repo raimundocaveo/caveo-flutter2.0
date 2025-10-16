@@ -29,11 +29,12 @@ abstract class TextInputWidget extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final bool readonly;
   final TextInputType keyboardType;
+  final bool autocorrect;
+  final bool obscureText;
+  final FocusNode? focusNode;
   final int? maxLines;
   final int? maxLength;
   final int? minLines;
-  final FocusNode? focusNode;
-  final bool autocorrect;
 
   /// Returns the default border shape for this variant.
   @protected
@@ -67,6 +68,7 @@ abstract class TextInputWidget extends StatefulWidget {
     this.inputFormatters = const [],
     this.readonly = false,
     this.keyboardType = TextInputType.text,
+    this.obscureText = false,
     this.maxLines,
     this.maxLength,
     this.minLines,
@@ -175,6 +177,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           enabled: !widget.disabled,
           onChanged: widget.onChanged,
           validator: widget.validator,
+          obscureText: widget.obscureText,
           decoration: InputDecoration(
             enabled: !widget.disabled,
             filled: widget.disabled,

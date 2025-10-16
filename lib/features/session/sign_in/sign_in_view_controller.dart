@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -19,7 +17,6 @@ import '../../../support/utils/localize.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../home/home_factory.dart';
-import '../../permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../../subscription/subscription_view_controller.dart';
 import '../../terms/terms_viewmodel.dart';
 import 'sign_in_view.dart';
@@ -97,7 +94,6 @@ class _SignInViewControllerState extends State<SignInViewController> {
 
     widget.viewModel.onSuccessSignIn = () async {
       final storage = context.read<StorageService>();
-      final permissionsViewModel = context.read<PermissionsViewModel>();
       final termsViewModel = context.read<TermsViewModel>();
       final isFirstTimeSeeingOnboardingBankingStorage =
           await storage.getSecureValue(
@@ -106,23 +102,14 @@ class _SignInViewControllerState extends State<SignInViewController> {
           await GetBankAccountStatusUseCase(routes: BankingRoutes())
               .getBankAccountStatus();
 
-      final hasLocation = permissionsViewModel.locationPermissionStatus.statusGranted;
-      final hasActivity = permissionsViewModel.activityPermissionStatus.statusGranted;
-
-      final allGranted =
-          Platform.isIOS ? (hasLocation && hasActivity) : hasLocation;
-
-      if (!allGranted) {
-        if (!mounted) return;
-        await Navigator.pushReplacementNamed(context, AppRoutes.permissions);
-        return;
-      }
+      // Permission check removed - will only be requested when accepting terms
 
       await termsViewModel.loadCommand.execute();
       final hasUnsignedTerms = termsViewModel.terms.isNotEmpty;
       if (hasUnsignedTerms) {
         if (!mounted) return;
-        await Navigator.pushReplacementNamed(context, AppRoutes.terms);
+        
+        await Navigator.pushNamedAndRemoveUntil(context, AppRoutes.terms, (route) => false);
         return;
       }
 
