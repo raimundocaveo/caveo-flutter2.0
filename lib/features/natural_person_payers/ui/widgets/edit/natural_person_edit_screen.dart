@@ -1,10 +1,10 @@
-import 'package:caveo/design-system/tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
-
 import '../../../../../core/domain/value_object/natural_person_tax_id_value_object.dart';
+import '../../../../../design-system/tokens.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../payer/ui/data/repository/get_payer_repository.dart';
 import '../../../../payer/ui/widgets/payer_container_item.dart';
 import '../../view_model/natural_person_payer_viewmodel.dart';
@@ -19,6 +19,9 @@ class NaturalPersonEditScreen extends StatefulWidget {
 
 class _NaturalPersonEditScreenState extends State<NaturalPersonEditScreen> {
   late String? payerId;
+  final formKey = GlobalKey<FormState>();
+  final cpfController = TextEditingController();
+  final fullNameController = TextEditingController();
 
   @override
   void initState() {
@@ -41,6 +44,7 @@ class _NaturalPersonEditScreenState extends State<NaturalPersonEditScreen> {
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<PersonalPayerViewModel>();
+
     return DefaultNewScaffold(
       title: 'Cadastro de cliente',
       body: RefreshIndicator(
@@ -80,6 +84,12 @@ class _NaturalPersonEditScreenState extends State<NaturalPersonEditScreen> {
                               title: 'Nome',
                               description: viewModel.payerAPIModel?.name ?? '-',
                               icon: Icons.health_and_safety,
+                              onTap: () {
+                                Navigator.of(context).pushNamed(
+                                  AccountingAppRoutes
+                                      .naturalPersonPayerEditPersonalData,
+                                );
+                              },
                             ),
                             PayerContainerItem(
                               title: 'CPF',

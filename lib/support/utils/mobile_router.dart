@@ -35,6 +35,7 @@ import '../../features/natural_person_payers/ui/widgets/create/natural_perso_pay
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_address_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_data_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_resume_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_personal_data_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_screen.dart';
 import '../../features/notifications/notifications_factory.dart';
 import '../../features/nps/model/nps_arguments.dart';
@@ -255,6 +256,8 @@ class MobileRouter {
         const NaturalPersonPayerCreateFeedbackScreen(),
     AccountingAppRoutes.naturalPersonPayerEdit: (_) =>
         const NaturalPersonEditScreen(),
+    AccountingAppRoutes.naturalPersonPayerEditPersonalData: (_) =>
+        const NaturalPersonEditPersonalDataScreen(),
 
     AccountingAppRoutes.serviceProvisionCity: (_) =>
         const ServiceProvisionCityScreen(),

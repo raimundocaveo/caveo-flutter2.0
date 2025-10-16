@@ -13,12 +13,7 @@ class EditPayerRepositoryImpl implements EditPayerRepository {
     required String payerId,
     required String targetEnterprise,
     String? email,
-    String? cep,
-    String? city,
-    String? neighborhood,
-    String? number,
-    String? state,
-    String? street,
+    Address? address,
     String? cnpj,
     String? municipalRegistration,
     String? uf,
@@ -27,18 +22,19 @@ class EditPayerRepositoryImpl implements EditPayerRepository {
       '/general/payer/$payerId',
       body: {
         if (email != null) 'email': email,
-        if (cep != null) 'cep': cep,
-        if (city != null) 'city': city,
-        if (neighborhood != null) 'neighborhood': neighborhood,
-        if (number != null) 'number': number,
-        if (state != null) 'state': state,
-        if (street != null) 'street': street,
         'enterprise': {
           'documentNumber': targetEnterprise,
         },
+        if (address?.cep != null) 'cep': address?.cep,
+        if (address?.city != null) 'city': address?.city,
+        if (address?.neighborhood != null)
+          'neighborhood': address?.neighborhood,
+        if (address?.number != null) 'number': address?.number,
+        if (address?.state != null) 'state': address?.state,
+        if (address?.street != null) 'street': address?.street,
         if (municipalRegistration != null)
           'municipalRegistration': municipalRegistration,
-        if (uf != null) 'uf': uf,
+        if (cnpj != null) 'documentNumber': cnpj,
       },
     );
 
@@ -51,12 +47,26 @@ class EditPayerRepositoryImpl implements EditPayerRepository {
   @override
   AsyncResult<Unit> updatePersonalPayerEmail({
     required String payerId,
-    required String email,
+    required String? name,
+    required String? cpf,
+    required Address? address,
+    required String targetEnterprise,
   }) async {
     final response = await httpClient.put(
       '/general/payer/$payerId',
       body: {
-        'email': email,
+        if (name != null) 'name': name,
+        if (cpf != null) 'documentNumber': cpf,
+        if (address?.cep != null) 'cep': address?.cep,
+        if (address?.city != null) 'city': address?.city,
+        if (address?.neighborhood != null)
+          'neighborhood': address?.neighborhood,
+        if (address?.number != null) 'number': address?.number,
+        if (address?.state != null) 'state': address?.state,
+        if (address?.street != null) 'street': address?.street,
+        'enterprise': {
+          'documentNumber': targetEnterprise,
+        },
       },
     );
 

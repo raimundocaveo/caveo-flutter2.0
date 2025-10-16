@@ -8,6 +8,7 @@ import '../../natural_person_payers/data/repository/create_natural_person_payer_
 import '../../natural_person_payers/data/repository/create_natural_person_payer_repository_impl.dart';
 import '../../natural_person_payers/ui/model/natural_person_payer_form_raw.dart';
 import '../../natural_person_payers/ui/view_model/create_natural_person_payer_viewmodel.dart';
+import '../../natural_person_payers/ui/view_model/edit_natural_person_payer_viewmodel.dart';
 import '../../payer/ui/data/repository/check_payer_exist_repository.dart';
 import '../../payer/ui/data/repository/check_payer_exist_repository_impl.dart';
 import '../../payer/ui/data/repository/delete_payer_repository.dart';
@@ -70,6 +71,12 @@ class PayerProvider {
           AsyncHttpClient(
             type: HttpClientType.accountingService,
           ),
+        ),
+      ),
+      ChangeNotifierProvider<EditNaturalPersonPayerViewModel>(
+        create: (context) => EditNaturalPersonPayerViewModel(
+          repository: context.read<EditPayerRepository>(),
+          userProfile: context.read<UserProfile>(),
         ),
       ),
       ChangeNotifierProvider<CreateNaturalPersonPayerViewModel>(
