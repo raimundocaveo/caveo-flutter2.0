@@ -288,7 +288,7 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           platform: android
-          args: "--verbose --artifact=apk"
+          args: "--artifact=apk"
 
   # ========================================
   # JOB 4: DEPLOY TO GOOGLE PLAY
