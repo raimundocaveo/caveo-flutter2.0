@@ -33,6 +33,8 @@ class SplashViewModel extends SplashProtocol {
 
       ForceUpdate.instance.verifyVersion(
         success: () async {
+          await TrackingHandler.initTrackingRequest(context);
+
           if (!context.mounted) return;
 
           if (!sessionManager.hasSession) {
