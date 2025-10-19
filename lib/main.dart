@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '.env.dart' as env;
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
+import 'shared/services/logger/logger.dart';
 import 'support/remote_config/remote_config_provider.dart';
 
 Future<void> main() async {
@@ -18,24 +19,45 @@ Future<void> main() async {
   );
 
   final remoteConfig = RemoteConfigProvider.instance;
+
   await remoteConfig.initialize();
 
-  if (kReleaseMode) {
-    await SentryFlutter.init(
-      (options) {
-        options.dsn =
-            'https://ed5be708a6bce354fddd99370355f81c@o4508336305340416.ingest.us.sentry.io/4508434287362048';
-        options.tracesSampleRate = 1.0;
-        options.profilesSampleRate = 1.0;
-        options.sendDefaultPii = true;
-      },
-      appRunner: () => runApp(
-        SentryWidget(
-          child: const AppModule(),
-        ),
+  await DatadogSdk.runApp(datadogConfiguration(), TrackingConsent.granted,
+      () async {
+    // Initialize logger with Datadog SDK
+    LoggerService.initialize(
+      config: EnvironmentConfig.createLoggerConfig(),
+      datadogSdk: DatadogSdk.instance,
+    );
+
+    // Log app initialization
+    LoggerService.info(
+      'App initialized successfully',
+      metadata: const LoggerMetadata(
+        resource: 'APP_INITIALIZATION',
+        additionalData: {
+          'environment': 'production',
+          'version': '3.2.4+243',
+        },
       ),
     );
-  } else {
+
     runApp(const AppModule());
-  }
+  });
+}
+
+DatadogConfiguration datadogConfiguration() {
+  final configuration = DatadogConfiguration(
+    clientToken: env.DD_CLIENT_TOKEN,
+    env: env.ENVIRONMENT,
+    site: DatadogSite.us1,
+    nativeCrashReportEnabled: true,
+    loggingConfiguration: DatadogLoggingConfiguration(),
+    rumConfiguration: DatadogRumConfiguration(
+      applicationId: env.DD_RUM_APPLICATION_ID,
+    ),
+    firstPartyHosts: ['caveo.com.br'],
+  );
+
+  return configuration;
 }

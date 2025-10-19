@@ -1,6 +1,14 @@
 PODS:
   - app_tracking_transparency (0.0.1):
     - Flutter
+  - datadog_flutter_plugin (0.0.1):
+    - DatadogCore (= 2.18.0)
+    - DatadogCrashReporting (= 2.18.0)
+    - DatadogInternal (= 2.18.0)
+    - DatadogLogs (= 2.18.0)
+    - DatadogRUM (= 2.18.0)
+    - DictionaryCoder (= 1.0.8)
+    - Flutter
   - DatadogCore (2.18.0):
     - DatadogInternal (= 2.18.0)
   - DatadogCrashReporting (2.18.0):
@@ -9,8 +17,11 @@ PODS:
   - DatadogInternal (2.18.0)
   - DatadogLogs (2.18.0):
     - DatadogInternal (= 2.18.0)
+  - DatadogRUM (2.18.0):
+    - DatadogInternal (= 2.18.0)
   - device_info_plus (0.0.1):
     - Flutter
+  - DictionaryCoder (1.0.8)
   - DKImagePickerController/Core (4.3.9):
     - DKImagePickerController/ImageDataManager
     - DKImagePickerController/Resource
@@ -295,7 +306,7 @@ PODS:
   - PromisesObjC (2.4.0)
   - PromisesSwift (2.4.0):
     - PromisesObjC (= 2.4.0)
-  - Protobuf (4.32.1)
+  - Protobuf (4.33.0)
   - qitech_device_scan (0.0.1):
     - Flutter
     - ZaigIosDeviceScan (= 1.3.7)
@@ -336,6 +347,7 @@ PODS:
 
 DEPENDENCIES:
   - app_tracking_transparency (from `.symlinks/plugins/app_tracking_transparency/ios`)
+  - datadog_flutter_plugin (from `.symlinks/plugins/datadog_flutter_plugin/ios`)
   - device_info_plus (from `.symlinks/plugins/device_info_plus/ios`)
   - file_picker (from `.symlinks/plugins/file_picker/ios`)
   - firebase_analytics (from `.symlinks/plugins/firebase_analytics/ios`)
@@ -378,6 +390,8 @@ SPEC REPOS:
     - DatadogCrashReporting
     - DatadogInternal
     - DatadogLogs
+    - DatadogRUM
+    - DictionaryCoder
     - DKImagePickerController
     - DKPhotoGallery
     - Firebase
@@ -417,6 +431,8 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   app_tracking_transparency:
     :path: ".symlinks/plugins/app_tracking_transparency/ios"
+  datadog_flutter_plugin:
+    :path: ".symlinks/plugins/datadog_flutter_plugin/ios"
   device_info_plus:
     :path: ".symlinks/plugins/device_info_plus/ios"
   file_picker:
@@ -482,11 +498,14 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   app_tracking_transparency: 3d84f147f67ca82d3c15355c36b1fa6b66ca7c92
+  datadog_flutter_plugin: bb24a85e8d0e28a39969c582f9f7df9c69135a47
   DatadogCore: 24f3bf4daa04949ef98b706ec4d4cb3cfde5443c
   DatadogCrashReporting: 1a16f982c569f0d7058779a4540d4506002c89c6
   DatadogInternal: 4719225e5e3a5550a52196930cecdf2a589820b2
   DatadogLogs: 0365989aebbf3d0c7cb7346cf2bbb932c0eacc01
+  DatadogRUM: 8461273acc87ddfe4a8bbc6e6672ae9542471f86
   device_info_plus: 335f3ce08d2e174b9fdc3db3db0f4e3b1f66bd89
+  DictionaryCoder: 5f84fff69f54cb806071538430bdafe04a89d658
   DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
   DKPhotoGallery: b3834fecb755ee09a593d7c9e389d8b5d6deed60
   file_picker: 9b3292d7c8bc68c8a7bf8eb78f730e49c8efc517
@@ -540,7 +559,7 @@ SPEC CHECKSUMS:
   PLCrashReporter: 97cef386c199b54662e744d1a62c19f7bfe08e90
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
-  Protobuf: 19ac8864550efbdbc2269473d57ed73d545d0f8f
+  Protobuf: c499fb5777342ab1a918d7d25f591bb0820a6e52
   qitech_device_scan: b44d98f108bcf9ddbd635e4f82331ac40db7dbcd
   SDWebImage: 16309af6d214ba3f77a7c6f6fdda888cb313a50a
   Sentry: da60d980b197a46db0b35ea12cb8f39af48d8854
