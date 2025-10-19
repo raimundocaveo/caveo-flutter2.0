@@ -5,7 +5,6 @@ import '../../.env.dart' as env;
 import '../../support/utils/session_manager.dart';
 import '../services/logger/api_logging_interceptor.dart';
 import '../services/logger/logger.dart';
-import 'apiclient_interceptor.dart';
 import 'request.dart';
 
 class ApiClient {
