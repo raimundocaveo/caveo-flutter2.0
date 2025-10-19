@@ -32,7 +32,7 @@ Future<void> main() async {
 
     // Log app initialization
     LoggerService.info(
-      'App initialized successfully',
+      'Aplicativo inicializado com sucesso',
       metadata: const LoggerMetadata(
         resource: 'APP_INITIALIZATION',
         additionalData: {

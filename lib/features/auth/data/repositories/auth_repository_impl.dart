@@ -1,12 +1,17 @@
 import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
+
 import '../../../../domain/entities/user.entity.dart';
+import '../../../../shared/services/logger/logger.dart';
 import '../../../../shared/services/v2/async_result_client.dart';
 import '../../../../support/remote_config/remote_config_provider.dart';
 import '../../../../support/remote_config/remote_config_values.dart';
 import '../../../../support/utils/mobile_router.dart';
 import '../../domain/dtos/credentials.dart';
+import '../../services/auth_analytics_service.dart';
+import '../../services/auth_datadog_simple.dart';
 import '../../services/auth_provider.dart';
 import '../../services/auth_provider_cognito.dart';
 import '../../services/auth_provider_legacy.dart';
@@ -83,7 +88,21 @@ class AuthRepositoryImpl implements AuthRepository {
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
     try {
       final remoteConfig = RemoteConfigProvider.instance;
-      final useCognitoAuth = remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+      final useCognitoAuth =
+          remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+
+      // Log authentication provider selection
+      LoggerService.debug(
+        'Provedor de autenticação selecionado',
+        metadata: LoggerMetadata(
+          resource: 'AUTHENTICATION',
+          additionalData: {
+            'email': credentials.email,
+            'provider': useCognitoAuth ? 'cognito' : 'legacy',
+            'useCognitoAuth': useCognitoAuth,
+          },
+        ),
+      );
 
       AuthProvider provider;
 
@@ -93,13 +112,53 @@ class AuthRepositoryImpl implements AuthRepository {
         provider = AuthProviderLegacy(dio: _dio);
       }
 
+      // Log authentication initiation
+      LoggerService.debug(
+        'Iniciando autenticação',
+        metadata: LoggerMetadata(
+          resource: 'AUTHENTICATION',
+          additionalData: {
+            'email': credentials.email,
+            'provider': useCognitoAuth ? 'cognito' : 'legacy',
+          },
+        ),
+      );
+
       final response = await provider.initiateAuth(
         email: credentials.email,
         password: credentials.password,
       );
 
+      // Log authentication response
+      LoggerService.debug(
+        'Resposta de autenticação recebida',
+        metadata: LoggerMetadata(
+          resource: 'AUTHENTICATION',
+          additionalData: {
+            'email': credentials.email,
+            'provider': useCognitoAuth ? 'cognito' : 'legacy',
+            'isSuccess': response.isSuccess(),
+            'isError': response.isError(),
+          },
+        ),
+      );
+
       if (_isChangePasswordError(response)) {
         final exception = response.exceptionOrNull() as ChangePasswordException;
+
+        // Log password change required
+        LoggerService.warn(
+          'Alteração de senha necessária',
+          metadata: LoggerMetadata(
+            resource: 'AUTHENTICATION',
+            additionalData: {
+              'email': credentials.email,
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+              'errorType': 'ChangePasswordRequired',
+              'hasSession': exception.session != null,
+            },
+          ),
+        );
 
         if (!useCognitoAuth) {
           MobileRouter.pushNamed('/change-password/success', arguments: {
@@ -119,15 +178,52 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       if (_isInvalidCredentialsError(response)) {
+        // Log invalid credentials
+        LoggerService.warn(
+          'Credenciais inválidas fornecidas',
+          metadata: LoggerMetadata(
+            resource: 'AUTHENTICATION',
+            additionalData: {
+              'email': credentials.email,
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+              'errorType': 'InvalidCredentials',
+            },
+          ),
+        );
         return Failure(response.exceptionOrNull()!);
       }
 
       if (_isPasswordResetRequiredError(response)) {
+        // Log password reset required
+        LoggerService.warn(
+          'Redefinição de senha necessária',
+          metadata: LoggerMetadata(
+            resource: 'AUTHENTICATION',
+            additionalData: {
+              'email': credentials.email,
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+              'errorType': 'PasswordResetRequired',
+            },
+          ),
+        );
+
         final responseForgotPassowrd = await provider.forgotPassword(
           email: credentials.email,
         );
 
         if (responseForgotPassowrd.isError()) {
+          LoggerService.error(
+            'Falha ao iniciar redefinição de senha',
+            error: responseForgotPassowrd.exceptionOrNull(),
+            metadata: LoggerMetadata(
+              resource: 'AUTHENTICATION',
+              additionalData: {
+                'email': credentials.email,
+                'provider': useCognitoAuth ? 'cognito' : 'legacy',
+                'action': 'forgot_password',
+              },
+            ),
+          );
           return Failure(responseForgotPassowrd.exceptionOrNull()!);
         }
 
@@ -280,15 +376,85 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   AsyncResult<LoggedUser> login(Credentials credentials) async {
+    final stopwatch = Stopwatch()..start();
+
+    // Log login attempt
+    LoggerService.info(
+      'Tentativa de login iniciada',
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        additionalData: {
+          'email': credentials.email,
+          'authProvider': 'unknown', // Will be updated after provider selection
+        },
+      ),
+    );
+
     final response = await _loginRequest(credentials);
 
     if (response.isError()) {
-      final errorMessage = response.exceptionOrNull().toString();
+      final error = response.exceptionOrNull();
+      final errorMessage = error.toString();
+
+      // Track failed login performance
+      AuthAnalyticsService.trackAuthPerformance(
+        operation: 'login',
+        duration: stopwatch.elapsed,
+        success: false,
+        email: credentials.email,
+        additionalData: {
+          'errorType': error.runtimeType.toString(),
+          'errorMessage': errorMessage,
+        },
+      );
+
+      // Log login failure
+      LoggerService.error(
+        'Falha no login',
+        error: error,
+        metadata: LoggerMetadata(
+          resource: 'AUTHENTICATION',
+          additionalData: {
+            'email': credentials.email,
+            'errorType': error.runtimeType.toString(),
+            'errorMessage': errorMessage,
+          },
+        ),
+      );
+
+      // Track error in Datadog RUM using simplified service
+      AuthDatadogSimple.trackAuthError(
+        errorMessage: errorMessage,
+        errorType: 'authentication_failure',
+        screen: 'login_screen',
+        email: credentials.email,
+        error: error,
+        additionalData: {
+          'operation': 'login',
+          'error_class': error.runtimeType.toString(),
+        },
+      );
 
       return Failure(Exception(errorMessage));
     }
 
     final authResult = response.getOrNull()!;
+
+    // Log successful authentication
+    LoggerService.info(
+      'Autenticação bem-sucedida',
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        additionalData: {
+          'email': credentials.email,
+          'userId': authResult.id,
+          'userName': authResult.name,
+          'hasAvatar': authResult.avatar.isNotEmpty,
+          'crm': authResult.crm,
+          'resetPassword': authResult.resetPassword,
+        },
+      ),
+    );
 
     final loggedUser = LoggedUser(
       id: authResult.id,
@@ -301,35 +467,223 @@ class AuthRepositoryImpl implements AuthRepository {
       refreshToken: authResult.refreshToken,
     );
 
+    // Log user storage attempt
+    LoggerService.debug(
+      'Salvando usuário no armazenamento',
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        userId: authResult.id,
+        additionalData: {
+          'email': authResult.email,
+        },
+      ),
+    );
+
     final storage = await _authStorage.saveUser(loggedUser);
 
     if (storage.isError()) {
+      LoggerService.error(
+        'Falha ao salvar usuário no armazenamento',
+        error: storage.exceptionOrNull(),
+        metadata: LoggerMetadata(
+          resource: 'AUTHENTICATION',
+          userId: authResult.id,
+          additionalData: {
+            'email': authResult.email,
+          },
+        ),
+      );
       return Failure(Exception('Error saving user'));
     }
+
+    // Track successful login performance
+    AuthAnalyticsService.trackAuthPerformance(
+      operation: 'login',
+      duration: stopwatch.elapsed,
+      success: true,
+      userId: authResult.id,
+      email: authResult.email,
+      additionalData: {
+        'userName': authResult.name,
+        'hasAvatar': authResult.avatar.isNotEmpty,
+        'crm': authResult.crm,
+      },
+    );
+
+    // Track successful login in Datadog RUM
+    AuthDatadogSimple.trackAuthUserAction(
+      action: 'login_success',
+      screen: 'login_screen',
+      userId: authResult.id,
+      additionalData: {
+        'email': authResult.email,
+        'userName': authResult.name,
+        'duration_ms': stopwatch.elapsed.inMilliseconds,
+      },
+    );
+
+    // Log successful login completion
+    LoggerService.info(
+      'Login concluído com sucesso',
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        userId: authResult.id,
+        additionalData: {
+          'email': authResult.email,
+          'userName': authResult.name,
+        },
+      ),
+    );
 
     return Success(loggedUser);
   }
 
   @override
   AsyncResult<Unit> logout() async {
+    final stopwatch = Stopwatch()..start();
+
+    // Log logout attempt
+    LoggerService.info(
+      'Tentativa de logout iniciada',
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        additionalData: {
+          'action': 'logout',
+        },
+      ),
+    );
+
     final deletedUser = await _authStorage.deleteUser();
 
     if (deletedUser is Success) {
+      // Track successful logout performance
+      AuthAnalyticsService.trackAuthPerformance(
+        operation: 'logout',
+        duration: stopwatch.elapsed,
+        success: true,
+        additionalData: {
+          'action': 'logout',
+          'result_status': 'success',
+        },
+      );
+
+      // Log successful logout
+      LoggerService.info(
+        'Logout concluído com sucesso',
+        metadata: LoggerMetadata(
+          resource: 'AUTHENTICATION',
+          additionalData: {
+            'action': 'logout',
+            'result_status': 'success',
+          },
+        ),
+      );
+
       _streamController.add(NotLoggedUser(name: '', email: ''));
 
       return const Success(unit);
     }
 
+    // Track failed logout performance
+    AuthAnalyticsService.trackAuthPerformance(
+      operation: 'logout',
+      duration: stopwatch.elapsed,
+      success: false,
+      additionalData: {
+        'action': 'logout',
+        'result_status': 'failed',
+        'error': deletedUser.exceptionOrNull()?.toString(),
+      },
+    );
+
+    // Log logout failure
+    LoggerService.error(
+      'Falha no logout - erro ao deletar usuário',
+      error: deletedUser.exceptionOrNull(),
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        additionalData: {
+          'action': 'logout',
+          'result_status': 'failed',
+        },
+      ),
+    );
+
     return Failure(Exception('Error deleting user'));
   }
 
   AsyncResult<Unit> _recoveryPassword(String email) async {
+    final stopwatch = Stopwatch()..start();
+
+    // Log password recovery attempt
+    LoggerService.info(
+      'Tentativa de recuperação de senha iniciada',
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        additionalData: {
+          'action': 'password_recovery',
+          'email': email,
+        },
+      ),
+    );
+
     final provider = AuthProviderCognito(dio: Dio());
     final response = await provider.forgotPassword(email: email);
 
     if (response.isError()) {
+      // Track failed password recovery performance
+      AuthAnalyticsService.trackAuthPerformance(
+        operation: 'password_recovery',
+        duration: stopwatch.elapsed,
+        success: false,
+        email: email,
+        additionalData: {
+          'action': 'password_recovery',
+          'result_status': 'failed',
+          'error': response.exceptionOrNull()?.toString(),
+        },
+      );
+
+      // Log password recovery failure
+      LoggerService.error(
+        'Falha na recuperação de senha',
+        error: response.exceptionOrNull(),
+        metadata: LoggerMetadata(
+          resource: 'AUTHENTICATION',
+          additionalData: {
+            'action': 'password_recovery',
+            'email': email,
+            'result_status': 'failed',
+          },
+        ),
+      );
       return Failure(response.exceptionOrNull()!);
     }
+
+    // Track successful password recovery performance
+    AuthAnalyticsService.trackAuthPerformance(
+      operation: 'password_recovery',
+      duration: stopwatch.elapsed,
+      success: true,
+      email: email,
+      additionalData: {
+        'action': 'password_recovery',
+        'result_status': 'success',
+      },
+    );
+
+    // Log successful password recovery
+    LoggerService.info(
+      'Recuperação de senha concluída com sucesso',
+      metadata: LoggerMetadata(
+        resource: 'AUTHENTICATION',
+        additionalData: {
+          'action': 'password_recovery',
+          'email': email,
+          'result_status': 'success',
+        },
+      ),
+    );
 
     return const Success(unit);
   }
@@ -395,8 +749,9 @@ class AuthRepositoryImpl implements AuthRepository {
           final error = response.exceptionOrNull();
 
           if (error.toString().contains('Senha temporária inválida')) {
-            return Failure(Exception(
-                'Senha temporária inválida. Verifique se a senha está correta.'),
+            return Failure(
+              Exception(
+                  'Senha temporária inválida. Verifique se a senha está correta.'),
             );
           } else if (error.toString().contains('Senha temporária expirada')) {
             return Failure(Exception(
