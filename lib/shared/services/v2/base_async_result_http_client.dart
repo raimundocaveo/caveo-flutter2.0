@@ -187,12 +187,6 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       : dio = Dio(options) {
     dio.options = options;
 
-    dio.interceptors.add(LogInterceptor(
-      request: false,
-      requestHeader: false,
-      responseHeader: false,
-    ));
-
     dio.interceptors.add(ApiLoggingInterceptor(
       sessionManager: SessionManager.instance,
     ));

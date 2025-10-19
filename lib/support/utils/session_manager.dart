@@ -45,7 +45,8 @@ class SessionManager extends SessionManagerProtocol {
         'token': map['token'],
         'crm': map['crm'],
         'avatar': map['avatar'],
-        'userId': map['id'],
+        'userId': map['userId'] ?? map['id'],
+        'id': map['userId'] ?? map['id'],
         'resetPassword': map['resetPassword'] == 'true',
       });
     } on Exception catch (exception, stackTrace) {

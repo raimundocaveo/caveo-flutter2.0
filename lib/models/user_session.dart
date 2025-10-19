@@ -1,4 +1,5 @@
 class UserSession {
+  String? id;
   String? userId;
   String? name;
   String? email;
@@ -14,7 +15,8 @@ class UserSession {
         avatar = map['avatar'],
         email = map['email'],
         token = map['token'],
-        userId = map['id'].toString(),
+        userId = map['userId'] ?? map['id'],
+        id = map['userId'] ?? map['id'],
         refreshToken = map['refreshToken'],
         resetPassword = map['resetPassword'] ?? false;
 
@@ -25,6 +27,7 @@ class UserSession {
       'email': email,
       'token': token,
       'userId': userId,
+      'id': id,
       'avatar': avatar,
       'resetPassword': resetPassword,
       'refreshToken': refreshToken,

@@ -36,8 +36,6 @@ class ApiClient {
     this.httpClient.interceptors.add(ApiLoggingInterceptor(
           sessionManager: SessionManager.instance,
         ));
-
-    this.httpClient.interceptors.add(ApiClientInterceptor.interceptor());
   }
 
   Future<dynamic> getAll(Request request, {String? filter}) async {
