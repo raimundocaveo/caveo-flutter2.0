@@ -4,8 +4,6 @@ import 'package:flutter/widgets.dart';
 
 import '../logger/logger.dart';
 
-/// Service for tracking RUM sessions when errors occur
-/// This provides enhanced session tracking for debugging purposes
 class RumSessionTracker {
   static RumSessionTracker? _instance;
   static RumSessionTracker get instance => _instance ??= RumSessionTracker._();
@@ -21,16 +19,12 @@ class RumSessionTracker {
   String? _currentScreen;
   bool _isAppInBackground = false;
 
-  /// Whether session tracking is currently active
   bool get isTracking => _isTracking;
 
-  /// Whether an error has occurred recently
   bool get hasErrorOccurred => _hasErrorOccurred;
 
-  /// Current session ID
   String? get currentSessionId => _currentSessionId;
 
-  /// Initialize the RUM session tracker
   void initialize() {
     LoggerService.info(
       'RUM Session Tracker inicializado',
@@ -41,7 +35,6 @@ class RumSessionTracker {
     );
   }
 
-  /// Handle app lifecycle changes (called from external lifecycle observer)
   void handleAppLifecycleChange(AppLifecycleState state) {
     switch (state) {
       case AppLifecycleState.resumed:
@@ -51,14 +44,14 @@ class RumSessionTracker {
       case AppLifecycleState.inactive:
       case AppLifecycleState.hidden:
         _isAppInBackground = true;
-        // Stop tracking when app goes to background
+
         if (_isTracking) {
           stopErrorTracking(reason: 'app_backgrounded');
         }
         break;
       case AppLifecycleState.detached:
         _isAppInBackground = true;
-        // Stop tracking when app is detached
+
         if (_isTracking) {
           stopErrorTracking(reason: 'app_detached');
         }
@@ -66,7 +59,6 @@ class RumSessionTracker {
     }
   }
 
-  /// Start enhanced RUM tracking for error sessions
   Future<void> startErrorTracking({
     required String errorType,
     required String errorMessage,
@@ -75,7 +67,6 @@ class RumSessionTracker {
     Map<String, dynamic>? request,
     Map<String, dynamic>? additionalData,
   }) async {
-    // If already tracking, restart for new error
     if (_isTracking) {
       LoggerService.info(
         'Novo erro detectado, reiniciando RUM tracking',
@@ -91,19 +82,15 @@ class RumSessionTracker {
         ),
       );
 
-      // Stop current tracking
       await stopErrorTracking(userId: userId, reason: 'new_error_detected');
     }
 
     try {
-      // Generate session ID for this error session
       _currentSessionId =
           'error_session_${DateTime.now().millisecondsSinceEpoch}';
 
-      // Update current screen
       _currentScreen = screen;
 
-      // Add custom attributes to RUM session
       DatadogSdk.instance.rum
           ?.addAttribute('error_session_id', _currentSessionId);
       DatadogSdk.instance.rum?.addAttribute('error_type', errorType);
@@ -120,7 +107,6 @@ class RumSessionTracker {
         DatadogSdk.instance.rum?.addAttribute('user_id', userId);
       }
 
-      // Add additional data as attributes
       if (additionalData != null) {
         additionalData.forEach((key, value) {
           DatadogSdk.instance.rum
@@ -128,7 +114,6 @@ class RumSessionTracker {
         });
       }
 
-      // Track the error that triggered enhanced tracking
       DatadogSdk.instance.rum?.addError(
         errorMessage,
         RumErrorSource.source,
@@ -160,13 +145,11 @@ class RumSessionTracker {
         ),
       );
 
-      // Set up automatic stop after duration
       _trackingTimer?.cancel();
       _trackingTimer = Timer(_trackingDuration, () {
         stopErrorTracking(userId: userId, reason: 'timeout');
       });
 
-      // Set up error cooldown
       Timer(_errorCooldown, () {
         _hasErrorOccurred = false;
       });
@@ -184,7 +167,6 @@ class RumSessionTracker {
     }
   }
 
-  /// Stop enhanced RUM tracking
   Future<void> stopErrorTracking({
     String? userId,
     String reason = 'manual',
@@ -202,13 +184,11 @@ class RumSessionTracker {
     }
 
     try {
-      // Track the end of enhanced tracking
       DatadogSdk.instance.rum?.addAction(
         RumActionType.tap,
         'enhanced_tracking_stopped',
       );
 
-      // Clear custom attributes
       DatadogSdk.instance.rum?.removeAttribute('error_session_id');
       DatadogSdk.instance.rum?.removeAttribute('error_type');
       DatadogSdk.instance.rum?.removeAttribute('error_message');
@@ -245,7 +225,6 @@ class RumSessionTracker {
     }
   }
 
-  /// Handle error and potentially start enhanced tracking
   Future<void> handleError({
     required String errorType,
     required String errorMessage,
@@ -255,7 +234,6 @@ class RumSessionTracker {
     Map<String, dynamic>? request,
     Map<String, dynamic>? additionalData,
   }) async {
-    // Check if this is a significant error that should trigger enhanced tracking
     final shouldTrack = _shouldTrackForError(errorType, errorMessage);
 
     if (!shouldTrack) {
@@ -280,9 +258,6 @@ class RumSessionTracker {
             'error_type': errorType,
             'error_message': errorMessage,
           },
-          response: {
-            'reason': 'not_critical_error',
-          },
           additionalData: {
             'action': 'handle_error',
           },
@@ -291,9 +266,7 @@ class RumSessionTracker {
     }
   }
 
-  /// Determine if an error should trigger enhanced RUM tracking
   bool _shouldTrackForError(String errorType, String errorMessage) {
-    // Critical error types that should trigger enhanced tracking
     const criticalErrorTypes = [
       'authentication_failure',
       'network_error',
@@ -306,7 +279,6 @@ class RumSessionTracker {
       'connection_error',
     ];
 
-    // Critical error messages that should trigger enhanced tracking
     const criticalErrorMessages = [
       'session expired',
       'unauthorized',
@@ -320,19 +292,18 @@ class RumSessionTracker {
       'validation failed',
     ];
 
-    // Check if error type is critical
-    if (criticalErrorTypes
-        .any((type) => errorType.toLowerCase().contains(type))) {
+    if (criticalErrorTypes.any(
+      (type) => errorType.toLowerCase().contains(type),
+    )) {
       return true;
     }
 
-    // Check if error message contains critical keywords
-    if (criticalErrorMessages
-        .any((msg) => errorMessage.toLowerCase().contains(msg))) {
+    if (criticalErrorMessages.any(
+      (msg) => errorMessage.toLowerCase().contains(msg),
+    )) {
       return true;
     }
 
-    // If we already had an error recently, be more aggressive about tracking
     if (_hasErrorOccurred) {
       return true;
     }
@@ -340,7 +311,6 @@ class RumSessionTracker {
     return false;
   }
 
-  /// Track screen changes and handle automatic stopping
   void trackScreenChange({
     required String newScreen,
     String? userId,
@@ -348,7 +318,6 @@ class RumSessionTracker {
     final previousScreen = _currentScreen;
     _currentScreen = newScreen;
 
-    // Update RUM session with new screen
     DatadogSdk.instance.rum?.addAttribute('current_screen', newScreen);
 
     LoggerService.debug(
@@ -365,7 +334,6 @@ class RumSessionTracker {
       ),
     );
 
-    // Check if user navigated away from error-prone screens
     if (_isTracking && _shouldStopForScreenChange(previousScreen, newScreen)) {
       LoggerService.info(
         'Usuário saiu da tela com erro, parando tracking',
@@ -385,9 +353,7 @@ class RumSessionTracker {
     }
   }
 
-  /// Determine if tracking should stop based on screen change
   bool _shouldStopForScreenChange(String? previousScreen, String newScreen) {
-    // Define error-prone screens that should continue tracking
     const errorProneScreens = [
       'login_screen',
       'error_screen',
@@ -396,7 +362,6 @@ class RumSessionTracker {
       'debug_screen',
     ];
 
-    // Define safe screens where we can stop tracking
     const safeScreens = [
       'home_screen',
       'dashboard_screen',
@@ -404,14 +369,16 @@ class RumSessionTracker {
       'main_menu',
     ];
 
-    // If previous screen was error-prone and new screen is safe, stop tracking
     if (previousScreen != null &&
-        errorProneScreens.any((screen) => previousScreen.contains(screen)) &&
-        safeScreens.any((screen) => newScreen.contains(screen))) {
+        errorProneScreens.any(
+          (screen) => previousScreen.contains(screen),
+        ) &&
+        safeScreens.any(
+          (screen) => newScreen.contains(screen),
+        )) {
       return true;
     }
 
-    // If user navigates to a completely different flow, stop tracking
     if (previousScreen != null &&
         !previousScreen.contains('error') &&
         !previousScreen.contains('login') &&
@@ -422,7 +389,6 @@ class RumSessionTracker {
     return false;
   }
 
-  /// Add custom event to current session
   void addCustomEvent({
     required String eventName,
     Map<String, dynamic>? attributes,
@@ -449,7 +415,6 @@ class RumSessionTracker {
     );
   }
 
-  /// Get current tracking status
   Map<String, dynamic> getStatus() {
     return {
       'is_tracking': _isTracking,
@@ -460,7 +425,6 @@ class RumSessionTracker {
     };
   }
 
-  /// Dispose resources
   void dispose() {
     _trackingTimer?.cancel();
     _trackingTimer = null;

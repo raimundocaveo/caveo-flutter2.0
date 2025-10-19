@@ -1,13 +1,10 @@
 import 'package:flutter/widgets.dart';
 
 import '../logger/logger.dart';
-import 'session_replay_service.dart';
 import 'rum_session_tracker.dart';
+import 'session_replay_service.dart';
 
-/// Utility class for easy session replay management
-/// Provides convenient methods to trigger session replay from anywhere in the app
 class SessionReplayUtils {
-  /// Trigger session replay for authentication errors
   static Future<void> triggerForAuthError({
     required String errorMessage,
     required Object error,
@@ -27,7 +24,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Trigger session replay for network errors
   static Future<void> triggerForNetworkError({
     required String errorMessage,
     required Object error,
@@ -47,7 +43,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Trigger session replay for API errors
   static Future<void> triggerForApiError({
     required String errorMessage,
     required Object error,
@@ -71,7 +66,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Trigger session replay for validation errors
   static Future<void> triggerForValidationError({
     required String errorMessage,
     required Object error,
@@ -95,7 +89,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Trigger session replay for storage errors
   static Future<void> triggerForStorageError({
     required String errorMessage,
     required Object error,
@@ -115,7 +108,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Trigger session replay for critical errors
   static Future<void> triggerForCriticalError({
     required String errorMessage,
     required Object error,
@@ -139,7 +131,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Manually start session replay (for testing or specific scenarios)
   static Future<void> startManualRecording({
     String? userId,
     String reason = 'manual_trigger',
@@ -150,7 +141,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Stop current session replay recording
   static Future<void> stopRecording({
     String? userId,
     String reason = 'manual_stop',
@@ -161,18 +151,14 @@ class SessionReplayUtils {
     );
   }
 
-  /// Check if session replay is currently recording
   static bool get isRecording => SessionReplayService.instance.isRecording;
 
-  /// Check if an error has occurred recently
   static bool get hasErrorOccurred =>
       SessionReplayService.instance.hasErrorOccurred;
 
-  /// Get current session replay status
   static Map<String, dynamic> getStatus() =>
       SessionReplayService.instance.getStatus();
 
-  /// Track screen changes and handle automatic stopping
   static void trackScreenChange({
     required String newScreen,
     String? userId,
@@ -183,7 +169,6 @@ class SessionReplayUtils {
     );
   }
 
-  /// Add custom event to current RUM session
   static void addCustomEvent({
     required String eventName,
     Map<String, dynamic>? attributes,
@@ -196,22 +181,18 @@ class SessionReplayUtils {
     );
   }
 
-  /// Start Datadog session replay recording manually
   static void startDatadogRecording() {
     SessionReplayService.instance.startDatadogRecording();
   }
 
-  /// Stop Datadog session replay recording manually
   static void stopDatadogRecording() {
     SessionReplayService.instance.stopDatadogRecording();
   }
 
-  /// Handle app lifecycle changes for automatic stopping
   static void handleAppLifecycleChange(AppLifecycleState state) {
     RumSessionTracker.instance.handleAppLifecycleChange(state);
   }
 
-  /// Log session replay status for debugging
   static void logStatus({String? userId}) {
     final status = getStatus();
     LoggerService.info(

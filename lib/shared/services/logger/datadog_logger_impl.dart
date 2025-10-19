@@ -6,9 +6,6 @@ import '../../../core/domain/entities/logger.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
 import 'logger_config.dart';
 
-/// Datadog implementation of the Logger interface
-/// Handles logging to both console and Datadog service
-/// Follows security guidelines by masking sensitive information
 class DatadogLoggerImpl implements Logger {
   final LoggerConfig _config;
   final DatadogLogger? _datadogLogger;
@@ -19,7 +16,7 @@ class DatadogLoggerImpl implements Logger {
   })  : _config = config,
         _datadogLogger = datadogSdk?.logs?.createLogger(
           DatadogLoggerConfiguration(
-            remoteLogThreshold: LogLevel.info,
+            remoteLogThreshold: LogLevel.warning,
           ),
         );
 
@@ -59,7 +56,6 @@ class DatadogLoggerImpl implements Logger {
     _logToDatadog('debug', message, formattedMetadata);
   }
 
-  /// Formats metadata and masks sensitive information
   Map<String, dynamic>? _formatMetadata(LoggerMetadata? metadata,
       {Object? error}) {
     if (metadata == null && error == null) return null;
@@ -78,8 +74,6 @@ class DatadogLoggerImpl implements Logger {
     return _maskSensitiveData(result);
   }
 
-  /// Masks sensitive information in metadata
-  /// Following security guidelines to never expose tokens or sensitive data
   Map<String, dynamic> _maskSensitiveData(Map<String, dynamic> data) {
     final maskedData = Map<String, dynamic>.from(data);
 
@@ -116,7 +110,6 @@ class DatadogLoggerImpl implements Logger {
     return maskedData;
   }
 
-  /// Logs to console for development debugging
   void _logToConsole(
       String level, String message, Map<String, dynamic>? metadata,
       {Object? error}) {
@@ -139,7 +132,6 @@ class DatadogLoggerImpl implements Logger {
     }
   }
 
-  /// Logs to Datadog service using the correct API
   void _logToDatadog(
       String level, String message, Map<String, dynamic>? metadata,
       {Object? error}) {
@@ -185,7 +177,6 @@ class DatadogLoggerImpl implements Logger {
     }
   }
 
-  /// Converts string level to developer log level
   int _getLogLevel(String level) {
     switch (level.toUpperCase()) {
       case 'DEBUG':
