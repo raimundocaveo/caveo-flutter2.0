@@ -1,16 +1,13 @@
 import '../../../../shared/services/logger/logger.dart';
 
-/// Service for authentication analytics and metrics
-/// Provides insights into authentication patterns and performance
 class AuthAnalyticsService {
   static final AuthAnalyticsService _instance =
       AuthAnalyticsService._internal();
   factory AuthAnalyticsService() => _instance;
   AuthAnalyticsService._internal();
 
-  /// Track authentication performance metrics
   static void trackAuthPerformance({
-    required String operation, // 'login', 'logout', 'password_change', etc.
+    required String operation,
     required Duration duration,
     required bool success,
     String? userId,
@@ -34,9 +31,8 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication method usage
   static void trackAuthMethodUsage({
-    required String method, // 'cognito', 'legacy', 'biometric', etc.
+    required String method,
     required String operation,
     required bool success,
     String? userId,
@@ -58,11 +54,10 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track user authentication patterns
   static void trackUserAuthPattern({
     required String userId,
-    required String pattern, // 'frequent_login', 'unusual_location', etc.
-    required String severity, // 'low', 'medium', 'high'
+    required String pattern,
+    required String severity,
     Map<String, dynamic>? additionalData,
   }) {
     LoggerService.info(
@@ -80,10 +75,8 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication conversion funnel
   static void trackAuthFunnelStep({
-    required String
-        step, // 'login_started', 'credentials_entered', 'auth_success', etc.
+    required String step,
     required String screen,
     String? userId,
     String? email,
@@ -105,10 +98,8 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication errors by category
   static void trackAuthErrorCategory({
-    required String
-        category, // 'network', 'credentials', 'server', 'validation', etc.
+    required String category,
     required String errorType,
     required String screen,
     String? userId,
@@ -132,11 +123,9 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track session duration and activity
   static void trackSessionActivity({
     required String userId,
-    required String
-        activity, // 'session_start', 'session_end', 'session_timeout', etc.
+    required String activity,
     Duration? sessionDuration,
     Map<String, dynamic>? additionalData,
   }) {
@@ -155,11 +144,9 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication feature usage
   static void trackAuthFeatureUsage({
-    required String
-        feature, // 'remember_me', 'biometric', 'password_reset', etc.
-    required String action, // 'enabled', 'disabled', 'used', etc.
+    required String feature,
+    required String action,
     String? userId,
     Map<String, dynamic>? additionalData,
   }) {
@@ -178,11 +165,9 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication security events
   static void trackAuthSecurityEvent({
-    required String
-        event, // 'multiple_failed_attempts', 'suspicious_activity', etc.
-    required String severity, // 'low', 'medium', 'high', 'critical'
+    required String event,
+    required String severity,
     String? userId,
     String? email,
     Map<String, dynamic>? additionalData,
@@ -203,11 +188,10 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication A/B testing metrics
   static void trackAuthABTest({
     required String testName,
-    required String variant, // 'control', 'treatment', etc.
-    required String event, // 'exposure', 'conversion', 'completion', etc.
+    required String variant,
+    required String event,
     String? userId,
     Map<String, dynamic>? additionalData,
   }) {
@@ -227,10 +211,8 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication user journey
   static void trackAuthUserJourney({
-    required String
-        journeyStep, // 'onboarding_start', 'first_login', 'password_setup', etc.
+    required String journeyStep,
     required String screen,
     String? userId,
     String? email,
@@ -252,11 +234,10 @@ class AuthAnalyticsService {
     );
   }
 
-  /// Track authentication device information
   static void trackAuthDeviceInfo({
     required String userId,
-    required String deviceType, // 'mobile', 'tablet', 'desktop'
-    required String platform, // 'ios', 'android', 'web'
+    required String deviceType,
+    required String platform,
     String? deviceId,
     Map<String, dynamic>? additionalData,
   }) {

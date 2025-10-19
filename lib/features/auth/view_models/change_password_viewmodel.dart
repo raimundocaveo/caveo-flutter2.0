@@ -4,12 +4,12 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../shared/services/logger/logger.dart';
 import '../../../../shared/use-cases/redirect_page_usecase.dart';
-import '../services/auth_analytics_service.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../../support/utils/session_manager.dart';
 import '../data/repositories/auth_repository.dart';
 import '../domain/dtos/change_password.dart';
 import '../domain/validators/chnage_password_validator.dart';
+import '../services/auth_analytics_service.dart';
 import '../services/auth_storage.dart';
 
 final class UpdatePasswordParams {
@@ -125,7 +125,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
 
     if (email.isEmpty) {
       LoggerService.error(
-        'Password update failed - empty email',
+        'Erro ao atualizar senha - email vazio',
         metadata: const LoggerMetadata(
           resource: 'ChangePasswordViewModel',
           additionalData: {
@@ -134,12 +134,13 @@ class ChangePasswordViewModel extends ChangeNotifier {
           },
         ),
       );
-      return Failure(Exception('Erro ao buscar o usuário'));
+
+      return Failure(Exception('Erro ao atualizar senha - email vazio.'));
     }
 
     if (otpCode != null && otpCode.isNotEmpty) {
       LoggerService.debug(
-        'Updating password using OTP method',
+        'Atualizando senha usando método OTP',
         metadata: LoggerMetadata(
           resource: 'ChangePasswordViewModel',
           additionalData: {
@@ -156,7 +157,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       );
     } else if (session != null && session.isNotEmpty) {
       LoggerService.debug(
-        'Updating password using session method',
+        'Atualizando senha usando método de sessão',
         metadata: LoggerMetadata(
           resource: 'ChangePasswordViewModel',
           additionalData: {
@@ -173,7 +174,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       );
     } else {
       LoggerService.error(
-        'Password update failed - no authentication method provided',
+        'Erro ao atualizar senha - nenhum método de autenticação fornecido',
         metadata: LoggerMetadata(
           resource: 'ChangePasswordViewModel',
           additionalData: {
@@ -184,8 +185,8 @@ class ChangePasswordViewModel extends ChangeNotifier {
           },
         ),
       );
-      return Failure(
-          Exception('Nenhum método de autenticação fornecido (OTP ou sessão)'));
+      return Failure(Exception(
+          'Erro ao atualizar senha - nenhum método de autenticação fornecido (OTP ou sessão).'));
     }
 
     final updatedResultData = updatedResult.getOrNull();
@@ -203,7 +204,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       );
 
       LoggerService.error(
-        'Password update failed',
+        'Erro ao atualizar senha',
         error: updatedResult.exceptionOrNull(),
         metadata: LoggerMetadata(
           resource: 'ChangePasswordViewModel',
@@ -251,7 +252,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
     );
 
     LoggerService.debug(
-      'Redirecting user after password update',
+      'Redirecionando usuário após atualização de senha',
       metadata: LoggerMetadata(
         resource: 'ChangePasswordViewModel',
         userId: updatedResultData.id,

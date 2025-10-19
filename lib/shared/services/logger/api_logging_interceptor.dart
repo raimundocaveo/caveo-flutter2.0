@@ -15,7 +15,6 @@ class ApiLoggingInterceptor extends Interceptor {
     final userId = _sessionManager.user?.userId;
     final startTime = DateTime.now();
 
-    // Store start time for duration calculation
     options.extra['start_time'] = startTime;
 
     LoggerService.logApiRequest(
@@ -57,8 +56,11 @@ class ApiLoggingInterceptor extends Interceptor {
     final endpoint = '${err.requestOptions.baseUrl}${err.requestOptions.path}';
     final method = err.requestOptions.method;
     final statusCode = err.response?.statusCode ?? 0;
+    final responseData = err.response?.data?['message'] ??
+        err.response?.data?['error']?['message'] ??
+        err.response?.data?['error'] ??
+        err.response?.data;
 
-    // Use specialized network error logging for status code 0 (network issues)
     if (statusCode == 0) {
       LoggerService.logNetworkError(
         endpoint: endpoint,
@@ -68,16 +70,14 @@ class ApiLoggingInterceptor extends Interceptor {
         duration: duration,
       );
     } else {
-      // Use regular API error logging for HTTP errors
       LoggerService.logApiError(
         endpoint: endpoint,
         method: method,
         statusCode: statusCode,
-        responseData: err.response?.data,
+        responseData: responseData,
         error: err,
         userId: userId,
         duration: duration,
-        errorType: err.type.toString(),
         errorMessage: err.message,
       );
     }
@@ -88,7 +88,6 @@ class ApiLoggingInterceptor extends Interceptor {
   Map<String, dynamic> _sanitizeHeaders(Map<String, dynamic> headers) {
     final sanitized = Map<String, dynamic>.from(headers);
 
-    // Remove or mask sensitive headers
     const sensitiveKeys = [
       'authorization',
       'Authorization',
@@ -119,9 +118,11 @@ class ApiLoggingInterceptor extends Interceptor {
 
   Duration? _calculateRequestDuration(RequestOptions options) {
     final startTime = options.extra['start_time'] as DateTime?;
+
     if (startTime != null) {
       return DateTime.now().difference(startTime);
     }
+
     return null;
   }
 }

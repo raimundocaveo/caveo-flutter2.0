@@ -179,18 +179,6 @@ class LoginViewModel extends ChangeNotifier {
       },
     );
 
-    LoggerService.debug(
-      'Tentando redirecionar usuário após login',
-      metadata: LoggerMetadata(
-        resource: 'LoginViewModel',
-        userId: loggedUser.id,
-        additionalData: {
-          'email': credentials.email,
-          'screen': 'login_screen',
-        },
-      ),
-    );
-
     final redirect = await redirectPageUseCase.execute(loggedUser);
 
     if (redirect.isError()) {

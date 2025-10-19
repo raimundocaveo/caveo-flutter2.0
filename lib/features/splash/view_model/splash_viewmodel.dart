@@ -134,12 +134,14 @@ class SplashViewModel {
     final storage = await _authStorage.getUser();
 
     if (storage.isError()) {
-      LoggerService.error(
-        'Erro ao buscar usuário do armazenamento',
-        error: storage.exceptionOrNull(),
-        metadata: const LoggerMetadata(
+      LoggerService.debug(
+        'Erro ao buscar o usuário - ${storage.exceptionOrNull()?.toString()}',
+        metadata: LoggerMetadata(
           resource: 'SplashViewModel',
           additionalData: {'action': 'user_authentication_check'},
+          response: {
+            'error': storage.exceptionOrNull()?.toString(),
+          },
         ),
       );
 
@@ -149,15 +151,20 @@ class SplashViewModel {
     final user = storage.getOrNull();
 
     if (user == null) {
-      LoggerService.warn(
-        'Usuário não encontrado no armazenamento',
+      LoggerService.debug(
+        'Erro ao buscar usuário - usuário não autenticado',
         metadata: const LoggerMetadata(
           resource: 'SplashViewModel',
           additionalData: {'action': 'user_authentication_check'},
+          response: {
+            'error': 'Usuário não autenticado',
+          },
         ),
       );
 
-      return Failure(Exception('Usuário não autenticado'));
+      return Failure(
+        Exception('Erro ao buscar usuário - usuário não autenticado.'),
+      );
     }
 
     LoggerService.debug(
@@ -189,9 +196,8 @@ class SplashViewModel {
     final savedUserResult = await _authStorage.saveUser(loggedUser);
 
     if (savedUserResult.isError()) {
-      LoggerService.error(
+      LoggerService.debug(
         'Erro ao salvar usuário no armazenamento',
-        error: savedUserResult.exceptionOrNull(),
         metadata: LoggerMetadata(
           resource: 'SplashViewModel',
           userId: user.id,
@@ -200,6 +206,9 @@ class SplashViewModel {
           },
           request: {
             'user_email': user.email,
+          },
+          response: {
+            'error': savedUserResult.exceptionOrNull()?.toString(),
           },
         ),
       );
@@ -213,9 +222,8 @@ class SplashViewModel {
     );
 
     if (saveResult.isError()) {
-      LoggerService.error(
+      LoggerService.debug(
         'Erro ao salvar tokens do usuário',
-        error: saveResult.exceptionOrNull(),
         metadata: LoggerMetadata(
           resource: 'SplashViewModel',
           userId: user.id,
@@ -224,6 +232,9 @@ class SplashViewModel {
           },
           request: {
             'user_email': user.email,
+          },
+          response: {
+            'error': saveResult.exceptionOrNull()?.toString(),
           },
         ),
       );

@@ -102,7 +102,7 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       LoggerService.debug(
-        '🔍 Authentication: Starting authentication process',
+        '🔍 Autenticação: Iniciando processo de autenticação',
         metadata: LoggerMetadata(
           resource: 'AuthRepositoryImpl',
           request: {
@@ -483,7 +483,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final stopwatch = Stopwatch()..start();
 
     LoggerService.info(
-      '🔐 Authentication: Login attempt initiated',
+      '🔐 Autenticação: Iniciando tentativa de login',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -546,7 +546,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final authResult = response.getOrNull()!;
 
     LoggerService.info(
-      '✅ Authentication: Login successful',
+      '✅ Autenticação: Login realizado com sucesso',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -574,7 +574,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     LoggerService.debug(
-      '💾 Authentication: Saving user to storage',
+      '💾 Autenticação: Salvando usuário no armazenamento',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         userId: authResult.id,
@@ -590,7 +590,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (storage.isError()) {
       final storageError = storage.exceptionOrNull();
       LoggerService.error(
-        '❌ Authentication: Failed to save user to storage',
+        '❌ Autenticação: Falha ao salvar usuário no armazenamento',
         error: storageError,
         metadata: LoggerMetadata(
           resource: 'AuthRepositoryImpl',
@@ -649,7 +649,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final stopwatch = Stopwatch()..start();
 
     LoggerService.info(
-      '🚪 Authentication: Logout attempt initiated',
+      '🚪 Autenticação: Iniciando tentativa de logout',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -672,7 +672,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       LoggerService.info(
-        '✅ Authentication: Logout completed successfully',
+        '✅ Autenticação: Logout realizado com sucesso',
         metadata: LoggerMetadata(
           resource: 'AuthRepositoryImpl',
           additionalData: {
@@ -700,7 +700,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
     final error = deletedUser.exceptionOrNull();
     LoggerService.error(
-      '❌ Authentication: Logout failed - error deleting user',
+      '❌ Autenticação: Falha ao deletar usuário',
       error: error,
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
@@ -721,7 +721,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final stopwatch = Stopwatch()..start();
 
     LoggerService.info(
-      'Tentativa de recuperação de senha iniciada',
+      'Iniciando tentativa de recuperação de senha',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -748,7 +748,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       LoggerService.error(
-        'Falha na recuperação de senha',
+        'Erro na recuperação de senha',
         error: response.exceptionOrNull(),
         metadata: LoggerMetadata(
           resource: 'AuthRepositoryImpl',
@@ -772,7 +772,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     LoggerService.info(
-      'Recuperação de senha concluída com sucesso',
+      'Recuperação de senha realizada com sucesso',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -844,6 +844,25 @@ class AuthRepositoryImpl implements AuthRepository {
 
         if (response.isError()) {
           final error = response.exceptionOrNull();
+
+          LoggerService.error(
+            'Erro ao atualizar senha',
+            error: error,
+            metadata: LoggerMetadata(
+              resource: 'AuthRepositoryImpl',
+              additionalData: {
+                'error_type': error.runtimeType.toString(),
+                'error_message': error.toString(),
+              },
+              request: {
+                'email': email,
+              },
+              response: {
+                'error': error.toString(),
+                'errorType': 'update_temporary_password_error',
+              },
+            ),
+          );
 
           if (error.toString().contains('Senha temporária inválida')) {
             return Failure(
@@ -951,6 +970,25 @@ class AuthRepositoryImpl implements AuthRepository {
 
         if (response.isError()) {
           final error = response.exceptionOrNull();
+
+          LoggerService.error(
+            'Erro ao atualizar senha',
+            error: error,
+            metadata: LoggerMetadata(
+              resource: 'AuthRepositoryImpl',
+              request: {
+                'email': email,
+              },
+              response: {
+                'error': error.toString(),
+                'errorType': 'update_temporary_password_error',
+              },
+              additionalData: {
+                'error_type': error.runtimeType.toString(),
+                'error_message': error.toString(),
+              },
+            ),
+          );
 
           if (error.toString().contains('Senha temporária inválida')) {
             return Failure(Exception(

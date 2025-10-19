@@ -14,48 +14,39 @@ class AuthStorageImpl implements AuthStorage {
   @override
   AsyncResult<LoggedUser> getUser() async {
     try {
-      LoggerService.debug(
-        'Tentando obter usuário do armazenamento',
-        metadata: const LoggerMetadata(
-          resource: 'AuthStorageImpl',
-          additionalData: {'action': 'get_user'},
-        ),
-      );
-
       await _sessionManager.verifySession();
 
       final result = _sessionManager.user;
 
       if (result == null) {
-        LoggerService.warn(
-          'Usuário não encontrado no armazenamento',
-          metadata: const LoggerMetadata(
-            resource: 'AuthStorageImpl',
-            additionalData: {'action': 'get_user'},
-          ),
-        );
         return Failure(Exception('Usuário não encontrado'));
       }
 
-      // Validate user session data using Lucid validator
       final validator = UserSessionValidator();
+
       final validationResult = validator.validate(result);
 
       if (!validationResult.isValid) {
+        final validationErrors = validationResult.exceptions
+            .map((e) => '${e.key}: ${e.message}')
+            .toList();
+
         LoggerService.error(
           'Dados incompletos do usuário no armazenamento',
           metadata: LoggerMetadata(
             resource: 'AuthStorageImpl',
             additionalData: {'action': 'get_user'},
             response: {
-              'validation_errors': validationResult.exceptions
-                  .map((e) => '${e.key}: ${e.message}')
-                  .toList(),
+              'validation_errors': validationErrors,
             },
           ),
         );
-        return Failure(Exception(
-            'Dados incompletos do usuário: ${validationResult.exceptions.map((e) => e.message).join(', ')}'));
+
+        return Failure(
+          Exception(
+            'Dados incompletos do usuário: ${validationErrors.join(', ')}',
+          ),
+        );
       }
 
       final user = LoggedUser(
@@ -87,9 +78,12 @@ class AuthStorageImpl implements AuthStorage {
       LoggerService.error(
         'Erro ao obter usuário do armazenamento',
         error: e,
-        metadata: const LoggerMetadata(
+        metadata: LoggerMetadata(
           resource: 'AuthStorageImpl',
           additionalData: {'action': 'get_user'},
+          response: {
+            'error': e.toString(),
+          },
         ),
       );
       return Failure(Exception('Erro ao obter usuário'));
@@ -99,21 +93,6 @@ class AuthStorageImpl implements AuthStorage {
   @override
   AsyncResult<LoggedUser> saveUser(LoggedUser user) async {
     try {
-      LoggerService.debug(
-        'Tentando salvar usuário no armazenamento',
-        metadata: LoggerMetadata(
-          resource: 'AuthStorageImpl',
-          userId: user.id,
-          additionalData: {
-            'action': 'save_user',
-          },
-          request: {
-            'email': user.email,
-            'userName': user.name,
-          },
-        ),
-      );
-
       final userMap = user.toJson();
 
       for (final entry in userMap.entries) {
@@ -160,14 +139,6 @@ class AuthStorageImpl implements AuthStorage {
   @override
   AsyncResult<Unit> deleteUser() async {
     try {
-      LoggerService.debug(
-        'Tentando deletar usuário do armazenamento',
-        metadata: const LoggerMetadata(
-          resource: 'AuthStorageImpl',
-          additionalData: {'action': 'delete_user'},
-        ),
-      );
-
       await _storageService.deleteSecureValue(key: 'token');
       await _storageService.deleteSecureValue(key: 'refreshToken');
       await _storageService.deleteSecureValue(key: 'id');
