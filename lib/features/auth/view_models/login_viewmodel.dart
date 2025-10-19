@@ -4,6 +4,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../shared/models/myself_model.dart';
 import '../../../../shared/services/logger/logger.dart';
+import '../../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../../shared/use-cases/redirect_page_usecase.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../user/services/user_storage.dart';
@@ -69,12 +70,34 @@ class LoginViewModel extends ChangeNotifier {
     final cursorPosition = emailController.selection;
     emailController.text = email;
     emailController.selection = cursorPosition;
+
+    // Track user interaction
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'email_input',
+      action: 'email_typed',
+      additionalData: {
+        'email_length': email.length,
+        'has_at_symbol': email.contains('@'),
+        'is_valid_format': email.isNotEmpty && email.contains('@'),
+      },
+    );
   }
 
   void setPassword(String password) {
     _credentials = _credentials.copyWith(password: password);
 
     notifyListeners();
+
+    // Track user interaction
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'password_input',
+      action: 'password_typed',
+      additionalData: {
+        'password_length': password.length,
+        'has_content': password.isNotEmpty,
+        'is_strong': password.length >= 8,
+      },
+    );
   }
 
   void setEmailProvider(String emailProvider) {
@@ -88,6 +111,21 @@ class LoginViewModel extends ChangeNotifier {
     } else {
       setEmail(_credentials.email + emailProvider);
     }
+
+    // Track email provider selection
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'email_provider',
+      action: 'provider_selected',
+      additionalData: {
+        'provider': emailProvider,
+        'email_base': hasEmailProvider
+            ? _credentials.email.substring(0, atIndex)
+            : _credentials.email,
+        'final_email': hasEmailProvider
+            ? _credentials.email.substring(0, atIndex) + emailProvider
+            : _credentials.email + emailProvider,
+      },
+    );
   }
 
   void isValidEmail() {

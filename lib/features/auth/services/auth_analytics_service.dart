@@ -1,4 +1,4 @@
-import '../../../../shared/services/logger/logger.dart';
+import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart' as datadog;
 
 class AuthAnalyticsService {
   static final AuthAnalyticsService _instance =
@@ -14,20 +14,18 @@ class AuthAnalyticsService {
     String? email,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Métrica de performance de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'operation': operation,
-          'duration_ms': duration.inMilliseconds,
-          'success': success,
-          'email': email,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_performance',
+      {
+        'operation': operation,
+        'duration_ms': duration.inMilliseconds,
+        'success': success,
+        'email': email,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -38,19 +36,17 @@ class AuthAnalyticsService {
     String? userId,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Uso do método de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'method': method,
-          'operation': operation,
-          'success': success,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_method_usage',
+      {
+        'method': method,
+        'operation': operation,
+        'success': success,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -60,18 +56,16 @@ class AuthAnalyticsService {
     required String severity,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Padrão de autenticação do usuário detectado',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'pattern': pattern,
-          'severity': severity,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_user_pattern',
+      {
+        'pattern': pattern,
+        'severity': severity,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -82,19 +76,17 @@ class AuthAnalyticsService {
     String? email,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Etapa do funil de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'step': step,
-          'screen': screen,
-          'email': email,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_funnel_step',
+      {
+        'step': step,
+        'screen': screen,
+        'email': email,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -106,20 +98,18 @@ class AuthAnalyticsService {
     String? email,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.warn(
-      'Erro de autenticação por categoria',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'category': category,
-          'errorType': errorType,
-          'screen': screen,
-          'email': email,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Error Tracking
+    datadog.DatadogSdk.instance.rum?.addError(
+      'Auth Error: $errorType',
+      datadog.RumErrorSource.source,
+      attributes: {
+        'category': category,
+        'error_type': errorType,
+        'screen': screen,
+        'email': email,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -129,18 +119,17 @@ class AuthAnalyticsService {
     Duration? sessionDuration,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Atividade da sessão rastreada',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'activity': activity,
-          'sessionDuration_ms': sessionDuration?.inMilliseconds,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Session Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'session_activity',
+      {
+        'user_id': userId,
+        'activity': activity,
+        'session_duration_ms': sessionDuration?.inMilliseconds,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -150,18 +139,16 @@ class AuthAnalyticsService {
     String? userId,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Uso de funcionalidade de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'feature': feature,
-          'action': action,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_feature_usage',
+      {
+        'feature': feature,
+        'action': action,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -172,19 +159,17 @@ class AuthAnalyticsService {
     String? email,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.warn(
-      'Evento de segurança de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'event': event,
-          'severity': severity,
-          'email': email,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Error Tracking
+    datadog.DatadogSdk.instance.rum?.addError(
+      'Auth Security Event: $event',
+      datadog.RumErrorSource.source,
+      attributes: {
+        'event': event,
+        'severity': severity,
+        'email': email,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -195,19 +180,17 @@ class AuthAnalyticsService {
     String? userId,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Evento de teste A/B de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'testName': testName,
-          'variant': variant,
-          'event': event,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_ab_test',
+      {
+        'test_name': testName,
+        'variant': variant,
+        'event': event,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -218,19 +201,17 @@ class AuthAnalyticsService {
     String? email,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Etapa da jornada do usuário de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'journeyStep': journeyStep,
-          'screen': screen,
-          'email': email,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_user_journey',
+      {
+        'journey_step': journeyStep,
+        'screen': screen,
+        'email': email,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 
@@ -241,19 +222,17 @@ class AuthAnalyticsService {
     String? deviceId,
     Map<String, dynamic>? additionalData,
   }) {
-    LoggerService.info(
-      'Informações do dispositivo de autenticação',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION_ANALYTICS',
-        userId: userId,
-        additionalData: {
-          'deviceType': deviceType,
-          'platform': platform,
-          'deviceId': deviceId,
-          'timestamp': DateTime.now().toIso8601String(),
-          ...?additionalData,
-        },
-      ),
+    // RUM Tracking
+    datadog.DatadogSdk.instance.rum?.addAction(
+      datadog.RumActionType.custom,
+      'auth_device_info',
+      {
+        'device_type': deviceType,
+        'platform': platform,
+        'device_id': deviceId,
+        'timestamp': DateTime.now().toIso8601String(),
+        ...?additionalData,
+      },
     );
   }
 }

@@ -483,7 +483,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final stopwatch = Stopwatch()..start();
 
     LoggerService.info(
-      '🔐 Autenticação: Iniciando tentativa de login',
+      'Iniciando tentativa de login',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -514,7 +514,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       LoggerService.error(
-        '❌ Authentication: Login failed - $errorType',
+        'Erro na autenticação: Login falhou - $errorType',
         error: error,
         metadata: LoggerMetadata(
           resource: 'AuthRepositoryImpl',
@@ -546,7 +546,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final authResult = response.getOrNull()!;
 
     LoggerService.info(
-      '✅ Autenticação: Login realizado com sucesso',
+      'Login realizado com sucesso',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -574,7 +574,7 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     LoggerService.debug(
-      '💾 Autenticação: Salvando usuário no armazenamento',
+      'Salvando usuário no armazenamento',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         userId: authResult.id,
@@ -590,7 +590,7 @@ class AuthRepositoryImpl implements AuthRepository {
     if (storage.isError()) {
       final storageError = storage.exceptionOrNull();
       LoggerService.error(
-        '❌ Autenticação: Falha ao salvar usuário no armazenamento',
+        'Erro ao salvar usuário no armazenamento',
         error: storageError,
         metadata: LoggerMetadata(
           resource: 'AuthRepositoryImpl',
@@ -649,7 +649,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final stopwatch = Stopwatch()..start();
 
     LoggerService.info(
-      '🚪 Autenticação: Iniciando tentativa de logout',
+      'Iniciando tentativa de logout',
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',
         additionalData: {
@@ -672,7 +672,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       LoggerService.info(
-        '✅ Autenticação: Logout realizado com sucesso',
+        'Logout realizado com sucesso',
         metadata: LoggerMetadata(
           resource: 'AuthRepositoryImpl',
           additionalData: {
@@ -700,7 +700,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
     final error = deletedUser.exceptionOrNull();
     LoggerService.error(
-      '❌ Autenticação: Falha ao deletar usuário',
+      'Erro ao deletar usuário',
       error: error,
       metadata: LoggerMetadata(
         resource: 'AuthRepositoryImpl',

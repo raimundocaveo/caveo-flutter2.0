@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart' as buttonwidget;
 import '../../../design-system/ui/text_input/underline_text_input.dart';
+import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../view_models/login_viewmodel.dart';
 import 'auth_page_title.dart';
 
@@ -16,11 +17,22 @@ class EmailScreen extends StatefulWidget {
 
 class _EmailScreenState extends State<EmailScreen> {
   final FocusNode _focusNode = FocusNode();
+  late final DateTime _screenStartTime;
+  late final Stopwatch _screenStopwatch;
 
   @override
   void initState() {
     super.initState();
+    _screenStartTime = DateTime.now();
+    _screenStopwatch = Stopwatch()..start();
     _focusNode.requestFocus();
+
+    // Track screen performance
+    RUMMetricsService.trackScreenPerformance(
+      screenName: 'email_screen',
+      loadTime: Duration.zero, // Will be updated in build
+      renderTime: Duration.zero, // Will be updated in build
+    );
   }
 
   @override
@@ -28,11 +40,37 @@ class _EmailScreenState extends State<EmailScreen> {
     super.dispose();
     _focusNode.unfocus();
     _focusNode.dispose();
+
+    // Track user journey when leaving screen
+    final timeOnScreen = _screenStopwatch.elapsed;
+    RUMMetricsService.trackUserJourney(
+      journeyStep: 'email_input_completed',
+      screen: 'email_screen',
+      timeOnScreen: timeOnScreen,
+      additionalData: {
+        'screen_duration_ms': timeOnScreen.inMilliseconds,
+        'screen_exit_time': DateTime.now().toIso8601String(),
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<LoginViewModel>();
+
+    // Track screen render performance
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final renderTime = _screenStopwatch.elapsed;
+      RUMMetricsService.trackScreenPerformance(
+        screenName: 'email_screen',
+        loadTime: DateTime.now().difference(_screenStartTime),
+        renderTime: renderTime,
+        additionalData: {
+          'widget_count': 1, // Basic widget count
+          'has_email_providers': viewModel.emailProviders.isNotEmpty,
+        },
+      );
+    });
 
     return Scaffold(
       appBar: AppBar(
@@ -134,7 +172,21 @@ class _EmailScreenState extends State<EmailScreen> {
         null;
 
     return isEmailValid
-        ? () => Navigator.pushNamed(context, '/login/password')
+        ? () {
+            // Track user journey step
+            RUMMetricsService.trackUserJourney(
+              journeyStep: 'email_validation_success',
+              screen: 'email_screen',
+              timeOnScreen: _screenStopwatch.elapsed,
+              additionalData: {
+                'email': viewModel.credentials.email,
+                'email_length': viewModel.credentials.email.length,
+                'navigation_to': 'password_screen',
+              },
+            );
+
+            Navigator.pushNamed(context, '/login/password');
+          }
         : null;
   }
 }

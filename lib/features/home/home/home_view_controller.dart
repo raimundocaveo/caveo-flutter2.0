@@ -7,6 +7,7 @@ import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/logger/logger.dart';
+import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/app_routes.dart';
@@ -83,10 +84,14 @@ class HomeViewController extends StatefulWidget {
 class _HomeViewControllerState extends State<HomeViewController>
     with WidgetsBindingObserver, RouteAware {
   final l10n = Localize.instance.l10n;
+  late final DateTime _controllerStartTime;
+  late final Stopwatch _controllerStopwatch;
 
   @override
   void initState() {
     super.initState();
+    _controllerStartTime = DateTime.now();
+    _controllerStopwatch = Stopwatch()..start();
 
     LoggerService.info(
       'Home screen inicializada',
@@ -94,6 +99,16 @@ class _HomeViewControllerState extends State<HomeViewController>
         resource: 'HomeViewController',
         additionalData: {'action': 'home_init'},
       ),
+    );
+
+    // Track home screen initialization
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_controller',
+      action: 'initialized',
+      additionalData: {
+        'screen': 'home_screen',
+        'init_time': _controllerStartTime.toIso8601String(),
+      },
     );
 
     WidgetsBinding.instance.addObserver(this);
@@ -107,6 +122,19 @@ class _HomeViewControllerState extends State<HomeViewController>
     WidgetsBinding.instance.removeObserver(this);
     routeObserver.unsubscribe(this);
     widget.viewModel.cancelPolling();
+
+    // Track home controller lifecycle
+    final controllerDuration = _controllerStopwatch.elapsed;
+    RUMMetricsService.trackUserJourney(
+      journeyStep: 'home_controller_disposed',
+      screen: 'home_screen',
+      timeOnScreen: controllerDuration,
+      additionalData: {
+        'controller_duration_ms': controllerDuration.inMilliseconds,
+        'dispose_time': DateTime.now().toIso8601String(),
+      },
+    );
+
     super.dispose();
   }
 
@@ -121,6 +149,17 @@ class _HomeViewControllerState extends State<HomeViewController>
       ),
     );
 
+    // Track app lifecycle changes
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'app_lifecycle',
+      action: 'state_changed',
+      additionalData: {
+        'screen': 'home_screen',
+        'new_state': state.toString(),
+        'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+      },
+    );
+
     if (state == AppLifecycleState.resumed) {
       // Reload content when the app comes back to the foreground
       LoggerService.info(
@@ -130,6 +169,17 @@ class _HomeViewControllerState extends State<HomeViewController>
           additionalData: {'action': 'app_resumed'},
         ),
       );
+
+      // Track app resume
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'app_lifecycle',
+        action: 'app_resumed',
+        additionalData: {
+          'screen': 'home_screen',
+          'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+        },
+      );
+
       widget.viewModel.loadContent();
     } else if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused) {
@@ -141,6 +191,17 @@ class _HomeViewControllerState extends State<HomeViewController>
           additionalData: {'action': 'app_backgrounded'},
         ),
       );
+
+      // Track app background
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'app_lifecycle',
+        action: 'app_backgrounded',
+        additionalData: {
+          'screen': 'home_screen',
+          'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+        },
+      );
+
       widget.viewModel.cancelPolling();
     }
   }
@@ -159,6 +220,17 @@ class _HomeViewControllerState extends State<HomeViewController>
         resource: 'HomeViewController',
         additionalData: {'action': 'route_pop_next'},
       ),
+    );
+
+    // Track navigation back to home
+    RUMMetricsService.trackUserJourney(
+      journeyStep: 'returned_to_home',
+      screen: 'home_screen',
+      timeOnScreen: _controllerStopwatch.elapsed,
+      additionalData: {
+        'navigation_type': 'pop_next',
+        'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+      },
     );
 
     widget.viewModel.loadContent();

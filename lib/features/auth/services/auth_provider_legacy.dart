@@ -21,7 +21,7 @@ final class AuthProviderLegacy implements AuthProvider {
     final stopwatch = Stopwatch()..start();
 
     LoggerService.debug(
-      '🔐 Legacy Auth: Initiating authentication',
+      'Iniciando autenticação legada',
       metadata: LoggerMetadata(
         resource: 'AUTH_PROVIDER_LEGACY',
         request: {
@@ -52,7 +52,7 @@ final class AuthProviderLegacy implements AuthProvider {
 
       if (response is Exception) {
         LoggerService.error(
-          '❌ Legacy Auth: API request failed',
+          'Erro na requisição da API legada',
           error: response,
           metadata: LoggerMetadata(
             resource: 'AUTH_PROVIDER_LEGACY',
@@ -76,7 +76,7 @@ final class AuthProviderLegacy implements AuthProvider {
       }
 
       LoggerService.debug(
-        '📥 Legacy Auth: Received response data',
+        'Resposta da API legada recebida',
         metadata: LoggerMetadata(
           resource: 'AUTH_PROVIDER_LEGACY',
           response: {
@@ -95,7 +95,7 @@ final class AuthProviderLegacy implements AuthProvider {
 
       if (responseData == null) {
         LoggerService.error(
-          '❌ Legacy Auth: No data received from server',
+          'Nenhum dado recebido do servidor',
           metadata: LoggerMetadata(
             resource: 'AUTH_PROVIDER_LEGACY',
             additionalData: {
@@ -114,7 +114,7 @@ final class AuthProviderLegacy implements AuthProvider {
             responseData['tempPassword'];
 
         LoggerService.info(
-          '🔄 Legacy Auth: Password reset required',
+          'Reset de senha necessário',
           metadata: LoggerMetadata(
             resource: 'AUTH_PROVIDER_LEGACY',
             additionalData: {
@@ -135,7 +135,7 @@ final class AuthProviderLegacy implements AuthProvider {
 
       if (responseData['error'] != null) {
         LoggerService.error(
-          '❌ Legacy Auth: Invalid credentials',
+          'Credenciais inválidas',
           metadata: LoggerMetadata(
             resource: 'AUTH_PROVIDER_LEGACY',
             additionalData: {
@@ -155,7 +155,7 @@ final class AuthProviderLegacy implements AuthProvider {
 
       if (userData == null) {
         LoggerService.error(
-          '❌ Legacy Auth: Missing user data in response',
+          'Dados do usuário faltando na resposta',
           metadata: LoggerMetadata(
             resource: 'AUTH_PROVIDER_LEGACY',
             additionalData: {
@@ -179,7 +179,7 @@ final class AuthProviderLegacy implements AuthProvider {
       );
 
       LoggerService.info(
-        '✅ Legacy Auth: Authentication successful',
+        'Autenticação legada realizada com sucesso',
         metadata: LoggerMetadata(
           resource: 'AUTH_PROVIDER_LEGACY',
           additionalData: {

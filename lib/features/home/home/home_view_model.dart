@@ -12,6 +12,7 @@ import '../../../core/domain/entities/user_profile.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/services/logger/logger.dart';
+import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
@@ -189,12 +190,26 @@ class HomeViewModel extends HomeProtocol {
 
   @override
   Future<void> loadInitialContent() async {
+    final stopwatch = Stopwatch()..start();
+
     LoggerService.info(
       'Iniciando carregamento do conteúdo inicial da home',
       metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
         additionalData: {'action': 'load_initial_content'},
       ),
+    );
+
+    // Track initial content loading start
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_initial_load',
+      action: 'started',
+      additionalData: {
+        'screen': 'home_screen',
+        'user_id': userProfile.userId,
+        'user_name': userProfile.name,
+        'user_email': userProfile.email,
+      },
     );
 
     final futures = [
@@ -230,6 +245,22 @@ class HomeViewModel extends HomeProtocol {
           },
         ),
       );
+
+      // Track successful initial content loading
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'home_initial_load',
+        action: 'completed',
+        additionalData: {
+          'screen': 'home_screen',
+          'duration_ms': stopwatch.elapsed.inMilliseconds,
+          'user_id': userProfile.userId,
+          'user_has_banking_account': userHasBankingAccount,
+          'user_has_active_banking_account': userHasActiveBankingAccount,
+          'total_notifications': _totalNotificationsUnread,
+          'total_pending_taxes': _totalPendingTaxes,
+          'total_issued_invoices': _totalIssuedInvoices,
+        },
+      );
     } on DioException catch (error, stackTrace) {
       LoggerService.error(
         'Erro inesperado ao carregar a página inicial',
@@ -244,6 +275,19 @@ class HomeViewModel extends HomeProtocol {
             'stack_trace': stackTrace.toString(),
           },
         ),
+      );
+
+      // Track initial content loading error
+      RUMMetricsService.trackError(
+        errorType: 'home_initial_load_error',
+        errorMessage: error.response?.data?['message'] ??
+            'Erro inesperado ao carregar a página inicial',
+        screen: 'home_screen',
+        additionalData: {
+          'duration_ms': stopwatch.elapsed.inMilliseconds,
+          'status_code': error.response?.statusCode,
+          'user_id': userProfile.userId,
+        },
       );
 
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
@@ -530,6 +574,17 @@ class HomeViewModel extends HomeProtocol {
       ),
     );
 
+    // Track menu tap
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_menu',
+      action: 'tapped',
+      additionalData: {
+        'screen': 'home_screen',
+        'user_id': userProfile.userId,
+        'user_name': userProfile.name,
+      },
+    );
+
     onTapMenu?.call();
   }
 
@@ -544,6 +599,18 @@ class HomeViewModel extends HomeProtocol {
         additionalData: {'action': 'toggle_money_visibility'},
         response: {'is_visible': newVisibility},
       ),
+    );
+
+    // Track money visibility toggle
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_money_visibility',
+      action: 'toggled',
+      additionalData: {
+        'screen': 'home_screen',
+        'new_visibility': newVisibility,
+        'previous_visibility': isVisibleMoney,
+        'user_id': userProfile.userId,
+      },
     );
 
     _isVisibleMoney = newVisibility;
@@ -669,6 +736,17 @@ class HomeViewModel extends HomeProtocol {
         additionalData: {'action': 'tap_notifications'},
         response: {'unread_count': totalNotificationsUnread},
       ),
+    );
+
+    // Track notifications tap
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_notifications',
+      action: 'tapped',
+      additionalData: {
+        'screen': 'home_screen',
+        'unread_count': totalNotificationsUnread,
+        'user_id': userProfile.userId,
+      },
     );
 
     onTapNotifications?.call();

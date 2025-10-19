@@ -62,7 +62,7 @@ class LoggerService {
     String? userId,
   }) {
     final metadata = LoggerMetadata(
-      resource: 'API_REQUEST',
+      resource: 'ApiRequest',
       userId: userId,
       request: {
         'endpoint': endpoint,
@@ -74,7 +74,7 @@ class LoggerService {
       },
     );
 
-    info('🚀 API Request: $method $endpoint', metadata: metadata);
+    info('Requisição da API: $method $endpoint', metadata: metadata);
   }
 
   static void logApiResponse({
@@ -88,7 +88,7 @@ class LoggerService {
     Duration? duration,
   }) {
     final metadata = LoggerMetadata(
-      resource: 'API_RESPONSE',
+      resource: 'ApiResponse',
       userId: userId,
       response: {
         'status_code': statusCode,
@@ -106,12 +106,12 @@ class LoggerService {
 
     if (level == 'error') {
       error(
-        '❌ API Response: $method $endpoint - Status: $statusCode$durationText',
+        'Erro na resposta da requisição da API: $method $endpoint - Status: $statusCode$durationText',
         metadata: metadata,
       );
     } else {
       info(
-        '✅ API Response: $method $endpoint - Status: $statusCode$durationText',
+        'Resposta da requisição da API: $method $endpoint - Status: $statusCode$durationText',
         metadata: metadata,
       );
     }
@@ -129,7 +129,7 @@ class LoggerService {
     String? errorMessage,
   }) {
     final metadata = LoggerMetadata(
-      resource: 'API_ERROR',
+      resource: 'ApiError',
       userId: userId,
       response: {
         'status_code': statusCode,
@@ -148,7 +148,7 @@ class LoggerService {
         statusCode == 0 ? 'Network Error' : 'Status: $statusCode';
 
     logger.error(
-      '💥 API Error: $method $endpoint - $statusText$errorTypeText$durationText',
+      'Erro na API: $method $endpoint - $statusText$errorTypeText$durationText',
       error: error,
       metadata: metadata,
     );
@@ -192,7 +192,7 @@ class LoggerService {
     }
 
     final metadata = LoggerMetadata(
-      resource: 'NETWORK_ERROR',
+      resource: 'NetworkError',
       userId: userId,
       additionalData: {
         'endpoint': endpoint,
@@ -209,7 +209,7 @@ class LoggerService {
         duration != null ? ' (${duration.inMilliseconds}ms)' : '';
 
     logger.error(
-      '🌐 Network Error: $method $endpoint - $networkErrorDescription$durationText',
+      'Erro de rede: $method $endpoint - $networkErrorDescription$durationText',
       error: error,
       metadata: metadata,
     );
@@ -222,7 +222,7 @@ class LoggerService {
     String? userId,
   }) {
     final metadata = LoggerMetadata(
-      resource: 'USER_ACTION',
+      resource: 'UserAction',
       userId: userId,
       additionalData: {
         'action': action,
@@ -231,7 +231,7 @@ class LoggerService {
       },
     );
 
-    info('User Action: $action', metadata: metadata);
+    info('Ação do usuário: $action', metadata: metadata);
   }
 
   static void logNavigation({
@@ -240,7 +240,7 @@ class LoggerService {
     String? userId,
   }) {
     final metadata = LoggerMetadata(
-      resource: 'NAVIGATION',
+      resource: 'Navigation',
       userId: userId,
       additionalData: {
         'from': from,
@@ -248,6 +248,6 @@ class LoggerService {
       },
     );
 
-    info('Navigation: $from -> $to', metadata: metadata);
+    info('Navegação: $from -> $to', metadata: metadata);
   }
 }

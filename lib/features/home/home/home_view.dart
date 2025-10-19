@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../design-system/tokens.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import 'domain/home_alerts.dart';
 import 'home_header_widget.dart';
@@ -51,15 +52,83 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   Future<void> didTapDiscoverMore(String link);
 }
 
-class HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
   final HomeViewModelProtocol viewModel;
 
   const HomeView({required this.viewModel, super.key});
 
   @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  late final DateTime _screenStartTime;
+  late final Stopwatch _screenStopwatch;
+
+  @override
+  void initState() {
+    super.initState();
+    _screenStartTime = DateTime.now();
+    _screenStopwatch = Stopwatch()..start();
+
+    // Track screen performance
+    RUMMetricsService.trackScreenPerformance(
+      screenName: 'home_screen',
+      loadTime: Duration.zero, // Will be updated in build
+      renderTime: Duration.zero, // Will be updated in build
+    );
+  }
+
+  @override
+  void dispose() {
+    // Track user journey when leaving screen
+    final timeOnScreen = _screenStopwatch.elapsed;
+    RUMMetricsService.trackUserJourney(
+      journeyStep: 'home_screen_completed',
+      screen: 'home_screen',
+      timeOnScreen: timeOnScreen,
+      additionalData: {
+        'screen_duration_ms': timeOnScreen.inMilliseconds,
+        'screen_exit_time': DateTime.now().toIso8601String(),
+        'is_loading': widget.viewModel.isLoading,
+        'has_banking_account': widget.viewModel.userHasBankingAccount,
+        'has_active_banking_account':
+            widget.viewModel.userHasActiveBankingAccount,
+        'total_notifications': widget.viewModel.totalNotificationsUnread,
+        'total_pending_taxes': widget.viewModel.totalPendingTaxes,
+        'total_issued_invoices': widget.viewModel.totalIssuedInvoices,
+      },
+    );
+
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // Track screen render performance
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final renderTime = _screenStopwatch.elapsed;
+      RUMMetricsService.trackScreenPerformance(
+        screenName: 'home_screen',
+        loadTime: DateTime.now().difference(_screenStartTime),
+        renderTime: renderTime,
+        additionalData: {
+          'widget_count': 1, // Basic widget count
+          'is_loading': widget.viewModel.isLoading,
+          'has_banking_account': widget.viewModel.userHasBankingAccount,
+          'has_active_banking_account':
+              widget.viewModel.userHasActiveBankingAccount,
+          'total_notifications': widget.viewModel.totalNotificationsUnread,
+          'total_pending_taxes': widget.viewModel.totalPendingTaxes,
+          'total_issued_invoices': widget.viewModel.totalIssuedInvoices,
+          'business_profile': widget.viewModel.businessProfile.toString(),
+          'cadastral_status': widget.viewModel.cadastralStatus,
+        },
+      );
+    });
+
     return AnimatedBuilder(
-      animation: viewModel,
+      animation: widget.viewModel,
       builder: (_, __) {
         return Scaffold(
           backgroundColor: Tokens.colors.neutral.s50,
@@ -74,15 +143,59 @@ class HomeView extends StatelessWidget {
           body: RefreshIndicator(
             backgroundColor: Tokens.colors.darkBackground.s500,
             color: Tokens.colors.neutral.s50,
-            onRefresh: () async => viewModel.refreshHome(),
+            onRefresh: () async {
+              // Track refresh action
+              RUMMetricsService.trackFeatureUsage(
+                feature: 'home_refresh',
+                action: 'pull_to_refresh',
+                additionalData: {
+                  'screen': 'home_screen',
+                  'time_on_screen_ms': _screenStopwatch.elapsed.inMilliseconds,
+                  'is_loading': widget.viewModel.isLoading,
+                },
+              );
+
+              widget.viewModel.refreshHome();
+            },
             child: LayoutBuilder(
               builder: (_, constraints) {
-                if (viewModel.isLoading) {
+                if (widget.viewModel.isLoading) {
+                  // Track loading state
+                  RUMMetricsService.trackFeatureUsage(
+                    feature: 'home_loading',
+                    action: 'showing_loading',
+                    additionalData: {
+                      'screen': 'home_screen',
+                      'time_on_screen_ms':
+                          _screenStopwatch.elapsed.inMilliseconds,
+                    },
+                  );
+
                   return Container(
                     color: Tokens.colors.darkBackground.s500,
                     child: const LoadingPlaceholder(),
                   );
                 }
+
+                // Track content loaded state
+                RUMMetricsService.trackFeatureUsage(
+                  feature: 'home_content',
+                  action: 'content_loaded',
+                  additionalData: {
+                    'screen': 'home_screen',
+                    'time_on_screen_ms':
+                        _screenStopwatch.elapsed.inMilliseconds,
+                    'has_banking_account':
+                        widget.viewModel.userHasBankingAccount,
+                    'has_active_banking_account':
+                        widget.viewModel.userHasActiveBankingAccount,
+                    'total_notifications':
+                        widget.viewModel.totalNotificationsUnread,
+                    'total_pending_taxes': widget.viewModel.totalPendingTaxes,
+                    'total_issued_invoices':
+                        widget.viewModel.totalIssuedInvoices,
+                  },
+                );
 
                 return Stack(
                   children: [
@@ -98,8 +211,8 @@ class HomeView extends StatelessWidget {
                     SingleChildScrollView(
                       child: Column(
                         children: [
-                          HomeHeaderWidget(viewModel: viewModel),
-                          HomeMainContent(vm: viewModel),
+                          HomeHeaderWidget(viewModel: widget.viewModel),
+                          HomeMainContent(vm: widget.viewModel),
                         ],
                       ),
                     ),

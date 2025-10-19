@@ -4,6 +4,7 @@ import 'package:result_command/result_command.dart';
 
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
+import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../services/auth_provider.dart';
 import '../services/auth_provider_cognito.dart';
@@ -31,10 +32,15 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
   final FocusScopeNode _focusScopeNode = FocusScopeNode();
   late ForgotPasswordViewModel viewModel;
   final ValueNotifier<String?> forgotError = ValueNotifier<String?>(null);
+  late final DateTime _screenStartTime;
+  late final Stopwatch _screenStopwatch;
 
   @override
   void initState() {
     super.initState();
+    _screenStartTime = DateTime.now();
+    _screenStopwatch = Stopwatch()..start();
+
     focusNode.requestFocus();
     _focusScopeNode.requestFocus(focusNode);
     _controller = TextEditingController();
@@ -45,6 +51,13 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
 
     viewModel.forgotPasswordCommand.addListener(_listenable);
     viewModel.forgotPasswordCommand.reset();
+
+    // Track screen performance
+    RUMMetricsService.trackScreenPerformance(
+      screenName: 'forgot_password_screen',
+      loadTime: Duration.zero, // Will be updated in build
+      renderTime: Duration.zero, // Will be updated in build
+    );
   }
 
   Future<void> _listenable() async {
@@ -81,7 +94,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
           );
           return;
         }
-        
+
         await Navigator.pushReplacementNamed(
           context,
           '/reset-password/success',
@@ -118,12 +131,42 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
     viewModel.forgotPasswordCommand.removeListener(_listenable);
     _controller.dispose();
     focusNode.dispose();
+
+    // Track user journey when leaving screen
+    final timeOnScreen = _screenStopwatch.elapsed;
+    RUMMetricsService.trackUserJourney(
+      journeyStep: 'forgot_password_completed',
+      screen: 'forgot_password_screen',
+      timeOnScreen: timeOnScreen,
+      additionalData: {
+        'screen_duration_ms': timeOnScreen.inMilliseconds,
+        'screen_exit_time': DateTime.now().toIso8601String(),
+        'email': viewModel.email,
+        'has_email': viewModel.email.isNotEmpty,
+      },
+    );
+
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<ForgotPasswordViewModel>();
+
+    // Track screen render performance
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final renderTime = _screenStopwatch.elapsed;
+      RUMMetricsService.trackScreenPerformance(
+        screenName: 'forgot_password_screen',
+        loadTime: DateTime.now().difference(_screenStartTime),
+        renderTime: renderTime,
+        additionalData: {
+          'widget_count': 1, // Basic widget count
+          'has_email': viewModel.email.isNotEmpty,
+          'email_length': viewModel.email.length,
+        },
+      );
+    });
 
     return AuthPageScaffold(
       body: Column(
@@ -138,7 +181,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
             builder: (context, value, child) {
               return UnderlineTextInput(
                 onChanged: (email) => setState(() {
-                  viewModel.email = email;
+                  viewModel.setEmail(email);
                   forgotError.value = null;
                 }),
                 errorText: forgotError.value,
@@ -157,8 +200,21 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
                   viewModel.forgotPasswordCommand.isRunning,
               isLoading: viewModel.forgotPasswordCommand.isRunning,
               variant: ButtonVariant.success,
-              onPressed: () =>
-                  viewModel.forgotPasswordCommand.execute(viewModel.email),
+              onPressed: () {
+                // Track forgot password attempt
+                RUMMetricsService.trackUserJourney(
+                  journeyStep: 'forgot_password_attempt',
+                  screen: 'forgot_password_screen',
+                  timeOnScreen: _screenStopwatch.elapsed,
+                  additionalData: {
+                    'email': viewModel.email,
+                    'email_length': viewModel.email.length,
+                    'is_valid_email': viewModel.email.isEmail,
+                  },
+                );
+
+                viewModel.forgotPasswordCommand.execute(viewModel.email);
+              },
               text: 'Enviar instruções',
             );
           }),
