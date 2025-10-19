@@ -3,9 +3,7 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../shared/services/logger/logger.dart';
-import '../../../../shared/services/rum/rum_metrics_service.dart';
 import '../data/repositories/auth_repository.dart';
-import '../services/auth_analytics_service.dart';
 import '../services/auth_provider_cognito.dart';
 
 class ForgotPasswordViewModel extends ChangeNotifier {
@@ -29,18 +27,6 @@ class ForgotPasswordViewModel extends ChangeNotifier {
 
   void setEmail(String newEmail) {
     email = newEmail;
-
-    // Track email input
-    RUMMetricsService.trackFeatureUsage(
-      feature: 'forgot_password_email',
-      action: 'email_typed',
-      additionalData: {
-        'email_length': email.length,
-        'has_at_symbol': email.contains('@'),
-        'is_valid_format': email.isNotEmpty && email.contains('@'),
-      },
-    );
-
     notifyListeners();
   }
 
@@ -59,19 +45,6 @@ class ForgotPasswordViewModel extends ChangeNotifier {
     final response = await _authRepository.recoveryPasswordRequest(email);
 
     if (response.isError()) {
-      // Track failed forgot password performance
-      AuthAnalyticsService.trackAuthPerformance(
-        operation: 'forgot_password',
-        duration: stopwatch.elapsed,
-        success: false,
-        email: email,
-        additionalData: {
-          'screen': 'forgot_password_screen',
-          'error': response.exceptionOrNull()?.toString(),
-        },
-      );
-
-      // Log forgot password failure
       LoggerService.logUserAction(
         action: 'forgot_password_failed',
         screen: 'forgot_password_screen',
@@ -85,19 +58,6 @@ class ForgotPasswordViewModel extends ChangeNotifier {
 
     _resetPasswordResponse = response.getOrNull();
 
-    // Track successful forgot password performance
-    AuthAnalyticsService.trackAuthPerformance(
-      operation: 'forgot_password',
-      duration: stopwatch.elapsed,
-      success: true,
-      email: email,
-      additionalData: {
-        'screen': 'forgot_password_screen',
-        'hasResponse': _resetPasswordResponse != null,
-      },
-    );
-
-    // Log successful forgot password
     LoggerService.logUserAction(
       action: 'forgot_password_success',
       screen: 'forgot_password_screen',

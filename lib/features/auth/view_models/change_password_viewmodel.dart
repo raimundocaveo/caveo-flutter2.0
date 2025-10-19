@@ -9,7 +9,6 @@ import '../../../support/utils/session_manager.dart';
 import '../data/repositories/auth_repository.dart';
 import '../domain/dtos/change_password.dart';
 import '../domain/validators/chnage_password_validator.dart';
-import '../services/auth_analytics_service.dart';
 import '../services/auth_storage.dart';
 
 final class UpdatePasswordParams {
@@ -191,18 +190,6 @@ class ChangePasswordViewModel extends ChangeNotifier {
 
     final updatedResultData = updatedResult.getOrNull();
     if (updatedResult is Failure || updatedResultData == null) {
-      AuthAnalyticsService.trackAuthPerformance(
-        operation: 'password_update',
-        duration: stopwatch.elapsed,
-        success: false,
-        email: email,
-        additionalData: {
-          'screen': 'change_password_screen',
-          'method': otpCode != null && otpCode.isNotEmpty ? 'otp' : 'session',
-          'error': updatedResult.exceptionOrNull()?.toString(),
-        },
-      );
-
       LoggerService.error(
         'Erro ao atualizar senha',
         error: updatedResult.exceptionOrNull(),
@@ -217,19 +204,6 @@ class ChangePasswordViewModel extends ChangeNotifier {
       );
       return Failure(updatedResult.exceptionOrNull() as Exception);
     }
-
-    AuthAnalyticsService.trackAuthPerformance(
-      operation: 'password_update',
-      duration: stopwatch.elapsed,
-      success: true,
-      userId: updatedResultData.id,
-      email: email,
-      additionalData: {
-        'screen': 'change_password_screen',
-        'method': otpCode != null && otpCode.isNotEmpty ? 'otp' : 'session',
-        'userName': updatedResultData.name,
-      },
-    );
 
     LoggerService.logUserAction(
       action: 'password_update_success',

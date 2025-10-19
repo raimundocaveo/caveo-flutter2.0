@@ -10,8 +10,6 @@ import '../../../../support/remote_config/remote_config_provider.dart';
 import '../../../../support/remote_config/remote_config_values.dart';
 import '../../../../support/utils/mobile_router.dart';
 import '../../domain/dtos/credentials.dart';
-import '../../services/auth_analytics_service.dart';
-import '../../services/auth_datadog_simple.dart';
 import '../../services/auth_provider.dart';
 import '../../services/auth_provider_cognito.dart';
 import '../../services/auth_provider_legacy.dart';
@@ -502,17 +500,6 @@ class AuthRepositoryImpl implements AuthRepository {
       final errorMessage = error.toString();
       final errorType = error.runtimeType.toString();
 
-      AuthAnalyticsService.trackAuthPerformance(
-        operation: 'login',
-        duration: stopwatch.elapsed,
-        success: false,
-        email: credentials.email,
-        additionalData: {
-          'errorType': errorType,
-          'errorMessage': errorMessage,
-        },
-      );
-
       LoggerService.error(
         'Erro na autenticação: Login falhou - $errorType',
         error: error,
@@ -526,18 +513,6 @@ class AuthRepositoryImpl implements AuthRepository {
             'timestamp': DateTime.now().toIso8601String(),
           },
         ),
-      );
-
-      AuthDatadogSimple.trackAuthError(
-        errorMessage: errorMessage,
-        errorType: 'authentication_failure',
-        screen: 'login_screen',
-        email: credentials.email,
-        error: error,
-        additionalData: {
-          'operation': 'login',
-          'error_class': errorType,
-        },
       );
 
       return Failure(Exception(errorMessage));
@@ -605,30 +580,6 @@ class AuthRepositoryImpl implements AuthRepository {
       return Failure(Exception('Error saving user'));
     }
 
-    AuthAnalyticsService.trackAuthPerformance(
-      operation: 'login',
-      duration: stopwatch.elapsed,
-      success: true,
-      userId: authResult.id,
-      email: authResult.email,
-      additionalData: {
-        'userName': authResult.name,
-        'hasAvatar': authResult.avatar.isNotEmpty,
-        'crm': authResult.crm,
-      },
-    );
-
-    AuthDatadogSimple.trackAuthUserAction(
-      action: 'login_success',
-      screen: 'login_screen',
-      userId: authResult.id,
-      additionalData: {
-        'email': authResult.email,
-        'userName': authResult.name,
-        'duration_ms': stopwatch.elapsed.inMilliseconds,
-      },
-    );
-
     LoggerService.info(
       'Login concluído com sucesso',
       metadata: LoggerMetadata(
@@ -662,15 +613,6 @@ class AuthRepositoryImpl implements AuthRepository {
     final deletedUser = await _authStorage.deleteUser();
 
     if (deletedUser is Success) {
-      AuthAnalyticsService.trackAuthPerformance(
-        operation: 'logout',
-        duration: stopwatch.elapsed,
-        success: true,
-        additionalData: {
-          'action': 'logout',
-        },
-      );
-
       LoggerService.info(
         'Logout realizado com sucesso',
         metadata: LoggerMetadata(
@@ -687,16 +629,6 @@ class AuthRepositoryImpl implements AuthRepository {
 
       return const Success(unit);
     }
-
-    AuthAnalyticsService.trackAuthPerformance(
-      operation: 'logout',
-      duration: stopwatch.elapsed,
-      success: false,
-      additionalData: {
-        'action': 'logout',
-        'error': deletedUser.exceptionOrNull()?.toString(),
-      },
-    );
 
     final error = deletedUser.exceptionOrNull();
     LoggerService.error(
@@ -736,17 +668,6 @@ class AuthRepositoryImpl implements AuthRepository {
     final response = await provider.forgotPassword(email: email);
 
     if (response.isError()) {
-      AuthAnalyticsService.trackAuthPerformance(
-        operation: 'password_recovery',
-        duration: stopwatch.elapsed,
-        success: false,
-        email: email,
-        additionalData: {
-          'action': 'password_recovery',
-          'error': response.exceptionOrNull()?.toString(),
-        },
-      );
-
       LoggerService.error(
         'Erro na recuperação de senha',
         error: response.exceptionOrNull(),
@@ -760,16 +681,6 @@ class AuthRepositoryImpl implements AuthRepository {
       );
       return Failure(response.exceptionOrNull()!);
     }
-
-    AuthAnalyticsService.trackAuthPerformance(
-      operation: 'password_recovery',
-      duration: stopwatch.elapsed,
-      success: true,
-      email: email,
-      additionalData: {
-        'action': 'password_recovery',
-      },
-    );
 
     LoggerService.info(
       'Recuperação de senha realizada com sucesso',
