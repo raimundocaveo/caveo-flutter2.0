@@ -6,22 +6,17 @@ import '../session_replay/session_replay.dart';
 import 'logger_config.dart';
 import 'logger_factory.dart';
 
-/// Service class for managing logger instances
-/// Provides a singleton logger instance and utility methods
 class LoggerService {
   static LoggerService? _instance;
   static Logger? _logger;
 
   LoggerService._();
 
-  /// Gets the singleton instance of LoggerService
   static LoggerService get instance {
     _instance ??= LoggerService._();
     return _instance!;
   }
 
-  /// Initializes the logger with the provided configuration
-  /// Should be called during app initialization
   static void initialize({
     required LoggerConfig config,
     DatadogSdk? datadogSdk,
@@ -32,40 +27,34 @@ class LoggerService {
     );
   }
 
-  /// Gets the current logger instance
-  /// Throws an exception if logger is not initialized
   static Logger get logger {
     if (_logger == null) {
       throw Exception(
-          'Logger not initialized. Call LoggerService.initialize() first.');
+        'Logger not initialized. Call LoggerService.initialize() first.',
+      );
     }
+
     return _logger!;
   }
 
-  /// Convenience method for info logging
   static void info(String message, {LoggerMetadata? metadata}) {
     logger.info(message, metadata: metadata);
   }
 
-  /// Convenience method for error logging
   static void error(String message, {Object? error, LoggerMetadata? metadata}) {
     logger.error(message, error: error, metadata: metadata);
 
-    // Trigger session replay for errors
     _triggerSessionReplayForError(message, error, metadata);
   }
 
-  /// Convenience method for warning logging
   static void warn(String message, {Object? error, LoggerMetadata? metadata}) {
     logger.warn(message, error: error, metadata: metadata);
   }
 
-  /// Convenience method for debug logging
   static void debug(String message, {LoggerMetadata? metadata}) {
     logger.debug(message, metadata: metadata);
   }
 
-  /// Logs API request information
   static void logApiRequest({
     required String endpoint,
     required String method,
@@ -87,7 +76,6 @@ class LoggerService {
     info('API Request: $method $endpoint', metadata: metadata);
   }
 
-  /// Logs API response information
   static void logApiResponse({
     required String endpoint,
     required String method,
@@ -107,16 +95,20 @@ class LoggerService {
     );
 
     final level = statusCode >= 400 ? 'error' : 'info';
+
     if (level == 'error') {
-      error('API Response: $method $endpoint - Status: $statusCode',
-          metadata: metadata);
+      error(
+        'API Response: $method $endpoint - Status: $statusCode',
+        metadata: metadata,
+      );
     } else {
-      info('API Response: $method $endpoint - Status: $statusCode',
-          metadata: metadata);
+      info(
+        'API Response: $method $endpoint - Status: $statusCode',
+        metadata: metadata,
+      );
     }
   }
 
-  /// Logs user action information
   static void logUserAction({
     required String action,
     String? screen,
@@ -136,7 +128,6 @@ class LoggerService {
     info('User Action: $action', metadata: metadata);
   }
 
-  /// Logs navigation events
   static void logNavigation({
     required String from,
     required String to,
@@ -154,31 +145,28 @@ class LoggerService {
     info('Navigation: $from -> $to', metadata: metadata);
   }
 
-  /// Trigger session replay for error logging
   static void _triggerSessionReplayForError(
     String message,
     Object? error,
     LoggerMetadata? metadata,
   ) {
     try {
-      // Extract error type from metadata or message
-      String errorType = 'unknown';
+      var errorType = 'unknown';
+
       if (metadata?.additionalData != null) {
         errorType = metadata!.additionalData!['action'] ?? 'unknown';
       } else if (message.toLowerCase().contains('erro')) {
         errorType = 'general_error';
       }
 
-      // Extract screen information
       String? screen;
+
       if (metadata?.additionalData != null) {
         screen = metadata!.additionalData!['screen'] as String?;
       }
 
-      // Extract request information (this is the actual request data)
-      Map<String, dynamic>? request = metadata?.request;
+      final request = metadata?.request;
 
-      // Trigger session replay
       SessionReplayService.instance.handleError(
         errorType: errorType,
         errorMessage: message,
@@ -188,9 +176,19 @@ class LoggerService {
         request: request,
         additionalData: metadata?.toMap(),
       );
-    } catch (e) {
-      // Don't let session replay errors break the logging
-      print('Error triggering session replay: $e');
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao trigger session replay para erro',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'LoggerService',
+          additionalData: {'action': 'trigger_session_replay_for_error'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 }

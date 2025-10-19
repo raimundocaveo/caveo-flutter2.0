@@ -9,7 +9,7 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return DateFormat.yMMMMd('pt-BR').format(dateTime).toString();
-    } catch (e) {
+    } on Error catch (_) {
       return null;
     }
   }
@@ -19,8 +19,7 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date ?? '');
       return DateFormat.yMMMMd('pt-BR').format(dateTime).toString();
-    } catch (e) {
-      print(e);
+    } on Error catch (_) {
       return null;
     }
   }
@@ -29,9 +28,9 @@ class DateFormatUtils {
     try {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
-      return StringUtils.capitalize(DateFormat.yMMMM('pt-BR').format(dateTime).toString());
-    } catch (e) {
-      print(e);
+      return StringUtils.capitalize(
+          DateFormat.yMMMM('pt-BR').format(dateTime).toString());
+    } on Error catch (_) {
       return null;
     }
   }
@@ -40,9 +39,9 @@ class DateFormatUtils {
     try {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
-      return StringUtils.capitalize(DateFormat.yM('pt-BR').format(dateTime).toString());
-    } catch (e) {
-      print(e);
+      return StringUtils.capitalize(
+          DateFormat.yM('pt-BR').format(dateTime).toString());
+    } on Error catch (_) {
       return null;
     }
   }
@@ -52,8 +51,7 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return DateFormat.yMd('pt-BR').format(dateTime).toString();
-    } catch (e) {
-      print(e);
+    } on Error catch (_) {
       return null;
     }
   }
@@ -62,9 +60,9 @@ class DateFormatUtils {
     try {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
-      return StringUtils.capitalize(DateFormat.MMMM('pt-BR').format(dateTime).toString());
-    } catch (e) {
-      print(e);
+      return StringUtils.capitalize(
+          DateFormat.MMMM('pt-BR').format(dateTime).toString());
+    } on Error catch (_) {
       return null;
     }
   }
@@ -74,9 +72,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
 
-      return StringUtils.capitalize(DateFormat.MMM('pt-BR').format(dateTime).toString());
-    } catch (e) {
-      print(e);
+      return StringUtils.capitalize(
+          DateFormat.MMM('pt-BR').format(dateTime).toString());
+    } on Error catch (_) {
       return null;
     }
   }
@@ -86,8 +84,7 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return DateFormat.y('pt-BR').format(dateTime).toString();
-    } catch (e) {
-      print(e);
+    } on Error catch (_) {
       return null;
     }
   }

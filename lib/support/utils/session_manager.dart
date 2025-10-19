@@ -1,7 +1,8 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:sentry/sentry.dart';
 
+import '../../core/domain/entities/logger_metadata.dart';
 import '../../models/user_session.dart';
+import '../../shared/services/logger/logger_service.dart';
 import 'mobile_router.dart';
 
 abstract class SessionManagerProtocol {
@@ -48,7 +49,18 @@ class SessionManager extends SessionManagerProtocol {
         'resetPassword': map['resetPassword'] == 'true',
       });
     } on Exception catch (exception, stackTrace) {
-      await Sentry.captureException(exception, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar sessão',
+        error: exception,
+        metadata: LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'verify_session'},
+          response: {
+            'error_message': exception.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       await _secureStorage.deleteAll();
       _user = null;
     }
