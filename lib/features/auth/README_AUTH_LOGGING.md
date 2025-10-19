@@ -78,7 +78,7 @@ LoggerService.info('Logout completed successfully', metadata: LoggerMetadata(
   resource: 'AUTHENTICATION',
   additionalData: {
     'action': 'logout',
-    'status': 'success',
+    'result_status': 'success',
   },
 ));
 ```
