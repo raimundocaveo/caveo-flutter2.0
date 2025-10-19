@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../features/auth/services/auth_storage_impl.dart';
+import '../../shared/services/logger/api_logging_interceptor.dart';
 import '../../shared/services/storage_service.dart';
 import '../../shared/services/v2/base_async_result_http_client.dart';
 import '../../support/utils/session_manager.dart';
@@ -20,6 +21,10 @@ class ApiProvider {
     final baseOptions = BaseOptions(baseUrl: ApiHost.baseURL);
 
     _dio = dio ?? Dio(baseOptions);
+
+    _dio.interceptors.add(ApiLoggingInterceptor(
+      sessionManager: SessionManager.instance,
+    ));
 
     TokenExpiredDioException(
       _dio,

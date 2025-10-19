@@ -219,7 +219,7 @@ class SessionReplayUtils {
       metadata: LoggerMetadata(
         resource: 'SessionReplayUtils',
         userId: userId,
-        request: {'action': 'get_status'},
+        additionalData: {'action': 'get_status'},
         response: status,
       ),
     );

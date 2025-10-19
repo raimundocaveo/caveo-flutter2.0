@@ -40,9 +40,11 @@ Future<void> main() async {
       metadata: LoggerMetadata(
         resource: 'ApplicationInitialization',
         request: {
-          'action': 'app_initialization',
           'environment': 'production',
           'version': packageInfo.version,
+        },
+        additionalData: {
+          'action': 'app_initialization',
         },
       ),
     );

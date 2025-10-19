@@ -36,7 +36,7 @@ class RumSessionTracker {
       'RUM Session Tracker inicializado',
       metadata: const LoggerMetadata(
         resource: 'RumSessionTracker',
-        request: {'action': 'initialize'},
+        additionalData: {'action': 'initialize'},
       ),
     );
   }
@@ -134,7 +134,7 @@ class RumSessionTracker {
         RumErrorSource.source,
         attributes: {
           'error_type': errorType,
-          'session_id': _currentSessionId!,
+          'custom_session_id': _currentSessionId!,
           'triggered_enhanced_tracking': true,
         },
       );
@@ -152,7 +152,7 @@ class RumSessionTracker {
             'action': 'start_error_tracking',
             'error_type': errorType,
             'error_message': errorMessage,
-            'session_id': _currentSessionId,
+            'custom_session_id': _currentSessionId,
           },
           response: {
             'tracking_duration_minutes': _trackingDuration.inMinutes,
@@ -177,7 +177,7 @@ class RumSessionTracker {
         metadata: LoggerMetadata(
           resource: 'RumSessionTracker',
           userId: userId,
-          request: {'action': 'start_error_tracking'},
+          additionalData: {'action': 'start_error_tracking'},
           response: {'error': e.toString()},
         ),
       );
@@ -195,7 +195,7 @@ class RumSessionTracker {
         metadata: LoggerMetadata(
           resource: 'RumSessionTracker',
           userId: userId,
-          request: {'action': 'stop_tracking'},
+          additionalData: {'action': 'stop_tracking'},
         ),
       );
       return;
@@ -225,7 +225,7 @@ class RumSessionTracker {
         metadata: LoggerMetadata(
           resource: 'RumSessionTracker',
           userId: userId,
-          request: {'action': 'stop_error_tracking'},
+          additionalData: {'action': 'stop_error_tracking'},
           response: {
             'reason': reason,
           },
@@ -238,7 +238,7 @@ class RumSessionTracker {
         metadata: LoggerMetadata(
           resource: 'RumSessionTracker',
           userId: userId,
-          request: {'action': 'stop_error_tracking'},
+          additionalData: {'action': 'stop_error_tracking'},
           response: {'error': e.toString()},
         ),
       );
@@ -277,12 +277,14 @@ class RumSessionTracker {
           resource: 'RumSessionTracker',
           userId: userId,
           request: {
-            'action': 'handle_error',
             'error_type': errorType,
             'error_message': errorMessage,
           },
           response: {
             'reason': 'not_critical_error',
+          },
+          additionalData: {
+            'action': 'handle_error',
           },
         ),
       );
@@ -354,7 +356,7 @@ class RumSessionTracker {
       metadata: LoggerMetadata(
         resource: 'RumSessionTracker',
         userId: userId,
-        request: {'action': 'screen_change'},
+        additionalData: {'action': 'screen_change'},
         response: {
           'previous_screen': previousScreen,
           'new_screen': newScreen,
@@ -370,7 +372,7 @@ class RumSessionTracker {
         metadata: LoggerMetadata(
           resource: 'RumSessionTracker',
           userId: userId,
-          request: {'action': 'auto_stop_screen_change'},
+          additionalData: {'action': 'auto_stop_screen_change'},
           response: {
             'previous_screen': previousScreen,
             'new_screen': newScreen,
@@ -438,10 +440,10 @@ class RumSessionTracker {
       metadata: LoggerMetadata(
         resource: 'RumSessionTracker',
         userId: userId,
-        request: {'action': 'add_custom_event'},
+        additionalData: {'action': 'add_custom_event'},
         response: {
           'event_name': eventName,
-          'session_id': _currentSessionId,
+          'custom_session_id': _currentSessionId,
         },
       ),
     );
@@ -452,7 +454,7 @@ class RumSessionTracker {
     return {
       'is_tracking': _isTracking,
       'has_error_occurred': _hasErrorOccurred,
-      'session_id': _currentSessionId,
+      'custom_session_id': _currentSessionId,
       'tracking_duration_minutes': _trackingDuration.inMinutes,
       'error_cooldown_minutes': _errorCooldown.inMinutes,
     };

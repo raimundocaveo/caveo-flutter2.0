@@ -28,7 +28,7 @@ class SessionReplayService {
       'Session Replay Service inicializado',
       metadata: const LoggerMetadata(
         resource: 'SessionReplayService',
-        request: {'action': 'initialize'},
+        additionalData: {'action': 'initialize'},
       ),
     );
   }
@@ -45,7 +45,7 @@ class SessionReplayService {
         metadata: LoggerMetadata(
           resource: 'SessionReplayService',
           userId: userId,
-          request: {'action': 'start_recording'},
+          additionalData: {'action': 'start_recording'},
         ),
       );
       return;
@@ -69,9 +69,11 @@ class SessionReplayService {
           resource: 'SessionReplayService',
           userId: userId,
           request: {
-            'action': 'start_recording',
             'error_type': errorType,
             'error_message': errorMessage,
+          },
+          additionalData: {
+            'action': 'start_recording',
           },
           response: {
             'recording_duration_minutes': _recordingDuration.inMinutes,
@@ -85,8 +87,10 @@ class SessionReplayService {
         metadata: LoggerMetadata(
           resource: 'SessionReplayService',
           userId: userId,
-          request: {
+          additionalData: {
             'action': 'error_triggered_recording',
+          },
+          request: {
             'error_type': errorType,
             'error_message': errorMessage,
           },
@@ -113,7 +117,7 @@ class SessionReplayService {
         metadata: LoggerMetadata(
           resource: 'SessionReplayService',
           userId: userId,
-          request: {'action': 'start_recording'},
+          additionalData: {'action': 'start_recording'},
           response: {'error': e.toString()},
         ),
       );
@@ -130,7 +134,7 @@ class SessionReplayService {
         metadata: LoggerMetadata(
           resource: 'SessionReplayService',
           userId: userId,
-          request: {'action': 'stop_recording'},
+          additionalData: {'action': 'stop_recording'},
         ),
       );
       return;
@@ -152,7 +156,7 @@ class SessionReplayService {
         metadata: LoggerMetadata(
           resource: 'SessionReplayService',
           userId: userId,
-          request: {'action': 'stop_recording'},
+          additionalData: {'action': 'stop_recording'},
           response: {
             'reason': reason,
           },
@@ -165,7 +169,7 @@ class SessionReplayService {
         metadata: LoggerMetadata(
           resource: 'SessionReplayService',
           userId: userId,
-          request: {'action': 'stop_recording'},
+          additionalData: {'action': 'stop_recording'},
           response: {'error': e.toString()},
         ),
       );
@@ -250,7 +254,7 @@ class SessionReplayService {
       metadata: LoggerMetadata(
         resource: 'SessionReplayService',
         userId: userId,
-        request: {'action': 'force_start_recording'},
+        additionalData: {'action': 'force_start_recording'},
         response: {'reason': reason},
       ),
     );
@@ -267,7 +271,7 @@ class SessionReplayService {
       'Iniciando gravação de sessão (usando RUM aprimorado)',
       metadata: const LoggerMetadata(
         resource: 'SessionReplayService',
-        request: {'action': 'start_datadog_recording'},
+        additionalData: {'action': 'start_datadog_recording'},
       ),
     );
 
@@ -284,7 +288,7 @@ class SessionReplayService {
       'Parando gravação de sessão (usando RUM aprimorado)',
       metadata: const LoggerMetadata(
         resource: 'SessionReplayService',
-        request: {'action': 'stop_datadog_recording'},
+        additionalData: {'action': 'stop_datadog_recording'},
       ),
     );
 

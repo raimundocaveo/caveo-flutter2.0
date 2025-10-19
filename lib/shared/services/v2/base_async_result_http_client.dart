@@ -6,6 +6,8 @@ import '../../../features/auth/services/auth_provider_cognito.dart';
 import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
 import '../../../support/utils/mobile_router.dart';
+import '../../../support/utils/session_manager.dart';
+import '../logger/api_logging_interceptor.dart';
 import 'async_result_client.dart';
 
 class TokenExpiredDioException {
@@ -191,6 +193,10 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       responseHeader: false,
     ));
 
+    dio.interceptors.add(ApiLoggingInterceptor(
+      sessionManager: SessionManager.instance,
+    ));
+
     TokenExpiredDioException(
       dio,
       authStorage,
@@ -239,7 +245,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       final errorMessage =
           e.response?.data['error']?['message'] ?? 'Ocorreu um erro inesperado';
       return Failure(AsyncResultException(errorMessage));
-    } on Exception catch (error) {
+    } on Exception {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }
   }
