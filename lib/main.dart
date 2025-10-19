@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
+import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart' as datadog;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -23,11 +23,11 @@ Future<void> main() async {
 
   await remoteConfig.initialize();
 
-  await DatadogSdk.runApp(datadogConfiguration(), TrackingConsent.granted,
-      () async {
+  await datadog.DatadogSdk.runApp(
+      datadogConfiguration(), datadog.TrackingConsent.granted, () async {
     LoggerService.initialize(
       config: EnvironmentConfig.createLoggerConfig(),
-      datadogSdk: DatadogSdk.instance,
+      datadogSdk: datadog.DatadogSdk.instance,
     );
 
     final packageInfo = await PackageInfo.fromPlatform();
@@ -50,14 +50,14 @@ Future<void> main() async {
   });
 }
 
-DatadogConfiguration datadogConfiguration() {
-  final configuration = DatadogConfiguration(
+datadog.DatadogConfiguration datadogConfiguration() {
+  final configuration = datadog.DatadogConfiguration(
     clientToken: env.DD_CLIENT_TOKEN,
     env: env.ENVIRONMENT,
-    site: DatadogSite.us1,
+    site: datadog.DatadogSite.us1,
     nativeCrashReportEnabled: true,
-    loggingConfiguration: DatadogLoggingConfiguration(),
-    rumConfiguration: DatadogRumConfiguration(
+    loggingConfiguration: datadog.DatadogLoggingConfiguration(),
+    rumConfiguration: datadog.DatadogRumConfiguration(
       applicationId: env.DD_RUM_APPLICATION_ID,
     ),
     firstPartyHosts: ['caveo.com.br'],

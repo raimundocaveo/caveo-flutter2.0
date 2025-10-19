@@ -40,6 +40,14 @@ enum RemoteConfigValues {
   useCognitoAuth(
     'mobile_use_cognito_auth',
     false,
+  ),
+  logThreshold(
+    'mobile_log_threshold',
+    'info',
+  ),
+  errorTrackingPercentage(
+    'mobile_error_tracking_percentage',
+    100,
   );
 
   final String key;

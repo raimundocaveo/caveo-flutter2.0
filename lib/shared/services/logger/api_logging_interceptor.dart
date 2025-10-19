@@ -19,6 +19,7 @@ class ApiLoggingInterceptor extends Interceptor {
       method: options.method,
       headers: _sanitizeHeaders(options.headers),
       body: options.data,
+      queryParameters: options.queryParameters,
       userId: userId,
     );
 
@@ -35,6 +36,8 @@ class ApiLoggingInterceptor extends Interceptor {
       method: response.requestOptions.method,
       statusCode: response.statusCode ?? 0,
       responseData: response.data,
+      body: response.requestOptions.data,
+      queryParameters: response.requestOptions.queryParameters,
       userId: userId,
     );
 
@@ -67,6 +70,16 @@ class ApiLoggingInterceptor extends Interceptor {
       'X-API-Key',
       'cookie',
       'Cookie',
+      'token',
+      'Token',
+      'access_token',
+      'Access-Token',
+      'accessToken',
+      'Access-Token',
+      'refresh_token',
+      'Refresh-Token',
+      'refreshToken',
+      'Refresh-Token',
     ];
 
     for (final key in sensitiveKeys) {

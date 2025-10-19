@@ -1,5 +1,5 @@
 import 'dart:developer' as developer;
-import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
+import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart' as datadog;
 import 'package:flutter/foundation.dart';
 
 import '../../../core/domain/entities/logger.dart';
@@ -8,21 +8,25 @@ import 'logger_config.dart';
 
 class DatadogLoggerImpl implements Logger {
   final LoggerConfig _config;
-  final DatadogLogger? _datadogLogger;
+  final datadog.DatadogLogger? _datadogLogger;
 
   DatadogLoggerImpl({
     required LoggerConfig config,
-    DatadogSdk? datadogSdk,
+    datadog.DatadogSdk? datadogSdk,
   })  : _config = config,
         _datadogLogger = datadogSdk?.logs?.createLogger(
-          DatadogLoggerConfiguration(
-            remoteLogThreshold: LogLevel.warning,
+          datadog.DatadogLoggerConfiguration(
+            remoteLogThreshold: _convertToDatadogLogLevelStatic(
+              config.logThreshold,
+            ),
+            remoteSampleRate: config.errorTrackingPercentage,
+            service: 'caveo-flutter-app',
           ),
         );
 
   @override
   void info(String message, {LoggerMetadata? metadata}) {
-    if (_config.suppressLogs) return;
+    if (_config.suppressLogs || !_config.shouldLog(LogLevel.info)) return;
 
     final formattedMetadata = _formatMetadata(metadata);
     _logToConsole('INFO', message, formattedMetadata);
@@ -31,7 +35,7 @@ class DatadogLoggerImpl implements Logger {
 
   @override
   void error(String message, {Object? error, LoggerMetadata? metadata}) {
-    if (_config.suppressLogs) return;
+    if (_config.suppressLogs || !_config.shouldLog(LogLevel.error)) return;
 
     final formattedMetadata = _formatMetadata(metadata, error: error);
     _logToConsole('ERROR', message, formattedMetadata, error: error);
@@ -40,7 +44,7 @@ class DatadogLoggerImpl implements Logger {
 
   @override
   void warn(String message, {Object? error, LoggerMetadata? metadata}) {
-    if (_config.suppressLogs) return;
+    if (_config.suppressLogs || !_config.shouldLog(LogLevel.warning)) return;
 
     final formattedMetadata = _formatMetadata(metadata, error: error);
     _logToConsole('WARN', message, formattedMetadata, error: error);
@@ -49,7 +53,9 @@ class DatadogLoggerImpl implements Logger {
 
   @override
   void debug(String message, {LoggerMetadata? metadata}) {
-    if (_config.suppressLogs) return;
+    if (_config.suppressLogs ||
+        !_config.enableDebugLogs ||
+        !_config.shouldLog(LogLevel.debug)) return;
 
     final formattedMetadata = _formatMetadata(metadata);
     _logToConsole('DEBUG', message, formattedMetadata);
@@ -192,6 +198,21 @@ class DatadogLoggerImpl implements Logger {
         return 1000;
       default:
         return 800;
+    }
+  }
+
+  /// Converts our LogLevel enum to Datadog's LogLevel enum
+  static datadog.LogLevel _convertToDatadogLogLevelStatic(
+      LogLevel ourLogLevel) {
+    switch (ourLogLevel) {
+      case LogLevel.debug:
+        return datadog.LogLevel.debug;
+      case LogLevel.info:
+        return datadog.LogLevel.info;
+      case LogLevel.warning:
+        return datadog.LogLevel.warning;
+      case LogLevel.error:
+        return datadog.LogLevel.error;
     }
   }
 }

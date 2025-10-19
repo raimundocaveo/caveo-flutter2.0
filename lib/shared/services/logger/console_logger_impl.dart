@@ -5,8 +5,6 @@ import '../../../core/domain/entities/logger.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
 import 'logger_config.dart';
 
-/// Console-only implementation of the Logger interface
-/// Useful for development and testing environments
 class ConsoleLoggerImpl implements Logger {
   final LoggerConfig _config;
 
@@ -40,8 +38,12 @@ class ConsoleLoggerImpl implements Logger {
     _log('DEBUG', message, metadata);
   }
 
-  /// Internal logging method
-  void _log(String level, String message, LoggerMetadata? metadata, {Object? error}) {
+  void _log(
+    String level,
+    String message,
+    LoggerMetadata? metadata, {
+    Object? error,
+  }) {
     if (kDebugMode && _config.enableConsoleLogs) {
       developer.log(
         message,
@@ -50,7 +52,7 @@ class ConsoleLoggerImpl implements Logger {
         error: error,
         time: DateTime.now(),
       );
-      
+
       if (metadata != null) {
         final maskedMetadata = _maskSensitiveData(metadata.toMap());
         developer.log(
@@ -62,10 +64,9 @@ class ConsoleLoggerImpl implements Logger {
     }
   }
 
-  /// Masks sensitive information in metadata
   Map<String, dynamic> _maskSensitiveData(Map<String, dynamic> data) {
     final maskedData = Map<String, dynamic>.from(data);
-    
+
     const sensitiveKeys = [
       'token',
       'password',
@@ -90,7 +91,6 @@ class ConsoleLoggerImpl implements Logger {
     return maskedData;
   }
 
-  /// Converts string level to developer log level
   int _getLogLevel(String level) {
     switch (level.toUpperCase()) {
       case 'DEBUG':

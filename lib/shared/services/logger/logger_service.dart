@@ -1,4 +1,4 @@
-import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
+import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart' as datadog;
 
 import '../../../core/domain/entities/logger.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
@@ -18,7 +18,7 @@ class LoggerService {
 
   static void initialize({
     required LoggerConfig config,
-    DatadogSdk? datadogSdk,
+    datadog.DatadogSdk? datadogSdk,
   }) {
     _logger = LoggerFactory.createLogger(
       config: config,
@@ -57,6 +57,7 @@ class LoggerService {
     required String method,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParameters,
     String? userId,
   }) {
     final metadata = LoggerMetadata(
@@ -67,6 +68,7 @@ class LoggerService {
         'method': method,
         if (headers != null) 'headers': headers,
         if (body != null) 'body': body,
+        if (queryParameters != null) 'query_parameters': queryParameters,
       },
     );
 
@@ -78,16 +80,17 @@ class LoggerService {
     required String method,
     required int statusCode,
     Map<String, dynamic>? responseData,
+    Map<String, dynamic>? body,
+    Map<String, dynamic>? queryParameters,
     String? userId,
   }) {
     final metadata = LoggerMetadata(
       resource: 'API_RESPONSE',
       userId: userId,
       response: {
-        'endpoint': endpoint,
-        'method': method,
-        'statusCode': statusCode,
         if (responseData != null) 'data': responseData,
+        if (body != null) 'body': body,
+        if (queryParameters != null) 'query_parameters': queryParameters,
       },
     );
 
