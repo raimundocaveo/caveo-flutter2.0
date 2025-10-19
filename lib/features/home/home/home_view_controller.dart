@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../shared/services/logger/logger.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../shared/caveo_app.dart';
@@ -96,6 +97,16 @@ class _HomeViewControllerState extends State<HomeViewController>
   @override
   void initState() {
     super.initState();
+
+    LoggerService.info(
+      'Home screen inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewController',
+        request: {'action': 'home_init'},
+        response: {'result_status': 'initialized'},
+      ),
+    );
+
     WidgetsBinding.instance.addObserver(this);
     _initializeFirebaseMessaging();
     _bind();
@@ -112,12 +123,35 @@ class _HomeViewControllerState extends State<HomeViewController>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    LoggerService.debug(
+      'Estado do ciclo de vida do app alterado',
+      metadata: LoggerMetadata(
+        resource: 'HomeViewController',
+        request: {'action': 'app_lifecycle_change'},
+        response: {'new_state': state.toString()},
+      ),
+    );
+
     if (state == AppLifecycleState.resumed) {
       // Reload content when the app comes back to the foreground
+      LoggerService.info(
+        'App retornou ao primeiro plano, recarregando conteúdo',
+        metadata: const LoggerMetadata(
+          resource: 'HomeViewController',
+          request: {'action': 'app_resumed'},
+        ),
+      );
       widget.viewModel.loadContent();
     } else if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused) {
       // Cancel polling when the app goes into the background
+      LoggerService.info(
+        'App foi para segundo plano, cancelando polling',
+        metadata: const LoggerMetadata(
+          resource: 'HomeViewController',
+          request: {'action': 'app_backgrounded'},
+        ),
+      );
       widget.viewModel.cancelPolling();
     }
   }
@@ -130,6 +164,14 @@ class _HomeViewControllerState extends State<HomeViewController>
 
   @override
   void didPopNext() {
+    LoggerService.info(
+      'Usuário retornou para a home screen',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewController',
+        request: {'action': 'route_pop_next'},
+      ),
+    );
+
     widget.viewModel.loadContent();
   }
 
@@ -232,7 +274,8 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
-      await Navigator.pushNamedAndRemoveUntil(context, AppRoutes.terms, (route) => false);
+      await Navigator.pushNamedAndRemoveUntil(
+          context, AppRoutes.terms, (route) => false);
     };
 
     widget.viewModel.showDocumentCollector = (profile) {

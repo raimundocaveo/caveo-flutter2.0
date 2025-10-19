@@ -4,6 +4,7 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/services/logger/logger.dart';
 import '../../../shared/use-cases/redirect_page_usecase.dart';
 import '../../app_informations/data/model/required_version_response.dart';
 import '../../app_informations/data/repositories/app_informations_repository.dart';
@@ -34,7 +35,8 @@ class SplashViewModel {
     return actualVersion;
   }
 
-  bool _isValidVersion(RequiredVersionResponse minimumVersion, PackageInfo currentVersion) {
+  bool _isValidVersion(
+      RequiredVersionResponse minimumVersion, PackageInfo currentVersion) {
     final actualVersion = _currentVersion(currentVersion.version);
     final minVersion = minimumVersion.versionNumber;
 
@@ -58,33 +60,116 @@ class SplashViewModel {
   }
 
   AsyncResult<bool> _handleForceUpdate() async {
+    LoggerService.debug(
+      'Iniciando verificação de atualização forçada',
+      metadata: const LoggerMetadata(
+        resource: 'SplashViewModel',
+        request: {'action': 'force_update_check'},
+      ),
+    );
+
     final result = await _appInformationsRepository.getRequiredVersion();
 
     if (result.isError()) {
+      LoggerService.error(
+        'Erro ao buscar versão mínima necessária',
+        error: result.exceptionOrNull(),
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewModel',
+          request: {'action': 'force_update_check'},
+          response: {'result_status': 'error'},
+        ),
+      );
       return Failure(Exception('Erro ao buscar a versão mínima'));
     }
 
     final minimumVersion = result.getOrNull();
 
     if (minimumVersion == null) {
+      LoggerService.error(
+        'Versão mínima não encontrada na resposta',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewModel',
+          request: {'action': 'force_update_check'},
+          response: {'result_status': 'version_not_found'},
+        ),
+      );
       return Failure(Exception('Versão mínima não encontrada'));
     }
 
     final info = await PackageInfo.fromPlatform();
+    final isValid = _isValidVersion(minimumVersion, info);
 
-    return Success(_isValidVersion(minimumVersion, info));
+    LoggerService.info(
+      'Verificação de versão concluída',
+      metadata: LoggerMetadata(
+        resource: 'SplashViewModel',
+        request: {
+          'action': 'force_update_check',
+          'current_version': info.version,
+          'minimum_version': minimumVersion.versionNumber,
+        },
+        response: {
+          'result_status': 'success',
+          'is_valid_version': isValid,
+        },
+      ),
+    );
+
+    return Success(isValid);
   }
 
   AsyncResult<LoggedUser> _handleUser() async {
+    LoggerService.debug(
+      'Iniciando verificação de usuário autenticado',
+      metadata: const LoggerMetadata(
+        resource: 'SplashViewModel',
+        request: {'action': 'user_authentication_check'},
+      ),
+    );
+
     final storage = await _authStorage.getUser();
 
     if (storage.isError()) {
+      LoggerService.error(
+        'Erro ao buscar usuário do armazenamento',
+        error: storage.exceptionOrNull(),
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewModel',
+          request: {'action': 'user_authentication_check'},
+          response: {'result_status': 'storage_error'},
+        ),
+      );
       return Failure(Exception('Erro ao buscar o usuário'));
     }
 
     final user = storage.getOrNull();
 
-    if (user == null) return Failure(Exception('Usuário não autenticado'));
+    if (user == null) {
+      LoggerService.warn(
+        'Usuário não encontrado no armazenamento',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewModel',
+          request: {'action': 'user_authentication_check'},
+          response: {'result_status': 'user_not_found'},
+        ),
+      );
+      return Failure(Exception('Usuário não autenticado'));
+    }
+
+    LoggerService.debug(
+      'Usuário encontrado, processando dados',
+      metadata: LoggerMetadata(
+        resource: 'SplashViewModel',
+        userId: user.id,
+        request: {
+          'action': 'user_authentication_check',
+          'user_email': user.email,
+          'user_name': user.name,
+        },
+        response: {'result_status': 'user_found'},
+      ),
+    );
 
     final loggedUser = LoggedUser(
       id: user.id,
@@ -96,10 +181,23 @@ class SplashViewModel {
       resetPassword: user.resetPassword,
       refreshToken: user.refreshToken,
     );
-    
+
     final savedUserResult = await _authStorage.saveUser(loggedUser);
 
     if (savedUserResult.isError()) {
+      LoggerService.error(
+        'Erro ao salvar usuário no armazenamento',
+        error: savedUserResult.exceptionOrNull(),
+        metadata: LoggerMetadata(
+          resource: 'SplashViewModel',
+          userId: user.id,
+          request: {
+            'action': 'user_authentication_check',
+            'user_email': user.email,
+          },
+          response: {'result_status': 'save_user_error'},
+        ),
+      );
       return Failure(Exception('Erro ao salvar o usuário'));
     }
 
@@ -109,8 +207,40 @@ class SplashViewModel {
     );
 
     if (saveResult.isError()) {
+      LoggerService.error(
+        'Erro ao salvar tokens do usuário',
+        error: saveResult.exceptionOrNull(),
+        metadata: LoggerMetadata(
+          resource: 'SplashViewModel',
+          userId: user.id,
+          request: {
+            'action': 'user_authentication_check',
+            'user_email': user.email,
+          },
+          response: {'result_status': 'save_token_error'},
+        ),
+      );
       return Failure(Exception('Erro ao redirecionar para a página'));
     }
+
+    LoggerService.info(
+      'Usuário autenticado com sucesso',
+      metadata: LoggerMetadata(
+        resource: 'SplashViewModel',
+        userId: user.id,
+        request: {
+          'action': 'user_authentication_check',
+          'user_email': user.email,
+          'user_name': user.name,
+        },
+        response: {
+          'result_status': 'success',
+          'has_avatar': user.avatar.isNotEmpty,
+          'crm': user.crm,
+          'reset_password': user.resetPassword,
+        },
+      ),
+    );
 
     return Success(loggedUser);
   }
