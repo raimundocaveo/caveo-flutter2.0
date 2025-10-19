@@ -19,7 +19,7 @@ class DatadogLoggerImpl implements Logger {
   })  : _config = config,
         _datadogLogger = datadogSdk?.logs?.createLogger(
           DatadogLoggerConfiguration(
-            remoteLogThreshold: LogLevel.warning,
+            remoteLogThreshold: LogLevel.info,
           ),
         );
 
