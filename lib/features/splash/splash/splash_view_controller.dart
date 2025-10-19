@@ -42,8 +42,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
       'Splash screen inicializada',
       metadata: const LoggerMetadata(
         resource: 'SplashViewController',
-        request: {'action': 'splash_init'},
-        response: {'result_status': 'initialized'},
+        additionalData: {'action': 'splash_init'},
       ),
     );
 
@@ -64,7 +63,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         'Redirecionando para tela de conexão',
         metadata: const LoggerMetadata(
           resource: 'SplashViewController',
-          request: {'action': 'navigation'},
+          additionalData: {'action': 'navigation'},
           response: {'destination': 'connection_state'},
         ),
       );
@@ -77,7 +76,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         'Usuário tem sessão ativa, processando navegação',
         metadata: const LoggerMetadata(
           resource: 'SplashViewController',
-          request: {'action': 'user_has_session'},
+          additionalData: {'action': 'user_has_session'},
         ),
       );
 
@@ -104,7 +103,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
             'Usuário precisa aceitar termos, redirecionando',
             metadata: const LoggerMetadata(
               resource: 'SplashViewController',
-              request: {'action': 'user_has_session'},
+              additionalData: {'action': 'user_has_session'},
               response: {'destination': 'terms'},
             ),
           );
@@ -121,7 +120,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
             'Redirecionando para home',
             metadata: LoggerMetadata(
               resource: 'SplashViewController',
-              request: {'action': 'user_has_session'},
+              additionalData: {'action': 'user_has_session'},
               response: {
                 'destination': 'home',
                 'bank_account_status': bankAccountStatus.toString(),
@@ -143,7 +142,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
           'Redirecionando para onboarding bancário',
           metadata: LoggerMetadata(
             resource: 'SplashViewController',
-            request: {'action': 'user_has_session'},
+            additionalData: {'action': 'user_has_session'},
             response: {
               'destination': 'banking_onboarding',
               'bank_account_status': bankAccountStatus.toString(),
@@ -162,7 +161,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
           error: e,
           metadata: const LoggerMetadata(
             resource: 'SplashViewController',
-            request: {'action': 'user_has_session'},
+            additionalData: {'action': 'user_has_session'},
             response: {'destination': 'home_fallback'},
           ),
         );
@@ -182,7 +181,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         'Usuário não tem sessão ativa, redirecionando para login',
         metadata: const LoggerMetadata(
           resource: 'SplashViewController',
-          request: {'action': 'user_no_session'},
+          additionalData: {'action': 'user_no_session'},
           response: {'destination': 'sign_in'},
         ),
       );
@@ -199,7 +198,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         'Redirecionando para onboarding',
         metadata: const LoggerMetadata(
           resource: 'SplashViewController',
-          request: {'action': 'navigation'},
+          additionalData: {'action': 'navigation'},
           response: {'destination': 'onboarding'},
         ),
       );

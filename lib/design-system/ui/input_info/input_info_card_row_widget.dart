@@ -93,7 +93,7 @@ class InputInfoCardRowWidget extends StatelessWidget {
               ),
             ),
             child: Text(
-              tag!,
+              tag,
               style: Tokens.typography.paragraph02Medium.copyWith(
                 color: Tokens.colors.neutral.s50,
               ),

@@ -64,7 +64,7 @@ class SplashViewModel {
       'Iniciando verificação de atualização forçada',
       metadata: const LoggerMetadata(
         resource: 'SplashViewModel',
-        request: {'action': 'force_update_check'},
+        additionalData: {'action': 'force_update_check'},
       ),
     );
 
@@ -74,12 +74,15 @@ class SplashViewModel {
       LoggerService.error(
         'Erro ao buscar versão mínima necessária',
         error: result.exceptionOrNull(),
-        metadata: const LoggerMetadata(
+        metadata: LoggerMetadata(
           resource: 'SplashViewModel',
-          request: {'action': 'force_update_check'},
-          response: {'result_status': 'error'},
+          additionalData: {'action': 'force_update_check'},
+          response: {
+            'error': result.exceptionOrNull()?.toString(),
+          },
         ),
       );
+
       return Failure(Exception('Erro ao buscar a versão mínima'));
     }
 
@@ -90,27 +93,27 @@ class SplashViewModel {
         'Versão mínima não encontrada na resposta',
         metadata: const LoggerMetadata(
           resource: 'SplashViewModel',
-          request: {'action': 'force_update_check'},
-          response: {'result_status': 'version_not_found'},
+          additionalData: {'action': 'force_update_check'},
         ),
       );
+
       return Failure(Exception('Versão mínima não encontrada'));
     }
 
     final info = await PackageInfo.fromPlatform();
+
     final isValid = _isValidVersion(minimumVersion, info);
 
     LoggerService.info(
       'Verificação de versão concluída',
       metadata: LoggerMetadata(
         resource: 'SplashViewModel',
-        request: {
+        additionalData: {
           'action': 'force_update_check',
-          'current_version': info.version,
-          'minimum_version': minimumVersion.versionNumber,
         },
         response: {
-          'result_status': 'success',
+          'current_version': info.version,
+          'minimum_version': minimumVersion.versionNumber,
           'is_valid_version': isValid,
         },
       ),
@@ -124,7 +127,7 @@ class SplashViewModel {
       'Iniciando verificação de usuário autenticado',
       metadata: const LoggerMetadata(
         resource: 'SplashViewModel',
-        request: {'action': 'user_authentication_check'},
+        additionalData: {'action': 'user_authentication_check'},
       ),
     );
 
@@ -136,10 +139,10 @@ class SplashViewModel {
         error: storage.exceptionOrNull(),
         metadata: const LoggerMetadata(
           resource: 'SplashViewModel',
-          request: {'action': 'user_authentication_check'},
-          response: {'result_status': 'storage_error'},
+          additionalData: {'action': 'user_authentication_check'},
         ),
       );
+
       return Failure(Exception('Erro ao buscar o usuário'));
     }
 
@@ -150,10 +153,10 @@ class SplashViewModel {
         'Usuário não encontrado no armazenamento',
         metadata: const LoggerMetadata(
           resource: 'SplashViewModel',
-          request: {'action': 'user_authentication_check'},
-          response: {'result_status': 'user_not_found'},
+          additionalData: {'action': 'user_authentication_check'},
         ),
       );
+
       return Failure(Exception('Usuário não autenticado'));
     }
 
@@ -162,12 +165,13 @@ class SplashViewModel {
       metadata: LoggerMetadata(
         resource: 'SplashViewModel',
         userId: user.id,
-        request: {
+        additionalData: {
           'action': 'user_authentication_check',
+        },
+        request: {
           'user_email': user.email,
           'user_name': user.name,
         },
-        response: {'result_status': 'user_found'},
       ),
     );
 
@@ -191,13 +195,15 @@ class SplashViewModel {
         metadata: LoggerMetadata(
           resource: 'SplashViewModel',
           userId: user.id,
-          request: {
+          additionalData: {
             'action': 'user_authentication_check',
+          },
+          request: {
             'user_email': user.email,
           },
-          response: {'result_status': 'save_user_error'},
         ),
       );
+
       return Failure(Exception('Erro ao salvar o usuário'));
     }
 
@@ -213,13 +219,15 @@ class SplashViewModel {
         metadata: LoggerMetadata(
           resource: 'SplashViewModel',
           userId: user.id,
-          request: {
+          additionalData: {
             'action': 'user_authentication_check',
+          },
+          request: {
             'user_email': user.email,
           },
-          response: {'result_status': 'save_token_error'},
         ),
       );
+
       return Failure(Exception('Erro ao redirecionar para a página'));
     }
 
@@ -228,13 +236,14 @@ class SplashViewModel {
       metadata: LoggerMetadata(
         resource: 'SplashViewModel',
         userId: user.id,
-        request: {
+        additionalData: {
           'action': 'user_authentication_check',
+        },
+        request: {
           'user_email': user.email,
           'user_name': user.name,
         },
         response: {
-          'result_status': 'success',
           'has_avatar': user.avatar.isNotEmpty,
           'crm': user.crm,
           'reset_password': user.resetPassword,

@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '.env.dart' as env;
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
 import 'shared/services/logger/logger.dart';
+import 'shared/services/session_replay/session_replay.dart';
 import 'support/remote_config/remote_config_provider.dart';
 
 Future<void> main() async {
@@ -24,20 +26,23 @@ Future<void> main() async {
 
   await DatadogSdk.runApp(datadogConfiguration(), TrackingConsent.granted,
       () async {
-    // Initialize logger with Datadog SDK
     LoggerService.initialize(
       config: EnvironmentConfig.createLoggerConfig(),
       datadogSdk: DatadogSdk.instance,
     );
 
-    // Log app initialization
+    SessionReplayService.instance.initialize();
+
+    final packageInfo = await PackageInfo.fromPlatform();
+
     LoggerService.info(
       'Aplicativo inicializado com sucesso',
-      metadata: const LoggerMetadata(
-        resource: 'APP_INITIALIZATION',
-        additionalData: {
+      metadata: LoggerMetadata(
+        resource: 'ApplicationInitialization',
+        request: {
+          'action': 'app_initialization',
           'environment': 'production',
-          'version': '3.2.4+243',
+          'version': packageInfo.version,
         },
       ),
     );

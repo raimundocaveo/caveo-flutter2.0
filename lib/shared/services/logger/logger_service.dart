@@ -2,6 +2,7 @@ import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
 
 import '../../../core/domain/entities/logger.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
+import '../session_replay/session_replay.dart';
 import 'logger_config.dart';
 import 'logger_factory.dart';
 
@@ -35,7 +36,8 @@ class LoggerService {
   /// Throws an exception if logger is not initialized
   static Logger get logger {
     if (_logger == null) {
-      throw Exception('Logger not initialized. Call LoggerService.initialize() first.');
+      throw Exception(
+          'Logger not initialized. Call LoggerService.initialize() first.');
     }
     return _logger!;
   }
@@ -48,6 +50,9 @@ class LoggerService {
   /// Convenience method for error logging
   static void error(String message, {Object? error, LoggerMetadata? metadata}) {
     logger.error(message, error: error, metadata: metadata);
+
+    // Trigger session replay for errors
+    _triggerSessionReplayForError(message, error, metadata);
   }
 
   /// Convenience method for warning logging
@@ -103,9 +108,11 @@ class LoggerService {
 
     final level = statusCode >= 400 ? 'error' : 'info';
     if (level == 'error') {
-      error('API Response: $method $endpoint - Status: $statusCode', metadata: metadata);
+      error('API Response: $method $endpoint - Status: $statusCode',
+          metadata: metadata);
     } else {
-      info('API Response: $method $endpoint - Status: $statusCode', metadata: metadata);
+      info('API Response: $method $endpoint - Status: $statusCode',
+          metadata: metadata);
     }
   }
 
@@ -145,5 +152,45 @@ class LoggerService {
     );
 
     info('Navigation: $from -> $to', metadata: metadata);
+  }
+
+  /// Trigger session replay for error logging
+  static void _triggerSessionReplayForError(
+    String message,
+    Object? error,
+    LoggerMetadata? metadata,
+  ) {
+    try {
+      // Extract error type from metadata or message
+      String errorType = 'unknown';
+      if (metadata?.additionalData != null) {
+        errorType = metadata!.additionalData!['action'] ?? 'unknown';
+      } else if (message.toLowerCase().contains('erro')) {
+        errorType = 'general_error';
+      }
+
+      // Extract screen information
+      String? screen;
+      if (metadata?.additionalData != null) {
+        screen = metadata!.additionalData!['screen'] as String?;
+      }
+
+      // Extract request information (this is the actual request data)
+      Map<String, dynamic>? request = metadata?.request;
+
+      // Trigger session replay
+      SessionReplayService.instance.handleError(
+        errorType: errorType,
+        errorMessage: message,
+        error: error ?? message,
+        userId: metadata?.userId,
+        screen: screen,
+        request: request,
+        additionalData: metadata?.toMap(),
+      );
+    } catch (e) {
+      // Don't let session replay errors break the logging
+      print('Error triggering session replay: $e');
+    }
   }
 }

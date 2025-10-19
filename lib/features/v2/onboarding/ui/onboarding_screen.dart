@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
+import '../../../../../shared/services/logger/logger.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../../support/utils/constants.dart';
@@ -30,6 +31,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
+
+    LoggerService.info(
+      'Onboarding V2 screen inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'OnboardingScreenV2',
+        additionalData: {'action': 'screen_init'},
+      ),
+    );
+
     viewModel = Provider.of<OnboardingViewModel>(context, listen: false);
     viewModel.loadCommand.addListener(_listenable);
     viewModel.sendDocumentsCommand.addListener(_listenableSendDocuments);
@@ -41,6 +51,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _listenableGetUserData() async {
     if (viewModel.getUserDataCommand.isFailure) {
+      final exception = viewModel.getUserDataCommand.value as FailureCommand;
+
+      LoggerService.error(
+        'Erro ao carregar dados do usuário no onboarding',
+        metadata: LoggerMetadata(
+          resource: 'OnboardingScreenV2',
+          additionalData: {'action': 'get_user_data'},
+          response: {
+            'error': exception.error,
+          },
+        ),
+      );
+
       showDefaultBottomSheet(
         title: 'Erro ao carregar as informações',
         iconPath: Constants.icRedClosePath,
@@ -50,24 +73,63 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         height: 350,
       );
     }
+
+    if (viewModel.getUserDataCommand.isSuccess) {
+      LoggerService.info(
+        'Dados do usuário carregados com sucesso no onboarding',
+        metadata: LoggerMetadata(
+          resource: 'OnboardingScreenV2',
+          userId: viewModel.user?.userId,
+          additionalData: {'action': 'get_user_data'},
+          response: {
+            'user_name': viewModel.user?.name,
+            'user_email': viewModel.user?.email,
+          },
+        ),
+      );
+    }
   }
 
   bool _isTermsChecked = false;
-
-  void _onTermsChecked(bool value) {
-    setState(() {
-      _isTermsChecked = value;
-    });
-  }
 
   void _listenableSendDocuments() {
     if (viewModel.sendDocumentsCommand.isSuccess) {
       final result =
           viewModel.sendDocumentsCommand.value as SuccessCommand<String>;
+
+      LoggerService.info(
+        'Documentação enviada com sucesso no onboarding',
+        metadata: LoggerMetadata(
+          resource: 'OnboardingScreenV2',
+          userId: viewModel.user?.userId,
+          additionalData: {'action': 'send_documents'},
+          response: {
+            'next_screen': result.value,
+            'current_step': viewModel.onboardingModel.currentStep.toString(),
+            'current_answer':
+                viewModel.onboardingModel.currentAnswer.toString(),
+          },
+        ),
+      );
+
       Navigator.of(context).pushNamed(result.value);
     }
 
     if (viewModel.sendDocumentsCommand.isFailure) {
+      LoggerService.error(
+        'Erro ao enviar documentação no onboarding',
+        metadata: LoggerMetadata(
+          resource: 'OnboardingScreenV2',
+          userId: viewModel.user?.userId,
+          additionalData: {'action': 'send_documents'},
+          response: {
+            'current_step': viewModel.onboardingModel.currentStep.toString(),
+            'current_answer':
+                viewModel.onboardingModel.currentAnswer.toString(),
+          },
+        ),
+      );
+
       showDefaultBottomSheet(
         title: 'Erro ao enviar a documentação',
         iconPath: Constants.icRedClosePath,
@@ -83,6 +145,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final viewModel = context.read<OnboardingViewModel>();
 
     if (viewModel.loadCommand.isFailure) {
+      LoggerService.error(
+        'Erro ao carregar informações do onboarding',
+        metadata: LoggerMetadata(
+          resource: 'OnboardingScreenV2',
+          userId: viewModel.user?.userId,
+          additionalData: {'action': 'load_onboarding_data'},
+        ),
+      );
+
       showDefaultBottomSheet(
         title: 'Erro ao carregar as informações',
         iconPath: Constants.icRedClosePath,
@@ -90,6 +161,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         cancelButtonLabel: 'Fechar',
         onTapCancelButton: Navigator.of(context).pop,
         height: 350,
+      );
+    } else if (viewModel.loadCommand.isSuccess) {
+      LoggerService.info(
+        'Informações do onboarding carregadas com sucesso',
+        metadata: LoggerMetadata(
+          resource: 'OnboardingScreenV2',
+          userId: viewModel.user?.userId,
+          additionalData: {'action': 'load_onboarding_data'},
+          response: {
+            'current_step': viewModel.onboardingModel.currentStep.toString(),
+            'current_answer':
+                viewModel.onboardingModel.currentAnswer.toString(),
+            'has_banking_term': viewModel.onboardingModel.bankingTerm != null,
+          },
+        ),
       );
     }
   }
@@ -185,6 +271,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       child: GestureDetector(
                         onTap: () {
+                          LoggerService.info(
+                            'Usuário tocou nos termos de abertura',
+                            metadata: LoggerMetadata(
+                              resource: 'OnboardingScreenV2',
+                              userId: viewModel.user?.userId,
+                              additionalData: {'action': 'terms_tap'},
+                              response: {'new_checked_state': !_isTermsChecked},
+                            ),
+                          );
+
                           setState(() {
                             _isTermsChecked = !_isTermsChecked;
                           });
@@ -229,10 +325,36 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
+                                          LoggerService.info(
+                                            'Usuário tocou para visualizar termos de abertura',
+                                            metadata: LoggerMetadata(
+                                              resource: 'OnboardingScreenV2',
+                                              userId: viewModel.user?.userId,
+                                              additionalData: {
+                                                'action': 'view_terms'
+                                              },
+                                              response: {
+                                                'terms_id': viewModel
+                                                    .onboardingModel
+                                                    .bankingTerm
+                                                    ?.id
+                                              },
+                                            ),
+                                          );
+
                                           final bankingTerm = viewModel
                                               .onboardingModel.bankingTerm;
 
                                           if (bankingTerm == null) {
+                                            LoggerService.warn(
+                                              'Nenhum termo de abertura disponível',
+                                              metadata: const LoggerMetadata(
+                                                resource: 'OnboardingScreenV2',
+                                                additionalData: {
+                                                  'action': 'view_terms'
+                                                },
+                                              ),
+                                            );
                                             return;
                                           }
 
@@ -265,7 +387,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     SizedBox(height: Tokens.spacing.s20),
                     ButtonWidget(
                       text: 'Enviar documentação',
-                      onPressed: viewModel.sendDocumentsCommand.execute,
+                      onPressed: () {
+                        LoggerService.info(
+                          'Usuário tocou em enviar documentação',
+                          metadata: LoggerMetadata(
+                            resource: 'OnboardingScreenV2',
+                            userId: viewModel.user?.userId,
+                            additionalData: {'action': 'send_documents_button'},
+                            response: {
+                              'current_step': viewModel
+                                  .onboardingModel.currentStep
+                                  .toString(),
+                              'current_answer': viewModel
+                                  .onboardingModel.currentAnswer
+                                  .toString(),
+                              'terms_checked': _isTermsChecked,
+                              'has_banking_term':
+                                  viewModel.onboardingModel.bankingTerm != null,
+                            },
+                          ),
+                        );
+
+                        viewModel.sendDocumentsCommand.execute();
+                      },
                       isDisabled: viewModel.sendDocumentsCommand.isRunning ||
                           viewModel.loadCommand.isRunning ||
                           (viewModel.onboardingModel.bankingTerm != null &&

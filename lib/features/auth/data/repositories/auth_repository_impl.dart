@@ -88,21 +88,10 @@ class AuthRepositoryImpl implements AuthRepository {
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
     try {
       final remoteConfig = RemoteConfigProvider.instance;
-      final useCognitoAuth =
-          remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
 
-      // Log authentication provider selection
-      LoggerService.debug(
-        'Provedor de autenticação selecionado',
-        metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
-          additionalData: {
-            'email': credentials.email,
-            'provider': useCognitoAuth ? 'cognito' : 'legacy',
-            'useCognitoAuth': useCognitoAuth,
-          },
-        ),
-      );
+      final cognitoFeatureFlag = RemoteConfigValues.useCognitoAuth.valueKey;
+
+      final useCognitoAuth = remoteConfig.getBoolean(cognitoFeatureFlag);
 
       AuthProvider provider;
 
@@ -112,13 +101,15 @@ class AuthRepositoryImpl implements AuthRepository {
         provider = AuthProviderLegacy(dio: _dio);
       }
 
-      // Log authentication initiation
       LoggerService.debug(
         'Iniciando autenticação',
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
-          additionalData: {
+          resource: 'AuthRepositoryImpl',
+          request: {
             'email': credentials.email,
+            'hasPassword': credentials.password.isNotEmpty,
+          },
+          additionalData: {
             'provider': useCognitoAuth ? 'cognito' : 'legacy',
           },
         ),
@@ -129,33 +120,23 @@ class AuthRepositoryImpl implements AuthRepository {
         password: credentials.password,
       );
 
-      // Log authentication response
-      LoggerService.debug(
-        'Resposta de autenticação recebida',
-        metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
-          additionalData: {
-            'email': credentials.email,
-            'provider': useCognitoAuth ? 'cognito' : 'legacy',
-            'isSuccess': response.isSuccess(),
-            'isError': response.isError(),
-          },
-        ),
-      );
-
       if (_isChangePasswordError(response)) {
         final exception = response.exceptionOrNull() as ChangePasswordException;
 
-        // Log password change required
         LoggerService.warn(
           'Alteração de senha necessária',
           metadata: LoggerMetadata(
-            resource: 'AUTHENTICATION',
-            additionalData: {
+            resource: 'AuthRepositoryImpl',
+            request: {
               'email': credentials.email,
-              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+            },
+            response: {
+              'error': response.exceptionOrNull()?.toString(),
               'errorType': 'ChangePasswordRequired',
               'hasSession': exception.session != null,
+            },
+            additionalData: {
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
             },
           ),
         );
@@ -178,31 +159,40 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       if (_isInvalidCredentialsError(response)) {
-        // Log invalid credentials
         LoggerService.warn(
           'Credenciais inválidas fornecidas',
           metadata: LoggerMetadata(
-            resource: 'AUTHENTICATION',
-            additionalData: {
+            resource: 'AuthRepositoryImpl',
+            request: {
               'email': credentials.email,
-              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+            },
+            response: {
+              'error': response.exceptionOrNull()?.toString(),
               'errorType': 'InvalidCredentials',
+            },
+            additionalData: {
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
             },
           ),
         );
+
         return Failure(response.exceptionOrNull()!);
       }
 
       if (_isPasswordResetRequiredError(response)) {
-        // Log password reset required
         LoggerService.warn(
           'Redefinição de senha necessária',
           metadata: LoggerMetadata(
-            resource: 'AUTHENTICATION',
-            additionalData: {
+            resource: 'AuthRepositoryImpl',
+            request: {
               'email': credentials.email,
-              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+            },
+            response: {
+              'error': response.exceptionOrNull()?.toString(),
               'errorType': 'PasswordResetRequired',
+            },
+            additionalData: {
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
             },
           ),
         );
@@ -216,14 +206,20 @@ class AuthRepositoryImpl implements AuthRepository {
             'Falha ao iniciar redefinição de senha',
             error: responseForgotPassowrd.exceptionOrNull(),
             metadata: LoggerMetadata(
-              resource: 'AUTHENTICATION',
-              additionalData: {
+              resource: 'AuthRepositoryImpl',
+              request: {
                 'email': credentials.email,
+              },
+              response: {
+                'error': responseForgotPassowrd.exceptionOrNull()?.toString(),
+                'errorType': 'ForgotPasswordFailed',
+              },
+              additionalData: {
                 'provider': useCognitoAuth ? 'cognito' : 'legacy',
-                'action': 'forgot_password',
               },
             ),
           );
+
           return Failure(responseForgotPassowrd.exceptionOrNull()!);
         }
 
@@ -239,6 +235,7 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       final accessToken = response.getOrNull()?.accessToken;
+
       final refreshToken = response.getOrNull()?.refreshToken;
 
       await _authStorage.saveToken(
@@ -247,8 +244,38 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       if (accessToken == null || refreshToken == null) {
+        LoggerService.error(
+          'Falha na autenticação',
+          metadata: LoggerMetadata(
+            resource: 'AuthRepositoryImpl',
+            request: {
+              'email': credentials.email,
+            },
+            response: {
+              'error': 'Authentication failed',
+              'errorType': 'access_token_or_refresh_token_not_found',
+            },
+            additionalData: {
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+            },
+          ),
+        );
+
         return Failure(Exception('Authentication failed'));
       }
+
+      LoggerService.debug(
+        'Iniciando Busca de informações pessoais do usuário',
+        metadata: LoggerMetadata(
+          resource: 'AuthRepositoryImpl',
+          request: {
+            'email': credentials.email,
+          },
+          additionalData: {
+            'provider': useCognitoAuth ? 'cognito' : 'legacy',
+          },
+        ),
+      );
 
       if (useCognitoAuth) {
         final authResponse = await _painelAdminclient.post(
@@ -262,6 +289,23 @@ class AuthRepositoryImpl implements AuthRepository {
         final authResponseData = authResponse.getOrNull();
 
         if (authResponseData == null || authResponse.isError()) {
+          LoggerService.error(
+            'Falha na autenticação - cognito',
+            error: authResponse.exceptionOrNull(),
+            metadata: LoggerMetadata(
+              resource: 'AuthRepositoryImpl',
+              request: {
+                'email': credentials.email,
+              },
+              response: {
+                'error': authResponse.exceptionOrNull()?.toString(),
+              },
+              additionalData: {
+                'provider': useCognitoAuth ? 'cognito' : 'legacy',
+              },
+            ),
+          );
+
           return Failure(
             Exception(authResponse.exceptionOrNull()),
           );
@@ -277,6 +321,27 @@ class AuthRepositoryImpl implements AuthRepository {
               authResponseData.data['data']['resetPassword'] ?? false,
           token: accessToken,
           refreshToken: refreshToken,
+        );
+
+        LoggerService.debug(
+          'Resposta da Busca de informações pessoais do usuário',
+          metadata: LoggerMetadata(
+            resource: 'AuthRepositoryImpl',
+            request: {
+              'email': credentials.email,
+            },
+            response: {
+              'email': credentials.email,
+              'avatar': authDTO.avatar,
+              'crm': authDTO.crm,
+              'id': authDTO.id,
+              'name': authDTO.name,
+              'resetPassword': authDTO.resetPassword,
+            },
+            additionalData: {
+              'provider': useCognitoAuth ? 'cognito' : 'legacy',
+            },
+          ),
         );
 
         return Success(authDTO);
@@ -309,6 +374,27 @@ class AuthRepositoryImpl implements AuthRepository {
             refreshToken: refreshToken,
           );
 
+          LoggerService.debug(
+            'Resposta da Busca de informações pessoais do usuário',
+            metadata: LoggerMetadata(
+              resource: 'AuthRepositoryImpl',
+              request: {
+                'email': credentials.email,
+              },
+              response: {
+                'email': credentials.email,
+                'avatar': authDTO.avatar,
+                'crm': authDTO.crm,
+                'id': authDTO.id,
+                'name': authDTO.name,
+                'resetPassword': authDTO.resetPassword,
+              },
+              additionalData: {
+                'provider': useCognitoAuth ? 'cognito' : 'legacy',
+              },
+            ),
+          );
+
           return Success(authDTO);
         } on Exception catch (e) {
           return Failure(e);
@@ -317,6 +403,21 @@ class AuthRepositoryImpl implements AuthRepository {
         }
       }
     } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao logar usuário',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'AuthRepositoryImpl',
+          request: {
+            'email': credentials.email,
+          },
+          response: {
+            'error': e.toString(),
+            'errorType': 'login_error',
+          },
+        ),
+      );
+
       return Failure(e);
     }
   }
@@ -378,14 +479,13 @@ class AuthRepositoryImpl implements AuthRepository {
   AsyncResult<LoggedUser> login(Credentials credentials) async {
     final stopwatch = Stopwatch()..start();
 
-    // Log login attempt
     LoggerService.info(
       'Tentativa de login iniciada',
       metadata: LoggerMetadata(
         resource: 'AUTHENTICATION',
         additionalData: {
           'email': credentials.email,
-          'authProvider': 'unknown', // Will be updated after provider selection
+          'authProvider': 'unknown',
         },
       ),
     );
@@ -396,7 +496,6 @@ class AuthRepositoryImpl implements AuthRepository {
       final error = response.exceptionOrNull();
       final errorMessage = error.toString();
 
-      // Track failed login performance
       AuthAnalyticsService.trackAuthPerformance(
         operation: 'login',
         duration: stopwatch.elapsed,
@@ -408,7 +507,6 @@ class AuthRepositoryImpl implements AuthRepository {
         },
       );
 
-      // Log login failure
       LoggerService.error(
         'Falha no login',
         error: error,
@@ -422,7 +520,6 @@ class AuthRepositoryImpl implements AuthRepository {
         ),
       );
 
-      // Track error in Datadog RUM using simplified service
       AuthDatadogSimple.trackAuthError(
         errorMessage: errorMessage,
         errorType: 'authentication_failure',
@@ -440,7 +537,6 @@ class AuthRepositoryImpl implements AuthRepository {
 
     final authResult = response.getOrNull()!;
 
-    // Log successful authentication
     LoggerService.info(
       'Autenticação bem-sucedida',
       metadata: LoggerMetadata(
@@ -467,7 +563,6 @@ class AuthRepositoryImpl implements AuthRepository {
       refreshToken: authResult.refreshToken,
     );
 
-    // Log user storage attempt
     LoggerService.debug(
       'Salvando usuário no armazenamento',
       metadata: LoggerMetadata(
@@ -496,7 +591,6 @@ class AuthRepositoryImpl implements AuthRepository {
       return Failure(Exception('Error saving user'));
     }
 
-    // Track successful login performance
     AuthAnalyticsService.trackAuthPerformance(
       operation: 'login',
       duration: stopwatch.elapsed,
@@ -510,7 +604,6 @@ class AuthRepositoryImpl implements AuthRepository {
       },
     );
 
-    // Track successful login in Datadog RUM
     AuthDatadogSimple.trackAuthUserAction(
       action: 'login_success',
       screen: 'login_screen',
@@ -522,7 +615,6 @@ class AuthRepositoryImpl implements AuthRepository {
       },
     );
 
-    // Log successful login completion
     LoggerService.info(
       'Login concluído com sucesso',
       metadata: LoggerMetadata(
@@ -542,11 +634,10 @@ class AuthRepositoryImpl implements AuthRepository {
   AsyncResult<Unit> logout() async {
     final stopwatch = Stopwatch()..start();
 
-    // Log logout attempt
     LoggerService.info(
       'Tentativa de logout iniciada',
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION',
+      metadata: const LoggerMetadata(
+        resource: 'AuthenticationRepositoryImpl',
         additionalData: {
           'action': 'logout',
         },
@@ -556,25 +647,21 @@ class AuthRepositoryImpl implements AuthRepository {
     final deletedUser = await _authStorage.deleteUser();
 
     if (deletedUser is Success) {
-      // Track successful logout performance
       AuthAnalyticsService.trackAuthPerformance(
         operation: 'logout',
         duration: stopwatch.elapsed,
         success: true,
         additionalData: {
           'action': 'logout',
-          'result_status': 'success',
         },
       );
 
-      // Log successful logout
       LoggerService.info(
         'Logout concluído com sucesso',
-        metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+        metadata: const LoggerMetadata(
+          resource: 'AuthenticationRepositoryImpl',
           additionalData: {
             'action': 'logout',
-            'result_status': 'success',
           },
         ),
       );
@@ -584,27 +671,23 @@ class AuthRepositoryImpl implements AuthRepository {
       return const Success(unit);
     }
 
-    // Track failed logout performance
     AuthAnalyticsService.trackAuthPerformance(
       operation: 'logout',
       duration: stopwatch.elapsed,
       success: false,
       additionalData: {
         'action': 'logout',
-        'result_status': 'failed',
         'error': deletedUser.exceptionOrNull()?.toString(),
       },
     );
 
-    // Log logout failure
     LoggerService.error(
       'Falha no logout - erro ao deletar usuário',
       error: deletedUser.exceptionOrNull(),
-      metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION',
+      metadata: const LoggerMetadata(
+        resource: 'AuthenticationRepositoryImpl',
         additionalData: {
           'action': 'logout',
-          'result_status': 'failed',
         },
       ),
     );
@@ -615,11 +698,10 @@ class AuthRepositoryImpl implements AuthRepository {
   AsyncResult<Unit> _recoveryPassword(String email) async {
     final stopwatch = Stopwatch()..start();
 
-    // Log password recovery attempt
     LoggerService.info(
       'Tentativa de recuperação de senha iniciada',
       metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION',
+        resource: 'AuthenticationRepositoryImpl',
         additionalData: {
           'action': 'password_recovery',
           'email': email,
@@ -628,10 +710,10 @@ class AuthRepositoryImpl implements AuthRepository {
     );
 
     final provider = AuthProviderCognito(dio: Dio());
+
     final response = await provider.forgotPassword(email: email);
 
     if (response.isError()) {
-      // Track failed password recovery performance
       AuthAnalyticsService.trackAuthPerformance(
         operation: 'password_recovery',
         duration: stopwatch.elapsed,
@@ -639,28 +721,24 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         additionalData: {
           'action': 'password_recovery',
-          'result_status': 'failed',
           'error': response.exceptionOrNull()?.toString(),
         },
       );
 
-      // Log password recovery failure
       LoggerService.error(
         'Falha na recuperação de senha',
         error: response.exceptionOrNull(),
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'AuthenticationRepositoryImpl',
           additionalData: {
             'action': 'password_recovery',
             'email': email,
-            'result_status': 'failed',
           },
         ),
       );
       return Failure(response.exceptionOrNull()!);
     }
 
-    // Track successful password recovery performance
     AuthAnalyticsService.trackAuthPerformance(
       operation: 'password_recovery',
       duration: stopwatch.elapsed,
@@ -668,19 +746,16 @@ class AuthRepositoryImpl implements AuthRepository {
       email: email,
       additionalData: {
         'action': 'password_recovery',
-        'result_status': 'success',
       },
     );
 
-    // Log successful password recovery
     LoggerService.info(
       'Recuperação de senha concluída com sucesso',
       metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION',
+        resource: 'AuthenticationRepositoryImpl',
         additionalData: {
           'action': 'password_recovery',
           'email': email,
-          'result_status': 'success',
         },
       ),
     );

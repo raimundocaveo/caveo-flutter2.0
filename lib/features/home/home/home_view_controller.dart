@@ -5,22 +5,17 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../shared/services/logger/logger.dart';
 
-import '../../../design-system/tokens.dart';
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
-import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/storage_service.dart';
-import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../support/extensions/popup_extensions.dart';
 import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
 import '../../banking/banking_factory.dart';
-import '../../banking/list_taxes/list_taxes_view.dart';
 import '../../banking/models/terms.dart';
 import '../../extract/extract_factory.dart';
 import '../../menu/menu_factory.dart';
@@ -30,13 +25,9 @@ import '../../monthly_report/monthly_report_factory.dart';
 import '../../notifications/notifications_factory.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../nps/nps_factory.dart';
-import '../../onboarding/onboarding_factory.dart';
 import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
-import '../../taxes/month_taxes/month_taxes_view_controller.dart';
-import '../../taxes/overdue_taxes/overdue_taxes_view_controller.dart';
-import 'domain/home_alerts.dart';
 import 'home_view.dart';
 
 abstract class HomeProtocol extends HomeViewModelProtocol {
@@ -102,8 +93,7 @@ class _HomeViewControllerState extends State<HomeViewController>
       'Home screen inicializada',
       metadata: const LoggerMetadata(
         resource: 'HomeViewController',
-        request: {'action': 'home_init'},
-        response: {'result_status': 'initialized'},
+        additionalData: {'action': 'home_init'},
       ),
     );
 
@@ -127,7 +117,7 @@ class _HomeViewControllerState extends State<HomeViewController>
       'Estado do ciclo de vida do app alterado',
       metadata: LoggerMetadata(
         resource: 'HomeViewController',
-        request: {'action': 'app_lifecycle_change'},
+        additionalData: {'action': 'app_lifecycle_change'},
         response: {'new_state': state.toString()},
       ),
     );
@@ -138,7 +128,7 @@ class _HomeViewControllerState extends State<HomeViewController>
         'App retornou ao primeiro plano, recarregando conteúdo',
         metadata: const LoggerMetadata(
           resource: 'HomeViewController',
-          request: {'action': 'app_resumed'},
+          additionalData: {'action': 'app_resumed'},
         ),
       );
       widget.viewModel.loadContent();
@@ -149,7 +139,7 @@ class _HomeViewControllerState extends State<HomeViewController>
         'App foi para segundo plano, cancelando polling',
         metadata: const LoggerMetadata(
           resource: 'HomeViewController',
-          request: {'action': 'app_backgrounded'},
+          additionalData: {'action': 'app_backgrounded'},
         ),
       );
       widget.viewModel.cancelPolling();
@@ -168,7 +158,7 @@ class _HomeViewControllerState extends State<HomeViewController>
       'Usuário retornou para a home screen',
       metadata: const LoggerMetadata(
         resource: 'HomeViewController',
-        request: {'action': 'route_pop_next'},
+        additionalData: {'action': 'route_pop_next'},
       ),
     );
 

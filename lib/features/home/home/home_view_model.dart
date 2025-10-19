@@ -192,7 +192,7 @@ class HomeViewModel extends HomeProtocol {
       'Iniciando carregamento do conteúdo inicial da home',
       metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        request: {'action': 'load_initial_content'},
+        additionalData: {'action': 'load_initial_content'},
       ),
     );
 
@@ -212,8 +212,7 @@ class HomeViewModel extends HomeProtocol {
         'Conteúdo inicial da home carregado com sucesso',
         metadata: const LoggerMetadata(
           resource: 'HomeViewModel',
-          request: {'action': 'load_initial_content'},
-          response: {'result_status': 'success'},
+          additionalData: {'action': 'load_initial_content'},
         ),
       );
     } on DioException catch (error) {
@@ -222,8 +221,7 @@ class HomeViewModel extends HomeProtocol {
         error: error,
         metadata: const LoggerMetadata(
           resource: 'HomeViewModel',
-          request: {'action': 'load_initial_content'},
-          response: {'result_status': 'error'},
+          additionalData: {'action': 'load_initial_content'},
         ),
       );
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
@@ -239,7 +237,7 @@ class HomeViewModel extends HomeProtocol {
       'Iniciando carregamento do conteúdo da home',
       metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        request: {'action': 'load_content'},
+        additionalData: {'action': 'load_content'},
       ),
     );
 
@@ -260,29 +258,21 @@ class HomeViewModel extends HomeProtocol {
         'Conteúdo da home carregado com sucesso',
         metadata: const LoggerMetadata(
           resource: 'HomeViewModel',
-          request: {'action': 'load_content'},
-          response: {'result_status': 'success'},
+          additionalData: {'action': 'load_content'},
         ),
       );
-    } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar o status da conta';
-
+    } on DioException catch (e) {
       LoggerService.error(
         'Erro ao carregar o status da conta',
         error: e,
         metadata: LoggerMetadata(
           resource: 'HomeViewModel',
-          request: {'action': 'load_content'},
+          additionalData: {'action': 'load_content'},
           response: {
-            'result_status': 'error',
-            'error_message': message,
+            'error_message': e.response?.data?['message'],
           },
         ),
       );
-
-      debugPrint('Error while loading content: $message');
-      await Sentry.captureException(message, stackTrace: stackTrace);
     } finally {
       _changeChartLoading(false);
     }
@@ -330,8 +320,10 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {
+        additionalData: {
           'action': 'tap_discover_more',
+        },
+        request: {
           'link': link,
         },
       ),
@@ -343,7 +335,7 @@ class HomeViewModel extends HomeProtocol {
         metadata: LoggerMetadata(
           resource: 'HomeViewModel',
           userId: _profile?.userId,
-          request: {'action': 'open_external_link'},
+          additionalData: {'action': 'open_external_link'},
           response: {'link': link},
         ),
       );
@@ -355,8 +347,8 @@ class HomeViewModel extends HomeProtocol {
         metadata: LoggerMetadata(
           resource: 'HomeViewModel',
           userId: _profile?.userId,
-          request: {'action': 'open_external_link'},
-          response: {'link': link, 'result_status': 'failed'},
+          additionalData: {'action': 'open_external_link'},
+          response: {'link': link},
         ),
       );
 
@@ -370,7 +362,7 @@ class HomeViewModel extends HomeProtocol {
       'Iniciando atualização da home',
       metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        request: {'action': 'refresh_home'},
+        additionalData: {'action': 'refresh_home'},
       ),
     );
 
@@ -384,8 +376,7 @@ class HomeViewModel extends HomeProtocol {
       'Home atualizada com sucesso',
       metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        request: {'action': 'refresh_home'},
-        response: {'result_status': 'success'},
+        additionalData: {'action': 'refresh_home'},
       ),
     );
   }
@@ -395,7 +386,7 @@ class HomeViewModel extends HomeProtocol {
       'Iniciando busca do perfil do usuário',
       metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        request: {'action': 'get_profile'},
+        additionalData: {'action': 'get_profile'},
       ),
     );
 
@@ -408,9 +399,8 @@ class HomeViewModel extends HomeProtocol {
           metadata: LoggerMetadata(
             resource: 'HomeViewModel',
             userId: profile.userId,
-            request: {'action': 'get_profile'},
+            additionalData: {'action': 'get_profile'},
             response: {
-              'result_status': 'success',
               'user_name': profile.name,
               'user_email': profile.email,
               'crm': profile.crm,
@@ -436,8 +426,7 @@ class HomeViewModel extends HomeProtocol {
           error: error,
           metadata: const LoggerMetadata(
             resource: 'HomeViewModel',
-            request: {'action': 'get_profile'},
-            response: {'result_status': 'error'},
+            additionalData: {'action': 'get_profile'},
           ),
         );
 
@@ -519,7 +508,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'chart_change'},
+        additionalData: {'action': 'chart_change'},
         response: {'new_page': page},
       ),
     );
@@ -535,7 +524,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_menu'},
+        additionalData: {'action': 'tap_menu'},
       ),
     );
 
@@ -551,7 +540,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'toggle_money_visibility'},
+        additionalData: {'action': 'toggle_money_visibility'},
         response: {'is_visible': newVisibility},
       ),
     );
@@ -567,7 +556,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_month_closure'},
+        additionalData: {'action': 'tap_month_closure'},
       ),
     );
 
@@ -581,7 +570,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_bank_statement'},
+        additionalData: {'action': 'tap_bank_statement'},
       ),
     );
 
@@ -595,7 +584,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_invoices'},
+        additionalData: {'action': 'tap_invoices'},
       ),
     );
 
@@ -609,7 +598,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_transfers'},
+        additionalData: {'action': 'tap_transfers'},
         response: {
           'has_active_banking_account': userHasActiveBankingAccount,
         },
@@ -642,7 +631,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_monthly_report'},
+        additionalData: {'action': 'tap_monthly_report'},
       ),
     );
 
@@ -656,7 +645,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_services'},
+        additionalData: {'action': 'tap_services'},
       ),
     );
 
@@ -670,7 +659,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_taxes'},
+        additionalData: {'action': 'tap_taxes'},
       ),
     );
 
@@ -684,7 +673,7 @@ class HomeViewModel extends HomeProtocol {
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
         userId: _profile?.userId,
-        request: {'action': 'tap_notifications'},
+        additionalData: {'action': 'tap_notifications'},
         response: {'unread_count': totalNotificationsUnread},
       ),
     );

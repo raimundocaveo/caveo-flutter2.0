@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +8,7 @@ import '../features/splash/ui/splash_screen.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
 import '../features/terms/services/terms_service_impl.dart';
 import '../features/terms/terms_viewmodel.dart';
+import '../shared/services/session_replay/session_replay.dart';
 import '../support/styles/application_themes.dart';
 import '../support/utils/app_router_observer.dart';
 import '../support/utils/localize.dart';
@@ -28,6 +28,8 @@ class CaveoApp extends StatefulWidget {
 
 class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
   AppRouteObserver? appRouteObserver;
+  // Note: A key is required for SessionReplayCapture
+  final captureKey = GlobalKey();
 
   @override
   void initState() {
@@ -53,7 +55,8 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
 
   @override
   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
-    // No permissions logic needed
+    // Handle session replay lifecycle changes
+    SessionReplayUtils.handleAppLifecycleChange(state);
   }
 
   @override
@@ -62,31 +65,35 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
       return true;
     }
 
+    // Note: SessionReplayCapture is not available in datadog_flutter_plugin 2.6.0
+    // This is a placeholder for when it becomes available
     return MaterialApp(
-        routes: MobileRouter.routes,
-        navigatorKey: MobileRouter.navigatorKey,
-        theme: ApplicationThemes.theme,
-        debugShowCheckedModeBanner: false,
-        home: TermsGuardedRouteWrapper(
-          authStorage: context.read<AuthStorage>(),
-          termsRepository: TermsRepositoryImpl(
-            getGeolocationRepository: GeolocatorServiceImpl(
-              httpClient: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>()),
-            ),
-            termsService: TermsServiceImpl(
-              httpClient: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>()),
-            ),
+      routes: MobileRouter.routes,
+      navigatorKey: MobileRouter.navigatorKey,
+      theme: ApplicationThemes.theme,
+      debugShowCheckedModeBanner: false,
+      home: TermsGuardedRouteWrapper(
+        authStorage: context.read<AuthStorage>(),
+        termsRepository: TermsRepositoryImpl(
+          getGeolocationRepository: GeolocatorServiceImpl(
+            httpClient: AsyncHttpClientPainelAdmin(
+                authStorage: context.read<AuthStorage>()),
           ),
-          canShowTerms: canShowTerms,
-          child: const SplashScreen(),
+          termsService: TermsServiceImpl(
+            httpClient: AsyncHttpClientPainelAdmin(
+                authStorage: context.read<AuthStorage>()),
+          ),
         ),
-        supportedLocales: Localization.supportedLocales,
-        localizationsDelegates: Localization.localizationsDelegates,
-        onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
-        navigatorObservers: [
-          if (appRouteObserver != null) appRouteObserver!,
-          routeObserver,
-        ],
-      );
+        canShowTerms: canShowTerms,
+        child: const SplashScreen(),
+      ),
+      supportedLocales: Localization.supportedLocales,
+      localizationsDelegates: Localization.localizationsDelegates,
+      onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
+      navigatorObservers: [
+        if (appRouteObserver != null) appRouteObserver!,
+        routeObserver,
+      ],
+    );
   }
 }
