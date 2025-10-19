@@ -4,9 +4,8 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
+import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
 import 'package:provider/provider.dart';
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -39,14 +38,18 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   BankAccountStatusEnum get bankingAccountStatus => _bankingAccountStatus;
 
   Future<BankAccountStatusEnum> getBankAccountStatus() async {
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: BankingRoutes());
+    final getBankAccountStatusUseCase =
+        GetBankAccountStatusUseCase(routes: BankingRoutes());
 
     try {
-      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
+      final bankAccountStatus =
+          await getBankAccountStatusUseCase.getBankAccountStatus();
 
-      final isBankingAccountPendingBackoffice = getBankAccountStatusUseCase.isBankingAccountPendingBackOffice(bankAccountStatus);
+      final isBankingAccountPendingBackoffice = getBankAccountStatusUseCase
+          .isBankingAccountPendingBackOffice(bankAccountStatus);
 
-      final isBankingAccountNotAvailable = getBankAccountStatusUseCase.isBankingAccountNotAvailable(bankAccountStatus);
+      final isBankingAccountNotAvailable = getBankAccountStatusUseCase
+          .isBankingAccountNotAvailable(bankAccountStatus);
 
       if (isBankingAccountPendingBackoffice || isBankingAccountNotAvailable) {
         return BankAccountStatusEnum.notFound;
@@ -59,7 +62,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       }
 
       await Sentry.captureException(e, stackTrace: stackTrace);
-      
+
       return BankAccountStatusEnum.error;
     } finally {
       notifyListeners();
@@ -81,7 +84,8 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       case BankAccountStatusEnum.pendingContractSign:
         loadingNotifier.setLoadingState('account_opening_loader', true);
         if (!context.mounted) return;
-        await showTermsOfServiceModal(context, () => confirmContractSign(context));
+        await showTermsOfServiceModal(
+            context, () => confirmContractSign(context));
         break;
       case BankAccountStatusEnum.pendingFaceRecognition:
         loadingNotifier.setLoadingState('account_opening_loader', true);
@@ -156,26 +160,24 @@ class OnboardingBankingViewModel extends ChangeNotifier {
         throw Exception('CPF is null');
       }
 
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      final qitechKycPlugin = FlutterKycQitech();
 
-      await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN',
-        eventId: sessionId,
-        documentNumber: user.cpf,
+      await qitechKycPlugin.startDeviceScan(
+        QitechApiKeys.deviceScanKey,
+        user.cpf!,
+        sessionId,
+        sessionId,
+        'DEVICE_SCAN',
+        QiTechEnvironmentKeys.qitechEnvironment,
       );
 
-      final kycPlugin = kyc.FlutterKycQitech();
-
-      final rawResponse = await kycPlugin.startFaceRecon(
+      final rawResponse = await qitechKycPlugin.startFaceRecon(
         QitechApiKeys.faceReconKey,
         sessionId,
         '#FFFFFF',
         '#0052CC',
-        QiTechEnvironmentKeys.faceReconEnvironment,
-        kyc.FaceReconAudioConfiguration.disable,
+        QiTechEnvironmentKeys.qitechEnvironment,
+        FaceReconAudioConfiguration.disable,
         true,
         true,
         true,

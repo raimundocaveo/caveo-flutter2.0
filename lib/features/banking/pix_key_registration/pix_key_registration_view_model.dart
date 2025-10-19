@@ -2,8 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -24,31 +23,34 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
 
   final String documentNumber;
   late final num total;
-  
+
   final GetUserProfileUseCase getProfileUseCase;
   final GetPixKeyIsAuthorizedUseCase getPixKeyIsAuthorizedUseCase;
 
-  PixKeyRegistrationViewModel({ 
+  PixKeyRegistrationViewModel({
     required this.pixKey,
     required this.documentNumber,
     required this.getProfileUseCase,
     required this.getPixKeyIsAuthorizedUseCase,
     required this.total,
   });
-  
+
   @override
   final LoadingNotifier loadingNotifier = LoadingNotifier();
 
-  PixKeyAuthorizationStatus _pixKeyAuthorizationStatus = PixKeyAuthorizationStatus.pending;
+  PixKeyAuthorizationStatus _pixKeyAuthorizationStatus =
+      PixKeyAuthorizationStatus.pending;
 
   @override
-  PixKeyAuthorizationStatus get pixKeyAuthorizationStatus => _pixKeyAuthorizationStatus;
+  PixKeyAuthorizationStatus get pixKeyAuthorizationStatus =>
+      _pixKeyAuthorizationStatus;
 
   @override
   bool get isLoading => loadingNotifier.getLoadingState('page_loader');
 
   @override
-  bool get isFaceRecognitionLoading => loadingNotifier.getLoadingState('face_recognition_loader');
+  bool get isFaceRecognitionLoading =>
+      loadingNotifier.getLoadingState('face_recognition_loader');
 
   Timer? _poolingTimerKycProcessStatus;
   final int _poolingIntervalForKycProcessStatus = 10;
@@ -66,25 +68,28 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
     await Future.delayed(const Duration(seconds: 3));
 
     try {
-      final response = await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
+      final response =
+          await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
 
       _pixKeyAuthorizationStatus = response.status;
-      
+
       // starts polling
       await startPoolingForKycProccessId(kycProcessId: response.id);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
+      final message = e.response?.data['message'] as String? ??
+          'Erro ao carregar o status da conta';
       await Sentry.captureException(message, stackTrace: stackTrace);
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
   }
 
-  Future<void> startPoolingForKycProccessId({
-    required String kycProcessId
-  }) async {
-    _poolingTimerKycProcessStatus = Timer.periodic(Duration(seconds: _poolingIntervalForKycProcessStatus), (timer) async {
-      final response = await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
+  Future<void> startPoolingForKycProccessId(
+      {required String kycProcessId}) async {
+    _poolingTimerKycProcessStatus = Timer.periodic(
+        Duration(seconds: _poolingIntervalForKycProcessStatus), (timer) async {
+      final response =
+          await getPixKeyIsAuthorizedUseCase.execute(pixKey: pixKey);
 
       _pixKeyAuthorizationStatus = response.status;
 
@@ -117,32 +122,31 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
     try {
       final sessionId = const Uuid().v4();
 
-      final user = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      final user =
+          await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
 
       if (user.cpf.isNull() || user.cpf == null) {
         throw Exception('CPF is null');
       }
 
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      final qitechKycPlugin = FlutterKycQitech();
 
-      await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN_AUTHORIZED_ACCOUNT_REGISTRATION',
-        eventId: sessionId,
-        documentNumber: user.cpf,
+      await qitechKycPlugin.startDeviceScan(
+        QitechApiKeys.deviceScanKey,
+        user.cpf!,
+        sessionId,
+        sessionId,
+        'DEVICE_SCAN_AUTHORIZED_ACCOUNT_REGISTRATION',
+        QiTechEnvironmentKeys.qitechEnvironment,
       );
 
-      final kycPlugin = kyc.FlutterKycQitech();
-
-      final rawResponse = await kycPlugin.startFaceRecon(
+      final rawResponse = await qitechKycPlugin.startFaceRecon(
         QitechApiKeys.faceReconKeyAccountAuthorization,
         sessionId,
         '#FFFFFF',
         '#0052CC',
-        QiTechEnvironmentKeys.faceReconEnvironment,
-        kyc.FaceReconAudioConfiguration.disable,
+        QiTechEnvironmentKeys.qitechEnvironment,
+        FaceReconAudioConfiguration.disable,
         true,
         true,
         true,
@@ -157,16 +161,21 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
       final response = json.decode(rawResponse) as Map<String, dynamic>;
 
       final imageKey = response['image_key'] as String;
-      
-      final faceRecognitionRequest = await SendFaceRecognitionKeyAuthorizedAccountsUseCase(routes: BankingRoutes()).execute(
-        faceRecognitionKey: imageKey, 
-        sessionId: sessionId, 
+
+      final faceRecognitionRequest =
+          await SendFaceRecognitionKeyAuthorizedAccountsUseCase(
+                  routes: BankingRoutes())
+              .execute(
+        faceRecognitionKey: imageKey,
+        sessionId: sessionId,
         targetPixKey: pixKey,
       );
-      
-      _pixKeyAuthorizationStatus = faceRecognitionRequest.pixKeyAuthorizationStatus;
+
+      _pixKeyAuthorizationStatus =
+          faceRecognitionRequest.pixKeyAuthorizationStatus;
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data['message'] as String? ?? 'Erro ao realizar o reconhecimento facial';
+      final message = e.response?.data['message'] as String? ??
+          'Erro ao realizar o reconhecimento facial';
       await Sentry.captureException(message, stackTrace: stackTrace);
     } finally {
       loadingNotifier.setLoadingState('face_recognition_loader', false);
