@@ -141,7 +141,10 @@ class DatadogLoggerImpl implements Logger {
       // Add metadata as attributes if available
       if (metadata != null && metadata.isNotEmpty) {
         for (final entry in metadata.entries) {
-          _datadogLogger!.addAttribute(entry.key, entry.value);
+          // Only add non-null values to avoid null safety issues
+          if (entry.value != null) {
+            _datadogLogger!.addAttribute(entry.key, entry.value.toString());
+          }
         }
       }
 

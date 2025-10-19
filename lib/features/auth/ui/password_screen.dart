@@ -75,10 +75,10 @@ class _PasswordScreenState extends State<PasswordScreen> {
                 validator: viewModel.credentialsValidation
                     .byField(viewModel.credentials, 'password'),
                 keyboardType: TextInputType.visiblePassword,
-                onTapIcon: () => {
+                onTapIcon: () {
                   setState(() {
                     _isObscured = !_isObscured;
-                  })
+                  });
                 },
                 rightIcon: Icon(
                   _isObscured

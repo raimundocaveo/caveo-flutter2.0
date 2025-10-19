@@ -2,7 +2,6 @@ import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart';
 
 import '../../../core/domain/entities/logger.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
-import '../session_replay/session_replay.dart';
 import 'logger_config.dart';
 import 'logger_factory.dart';
 
@@ -43,8 +42,6 @@ class LoggerService {
 
   static void error(String message, {Object? error, LoggerMetadata? metadata}) {
     logger.error(message, error: error, metadata: metadata);
-
-    _triggerSessionReplayForError(message, error, metadata);
   }
 
   static void warn(String message, {Object? error, LoggerMetadata? metadata}) {
@@ -143,52 +140,5 @@ class LoggerService {
     );
 
     info('Navigation: $from -> $to', metadata: metadata);
-  }
-
-  static void _triggerSessionReplayForError(
-    String message,
-    Object? error,
-    LoggerMetadata? metadata,
-  ) {
-    try {
-      var errorType = 'unknown';
-
-      if (metadata?.additionalData != null) {
-        errorType = metadata!.additionalData!['action'] ?? 'unknown';
-      } else if (message.toLowerCase().contains('erro')) {
-        errorType = 'general_error';
-      }
-
-      String? screen;
-
-      if (metadata?.additionalData != null) {
-        screen = metadata!.additionalData!['screen'] as String?;
-      }
-
-      final request = metadata?.request;
-
-      SessionReplayService.instance.handleError(
-        errorType: errorType,
-        errorMessage: message,
-        error: error ?? message,
-        userId: metadata?.userId,
-        screen: screen,
-        request: request,
-        additionalData: metadata?.toMap(),
-      );
-    } on Error catch (e, stackTrace) {
-      LoggerService.error(
-        'Erro ao trigger session replay para erro',
-        error: e,
-        metadata: LoggerMetadata(
-          resource: 'LoggerService',
-          additionalData: {'action': 'trigger_session_replay_for_error'},
-          response: {
-            'error_message': e.toString(),
-            'stack_trace': stackTrace.toString(),
-          },
-        ),
-      );
-    }
   }
 }

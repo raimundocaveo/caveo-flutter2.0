@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
+
 import '../../../../shared/models/myself_model.dart';
 import '../../../../shared/services/logger/logger.dart';
 import '../../../../shared/use-cases/redirect_page_usecase.dart';
-import '../services/auth_analytics_service.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../user/services/user_storage.dart';
 import '../data/repositories/auth_repository.dart';
 import '../domain/dtos/credentials.dart';
 import '../domain/validators/credentials_validator.dart';
+import '../services/auth_analytics_service.dart';
 
 class LoginViewModel extends ChangeNotifier {
   final AuthRepository _authRepository;
@@ -72,6 +73,7 @@ class LoginViewModel extends ChangeNotifier {
 
   void setPassword(String password) {
     _credentials = _credentials.copyWith(password: password);
+
     notifyListeners();
   }
 
@@ -97,7 +99,6 @@ class LoginViewModel extends ChangeNotifier {
   AsyncResult<LoggedUser> _login(Credentials credentials) async {
     final stopwatch = Stopwatch()..start();
 
-    // Log login attempt from view model
     LoggerService.logUserAction(
       action: 'login_attempt',
       screen: 'login_screen',
@@ -110,7 +111,10 @@ class LoginViewModel extends ChangeNotifier {
     final result = await _authRepository.login(credentials);
 
     if (result.isError()) {
-      // Track failed login performance from view model
+      final error = result.exceptionOrNull();
+      final errorType = _getErrorType(error);
+      final errorMessage = error?.toString() ?? 'Unknown error';
+
       AuthAnalyticsService.trackAuthPerformance(
         operation: 'login_viewmodel',
         duration: stopwatch.elapsed,
@@ -118,26 +122,27 @@ class LoginViewModel extends ChangeNotifier {
         email: credentials.email,
         additionalData: {
           'screen': 'login_screen',
-          'error': result.exceptionOrNull()?.toString(),
+          'error': error?.toString(),
+          'errorType': errorType,
+          'errorMessage': errorMessage,
         },
       );
 
-      // Log login failure from view model
       LoggerService.logUserAction(
         action: 'login_failed',
         screen: 'login_screen',
         additionalData: {
           'email': credentials.email,
-          'error': result.exceptionOrNull()?.toString(),
+          'error': error?.toString(),
         },
       );
+
       return Failure(Exception('Erro ao fazer login'));
     }
 
     final loggedUser = result.getOrNull();
 
     if (loggedUser == null) {
-      // Log null user error
       LoggerService.error(
         'Login retornou usuário nulo',
         metadata: LoggerMetadata(
@@ -148,10 +153,10 @@ class LoginViewModel extends ChangeNotifier {
           },
         ),
       );
+
       return Failure(Exception('Erro ao fazer login'));
     }
 
-    // Track successful login performance from view model
     AuthAnalyticsService.trackAuthPerformance(
       operation: 'login_viewmodel',
       duration: stopwatch.elapsed,
@@ -164,7 +169,6 @@ class LoginViewModel extends ChangeNotifier {
       },
     );
 
-    // Log successful login from view model
     LoggerService.logUserAction(
       action: 'login_success',
       screen: 'login_screen',
@@ -175,7 +179,6 @@ class LoginViewModel extends ChangeNotifier {
       },
     );
 
-    // Log redirect attempt
     LoggerService.debug(
       'Tentando redirecionar usuário após login',
       metadata: LoggerMetadata(
@@ -191,7 +194,6 @@ class LoginViewModel extends ChangeNotifier {
     final redirect = await redirectPageUseCase.execute(loggedUser);
 
     if (redirect.isError()) {
-      // Track redirect failure performance
       AuthAnalyticsService.trackAuthPerformance(
         operation: 'login_redirect',
         duration: stopwatch.elapsed,
@@ -204,7 +206,6 @@ class LoginViewModel extends ChangeNotifier {
         },
       );
 
-      // Log redirect failure
       LoggerService.error(
         'Falha ao redirecionar usuário após login',
         error: redirect.exceptionOrNull(),
@@ -217,10 +218,10 @@ class LoginViewModel extends ChangeNotifier {
           },
         ),
       );
+
       return Failure(Exception('Erro ao redirecionar'));
     }
 
-    // Track successful redirect performance
     AuthAnalyticsService.trackAuthPerformance(
       operation: 'login_redirect',
       duration: stopwatch.elapsed,
@@ -232,7 +233,6 @@ class LoginViewModel extends ChangeNotifier {
       },
     );
 
-    // Log successful redirect
     LoggerService.info(
       'Usuário redirecionado com sucesso após login',
       metadata: LoggerMetadata(
@@ -246,6 +246,38 @@ class LoginViewModel extends ChangeNotifier {
     );
 
     return Success(loggedUser);
+  }
+
+  String _getErrorType(Object? error) {
+    if (error == null) return 'unknown_error';
+
+    final errorString = error.toString().toLowerCase();
+
+    if (errorString.contains('invalid') &&
+        errorString.contains('credentials')) {
+      return 'invalid_credentials';
+    } else if (errorString.contains('network') ||
+        errorString.contains('connection')) {
+      return 'network_error';
+    } else if (errorString.contains('timeout')) {
+      return 'timeout_error';
+    } else if (errorString.contains('server') || errorString.contains('500')) {
+      return 'server_error';
+    } else if (errorString.contains('unauthorized') ||
+        errorString.contains('401')) {
+      return 'unauthorized_error';
+    } else if (errorString.contains('forbidden') ||
+        errorString.contains('403')) {
+      return 'forbidden_error';
+    } else if (errorString.contains('not found') ||
+        errorString.contains('404')) {
+      return 'not_found_error';
+    } else if (errorString.contains('change password') ||
+        errorString.contains('reset')) {
+      return 'password_change_required';
+    } else {
+      return 'authentication_error';
+    }
   }
 
   @override

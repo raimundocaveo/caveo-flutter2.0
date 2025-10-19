@@ -1,19 +1,12 @@
-/// Metadata model for structured logging
-/// Contains contextual information about log entries
 class LoggerMetadata {
-  /// User identifier for tracking user-specific logs
   final String? userId;
 
-  /// Resource or component being logged
   final String resource;
 
-  /// Request data associated with the log
   final Map<String, dynamic>? request;
 
-  /// Response data associated with the log
   final Map<String, dynamic>? response;
 
-  /// Additional custom metadata
   final Map<String, dynamic> additionalData;
 
   const LoggerMetadata({
@@ -24,7 +17,6 @@ class LoggerMetadata {
     this.additionalData = const {},
   });
 
-  /// Creates a copy of this metadata with updated values
   LoggerMetadata copyWith({
     String? userId,
     String? resource,
@@ -41,15 +33,21 @@ class LoggerMetadata {
     );
   }
 
-  /// Converts the metadata to a Map for serialization
   Map<String, dynamic> toMap() {
-    return {
+    final result = <String, dynamic>{
       if (userId != null) 'userId': userId,
       'resource': resource,
       if (request != null) 'request': request,
       if (response != null) 'response': response,
-      ...additionalData,
     };
+
+    for (final entry in additionalData.entries) {
+      if (entry.value != null) {
+        result[entry.key] = entry.value;
+      }
+    }
+
+    return result;
   }
 
   @override

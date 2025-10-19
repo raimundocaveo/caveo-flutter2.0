@@ -8,7 +8,6 @@ import '../features/splash/ui/splash_screen.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
 import '../features/terms/services/terms_service_impl.dart';
 import '../features/terms/terms_viewmodel.dart';
-import '../shared/services/session_replay/session_replay.dart';
 import '../support/styles/application_themes.dart';
 import '../support/utils/app_router_observer.dart';
 import '../support/utils/localize.dart';
@@ -28,8 +27,6 @@ class CaveoApp extends StatefulWidget {
 
 class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
   AppRouteObserver? appRouteObserver;
-  // Note: A key is required for SessionReplayCapture
-  final captureKey = GlobalKey();
 
   @override
   void initState() {
@@ -54,19 +51,11 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
   }
 
   @override
-  Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
-    // Handle session replay lifecycle changes
-    SessionReplayUtils.handleAppLifecycleChange(state);
-  }
-
-  @override
   Widget build(BuildContext context) {
     bool canShowTerms() {
       return true;
     }
 
-    // Note: SessionReplayCapture is not available in datadog_flutter_plugin 2.6.0
-    // This is a placeholder for when it becomes available
     return MaterialApp(
       routes: MobileRouter.routes,
       navigatorKey: MobileRouter.navigatorKey,

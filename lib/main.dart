@@ -9,7 +9,6 @@ import '.env.dart' as env;
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
 import 'shared/services/logger/logger.dart';
-import 'shared/services/session_replay/session_replay.dart';
 import 'support/remote_config/remote_config_provider.dart';
 
 Future<void> main() async {
@@ -30,8 +29,6 @@ Future<void> main() async {
       config: EnvironmentConfig.createLoggerConfig(),
       datadogSdk: DatadogSdk.instance,
     );
-
-    SessionReplayService.instance.initialize();
 
     final packageInfo = await PackageInfo.fromPlatform();
 
