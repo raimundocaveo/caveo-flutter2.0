@@ -1,13 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../shared/services/logger/logger.dart';
 
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
+import '../../../shared/services/logger/logger.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/app_routes.dart';
@@ -404,20 +403,26 @@ class _HomeViewControllerState extends State<HomeViewController>
       final request = error.requestOptions;
       final response = error.response;
 
-      await Sentry.captureMessage(
-        'Failed to save push token',
-        withScope: (scope) {
-          scope.setContexts('error_response_data', error.response?.data);
-          scope.setContexts('error_message', error.message);
-          scope.setContexts('error_message', error.message);
-          scope.setContexts('status_code', response?.statusCode);
-          scope.setContexts('request_url', request.uri.toString());
-          scope.setContexts('request_method', request.method);
-          scope.setContexts('request_headers', request.headers);
-          scope.setContexts('request_data', request.data);
-          scope.setContexts('response_data', response?.data);
-          scope.setContexts('stack_trace', stackTrace.toString());
-        },
+      LoggerService.error(
+        'Erro ao salvar token de push',
+        error: error,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {
+            'action': 'save_push_token',
+            'request_url': request.uri.toString(),
+            'request_method': request.method,
+            'request_headers': request.headers,
+            'request_data': request.data,
+            'response_data': response?.data,
+            'stack_trace': stackTrace.toString(),
+          },
+          response: {
+            'error_message': error.response?.data?['message'],
+            'status_code': error.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
       );
     }
   }

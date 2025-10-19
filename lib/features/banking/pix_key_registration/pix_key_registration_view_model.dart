@@ -3,12 +3,13 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../qitech_keys.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../models/pix_key_authorization_status.dart';
@@ -76,9 +77,33 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
       // starts polling
       await startPoolingForKycProccessId(kycProcessId: response.id);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data['message'] as String? ??
-          'Erro ao carregar o status da conta';
-      await Sentry.captureException(message, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar o status da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PixKeyRegistrationViewModel',
+          additionalData: {'action': 'get_pix_key_is_authorized'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o status da conta',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar o status da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PixKeyRegistrationViewModel',
+          additionalData: {'action': 'get_pix_key_is_authorized'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
@@ -174,9 +199,33 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
       _pixKeyAuthorizationStatus =
           faceRecognitionRequest.pixKeyAuthorizationStatus;
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data['message'] as String? ??
-          'Erro ao realizar o reconhecimento facial';
-      await Sentry.captureException(message, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao realizar o reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PixKeyRegistrationViewModel',
+          additionalData: {'action': 'retry_face_recognition'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao realizar o reconhecimento facial',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao realizar o reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PixKeyRegistrationViewModel',
+          additionalData: {'action': 'retry_face_recognition'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       loadingNotifier.setLoadingState('face_recognition_loader', false);
     }

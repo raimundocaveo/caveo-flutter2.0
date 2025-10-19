@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
+import '../../../../core/domain/entities/logger_metadata.dart';
 import '../../../../qitech_keys.dart';
+import '../../../../shared/services/logger/logger_service.dart';
 import '../../../../support/extensions/general_extensions.dart';
 import '../../models/pix_key_authorization_status.dart';
 import '../../models/transfer_keys.dart';
@@ -133,8 +133,6 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
 
       final isKeyAuthorized = await registerAuthorizedKey(pixKey);
 
-      debugPrint('isKeyAuthorized: $isKeyAuthorized');
-
       if (!isKeyAuthorized) {
         await doFaceRecognition(pixKey);
         return;
@@ -142,9 +140,33 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
 
       didTapNext?.call(total, pixKey, pixCPFOption!);
     } on DioException catch (e) {
-      final message =
-          e.response?.data['message'] as String? ?? 'Erro ao validar chave Pix';
-      await Sentry.captureException(message);
+      LoggerService.error(
+        'Erro ao validar chave Pix',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestKeyViewModel',
+          additionalData: {'action': 'validate_pix_key'},
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao validar chave Pix',
+            'status_code': e.response?.statusCode,
+            'stack_trace': e.stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao validar chave Pix',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestKeyViewModel',
+          additionalData: {'action': 'validate_pix_key'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       setValidatingKeyState(false);
     }
@@ -223,9 +245,33 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       onNavigateToRegisterNewPixKey?.call(
           total: total, pixKey: pixKey, documentNumber: pixCPFOption!);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data['message'] as String? ??
-          'Erro ao realizar o reconhecimento facial';
-      await Sentry.captureException(message, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao realizar o reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestKeyViewModel',
+          additionalData: {'action': 'do_face_recognition'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao realizar o reconhecimento facial',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao realizar o reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestKeyViewModel',
+          additionalData: {'action': 'do_face_recognition'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 

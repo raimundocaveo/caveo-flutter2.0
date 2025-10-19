@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../support/utils/session_manager.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -176,7 +176,19 @@ class MenuViewModel extends MenuProtocol {
         errorMessage = 'Unknown error occurred';
       }
 
-      await Sentry.captureException(errorMessage, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar se o usuário tem conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'MenuViewModel',
+          additionalData: {'action': 'verify_if_user_has_banking_account'},
+          response: {
+            'error_message': errorMessage,
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 }

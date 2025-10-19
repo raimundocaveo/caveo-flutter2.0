@@ -313,11 +313,6 @@ PODS:
   - SDWebImage (5.21.3):
     - SDWebImage/Core (= 5.21.3)
   - SDWebImage/Core (5.21.3)
-  - Sentry/HybridSDK (8.46.0)
-  - sentry_flutter (8.14.2):
-    - Flutter
-    - FlutterMacOS
-    - Sentry/HybridSDK (= 8.46.0)
   - share_plus (0.0.1):
     - Flutter
   - sqflite (0.0.3):
@@ -372,7 +367,6 @@ DEPENDENCIES:
   - pdfx (from `.symlinks/plugins/pdfx/ios`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
   - qitech_device_scan (from `.symlinks/plugins/qitech_device_scan/ios`)
-  - sentry_flutter (from `.symlinks/plugins/sentry_flutter/ios`)
   - share_plus (from `.symlinks/plugins/share_plus/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/darwin`)
   - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
@@ -425,7 +419,6 @@ SPEC REPOS:
     - PromisesSwift
     - Protobuf
     - SDWebImage
-    - Sentry
     - SwiftyGif
 
 EXTERNAL SOURCES:
@@ -481,8 +474,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
   qitech_device_scan:
     :path: ".symlinks/plugins/qitech_device_scan/ios"
-  sentry_flutter:
-    :path: ".symlinks/plugins/sentry_flutter/ios"
   share_plus:
     :path: ".symlinks/plugins/share_plus/ios"
   sqflite:
@@ -562,8 +553,6 @@ SPEC CHECKSUMS:
   Protobuf: c499fb5777342ab1a918d7d25f591bb0820a6e52
   qitech_device_scan: b44d98f108bcf9ddbd635e4f82331ac40db7dbcd
   SDWebImage: 16309af6d214ba3f77a7c6f6fdda888cb313a50a
-  Sentry: da60d980b197a46db0b35ea12cb8f39af48d8854
-  sentry_flutter: 27892878729f42701297c628eb90e7c6529f3684
   share_plus: 4dfe6f47fc3248e89b3eea0be59a95d0433ebe1a
   sqflite: c35dad70033b8862124f8337cc994a809fcd9fa3
   SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4

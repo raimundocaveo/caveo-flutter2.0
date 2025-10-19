@@ -1,16 +1,17 @@
 import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:result_dart/result_dart.dart' as result_dart;
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../shared/services/logger/logger.dart';
+
 import '../../../api/routes/banking_routes.dart';
 import '../../../core/domain/entities/user_profile.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/services/logger/logger.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
@@ -206,26 +207,46 @@ class HomeViewModel extends HomeProtocol {
 
     try {
       await Future.wait(futures);
+
       _checkTaxesAlert(taxes: bankingTaxes);
 
       LoggerService.info(
         'Conteúdo inicial da home carregado com sucesso',
-        metadata: const LoggerMetadata(
+        metadata: LoggerMetadata(
           resource: 'HomeViewModel',
           additionalData: {'action': 'load_initial_content'},
+          response: {
+            'user_id': userProfile.userId,
+            'user_name': userProfile.name,
+            'user_email': userProfile.email,
+            'user_cpf': userProfile.cpf,
+            'user_crm': userProfile.crm,
+            'user_avatar': userProfile.avatarUrl,
+            'user_business_profile': userProfile.businessProfile.toString(),
+            'user_cadastral_status': userProfile.cadastralStatus,
+            'user_pending_taxes': userProfile.pendingTaxes,
+            'user_has_banking_account': userHasBankingAccount,
+            'user_has_active_banking_account': userHasActiveBankingAccount,
+          },
         ),
       );
-    } on DioException catch (error) {
+    } on DioException catch (error, stackTrace) {
       LoggerService.error(
         'Erro inesperado ao carregar a página inicial',
         error: error,
-        metadata: const LoggerMetadata(
+        metadata: LoggerMetadata(
           resource: 'HomeViewModel',
           additionalData: {'action': 'load_initial_content'},
+          response: {
+            'error_message': error.response?.data?['message'] ??
+                'Erro inesperado ao carregar a página inicial',
+            'status_code': error.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
         ),
       );
+
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
-      await Sentry.captureException(error);
     } finally {
       _changeChartLoading(false);
     }
@@ -233,14 +254,6 @@ class HomeViewModel extends HomeProtocol {
 
   @override
   Future<void> loadContent() async {
-    LoggerService.debug(
-      'Iniciando carregamento do conteúdo da home',
-      metadata: const LoggerMetadata(
-        resource: 'HomeViewModel',
-        additionalData: {'action': 'load_content'},
-      ),
-    );
-
     final futures = [
       verifyIfUserHasBankingAccount(),
       startPollingForAccountStatus(),
@@ -251,25 +264,20 @@ class HomeViewModel extends HomeProtocol {
 
     try {
       await Future.wait(futures);
-      // is required to ensure that the account balance is fetched before checking the automatic payment status
-      await getAutomaticPaymentStatus();
 
-      LoggerService.debug(
-        'Conteúdo da home carregado com sucesso',
-        metadata: const LoggerMetadata(
-          resource: 'HomeViewModel',
-          additionalData: {'action': 'load_content'},
-        ),
-      );
-    } on DioException catch (e) {
+      await getAutomaticPaymentStatus();
+    } on DioException catch (e, stackTrace) {
       LoggerService.error(
-        'Erro ao carregar o status da conta',
+        'Erro ao carregar o conteúdo da home',
         error: e,
         metadata: LoggerMetadata(
           resource: 'HomeViewModel',
           additionalData: {'action': 'load_content'},
           response: {
-            'error_message': e.response?.data?['message'],
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o conteúdo da home',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
           },
         ),
       );
@@ -280,7 +288,9 @@ class HomeViewModel extends HomeProtocol {
 
   Future<void> startPollingForAccountStatus() async {
     _pollingTimerAccountStatus = Timer.periodic(
-        Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
+        Duration(
+          seconds: _poolingIntervalForAccountStatus,
+        ), (timer) async {
       await verifyIfUserHasBankingAccount();
 
       notifyListeners();
@@ -319,7 +329,6 @@ class HomeViewModel extends HomeProtocol {
       'Usuário tocou em descobrir mais',
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {
           'action': 'tap_discover_more',
         },
@@ -334,7 +343,6 @@ class HomeViewModel extends HomeProtocol {
         'Abrindo link externo',
         metadata: LoggerMetadata(
           resource: 'HomeViewModel',
-          userId: _profile?.userId,
           additionalData: {'action': 'open_external_link'},
           response: {'link': link},
         ),
@@ -346,7 +354,6 @@ class HomeViewModel extends HomeProtocol {
         'Não foi possível abrir o link',
         metadata: LoggerMetadata(
           resource: 'HomeViewModel',
-          userId: _profile?.userId,
           additionalData: {'action': 'open_external_link'},
           response: {'link': link},
         ),
@@ -398,7 +405,6 @@ class HomeViewModel extends HomeProtocol {
           'Perfil do usuário carregado com sucesso',
           metadata: LoggerMetadata(
             resource: 'HomeViewModel',
-            userId: profile.userId,
             additionalData: {'action': 'get_profile'},
             response: {
               'user_name': profile.name,
@@ -429,8 +435,6 @@ class HomeViewModel extends HomeProtocol {
             additionalData: {'action': 'get_profile'},
           ),
         );
-
-        debugPrint('Error: $error');
 
         _changeLoading(false);
       },
@@ -507,7 +511,6 @@ class HomeViewModel extends HomeProtocol {
       'Usuário alterou gráfico',
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'chart_change'},
         response: {'new_page': page},
       ),
@@ -521,9 +524,8 @@ class HomeViewModel extends HomeProtocol {
   void didTapMenu() {
     LoggerService.info(
       'Usuário tocou no menu',
-      metadata: LoggerMetadata(
+      metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_menu'},
       ),
     );
@@ -539,7 +541,6 @@ class HomeViewModel extends HomeProtocol {
       'Usuário alterou visibilidade do dinheiro',
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'toggle_money_visibility'},
         response: {'is_visible': newVisibility},
       ),
@@ -553,9 +554,8 @@ class HomeViewModel extends HomeProtocol {
   void didTapMonthClosure() {
     LoggerService.info(
       'Usuário tocou em fechamento mensal',
-      metadata: LoggerMetadata(
+      metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_month_closure'},
       ),
     );
@@ -567,9 +567,8 @@ class HomeViewModel extends HomeProtocol {
   void didTapBankStatement() {
     LoggerService.info(
       'Usuário tocou em extrato bancário',
-      metadata: LoggerMetadata(
+      metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_bank_statement'},
       ),
     );
@@ -581,9 +580,8 @@ class HomeViewModel extends HomeProtocol {
   void didTapInvoices() {
     LoggerService.info(
       'Usuário tocou em notas fiscais',
-      metadata: LoggerMetadata(
+      metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_invoices'},
       ),
     );
@@ -597,7 +595,6 @@ class HomeViewModel extends HomeProtocol {
       'Usuário tocou em transferências',
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_transfers'},
         response: {
           'has_active_banking_account': userHasActiveBankingAccount,
@@ -628,9 +625,8 @@ class HomeViewModel extends HomeProtocol {
   void didTapMonthlyReport() {
     LoggerService.info(
       'Usuário tocou em relatório mensal',
-      metadata: LoggerMetadata(
+      metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_monthly_report'},
       ),
     );
@@ -642,9 +638,8 @@ class HomeViewModel extends HomeProtocol {
   void didTapServices() {
     LoggerService.info(
       'Usuário tocou em serviços',
-      metadata: LoggerMetadata(
+      metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_services'},
       ),
     );
@@ -656,9 +651,8 @@ class HomeViewModel extends HomeProtocol {
   void didTapTaxes() {
     LoggerService.info(
       'Usuário tocou em impostos',
-      metadata: LoggerMetadata(
+      metadata: const LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_taxes'},
       ),
     );
@@ -672,7 +666,6 @@ class HomeViewModel extends HomeProtocol {
       'Usuário tocou em notificações',
       metadata: LoggerMetadata(
         resource: 'HomeViewModel',
-        userId: _profile?.userId,
         additionalData: {'action': 'tap_notifications'},
         response: {'unread_count': totalNotificationsUnread},
       ),
@@ -891,9 +884,33 @@ class HomeViewModel extends HomeProtocol {
 
       _balance = balance;
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o saldo da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_account_balance'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o saldo da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_account_balance'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o saldo da conta',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -903,7 +920,33 @@ class HomeViewModel extends HomeProtocol {
 
       _automaticPayment = response.automaticPayment;
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o status do pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_automatic_payment_status'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o status do pagamento automático',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o status do pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_automatic_payment_status'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -930,9 +973,33 @@ class HomeViewModel extends HomeProtocol {
           bankAccountStatus == BankAccountStatusEnum.active;
       notifyListeners();
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar se o usuário tem uma conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'verify_if_user_has_banking_account'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar se o usuário tem uma conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'verify_if_user_has_banking_account'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao verificar se o usuário tem uma conta bancária',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -955,7 +1022,21 @@ class HomeViewModel extends HomeProtocol {
       _hasPixKey = response.key.isNotNull();
       _pixKey = response.key ?? '';
       notifyListeners();
-    } on DioException catch (_) {}
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar a chave pix',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'fetch_pix_key'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    }
   }
 
   void _checkTaxesAlert({required List<BankingTaxes> taxes}) {
@@ -1003,24 +1084,82 @@ class HomeViewModel extends HomeProtocol {
   }
 
   Future<void> getNotificationsCount() async {
-    final count = await getNotificationsCountUseCase.execute();
-    _totalNotificationsUnread = count;
-    notifyListeners();
+    try {
+      final count = await getNotificationsCountUseCase.execute();
+      _totalNotificationsUnread = count;
+      notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    }
   }
 
   Future<void> getTaxesUseCase() async {
-    final result = await getTaxes.execute();
+    try {
+      final result = await getTaxes.execute();
 
-    bankingTaxes = result;
+      bankingTaxes = result;
 
-    final pending = result.where((element) =>
-        element.status == BankingTaxStatus.pending ||
-        element.status == BankingTaxStatus.expired);
+      final pending = result.where((element) =>
+          element.status == BankingTaxStatus.pending ||
+          element.status == BankingTaxStatus.expired);
 
-    _totalPendingTaxes = pending.fold(0,
-        (previousValue, element) => previousValue + element.value.toDouble());
+      _totalPendingTaxes = pending.fold(0,
+          (previousValue, element) => previousValue + element.value.toDouble());
 
-    notifyListeners();
+      notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    }
   }
 
   @override

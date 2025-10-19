@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../use_cases/get_notifications_use_case.dart';
 import '../use_cases/read_notifications_use_case.dart';
@@ -16,8 +17,8 @@ class NotificationsViewModel extends ChangeNotifier {
   NotificationsViewModel({
     required GetNotificationsUseCase getNotificationsUseCase,
     required ReadNotificationsUseCase readNotificationsUseCase,
-  }) : _getNotificationsUseCase = getNotificationsUseCase,
-       _readNotificationsUseCase = readNotificationsUseCase;
+  })  : _getNotificationsUseCase = getNotificationsUseCase,
+        _readNotificationsUseCase = readNotificationsUseCase;
 
   final List<NotificationItemModel> _notifications = [];
 
@@ -25,7 +26,8 @@ class NotificationsViewModel extends ChangeNotifier {
 
   bool get isLoading => loadingNotifier.getLoadingState('page_loader');
 
-  bool get isUpdatingNotificationsRead => loadingNotifier.getLoadingState('updating_notifications_read');
+  bool get isUpdatingNotificationsRead =>
+      loadingNotifier.getLoadingState('updating_notifications_read');
 
   void toggleSelection(int index) {
     _notifications[index].toggleSelection();
@@ -41,12 +43,25 @@ class NotificationsViewModel extends ChangeNotifier {
       _notifications
         ..clear()
         ..addAll(
-          fetchedNotifications.map((notification) => NotificationItemModel.fromNotification(notification)),
+          fetchedNotifications.map((notification) =>
+              NotificationItemModel.fromNotification(notification)),
         );
 
       notifyListeners();
-    } on DioException catch (e) {
-      debugPrint('Error fetching notifications: $e');
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'NotificationsViewModel',
+          additionalData: {'action': 'fetch_notifications'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
@@ -69,7 +84,10 @@ class NotificationsViewModel extends ChangeNotifier {
       }).toList();
 
       await _readNotificationsUseCase.execute(
-        _notifications.where((notification) => notification.isSelected).map((notification) => notification.id).toList(),
+        _notifications
+            .where((notification) => notification.isSelected)
+            .map((notification) => notification.id)
+            .toList(),
       );
 
       _notifications.clear();
@@ -77,7 +95,19 @@ class NotificationsViewModel extends ChangeNotifier {
 
       notifyListeners();
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao atualizar notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'NotificationsViewModel',
+          additionalData: {'action': 'read_notifications'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       loadingNotifier.setLoadingState('updating_notifications_read', false);
     }

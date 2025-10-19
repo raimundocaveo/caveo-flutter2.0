@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../api/routes/banking_routes.dart';
 import '../../../../api/routes/profile_routes.dart';
+import '../../../../core/domain/entities/logger_metadata.dart';
 import '../../../../shared/models/myself_model.dart';
-import '../../../../support/extensions/date_time_formatter.dart';
+import '../../../../shared/services/logger/logger_service.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../profile/uses_cases/profile_use_case.dart';
 import '../../models/transactions_limits.dart';
@@ -165,7 +165,20 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
       didTapNext?.call(total, pixKey, documentNumber);
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar informações da transferência',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestAmountViewModel',
+          additionalData: {'action': 'get_pix_key'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar informações da transferência',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       showErrorMessage?.call(
           'Erro ao carregar informações da transferência, tente novamente mais tarde');
     }
@@ -246,13 +259,35 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       final balance = await getBankAccountStatusUseCase.getAccountBalance();
       _balance = balance;
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar saldo da conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestAmountViewModel',
+          additionalData: {'action': 'fetch_bank_details'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
 
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting account balance',
-          stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar saldo da conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestAmountViewModel',
+          additionalData: {'action': 'fetch_bank_details'},
+          response: {
+            'error_message':
+                errorMessage ?? 'Erro ao carregar saldo da conta bancária',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -261,7 +296,21 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       return await GetTransactionsLimitsUseCase(routes: BankingRoutes())
           .execute();
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar limites de transações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestAmountViewModel',
+          additionalData: {'action': 'get_transactions_limits'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar limites de transações',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return TransactionsLimits(
         dailyAmountLimit: 0,
         dailyAmountPercentage: 0,
@@ -302,9 +351,37 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
           value: 0, documentNumber: enterpriseDocumentNumber);
 
       notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      _billingError = 'Erro ao buscar faturamento ou simular impostos';
+      LoggerService.error(
+        'Erro ao buscar faturamento ou simular impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestAmountViewModel',
+          additionalData: {'action': 'fetch_billing_and_simulate_taxes'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar faturamento ou simular impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      showErrorMessage?.call(_billingError ?? 'Erro desconhecido');
     } on Exception catch (e, stackTrace) {
       _billingError = 'Erro ao buscar faturamento ou simular impostos';
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar faturamento ou simular impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestAmountViewModel',
+          additionalData: {'action': 'fetch_billing_and_simulate_taxes'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       showErrorMessage?.call(_billingError ?? 'Erro desconhecido');
     } finally {
       setLoadingState(false);

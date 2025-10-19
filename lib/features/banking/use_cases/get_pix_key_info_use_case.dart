@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 
 import '../../../api/routes/banking_routes.dart';
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 
 class GetPixKeyInfoResponse {
   final String? bankCode;
@@ -56,17 +57,40 @@ class GetPixKeyInfoUseCase extends GetPixKeyInfoUseCaseProtocol {
   GetPixKeyInfoUseCase({required this.routes});
 
   @override
-  Future<GetPixKeyInfoResponse?> execute(String pixKey, String documentNumber) async {
-    debugPrint('Getting pix key info...');
-
+  Future<GetPixKeyInfoResponse?> execute(
+      String pixKey, String documentNumber) async {
     try {
       final response = await routes.getPixKeyInfo(pixKey, documentNumber);
 
-      debugPrint('Pix key info response: $response');
-
       return GetPixKeyInfoResponse.fromJson(response);
-    } on DioException catch (e) {
-      debugPrint('Error while getting pix key info: $e');
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar informações da chave Pix',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'GetPixKeyInfoUseCase',
+          additionalData: {'action': 'execute'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar informações da chave Pix',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar informações da chave Pix',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'GetPixKeyInfoUseCase',
+          additionalData: {'action': 'execute'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 }

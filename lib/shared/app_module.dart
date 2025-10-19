@@ -74,7 +74,7 @@ class AppModule extends StatelessWidget {
             context.read<AuthStorage>(),
             context.read<UserRepository>(),
             context.read<UserStorage>(),
-              context.read<TermsRepository>(),
+            context.read<TermsRepository>(),
           ),
         ),
         Provider<PushNotification>(create: (_) => PushNotification()),
@@ -93,6 +93,7 @@ class AppModule extends StatelessWidget {
         }),
         ChangeNotifierProvider<UserProfile>(
           create: (context) => UserProfile(
+            id: 'usuario-nao-logado',
             acceptedTermsOfUse: false,
             hasSubscription: false,
             hasScheduling: false,
@@ -163,7 +164,7 @@ class AppModule extends StatelessWidget {
         Provider<ContactButtonViewModel>(
           create: (context) => ContactButtonViewModel(),
         ),
-        ],
+      ],
       child: const CaveoApp(),
     );
   }

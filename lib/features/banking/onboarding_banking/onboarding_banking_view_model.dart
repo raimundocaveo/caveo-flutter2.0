@@ -6,13 +6,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
 import 'package:provider/provider.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../qitech_keys.dart';
 import '../../../shared/services/auth_service.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/general_extensions.dart';
 import '../../../support/utils/app_routes.dart';
@@ -56,12 +57,44 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       }
 
       return bankAccountStatus;
-    } on Exception catch (e, stackTrace) {
-      if (e is DioException && e.response?.statusCode == 404) {
+    } on DioException catch (e, stackTrace) {
+      if (e.response?.statusCode == 404) {
         return BankAccountStatusEnum.notFound;
       }
 
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar o status da conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingBankingViewModel',
+          additionalData: {
+            'action': 'get_bank_account_status',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o status da conta bancária',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
+      return BankAccountStatusEnum.error;
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar o status da conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingBankingViewModel',
+          additionalData: {
+            'action': 'get_bank_account_status',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
 
       return BankAccountStatusEnum.error;
     } finally {
@@ -127,11 +160,38 @@ class OnboardingBankingViewModel extends ChangeNotifier {
 
       await showFaceRecognition(context, confirmFaceRecognition);
     } on DioException catch (e) {
-      final message = e.response?.data['message'];
+      final message = e.response?.data?['message'] ?? e.message;
 
-      await Sentry.captureException(
-        message,
-        stackTrace: e.stackTrace,
+      LoggerService.error(
+        'Erro ao confirmar o contrato de serviço',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingBankingViewModel',
+          additionalData: {
+            'action': 'confirm_contract_sign',
+          },
+          response: {
+            'error_message':
+                message ?? 'Erro ao confirmar o contrato de serviço: $e',
+            'status_code': e.response?.statusCode,
+            'stack_trace': e.stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao confirmar o contrato de serviço',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingBankingViewModel',
+          additionalData: {
+            'action': 'confirm_contract_sign',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
       );
     }
   }
@@ -206,9 +266,36 @@ class OnboardingBankingViewModel extends ChangeNotifier {
     } on DioException catch (e) {
       final message = e.response?.data?['message'] ?? e.message;
 
-      await Sentry.captureException(
-        message,
-        stackTrace: e.stackTrace,
+      LoggerService.error(
+        'Erro ao realizar o reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingBankingViewModel',
+          additionalData: {
+            'action': 'show_face_recognition',
+          },
+          response: {
+            'error_message':
+                message ?? 'Erro ao realizar o reconhecimento facial: $e',
+            'status_code': e.response?.statusCode,
+            'stack_trace': e.stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao realizar o reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingBankingViewModel',
+          additionalData: {
+            'action': 'show_face_recognition',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
       );
     } finally {
       loadingNotifier.setLoadingState('account_opening_loader', false);
