@@ -146,7 +146,7 @@ class LoginViewModel extends ChangeNotifier {
       LoggerService.error(
         'Login retornou usuário nulo',
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'LoginViewModel',
           additionalData: {
             'email': credentials.email,
             'screen': 'login_screen',
@@ -182,7 +182,7 @@ class LoginViewModel extends ChangeNotifier {
     LoggerService.debug(
       'Tentando redirecionar usuário após login',
       metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION',
+        resource: 'LoginViewModel',
         userId: loggedUser.id,
         additionalData: {
           'email': credentials.email,
@@ -210,7 +210,7 @@ class LoginViewModel extends ChangeNotifier {
         'Falha ao redirecionar usuário após login',
         error: redirect.exceptionOrNull(),
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'LoginViewModel',
           userId: loggedUser.id,
           additionalData: {
             'email': credentials.email,
@@ -236,7 +236,7 @@ class LoginViewModel extends ChangeNotifier {
     LoggerService.info(
       'Usuário redirecionado com sucesso após login',
       metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION',
+        resource: 'LoginViewModel',
         userId: loggedUser.id,
         additionalData: {
           'email': credentials.email,

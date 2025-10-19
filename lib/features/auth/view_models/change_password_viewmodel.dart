@@ -110,7 +110,6 @@ class ChangePasswordViewModel extends ChangeNotifier {
     final session = params.session;
     final otpCode = params.otpCode;
 
-    // Log password update attempt
     LoggerService.logUserAction(
       action: 'password_update_attempt',
       screen: 'change_password_screen',
@@ -128,7 +127,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       LoggerService.error(
         'Password update failed - empty email',
         metadata: const LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'ChangePasswordViewModel',
           additionalData: {
             'action': 'password_update',
             'screen': 'change_password_screen',
@@ -142,7 +141,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       LoggerService.debug(
         'Updating password using OTP method',
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'ChangePasswordViewModel',
           additionalData: {
             'email': email,
             'method': 'otp',
@@ -159,7 +158,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       LoggerService.debug(
         'Updating password using session method',
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'ChangePasswordViewModel',
           additionalData: {
             'email': email,
             'method': 'session',
@@ -176,7 +175,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
       LoggerService.error(
         'Password update failed - no authentication method provided',
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'ChangePasswordViewModel',
           additionalData: {
             'email': email,
             'screen': 'change_password_screen',
@@ -191,7 +190,6 @@ class ChangePasswordViewModel extends ChangeNotifier {
 
     final updatedResultData = updatedResult.getOrNull();
     if (updatedResult is Failure || updatedResultData == null) {
-      // Track failed password update performance
       AuthAnalyticsService.trackAuthPerformance(
         operation: 'password_update',
         duration: stopwatch.elapsed,
@@ -208,7 +206,7 @@ class ChangePasswordViewModel extends ChangeNotifier {
         'Password update failed',
         error: updatedResult.exceptionOrNull(),
         metadata: LoggerMetadata(
-          resource: 'AUTHENTICATION',
+          resource: 'ChangePasswordViewModel',
           additionalData: {
             'email': email,
             'screen': 'change_password_screen',
@@ -219,7 +217,6 @@ class ChangePasswordViewModel extends ChangeNotifier {
       return Failure(updatedResult.exceptionOrNull() as Exception);
     }
 
-    // Track successful password update performance
     AuthAnalyticsService.trackAuthPerformance(
       operation: 'password_update',
       duration: stopwatch.elapsed,
@@ -233,7 +230,6 @@ class ChangePasswordViewModel extends ChangeNotifier {
       },
     );
 
-    // Log successful password update
     LoggerService.logUserAction(
       action: 'password_update_success',
       screen: 'change_password_screen',
@@ -254,11 +250,10 @@ class ChangePasswordViewModel extends ChangeNotifier {
       refreshToken: updatedResultData.refreshToken,
     );
 
-    // Log redirect attempt after password update
     LoggerService.debug(
       'Redirecting user after password update',
       metadata: LoggerMetadata(
-        resource: 'AUTHENTICATION',
+        resource: 'ChangePasswordViewModel',
         userId: updatedResultData.id,
         additionalData: {
           'email': email,

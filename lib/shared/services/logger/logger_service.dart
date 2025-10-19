@@ -1,4 +1,5 @@
 import 'package:datadog_flutter_plugin/datadog_flutter_plugin.dart' as datadog;
+import 'package:dio/dio.dart';
 
 import '../../../core/domain/entities/logger.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
@@ -66,13 +67,14 @@ class LoggerService {
       request: {
         'endpoint': endpoint,
         'method': method,
+        'timestamp': DateTime.now().toIso8601String(),
         if (headers != null) 'headers': headers,
         if (body != null) 'body': body,
         if (queryParameters != null) 'query_parameters': queryParameters,
       },
     );
 
-    info('API Request: $method $endpoint', metadata: metadata);
+    info('🚀 API Request: $method $endpoint', metadata: metadata);
   }
 
   static void logApiResponse({
@@ -83,11 +85,15 @@ class LoggerService {
     Map<String, dynamic>? body,
     Map<String, dynamic>? queryParameters,
     String? userId,
+    Duration? duration,
   }) {
     final metadata = LoggerMetadata(
       resource: 'API_RESPONSE',
       userId: userId,
       response: {
+        'status_code': statusCode,
+        'timestamp': DateTime.now().toIso8601String(),
+        if (duration != null) 'duration_ms': duration.inMilliseconds,
         if (responseData != null) 'data': responseData,
         if (body != null) 'body': body,
         if (queryParameters != null) 'query_parameters': queryParameters,
@@ -95,18 +101,118 @@ class LoggerService {
     );
 
     final level = statusCode >= 400 ? 'error' : 'info';
+    final durationText =
+        duration != null ? ' (${duration.inMilliseconds}ms)' : '';
 
     if (level == 'error') {
       error(
-        'API Response: $method $endpoint - Status: $statusCode',
+        '❌ API Response: $method $endpoint - Status: $statusCode$durationText',
         metadata: metadata,
       );
     } else {
       info(
-        'API Response: $method $endpoint - Status: $statusCode',
+        '✅ API Response: $method $endpoint - Status: $statusCode$durationText',
         metadata: metadata,
       );
     }
+  }
+
+  static void logApiError({
+    required String endpoint,
+    required String method,
+    required int statusCode,
+    Map<String, dynamic>? responseData,
+    required Object error,
+    String? userId,
+    Duration? duration,
+    String? errorType,
+    String? errorMessage,
+  }) {
+    final metadata = LoggerMetadata(
+      resource: 'API_ERROR',
+      userId: userId,
+      response: {
+        'status_code': statusCode,
+        'timestamp': DateTime.now().toIso8601String(),
+        if (duration != null) 'duration_ms': duration.inMilliseconds,
+        if (responseData != null) 'data': responseData,
+        if (errorType != null) 'error_type': errorType,
+        if (errorMessage != null) 'error_message': errorMessage,
+      },
+    );
+
+    final durationText =
+        duration != null ? ' (${duration.inMilliseconds}ms)' : '';
+    final errorTypeText = errorType != null ? ' - $errorType' : '';
+    final statusText =
+        statusCode == 0 ? 'Network Error' : 'Status: $statusCode';
+
+    logger.error(
+      '💥 API Error: $method $endpoint - $statusText$errorTypeText$durationText',
+      error: error,
+      metadata: metadata,
+    );
+  }
+
+  static void logNetworkError({
+    required String endpoint,
+    required String method,
+    required DioException error,
+    String? userId,
+    Duration? duration,
+  }) {
+    final errorType = error.type.toString();
+    final errorMessage = error.message ?? 'Unknown network error';
+
+    String networkErrorDescription;
+    switch (error.type) {
+      case DioExceptionType.connectionTimeout:
+        networkErrorDescription = 'Connection Timeout';
+        break;
+      case DioExceptionType.sendTimeout:
+        networkErrorDescription = 'Send Timeout';
+        break;
+      case DioExceptionType.receiveTimeout:
+        networkErrorDescription = 'Receive Timeout';
+        break;
+      case DioExceptionType.badCertificate:
+        networkErrorDescription = 'SSL Certificate Error';
+        break;
+      case DioExceptionType.connectionError:
+        networkErrorDescription = 'Connection Error';
+        break;
+      case DioExceptionType.cancel:
+        networkErrorDescription = 'Request Cancelled';
+        break;
+      case DioExceptionType.unknown:
+        networkErrorDescription = 'Unknown Network Error';
+        break;
+      default:
+        networkErrorDescription = 'Network Error';
+    }
+
+    final metadata = LoggerMetadata(
+      resource: 'NETWORK_ERROR',
+      userId: userId,
+      additionalData: {
+        'endpoint': endpoint,
+        'method': method,
+        'error_type': errorType,
+        'error_message': errorMessage,
+        'network_error': networkErrorDescription,
+        'timestamp': DateTime.now().toIso8601String(),
+        if (duration != null) 'duration_ms': duration.inMilliseconds,
+      },
+    );
+
+    final durationText =
+        duration != null ? ' (${duration.inMilliseconds}ms)' : '';
+
+    logger.error(
+      '🌐 Network Error: $method $endpoint - $networkErrorDescription$durationText',
+      error: error,
+      metadata: metadata,
+    );
   }
 
   static void logUserAction({
