@@ -50,4 +50,4 @@ const DD_CLIENT_TOKEN = 'pub74ff2cbca2ed7d766b523dd647a8625c';
 
 const DD_RUM_APPLICATION_ID = 'd0a7bf6f-4cdc-4c09-8e98-d8fb044e790a';
 
-const ENVIRONMENT = 'develop';
+const ENVIRONMENT = 'production';
