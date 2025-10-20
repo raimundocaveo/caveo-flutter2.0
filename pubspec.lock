@@ -1421,14 +1421,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
-  qitech_device_scan:
-    dependency: "direct main"
-    description:
-      name: qitech_device_scan
-      sha256: b209612eebb853bd35b78abcfb76dbb7a6ced489059e85daa4719e337a97fabe
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.0.1"
   result_command:
     dependency: "direct main"
     description:

@@ -70,7 +70,6 @@ dependencies:
   easy_pie_chart: ^1.0.1
 
   flutter_kyc_qitech: 0.1.1
-  qitech_device_scan: ^0.0.1
   dartz: ^0.10.1
   badges: ^3.1.2
   result_dart: ^2.0.0
