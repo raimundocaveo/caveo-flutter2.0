@@ -25,6 +25,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   late final AnimationController _animationController;
   late final Animation<double> _animation;
   bool _isImageLoaded = false;
+  ImageStreamListener? _imageStreamListener;
 
   @override
   void initState() {
@@ -37,17 +38,27 @@ class _WelcomeScreenState extends State<WelcomeScreen>
         CurvedAnimation(parent: _animationController, curve: Curves.easeIn);
 
     const image = AssetImage('assets/images/png/welcome_screen_1.png');
-    image.resolve(const ImageConfiguration()).addListener(
-      ImageStreamListener((_, __) {
+    _imageStreamListener = ImageStreamListener((_, __) {
+      if (mounted) {
         setState(() => _isImageLoaded = true);
         _animationController.forward();
-      }),
-    );
+      }
+    });
+    image
+        .resolve(const ImageConfiguration())
+        .addListener(_imageStreamListener!);
   }
 
   @override
   void dispose() {
     _animationController.dispose();
+
+    if (_imageStreamListener != null) {
+      const image = AssetImage('assets/images/png/welcome_screen_1.png');
+      image
+          .resolve(const ImageConfiguration())
+          .removeListener(_imageStreamListener!);
+    }
 
     super.dispose();
   }
@@ -68,7 +79,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                       fit: BoxFit.cover,
                     ),
                   )
-                : const SizedBox.shrink(), // ou um loader/placeholder
+                : const SizedBox.shrink(),
           ),
           Align(
             alignment: Alignment.topCenter,

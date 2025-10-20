@@ -75,9 +75,13 @@ class SessionManager extends SessionManagerProtocol {
 
   @override
   Future<void> deleteSessionWithoutRedirect() async {
-    _user?.toMap().forEach((key, value) async {
-      await _secureStorage.delete(key: key);
-    });
+    final map = _user?.toMap();
+
+    if (map == null) return;
+
+    for (final entry in map.entries) {
+      await _secureStorage.delete(key: entry.key);
+    }
 
     RumUserService.instance.clearUser();
 
@@ -88,6 +92,9 @@ class SessionManager extends SessionManagerProtocol {
   Future<void> removeSession() async {
     await deleteSessionWithoutRedirect();
 
+    // Ensure the session is completely cleared before redirecting
+    _user = null;
+
     MobileRouter.redirectToAuthentication();
   }
 
@@ -95,9 +102,13 @@ class SessionManager extends SessionManagerProtocol {
   Future<void> saveSession(UserSession user) async {
     _user = user;
 
-    user.toMap().forEach((key, value) async {
-      await _secureStorage.write(key: key, value: value.toString());
-    });
+    if (_user == null) return;
+
+    final map = user.toMap();
+
+    for (final entry in map.entries) {
+      await _secureStorage.write(key: entry.key, value: entry.value.toString());
+    }
 
     RumUserService.instance.identifyUser(user);
   }

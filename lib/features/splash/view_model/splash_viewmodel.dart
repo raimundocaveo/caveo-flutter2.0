@@ -7,6 +7,7 @@ import '../../../domain/entities/user.entity.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/services/logger/logger.dart';
 import '../../../shared/use-cases/redirect_page_usecase.dart';
+import '../../../support/utils/session_manager.dart';
 import '../../app_informations/data/model/required_version_response.dart';
 import '../../app_informations/data/repositories/app_informations_repository.dart';
 import '../../auth/services/auth_storage.dart';
@@ -131,6 +132,19 @@ class SplashViewModel {
         additionalData: {'action': 'user_authentication_check'},
       ),
     );
+
+    // Check if we have a valid session first
+    if (!SessionManager.instance.hasSession) {
+      LoggerService.debug(
+        'Nenhuma sessão ativa encontrada',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewModel',
+          additionalData: {'action': 'user_authentication_check'},
+        ),
+      );
+
+      return Failure(Exception('Usuário não autenticado'));
+    }
 
     final storage = await _authStorage.getUser();
 
