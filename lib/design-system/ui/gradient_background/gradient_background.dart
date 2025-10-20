@@ -12,11 +12,10 @@ class HorizontalStretchTransform extends GradientTransform {
     final centerX = bounds.width / 2;
     final centerY = bounds.height;
 
-    final matrix = Matrix4.identity();
-    matrix.setTranslationRaw(centerX, centerY, 0);
-    matrix.scaleByVector3(Vector3(scaleX, 1.0, 1.0));
-    matrix.setTranslationRaw(-centerX, -centerY, 0);
-    return matrix;
+    return Matrix4.identity()
+      ..translateByVector3(Vector3(centerX, centerY, 0.0))
+      ..scaleByVector3(Vector3(scaleX, 1.0, 1.0))
+      ..translateByVector3(Vector3(-centerX, -centerY, 0.0));
   }
 }
 
@@ -37,7 +36,7 @@ class GradientBackground extends StatelessWidget {
           center: Alignment.bottomCenter,
           radius: 1.0,
           colors: [
-            Tokens.colors.digitalBlue.s500.withAlpha((0.15 * 255).toInt()),
+            Tokens.colors.digitalBlue.s500.withOpacity(0.15),
             const Color(0x00004A59),
           ],
           stops: const [0.1, 0.60],
