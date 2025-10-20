@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'config/config_provider.dart';
-import 'core/core.dart';
+import 'core/datadog/datadog_config.dart';
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
 import 'shared/services/logger/logger.dart';
@@ -18,29 +18,16 @@ Future<void> main() async {
   // Inicialize o ConfigProvider antes de qualquer acesso a configs
   ConfigProvider.init();
 
-  // Obtenha o ambiente atual da configuração
-
-  // Inicialize o Datadog com a configuração correta para o ambiente
-  try {
-    await DatadogManager.instance.initialize(
-      DatadogConfig.fromAppConfig(ConfigProvider.instance),
-    );
-  } on Exception catch (e, s) {
-    // Não quebre o app se o Datadog falhar
-    debugPrint('Erro ao inicializar Datadog: $e\n$s');
-  }
-
   await Firebase.initializeApp(
     name: 'caveo',
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  final remoteConfig = RemoteConfigProvider.instance;
+  await RemoteConfigProvider.instance.initialize();
 
-  await remoteConfig.initialize();
-
+  // Inicialize o Datadog com a configuração correta para o ambiente
   await datadog.DatadogSdk.runApp(
-      datadogConfiguration(), datadog.TrackingConsent.granted, () async {
+      DatadogConfig.configuration, datadog.TrackingConsent.granted, () async {
     LoggerService.initialize(
       config: EnvironmentConfig.createLoggerConfig(),
       datadogSdk: datadog.DatadogSdk.instance,
@@ -64,20 +51,4 @@ Future<void> main() async {
 
     runApp(const AppModule());
   });
-}
-
-datadog.DatadogConfiguration datadogConfiguration() {
-  final configuration = datadog.DatadogConfiguration(
-    clientToken: ConfigProvider.instance.datadogClientToken,
-    env: ConfigProvider.instance.env.name,
-    site: datadog.DatadogSite.us1,
-    nativeCrashReportEnabled: true,
-    loggingConfiguration: datadog.DatadogLoggingConfiguration(),
-    rumConfiguration: datadog.DatadogRumConfiguration(
-      applicationId: ConfigProvider.instance.datadogApplicationId,
-    ),
-    firstPartyHosts: ['caveo.com.br'],
-  );
-
-  return configuration;
 }
