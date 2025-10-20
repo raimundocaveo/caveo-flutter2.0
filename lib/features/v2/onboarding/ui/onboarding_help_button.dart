@@ -20,21 +20,11 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
   void initState() {
     super.initState();
     viewModel = Provider.of<HelpButtonViewModel>(context, listen: false);
-    viewModel.helpCommand.addListener(_listenable);
-  }
-
-  void _listenable() {
-    final viewModel = context.read<HelpButtonViewModel>();
-
-    if (viewModel.helpCommand.isFailure) {
-      debugPrint('jkflsjdalkf');
-    }
   }
 
   @override
   void dispose() {
     super.dispose();
-    viewModel.helpCommand.removeListener(_listenable);
   }
 
   @override

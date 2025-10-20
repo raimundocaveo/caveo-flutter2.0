@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import '../../../api/routes/profile_routes.dart';
 import '../../../api/routes/taxes_routes.dart';
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../use_cases/get_user_profile_use_case.dart';
 import '../use_cases/tax_simulator_use_case.dart';
 
@@ -50,7 +51,20 @@ class TaxSimulatorViewModel extends ChangeNotifier {
           await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao obter número do documento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxSimulatorViewModel',
+          additionalData: {'action': 'get_document_number'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao obter número do documento',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return null;
     }
   }
@@ -63,9 +77,35 @@ class TaxSimulatorViewModel extends ChangeNotifier {
           userProfile.enterprises?.first.isNationalSimpleOptant ?? true;
 
       return const Success(unit);
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao obter perfil do usuário',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxSimulatorViewModel',
+          additionalData: {'action': 'get_user_profile'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao obter perfil do usuário',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      return Failure(Exception('Erro ao obter perfil do usuário'));
     } on Exception catch (e, stackTrace) {
-      _error = e.toString();
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao obter perfil do usuário',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxSimulatorViewModel',
+          additionalData: {'action': 'get_user_profile'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return Failure(Exception('Erro ao obter perfil do usuário'));
     } finally {
       notifyListeners();

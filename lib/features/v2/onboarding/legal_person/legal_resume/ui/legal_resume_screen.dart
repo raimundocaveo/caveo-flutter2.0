@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
 
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../design-system/ui/gradient_background/gradient_background.dart';
+import '../../../../../../shared/services/logger/logger.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
@@ -34,6 +36,15 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
   @override
   void initState() {
     super.initState();
+
+    LoggerService.info(
+      'Tela de resumo legal da empresa inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'LegalResumeScreenV2',
+        additionalData: {'action': 'screen_init'},
+      ),
+    );
+
     viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
 
     viewModel.loadCommand.addListener(_listenable);
@@ -45,6 +56,14 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
 
   void _listenable() {
     if (viewModel.loadCommand.isFailure) {
+      LoggerService.error(
+        'Erro ao carregar dados do resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_legal_data'},
+        ),
+      );
+
       showDefaultBottomSheet(
         title: 'Erro ao carregar os dados',
         iconPath: Constants.icRedClosePath,
@@ -56,6 +75,14 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     }
 
     if (viewModel.loadCommand.isSuccess) {
+      LoggerService.info(
+        'Dados do resumo legal carregados com sucesso',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_legal_data'},
+        ),
+      );
+
       viewModel.loadCitiesCommand.execute(
         viewModel.legalPerson.enterpriseOpeningAddress.state,
         viewModel.legalPerson.enterpriseOpeningAddress.city,
@@ -65,14 +92,38 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
 
   void _listenableCities() {
     if (viewModel.loadCitiesCommand.isFailure) {
+      LoggerService.error(
+        'Erro ao carregar cidades no resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_cities'},
+        ),
+      );
+
       showDefaultBottomSheet(
         title: 'Erro ao carregar as cidades',
+      );
+    } else if (viewModel.loadCitiesCommand.isSuccess) {
+      LoggerService.info(
+        'Cidades carregadas com sucesso no resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_cities'},
+        ),
       );
     }
   }
 
   void _listenableSave() {
     if (viewModel.saveCommand.isFailure) {
+      LoggerService.error(
+        'Erro ao salvar dados do resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'save_legal_data'},
+        ),
+      );
+
       showDefaultBottomSheet(
         title: 'Erro ao salvar os dados',
         iconPath: Constants.icRedClosePath,
@@ -84,6 +135,17 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
     }
 
     if (viewModel.saveCommand.isSuccess) {
+      LoggerService.info(
+        'Dados do resumo legal salvos com sucesso',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'save_legal_data'},
+          response: {
+            'next_route': SchedulingFactory.schedulingHomeRoute,
+          },
+        ),
+      );
+
       Navigator.pushNamedAndRemoveUntil(
         context,
         SchedulingFactory.schedulingHomeRoute,

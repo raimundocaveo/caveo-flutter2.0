@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 3.2.4+243
+version: 3.3.3+250
 description: A new Flutter project.
 
 environment:
@@ -66,12 +66,10 @@ dependencies:
   flutter_local_notifications: ^9.9.1
   firebase_app_installations: ^0.2.4+17
   custom_sliding_segmented_control: ^1.8.4
-  sentry_flutter: ^8.10.1
   uuid: ^4.5.1
   easy_pie_chart: ^1.0.1
 
   flutter_kyc_qitech: 0.1.1
-  qitech_device_scan: ^0.0.1
   dartz: ^0.10.1
   badges: ^3.1.2
   result_dart: ^2.0.0
@@ -94,6 +92,7 @@ dependencies:
   infinite_scroll_pagination: ^4.1.0
   month_picker_dialog: ^2.12.0
   device_info_plus: ^9.1.2
+  datadog_flutter_plugin: 2.6.0
 
 dependency_overrides:
   ffi: 2.0.1

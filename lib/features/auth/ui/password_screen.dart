@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:result_command/result_command.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
-import '../../../domain/entities/user.entity.dart';
 import '../view_models/login_viewmodel.dart';
 import 'auth_page_scaffold.dart';
 import 'auth_page_title.dart';
@@ -27,7 +25,6 @@ class _PasswordScreenState extends State<PasswordScreen> {
   @override
   void initState() {
     super.initState();
-
     _focusNode.requestFocus();
     viewModel = Provider.of<LoginViewModel>(context, listen: false);
 
@@ -77,10 +74,10 @@ class _PasswordScreenState extends State<PasswordScreen> {
                 validator: viewModel.credentialsValidation
                     .byField(viewModel.credentials, 'password'),
                 keyboardType: TextInputType.visiblePassword,
-                onTapIcon: () => {
+                onTapIcon: () {
                   setState(() {
                     _isObscured = !_isObscured;
-                  })
+                  });
                 },
                 rightIcon: Icon(
                   _isObscured

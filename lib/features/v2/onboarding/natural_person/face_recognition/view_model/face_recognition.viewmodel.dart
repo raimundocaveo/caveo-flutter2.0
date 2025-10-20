@@ -1,7 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:uuid/uuid.dart';
+import '../../../../../../core/domain/entities/logger_metadata.dart';
+import '../../../../../../shared/services/logger/logger_service.dart';
 import '../../../data/models/onboarding_enums.dart';
 import '../../../data/models/save_answers_request.dart';
 import '../../../data/repositories/onboarding_repository.dart';
@@ -82,8 +85,34 @@ class FaceRecognitionViewModel {
       }
 
       return const Success(unit);
-    } on Exception catch (e) {
-      debugPrint(e.toString());
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao iniciar reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'FaceRecognitionViewModel',
+          additionalData: {'action': 'start_face_recognition'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      return Failure(Exception('Failed to start face recognition'));
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao iniciar reconhecimento facial',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'FaceRecognitionViewModel',
+          additionalData: {'action': 'start_face_recognition'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return Failure(Exception('Failed to start face recognition'));
     }
   }

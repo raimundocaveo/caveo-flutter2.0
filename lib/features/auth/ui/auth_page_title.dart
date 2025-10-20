@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../support/styles/application_colors.dart';
 import '../../../design-system/tokens.dart';
 
 class AuthPageTitle extends StatelessWidget {

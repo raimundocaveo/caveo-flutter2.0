@@ -32,8 +32,6 @@ class MixPanelEventAnalytics extends EventAnalytics<Mixpanel> {
     }
 
     if (kDebugMode) {
-      debugPrint('MixPanel Event: $eventName ${parameters ?? ''}');
-
       return const Success(unit);
     }
 

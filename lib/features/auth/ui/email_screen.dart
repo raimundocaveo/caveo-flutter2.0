@@ -74,8 +74,9 @@ class _EmailScreenState extends State<EmailScreen> {
                 controller: viewModel.emailController,
                 keyboardType: TextInputType.emailAddress,
                 onChanged: viewModel.setEmail,
-                rightIcon: viewModel.emailController.text.isNotEmpty ?
-                const Icon(Icons.close, size: 20) : null,
+                rightIcon: viewModel.emailController.text.isNotEmpty
+                    ? const Icon(Icons.close, size: 20)
+                    : null,
                 autocorrect: false,
                 onTapIcon: () {
                   viewModel.emailController.clear();
@@ -133,7 +134,9 @@ class _EmailScreenState extends State<EmailScreen> {
         null;
 
     return isEmailValid
-        ? () => Navigator.pushNamed(context, '/login/password')
+        ? () {
+            Navigator.pushNamed(context, '/login/password');
+          }
         : null;
   }
 }

@@ -1,7 +1,9 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:sentry/sentry.dart';
 
+import '../../core/domain/entities/logger_metadata.dart';
 import '../../models/user_session.dart';
+import '../../shared/services/logger/logger_service.dart';
+import '../../shared/services/rum/rum_user_service.dart';
 import 'mobile_router.dart';
 
 abstract class SessionManagerProtocol {
@@ -44,13 +46,30 @@ class SessionManager extends SessionManagerProtocol {
         'token': map['token'],
         'crm': map['crm'],
         'avatar': map['avatar'],
-        'userId': map['id'],
+        'userId': map['userId'] ?? map['id'],
+        'id': map['userId'] ?? map['id'],
         'resetPassword': map['resetPassword'] == 'true',
       });
+
+      if (_user != null) {
+        RumUserService.instance.identifyUser(_user!);
+      }
     } on Exception catch (exception, stackTrace) {
-      await Sentry.captureException(exception, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar sessão',
+        error: exception,
+        metadata: LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'verify_session'},
+          response: {
+            'error_message': exception.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       await _secureStorage.deleteAll();
       _user = null;
+      RumUserService.instance.clearUser();
     }
   }
 
@@ -59,6 +78,8 @@ class SessionManager extends SessionManagerProtocol {
     _user?.toMap().forEach((key, value) async {
       await _secureStorage.delete(key: key);
     });
+
+    RumUserService.instance.clearUser();
 
     _user = null;
   }
@@ -77,5 +98,7 @@ class SessionManager extends SessionManagerProtocol {
     user.toMap().forEach((key, value) async {
       await _secureStorage.write(key: key, value: value.toString());
     });
+
+    RumUserService.instance.identifyUser(user);
   }
 }

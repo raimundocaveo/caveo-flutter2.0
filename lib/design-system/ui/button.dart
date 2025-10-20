@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../design-system/tokens.dart';
-import '../../features/v2/onboarding/natural_person/personal_resume/domain/entities/personal_resume_model.dart';
 
 enum ButtonVariant { primary, success, secondary, error, ghost }
 
@@ -17,7 +16,6 @@ class ButtonStyle {
 }
 
 class ButtonWidget extends StatelessWidget {
-  // Button properties
   final ButtonVariant variant;
   final String? text;
   final VoidCallback? onPressed;
@@ -42,7 +40,6 @@ class ButtonWidget extends StatelessWidget {
   });
 
   ButtonStyle getButtonStyle() {
-    // If button is disabled, return disabled style regardless of variant
     if (isDisabled) {
       return ButtonStyle(
         backgroundColor: Tokens.colors.neutral.s200,
@@ -51,7 +48,6 @@ class ButtonWidget extends StatelessWidget {
       );
     }
 
-    // Active button styles based on variant and isFill property
     switch (variant) {
       case ButtonVariant.primary:
         return isFill
@@ -96,7 +92,6 @@ class ButtonWidget extends StatelessWidget {
                 textColor: Tokens.colors.lightBackground.s500,
                 borderSide: BorderSide(
                   color: Tokens.colors.lightBackground.s500,
-                  width: 1,
                 ),
               );
 

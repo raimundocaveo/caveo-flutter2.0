@@ -81,7 +81,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
           );
           return;
         }
-        
+
         await Navigator.pushReplacementNamed(
           context,
           '/reset-password/success',
@@ -138,7 +138,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
             builder: (context, value, child) {
               return UnderlineTextInput(
                 onChanged: (email) => setState(() {
-                  viewModel.email = email;
+                  viewModel.setEmail(email);
                   forgotError.value = null;
                 }),
                 errorText: forgotError.value,
@@ -157,8 +157,9 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
                   viewModel.forgotPasswordCommand.isRunning,
               isLoading: viewModel.forgotPasswordCommand.isRunning,
               variant: ButtonVariant.success,
-              onPressed: () =>
-                  viewModel.forgotPasswordCommand.execute(viewModel.email),
+              onPressed: () {
+                viewModel.forgotPasswordCommand.execute(viewModel.email);
+              },
               text: 'Enviar instruções',
             );
           }),

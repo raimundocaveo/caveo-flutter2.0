@@ -1,7 +1,7 @@
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
-import 'package:sentry/sentry.dart';
-
+import '../../core/domain/entities/logger_metadata.dart';
+import '../../shared/services/logger/logger_service.dart';
 import 'remote_config_values.dart';
 
 abstract class RemoteConfigProviderProtocol {
@@ -28,7 +28,18 @@ class RemoteConfigProvider extends RemoteConfigProviderProtocol {
       ));
       await _remoteConfig.fetchAndActivate();
     } on Exception catch (exception, stackTrace) {
-      await Sentry.captureException(exception, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao inicializar remote config',
+        error: exception,
+        metadata: LoggerMetadata(
+          resource: 'RemoteConfigProvider',
+          additionalData: {'action': 'initialize'},
+          response: {
+            'error_message': exception.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
