@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../support/extensions/string_formatter.dart';
 import '../../localization/localization.dart';
@@ -72,14 +71,17 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   String get companyName => companyData?.name ?? '';
 
   @override
-  String? get comercialName => companyData?.comercialName == '' ? companyData?.name : companyData?.comercialName;
+  String? get comercialName => companyData?.comercialName == ''
+      ? companyData?.name
+      : companyData?.comercialName;
 
   @override
   String get cnpjNumber => _cnpjNumber;
 
   @override
-  String get continueOrFinalizeForm =>
-      _isFinalStep ? l10n.registerPersonFinalizeInputTitle : l10n.registerPersonContinueInputTitle;
+  String get continueOrFinalizeForm => _isFinalStep
+      ? l10n.registerPersonFinalizeInputTitle
+      : l10n.registerPersonContinueInputTitle;
 
   @override
   String get address {
@@ -150,7 +152,6 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
 
   @override
   void updateSecondaryEmail(String email) {
-
     _secondaryEmail = email;
   }
 
@@ -195,7 +196,8 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
           break;
         case 6:
           _errorText = validateEmail(email: _financialEmail);
-          _secondErrorText = validateEmail(email: _secondaryEmail, optional: true);
+          _secondErrorText =
+              validateEmail(email: _secondaryEmail, optional: true);
           _nextStep(isFinalStep: true);
           break;
       }
@@ -264,8 +266,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
         _changeLoadingStatus(false);
         _nextStep();
       },
-      failure: (error) async {
-          await Sentry.captureMessage('Erro ao buscar dados da empresa: ${error.description}');
+      failure: (error) {
         _changeLoadingStatus(false);
         onFailureGetCompanyData?.call(error.description);
       },
@@ -299,8 +300,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
     saveCompanyUseCase.execute(
       client: client,
       success: onFinishForm,
-      failure: (error) async {
-          await Sentry.captureMessage('Erro ao salvar dados da empresa: ${error.description}');
+      failure: (error) {
         onFailureSaveClient?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -320,19 +320,26 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
   }
 
   void _validateCnpj() {
-    _errorText = !_cnpjNumber.isValidCnpj ? l10n.registerCompanyInvalidCnpjInputError : null;
+    _errorText = !_cnpjNumber.isValidCnpj
+        ? l10n.registerCompanyInvalidCnpjInputError
+        : null;
   }
 
   void _validateAddress() {
-    _errorText = _address.isEmpty ? l10n.registerCompanyAddressInputError : null;
+    _errorText =
+        _address.isEmpty ? l10n.registerCompanyAddressInputError : null;
   }
 
   void _validateAddressNumber() {
-    _errorText = _addressNumber.isEmpty ? l10n.registerCompanyAddressNumberInputError : null;
+    _errorText = _addressNumber.isEmpty
+        ? l10n.registerCompanyAddressNumberInputError
+        : null;
   }
 
   void _validateFinancialContact() {
-    _errorText = _financialContact.isEmpty ? l10n.registerCompanyFinancialContactInputError : null;
+    _errorText = _financialContact.isEmpty
+        ? l10n.registerCompanyFinancialContactInputError
+        : null;
   }
 
   String? validateEmail({required String? email, bool? optional}) {

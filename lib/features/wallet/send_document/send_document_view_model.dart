@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../localization/localization.dart';
 import '../../../models/file_request.dart';
@@ -92,8 +91,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
           success: (file) {
             _verifySize(file);
           },
-          failure: (error) async {
-            await Sentry.captureException(error);
+          failure: (error) {
             onFailureSendDocument?.call(error);
           },
         );
@@ -104,8 +102,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
           success: (file) {
             _verifySize(file);
           },
-          failure: (error) async{
-            await Sentry.captureException(error);
+          failure: (error) {
             onFailureSendDocument?.call(error);
           },
         );
@@ -115,8 +112,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
           success: (file) {
             _verifySize(file);
           },
-          failure: (error)async{
-            await Sentry.captureException(error); 
+          failure: (error) {
             onFailureSendDocument?.call(error);
           },
         );
@@ -128,9 +124,13 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   @override
   bool get isDisabledButton {
     final name = _fileName ?? '';
-    final hasSelectType = (_typeDocument.index != 1 && _typeDocument.index != 0);
+    final hasSelectType =
+        (_typeDocument.index != 1 && _typeDocument.index != 0);
 
-    return name.isEmpty || _currentFile == null || _hasSendRequest || hasSelectType;
+    return name.isEmpty ||
+        _currentFile == null ||
+        _hasSendRequest ||
+        hasSelectType;
   }
 
   @override
@@ -160,8 +160,7 @@ class SendDocumentViewModel extends SendDocumentProtocol {
         onTapPreviousStep?.call(document);
         _changeLoadingButtonStatus(false);
       },
-      failure: (error) async{
-        await Sentry.captureMessage('Erro ao enviar documento: ${error.description}');
+      failure: (error) {
         onFailureSendDocument?.call(error.description);
         _changeLoadingButtonStatus(false);
       },

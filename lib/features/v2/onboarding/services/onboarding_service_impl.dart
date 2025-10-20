@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../../shared/services/logger/logger.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../../../support/extensions/async_result_exception.dart';
 import '../data/models/get_opening_cities_response.dart';
@@ -32,10 +32,32 @@ class OnboardingServiceImpl implements OnboardingService {
 
       return Success(GetOpeningStepsResponse.fromJson(response.data));
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar etapa: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'get_current_opening_step',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return Failure(AsyncResultException('Erro ao buscar etapa: $e'));
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar etapa: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'get_current_opening_step',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return Failure(AsyncResultException('Erro ao buscar etapa: $e'));
     }
   }
@@ -59,12 +81,34 @@ class OnboardingServiceImpl implements OnboardingService {
         GetOpeningStepAnswersResponse.fromJson(response.data),
       );
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar informações da empresa: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'get_opening_step_answers',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return Failure(
         AsyncResultException('Erro ao buscar informações da empresa: $e'),
       );
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar informações da empresa: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'get_opening_step_answers',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return Failure(
         AsyncResultException('Erro ao buscar informações da empresa: $e'),
       );
@@ -97,10 +141,32 @@ class OnboardingServiceImpl implements OnboardingService {
         ),
       );
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar cidades: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'get_opening_cities',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return Failure(AsyncResultException('Erro ao buscar cidades: $e'));
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar cidades: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'get_opening_cities',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return Failure(AsyncResultException('Erro ao buscar cidades: $e'));
     }
   }
@@ -119,11 +185,37 @@ class OnboardingServiceImpl implements OnboardingService {
 
       return const Success(unit);
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
-      return Failure(AsyncResultException('Erro ao salvar informações: $e'));
+      LoggerService.error(
+        'Erro ao salvar informações: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'save_opening_step_answers',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
+      return Failure(
+        AsyncResultException('Erro ao salvar informações: $e'),
+      );
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
-      return Failure(AsyncResultException('Erro ao salvar informações: $e'));
+      LoggerService.error(
+        'Erro ao salvar informações: $e',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'OnboardingServiceImpl',
+          additionalData: {
+            'action': 'save_opening_step_answers',
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
+      return Failure(
+        AsyncResultException('Erro ao salvar informações: $e'),
+      );
     }
   }
 }

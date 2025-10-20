@@ -49,7 +49,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
   }
 
   void _onStateChanged() {
-    if (widget.command.isSuccess && !_navigated && mounted) {
+    if (widget.command.value.isSuccess && !_navigated && mounted) {
       _navigated = true;
       Future.delayed(
         const Duration(seconds: 2),
@@ -62,12 +62,12 @@ class _LoadingScreenState extends State<LoadingScreen> {
   }
 
   LoadingState get loadingState {
-    if (widget.command.isRunning) {
+    if (widget.command.value.isRunning) {
       return LoadingState.loading;
-    } else if (widget.command.isFailure) {
+    } else if (widget.command.value.isFailure) {
       showError.value = true;
       return LoadingState.error;
-    } else if (widget.command.isSuccess) {
+    } else if (widget.command.value.isSuccess) {
       return LoadingState.success;
     }
     return LoadingState.loading;
@@ -214,8 +214,8 @@ class _ErrorState extends StatelessWidget {
           animation: viewModel.helpCommand,
           builder: (context, snapshot) {
             return ButtonWidget(
-              isLoading: viewModel.helpCommand.isRunning,
-              isDisabled: viewModel.helpCommand.isRunning,
+              isLoading: viewModel.helpCommand.value.isRunning,
+              isDisabled: viewModel.helpCommand.value.isRunning,
               text: 'Falar com o atendimento',
               onPressed: viewModel.helpCommand.execute,
             );

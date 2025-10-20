@@ -9,7 +9,6 @@ import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../domain/entity/permission_status_entity.dart';
 import '../viewmodel/permissions_viewmodel.dart';
 import 'activity_permissions_tray_description.dart';
-import 'location_permissions_tray_description.dart';
 import 'permissions_list.dart';
 import 'permissions_rouded_footer.dart';
 import 'permissions_title.dart';
@@ -128,7 +127,9 @@ class _PermissionsScreenState extends State<PermissionsScreen>
       await viewModel.checkActivityPermissionStatus();
     }
 
-    final allGranted = Platform.isIOS ? viewModel.activityPermissionStatus.statusGranted : true;
+    final allGranted = Platform.isIOS
+        ? viewModel.activityPermissionStatus.statusGranted
+        : true;
 
     if (allGranted) {
       _handlePermissionsCompleted();

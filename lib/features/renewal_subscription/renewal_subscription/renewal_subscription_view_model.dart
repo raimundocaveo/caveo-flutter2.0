@@ -1,4 +1,3 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../support/utils/constants.dart';
@@ -40,8 +39,7 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
         _changeLoadingStatus(false);
         EventTrigger.triggerEvent(event: Event.visualizouRenovacaoAssinatura);
       },
-      failure: (error) async{
-        await Sentry.captureMessage('Erro ao buscar link de renovação: ${error.description}');
+      failure: (error) {
         onFailureGetLink?.call(error.description);
       },
     );
@@ -51,12 +49,16 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
   void runJavascript() {
     _webViewController.runJavaScript(Constants.removeStripeHeaderScript);
 
-    _webViewController.currentUrl().then((link) => _verifyRenewalSuccess(link ?? ''));
+    _webViewController
+        .currentUrl()
+        .then((link) => _verifyRenewalSuccess(link ?? ''));
   }
 
   @override
   void changeSecondaryLoading() {
-    _webViewController.runJavaScript(Constants.removeStripeHeaderScript).whenComplete(() {
+    _webViewController
+        .runJavaScript(Constants.removeStripeHeaderScript)
+        .whenComplete(() {
       _isSecondLoading = false;
       Future.delayed(const Duration(milliseconds: 500), () {
         notifyListeners();

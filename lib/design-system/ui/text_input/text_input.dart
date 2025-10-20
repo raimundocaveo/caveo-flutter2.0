@@ -41,7 +41,7 @@ abstract class TextInputWidget extends StatefulWidget {
   InputBorder getDefaultBorder();
 
   const TextInputWidget({
-    Key? key,
+    super.key,
     this.label,
     this.helperText,
     this.leftIcon,
@@ -73,7 +73,7 @@ abstract class TextInputWidget extends StatefulWidget {
     this.maxLength,
     this.minLines,
     this.focusNode,
-  }) : super(key: key);
+  });
 
   @override
   State<TextInputWidget> createState() => _TextInputWidgetState();

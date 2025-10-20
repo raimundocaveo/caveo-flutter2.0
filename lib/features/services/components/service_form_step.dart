@@ -5,7 +5,6 @@ import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 
 class ServiceFormStep extends StatelessWidget {
@@ -58,7 +57,8 @@ class ServiceFormStep extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: AppColors.lightBlue.withAlpha(128), // 0.5 * 255 = 127.5
+                      color: AppColors.lightBlue
+                          .withAlpha(128), // 0.5 * 255 = 127.5
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(

@@ -67,6 +67,7 @@ class _EditComplementaryDataDateOfBirthScreenState
             picked.toFormattedString(DateFormatType.shortDisplay);
       }
     } on Exception {
+      if (!context.mounted) return;
       showDefaultBottomSheet(
         context: context,
         title: 'Erro ao abrir o calendário',

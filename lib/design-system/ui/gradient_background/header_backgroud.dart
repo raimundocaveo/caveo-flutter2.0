@@ -39,7 +39,6 @@ class HeaderBackground extends StatelessWidget {
       case PaddingSize.small:
         return Tokens.spacing.s40;
       case PaddingSize.large:
-      default:
         return Tokens.spacing.s56;
     }
   }

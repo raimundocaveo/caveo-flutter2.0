@@ -1,5 +1,3 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../models/month_taxes_simple.dart';
 import '../components/month_item/month_item_view.dart';
 import '../components/month_item/month_item_view_model.dart';
@@ -61,8 +59,7 @@ class YearTaxesViewModel extends YearTaxesProtocol {
         _months = months;
         _changeLoadingStatus();
       },
-      failure: (error) async{
-        await Sentry.captureMessage('Erro ao obter impostos do ano $_year: ${error.description}');
+      failure: (error) {
         _changeLoadingStatus();
         onFailureGetTaxesByYear?.call(error.description);
       },

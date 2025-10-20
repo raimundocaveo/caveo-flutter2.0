@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/domain/entities/logger_metadata.dart';
 import '../../../../features/home/home_factory.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -15,6 +16,7 @@ import '../../../models/cnpj_info_model.dart';
 import '../../../models/empresa_model.dart';
 import '../../../services/empresa_service.dart';
 import '../../../services/ferramenta_service.dart';
+import '../../../services/logger/logger_service.dart';
 import '../../../utils/fieldset.dart';
 import '../../../utils/input.dart';
 import '../../../utils/validators.dart';
@@ -29,7 +31,8 @@ class CompanyForm extends StatefulWidget {
   CompanyFormState createState() => CompanyFormState();
 }
 
-class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin, FormProgressWizard {
+class CompanyFormState extends State<CompanyForm>
+    with TickerProviderStateMixin, FormProgressWizard {
   late TextEditingController documentoController;
   late TextEditingController nomeResponsavelController;
   late TextEditingController telefoneController;
@@ -53,11 +56,14 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
   late CNPJInfo cnpjInfo;
   late CEPInfo cepInfo;
 
-  final cnpjFormatter = MaskTextInputFormatter(mask: '##.###.###/####-##', filter: {'#': RegExp(r'[0-9]')});
+  final cnpjFormatter = MaskTextInputFormatter(
+      mask: '##.###.###/####-##', filter: {'#': RegExp(r'[0-9]')});
 
-  final cepFormatter = MaskTextInputFormatter(mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
+  final cepFormatter = MaskTextInputFormatter(
+      mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
 
-  final phoneFormatter = MaskTextInputFormatter(mask: '(##) #########', filter: {'#': RegExp(r'[0-9]')});
+  final phoneFormatter = MaskTextInputFormatter(
+      mask: '(##) #########', filter: {'#': RegExp(r'[0-9]')});
 
   final checkChar = RegExp(r'[a-zA-Z]+');
   final checkNum = RegExp(r'[0-9]+');
@@ -121,16 +127,28 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
 
   Future<bool> validateCEP() async {
     try {
-      final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
+      final ferramentaService =
+          Provider.of<FerramentaService>(context, listen: false);
       final responseCep = await ferramentaService.consultarCEP(cep!);
       setState(() {
         cepInfo = responseCep;
       });
       return true;
     } on Exception catch (error, stackTrace) {
-      debugPrint(error.toString());
-      debugPrintStack(stackTrace: stackTrace);
-      _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
+      LoggerService.error(
+        'Erro ao validar CEP',
+        error: error,
+        metadata: LoggerMetadata(
+          resource: 'CompanyForm',
+          additionalData: {'action': 'validate_cep'},
+          response: {
+            'error_message': error.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      _showFormErrorDialog(
+          context, 'Erro ao validar CEP', 'Digite um CEP válido');
       return false;
     }
   }
@@ -141,8 +159,10 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
       case 0:
         erroCnpj = null;
         if (documento!.length == 14) {
-          final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
-          final responseCNPJ = await ferramentaService.consultarCNPJ(documento!);
+          final ferramentaService =
+              Provider.of<FerramentaService>(context, listen: false);
+          final responseCNPJ =
+              await ferramentaService.consultarCNPJ(documento!);
 
           try {
             setState(() {
@@ -209,7 +229,8 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
         setState(() {
           //   loadingBar.dismiss();
         });
-        await Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const EmpresaSucesso()));
+        await Navigator.pushReplacement(context,
+            MaterialPageRoute(builder: (context) => const EmpresaSucesso()));
       }
     } on Exception catch (error, stackTrace) {
       debugPrint(error.toString());
@@ -219,12 +240,14 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
 
   @override
   Future<void> onStepSubmit(BuildContext context, {int? index}) async {
-    final ferramentaService = Provider.of<FerramentaService>(context, listen: false);
+    final ferramentaService =
+        Provider.of<FerramentaService>(context, listen: false);
     if (index == 0) {
       if (documento!.length == 14) {
         try {
           if (cnpjInfo.cep!.isNotEmpty) {
-            final responseCep = await ferramentaService.consultarCEP(cnpjInfo.cep!);
+            final responseCep =
+                await ferramentaService.consultarCEP(cnpjInfo.cep!);
             setState(() {
               cepInfo = responseCep;
             });
@@ -251,7 +274,10 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               'Confirme seus dados',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           CNPJDetalhes(
@@ -396,7 +422,8 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
     return 'Cadastro da Empresa';
   }
 
-  void _showFormErrorDialog(BuildContext context, String title, String content) {
+  void _showFormErrorDialog(
+      BuildContext context, String title, String content) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -404,7 +431,8 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
         content: Text(content),
         actions: [
           TextButton(
-            style: TextButton.styleFrom(foregroundColor: Theme.of(context).primaryColor),
+            style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).primaryColor),
             child: Text(
               'OK',
               style: AppFonts.golosTextSemiBold(14, AppColors.white),

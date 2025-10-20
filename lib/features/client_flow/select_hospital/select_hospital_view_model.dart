@@ -1,5 +1,3 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../models/client.dart';
 import '../../../models/company_data.dart';
 import '../../../support/extensions/string_formatter.dart';
@@ -73,8 +71,7 @@ class SelectHospitalViewModel extends SelectHospitalProtocol
         _hospitals.addAll(allClients);
         _changeLoadingStatus(false);
       },
-      failure: (error) async {
-        await Sentry.captureException(error);
+      failure: (error) {
         onFailureGetAllHospitals?.call(error.description);
       },
     );

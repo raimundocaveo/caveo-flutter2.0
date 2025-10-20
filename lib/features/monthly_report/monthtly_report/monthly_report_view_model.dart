@@ -1,8 +1,5 @@
 import 'dart:ui';
 
-
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../design-system/tokens.dart';
 import '../../../localization/localization.dart';
 import '../../../support/enums/state_report.dart';
@@ -25,7 +22,8 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   final MonthlyReportUseCaseProtocol monthlyReportUseCase;
 
   /// Init
-  MonthlyReportViewModel({required this.l10n, required this.monthlyReportUseCase});
+  MonthlyReportViewModel(
+      {required this.l10n, required this.monthlyReportUseCase});
 
   /// MonthlyReportViewModelProtocol - Getters
   @override
@@ -35,7 +33,10 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   String get year => _monthlyReport.year;
 
   @override
-  String get month => DateTime(currentDate.year, int.parse(_monthlyReport.month)).monthName().capitalized();
+  String get month =>
+      DateTime(currentDate.year, int.parse(_monthlyReport.month))
+          .monthName()
+          .capitalized();
 
   @override
   String get dividends => _monthlyReport.dividends.toMoney();
@@ -112,8 +113,7 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
         _monthlyReport = report;
         _changeLoadingStatus(false);
       },
-      failure: (error) async{
-                await Sentry.captureException(error);
+      failure: (error) {
         onFailureGetReport?.call(error.description);
       },
     );

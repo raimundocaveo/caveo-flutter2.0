@@ -456,10 +456,10 @@ class _SelectableInputTileState extends State<SelectableInputTile>
               horizontal: Tokens.spacing.s16, vertical: Tokens.spacing.s12),
           decoration: BoxDecoration(
             border: Border.all(
-                color: hasConfirmed
-                    ? Tokens.colors.success.s500
-                    : Tokens.colors.neutral.s500,
-                ),
+              color: hasConfirmed
+                  ? Tokens.colors.success.s500
+                  : Tokens.colors.neutral.s500,
+            ),
             borderRadius: BorderRadius.circular(16),
             color: Colors.transparent,
           ),
@@ -547,7 +547,7 @@ class _ConfirmPaymentBottomSheetContentState
             onPressed: () async {
               final wasSuccessful = await viewModel.updateTaxStatus();
 
-              if (!mounted) return;
+              if (!context.mounted) return;
 
               if (wasSuccessful) {
                 Navigator.of(context).pop(true);

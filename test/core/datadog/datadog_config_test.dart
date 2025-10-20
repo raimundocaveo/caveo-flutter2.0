@@ -10,6 +10,10 @@ void main() {
         baseUrl: Uri.parse('http://localhost:3000/api'),
         baseAdminUrl: Uri.parse('http://localhost:3000/admin'),
         apiKeyFaceRecon: 'key-local',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       final config = DatadogConfig.fromAppConfig(appConfig);
       expect(config.clientToken, contains('local'));
@@ -25,17 +29,20 @@ void main() {
         baseUrl: Uri.parse('https://api.exemplo.com'),
         baseAdminUrl: Uri.parse('https://admin.exemplo.com'),
         apiKeyFaceRecon: 'key-prod',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       final config = DatadogConfig.fromAppConfig(appConfig);
-  // Aceita token fake para ambiente de produção
-  expect(config.clientToken, anyOf([equals('dummy-token-production'), isNotEmpty]));
+      // Aceita token fake para ambiente de produção
+      expect(config.clientToken,
+          anyOf([equals('dummy-token-production'), isNotEmpty]));
       expect(config.applicationId, contains('prod'));
       expect(config.appConfig.env, Environment.production);
       expect(config.serviceName, contains('production'));
       expect(config.environmentConfig.sampleRateRum, 20.0);
     });
-
-   
 
     test('Propriedades de conveniência refletem o ambiente', () {
       final appConfig = AppConfig(
@@ -43,6 +50,10 @@ void main() {
         baseUrl: Uri.parse('https://api-sandbox.exemplo.com'),
         baseAdminUrl: Uri.parse('https://admin-sandbox.exemplo.com'),
         apiKeyFaceRecon: 'key-sandbox',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       final config = DatadogConfig.fromAppConfig(appConfig);
       expect(config.enableRum, isTrue);

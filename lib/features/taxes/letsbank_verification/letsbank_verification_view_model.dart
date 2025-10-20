@@ -1,6 +1,3 @@
-
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../localization/localization.dart';
 import '../use_cases/send_sms_code_use_case.dart';
 import 'letsbank_verification_view_controller.dart';
@@ -36,16 +33,14 @@ class LetsbankVerificationViewModel extends LetsbankVerificationProtocol {
       success: () {
         _changeLoadingStatus(true);
       },
-      failure: (error) async{
-         await Sentry.captureMessage('Erro ao validar código Letsbank: ${error.description}');
+      failure: (error) {
         onFailurePatch?.call(error.description);
       },
     );
   }
 
   @override
-  void finishedCounterdown() {
-  }
+  void finishedCounterdown() {}
 
   @override
   void updateCode(String code) {

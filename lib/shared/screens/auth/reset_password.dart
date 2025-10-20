@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../features/home/home_factory.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../components/gradient_button.dart';
 import '../../services/auth_service.dart';
+import '../../services/logger/logger_service.dart';
 import '../../utils/input.dart';
 
 class ResetPassword extends StatefulWidget {
@@ -43,7 +45,8 @@ class LoginState extends State<ResetPassword> {
       appBar: AppBar(
         backgroundColor: const Color(0xffF9F9FA),
         elevation: 0,
-        iconTheme: IconThemeData(color: Theme.of(context).textTheme.bodyLarge!.color),
+        iconTheme:
+            IconThemeData(color: Theme.of(context).textTheme.bodyLarge!.color),
       ),
       body: Stack(
         children: [
@@ -63,7 +66,8 @@ class LoginState extends State<ResetPassword> {
         Card(
           elevation: 30,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20), topRight: Radius.circular(20)),
           ),
           margin: EdgeInsets.zero,
           child: Padding(
@@ -79,7 +83,8 @@ class LoginState extends State<ResetPassword> {
                       children: [
                         Text(
                           'Digite sua nova senha',
-                          style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                          style: AppFonts.golosTextSemiBold(
+                              18, AppColors.darkGrey),
                         ),
                         const SizedBox(height: 32.0),
                         _buildPasswordField(),
@@ -110,9 +115,14 @@ class LoginState extends State<ResetPassword> {
         },
         child: loginProgress
             ? FittedBox(
-                child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
+                child: SpinKitThreeBounce(
+                    size: 30, color: Colors.white.withAlpha(100)),
               )
-            : Text('Entrar', style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Colors.white)),
+            : Text('Entrar',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium!
+                    .copyWith(color: Colors.white)),
       ),
     );
   }
@@ -142,11 +152,27 @@ class LoginState extends State<ResetPassword> {
 
       try {
         final Response response = await authService.changePassword(password!);
+        if (!context.mounted) return;
         if (response.statusCode == 200) {
-          await Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
+          await Navigator.pushNamedAndRemoveUntil(
+              context, HomeFactory.route, ModalRoute.withName('/'));
         }
-      } on Exception catch (e) {
-        debugPrint('Login error: $e');
+      } on Exception catch (e, stackTrace) {
+        LoggerService.error(
+          'Erro ao resetar senha',
+          error: e,
+          metadata: LoggerMetadata(
+            resource: 'ResetPassword',
+            additionalData: {'action': 'reset_password'},
+            response: {
+              'error_message': e.toString(),
+              'stack_trace': stackTrace.toString(),
+            },
+          ),
+        );
+
+        if (!context.mounted) return;
+
         await _showLoginErrorDialog(context);
       }
       setState(() {

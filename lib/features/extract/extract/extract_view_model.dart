@@ -1,5 +1,3 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../models/transaction.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../models/extract.dart';
@@ -46,7 +44,6 @@ class ExtractViewModel extends ExtractProtocol {
         _changeLoadingStatus(false);
       },
       failure: (error) async {
-        await Sentry.captureMessage('Erro ao buscar extrato: ${error.description}');
         onFailureGetExtract?.call(error.description);
       },
     );

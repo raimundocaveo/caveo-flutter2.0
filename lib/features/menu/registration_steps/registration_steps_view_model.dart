@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/general_extensions.dart';
@@ -26,7 +25,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
   PageController? _pageScrollController;
   late AnimationController _lottieController;
-  final _indicatorScrollController = AutoScrollController(axis: Axis.horizontal);
+  final _indicatorScrollController =
+      AutoScrollController(axis: Axis.horizontal);
 
   RegistrationStepsViewModel({
     required this.remoteConfig,
@@ -54,7 +54,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   bool get hasFinished => _hasFinished;
 
   @override
-  bool get hasNotViewedInformative => _profile.viewedInformativeDate?.isNull() ?? true;
+  bool get hasNotViewedInformative =>
+      _profile.viewedInformativeDate?.isNull() ?? true;
 
   @override
   List<StepRegistration> get steps => _steps;
@@ -66,19 +67,23 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   AnimationController get lottieController => _lottieController;
 
   @override
-  AutoScrollController get indicatorScrollController => _indicatorScrollController;
+  AutoScrollController get indicatorScrollController =>
+      _indicatorScrollController;
 
   @override
-  set lottieController(AnimationController controller) => _lottieController = controller;
+  set lottieController(AnimationController controller) =>
+      _lottieController = controller;
 
   @override
   String get stepFourCustomButtonLabel {
-    return remoteConfig.getString(RemoteConfigValues.registerStepFourButtonLabel.valueKey);
+    return remoteConfig
+        .getString(RemoteConfigValues.registerStepFourButtonLabel.valueKey);
   }
 
   @override
   void didTapStepFourCustomButton() {
-    final link = remoteConfig.getString(RemoteConfigValues.registerStepFourButtonLink.valueKey);
+    final link = remoteConfig
+        .getString(RemoteConfigValues.registerStepFourButtonLink.valueKey);
     goToExternalLink?.call(link);
   }
 
@@ -96,7 +101,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
   @override
   void verifyScheduling() {
     final hasScheduling = _profile.hasScheduling ?? false;
-    final isCompanyOpeningProfile = _profile.businessProfile == BusinessProfile.companyOpening;
+    final isCompanyOpeningProfile =
+        _profile.businessProfile == BusinessProfile.companyOpening;
     final isDocumentsCollected = _profile.documentsCollected ?? false;
 
     if (isCompanyOpeningProfile && isDocumentsCollected && !hasScheduling) {
@@ -143,8 +149,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _isFromSelectedCities = profile.isFromSaoPaulo ?? false;
         _getStepRegistration();
       },
-      failure: (error) async {
-        await Sentry.captureException(error);
+      failure: (error) {
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -171,8 +176,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
         _showAgreementDialogByCity();
       },
-      failure: (error) async {
-        await Sentry.captureException(error);
+      failure: (error) {
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -206,8 +210,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
         _changeLoadingStatus(false);
       },
-      failure: (error) async {
-        await Sentry.captureException(error);
+      failure: (error) {
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -221,8 +224,7 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _openUrl(url);
         _changeLoadingStatus(false);
       },
-      failure: (error) async {
-                await Sentry.captureException(error);
+      failure: (error) {
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },

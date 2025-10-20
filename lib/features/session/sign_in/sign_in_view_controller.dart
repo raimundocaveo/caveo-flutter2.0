@@ -109,8 +109,9 @@ class _SignInViewControllerState extends State<SignInViewController> {
       final hasUnsignedTerms = termsViewModel.terms.isNotEmpty;
       if (hasUnsignedTerms) {
         if (!mounted) return;
-        
-        await Navigator.pushNamedAndRemoveUntil(context, AppRoutes.terms, (route) => false);
+
+        await Navigator.pushNamedAndRemoveUntil(
+            context, AppRoutes.terms, (route) => false);
         return;
       }
 
@@ -195,6 +196,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
                     authService
                         .passwordReset(recoveryTextController.text.trim())
                         .then((hasEmail) {
+                      if (!context.mounted) return;
                       Navigator.of(context).pop();
 
                       if (hasEmail) {

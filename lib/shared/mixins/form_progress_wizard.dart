@@ -42,9 +42,11 @@ mixin FormProgressWizard {
       );
     }
     if (isFinalStep) {
-      return Text('Finalizar', style: AppFonts.golosTextSemiBold(16, AppColors.white));
+      return Text('Finalizar',
+          style: AppFonts.golosTextSemiBold(16, AppColors.white));
     }
-    return Text('Continuar', style: AppFonts.golosTextSemiBold(16, AppColors.white));
+    return Text('Continuar',
+        style: AppFonts.golosTextSemiBold(16, AppColors.white));
   }
 
   void _onPressBackButton(BuildContext context) {
@@ -99,7 +101,9 @@ mixin FormProgressWizard {
         leading: BackButton(
           color: textBarColor,
           onPressed: () {
-            isFirstStep ? Navigator.pop(context, false) : _onPressBackButton(context);
+            isFirstStep
+                ? Navigator.pop(context, false)
+                : _onPressBackButton(context);
           },
         ),
         actions: [
@@ -152,8 +156,10 @@ mixin FormProgressWizard {
                     ),
                     child: LinearProgressIndicator(
                       value: progress,
-                      valueColor: const AlwaysStoppedAnimation(ApplicationColors.greenMainButton02),
-                      backgroundColor: ApplicationColors.backgroundAppBarDefault,
+                      valueColor: const AlwaysStoppedAnimation(
+                          ApplicationColors.greenMainButton02),
+                      backgroundColor:
+                          ApplicationColors.backgroundAppBarDefault,
                     ),
                   ),
                 ),
@@ -196,12 +202,16 @@ mixin FormProgressWizard {
     validateStep(index: currentStep);
 
     final result = await isValidForm(index: currentStep);
-    if (!result || preventNextPage(index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
+    if (!result ||
+        preventNextPage(
+            index: currentStep, isFirst: isFinalStep, isFinal: isFinalStep)) {
       applyState(() {
         loading = false;
       });
       return;
     }
+
+    if (!context.mounted) return;
 
     if (isFinalStep) {
       onFormSubmit(context);

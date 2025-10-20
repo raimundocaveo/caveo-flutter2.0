@@ -85,7 +85,9 @@ class _OverdueTaxesViewControllerState
       final suporte = Provider.of<AuthService>(context, listen: false);
       final whatsappUrl = await suporte.whatsAppNumber();
 
-      if (mounted) setState(() => _isLoading = false);
+      if (!context.mounted) return;
+
+      setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
         context: context,

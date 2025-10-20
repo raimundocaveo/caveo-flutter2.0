@@ -10,11 +10,15 @@ DatadogConfig buildMockConfig() {
     baseUrl: Uri.parse('http://localhost:3000/api'),
     baseAdminUrl: Uri.parse('http://localhost:3000/admin'),
     apiKeyFaceRecon: 'key-local',
+    datadogClientToken: 'datadogClientToken',
+    datadogApplicationId: 'datadogApplicationId',
+    cognitoClientId: 'cognitoClientId',
+    ipInfoToken: 'ipInfoToken',
   );
   final envConfig = Environment.local.datadogConfig;
   return DatadogConfig(
-    clientToken: 'token',
-    applicationId: 'appId',
+    clientToken: 'datadogClientToken',
+    applicationId: 'datadogApplicationId',
     appConfig: appConfig,
     serviceName: 'service',
     version: '1.0.0',

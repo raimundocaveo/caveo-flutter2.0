@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
@@ -42,7 +41,6 @@ class TermsViewModel extends ChangeNotifier {
       final userInfo = await _handleLoadUserInfo();
 
       if (userInfo.isError()) {
-        await Sentry.captureMessage('Erro ao buscar informações do usuário');
         return Failure(Exception('Erro ao buscar informações do usuário'));
       }
 
@@ -55,10 +53,8 @@ class TermsViewModel extends ChangeNotifier {
 
       return const Success(unit);
     } on DioException catch (e) {
-      await Sentry.captureException(e);
       return Failure(e);
     } on Exception catch (e) {
-      await Sentry.captureException(e);
       return Failure(e);
     }
   }

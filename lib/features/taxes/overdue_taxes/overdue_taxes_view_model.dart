@@ -1,6 +1,3 @@
-
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../localization/localization.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../components/overdue_tax_item/overdue_tax_item_view.dart';
@@ -74,8 +71,7 @@ class OverdueTaxesViewModel extends OverdueTaxesProcol {
 
         setLoading(false);
       },
-      failure: (error) async{
-          await Sentry.captureMessage('Erro ao obter impostos em atraso: ${error.description}');  
+      failure: (error) {
         setLoading(false);
       },
     );

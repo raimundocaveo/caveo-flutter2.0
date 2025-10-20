@@ -47,7 +47,7 @@ class ChangePasswordScreenState extends State<ChangePasswordScreen> {
     if (widget.isNewPasswordRequired == true) {
       return PopScope(
         canPop: false,
-        onPopInvoked: (didPop) {
+        onPopInvokedWithResult: (didPop, result) {
           if (didPop) {
             Navigator.popUntil(
               context,
@@ -72,7 +72,7 @@ class ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Navigator.popUntil(
             context,

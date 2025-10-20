@@ -32,7 +32,7 @@ class InvoiceListWidget extends StatelessWidget {
             itemBuilder: (_, item, __) => InvoiceContainerWidget(
               expectedDate: item.expectedDate,
               enterpriseName: item.businessPayer.name,
-              amount: item.total?.toMoney() ?? 'N/A',
+              amount: item.total.toMoney(),
               status: item.status,
               id: item.id,
               onTap: () {

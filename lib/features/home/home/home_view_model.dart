@@ -26,7 +26,6 @@ import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../banking/use_cases/get_bank_account_use_case.dart';
 import '../../banking/use_cases/get_montly_invoices_data_use_case.dart';
 import '../../banking/use_cases/get_pix_key_use_case.dart';
-import '../../banking/use_cases/get_unsigned_terms_use_case.dart';
 import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';

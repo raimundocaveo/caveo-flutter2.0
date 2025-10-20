@@ -1,9 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
-import '../../../domain/entities/user.entity.dart';
-import '../../../shared/services/storage_service.dart';
-import '../../../support/utils/session_manager.dart';
-import 'package:result_dart/result_dart.dart';
+
 import '../../../domain/entities/user.entity.dart';
 import '../../../shared/services/logger/logger.dart';
 import '../../../shared/services/storage_service.dart';

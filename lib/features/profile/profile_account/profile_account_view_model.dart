@@ -1,6 +1,3 @@
-
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../localization/localization.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
@@ -84,7 +81,9 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
 
   @override
   String get documentNumber {
-    return _hasCompany ? _account.enterprises?.first.documentNumber?.formatAsCnpj() ?? '' : '';
+    return _hasCompany
+        ? _account.enterprises?.first.documentNumber?.formatAsCnpj() ?? ''
+        : '';
   }
 
   @override
@@ -102,7 +101,11 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   List<String> get statesAcronym => BrazilianStates.getStateAcronyms();
 
   Empresa? get _company {
-    if (_account.enterprises?.isNotEmpty ?? false) return _account.enterprises?.first;
+    final hasEnterprises = _account.enterprises?.isNotEmpty ?? false;
+
+    if (hasEnterprises) {
+      return _account.enterprises?.first;
+    }
   }
 
   bool get isNotValidFields {
@@ -110,7 +113,11 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
     _validatePhone();
     notifyListeners();
 
-    final validates = [_errorTextCrmNumber ?? '', _errorTextPhone ?? '', _errorTextCrmUf ?? ''];
+    final validates = [
+      _errorTextCrmNumber ?? '',
+      _errorTextPhone ?? '',
+      _errorTextCrmUf ?? ''
+    ];
 
     return validates.join().isNotEmpty;
   }
@@ -132,8 +139,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         notifyListeners();
         _setLoading(false);
       },
-      failure: (error) async {
-         await Sentry.captureMessage('Erro ao buscar dados do usuário: ${error.description}');
+      failure: (error) {
         onFailureGetAccount?.call(error.description);
         _setLoading(false);
       },
@@ -201,8 +207,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         onSuccessSaveUserData?.call();
         _setLoading(false);
       },
-      failure: (error) async {
-         await Sentry.captureMessage('Erro ao salvar dados do usuário: ${error.description}');
+      failure: (error) {
         onFailureGetAccount?.call(error.description);
         _setLoading(false);
       },
@@ -220,7 +225,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   }
 
   void _validateCrm() {
-    if (_crmNumber.isNotEmpty && _crmNumber.length < 4 || _crmNumber.length > 6) {
+    if (_crmNumber.isNotEmpty && _crmNumber.length < 4 ||
+        _crmNumber.length > 6) {
       _errorTextCrmNumber = l10n.myAccountCrmNumberInputError;
     } else if (_crmState != 'UF' && _crmNumber.isEmpty) {
       _errorTextCrmNumber = l10n.myAccountCrmNumberVoidInputError;
@@ -247,8 +253,7 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   void _stopBilling() {
     stopBillingUseCase.execute(
       id: _account.enterprises?.first.id ?? '',
-      failure: (error)async {
-         await Sentry.captureMessage('Erro ao parar faturamento: ${error.description}');
+      failure: (error) {
         _isLoadingSwitch = false;
         onFailureStopBilling?.call(error.description);
         notifyListeners();

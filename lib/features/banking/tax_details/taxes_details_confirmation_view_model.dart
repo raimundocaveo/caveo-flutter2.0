@@ -1,12 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../models/tax.dart';
 import '../../../shared/services/logger/logger.dart';
-import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';

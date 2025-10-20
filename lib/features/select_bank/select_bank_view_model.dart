@@ -1,5 +1,3 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../models/agency_bank.dart';
 import '../../support/extensions/string_formatter.dart';
 import '../../support/extensions/string_validations.dart';
@@ -8,7 +6,8 @@ import 'bank_item/bank_item_view_model.dart';
 import 'select_bank_view_controller.dart';
 import 'use_cases/get_banks_use_case.dart';
 
-class SelectBankViewModel extends SelectBankProtocol implements BankItemViewModelDelegate {
+class SelectBankViewModel extends SelectBankProtocol
+    implements BankItemViewModelDelegate {
   bool _isLoading = false;
   String _bankName = '';
   final _agenciesBanks = List<AgencyBank>.empty(growable: true);
@@ -34,8 +33,7 @@ class SelectBankViewModel extends SelectBankProtocol implements BankItemViewMode
         _agenciesBanks.addAll(banks);
         _setIsLoading(false);
       },
-      failure: (error) async {
-        await Sentry.captureMessage('Erro ao buscar bancos: ${error.description}');
+      failure: (error) {
         onFailureBanks?.call(error.description);
       },
     );

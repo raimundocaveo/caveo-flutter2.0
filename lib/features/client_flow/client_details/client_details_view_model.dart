@@ -1,6 +1,3 @@
-
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../localization/localization.dart';
 import '../../../models/client.dart';
 import '../components/client_info/client_info_view.dart';
@@ -22,7 +19,8 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
   final Client client;
 
   @override
-  ClientInfoViewModelProtocol get clientInfoViewModel => ClientInfoViewModel(client: client, l10n: l10n);
+  ClientInfoViewModelProtocol get clientInfoViewModel =>
+      ClientInfoViewModel(client: client, l10n: l10n);
 
   @override
   void didTapDeleteClient() {
@@ -43,9 +41,7 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
       success: (_) {
         onSuccessDelete?.call();
       },
-      failure: (error) async {
-        await Sentry.captureException(error);
-
+      failure: (error) {
         onFailureDeleteClient?.call(error.description);
       },
     );

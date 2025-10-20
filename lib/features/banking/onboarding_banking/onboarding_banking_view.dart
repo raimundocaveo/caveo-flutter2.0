@@ -45,7 +45,7 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
         builder: (context, viewModel, child) {
           return PopScope(
             canPop: false,
-            onPopInvoked: (_) async {
+            onPopInvokedWithResult: (didPop, result) async {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 Navigator.pushReplacementNamed(context, HomeFactory.route);
               });

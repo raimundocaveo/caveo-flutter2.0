@@ -66,7 +66,8 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
 
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      ToastAlerts().alertMessage(message: 'Atualizando foto de perfil...', showIcon: false),
+      ToastAlerts().alertMessage(
+          message: 'Atualizando foto de perfil...', showIcon: false),
     );
 
     final newUrl = await context.read<AuthService>().photoUploud('', dataUri);
@@ -75,7 +76,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     if (widget.onImageUpdated != null) {
       await widget.onImageUpdated!();
     } else {
-     await Navigator.pushNamedAndRemoveUntil(
+      await Navigator.pushNamedAndRemoveUntil(
           context, HomeFactory.route, ModalRoute.withName('/'));
     }
   }

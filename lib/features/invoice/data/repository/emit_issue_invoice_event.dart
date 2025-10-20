@@ -7,8 +7,8 @@ import 'issue_invoice_decorator.dart';
 class EmitIssueInvoiceEventDecorator extends IssueInvoiceRepositoryDecorator {
   final EventAnalytics _eventAnalytics;
 
-  EmitIssueInvoiceEventDecorator(
-    GetMostRecentIssueInvoiceRepository repository, {
+  EmitIssueInvoiceEventDecorator({
+    required GetMostRecentIssueInvoiceRepository repository,
     required EventAnalytics eventAnalytics,
   })  : _eventAnalytics = eventAnalytics,
         super(repository);

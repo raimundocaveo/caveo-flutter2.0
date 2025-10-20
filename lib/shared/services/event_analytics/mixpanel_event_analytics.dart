@@ -8,7 +8,10 @@ class MixPanelEventAnalytics extends EventAnalytics<Mixpanel> {
   @override
   AsyncResult<Mixpanel> setup() async {
     try {
-      final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
+      final mixpanel = await Mixpanel.init(
+        Constants.mixPanelToken,
+        trackAutomaticEvents: true,
+      );
 
       return Success(mixpanel);
     } on Exception catch (e) {
@@ -35,7 +38,7 @@ class MixPanelEventAnalytics extends EventAnalytics<Mixpanel> {
       return const Success(unit);
     }
 
-    mixPanel.track(eventName, properties: parameters);
+    await mixPanel.track(eventName, properties: parameters);
 
     return const Success(unit);
   }

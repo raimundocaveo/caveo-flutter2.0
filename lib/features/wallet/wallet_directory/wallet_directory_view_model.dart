@@ -1,5 +1,3 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../support/utils/download_file.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_item/documents_item_view_model.dart';
@@ -9,7 +7,8 @@ import '../use_cases/delete_document_use_case.dart';
 import '../use_cases/get_link_temporary_use_case.dart';
 import 'wallet_directory_view_controller.dart';
 
-class WalletDirectoryViewModel extends WalletDirectoryProtocol implements DocumentItemViewModelDelegate {
+class WalletDirectoryViewModel extends WalletDirectoryProtocol
+    implements DocumentItemViewModelDelegate {
   late WalletDocument _currentDocument;
   bool _hasTemporaryLink = false;
 
@@ -42,8 +41,7 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
   }
 
   @override
-  void didTapShareDocument({required String link}) {
-  }
+  void didTapShareDocument({required String link}) {}
 
   @override
   List<DocumentItemViewModelProtocol> get documentsItemViewModels {
@@ -67,9 +65,8 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
         _hasTemporaryLink = false;
         dismissLoadingFile?.call();
       },
-      failure: () async{
+      failure: () {
         if (!_hasTemporaryLink) {
-          await Sentry.captureMessage('Erro ao baixar documento: ${_currentDocument.link}');
           _getTemporaryLink();
         }
       },
@@ -80,8 +77,7 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
     remoteFile.openFile(
       fileContent: file,
       fileName: _currentDocument.link,
-      failure: () async {
-        await Sentry.captureMessage('Erro ao abrir documento: ${_currentDocument.link}');
+      failure: () {
         onFailureOpenDocument?.call();
       },
     );
@@ -96,8 +92,7 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
         _hasTemporaryLink = true;
         _downloadFile();
       },
-      failure: (error) async {
-        await Sentry.captureMessage('Erro ao obter link temporário do documento: ${_currentDocument.id}');
+      failure: (error) {
         dismissLoadingFile?.call();
         onFailureGetTemporaryLink?.call(error.description);
       },
@@ -120,8 +115,7 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
         _deleteDocument();
         notifyListeners();
       },
-      failure: (error) async {
-        await Sentry.captureMessage('Erro ao deletar documento: ${_currentDocument.id}');
+      failure: (error) {
         onFailureDeleteDocument?.call(error.description);
       },
     );

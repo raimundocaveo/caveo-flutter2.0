@@ -47,8 +47,8 @@ class _EmailScreenState extends State<EmailScreen> {
         focusColor: Tokens.colors.brand.s700,
         hoverColor: Tokens.colors.brand.s700,
         style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.resolveWith((states) {
-            if (states.contains(MaterialState.disabled)) {
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
               return Tokens.colors.neutral.s400;
             }
             return Tokens.colors.brand.s700;

@@ -42,7 +42,8 @@ class _FloatingButtonCaveoState extends State<FloatingButtonCaveo> {
                   callback: () async {
                     // Capturar o contexto antes da operação assíncrona
                     final navigationContext = bottomSheetContext;
-                    await Navigator.of(navigationContext).pushNamed('/ocr_qitech');
+                    await Navigator.of(navigationContext)
+                        .pushNamed('/ocr_qitech');
                   },
                 ),
                 ActionMenu(
@@ -52,12 +53,13 @@ class _FloatingButtonCaveoState extends State<FloatingButtonCaveo> {
                     const companyIsReady = 6;
                     // Capturar o contexto antes da operação assíncrona
                     final navigationContext = bottomSheetContext;
-                    
-                    final hasCompanySet = await CheckFunctions.checkHasCompany(navigationContext);
-                    
+
+                    final hasCompanySet =
+                        await CheckFunctions.checkHasCompany(navigationContext);
+
                     // Verificar se o widget ainda está montado após a operação assíncrona
-                    if (!mounted) return;
-                    
+                    if (!navigationContext.mounted) return;
+
                     if (!hasCompanySet) {
                       await Navigator.pushReplacement(
                         navigationContext,
@@ -65,12 +67,14 @@ class _FloatingButtonCaveoState extends State<FloatingButtonCaveo> {
                       );
                       return;
                     } else if (widget.cadastralStatus == companyIsReady ||
-                        widget.businessProfile == BusinessProfile.accountingExchange) {
-                      await Navigator.pushNamed(navigationContext, '/invoice_list');
+                        widget.businessProfile ==
+                            BusinessProfile.accountingExchange) {
+                      await Navigator.pushNamed(
+                          navigationContext, '/invoice_list');
                       if (!mounted) return;
                       return;
                     }
-                    
+
                     // Verificar se ainda está montado antes de chamar showDialog
                     if (mounted) {
                       widget.showDialog();

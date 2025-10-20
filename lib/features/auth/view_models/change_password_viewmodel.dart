@@ -103,7 +103,6 @@ class ChangePasswordViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _updatePassword(UpdatePasswordParams params) async {
-    final stopwatch = Stopwatch()..start();
     final email = params.email;
     final password = params.password;
     final session = params.session;

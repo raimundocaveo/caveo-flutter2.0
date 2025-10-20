@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_redundant_argument_values
+
 enum LogLevel {
   debug(0),
   info(1),

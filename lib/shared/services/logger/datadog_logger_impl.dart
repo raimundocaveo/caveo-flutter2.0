@@ -55,7 +55,9 @@ class DatadogLoggerImpl implements Logger {
   void debug(String message, {LoggerMetadata? metadata}) {
     if (_config.suppressLogs ||
         !_config.enableDebugLogs ||
-        !_config.shouldLog(LogLevel.debug)) return;
+        !_config.shouldLog(LogLevel.debug)) {
+      return;
+    }
 
     final formattedMetadata = _formatMetadata(metadata);
     _logToConsole('DEBUG', message, formattedMetadata);

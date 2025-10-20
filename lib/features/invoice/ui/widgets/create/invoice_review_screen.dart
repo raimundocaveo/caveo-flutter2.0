@@ -51,10 +51,8 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
       );
 
       Future.microtask(() {
+        if (!context.mounted) return;
         context.read<InvoiceViewModel>().getMostRecentCommand.execute();
-      });
-
-      Future.microtask(() {
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
     }
@@ -78,8 +76,10 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                 children: [
                   ButtonWidget(
                     text: 'Emitir nota fiscal',
-                    isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
-                    isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
+                    isLoading:
+                        invoiceViewModel.createInvoiceCommand.value.isRunning,
+                    isDisabled:
+                        invoiceViewModel.createInvoiceCommand.value.isRunning,
                     onPressed: () {
                       final validating = invoiceViewModel.invoice.validate();
 

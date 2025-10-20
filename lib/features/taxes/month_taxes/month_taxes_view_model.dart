@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../localization/localization.dart';
@@ -87,9 +86,13 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   List<TaxItemViewModelProtocol> get taxesViewModels {
-    return _currentTaxList.map((tax) {
-      return TaxItemViewModel(tax: tax);
-    }).toList().where((element) => element.status != 'Vencido').toList();
+    return _currentTaxList
+        .map((tax) {
+          return TaxItemViewModel(tax: tax);
+        })
+        .toList()
+        .where((element) => element.status != 'Vencido')
+        .toList();
   }
 
   @override
@@ -218,13 +221,11 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         EventTrigger.triggerEvent(event: Event.visualizouImpostos);
         _changeLoadingStatus(false);
       },
-      failure: (error) async {
+      failure: (error) {
         if (error.isSubscriptionActive) {
-          await Sentry.captureMessage('Erro ao obter impostos do mês: ${error.description}');
           onFailureGetMonthTaxes?.call(error.description);
           _changeLoadingStatus(false);
         } else {
-          await Sentry.captureMessage('Erro ao obter impostos do mês (assinatura inativa): ${error.description}');
           verifySubscription?.call(error.isSubscriptionActive);
         }
       },
@@ -240,8 +241,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _isSelectable = false;
       },
       taxesIds: _selectedTaxesIds,
-      failure: (error) async {
-         await Sentry.captureMessage('Erro ao atualizar status dos impostos: ${error.description}');
+      failure: (error) {
         onFailureUpdateTaxesStatus?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -280,7 +280,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   bool _selectableTaxPredicate(Tax tax) {
     return tax.status == TaxStatus.pending;
   }
-  
+
   @override
   void tapExpiredTaxes() {
     onTapExpiredTaxes?.call();

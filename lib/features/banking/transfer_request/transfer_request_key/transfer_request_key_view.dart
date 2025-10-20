@@ -180,7 +180,8 @@ class TransferRequestKeyView extends StatelessWidget {
                   ),
                   Text(
                     keyValue ?? '',
-                    style: AppFonts.golosTextRegular(14, AppColors.baseGreySubtitle),
+                    style: AppFonts.golosTextRegular(
+                        14, AppColors.baseGreySubtitle),
                   ),
                 ],
               ),
@@ -191,12 +192,14 @@ class TransferRequestKeyView extends StatelessWidget {
                 final selectedKeyType = TransferKeyType.values.firstWhere(
                   (e) => e.label == value,
                 );
-                viewModel.updateSelectedKeyType(selectedKeyType, keyValue ?? '');
+                viewModel.updateSelectedKeyType(
+                    selectedKeyType, keyValue ?? '');
                 _focusNode.unfocus();
               },
             ),
           );
-        })..toList(),
+        })
+          ..toList(),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: TextField(

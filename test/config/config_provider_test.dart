@@ -34,6 +34,10 @@ void main() {
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       expect(() => config.validate(), returnsNormally);
     });
@@ -44,6 +48,10 @@ void main() {
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       // dev é válido, então não lança exceção
       expect(() => config.validate(), returnsNormally);
@@ -55,6 +63,10 @@ void main() {
         baseUrl: Uri.parse('invalid-url'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       expect(() => config.validate(), throwsStateError);
     });
@@ -65,6 +77,10 @@ void main() {
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('invalid-url'),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       expect(() => config.validate(), throwsStateError);
     });
@@ -75,11 +91,13 @@ void main() {
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         apiKeyFaceRecon: '',
+        datadogClientToken: 'datadogClientToken',
+        datadogApplicationId: 'datadogApplicationId',
+        cognitoClientId: 'cognitoClientId',
+        ipInfoToken: 'ipInfoToken',
       );
       expect(() => config.validate(), throwsStateError);
     });
-
- 
   });
 
   group('Environment enum', () {
@@ -93,7 +111,11 @@ void main() {
 
     test('parsing é case-insensitive', () {
       final values = [
-        'LOCAL', 'Develop', 'SANDBOX', 'Staging', 'Production', 
+        'LOCAL',
+        'Develop',
+        'SANDBOX',
+        'Staging',
+        'Production',
       ];
       final expected = [
         Environment.local,
@@ -101,7 +123,6 @@ void main() {
         Environment.sandbox,
         Environment.staging,
         Environment.production,
-       
       ];
       for (var i = 0; i < values.length; i++) {
         final env = Environment.values.firstWhere(

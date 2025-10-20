@@ -1,6 +1,3 @@
-
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../localization/localization.dart';
 import '../../../models/client.dart';
 import '../../../models/editable_form_arguments.dart';
@@ -196,8 +193,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
         );
         onCreationSuccess?.call();
       },
-      failure: (error) async {
-        await Sentry.captureMessage('Erro ao criar serviço: ${error.description}');
+      failure: (error) {
         onFailure?.call(error.description);
       },
       onComplete: () => _setLoading(false),
@@ -229,8 +225,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
         );
         onDeleteSuccess?.call();
       },
-      failure: (error) async {
-        await Sentry.captureMessage('Erro ao deletar serviço: ${error.description}');
+      failure: (error) {
         onFailure?.call(error.description);
       },
       onComplete: () => _setDeleteLoading(false),
@@ -248,8 +243,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
         );
         _editMode = false;
       },
-      failure: (error) async {
-        await Sentry.captureMessage('Erro ao editar serviço: ${error.description}');
+      failure: (error) {
         onFailure?.call(error.description);
       },
       onComplete: () => _setLoading(false),

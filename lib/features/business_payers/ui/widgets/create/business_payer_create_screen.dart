@@ -63,17 +63,17 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
   }
 
   void _listenableConsultEnterprise() {
-    if (_viewModel.consultEnterpriseCommand.isSuccess) {
+    if (_viewModel.consultEnterpriseCommand.value.isSuccess) {
       handleCanCreatePayer();
     }
   }
 
   void _listenableCanCreatePayer() {
-    if (_viewModel.canCreatePayerCommand.isSuccess) {
+    if (_viewModel.canCreatePayerCommand.value.isSuccess) {
       Navigator.of(context).pushNamed(AppRoutes.businessPayerResume);
     }
 
-    if (_viewModel.canCreatePayerCommand.isFailure) {
+    if (_viewModel.canCreatePayerCommand.value.isFailure) {
       showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -99,10 +99,10 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
                 animation: _viewModel.getPayerByDocumentNumberCommand,
                 builder: (context, snapshot) {
                   return ButtonWidget(
-                    isDisabled:
-                        _viewModel.getPayerByDocumentNumberCommand.isRunning,
-                    isLoading:
-                        _viewModel.getPayerByDocumentNumberCommand.isRunning,
+                    isDisabled: _viewModel
+                        .getPayerByDocumentNumberCommand.value.isRunning,
+                    isLoading: _viewModel
+                        .getPayerByDocumentNumberCommand.value.isRunning,
                     onPressed: () {
                       _viewModel.getPayerByDocumentNumberCommand.execute(
                         cnpj.replaceAll(RegExp(r'\D'), ''),
@@ -130,7 +130,7 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
   }
 
   void _handleContinueWithExistingPayer() {
-    if (!_viewModel.getPayerByDocumentNumberCommand.isSuccess) {
+    if (!_viewModel.getPayerByDocumentNumberCommand.value.isSuccess) {
       return;
     }
 
@@ -196,8 +196,8 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
               builder: (context, snapshot) {
                 return UnderlineTextInput(
                   hintText: '00.000.000/0001-01',
-                  error: viewModel.consultEnterpriseCommand.isFailure,
-                  errorText: viewModel.consultEnterpriseCommand.isFailure
+                  error: viewModel.consultEnterpriseCommand.value.isFailure,
+                  errorText: viewModel.consultEnterpriseCommand.value.isFailure
                       ? 'CNPJ inválido'
                       : null,
                   keyboardType: TextInputType.number,
@@ -231,8 +231,8 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
           ]),
           builder: (context, snapshot) {
             return IconButtonWidget(
-              isLoading: viewModel.consultEnterpriseCommand.isRunning ||
-                  viewModel.canCreatePayerCommand.isRunning,
+              isLoading: viewModel.consultEnterpriseCommand.value.isRunning ||
+                  viewModel.canCreatePayerCommand.value.isRunning,
               onPressed: () {
                 viewModel.consultEnterpriseCommand.reset();
                 viewModel.consultEnterpriseCommand.execute(

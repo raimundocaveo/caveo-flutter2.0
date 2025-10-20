@@ -1,8 +1,7 @@
-
-import 'package:sentry_flutter/sentry_flutter.dart';
-
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../localization/localization.dart';
 import '../../../models/client.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -102,8 +101,18 @@ class SelectClientViewModel extends SelectClientProtocol {
         _currentTypePerson = l10n.legalPersonLabel;
         _changeLoadingStatus(false);
       },
-      failure: (error) async{
-        await Sentry.captureException(error);
+      failure: (error) async {
+        LoggerService.error(
+          'Erro ao buscar clientes',
+          error: error,
+          metadata: LoggerMetadata(
+            resource: 'SelectClientViewModel',
+            additionalData: {
+              'action': 'get_all_clients',
+            },
+          ),
+        );
+
         onFailureGetAllClients?.call(error.description);
       },
     );

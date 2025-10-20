@@ -265,8 +265,9 @@ class _ChangePasswordSuccessScreenState
                         return ButtonWidget(
                           isDisabled: isFormKeyValid == false ||
                               isFormValid == false ||
-                              viewModel.updatePasswordCommand.isRunning,
-                          isLoading: viewModel.updatePasswordCommand.isRunning,
+                              viewModel.updatePasswordCommand.value.isRunning,
+                          isLoading:
+                              viewModel.updatePasswordCommand.value.isRunning,
                           onPressed: () async {
                             final remoteConfig = RemoteConfigProvider.instance;
                             final useCognitoAuth = remoteConfig.getBoolean(

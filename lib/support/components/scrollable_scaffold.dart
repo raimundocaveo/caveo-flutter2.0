@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import '../../design-system/tokens.dart';
 import 'default_new_scaffold.dart';
 

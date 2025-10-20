@@ -49,7 +49,7 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
   @override
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
-    if (_viewModel.getPersonalPayerListCommand.isFailure) {
+    if (_viewModel.getPersonalPayerListCommand.value.isFailure) {
       return const Center(
         child: Text('Erro ao carregar clientes'),
       );

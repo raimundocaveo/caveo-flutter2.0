@@ -29,7 +29,7 @@ class _RoundedFooterState extends State<RoundedFooter> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.07),
+            color: Colors.black.withValues(alpha: 0.07),
             blurRadius: 15,
             offset: const Offset(0, -1),
           ),

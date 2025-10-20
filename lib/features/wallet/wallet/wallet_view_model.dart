@@ -1,5 +1,3 @@
-import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../support/enums/document_subtype.dart';
 import '../../../support/enums/document_type.dart';
 import '../../../support/utils/constants.dart';
@@ -17,7 +15,8 @@ import '../use_cases/get_documents_use_case.dart';
 import '../use_cases/get_link_temporary_use_case.dart';
 import 'wallet_view_controller.dart';
 
-class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDelegate {
+class WalletViewModel extends WalletProtocol
+    implements DocumentItemViewModelDelegate {
   // Private Properties
   WalletStruct? _walletStruct;
   BusinessDocuments? _businessDocuments;
@@ -112,8 +111,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
         _changeLoadingStatus(false);
         EventTrigger.triggerEvent(event: Event.visualizouCarteira);
       },
-      failure: (error) async {
-        await Sentry.captureMessage('Erro ao obter documentos da carteira: ${error.description}');
+      failure: (error) {
         onFailureGetDocuments?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -130,7 +128,8 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
     final arguments = DocumentArguments(
       enterpriseId: enterpriseId,
       hasEnablePayslip: _walletStruct?.hasEnablePayslip ?? false,
-      limitSizeDocument: _walletStruct?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
+      limitSizeDocument:
+          _walletStruct?.limitSizeDocument ?? Constants.maxBytesLenghtFile,
     );
     EventTrigger.triggerEvent(event: Event.clicouAddDocCarteira);
 
@@ -170,8 +169,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
         _deleteDocument();
         notifyListeners();
       },
-      failure: (error)  async {
-        await Sentry.captureMessage('Erro ao deletar documento da carteira: ${error.description}');
+      failure: (error) {
         onFailureDeleteDocument?.call(error.description);
       },
     );
@@ -184,8 +182,7 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
   }
 
   @override
-  void didTapShareDocument({required String link}) {
-  }
+  void didTapShareDocument({required String link}) {}
 
   @override
   void includeNewDocument(WalletDocument document) {
@@ -256,10 +253,12 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
         break;
       case DocumentType.company:
         if (_currentDocument.subtype == DocumentSubtype.statements) {
-          final index = _businessDocuments?.statements.indexOf(_currentDocument) ?? 0;
+          final index =
+              _businessDocuments?.statements.indexOf(_currentDocument) ?? 0;
           _businessDocuments?.statements.elementAt(index).link = newLink;
         } else {
-          final index = _businessDocuments?.documents.indexOf(_currentDocument) ?? 0;
+          final index =
+              _businessDocuments?.documents.indexOf(_currentDocument) ?? 0;
           _businessDocuments?.documents.elementAt(index).link = newLink;
         }
         break;

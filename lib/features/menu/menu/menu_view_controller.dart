@@ -12,7 +12,6 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../bank_data/di/bank_data_factory.dart';
-import '../../client_flow/select_client/select_client_view_controller.dart';
 import '../../profile/profile_account_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import '../registration_steps/registration_steps_view_controller.dart';
