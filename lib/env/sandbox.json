@@ -10,5 +10,9 @@
   "BASE_API_PAINEL_ADMIN_API": "https://api.sandbox.caveo.com.br/painel-admin-api/api",
   "BASE_API_ACCOUNTING": "https://api.sandbox.caveo.com.br/caveo-accounting",
   "API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION": "23feb744-9cfb-4901-99d6-08d7caf88ec2",
-  "API_KEY_OCR": "49a000e6-0385-4d26-bfef-3ead996b1f6c"
+  "API_KEY_OCR": "49a000e6-0385-4d26-bfef-3ead996b1f6c",
+  "COGNITO_CLIENT_ID": "17vgaruvoknb2dk2mn78khvirk",
+  "IP_INFO_TOKEN": "e008bc4f1a00f0",
+  "DD_CLIENT_TOKEN": "pub74ff2cbca2ed7d766b523dd647a8625c",
+  "DD_RUM_APPLICATION_ID": "d0a7bf6f-4cdc-4c09-8e98-d8fb044e790a"
 }

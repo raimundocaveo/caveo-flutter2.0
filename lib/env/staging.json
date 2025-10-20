@@ -10,5 +10,9 @@
   "BASE_API_PAINEL_ADMIN_API": "https://api.staging.caveo.com.br/painel-admin-api/api",
   "BASE_API_ACCOUNTING": "https://api.staging.caveo.com.br/caveo-accounting",
   "API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION": "b3f6d6a4-46ff-4a06-98d3-0c7d262e1f07",
-  "API_KEY_OCR": "0b8582b8-3dcc-449f-be42-c4c49bc46b1c"
+  "API_KEY_OCR": "0b8582b8-3dcc-449f-be42-c4c49bc46b1c",
+  "COGNITO_CLIENT_ID": "54g2s7kdtf9p0mfp2cau2unq7s",
+  "IP_INFO_TOKEN": "e008bc4f1a00f0",
+  "DD_CLIENT_TOKEN": "pub74ff2cbca2ed7d766b523dd647a8625c",
+  "DD_RUM_APPLICATION_ID": "d0a7bf6f-4cdc-4c09-8e98-d8fb044e790a"
 }
