@@ -97,7 +97,6 @@ class BusinessPayerViewModel extends ChangeNotifier {
 
     return response.fold(
       (success) {
-        pagingController.refresh();
         notifyListeners();
         return const Success(unit);
       },

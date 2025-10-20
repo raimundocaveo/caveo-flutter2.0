@@ -6,6 +6,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/utils/accounting_app_routes.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../business_payers/ui/widgets/edit/delete_payer_widget.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
@@ -83,7 +84,22 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                           arguments: item.id,
                         );
                       },
-                      onDeleteTap: () {},
+                      onDeleteTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          elevation: 0,
+                          builder: (_) {
+                            return DeletePayerWidget(
+                              payerId: item.id,
+                              payerName: item.name,
+                              onDeleteSuccess: () {
+                                _viewModel.pagingController.refresh();
+                              },
+                            );
+                          },
+                        );
+                      },
                     ),
                   ],
                   onTap: () {

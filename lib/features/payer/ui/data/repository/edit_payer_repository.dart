@@ -7,6 +7,7 @@ class Address {
   final String? number;
   final String? state;
   final String? street;
+  final String? complement;
 
   Address({
     required this.cep,
@@ -15,6 +16,7 @@ class Address {
     required this.number,
     required this.state,
     required this.street,
+    required this.complement,
   });
 }
 

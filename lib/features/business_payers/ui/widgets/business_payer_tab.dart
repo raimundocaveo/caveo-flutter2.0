@@ -101,6 +101,9 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                             return DeletePayerWidget(
                               payerId: item.id,
                               payerName: item.name,
+                              onDeleteSuccess: () {
+                                _viewModel.pagingController.refresh();
+                              },
                             );
                           },
                         );

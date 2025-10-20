@@ -10,10 +10,12 @@ import '../../view_model/business_payer_viewmodel.dart';
 class DeletePayerWidget extends StatefulWidget {
   final String payerName;
   final String payerId;
+  final VoidCallback onDeleteSuccess;
   const DeletePayerWidget({
     super.key,
     required this.payerName,
     required this.payerId,
+    required this.onDeleteSuccess,
   });
 
   @override
@@ -21,6 +23,27 @@ class DeletePayerWidget extends StatefulWidget {
 }
 
 class _DeletePayerWidgetState extends State<DeletePayerWidget> {
+  late final BusinessPayerViewModel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = context.read<BusinessPayerViewModel>();
+    _viewModel.deletePayerCommand.addListener(_listenerDeletePayer);
+  }
+
+  void _listenerDeletePayer() {
+    if (_viewModel.deletePayerCommand.isSuccess) {
+      widget.onDeleteSuccess();
+    }
+  }
+
+  @override
+  void dispose() {
+    _viewModel.deletePayerCommand.removeListener(_listenerDeletePayer);
+    super.dispose();
+  }
+
   void navigateToErrorScreen() {
     Navigator.of(context).pop();
     Navigator.pushNamed(

@@ -56,9 +56,10 @@ class EditPayerRepositoryImpl implements EditPayerRepository {
       '/general/payer/$payerId',
       body: {
         if (name != null) 'name': name,
-        if (cpf != null) 'documentNumber': cpf,
+        if (cpf != null) 'cpf': cpf,
         if (address?.cep != null) 'cep': address?.cep,
         if (address?.city != null) 'city': address?.city,
+        if (address?.complement != null) 'complement': address?.complement,
         if (address?.neighborhood != null)
           'neighborhood': address?.neighborhood,
         if (address?.number != null) 'number': address?.number,

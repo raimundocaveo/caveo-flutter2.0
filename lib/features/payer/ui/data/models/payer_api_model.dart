@@ -8,6 +8,8 @@ class PayerAPIModel {
   final String zipCode;
   final String neighborhood;
   final String acronym;
+  final String city;
+  final String? complement;
 
   PayerAPIModel({
     required this.documentNumber,
@@ -19,12 +21,14 @@ class PayerAPIModel {
     required this.zipCode,
     required this.neighborhood,
     required this.acronym,
+    required this.city,
+    this.complement,
   });
 
   String get fullAddress {
     final numberPart = number.isNotEmpty ? ', $number' : '';
     final neighborhoodPart = neighborhood.isNotEmpty ? ' - $neighborhood' : '';
-    final cityPart = acronym.isNotEmpty ? ' - $acronym' : '';
+    final cityPart = city.isNotEmpty ? ' - $city' : '';
 
     return '$street$numberPart$neighborhoodPart$cityPart, $zipCode';
   }
@@ -34,6 +38,7 @@ class PayerAPIModel {
         (json['cpf'] != null && json['cpf'].toString().isNotEmpty);
     return PayerAPIModel(
       documentNumber: isNotEmptyCPF ? json['cpf'] : json['cnpj'],
+      city: json['city'] ?? '',
       name: json['name'],
       email: json['email'],
       id: json['id'],
@@ -42,6 +47,7 @@ class PayerAPIModel {
       zipCode: json['cep'] ?? '',
       neighborhood: json['neighborhood'] ?? '',
       acronym: json['uf'] ?? '',
+      complement: json['complement'],
     );
   }
 }
