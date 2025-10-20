@@ -307,9 +307,6 @@ PODS:
   - PromisesSwift (2.4.0):
     - PromisesObjC (= 2.4.0)
   - Protobuf (4.33.0)
-  - qitech_device_scan (0.0.1):
-    - Flutter
-    - ZaigIosDeviceScan (= 1.3.7)
   - SDWebImage (5.21.3):
     - SDWebImage/Core (= 5.21.3)
   - SDWebImage/Core (5.21.3)
@@ -366,7 +363,6 @@ DEPENDENCIES:
   - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - pdfx (from `.symlinks/plugins/pdfx/ios`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
-  - qitech_device_scan (from `.symlinks/plugins/qitech_device_scan/ios`)
   - share_plus (from `.symlinks/plugins/share_plus/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/darwin`)
   - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
@@ -472,8 +468,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/pdfx/ios"
   permission_handler_apple:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
-  qitech_device_scan:
-    :path: ".symlinks/plugins/qitech_device_scan/ios"
   share_plus:
     :path: ".symlinks/plugins/share_plus/ios"
   sqflite:
@@ -551,7 +545,6 @@ SPEC CHECKSUMS:
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
   Protobuf: c499fb5777342ab1a918d7d25f591bb0820a6e52
-  qitech_device_scan: b44d98f108bcf9ddbd635e4f82331ac40db7dbcd
   SDWebImage: 16309af6d214ba3f77a7c6f6fdda888cb313a50a
   share_plus: 4dfe6f47fc3248e89b3eea0be59a95d0433ebe1a
   sqflite: c35dad70033b8862124f8337cc994a809fcd9fa3
