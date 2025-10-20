@@ -11,7 +11,7 @@ final class DocumentFormRedirectHandler extends AbstractRedirectHandler
       return await super.handle(data);
     }
 
-    if (!data.documentsCollected!) {
+    if (data.documentsCollected != true) {
       await MobileRouter.navigatorKey.currentState?.pushNamedAndRemoveUntil(
           '/onboarding', (route) => false,
           arguments: data);

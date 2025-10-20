@@ -1,13 +1,18 @@
 import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:result_dart/result_dart.dart' as result_dart;
 import 'package:url_launcher/url_launcher.dart';
-import '../../../api/routes/banking_routes.dart';
+
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../core/domain/entities/user_profile.dart';
 import '../../../localization/localization.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/services/logger/logger_service.dart';
+import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
@@ -26,6 +31,7 @@ import '../../banking/use_cases/get_user_profile_use_case.dart';
 import '../../banking/use_cases/send_face_recognition_key_use_case.dart';
 import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
+import '../../invoice/data/repository/current_billing_repository.dart';
 import '../../notifications/use_cases/get_notifications_count_use_case.dart';
 import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -75,6 +81,8 @@ class HomeViewModel extends HomeProtocol {
   final GetNotificationsCountUseCaseProtocol getNotificationsCountUseCase;
   final GetAllTaxesUseCase getTaxes;
   final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
+  final CurrentBillingRepository currentBillingRepository;
+  final UserProfile userProfile;
 
   HomeViewModel({
     required this.l10n,
@@ -91,6 +99,8 @@ class HomeViewModel extends HomeProtocol {
     required this.getNotificationsCountUseCase,
     required this.getTaxes,
     required this.getAutomaticPaymentStatusUseCase,
+    required this.userProfile,
+    required this.currentBillingRepository,
   });
 
   @override
@@ -180,11 +190,31 @@ class HomeViewModel extends HomeProtocol {
 
   @override
   Future<void> loadInitialContent() async {
+    final stopwatch = Stopwatch()..start();
+
+    LoggerService.info(
+      'Iniciando carregamento do conteúdo inicial da home',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'load_initial_content'},
+      ),
+    );
+
+    // Track initial content loading start
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_initial_load',
+      action: 'started',
+      additionalData: {
+        'screen': 'home_screen',
+        'user_id': userProfile.userId,
+        'user_name': userProfile.name,
+        'user_email': userProfile.email,
+      },
+    );
+
     final futures = [
       Future(() => getProfile()),
       fetchPixKey(),
-      verifyIfUserHasBankingAccount(),
-      startPollingForAccountStatus(),
       getNotificationsCount(),
       getTaxesUseCase(),
       loadContent(),
@@ -192,15 +222,75 @@ class HomeViewModel extends HomeProtocol {
 
     try {
       await Future.wait(futures);
-      _checkTaxesAlert(taxes: bankingTaxes);
-    } on DioException catch (e, stackTrace) {
-      debugPrint('Error: $e');
-      final message = e.response?.data['message'] as String? ??
-          'Erro ao carregar o status da conta';
-      debugPrint('Error: $message');
-      showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
-      await Sentry.captureException(e, stackTrace: stackTrace);
 
+      _checkTaxesAlert(taxes: bankingTaxes);
+
+      LoggerService.info(
+        'Conteúdo inicial da home carregado com sucesso',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'load_initial_content'},
+          response: {
+            'user_id': userProfile.userId,
+            'user_name': userProfile.name,
+            'user_email': userProfile.email,
+            'user_cpf': userProfile.cpf,
+            'user_crm': userProfile.crm,
+            'user_avatar': userProfile.avatarUrl,
+            'user_business_profile': userProfile.businessProfile.toString(),
+            'user_cadastral_status': userProfile.cadastralStatus,
+            'user_pending_taxes': userProfile.pendingTaxes,
+            'user_has_banking_account': userHasBankingAccount,
+            'user_has_active_banking_account': userHasActiveBankingAccount,
+          },
+        ),
+      );
+
+      // Track successful initial content loading
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'home_initial_load',
+        action: 'completed',
+        additionalData: {
+          'screen': 'home_screen',
+          'duration_ms': stopwatch.elapsed.inMilliseconds,
+          'user_id': userProfile.userId,
+          'user_has_banking_account': userHasBankingAccount,
+          'user_has_active_banking_account': userHasActiveBankingAccount,
+          'total_notifications': _totalNotificationsUnread,
+          'total_pending_taxes': _totalPendingTaxes,
+          'total_issued_invoices': _totalIssuedInvoices,
+        },
+      );
+    } on DioException catch (error, stackTrace) {
+      LoggerService.error(
+        'Erro inesperado ao carregar a página inicial',
+        error: error,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'load_initial_content'},
+          response: {
+            'error_message': error.response?.data?['message'] ??
+                'Erro inesperado ao carregar a página inicial',
+            'status_code': error.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
+      // Track initial content loading error
+      RUMMetricsService.trackError(
+        errorType: 'home_initial_load_error',
+        errorMessage: error.response?.data?['message'] ??
+            'Erro inesperado ao carregar a página inicial',
+        screen: 'home_screen',
+        additionalData: {
+          'duration_ms': stopwatch.elapsed.inMilliseconds,
+          'status_code': error.response?.statusCode,
+          'user_id': userProfile.userId,
+        },
+      );
+
+      showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
     } finally {
       _changeChartLoading(false);
     }
@@ -212,20 +302,29 @@ class HomeViewModel extends HomeProtocol {
       verifyIfUserHasBankingAccount(),
       startPollingForAccountStatus(),
       getAccountBalance(),
-      getMontlyInvoicesData(),
+      getCurrentBilling(),
       getNotificationsCount(),
     ];
 
     try {
       await Future.wait(futures);
-      // is required to ensure that the account balance is fetched before checking the automatic payment status
+
       await getAutomaticPaymentStatus();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar o status da conta';
-      debugPrint('Error while loading content: $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(message, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar o conteúdo da home',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'load_content'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o conteúdo da home',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       _changeChartLoading(false);
     }
@@ -233,7 +332,9 @@ class HomeViewModel extends HomeProtocol {
 
   Future<void> startPollingForAccountStatus() async {
     _pollingTimerAccountStatus = Timer.periodic(
-        Duration(seconds: _poolingIntervalForAccountStatus), (timer) async {
+        Duration(
+          seconds: _poolingIntervalForAccountStatus,
+        ), (timer) async {
       await verifyIfUserHasBankingAccount();
 
       notifyListeners();
@@ -244,37 +345,140 @@ class HomeViewModel extends HomeProtocol {
     });
   }
 
+  result_dart.AsyncResult<result_dart.Unit> getCurrentBilling() async {
+    final enterpriseDocumentNumber =
+        _profile?.enterprises?.first.documentNumber;
+
+    if (enterpriseDocumentNumber == null || enterpriseDocumentNumber.isEmpty) {
+      return result_dart.Failure(
+        Exception('Número do documento da empresa é nulo ou vazio'),
+      );
+    }
+
+    return currentBillingRepository
+        .getCurrentBilling(documentNumber: enterpriseDocumentNumber)
+        .fold(
+      (data) {
+        _totalIssuedInvoices = data;
+        notifyListeners();
+        return const result_dart.Success(result_dart.unit);
+      },
+      (error) => result_dart.Failure(error),
+    );
+  }
+
   @override
   Future<void> didTapDiscoverMore(String link) async {
+    LoggerService.info(
+      'Usuário tocou em descobrir mais',
+      metadata: LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {
+          'action': 'tap_discover_more',
+        },
+        request: {
+          'link': link,
+        },
+      ),
+    );
+
     if (await canLaunchUrl(Uri.parse(link))) {
+      LoggerService.debug(
+        'Abrindo link externo',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'open_external_link'},
+          response: {'link': link},
+        ),
+      );
+
       await launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication);
     } else {
+      LoggerService.warn(
+        'Não foi possível abrir o link',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'open_external_link'},
+          response: {'link': link},
+        ),
+      );
+
       showErrorMessage?.call('Não foi possível abrir o link');
     }
   }
 
   @override
   Future<void> refreshHome() async {
+    LoggerService.info(
+      'Iniciando atualização da home',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'refresh_home'},
+      ),
+    );
+
     _changeChartLoading(true);
 
     await loadInitialContent();
 
     _changeChartLoading(false);
+
+    LoggerService.info(
+      'Home atualizada com sucesso',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'refresh_home'},
+      ),
+    );
   }
-  
+
   void getProfile() {
+    LoggerService.debug(
+      'Iniciando busca do perfil do usuário',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'get_profile'},
+      ),
+    );
+
     _changeLoading(true);
 
     profileAccountUseCase.execute(
       success: (profile) {
+        LoggerService.info(
+          'Perfil do usuário carregado com sucesso',
+          metadata: LoggerMetadata(
+            resource: 'HomeViewModel',
+            additionalData: {'action': 'get_profile'},
+            response: {
+              'user_name': profile.name,
+              'user_email': profile.email,
+              'crm': profile.crm,
+              'has_avatar': profile.avatarUrl?.isNotEmpty ?? false,
+              'business_profile': profile.businessProfile.toString(),
+              'cadastral_status': profile.cadastralStatus,
+            },
+          ),
+        );
+
         _profile = profile;
 
+        userProfile.fromMyself(profile);
+
+        notifyListeners();
         _onSuccessGetProfile();
         _changeLoading(false);
         _sendHomeEvent();
       },
       failure: (error) {
-        debugPrint('Error: $error');
+        LoggerService.error(
+          'Erro ao carregar perfil do usuário',
+          error: error,
+          metadata: const LoggerMetadata(
+            resource: 'HomeViewModel',
+            additionalData: {'action': 'get_profile'},
+          ),
+        );
 
         _changeLoading(false);
       },
@@ -295,7 +499,6 @@ class HomeViewModel extends HomeProtocol {
     if (_verifyDocuments()) return;
     if (_verifyScheduling()) return;
     if (_verifyStatusCompany()) return;
-    if (await _verifyTermsOfUse()) return;
     if (_verifySubscription()) return;
 
     if (_verifyScheduling()) return;
@@ -348,38 +551,124 @@ class HomeViewModel extends HomeProtocol {
 
   @override
   void onChartChange(int page) {
+    LoggerService.debug(
+      'Usuário alterou gráfico',
+      metadata: LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'chart_change'},
+        response: {'new_page': page},
+      ),
+    );
+
     _currentChart = page;
     notifyListeners();
   }
 
   @override
   void didTapMenu() {
+    LoggerService.info(
+      'Usuário tocou no menu',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_menu'},
+      ),
+    );
+
+    // Track menu tap
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_menu',
+      action: 'tapped',
+      additionalData: {
+        'screen': 'home_screen',
+        'user_id': userProfile.userId,
+        'user_name': userProfile.name,
+      },
+    );
+
     onTapMenu?.call();
   }
 
   @override
   void didTapSecretMoney() {
-    _isVisibleMoney = !isVisibleMoney;
+    final newVisibility = !isVisibleMoney;
+
+    LoggerService.info(
+      'Usuário alterou visibilidade do dinheiro',
+      metadata: LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'toggle_money_visibility'},
+        response: {'is_visible': newVisibility},
+      ),
+    );
+
+    // Track money visibility toggle
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_money_visibility',
+      action: 'toggled',
+      additionalData: {
+        'screen': 'home_screen',
+        'new_visibility': newVisibility,
+        'previous_visibility': isVisibleMoney,
+        'user_id': userProfile.userId,
+      },
+    );
+
+    _isVisibleMoney = newVisibility;
     notifyListeners();
   }
 
   @override
   void didTapMonthClosure() {
+    LoggerService.info(
+      'Usuário tocou em fechamento mensal',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_month_closure'},
+      ),
+    );
+
     _verifyHasCompany(onTapMonthClosure);
   }
 
   @override
   void didTapBankStatement() {
+    LoggerService.info(
+      'Usuário tocou em extrato bancário',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_bank_statement'},
+      ),
+    );
+
     _verifyHasCompany(onTapBankStatement);
   }
 
   @override
   void didTapInvoices() {
+    LoggerService.info(
+      'Usuário tocou em notas fiscais',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_invoices'},
+      ),
+    );
+
     _verifyCompanyIsReady();
   }
 
   @override
   void didTapTransfers() {
+    LoggerService.info(
+      'Usuário tocou em transferências',
+      metadata: LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_transfers'},
+        response: {
+          'has_active_banking_account': userHasActiveBankingAccount,
+        },
+      ),
+    );
+
     _verifyHasCompany(
       () async {
         if (!userHasActiveBankingAccount) {
@@ -401,21 +690,65 @@ class HomeViewModel extends HomeProtocol {
 
   @override
   void didTapMonthlyReport() {
+    LoggerService.info(
+      'Usuário tocou em relatório mensal',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_monthly_report'},
+      ),
+    );
+
     _verifyHasCompany(onTapMonthlyReport);
   }
 
   @override
   void didTapServices() {
+    LoggerService.info(
+      'Usuário tocou em serviços',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_services'},
+      ),
+    );
+
     _verifyHasCompany(onTapServices);
   }
 
   @override
   void didTapTaxes() {
+    LoggerService.info(
+      'Usuário tocou em impostos',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_taxes'},
+      ),
+    );
+
     _verifyHasCompany(onTapTaxes);
   }
 
   @override
   void didTapNotifactions() {
+    LoggerService.info(
+      'Usuário tocou em notificações',
+      metadata: LoggerMetadata(
+        resource: 'HomeViewModel',
+        additionalData: {'action': 'tap_notifications'},
+        response: {'unread_count': totalNotificationsUnread},
+      ),
+    );
+
+    // Track notifications tap
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_notifications',
+      action: 'tapped',
+      additionalData: {
+        'screen': 'home_screen',
+        'unread_count': totalNotificationsUnread,
+        'user_id': userProfile.userId,
+      },
+    );
+
     onTapNotifications?.call();
   }
 
@@ -490,24 +823,6 @@ class HomeViewModel extends HomeProtocol {
   @override
   bool isNationalSimpleOptant() {
     return _company?.isNationalSimpleOptant ?? true;
-  }
-
-  Future<bool> _verifyTermsOfUse() async {
-    final termsResponse =
-        await GetUnsignedTermsUseCase(routes: BankingRoutes()).execute();
-
-    if (termsResponse.isEmpty) {
-      return false;
-    }
-
-    final hasTerms = termsResponse.isNotEmpty;
-
-    if (hasTerms) {
-      showTermsOfUse?.call(terms: termsResponse);
-      return true;
-    }
-
-    return false;
   }
 
   bool _verifyScheduling() {
@@ -629,39 +944,33 @@ class HomeViewModel extends HomeProtocol {
 
       _balance = balance;
     } on Error catch (e, stackTrace) {
-      debugPrint('Error: $e');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o saldo da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_account_balance'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      debugPrint('Error: $e');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
-    }
-  }
-
-  Future<void> getMontlyInvoicesData() async {
-    try {
-      final invoices = await getMontlyInvoicesDatayUseCase.execute();
-
-      if (invoices.faturado.isEmpty) {
-        return;
-      }
-
-      final thisMonth = DateTime.now().month;
-
-      final thisYear = DateTime.now().year;
-
-      final montlyTotal = invoices.faturado
-          .where(
-              (element) => element.mes == thisMonth && element.ano == thisYear)
-          .map((e) => e.valor)
-          .fold(0.0, (value, element) => value + element);
-
-      _totalIssuedInvoices = montlyTotal;
-    } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'];
-      debugPrint('Error: $errorMessage');
-      await Sentry.captureException(e, stackTrace: e.stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o saldo da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_account_balance'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o saldo da conta',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -671,9 +980,33 @@ class HomeViewModel extends HomeProtocol {
 
       _automaticPayment = response.automaticPayment;
     } on DioException catch (e, stackTrace) {
-      debugPrint('Error: $e');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o status do pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_automatic_payment_status'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o status do pagamento automático',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o status do pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_automatic_payment_status'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -682,22 +1015,51 @@ class HomeViewModel extends HomeProtocol {
       final bankAccountStatus =
           await getBankAccountStatusUseCase.getBankAccountStatus();
 
-      if (bankAccountStatus == BankAccountStatusEnum.notFound ||
-          bankAccountStatus == BankAccountStatusEnum.pendingDocuments) {
+      final isBankingAccountPendingBackoffice = getBankAccountStatusUseCase
+          .isBankingAccountPendingBackOffice(bankAccountStatus);
+
+      final isBankingAccountNotAvailable = getBankAccountStatusUseCase
+          .isBankingAccountNotAvailable(bankAccountStatus);
+
+      if (isBankingAccountPendingBackoffice || isBankingAccountNotAvailable) {
+        _userHasBankingAccount = false;
+        _userHasActiveBankingAccount = false;
+        notifyListeners();
         return;
       }
 
       _userHasBankingAccount = true;
       _userHasActiveBankingAccount =
           bankAccountStatus == BankAccountStatusEnum.active;
+      notifyListeners();
     } on Error catch (e, stackTrace) {
-      debugPrint('Error: $e');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      LoggerService.error(
+        'Erro ao verificar se o usuário tem uma conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'verify_if_user_has_banking_account'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      debugPrint('Error: $e');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar se o usuário tem uma conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'verify_if_user_has_banking_account'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao verificar se o usuário tem uma conta bancária',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -715,10 +1077,26 @@ class HomeViewModel extends HomeProtocol {
   }
 
   Future<void> fetchPixKey() async {
-    final response = await getPixKeyUseCase.execute();
-    _hasPixKey = response.key.isNotNull();
-    _pixKey = response.key ?? '';
-    notifyListeners();
+    try {
+      final response = await getPixKeyUseCase.execute();
+      _hasPixKey = response.key.isNotNull();
+      _pixKey = response.key ?? '';
+      notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar a chave pix',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'fetch_pix_key'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    }
   }
 
   void _checkTaxesAlert({required List<BankingTaxes> taxes}) {
@@ -766,24 +1144,82 @@ class HomeViewModel extends HomeProtocol {
   }
 
   Future<void> getNotificationsCount() async {
-    final count = await getNotificationsCountUseCase.execute();
-    _totalNotificationsUnread = count;
-    notifyListeners();
+    try {
+      final count = await getNotificationsCountUseCase.execute();
+      _totalNotificationsUnread = count;
+      notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    }
   }
 
   Future<void> getTaxesUseCase() async {
-    final result = await getTaxes.execute();
+    try {
+      final result = await getTaxes.execute();
 
-    bankingTaxes = result;
+      bankingTaxes = result;
 
-    final pending = result.where((element) =>
-        element.status == BankingTaxStatus.pending ||
-        element.status == BankingTaxStatus.expired);
+      final pending = result.where((element) =>
+          element.status == BankingTaxStatus.pending ||
+          element.status == BankingTaxStatus.expired);
 
-    _totalPendingTaxes = pending.fold(0,
-        (previousValue, element) => previousValue + element.value.toDouble());
+      _totalPendingTaxes = pending.fold(0,
+          (previousValue, element) => previousValue + element.value.toDouble());
 
-    notifyListeners();
+      notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número de notificações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewModel',
+          additionalData: {'action': 'get_notifications_count'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    }
   }
 
   @override

@@ -4,12 +4,13 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../domain/entities/user.entity.dart';
 import '../../domain/dtos/credentials.dart';
+import '../../services/auth_provider_cognito.dart';
 
 abstract interface class AuthRepository {
   AsyncResult<LoggedUser> login(Credentials credentials);
   AsyncResult<Unit> logout();
   AsyncResult<LoggedUser> getUser();
-  AsyncResult<Unit> recoveryPassword(String email);
+  AsyncResult<ResetPasswordResponse> recoveryPasswordRequest(String email);
   Stream<User> userObserver();
   AsyncResult<LoggedUser> updateUserPassword(
     String session,

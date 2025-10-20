@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/widgets.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../models/statament.dart';
 import '../use_cases/get_statement_by_transaction_key_use_case.dart';
 import 'statement_details_view_controller.dart';
@@ -21,8 +21,8 @@ class StatementDetailsViewModel extends StatementDetailsProtocol {
   final GetStatementByTransactionKeyUseCase getStatementByTranscationKey;
 
   StatementDetailsViewModel({
-    required this.transactionKey, 
-    required this.getStatementByTranscationKey
+    required this.transactionKey,
+    required this.getStatementByTranscationKey,
   });
 
   void setLoadingState(bool isLoading) {
@@ -42,13 +42,38 @@ class StatementDetailsViewModel extends StatementDetailsProtocol {
     try {
       setLoadingState(true);
 
-      final response = await getStatementByTranscationKey.execute(transactionKey: transactionKey);
+      final response = await getStatementByTranscationKey.execute(
+          transactionKey: transactionKey);
 
       _statement = response;
     } on DioException catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace); 
-
+      LoggerService.error(
+        'Erro ao carregar detalhes do comprovante',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'StatementDetailsViewModel',
+          additionalData: {'action': 'load_content'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar detalhes do comprovante',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar detalhes do comprovante',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'StatementDetailsViewModel',
+          additionalData: {'action': 'load_content'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       setLoadingState(false);
     }

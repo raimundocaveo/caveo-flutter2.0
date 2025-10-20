@@ -1,16 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
-import '../../../shared/services/auth_service.dart';
+import '../../../shared/services/logger/logger.dart';
+import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../shared/services/storage_service.dart';
-import '../../../support/components/privacy_policy_v2.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
+import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
@@ -18,7 +18,6 @@ import '../../../support/utils/push_notification.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/models/terms.dart';
 import '../../extract/extract_factory.dart';
-import '../../invoice/invoice_factory.dart';
 import '../../menu/menu_factory.dart';
 import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
@@ -83,10 +82,33 @@ class HomeViewController extends StatefulWidget {
 class _HomeViewControllerState extends State<HomeViewController>
     with WidgetsBindingObserver, RouteAware {
   final l10n = Localize.instance.l10n;
+  late final DateTime _controllerStartTime;
+  late final Stopwatch _controllerStopwatch;
 
   @override
   void initState() {
     super.initState();
+    _controllerStartTime = DateTime.now();
+    _controllerStopwatch = Stopwatch()..start();
+
+    LoggerService.info(
+      'Home screen inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewController',
+        additionalData: {'action': 'home_init'},
+      ),
+    );
+
+    // Track home screen initialization
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'home_controller',
+      action: 'initialized',
+      additionalData: {
+        'screen': 'home_screen',
+        'init_time': _controllerStartTime.toIso8601String(),
+      },
+    );
+
     WidgetsBinding.instance.addObserver(this);
     _initializeFirebaseMessaging();
     _bind();
@@ -98,17 +120,86 @@ class _HomeViewControllerState extends State<HomeViewController>
     WidgetsBinding.instance.removeObserver(this);
     routeObserver.unsubscribe(this);
     widget.viewModel.cancelPolling();
+
+    // Track home controller lifecycle
+    final controllerDuration = _controllerStopwatch.elapsed;
+    RUMMetricsService.trackUserJourney(
+      journeyStep: 'home_controller_disposed',
+      screen: 'home_screen',
+      timeOnScreen: controllerDuration,
+      additionalData: {
+        'controller_duration_ms': controllerDuration.inMilliseconds,
+        'dispose_time': DateTime.now().toIso8601String(),
+      },
+    );
+
     super.dispose();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    LoggerService.debug(
+      'Estado do ciclo de vida do app alterado',
+      metadata: LoggerMetadata(
+        resource: 'HomeViewController',
+        additionalData: {'action': 'app_lifecycle_change'},
+        response: {'new_state': state.toString()},
+      ),
+    );
+
+    // Track app lifecycle changes
+    RUMMetricsService.trackFeatureUsage(
+      feature: 'app_lifecycle',
+      action: 'state_changed',
+      additionalData: {
+        'screen': 'home_screen',
+        'new_state': state.toString(),
+        'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+      },
+    );
+
     if (state == AppLifecycleState.resumed) {
       // Reload content when the app comes back to the foreground
+      LoggerService.info(
+        'App retornou ao primeiro plano, recarregando conteúdo',
+        metadata: const LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {'action': 'app_resumed'},
+        ),
+      );
+
+      // Track app resume
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'app_lifecycle',
+        action: 'app_resumed',
+        additionalData: {
+          'screen': 'home_screen',
+          'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+        },
+      );
+
       widget.viewModel.loadContent();
     } else if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused) {
       // Cancel polling when the app goes into the background
+      LoggerService.info(
+        'App foi para segundo plano, cancelando polling',
+        metadata: const LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {'action': 'app_backgrounded'},
+        ),
+      );
+
+      // Track app background
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'app_lifecycle',
+        action: 'app_backgrounded',
+        additionalData: {
+          'screen': 'home_screen',
+          'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+        },
+      );
+
       widget.viewModel.cancelPolling();
     }
   }
@@ -121,6 +212,25 @@ class _HomeViewControllerState extends State<HomeViewController>
 
   @override
   void didPopNext() {
+    LoggerService.info(
+      'Usuário retornou para a home screen',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewController',
+        additionalData: {'action': 'route_pop_next'},
+      ),
+    );
+
+    // Track navigation back to home
+    RUMMetricsService.trackUserJourney(
+      journeyStep: 'returned_to_home',
+      screen: 'home_screen',
+      timeOnScreen: _controllerStopwatch.elapsed,
+      additionalData: {
+        'navigation_type': 'pop_next',
+        'time_on_screen_ms': _controllerStopwatch.elapsed.inMilliseconds,
+      },
+    );
+
     widget.viewModel.loadContent();
   }
 
@@ -153,7 +263,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onTapInvoices = () {
-      Navigator.pushNamed(context, InvoiceFactory.invoiceListRoute);
+      Navigator.pushNamed(context, AppRoutes.invoice);
     };
 
     widget.viewModel.onTapTaxes = () {
@@ -189,8 +299,7 @@ class _HomeViewControllerState extends State<HomeViewController>
       final storage = context.read<StorageService>();
 
       final verification = await storage.getSecureValue(
-          key: Constants
-              .activeBankingAccountStorage); 
+          key: Constants.activeBankingAccountStorage);
 
       if (verification == 'true' && verification != null) {
         onCompleted?.call();
@@ -224,37 +333,8 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
-      return await showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(16),
-          ),
-        ),
-        builder: (context) => PopScope(
-          child: Wrap(
-            children: [
-              PrivacyPolicyV2(
-                  title: 'Termos de uso e\npolíticade privacidade',
-                  iconPath: Constants.icTerms,
-                  onComplete: () async {
-                    try {
-                      final authService =
-                          Provider.of<AuthService>(context, listen: false);
-
-                      await authService.saveAcceptedTermsOfServiceBanking();
-                    } on DioException catch (e) {
-                      final message = e.response?.data['message'];
-                      debugPrint('DioException: $message');
-                    }
-                  },
-                  terms: terms),
-            ],
-          ),
-        ),
-      );
+      await Navigator.pushNamedAndRemoveUntil(
+          context, AppRoutes.terms, (route) => false);
     };
 
     widget.viewModel.showDocumentCollector = (profile) {
@@ -290,7 +370,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onDigitalCertificateExpiring = () {
       showDefaultBottomSheet(
-        context: context,
+          context: context,
           iconPath: Constants.icCalendar3d,
           title: l10n.alertAttentionTitle,
           message: l10n.homeViewDigitalCertificateMessage,
@@ -305,7 +385,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-        context: context,
+          context: context,
           iconPath: Constants.icAttention,
           title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
           message: l10n.homeViewDigitalCertificateExpiredMessage,
@@ -318,15 +398,13 @@ class _HomeViewControllerState extends State<HomeViewController>
           actionSpacingBottom: 16);
     };
 
-    
-
     widget.viewModel.onTapStatements = () {
       Navigator.pushNamed(context, BankingFactory.statementsRoute);
     };
 
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
-        context: context,
+          context: context,
           title: 'Erro',
           iconPath: Constants.icRedClosePath,
           message: description,
@@ -390,20 +468,26 @@ class _HomeViewControllerState extends State<HomeViewController>
           'DioException - Request: ${request.method} ${request.path} - Response: ${response?.statusCode} ${response?.data}');
       debugPrintStack(stackTrace: stackTrace);
 
-      await Sentry.captureMessage(
-        'Failed to save push token',
-        withScope: (scope) {
-          scope.setContexts('error_response_data', error.response?.data);
-          scope.setContexts('error_message', error.message);
-          scope.setContexts('error_message', error.message);
-          scope.setContexts('status_code', response?.statusCode);
-          scope.setContexts('request_url', request.uri.toString());
-          scope.setContexts('request_method', request.method);
-          scope.setContexts('request_headers', request.headers);
-          scope.setContexts('request_data', request.data);
-          scope.setContexts('response_data', response?.data);
-          scope.setContexts('stack_trace', stackTrace.toString());
-        },
+      LoggerService.error(
+        'Erro ao salvar token de push',
+        error: error,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {
+            'action': 'save_push_token',
+            'request_url': request.uri.toString(),
+            'request_method': request.method,
+            'request_headers': request.headers,
+            'request_data': request.data,
+            'response_data': response?.data,
+            'stack_trace': stackTrace.toString(),
+          },
+          response: {
+            'error_message': error.response?.data?['message'],
+            'status_code': error.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
       );
     }
   }

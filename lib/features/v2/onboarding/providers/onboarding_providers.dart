@@ -6,7 +6,11 @@ import '../../../../shared/localization/localization_service.dart';
 import '../../../../shared/localization/localization_service_impl.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../../auth/services/auth_storage.dart';
+import '../../../geolocation/data/services/geolocator_service_impl.dart';
 import '../../../terms/repositories/terms_repository.dart';
+import '../../../terms/repositories/terms_repository_impl.dart';
+import '../../../terms/services/terms_service.dart';
+import '../../../terms/services/terms_service_impl.dart';
 import '../data/models/onboarding_enums.dart';
 import '../data/models/onboarding_model.dart';
 import '../data/repositories/onboarding_repository.dart';
@@ -25,7 +29,26 @@ class OnboardingProviders {
         create: (context) => HelpButtonViewModel(),
       ),
       Provider<AsyncHttpClient>(
-        create: (context) => AsyncHttpClient(authStorage: context.read<AuthStorage>()),
+        create: (context) =>
+            AsyncHttpClient(authStorage: context.read<AuthStorage>()),
+      ),
+      Provider<AsyncHttpClientPainelAdmin>(
+        create: (context) => AsyncHttpClientPainelAdmin(
+          authStorage: context.read<AuthStorage>(),
+        ),
+      ),
+      Provider<TermsService>(
+        create: (context) => TermsServiceImpl(
+          httpClient: context.read<AsyncHttpClientPainelAdmin>(),
+        ),
+      ),
+      Provider<TermsRepository>(
+        create: (context) => TermsRepositoryImpl(
+          getGeolocationRepository: GeolocatorServiceImpl(
+            httpClient: context.read<AsyncHttpClientPainelAdmin>(),
+          ),
+          termsService: context.read<TermsService>(),
+        ),
       ),
       Provider<LocalizationService>(
         create: (context) => LocalizationServiceImpl(

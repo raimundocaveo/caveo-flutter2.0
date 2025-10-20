@@ -1,14 +1,10 @@
-import 'package:flutter/material.dart';
-
 import '../models/servico_model.dart';
 import '../models/servicos/sugestao_servico_model.dart';
 import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
-  ServicoService({
-    required super.client
-  }) : super(resource: '/servico');
+  ServicoService({required super.client}) : super(resource: '/servico');
 
   @override
   Servico fromJson(Map<String, dynamic> json) {
@@ -32,7 +28,8 @@ class ServicoService extends HttpEntityService<Servico> {
 
   @override
   Future<List<Servico>> list({QueryParameters? params}) async {
-    if (state.isEmpty || (params != null && !params.equals(lastUsedParameters!))) {
+    if (state.isEmpty ||
+        (params != null && !params.equals(lastUsedParameters!))) {
       final request = await prepareRequest('servico/filtros', params: params);
       final dynamic response = await client.getSimple(request);
       final List<dynamic> rawList = response.data['services'];
@@ -53,7 +50,8 @@ class ServicoService extends HttpEntityService<Servico> {
     final request = await prepareRequest('servico/por-mes');
     final dynamic response = await client.getSimple(request);
     final List<dynamic> rawList = response.data ?? [];
-    final rows = (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
+    final rows =
+        (rawList.map((item) => ServicosPorMes.fromJson(item)).toList());
 
     return rows;
   }
@@ -94,8 +92,7 @@ class ServicoService extends HttpEntityService<Servico> {
       final request = await prepareRequest('servico/sugestoes/$id');
       final response = await client.deleteSimple(request);
       return response.statusCode == 200;
-    } on Exception catch (e) {
-      debugPrint('DioException: $e');
+    } on Exception catch (_) {
       return false;
     }
   }
@@ -104,13 +101,15 @@ class ServicoService extends HttpEntityService<Servico> {
     final allSuggestions = await fetchAllSuggestionServices();
     final listSuggestion = allSuggestions.map((e) => e.name);
 
-    final tagNotExists = listSuggestion.fold<bool>(true, ((previousValue, element) {
+    final tagNotExists =
+        listSuggestion.fold<bool>(true, ((previousValue, element) {
       if (element!.contains(name)) return false;
       return previousValue;
     }));
 
     if (tagNotExists && name != '') {
-      final request = await prepareRequest('servico/sugestoes', body: {'title': name});
+      final request =
+          await prepareRequest('servico/sugestoes', body: {'title': name});
       final response = await client.post(request);
       return response.statusCode == 200;
     }
@@ -118,7 +117,10 @@ class ServicoService extends HttpEntityService<Servico> {
   }
 
   Future<List<Servico>> searchServiceByClientName(String clientName) async {
-    return fetchAllServices().then((value) =>
-        value.where((element) => element.cliente!.name.toLowerCase().contains(clientName.toLowerCase())).toList());
+    return fetchAllServices().then((value) => value
+        .where((element) => element.cliente!.name
+            .toLowerCase()
+            .contains(clientName.toLowerCase()))
+        .toList());
   }
 }

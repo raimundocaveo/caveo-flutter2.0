@@ -2,9 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../models/tax.dart';
+import '../../../shared/services/logger/logger.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/string_formatter.dart';
@@ -58,19 +60,23 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   String get issuer => _issuer;
 
   @override
-  String get dueDate => DateFormat('dd/MM/yyyy').format(_dueDate ?? DateTime.now());
+  String get dueDate =>
+      DateFormat('dd/MM/yyyy').format(_dueDate ?? DateTime.now());
 
   @override
   String get barcode => _barcode;
 
   @override
-  String get paymentDate => DateFormat('dd/MM/yyyy').format(_paymentDate ?? DateTime.now());
+  String get paymentDate =>
+      DateFormat('dd/MM/yyyy').format(_paymentDate ?? DateTime.now());
 
   @override
-  bool get isBillcodeVisible => barcode.isNotEmpty && status == TaxStatus.pending;
+  bool get isBillcodeVisible =>
+      barcode.isNotEmpty && status == TaxStatus.pending;
 
   @override
-  bool get isPaymentDateAvailable => paymentDate.isNotEmpty && status == TaxStatus.paid;
+  bool get isPaymentDateAvailable =>
+      paymentDate.isNotEmpty && status == TaxStatus.paid;
 
   @override
   TaxStatus get status => _status;
@@ -104,12 +110,12 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   final GetBankAccountStatusUseCase getBankAccountStatusUseCase;
   final GetAutomaticPaymentStatusUseCase getAutomaticPaymentStatusUseCase;
 
-  TaxDetailViewModel({ 
+  TaxDetailViewModel({
     required String taxId,
     required this.getTaxesByIdUseCase,
     required this.reissueTaxesUseCase,
     required this.payBankingTaxesUseCase,
-      required this.updateTaxStatusUseCase,
+    required this.updateTaxStatusUseCase,
     required this.getBankAccountUseCase,
     required this.confirm2faTaxPaymentUseCase,
     required this.getBankAccountStatusUseCase,
@@ -138,32 +144,83 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     try {
       await EventTrigger.triggerEvent(event: Event.gerouBoleto);
       await LaunchUrl.launchInBrowser(_file);
-    } on Exception catch (error, stackTrace) {
-      await Sentry.captureException(error, stackTrace: stackTrace);
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar o arquivo do boleto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'load_bill_file'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o arquivo do boleto',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onFailToLoadBillFile?.call();
-
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar o arquivo do boleto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'load_bill_file'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      onFailToLoadBillFile?.call();
     }
   }
 
   @override
   Future<void> loadData() async {
     setLoadingState(true);
-    
+
     try {
       await verifyIfUserHasBankingAccount();
       await loadAutomaticPaymentSettings();
       await getTaxDetails();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar os dados do imposto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'load_data'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      onFailToLoadData?.call();
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar os dados do imposto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'load_data'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onFailToLoadData?.call();
     } finally {
       setLoadingState(false);
     }
   }
-  
+
   Future<void> getTaxDetails() async {
     final response = await getTaxesByIdUseCase.execute(_taxId);
-    
+
     _amount = response.value;
     _issuer = response.issuer;
     _dueDate = response.paymentDeadline;
@@ -180,7 +237,18 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       await Clipboard.setData(ClipboardData(text: barcode));
       onTapCopyToClipboard?.call();
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao copiar o código de barras',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'copy_barcode_to_clipboard'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onFailToTapCopyToClipboard?.call();
     }
   }
@@ -198,12 +266,34 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       await reissueTaxesUseCase.execute(taxesIds: [_taxId.toInteger()]);
       await loadData();
     } on DioException catch (e, stackTrace) {
-     debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao recalcular impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'recalculate_taxes'},
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao recalcular impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onFailToRecalculate?.call();
     } on Exception catch (e, stackTrace) {
-     debugPrintStack(stackTrace: stackTrace);
-     await Sentry.captureException(e, stackTrace: stackTrace); 
+      LoggerService.error(
+        'Erro ao recalcular impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'recalculate_taxes'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onFailToRecalculate?.call();
     } finally {
       setRecalculatingTaxesLoadingState(false);
@@ -219,21 +309,20 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
       final balance = bankAccountInfo?.balance;
 
-      if(balance != null && balance < _amount) {
+      if (balance != null && balance < _amount) {
         showBalanceError?.call();
         return;
       }
 
-      if(bankAccountInfo == null) {
+      if (bankAccountInfo == null) {
         throw Exception('Bank account not found');
       }
 
       final response = await payBankingTaxesUseCase.execute(
-        taxId: _taxId.toInteger(),
-        paymentAmount: _amount,
-        approverDocumentNumber: bankAccountInfo.ownerDocumentNumber
-      );
-      
+          taxId: _taxId.toInteger(),
+          paymentAmount: _amount,
+          approverDocumentNumber: bankAccountInfo.ownerDocumentNumber);
+
       if (response.paymentStatus == 'pending_2fa_approval') {
         final paymentKey = response.paymentKey;
 
@@ -241,21 +330,46 @@ class TaxDetailViewModel extends TaxDetailProtocol {
           throw Exception('Payment key is null');
         }
 
-        onTwoFaRequested?.call(paymentKey: paymentKey, accountId: bankAccountInfo.accountKey, billCode: barcode);
+        onTwoFaRequested?.call(
+            paymentKey: paymentKey,
+            accountId: bankAccountInfo.accountKey,
+            billCode: barcode);
       }
 
-      if(response.paymentStatus == 'executed') {
+      if (response.paymentStatus == 'executed') {
         onPaymentSuccessful?.call();
         await loadData();
       }
     } on DioException catch (e, stackTrace) {
-     debugPrintStack(stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao pagar imposto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'pay_tax'},
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao pagar imposto',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       showPaymentError?.call();
-    await Sentry.captureException(e, stackTrace: stackTrace); 
     } on Exception catch (e, stackTrace) {
-    debugPrintStack(stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao pagar imposto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'pay_tax'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       showPaymentError?.call();
-     await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       setPayingTaxLoadingState(false);
     }
@@ -280,12 +394,34 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
       return true;
     } on DioException catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      LoggerService.error(
+        'Erro ao atualizar status do imposto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'update_tax_status'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao atualizar status do imposto',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return false;
     } on Exception catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      LoggerService.error(
+        'Erro ao atualizar status do imposto',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'update_tax_status'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return false;
     } finally {
       setUpdatingTaxStatusLoadingState(false);
@@ -298,41 +434,87 @@ class TaxDetailViewModel extends TaxDetailProtocol {
   }
 
   @override
-  Future<void> confirm2faCode({ required String code, required String paymentKey, required String accountId, required String billCode }) async {
+  Future<void> confirm2faCode(
+      {required String code,
+      required String paymentKey,
+      required String accountId,
+      required String billCode}) async {
     try {
       await confirm2faTaxPaymentUseCase.execute(
         code: code,
         paymentKey: paymentKey,
         accountId: accountId,
-        billCode: billCode
+        billCode: billCode,
       );
 
       await loadData();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao confirmar pagamento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'confirm_2fa_code'},
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao confirmar pagamento',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
+      rethrow;
     } on Exception catch (e, stackTrace) {
-      final error = e as DioException;
+      LoggerService.error(
+        'Erro ao confirmar pagamento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'confirm_2fa_code'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
 
-      final errorResponse = error.response?.data;
-
-      final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar pagamento';
-      await Sentry.captureException(e, stackTrace: stackTrace); 
-      throw Exception(message);
+      rethrow;
     }
   }
 
   Future<void> verifyIfUserHasBankingAccount() async {
     try {
-      final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
-      _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
-    } on DioException catch (e, stackTrace) {
+      final accountStatusResponse =
+          await getBankAccountStatusUseCase.getBankAccountStatus();
+      _userHasActiveBankingAccount =
+          accountStatusResponse == BankAccountStatusEnum.active;
+    } on DioException catch (e) {
       final responseData = e.response?.data;
-      String errorMessage;
-      if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
+
+      String? errorMessage;
+
+      if (responseData is Map<String, dynamic> &&
+          responseData.containsKey('message')) {
         errorMessage = responseData['message'];
       } else {
         errorMessage = 'Unknown error occurred';
       }
-      debugPrint('Bank account error: $errorMessage');
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+
+      LoggerService.error(
+        'Erro ao verificar se o usuário tem conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'verify_user_has_banking_account'},
+          response: {
+            'error_message': errorMessage ??
+                'Erro ao verificar se o usuário tem conta bancária',
+            'status_code': e.response?.statusCode,
+            'stack_trace': e.stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -342,8 +524,18 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       _isAutomaticPaymentOn = result.automaticPayment;
       notifyListeners();
     } on Exception catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar configurações de pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TaxDetailViewModel',
+          additionalData: {'action': 'load_automatic_payment_settings'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 }

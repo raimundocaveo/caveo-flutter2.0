@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
-// ...existing code...
 
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../models/notification.dart' as notification_item;
 import '../use_cases/get_notification_by_id_use_case.dart';
@@ -39,9 +39,19 @@ class NotificationDetailsViewModel extends ChangeNotifier {
 
       notifyListeners();
     } on DioException catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
-
+      LoggerService.error(
+        'Erro ao buscar notificação',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'NotificationDetailsViewModel',
+          additionalData: {'action': 'fetch_notification'},
+          response: {
+            'error_message': e.response?.data?['message'],
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }

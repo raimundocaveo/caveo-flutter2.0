@@ -11,10 +11,10 @@ class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});
 
   @override
-  State<PasswordScreen> createState() => _PasswordScreenState();
+  State<PasswordScreen> createState() => PasswordScreenState();
 }
 
-class _PasswordScreenState extends State<PasswordScreen> {
+class PasswordScreenState extends State<PasswordScreen> {
   final FocusNode _focusNode = FocusNode();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _isObscured = true;
@@ -25,7 +25,6 @@ class _PasswordScreenState extends State<PasswordScreen> {
   @override
   void initState() {
     super.initState();
-
     _focusNode.requestFocus();
     viewModel = Provider.of<LoginViewModel>(context, listen: false);
 
@@ -75,10 +74,10 @@ class _PasswordScreenState extends State<PasswordScreen> {
                 validator: viewModel.credentialsValidation
                     .byField(viewModel.credentials, 'password'),
                 keyboardType: TextInputType.visiblePassword,
-                onTapIcon: () => {
+                onTapIcon: () {
                   setState(() {
                     _isObscured = !_isObscured;
-                  })
+                  });
                 },
                 rightIcon: Icon(
                   _isObscured

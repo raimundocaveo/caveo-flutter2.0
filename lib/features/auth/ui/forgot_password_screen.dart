@@ -1,24 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
+
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
 import '../../../support/extensions/string_validations.dart';
+import '../services/auth_provider.dart';
+import '../services/auth_provider_cognito.dart';
 import '../view_models/forgot_password_viewmodel.dart';
 import 'auth_page_scaffold.dart';
 import 'auth_page_title.dart';
+import 'bottomsheets/code_mismatch_bottomsheet.dart';
+import 'bottomsheets/expired_code_bottomsheet.dart';
+import 'bottomsheets/limit_exceeded_bottomsheet.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   final String? email;
   const ForgotPasswordScreen({
-   super.key,
+    super.key,
     required this.email,
   });
 
   @override
-  State<ForgotPasswordScreen> createState() => _ForgotPasswordState();
+  State<ForgotPasswordScreen> createState() => ForgotPasswordScreenState();
 }
 
-class _ForgotPasswordState extends State<ForgotPasswordScreen> {
+class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   late TextEditingController _controller;
   final FocusNode focusNode = FocusNode();
   final FocusScopeNode _focusScopeNode = FocusScopeNode();
@@ -33,28 +40,76 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
     _controller = TextEditingController();
     viewModel = Provider.of<ForgotPasswordViewModel>(context, listen: false);
 
+    viewModel.email = widget.email ?? '';
+    _controller.text = widget.email ?? '';
+
     viewModel.forgotPasswordCommand.addListener(_listenable);
     viewModel.forgotPasswordCommand.reset();
   }
 
   Future<void> _listenable() async {
+    final viewModel =
+        Provider.of<ForgotPasswordViewModel>(context, listen: false);
+
     if (viewModel.forgotPasswordCommand.value.isSuccess) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      final response = viewModel.resetPasswordResponse;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
         viewModel.forgotPasswordCommand.reset();
         forgotError.value = null;
 
-        Navigator.pushReplacementNamed(
+        if (response == ResetPasswordResponse.changePassword) {
+          await Navigator.pushReplacementNamed(
+            context,
+            '/temporary-password/success',
+            arguments: {
+              'email': viewModel.email,
+            },
+          );
+          return;
+        }
+
+        if (response == ResetPasswordResponse.confirmForgotPassword) {
+          await Navigator.pushReplacementNamed(
+            context,
+            '/change-password',
+            arguments: {
+              'email': viewModel.email,
+              'otp': true,
+            },
+          );
+          return;
+        }
+
+        await Navigator.pushReplacementNamed(
           context,
-          '/reset_password/success',
+          '/reset-password/success',
           arguments: {
             'email': viewModel.email,
           },
         );
       });
     }
+
     if (viewModel.forgotPasswordCommand.value.isFailure) {
-      forgotError.value = 'Ocorreu um erro ao enviar o e-mail';
+      final response = viewModel.forgotPasswordCommand.value as FailureCommand;
+
+      if (response.error is NotAuthorizedException) {
+        await Navigator.pushReplacementNamed(
+          context,
+          '/temporary-password/success',
+          arguments: {
+            'email': viewModel.email,
+          },
+        );
+      } else if (response.error is LimitExceededException) {
+        await showLimitExceededModal(
+          context,
+        );
+      } else {
+        forgotError.value = 'Ocorreu um erro ao enviar o e-mail';
+      }
     }
   }
 
@@ -98,11 +153,13 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
           listenable: viewModel.forgotPasswordCommand,
           builder: (context, snapshot) {
             return ButtonWidget(
-              isDisabled: viewModel.email.isEmail == false,
+              isDisabled: viewModel.email.isEmail == false ||
+                  viewModel.forgotPasswordCommand.value.isRunning,
               isLoading: viewModel.forgotPasswordCommand.value.isRunning,
               variant: ButtonVariant.success,
-              onPressed: () =>
-                  viewModel.forgotPasswordCommand.execute(viewModel.email),
+              onPressed: () {
+                viewModel.forgotPasswordCommand.execute(viewModel.email);
+              },
               text: 'Enviar instruções',
             );
           }),
@@ -120,6 +177,7 @@ class InstructionModalTrigger extends StatelessWidget {
         if (!viewModel.isShowSuccessModal) return const SizedBox.shrink();
 
         Future.microtask(() {
+          if (!context.mounted) return;
           showInstructionModal(context);
           viewModel.closeModal();
         });
@@ -138,6 +196,39 @@ void showInstructionModal(BuildContext context) {
     isScrollControlled: true,
     backgroundColor: Colors.white,
     builder: (context) => const InstructionModalContent(),
+  );
+}
+
+Future<void> showLimitExceededModal(BuildContext context) async {
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    elevation: 0,
+    builder: (_) {
+      return const LimitExceededBottomsheetWidget();
+    },
+  );
+}
+
+Future<void> showExpiredCodeModal(BuildContext context) async {
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    elevation: 0,
+    builder: (_) {
+      return const ExpiredCodeBottomsheetWidget();
+    },
+  );
+}
+
+Future<void> showCodeMismatchModal(BuildContext context) async {
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    elevation: 0,
+    builder: (_) {
+      return const CodeMismatchBottomsheetWidget();
+    },
   );
 }
 
@@ -170,28 +261,36 @@ class InstructionModalContent extends StatelessWidget {
                   Expanded(
                     child: ListView(
                       controller: scrollController,
+                      padding: const EdgeInsets.all(24),
                       children: const [
-                        SafeArea(
-                            child: Center(
+                        Center(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Flexible(
-                                  child: Column(
-                                children: [
-                                  Text(
-                                    'E-mail enviado!',
-                                  ),
-                                  SizedBox(height: 16),
-                                  Text(
-                                    'f um e-mail com instruções para você redefinir sua senha.',
-                                  ),
-                                ],
-                              ))
+                              Text(
+                                'E-mail enviado!',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                'Foi enviado um e-mail com instruções para você redefinir sua senha.',
+                                textAlign: TextAlign.center,
+                              ),
                             ],
                           ),
-                        ))
+                        ),
                       ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Fechar'),
                     ),
                   ),
                 ],

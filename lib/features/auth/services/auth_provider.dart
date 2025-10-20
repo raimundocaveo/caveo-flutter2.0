@@ -19,6 +19,36 @@ final class PasswordResetRequiredException implements Exception {
   PasswordResetRequiredException(this.message);
 }
 
+final class UserNotFoundException implements Exception {
+  final String message;
+
+  UserNotFoundException(this.message);
+}
+
+final class LimitExceededException implements Exception {
+  final String message;
+
+  LimitExceededException(this.message);
+}
+
+final class NotAuthorizedException implements Exception {
+  final String message;
+
+  NotAuthorizedException(this.message);
+}
+
+final class ExpiredCodeException implements Exception {
+  final String message;
+
+  ExpiredCodeException(this.message);
+}
+
+final class CodeMismatchException implements Exception {
+  final String message;
+
+  CodeMismatchException(this.message);
+}
+
 class AuthProviderResponse {
   final String? accessToken;
   final String? idToken;

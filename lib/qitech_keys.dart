@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
-
+import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
 
 import 'config/config_provider.dart';
 
@@ -23,19 +22,7 @@ class QitechApiKeys {
 }
 
 class QiTechEnvironmentKeys {
-  static kyc.CaaSEnvironment get deviceScanEnvironment {
-    if (kDebugMode) {
-      return kyc.CaaSEnvironment.sandbox;
-    }
-
-    return kyc.CaaSEnvironment.production;
-  }
-
-  static kyc.CaaSEnvironment get faceReconEnvironment {
-    if (kDebugMode) {
-      return kyc.CaaSEnvironment.sandbox;
-    }
-
-    return kyc.CaaSEnvironment.production;
+  static CaaSEnvironment get qitechEnvironment {
+    return kDebugMode ? CaaSEnvironment.sandbox : CaaSEnvironment.production;
   }
 }

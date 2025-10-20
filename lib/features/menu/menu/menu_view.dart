@@ -81,11 +81,11 @@ class MenuView<ViewModel extends MenuViewModelProtocol>
                       iconPath: Constants.icPersonPath,
                       onTap: viewModel.didTapMyData,
                     ),
-                    MenuItem(
-                      label: l10n.menuClientsLabel,
-                      iconPath: Constants.icHospitalPath,
-                      onTap: viewModel.didTapCustomers,
-                    ),
+                    // MenuItem(
+                    //   label: l10n.menuClientsLabel,
+                    //   iconPath: Constants.icHospitalPath,
+                    //   onTap: viewModel.didTapCustomers,
+                    // ),
                     MenuItem(
                       label: l10n.signatureTitle,
                       iconPath: Constants.icDocumentMoneyPath,

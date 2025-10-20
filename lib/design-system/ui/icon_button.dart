@@ -1,45 +1,42 @@
 import 'package:flutter/material.dart';
+import 'button.dart' as button_widget;
 
-class IconButton extends StatelessWidget {
-  final Icon icon;
-  final VoidCallback onPressed;
-  final double size;
-  final EdgeInsetsGeometry padding;
-  final double borderRadius;
-  final bool isDisabled;
-  final bool isLoading;
-  final Color? backgroundColor;
-
-  const IconButton(
-      {super.key,
-      required this.icon,
-      required this.onPressed,
-      this.size = 48.0,
-      this.padding = const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
-      this.borderRadius = 25.0,
-      this.isDisabled = false,
-      this.isLoading = false,
-      this.backgroundColor});
-      
+class IconButtonWidget extends button_widget.ButtonWidget {
+  const IconButtonWidget({
+    super.key,
+    required super.onPressed,
+    required super.icon,
+    super.isLoading,
+    super.isDisabled = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: isDisabled || isLoading ? null : onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: backgroundColor,
-        minimumSize: Size(size, size),
-        padding: padding,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(borderRadius),
+    return IconButton(
+      style: ButtonStyle(
+        backgroundColor:
+            MaterialStateProperty.all(getButtonStyle().backgroundColor),
+        foregroundColor: MaterialStateProperty.all(getButtonStyle().textColor),
+        shape: MaterialStateProperty.all(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+            side: getButtonStyle().borderSide,
+          ),
         ),
-        alignment: Alignment.center,
       ),
-      child: isLoading
-          ? const CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+      icon: isLoading
+          ? SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  getButtonStyle().textColor,
+                ),
+              ),
             )
-          : icon,
+          : icon!,
+      onPressed: isDisabled ? null : onPressed,
     );
   }
 }

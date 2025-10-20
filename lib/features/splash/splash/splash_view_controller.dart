@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../api/routes/banking_routes.dart';
+import '../../../shared/services/logger/logger.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
 import '../../../support/remote_config/remote_config_values.dart';
 import '../../banking/banking_factory.dart';
@@ -19,8 +20,8 @@ abstract class SplashProtocol extends SplashViewModelProtocol {
   Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
+  Future<bool> verifyIfHasPermissions();
   Future<bool> verifyIfHasTerms();
-  Future<void> Function()? initTracking;
 }
 
 class SplashViewController extends StatefulWidget {
@@ -36,6 +37,15 @@ class _SplashViewControllerState extends State<SplashViewController> {
   @override
   void initState() {
     super.initState();
+
+    LoggerService.info(
+      'Splash screen inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'SplashViewController',
+        additionalData: {'action': 'splash_init'},
+      ),
+    );
+
     _bind();
     widget.viewModel.verifyIfHasSession(context);
   }
@@ -49,29 +59,73 @@ class _SplashViewControllerState extends State<SplashViewController> {
     widget.viewModel.goToConnectionState = () async {
       if (!mounted) return;
 
+      LoggerService.info(
+        'Redirecionando para tela de conexão',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewController',
+          additionalData: {'action': 'navigation'},
+          response: {'destination': 'connection_state'},
+        ),
+      );
+
       await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     };
 
     widget.viewModel.onHasSession = () async {
+      LoggerService.info(
+        'Usuário tem sessão ativa, processando navegação',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewController',
+          additionalData: {'action': 'user_has_session'},
+        ),
+      );
+
       try {
-        final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
+        final bankAccountStatus =
+            await GetBankAccountStatusUseCase(routes: BankingRoutes())
+                .getBankAccountStatus();
 
         final remoteConfig = RemoteConfigProvider.instance;
 
-        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcomeScreenBanking.valueKey);
+        final isFeatureEnabled = remoteConfig
+            .getBoolean(RemoteConfigValues.welcomeScreenBanking.valueKey);
+
+        if (!mounted) return;
 
         final hasTerms = await widget.viewModel.verifyIfHasTerms();
 
         if (!mounted) return;
 
         if (hasTerms) {
+          LoggerService.info(
+            'Usuário precisa aceitar termos, redirecionando',
+            metadata: const LoggerMetadata(
+              resource: 'SplashViewController',
+              additionalData: {'action': 'user_has_session'},
+              response: {'destination': 'terms'},
+            ),
+          );
           await Navigator.pushReplacementNamed(context, '/terms');
           return;
         }
 
-        final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+        final isPendingVerification =
+            bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
+                bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
 
         if (!isPendingVerification || !isFeatureEnabled) {
+          LoggerService.info(
+            'Redirecionando para home',
+            metadata: LoggerMetadata(
+              resource: 'SplashViewController',
+              additionalData: {'action': 'user_has_session'},
+              response: {
+                'destination': 'home',
+                'bank_account_status': bankAccountStatus.toString(),
+                'banking_feature_enabled': isFeatureEnabled,
+              },
+            ),
+          );
           await Navigator.pushReplacementNamed(
             context,
             HomeFactory.route,
@@ -82,11 +136,34 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
         if (!mounted) return;
 
+        LoggerService.info(
+          'Redirecionando para onboarding bancário',
+          metadata: LoggerMetadata(
+            resource: 'SplashViewController',
+            additionalData: {'action': 'user_has_session'},
+            response: {
+              'destination': 'banking_onboarding',
+              'bank_account_status': bankAccountStatus.toString(),
+              'banking_feature_enabled': isFeatureEnabled,
+            },
+          ),
+        );
+
         await Navigator.pushReplacementNamed(
           context,
           BankingFactory.onboardingBankingRoute,
         );
-      } on Exception catch (_) {
+      } on Exception catch (e) {
+        LoggerService.error(
+          'Erro durante processamento de sessão do usuário',
+          error: e,
+          metadata: const LoggerMetadata(
+            resource: 'SplashViewController',
+            additionalData: {'action': 'user_has_session'},
+            response: {'destination': 'home_fallback'},
+          ),
+        );
+
         if (!mounted) return;
 
         await Navigator.pushReplacementNamed(context, HomeFactory.route);
@@ -98,6 +175,15 @@ class _SplashViewControllerState extends State<SplashViewController> {
         return;
       }
 
+      LoggerService.info(
+        'Usuário não tem sessão ativa, redirecionando para login',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewController',
+          additionalData: {'action': 'user_no_session'},
+          response: {'destination': 'sign_in'},
+        ),
+      );
+
       await Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
     };
 
@@ -105,6 +191,15 @@ class _SplashViewControllerState extends State<SplashViewController> {
       if (!mounted) {
         return;
       }
+
+      LoggerService.info(
+        'Redirecionando para onboarding',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewController',
+          additionalData: {'action': 'navigation'},
+          response: {'destination': 'onboarding'},
+        ),
+      );
 
       await Navigator.pushReplacementNamed(
         context,

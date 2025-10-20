@@ -10,6 +10,8 @@ import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
+import '../../../support/remote_config/remote_config_provider.dart';
+import '../../../support/remote_config/remote_config_values.dart';
 import '../models/taxes.dart';
 import '../tax_simulator/FAQ/faq_view.dart';
 import '../tax_simulator/tax_simulator_view_model.dart';
@@ -71,8 +73,13 @@ abstract class ListTaxesViewModelProtocol with ChangeNotifier {
 
 class ListTaxesView extends StatelessWidget {
   final ListTaxesViewModelProtocol viewModel;
+  final RemoteConfigProviderProtocol remoteConfig =
+      RemoteConfigProvider.instance;
 
-  const ListTaxesView({super.key, required this.viewModel});
+  ListTaxesView({
+    super.key,
+    required this.viewModel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -120,9 +127,12 @@ class ListTaxesView extends StatelessWidget {
                               const SizedBox(height: 4),
                               Transform.translate(
                                 offset: const Offset(-11, 0),
-                                child: const Visibility(
-                                  visible: false,
-                                  child: AutomaticPaymentSwitch(),
+                                child: Visibility(
+                                  visible: remoteConfig.getBoolean(
+                                    RemoteConfigValues
+                                        .automaticPayment.valueKey,
+                                  ),
+                                  child: const AutomaticPaymentSwitch(),
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -424,9 +434,7 @@ class DeactivateAutomaticPaymentModal {
               SizedBox(height: Tokens.spacing.s12),
               Text(
                 'Você quer desativar o seu débito automático de tributos? ',
-                style: Tokens.typography.paragraph01Bold.copyWith(
-                  fontSize: 16,
-                ),
+                style: Tokens.typography.heading02Medium
               ),
               SizedBox(height: Tokens.spacing.s8),
               Text(

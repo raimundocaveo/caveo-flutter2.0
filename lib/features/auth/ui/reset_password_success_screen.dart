@@ -5,6 +5,7 @@ import '../../../design-system/ui/button.dart';
 
 class ResetPasswordSuccessScreen extends StatefulWidget {
   final String? email;
+
   const ResetPasswordSuccessScreen({super.key, required this.email});
 
   @override
@@ -18,7 +19,7 @@ class ResetPasswordSuccessScreenState
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (bool didPop, Object? result) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Navigator.popUntil(
             context,
@@ -29,9 +30,10 @@ class ResetPasswordSuccessScreenState
       child: Scaffold(
           appBar: AppBar(
             leading: IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () => Navigator.popUntil(
-                    context, (route) => '/login' == route.settings.name)),
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                  context, '/login', (route) => false),
+            ),
           ),
           body: SafeArea(
             minimum: const EdgeInsets.only(bottom: 48, left: 16, right: 16),

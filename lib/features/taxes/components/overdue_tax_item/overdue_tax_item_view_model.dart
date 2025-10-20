@@ -52,8 +52,6 @@ String getTitle(String title, String deadline) {
   final day = deadline.split('/').first;
   final month = deadline.split('/').last;
 
-  debugPrint('$title $day/$month');
-
   return '$title $day/$month';
 }
 

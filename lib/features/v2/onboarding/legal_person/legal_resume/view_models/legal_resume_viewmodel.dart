@@ -16,6 +16,7 @@ import '../../../data/repositories/onboarding_repository.dart';
 import '../../../view_models/onboarding_viewmodel.dart';
 import '../../domain/models/legal_person.dart';
 import '../data/exceptions/not_supported_city_exception.dart';
+import '../data/exceptions/not_supported_city_with_priority_exception.dart';
 import '../data/exceptions/not_supported_state_exception.dart';
 
 class LegalResumeViewModel extends ChangeNotifier {
@@ -153,12 +154,25 @@ class LegalResumeViewModel extends ChangeNotifier {
     );
 
     if (!city.state.isSupported) {
-      return Failure(NotSupportedStateException(city.state.name));
+      return Failure(NotSupportedStateException(
+        city.state.name,
+      ));
     }
 
     if (!city.isSupported) {
+      final priorityCity = city.state.priorityCity;
+
+      if (priorityCity != null) {
+        return Failure(NotSupportedCityWithPriorityException(
+          priorityCity,
+          city.state,
+        ));
+      }
+
       return Failure(NotSupportedCityException(
-          city.state.capitalCity.name, city.state.name));
+        city.state.capitalCity, 
+        city.state,
+      ));
     }
 
     return const Success(unit);

@@ -1,6 +1,8 @@
-class NotSupportedCityException implements Exception {
-  final String city;
-  final String state;
+import '../../../../data/models/get_opening_cities_response.dart';
 
-  NotSupportedCityException(this.city, this.state);
+class NotSupportedCityException implements Exception {
+  final CapitalCity capitalCity;
+  final OpeningState state;
+
+  NotSupportedCityException(this.capitalCity, this.state);
 }

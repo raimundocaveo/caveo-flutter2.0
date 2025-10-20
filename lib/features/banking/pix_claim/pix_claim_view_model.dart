@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../home/home_factory.dart';
 import '../banking_factory.dart';
@@ -18,7 +19,8 @@ class PixClaimViewModel extends ChangeNotifier {
 
   bool get isLoading => loadingNotifier.getLoadingState('page_loader');
 
-  bool get isClaimPixLoading => loadingNotifier.getLoadingState('claim_pix_loader');
+  bool get isClaimPixLoading =>
+      loadingNotifier.getLoadingState('claim_pix_loader');
 
   PixClaimStatusEnum _pixClaimStatus = PixClaimStatusEnum.not_initialized;
 
@@ -38,30 +40,72 @@ class PixClaimViewModel extends ChangeNotifier {
   Future<PixClaimStatusEnum> getPixClaimStatus() async {
     try {
       final bankAccountRoutes = BankingRoutes();
-      return await GetPixClaimStatusUseCaseUseCase(routes: bankAccountRoutes).execute();
+      return await GetPixClaimStatusUseCaseUseCase(routes: bankAccountRoutes)
+          .execute();
     } on DioException catch (e, stackTrace) {
       debugPrintStack(stackTrace: stackTrace);
       if (e.response?.statusCode == 404) {
         return PixClaimStatusEnum.not_initialized;
       }
-      await Sentry.captureException(e, stackTrace: stackTrace);
+
+      LoggerService.error(
+        'Erro ao buscar o status do pix claim',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PixClaimViewModel',
+          additionalData: {'action': 'get_pix_claim_status'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o status do pix claim',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return PixClaimStatusEnum.failed;
     }
   }
 
   Future<String?> getDocumentNumber() async {
     try {
-      final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
+      final userInfo =
+          await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioException catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o número do documento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PixClaimViewModel',
+          additionalData: {'action': 'get_document_number'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o número do documento',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      return null;
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o número do documento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PixClaimViewModel',
+          additionalData: {'action': 'get_document_number'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return null;
     }
   }
 
   Future<void> startPixClaim(BuildContext context) async {
- 
     await Future.delayed(const Duration(seconds: 2));
 
     _pixClaimStatus = PixClaimStatusEnum.pending_confirmation;
@@ -70,15 +114,11 @@ class PixClaimViewModel extends ChangeNotifier {
 
     await Future.delayed(const Duration(seconds: 5));
 
-    debugPrint('Navigating to account details...');
-
-    if(!context.mounted) return;
-
-    debugPrint('Context is mounted, navigating to account details...');
+    if (!context.mounted) return;
 
     await Navigator.of(context).pushNamedAndRemoveUntil(
       BankingFactory.accountDetailsRoute,
-      (route) => HomeFactory.route == route.settings.name, 
+      (route) => HomeFactory.route == route.settings.name,
     );
   }
 }

@@ -51,7 +51,8 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
     final expression = RegExp(r'<b>(.*?)</b>');
     final matches = expression.allMatches(stepForm.description);
-    final splitted = stepForm.description.replaceAll(expression, '').split('/n');
+    final splitted =
+        stepForm.description.replaceAll(expression, '').split('/n');
 
     for (final match in matches) {
       termsList.add(TermsOfUseItemViewModel(
@@ -83,13 +84,15 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
   @override
   void didTapNextStep() {
-    _signDocument(hasUse: false, onTap: () => delegate.didTapAcceptTermsOfUse());
+    _signDocument(
+        hasUse: false, onTap: () => delegate.didTapAcceptTermsOfUse());
   }
 
   @override
   void didTapConditions() {
-  final conditionsUrl = '${ConfigProvider.instance.baseAdminUrl}${stepForm.link}';
-  LaunchUrl.launchInBrowser(conditionsUrl);
+    final conditionsUrl =
+        '${ConfigProvider.instance.baseAdminUrl}${stepForm.link}';
+    LaunchUrl.launchInBrowser(conditionsUrl);
   }
 
   void _signDocument({required bool hasUse, required VoidCallback? onTap}) {

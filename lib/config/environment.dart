@@ -24,12 +24,28 @@ class AppConfig {
   /// Chave principal de API (Face Recon)
   final String apiKeyFaceRecon;
 
+  /// Token do cliente do DataDog
+  final String datadogClientToken;
+
+  /// ID da aplicação do DataDog
+  final String datadogApplicationId;
+
+  /// ID do cliente do Cognito
+  final String cognitoClientId;
+
+  /// Token do IP Info
+  final String ipInfoToken;
+
   /// Construtor da configuração
   const AppConfig({
     required this.env,
     required this.baseUrl,
     required this.baseAdminUrl,
     required this.apiKeyFaceRecon,
+    required this.datadogClientToken,
+    required this.datadogApplicationId,
+    required this.cognitoClientId,
+    required this.ipInfoToken,
   });
 
   /// Cria configuração a partir de um Map (ex: JSON)
@@ -38,6 +54,10 @@ class AppConfig {
     final base = map['BASE_URL'] ?? '';
     final baseAdmin = map['BASE_ADMIN_URL'] ?? '';
     final keyFaceRecon = map['API_KEY_FACE_RECON'] ?? '';
+    final datadogClientToken = map['DD_CLIENT_TOKEN'] ?? '';
+    final datadogApplicationId = map['DD_RUM_APPLICATION_ID'] ?? '';
+    final cognitoClientId = map['COGNITO_CLIENT_ID'] ?? '';
+    final ipInfoToken = map['IP_INFO_TOKEN'] ?? '';
 
     final env = Environment.values.firstWhere(
       (e) => e.name.toLowerCase() == envStr,
@@ -49,6 +69,10 @@ class AppConfig {
       baseUrl: Uri.parse(base),
       baseAdminUrl: Uri.parse(baseAdmin),
       apiKeyFaceRecon: keyFaceRecon,
+      datadogClientToken: datadogClientToken,
+      datadogApplicationId: datadogApplicationId,
+      cognitoClientId: cognitoClientId,
+      ipInfoToken: ipInfoToken,
     );
   }
 
@@ -80,6 +104,26 @@ class AppConfig {
         'API_KEY_FACE_RECON suspeita (vazia/curta).',
       );
     }
+    if (datadogClientToken.isEmpty || datadogClientToken.length < 20) {
+      throw StateError(
+        'DD_CLIENT_TOKEN inválida: $datadogClientToken',
+      );
+    }
+    if (datadogApplicationId.isEmpty || datadogApplicationId.length < 20) {
+      throw StateError(
+        'DD_RUM_APPLICATION_ID inválida: $datadogApplicationId',
+      );
+    }
+    if (cognitoClientId.isEmpty || cognitoClientId.length < 20) {
+      throw StateError(
+        'COGNITO_CLIENT_ID inválido: $cognitoClientId',
+      );
+    }
+    if (ipInfoToken.isEmpty || ipInfoToken.length < 20) {
+      throw StateError(
+        'IP_INFO_TOKEN inválido: $ipInfoToken',
+      );
+    }
   }
 
   /// Cria configuração a partir das variáveis passadas via dart-define
@@ -93,7 +137,11 @@ class AppConfig {
     const keyFaceRecon = String.fromEnvironment(
       'API_KEY_FACE_RECON',
     );
-
+    const datadogClientToken = String.fromEnvironment('DD_CLIENT_TOKEN');
+    const datadogApplicationId =
+        String.fromEnvironment('DD_RUM_APPLICATION_ID');
+    const cognitoClientId = String.fromEnvironment('COGNITO_CLIENT_ID');
+    const ipInfoToken = String.fromEnvironment('IP_INFO_TOKEN');
     final env = Environment.values.firstWhere(
       (e) => e.name.toLowerCase() == envStr.toLowerCase(),
       orElse: () => Environment.develop,
@@ -104,6 +152,10 @@ class AppConfig {
       baseUrl: Uri.parse(base),
       baseAdminUrl: Uri.parse(baseAdmin),
       apiKeyFaceRecon: keyFaceRecon,
+      datadogClientToken: datadogClientToken,
+      datadogApplicationId: datadogApplicationId,
+      cognitoClientId: cognitoClientId,
+      ipInfoToken: ipInfoToken,
     );
     config.validate();
     return config;

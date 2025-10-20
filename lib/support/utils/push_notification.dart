@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
-// ...existing code...
+import '../../core/domain/entities/logger_metadata.dart';
 import '../../shared/models/notification/custom_notification_model.dart';
 import '../../shared/services/auth_service.dart';
+import '../../shared/services/logger/logger_service.dart';
 import '../../shared/services/notification/local_notification.dart';
 import '../../shared/utils/launch_url.dart';
 import 'mobile_router.dart';
+import 'simulator_detector.dart';
 
 class PushNotification {
   final messaging = FirebaseMessaging.instance;
@@ -27,6 +28,10 @@ class PushNotification {
   }
 
   Future<void> saveToken(BuildContext context) async {
+    final isSimulator = await SimulatorDetector.isSimulator;
+
+    if (isSimulator || !context.mounted) return;
+
     try {
       final authService = Provider.of<AuthService>(context, listen: false);
 
@@ -54,8 +59,18 @@ class PushNotification {
         authService.registerDeviceTokenFirebase(newToken);
       });
     } on Exception catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao salvar token de push',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PushNotification',
+          additionalData: {'action': 'save_token'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
 
     final token = await messaging.getToken();
@@ -78,6 +93,10 @@ class PushNotification {
   }
 
   Future<void> _configureForeground() async {
+    final isSimulator = await SimulatorDetector.isSimulator;
+
+    if (isSimulator) return;
+
     final isAuthorized = await requestAuthentication();
 
     if (!isAuthorized) return;
@@ -121,8 +140,6 @@ class PushNotification {
 
   void _messageHandler(RemoteMessage? message) {
     if (message == null || message.notification == null) return;
-
-   
 
     final String route = message.data['route'] ?? '';
     final String linkExternal = message.data['link'] ?? '';

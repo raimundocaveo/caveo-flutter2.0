@@ -2,9 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
+
 import '../../../domain/entities/user.entity.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/services/logger/logger.dart';
 import '../../../shared/use-cases/redirect_page_usecase.dart';
 import '../../app_informations/data/model/required_version_response.dart';
 import '../../app_informations/data/repositories/app_informations_repository.dart';
@@ -29,12 +30,6 @@ class SplashViewModel {
 
   AsyncResult<Myself> get myself async => await _userStorage.getMySelfData();
 
-  int _parseInt(String version) {
-    if (version.isEmpty) return 0;
-
-    return int.parse(version.replaceAll('.', ''));
-  }
-
   String _currentVersion(String actualVersion) {
     if (kDebugMode) return actualVersion.split('-').first;
 
@@ -44,41 +39,149 @@ class SplashViewModel {
   bool _isValidVersion(
       RequiredVersionResponse minimumVersion, PackageInfo currentVersion) {
     final actualVersion = _currentVersion(currentVersion.version);
+    final minVersion = minimumVersion.versionNumber;
 
-    return _parseInt(actualVersion) >= _parseInt(minimumVersion.versionNumber);
+    final actualParts = actualVersion.split('.').map(int.parse).toList();
+    final minParts = minVersion.split('.').map(int.parse).toList();
+
+    while (actualParts.length < 3) {
+      actualParts.add(0);
+    }
+
+    while (minParts.length < 3) {
+      minParts.add(0);
+    }
+
+    for (var i = 0; i < 3; i++) {
+      if (actualParts[i] > minParts[i]) return true;
+      if (actualParts[i] < minParts[i]) return false;
+    }
+
+    return true;
   }
 
   AsyncResult<bool> _handleForceUpdate() async {
+    LoggerService.debug(
+      'Iniciando verificação de atualização forçada',
+      metadata: const LoggerMetadata(
+        resource: 'SplashViewModel',
+        additionalData: {'action': 'force_update_check'},
+      ),
+    );
+
     final result = await _appInformationsRepository.getRequiredVersion();
 
-    if (result.isError())  {
-      await Sentry.captureMessage('Erro ao buscar a versão mínima');
+    if (result.isError()) {
+      LoggerService.error(
+        'Erro ao buscar versão mínima necessária',
+        error: result.exceptionOrNull(),
+        metadata: LoggerMetadata(
+          resource: 'SplashViewModel',
+          additionalData: {'action': 'force_update_check'},
+          response: {
+            'error': result.exceptionOrNull()?.toString(),
+          },
+        ),
+      );
+
       return Failure(Exception('Erro ao buscar a versão mínima'));
     }
 
     final minimumVersion = result.getOrNull();
 
     if (minimumVersion == null) {
-      await Sentry.captureMessage('Versão mínima não encontrada');
+      LoggerService.error(
+        'Versão mínima não encontrada na resposta',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewModel',
+          additionalData: {'action': 'force_update_check'},
+        ),
+      );
+
       return Failure(Exception('Versão mínima não encontrada'));
     }
 
     final info = await PackageInfo.fromPlatform();
 
-    return Success(_isValidVersion(minimumVersion, info));
+    final isValid = _isValidVersion(minimumVersion, info);
+
+    LoggerService.info(
+      'Verificação de versão concluída',
+      metadata: LoggerMetadata(
+        resource: 'SplashViewModel',
+        additionalData: {
+          'action': 'force_update_check',
+        },
+        response: {
+          'current_version': info.version,
+          'minimum_version': minimumVersion.versionNumber,
+          'is_valid_version': isValid,
+        },
+      ),
+    );
+
+    return Success(isValid);
   }
 
   AsyncResult<LoggedUser> _handleUser() async {
+    LoggerService.debug(
+      'Iniciando verificação de usuário autenticado',
+      metadata: const LoggerMetadata(
+        resource: 'SplashViewModel',
+        additionalData: {'action': 'user_authentication_check'},
+      ),
+    );
+
     final storage = await _authStorage.getUser();
 
     if (storage.isError()) {
-      await Sentry.captureMessage('Erro ao buscar o usuário');
+      LoggerService.debug(
+        'Erro ao buscar o usuário - ${storage.exceptionOrNull()?.toString()}',
+        metadata: LoggerMetadata(
+          resource: 'SplashViewModel',
+          additionalData: {'action': 'user_authentication_check'},
+          response: {
+            'error': storage.exceptionOrNull()?.toString(),
+          },
+        ),
+      );
+
       return Failure(Exception('Erro ao buscar o usuário'));
     }
 
     final user = storage.getOrNull();
 
-    if (user == null) return Failure(Exception('Usuário não autenticado'));
+    if (user == null) {
+      LoggerService.debug(
+        'Erro ao buscar usuário - usuário não autenticado',
+        metadata: const LoggerMetadata(
+          resource: 'SplashViewModel',
+          additionalData: {'action': 'user_authentication_check'},
+          response: {
+            'error': 'Usuário não autenticado',
+          },
+        ),
+      );
+
+      return Failure(
+        Exception('Erro ao buscar usuário - usuário não autenticado.'),
+      );
+    }
+
+    LoggerService.debug(
+      'Usuário encontrado, processando dados',
+      metadata: LoggerMetadata(
+        resource: 'SplashViewModel',
+        userId: user.id,
+        additionalData: {
+          'action': 'user_authentication_check',
+        },
+        request: {
+          'user_email': user.email,
+          'user_name': user.name,
+        },
+      ),
+    );
 
     final loggedUser = LoggedUser(
       id: user.id,
@@ -90,10 +193,27 @@ class SplashViewModel {
       resetPassword: user.resetPassword,
       refreshToken: user.refreshToken,
     );
+
     final savedUserResult = await _authStorage.saveUser(loggedUser);
 
     if (savedUserResult.isError()) {
-      await Sentry.captureMessage('Erro ao salvar o usuário');
+      LoggerService.debug(
+        'Erro ao salvar usuário no armazenamento',
+        metadata: LoggerMetadata(
+          resource: 'SplashViewModel',
+          userId: user.id,
+          additionalData: {
+            'action': 'user_authentication_check',
+          },
+          request: {
+            'user_email': user.email,
+          },
+          response: {
+            'error': savedUserResult.exceptionOrNull()?.toString(),
+          },
+        ),
+      );
+
       return Failure(Exception('Erro ao salvar o usuário'));
     }
 
@@ -103,9 +223,45 @@ class SplashViewModel {
     );
 
     if (saveResult.isError()) {
-      await Sentry.captureMessage('Erro ao redirecionar para a página');
+      LoggerService.debug(
+        'Erro ao salvar tokens do usuário',
+        metadata: LoggerMetadata(
+          resource: 'SplashViewModel',
+          userId: user.id,
+          additionalData: {
+            'action': 'user_authentication_check',
+          },
+          request: {
+            'user_email': user.email,
+          },
+          response: {
+            'error': saveResult.exceptionOrNull()?.toString(),
+          },
+        ),
+      );
+
       return Failure(Exception('Erro ao redirecionar para a página'));
     }
+
+    LoggerService.info(
+      'Usuário autenticado com sucesso',
+      metadata: LoggerMetadata(
+        resource: 'SplashViewModel',
+        userId: user.id,
+        additionalData: {
+          'action': 'user_authentication_check',
+        },
+        request: {
+          'user_email': user.email,
+          'user_name': user.name,
+        },
+        response: {
+          'has_avatar': user.avatar.isNotEmpty,
+          'crm': user.crm,
+          'reset_password': user.resetPassword,
+        },
+      ),
+    );
 
     return Success(loggedUser);
   }

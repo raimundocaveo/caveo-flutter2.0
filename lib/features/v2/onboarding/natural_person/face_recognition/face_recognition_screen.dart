@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:result_command/result_command.dart';
 
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../shared/services/logger/logger.dart';
 import '../../../../../support/utils/event_trigger.dart';
 import '../personal_identification/domain/entities/personal_identification_model.dart';
 
@@ -25,19 +27,46 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   @override
   void initState() {
     super.initState();
+
+    LoggerService.info(
+      'Tela de reconhecimento facial inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'FaceRecognitionScreenV2',
+        additionalData: {'action': 'screen_init'},
+      ),
+    );
+
     viewModel = Provider.of<FaceRecognitionViewModel>(context, listen: false);
 
     personalIdentificationModel =
         Provider.of<PersonalIdentificationModel>(context, listen: false);
     viewModel.faceRecognitionCommand.addListener(_listenable);
-    EventTrigger.triggerEvent(event: Event.visualizouEnviarReconhecimentoFacial);
+    EventTrigger.triggerEvent(
+        event: Event.visualizouEnviarReconhecimentoFacial);
   }
 
   void _listenable() {
     if (viewModel.faceRecognitionCommand.value.isSuccess) {
+      LoggerService.info(
+        'Reconhecimento facial realizado com sucesso',
+        metadata: const LoggerMetadata(
+          resource: 'FaceRecognitionScreenV2',
+          additionalData: {'action': 'face_recognition'},
+        ),
+      );
+
       Navigator.pushNamed(
         context,
         '/onboarding/personal_document/resume',
+      );
+    } else if (viewModel.faceRecognitionCommand.value.isFailure) {
+      LoggerService.error(
+        'Erro no reconhecimento facial',
+        error: viewModel.faceRecognitionCommand.value as FailureCommand,
+        metadata: const LoggerMetadata(
+          resource: 'FaceRecognitionScreenV2',
+          additionalData: {'action': 'face_recognition'},
+        ),
       );
     }
   }
@@ -81,7 +110,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                 child: ButtonWidget(
                   isLoading: viewModel.faceRecognitionCommand.value.isRunning,
                   onPressed: () {
-                    EventTrigger.triggerEvent(event: Event.clicouEnviarReconhecimentoFacial);
+                    EventTrigger.triggerEvent(
+                        event: Event.clicouEnviarReconhecimentoFacial);
                     viewModel.faceRecognitionCommand.execute();
                   },
                   text: 'Continuar',

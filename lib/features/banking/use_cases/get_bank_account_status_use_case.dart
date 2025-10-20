@@ -19,6 +19,7 @@ enum BankAccountStatusEnum {
   error,
   rejected,
   notFound,
+  suspended,
 }
 
 class BankAccountStatus {
@@ -88,16 +89,11 @@ class GetBankAccountStatusUseCase extends GetBankAccountStatusUseCaseProtocol {
   Future<BankAccountStatusEnum> getBankAccountStatus() async {
     try {
       final response = await routes.getBankAccountStatus();
-
       return BankAccountStatus.fromMap(response).status;
-    } on DioException catch (e) {
-      final responseMessage = e.response?.data?['message'];
-      
-      if (responseMessage == 'Account not found') {
-        return BankAccountStatusEnum.notFound;
-      }
-
-      return BankAccountStatusEnum.error;
+    } on DioException catch (_) {
+      return BankAccountStatusEnum.notFound;
+    } on Exception catch (_) {
+      return BankAccountStatusEnum.notFound;
     }
   }
 
@@ -125,5 +121,24 @@ class GetBankAccountStatusUseCase extends GetBankAccountStatusUseCaseProtocol {
     final response = await routes.getBankDetails();
 
     return BankInfo.fromMap(response).balance;
+  }
+
+  bool isBankingAccountPendingBackOffice(BankAccountStatusEnum status) {
+    final pendingStatuses = [
+      BankAccountStatusEnum.pendingDocuments
+    ];
+
+    return pendingStatuses.contains(status);
+  }
+
+  bool isBankingAccountNotAvailable(BankAccountStatusEnum status) {
+    final notAllowedStatuses = [
+      BankAccountStatusEnum.notFound,
+      BankAccountStatusEnum.error,
+      BankAccountStatusEnum.inactive,
+      BankAccountStatusEnum.suspended,
+    ];
+
+    return notAllowedStatuses.contains(status);
   }
 }

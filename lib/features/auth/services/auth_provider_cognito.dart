@@ -1,6 +1,9 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
+
+import '../../../config/config_provider.dart';
 import 'auth_provider.dart';
 
 final class _CognitoHeaders {
@@ -83,6 +86,12 @@ class CognitoAuthenticationResult {
   }
 }
 
+enum ResetPasswordResponse {
+  confirmForgotPassword,
+  changePassword,
+  forceChangePassword,
+}
+
 class CognitoResponse {
   CognitoAuthenticationResult? cognitoauthenticationResult;
   CognitoResponse({
@@ -101,7 +110,8 @@ class CognitoResponse {
 final class AuthProviderCognito implements AuthProvider {
   final Dio dio;
   final String _url = 'https://cognito-idp.us-east-1.amazonaws.com';
-  final String _clientId = '17vgaruvoknb2dk2mn78khvirk';
+
+  final String _clientId = ConfigProvider.instance.cognitoClientId;
 
   AuthProviderCognito({
     required this.dio,
@@ -132,18 +142,23 @@ final class AuthProviderCognito implements AuthProvider {
         ),
       );
 
-      final cognitoResponse = CognitoResponse.fromJson(
-        jsonDecode(response.data),
-      );
+      final jsonResponse = jsonDecode(response.data);
+
+      final cognitoResponse = CognitoResponse.fromJson(jsonResponse);
+
+      final authResult = cognitoResponse.cognitoauthenticationResult;
+
       final authResponse = AuthProviderResponse(
-        accessToken: cognitoResponse.cognitoauthenticationResult?.accessToken,
-        idToken: cognitoResponse.cognitoauthenticationResult?.idToken,
-        refreshToken: cognitoResponse.cognitoauthenticationResult?.refreshToken,
-        expiresIn: cognitoResponse.cognitoauthenticationResult?.expiresIn ?? 0,
-        tokenType: cognitoResponse.cognitoauthenticationResult?.tokenType,
+        accessToken: authResult?.accessToken,
+        idToken: authResult?.idToken,
+        refreshToken: authResult?.refreshToken,
+        expiresIn: authResult?.expiresIn ?? 0,
+        tokenType: authResult?.tokenType,
       );
 
       return Success(authResponse);
+    } on DioException catch (e) {
+      return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
     }
@@ -173,15 +188,19 @@ final class AuthProviderCognito implements AuthProvider {
 
       final responseData = CognitoResponse.fromJson(jsonResponse);
 
+      final authResult = responseData.cognitoauthenticationResult;
+
       return Success(
         AuthProviderResponse(
-          accessToken: responseData.cognitoauthenticationResult?.accessToken,
-          idToken: responseData.cognitoauthenticationResult?.idToken,
-          refreshToken: responseData.cognitoauthenticationResult?.refreshToken,
-          expiresIn: responseData.cognitoauthenticationResult?.expiresIn ?? 0,
-          tokenType: responseData.cognitoauthenticationResult?.tokenType,
+          accessToken: authResult?.accessToken,
+          idToken: authResult?.idToken,
+          refreshToken: authResult?.refreshToken,
+          expiresIn: authResult?.expiresIn ?? 0,
+          tokenType: authResult?.tokenType,
         ),
       );
+    } on DioException catch (e) {
+      return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
     }
@@ -192,13 +211,13 @@ final class AuthProviderCognito implements AuthProvider {
     required String email,
     required String password,
   }) async {
-    try {
-      final data = {
-        'AuthFlow': 'USER_PASSWORD_AUTH',
-        'ClientId': _clientId,
-        'AuthParameters': {'USERNAME': email, 'PASSWORD': password}
-      };
+    final data = {
+      'AuthFlow': 'USER_PASSWORD_AUTH',
+      'ClientId': _clientId,
+      'AuthParameters': {'USERNAME': email, 'PASSWORD': password}
+    };
 
+    try {
       final response = await dio.post(
         _url,
         data: json.encode(data),
@@ -218,23 +237,29 @@ final class AuthProviderCognito implements AuthProvider {
         );
       }
 
-      final responseData = CognitoResponse.fromJson(jsonDecode(response.data));
+      final responseData = CognitoResponse.fromJson(jsonResponse);
+
+      final authResult = responseData.cognitoauthenticationResult;
 
       final authProviderDTO = AuthProviderResponse(
-        accessToken: responseData.cognitoauthenticationResult?.accessToken,
-        idToken: responseData.cognitoauthenticationResult?.idToken,
-        refreshToken: responseData.cognitoauthenticationResult?.refreshToken,
-        expiresIn: responseData.cognitoauthenticationResult?.expiresIn ?? 0,
-        tokenType: responseData.cognitoauthenticationResult?.tokenType,
+        accessToken: authResult?.accessToken,
+        idToken: authResult?.idToken,
+        refreshToken: authResult?.refreshToken,
+        expiresIn: authResult?.expiresIn ?? 0,
+        tokenType: authResult?.tokenType,
       );
 
       return Success(authProviderDTO);
     } on DioException catch (error) {
-      final response = jsonDecode(error.response?.data);
-      if (response['__type'] == 'PasswordResetRequiredException') {
-        return Failure(
-          PasswordResetRequiredException('E-mail ou senha inválidos'),
-        );
+      try {
+        final response = jsonDecode(error.response?.data);
+        if (response['__type'] == 'PasswordResetRequiredException') {
+          return Failure(
+            PasswordResetRequiredException('E-mail ou senha inválidos'),
+          );
+        }
+      } on Exception {
+        return Failure(Exception('Erro ao iniciar autenticação'));
       }
 
       return Failure(InvalidCredentialsException('E-mail ou senha inválidos'));
@@ -270,15 +295,17 @@ final class AuthProviderCognito implements AuthProvider {
     required String newPassword,
     required String email,
   }) async {
+    final data = {
+      'ClientId': _clientId,
+      'Username': email,
+      'ConfirmationCode': otpCode,
+      'Password': newPassword,
+    };
+
     try {
       await dio.post(
         _url,
-        data: json.encode({
-          'ClientId': _clientId,
-          'Username': email,
-          'ConfirmationCode': otpCode,
-          'Password': newPassword,
-        }),
+        data: json.encode(data),
         options: Options(
           headers: _CognitoHeaders.headersConfirmForgotPassword,
         ),
@@ -304,6 +331,26 @@ final class AuthProviderCognito implements AuthProvider {
           tokenType: authDTO.tokenType,
         ),
       );
+    } on DioException catch (e) {
+      try {
+        final response = jsonDecode(e.response?.data);
+
+        if (response['__type'] == 'LimitExceededException') {
+          return Failure(Exception('Limite de tentativas excedido'));
+        }
+
+        if (response['__type'] == 'ExpiredCodeException') {
+          return Failure(Exception('Código expirado, solicite um novo código'));
+        }
+
+        if (response['__type'] == 'CodeMismatchException') {
+          return Failure(Exception('Código de confirmação incorreto'));
+        }
+      } on Exception catch (_) {
+        return Failure(Exception('Erro ao confirmar senha'));
+      }
+
+      return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
     }
@@ -313,12 +360,12 @@ final class AuthProviderCognito implements AuthProvider {
   AsyncResult<Unit> forgotPassword({
     required String email,
   }) async {
-    try {
-      final data = {
-        'ClientId': _clientId,
-        'Username': email,
-      };
+    final data = {
+      'ClientId': _clientId,
+      'Username': email,
+    };
 
+    try {
       await dio.post(
         _url,
         data: json.encode(data),
@@ -326,7 +373,31 @@ final class AuthProviderCognito implements AuthProvider {
           headers: _CognitoHeaders.headersForgotPassword,
         ),
       );
+
       return const Success(unit);
+    } on DioException catch (error) {
+      try {
+        final response = jsonDecode(error.response?.data);
+
+        if (response['__type'] == 'NotAuthorizedException') {
+          return Failure(NotAuthorizedException('Usuário não confirmado'));
+        }
+
+        if (response['__type'] == 'UserNotFoundException') {
+          return Failure(UserNotFoundException('Usuário não encontrado'));
+        }
+
+        if (response['__type'] == 'LimitExceededException') {
+          return Failure(
+              LimitExceededException('Limite de tentativas excedido'));
+        }
+      } on Exception catch (_) {
+        return Failure(Exception('Erro ao enviar código de recuperação'));
+      }
+
+      return Failure(
+        UserNotFoundException('Erro ao enviar código de recuperação'),
+      );
     } on Exception catch (e) {
       return Failure(e);
     }

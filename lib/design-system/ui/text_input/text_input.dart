@@ -32,13 +32,16 @@ abstract class TextInputWidget extends StatefulWidget {
   final bool autocorrect;
   final bool obscureText;
   final FocusNode? focusNode;
+  final int? maxLines;
+  final int? maxLength;
+  final int? minLines;
 
   /// Returns the default border shape for this variant.
   @protected
   InputBorder getDefaultBorder();
 
   const TextInputWidget({
-   super.key,
+    Key? key,
     this.label,
     this.helperText,
     this.leftIcon,
@@ -61,13 +64,16 @@ abstract class TextInputWidget extends StatefulWidget {
     this.prefixIconPadding,
     this.suffixIconPadding,
     this.onTap,
+    this.autocorrect = true,
     this.inputFormatters = const [],
     this.readonly = false,
     this.keyboardType = TextInputType.text,
-    this.autocorrect = false,
     this.obscureText = false,
+    this.maxLines,
+    this.maxLength,
+    this.minLines,
     this.focusNode,
-  });
+  }) : super(key: key);
 
   @override
   State<TextInputWidget> createState() => _TextInputWidgetState();
@@ -75,23 +81,17 @@ abstract class TextInputWidget extends StatefulWidget {
 
 class _TextInputWidgetState extends State<TextInputWidget> {
   late final TextEditingController _controller;
-  late final FocusNode _focusNode;
-  bool _isFocused = false;
 
   @override
   void initState() {
     super.initState();
     _controller = widget.controller ?? TextEditingController();
-    _focusNode = FocusNode()..addListener(_handleFocusChange);
   }
-
-  void _handleFocusChange() => setState(() => _isFocused = _focusNode.hasFocus);
 
   @override
   void dispose() {
     if (widget.controller == null) _controller.dispose();
-    _focusNode.removeListener(_handleFocusChange);
-    _focusNode.dispose();
+
     super.dispose();
   }
 
@@ -135,7 +135,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
   Color _getBorderColor() {
     if (widget.error) return Tokens.colors.error.s500;
     if (widget.disabled) return Tokens.colors.neutral.s200;
-    if (_isFocused) return Tokens.colors.brand.s700;
+
     return Tokens.colors.neutral.s300;
   }
 
@@ -170,7 +170,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           onTap: widget.onTap,
           controller: _controller,
           keyboardType: widget.keyboardType,
-          focusNode: widget.focusNode ?? _focusNode,
+          focusNode: widget.focusNode,
           enabled: !widget.disabled,
           onChanged: widget.onChanged,
           validator: widget.validator,
@@ -197,10 +197,16 @@ class _TextInputWidgetState extends State<TextInputWidget> {
             prefixIcon: _buildIcon(widget.leftIcon, true),
             suffixIcon: _buildIcon(widget.rightIcon, false),
             border: baseBorder,
+            focusColor: Tokens.colors.brand.s700,
             enabledBorder: enabledBorder,
             focusedBorder: focusedBorder,
             disabledBorder: enabledBorder,
             errorBorder: errorBorder,
+            labelStyle: Tokens.typography.paragraph02Regular.copyWith(
+              color: widget.disabled
+                  ? Tokens.colors.neutral.s500
+                  : Tokens.colors.neutralDark.s500,
+            ),
             focusedErrorBorder: focusedErrorBorder,
           ),
         ),

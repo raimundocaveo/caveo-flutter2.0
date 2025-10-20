@@ -1,6 +1,7 @@
 PODS:
   - app_tracking_transparency (0.0.1):
     - Flutter
+<<<<<<< HEAD
   - DatadogCore (2.30.2):
     - DatadogInternal (= 2.30.2)
   - DatadogCrashReporting (2.30.2):
@@ -9,6 +10,29 @@ PODS:
   - DatadogInternal (2.30.2)
   - DatadogLogs (2.30.2):
     - DatadogInternal (= 2.30.2)
+=======
+  - datadog_flutter_plugin (0.0.1):
+    - DatadogCore (= 2.18.0)
+    - DatadogCrashReporting (= 2.18.0)
+    - DatadogInternal (= 2.18.0)
+    - DatadogLogs (= 2.18.0)
+    - DatadogRUM (= 2.18.0)
+    - DictionaryCoder (= 1.0.8)
+    - Flutter
+  - DatadogCore (2.18.0):
+    - DatadogInternal (= 2.18.0)
+  - DatadogCrashReporting (2.18.0):
+    - DatadogInternal (= 2.18.0)
+    - PLCrashReporter (~> 1.11.2)
+  - DatadogInternal (2.18.0)
+  - DatadogLogs (2.18.0):
+    - DatadogInternal (= 2.18.0)
+  - DatadogRUM (2.18.0):
+    - DatadogInternal (= 2.18.0)
+  - device_info_plus (0.0.1):
+    - Flutter
+  - DictionaryCoder (1.0.8)
+>>>>>>> origin/CHAF-flutter-bump
   - DKImagePickerController/Core (4.3.9):
     - DKImagePickerController/ImageDataManager
     - DKImagePickerController/Resource
@@ -288,7 +312,13 @@ PODS:
     - FlutterMacOS
   - pdfx (1.0.0):
     - Flutter
+<<<<<<< HEAD
   - PLCrashReporter (1.12.0)
+=======
+  - permission_handler_apple (9.3.0):
+    - Flutter
+  - PLCrashReporter (1.11.3)
+>>>>>>> origin/CHAF-flutter-bump
   - PromisesObjC (2.4.0)
   - PromisesSwift (2.4.0):
     - PromisesObjC (= 2.4.0)
@@ -329,6 +359,11 @@ PODS:
 
 DEPENDENCIES:
   - app_tracking_transparency (from `.symlinks/plugins/app_tracking_transparency/ios`)
+<<<<<<< HEAD
+=======
+  - datadog_flutter_plugin (from `.symlinks/plugins/datadog_flutter_plugin/ios`)
+  - device_info_plus (from `.symlinks/plugins/device_info_plus/ios`)
+>>>>>>> origin/CHAF-flutter-bump
   - file_picker (from `.symlinks/plugins/file_picker/ios`)
   - firebase_analytics (from `.symlinks/plugins/firebase_analytics/ios`)
   - firebase_app_installations (from `.symlinks/plugins/firebase_app_installations/ios`)
@@ -349,6 +384,10 @@ DEPENDENCIES:
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
   - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - pdfx (from `.symlinks/plugins/pdfx/ios`)
+<<<<<<< HEAD
+=======
+  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+>>>>>>> origin/CHAF-flutter-bump
   - share_plus (from `.symlinks/plugins/share_plus/ios`)
   - sqflite_darwin (from `.symlinks/plugins/sqflite_darwin/darwin`)
   - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
@@ -366,6 +405,8 @@ SPEC REPOS:
     - DatadogCrashReporting
     - DatadogInternal
     - DatadogLogs
+    - DatadogRUM
+    - DictionaryCoder
     - DKImagePickerController
     - DKPhotoGallery
     - Firebase
@@ -405,6 +446,13 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   app_tracking_transparency:
     :path: ".symlinks/plugins/app_tracking_transparency/ios"
+<<<<<<< HEAD
+=======
+  datadog_flutter_plugin:
+    :path: ".symlinks/plugins/datadog_flutter_plugin/ios"
+  device_info_plus:
+    :path: ".symlinks/plugins/device_info_plus/ios"
+>>>>>>> origin/CHAF-flutter-bump
   file_picker:
     :path: ".symlinks/plugins/file_picker/ios"
   firebase_analytics:
@@ -445,6 +493,11 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/path_provider_foundation/darwin"
   pdfx:
     :path: ".symlinks/plugins/pdfx/ios"
+<<<<<<< HEAD
+=======
+  permission_handler_apple:
+    :path: ".symlinks/plugins/permission_handler_apple/ios"
+>>>>>>> origin/CHAF-flutter-bump
   share_plus:
     :path: ".symlinks/plugins/share_plus/ios"
   sqflite_darwin:
@@ -460,10 +513,21 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   app_tracking_transparency: 3d84f147f67ca82d3c15355c36b1fa6b66ca7c92
+<<<<<<< HEAD
   DatadogCore: 8e50ad6cb68343f701707f7eeca16e0acb52ed8c
   DatadogCrashReporting: 34763d4276d4fce286c7e8729cfcd2ac04dca43b
   DatadogInternal: bd8672d506a7e67936ed5f7ca612169e49029b44
   DatadogLogs: d683aa9e0c9339f5ae679ead70bbdbe41cdc32f6
+=======
+  datadog_flutter_plugin: bb24a85e8d0e28a39969c582f9f7df9c69135a47
+  DatadogCore: 24f3bf4daa04949ef98b706ec4d4cb3cfde5443c
+  DatadogCrashReporting: 1a16f982c569f0d7058779a4540d4506002c89c6
+  DatadogInternal: 4719225e5e3a5550a52196930cecdf2a589820b2
+  DatadogLogs: 0365989aebbf3d0c7cb7346cf2bbb932c0eacc01
+  DatadogRUM: 8461273acc87ddfe4a8bbc6e6672ae9542471f86
+  device_info_plus: 335f3ce08d2e174b9fdc3db3db0f4e3b1f66bd89
+  DictionaryCoder: 5f84fff69f54cb806071538430bdafe04a89d658
+>>>>>>> origin/CHAF-flutter-bump
   DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
   DKPhotoGallery: b3834fecb755ee09a593d7c9e389d8b5d6deed60
   file_picker: a0560bc09d61de87f12d246fc47d2119e6ef37be
@@ -513,13 +577,23 @@ SPEC CHECKSUMS:
   package_info_plus: af8e2ca6888548050f16fa2f1938db7b5a5df499
   path_provider_foundation: 080d55be775b7414fd5a5ef3ac137b97b097e564
   pdfx: 77f4dddc48361fbb01486fa2bdee4532cbb97ef3
+<<<<<<< HEAD
   PLCrashReporter: db59ef96fa3d25f3650040d02ec2798cffee75f2
+=======
+  permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
+  PLCrashReporter: 97cef386c199b54662e744d1a62c19f7bfe08e90
+>>>>>>> origin/CHAF-flutter-bump
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
   Protobuf: c499fb5777342ab1a918d7d25f591bb0820a6e52
   SDWebImage: 16309af6d214ba3f77a7c6f6fdda888cb313a50a
+<<<<<<< HEAD
   share_plus: 50da8cb520a8f0f65671c6c6a99b3617ed10a58a
   sqflite_darwin: 20b2a3a3b70e43edae938624ce550a3cbf66a3d0
+=======
+  share_plus: 4dfe6f47fc3248e89b3eea0be59a95d0433ebe1a
+  sqflite: c35dad70033b8862124f8337cc994a809fcd9fa3
+>>>>>>> origin/CHAF-flutter-bump
   SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
   url_launcher_ios: 694010445543906933d732453a59da0a173ae33d
   video_player_avfoundation: 2cef49524dd1f16c5300b9cd6efd9611ce03639b

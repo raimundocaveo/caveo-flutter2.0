@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
@@ -147,9 +147,39 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       _isAutomaticPaymentOn = response.automaticPayment;
       notifyListeners();
       return true;
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao ativar/desativar pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'toggle_automatic_payment',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao ativar/desativar pagamento automático',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+      return false;
     } on Exception catch (e, stackTrace) {
-      debugPrint('Erro ao alterar status de pagamento automático: $e');
-      debugPrintStack(stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao ativar/desativar pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'toggle_automatic_payment',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return false;
     } finally {
       loadingNotifier.setLoadingState(_toggleAutomaticPaymentKey, false);
@@ -163,10 +193,38 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       _isAutomaticPaymentOn = _settings.automaticPayment;
       _shouldRedirectOnToggle = _settings.createdAt == _settings.updatedAt;
       notifyListeners();
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar o status do pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'load_automatic_payment_settings',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o status do pagamento automático',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on Exception catch (e, stackTrace) {
-      debugPrint('Erro ao carregar status de pagamento automático: $e');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      LoggerService.error(
+        'Erro ao carregar o status do pagamento automático',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'load_automatic_payment_settings',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -198,7 +256,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
   @override
   void updateMonth(DateTime month) {
     _month = month;
-    debugPrint('Month selected: $_month');
     notifyListeners();
     getYearlyTaxes();
   }
@@ -226,12 +283,37 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
       setPaymentButtonVisibility();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar os dados da conta';
-      debugPrint('Error fetching data: $message');
-      debugPrintStack(stackTrace: stackTrace);
-            await Sentry.captureException(e, stackTrace: stackTrace); 
-
+      LoggerService.error(
+        'Erro ao carregar os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'load_data',
+          },
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao carregar os impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'load_data',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
@@ -246,11 +328,22 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       _overdueTaxes =
           _filterTaxesByStatus(response, [BankingTaxStatus.expired]);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar os impostos';
-      debugPrint('Error fetching taxes:  $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'get_taxes',
+          },
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao carregar os impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
 
     try {
@@ -262,11 +355,22 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       _totalTaxesPending = _pendingTaxes.fold(
           0, (previousValue, tax) => previousValue + tax!.value);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar os impostos do mês';
-      debugPrint('Error fetching monthly taxes: $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      LoggerService.error(
+        'Erro ao carregar os impostos do mês',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'get_yearly_taxes',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar os impostos do mês',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
 
     _totalTaxesPaidAndPending = _totalTaxesPaid + _totalTaxesPending;
@@ -276,7 +380,6 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
   Future<void> getYearlyTaxes() async {
     try {
-      debugPrint('Month selected: $_month');
       final response =
           await getYearlyTaxesUseCase.execute(paymentDate: _month.toString());
 
@@ -284,13 +387,37 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
       notifyListeners();
     } on Error catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar os impostos do ano',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'get_yearly_taxes',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar os impostos do ano';
-      debugPrint('Error fetching yearly taxes: $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar os impostos do ano',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'get_yearly_taxes',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar os impostos do ano',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -300,14 +427,37 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
       _totalBalance = balance;
       notifyListeners();
     } on Error catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar o balance da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'get_account_balance',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar o balance da conta';
-      debugPrint('Error fetching account balance: $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar o balance da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'get_account_balance',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o balance da conta',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -323,11 +473,22 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     try {
       await reissueTaxesUseCase.execute();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao recalcular os impostos';
-      debugPrint('Error recalculating tributes: $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao recalcular os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'recalculate_taxes',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao recalcular os impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onFailToRecalculate?.call();
     } finally {
       setRecalculatingTaxesLoadingState(false);
@@ -345,15 +506,38 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
 
       _userHasActiveBankingAccount =
           bankAccountStatus == BankAccountStatusEnum.active;
-    } on Error catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao carregar o status da conta';
-      debugPrint('Error fetching account status: $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar o status da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'verify_if_user_has_banking_account',
+          },
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar o status da conta',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Error catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar o status da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'verify_if_user_has_banking_account',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -369,15 +553,38 @@ class ListTaxexsViewModel extends ListTaxesProtocol {
     try {
       onTapPayTaxes?.call();
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ??
-          'Erro ao pagar os impostos';
-      debugPrint('Error paying taxes: $message');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao pagar os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'pay_pending_taxes',
+          },
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao pagar os impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onPaymentError?.call();
     } on Exception catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao pagar os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'ListTaxesViewModel',
+          additionalData: {
+            'action': 'pay_pending_taxes',
+          },
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onPaymentError?.call();
     } finally {
       loadingNotifier.setLoadingState('paying_taxes', false);

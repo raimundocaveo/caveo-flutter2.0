@@ -77,6 +77,7 @@ class SplashScreenState extends State<SplashScreen>
       if (viewModel.isAuthenticatedUserCommand.value.isSuccess) {
         final result = viewModel.isAuthenticatedUserCommand.value
             as SuccessCommand<LoggedUser>;
+
         final response =
             await viewModel.redirectPageUseCase.execute(result.value);
 

@@ -45,14 +45,18 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
         builder: (context, viewModel, child) {
           return PopScope(
             canPop: false,
-            onPopInvokedWithResult: (bool didPop, Object? result) async {
-              await Navigator.pushReplacementNamed(context, HomeFactory.route);
+            onPopInvoked: (_) async {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                Navigator.pushReplacementNamed(context, HomeFactory.route);
+              });
             },
             child: DefaultNewScaffold(
               title: 'Abra sua conta',
               goBackButton: PreviousButton(
                 onTap: () async {
-                  await Navigator.pushReplacementNamed(context, HomeFactory.route);
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    Navigator.pushReplacementNamed(context, HomeFactory.route);
+                  });
                 },
               ),
               body: RefreshIndicator(

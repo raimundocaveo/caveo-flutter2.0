@@ -1,0 +1,51 @@
+import 'package:result_dart/result_dart.dart';
+
+class CreateNaturalPersonInput {
+  final String cpf;
+  final String name;
+
+  final String street;
+  final String number;
+  final String neighborhood;
+  final String uf;
+  final String city;
+  final String cep;
+
+  final String cnpj;
+
+  CreateNaturalPersonInput({
+    required this.cpf,
+    required this.name,
+    required this.street,
+    required this.number,
+    required this.neighborhood,
+    required this.uf,
+    required this.city,
+    required this.cep,
+    required this.cnpj,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'cnpj': '',
+      'cpf': cpf,
+      'name': name,
+      'street': street,
+      'number': number,
+      'neighborhood': neighborhood,
+      'uf': uf,
+      'city': city,
+      'cep': cep,
+      'municipalRegistration': '',
+      'enterprise': {
+        'documentNumber': cnpj,
+      },
+    };
+  }
+}
+
+abstract class CreateNaturalPersonRepository {
+  AsyncResult<Unit> createPayer(
+    CreateNaturalPersonInput payerData,
+  );
+}

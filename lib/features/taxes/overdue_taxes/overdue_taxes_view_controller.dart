@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../shared/components/toast.dart';
 import '../../../shared/services/auth_service.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -18,7 +20,8 @@ abstract class OverdueTaxesProcol extends OverdueTaxesViewModelProtocol {
   void Function()? onShowRecalculatedTaxesAlert;
 }
 
-class OverdueTaxesViewController<ViewModel extends OverdueTaxesProcol> extends StatefulWidget {
+class OverdueTaxesViewController<ViewModel extends OverdueTaxesProcol>
+    extends StatefulWidget {
   final ViewModel viewModel;
 
   static const String route = '/overdue_taxes';
@@ -26,12 +29,14 @@ class OverdueTaxesViewController<ViewModel extends OverdueTaxesProcol> extends S
   const OverdueTaxesViewController({super.key, required this.viewModel});
 
   @override
-  State<OverdueTaxesViewController> createState() => _OverdueTaxesViewControllerState();
+  State<OverdueTaxesViewController> createState() =>
+      _OverdueTaxesViewControllerState();
 }
 
-class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController> { 
+class _OverdueTaxesViewControllerState
+    extends State<OverdueTaxesViewController> {
   bool _isLoading = false;
-  
+
   @override
   void initState() {
     super.initState();
@@ -40,7 +45,7 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
   }
 
   @override
-  Widget build(BuildContext context) {    
+  Widget build(BuildContext context) {
     if (_isLoading) {
       return const LoadingPlaceholder(isWithScaffold: true);
     }
@@ -49,7 +54,9 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
 
   void _bind() {
     widget.viewModel.onTapTax = (id) {
-      Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: id).then((haveChanged) {
+      Navigator.pushNamed(context, TaxDetailsViewController.route,
+              arguments: id)
+          .then((haveChanged) {
         widget.viewModel.getDueTaxes();
       });
     };
@@ -90,11 +97,26 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
           Navigator.of(context).pop();
           try {
             await LaunchUrl.launchInBrowser(whatsappUrl);
-          } on Exception catch (error) {
-            debugPrint('Error launching whatsapp url: $error');
+          } on Error catch (e, stackTrace) {
+            LoggerService.error(
+              'Erro ao abrir link do whatsapp',
+              error: e,
+              metadata: LoggerMetadata(
+                resource: 'OverdueTaxesViewController',
+                additionalData: {'action': 'open_whatsapp_link'},
+                response: {
+                  'error_message': e.toString(),
+                  'stack_trace': stackTrace.toString(),
+                },
+              ),
+            );
+
+            if (!context.mounted) return;
+
             ScaffoldMessenger.of(context).showSnackBar(
-                ToastAlerts.failureMessage(
-                    message: 'Erro ao obter link do whatsapp: $error'));
+              ToastAlerts.failureMessage(
+                  message: 'Erro ao abrir link do whatsapp: $error'),
+            );
           }
         },
       );

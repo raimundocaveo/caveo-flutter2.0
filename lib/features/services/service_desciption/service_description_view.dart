@@ -9,9 +9,7 @@ import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../../invoice/components/description_tile.dart';
 import '../components/suggestion/suggestion_item_view.dart';
 
 abstract class ServiceDescriptionViewModelProtocol with ChangeNotifier {
@@ -63,22 +61,6 @@ class ServiceDescriptionView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     Expanded(
-                      flex: 2,
-                      child: Column(
-                        children: [
-                          DescriptionTile(
-                            title: viewModel.serviceDate,
-                            iconPath: Constants.icDotPath,
-                          ),
-                          const SizedBox(height: 17),
-                          DescriptionTile(
-                            title: viewModel.clientName,
-                            iconPath: Constants.icCompanyPath,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
                       child: Container(
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
@@ -96,7 +78,8 @@ class ServiceDescriptionView extends StatelessWidget {
                             const SizedBox(width: 8),
                             Text(
                               viewModel.serviceType,
-                              style: AppFonts.golosTextMedium(14, AppColors.blueHight),
+                              style: AppFonts.golosTextMedium(
+                                  14, AppColors.blueHight),
                             ),
                           ],
                         ),
@@ -119,13 +102,16 @@ class ServiceDescriptionView extends StatelessWidget {
                       style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
                       decoration: InputDecoration(
                         hintText: l10n.serviceDescriptionWriteHereInputHint,
-                        hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
+                        hintStyle: AppFonts.golosTextRegular(
+                            14, AppColors.lightGrey04),
                         enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: AppColors.lightGrey04.withAlpha(128)),
+                          borderSide: BorderSide(
+                              color: AppColors.lightGrey04.withAlpha(128)),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                         border: OutlineInputBorder(
-                          borderSide: BorderSide(color: AppColors.blueHight.withAlpha(128)),
+                          borderSide: BorderSide(
+                              color: AppColors.blueHight.withAlpha(128)),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                       ),

@@ -1,3 +1,49 @@
+# XCode related
+## User settings
+xcuserdata/
+
+## Xcode 8 and earlier
+*.xcscmblueprint
+*.xccheckout
+
+# Miscellaneous
+.DS_Store
+
+# Obj-C/Swift specific
+*.hmap
+
+# App packaging
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+# CocoaPods
+Pods/
+*.xcworkspace
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Code Injection
+iOSInjectionProject/
+
+# Lockfiles
+Gemfile.lock
+
+Podfile.lock
+
+# Ruby Version Manager
+.ruby-gemset
+.ruby-version
+
+# Flutter
 **/dgph
 *.mode1v3
 *.mode2v3
@@ -32,3 +78,4 @@ Runner/GeneratedPluginRegistrant.*
 !default.mode2v3
 !default.pbxuser
 !default.perspectivev3
+Runner.xcarchive/

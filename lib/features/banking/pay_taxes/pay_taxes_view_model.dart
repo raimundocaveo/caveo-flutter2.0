@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../api/routes/banking_routes.dart';
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../models/taxes.dart';
 import '../use_cases/get_all_taxes_use_case.dart';
@@ -74,7 +74,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
   @override
   Future<void> confirmPayment() async {
     setConfirmingPaymentState(true);
-    
+
     await payPendingTaxes();
 
     setConfirmingPaymentState(false);
@@ -96,89 +96,160 @@ class PayTaxesViewModel extends PayTaxesProtocol {
     try {
       final balance = await getBankAccountStatusUseCase.getAccountBalance();
       _balance = balance;
-    } on Error catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final errorMessage = e.response?.data['message'];
-      debugPrint('DioException: $errorMessage');
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar o saldo da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PayTaxesViewModel',
+          additionalData: {'action': 'get_account_balance'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o saldo da conta',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o saldo da conta',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PayTaxesViewModel',
+          additionalData: {'action': 'get_account_balance'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
   Future<void> fetchPaymentSummary() async {
-  try {
-    final paymentSummary = await getPaymentSummaryUseCase.execute();
+    try {
+      final paymentSummary = await getPaymentSummaryUseCase.execute();
 
-    _totals.clear();
+      _totals.clear();
 
-    final summaryData = {
-      'das': paymentSummary.das,
-      'inss': paymentSummary.inss,
-      'csll': paymentSummary.csll,
-      'irpj': paymentSummary.irpj,
-      'irrf': paymentSummary.irrf,
-      'iss': paymentSummary.iss,
-      'cofins': paymentSummary.cofins,
-      'pis': paymentSummary.pis,
-      'tfe': paymentSummary.tfe,
-    };
+      final summaryData = {
+        'das': paymentSummary.das,
+        'inss': paymentSummary.inss,
+        'csll': paymentSummary.csll,
+        'irpj': paymentSummary.irpj,
+        'irrf': paymentSummary.irrf,
+        'iss': paymentSummary.iss,
+        'cofins': paymentSummary.cofins,
+        'pis': paymentSummary.pis,
+        'tfe': paymentSummary.tfe,
+      };
 
-    summaryData.forEach((key, value) {
-      if (value != 0) {
-        _totals[key] = value;
-      }
-    });
+      summaryData.forEach((key, value) {
+        if (value != 0) {
+          _totals[key] = value;
+        }
+      });
 
-    _totalPayment = _totals.values.fold(0, (sum, value) => sum + value);
-  } on DioException catch (e, stackTrace) {
-    debugPrintStack(stackTrace: stackTrace);
-    await Sentry.captureException(e, stackTrace: stackTrace);
+      _totalPayment = _totals.values.fold(0, (sum, value) => sum + value);
+    } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o resumo de pagamento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PayTaxesViewModel',
+          additionalData: {'action': 'get_payment_summary'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar o resumo de pagamento',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar o resumo de pagamento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PayTaxesViewModel',
+          additionalData: {'action': 'get_payment_summary'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    }
   }
-}
 
-  
   Future<void> payPendingTaxes() async {
-    final response = await GetAllTaxesUseCase(routes: BankingRoutes()).execute();
+    final response =
+        await GetAllTaxesUseCase(routes: BankingRoutes()).execute();
 
-    final pendingTaxes = _filterTaxesByStatus(response, [BankingTaxStatus.pending, BankingTaxStatus.expired]);
+    final pendingTaxes = _filterTaxesByStatus(
+        response, [BankingTaxStatus.pending, BankingTaxStatus.expired]);
 
     final pendingTaxesIds = pendingTaxes.map((tax) => tax.id).toList();
 
     try {
       final balance = await getBankAccountStatusUseCase.getAccountBalance();
 
-      final totalPayment = pendingTaxes.fold<num>(0, (previousValue, tax) => previousValue + tax.value);
+      final totalPayment = pendingTaxes.fold<num>(
+          0, (previousValue, tax) => previousValue + tax.value);
 
-      if(totalPayment > balance) {
+      if (totalPayment > balance) {
         onBalanceError?.call();
         return;
       }
 
-      final response = await payBankingTaxesUseCase.executeMultiple(taxIds: pendingTaxesIds);
+      final response =
+          await payBankingTaxesUseCase.executeMultiple(taxIds: pendingTaxesIds);
 
-      final allPaymentsSuccessful = response.every((element) => element.paymentStatus != 'error');
+      final allPaymentsSuccessful =
+          response.every((element) => element.paymentStatus != 'error');
 
-      if(allPaymentsSuccessful) {
+      if (allPaymentsSuccessful) {
         onTapContinue?.call();
       } else {
         onPartialPaymentSuccessful?.call();
       }
-      
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data?['message'] as String? ?? 'Erro ao pagar os impostos';
-      debugPrint('Error paying taxes: $message');
+      LoggerService.error(
+        'Erro ao pagar os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PayTaxesViewModel',
+          additionalData: {'action': 'pay_pending_taxes'},
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao pagar os impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       onPaymentError?.call();
-      debugPrintStack(stackTrace: stackTrace);
-      await Sentry.captureException(e, stackTrace: stackTrace);
     } on Exception catch (e, stackTrace) {
-      debugPrintStack(stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao pagar os impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'PayTaxesViewModel',
+          additionalData: {'action': 'pay_pending_taxes'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       onPaymentError?.call();
-      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
-  
-  List<BankingTaxes> _filterTaxesByStatus(List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
+
+  List<BankingTaxes> _filterTaxesByStatus(
+      List<BankingTaxes> taxes, List<BankingTaxStatus> status) {
     return taxes.where((tax) => status.contains(tax.status)).toList();
   }
 }

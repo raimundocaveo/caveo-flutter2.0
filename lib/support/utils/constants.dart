@@ -105,6 +105,7 @@ class Constants {
   static const String imgStatusPaymentPath =
       '$_pngImagesPath/ic_payment_status.png';
   static const String imgEmptyListPath = 'assets/servico-empty.png';
+  static const String lottieLoadingPath = 'assets/lottie_loading.json';
 
   static const String svgBorealDark = '$_svgImagesPath/boreal_dark.svg';
 
@@ -309,6 +310,9 @@ class Constants {
       '$_svgImagesPath/ic_file_uploaded_success.svg';
   static const String icUploadedFileError =
       '$_svgImagesPath/ic_file_uploaded_error.svg';
+  static const String icCurrencyExchange = '$_svgImagesPath/ic_currency_exchange.svg';
+  static const String icPayTaxes = '$_svgImagesPath/ic_pay_taxes.svg';
+  static const String icTimer = '$_svgImagesPath/ic_timer.svg';
   //Animations
   static const String congratulationsOpenCompanyAnimation =
       '$_imagesPath/congratulations_open_company_animation.json';

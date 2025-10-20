@@ -32,7 +32,7 @@ class CitiesListView extends StatelessWidget {
         final city = cities[index];
 
         return CitiesListViewItem(
-          title: '${city.name}, ${city.state.name}',
+          title: '${city.name}, ${city.state.uf}',
           isSelected: selectedCity == city.id.toString(),
           onTap: () => onCityTap(city),
         );
