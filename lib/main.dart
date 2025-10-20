@@ -19,7 +19,6 @@ Future<void> main() async {
   ConfigProvider.init();
 
   await Firebase.initializeApp(
-    name: 'caveo',
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
@@ -35,6 +34,8 @@ Future<void> main() async {
 
     final packageInfo = await PackageInfo.fromPlatform();
 
+    runApp(const AppModule());
+
     LoggerService.info(
       'Aplicativo inicializado com sucesso',
       metadata: LoggerMetadata(
@@ -48,7 +49,5 @@ Future<void> main() async {
         },
       ),
     );
-
-    runApp(const AppModule());
   });
 }

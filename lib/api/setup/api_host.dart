@@ -1,4 +1,3 @@
-
 import '../../config/config_provider.dart';
 import '../../support/utils/session_manager.dart';
 
@@ -8,23 +7,23 @@ class ApiHost {
   }
 
   static String get bankingAccountsBaseURL {
-    return ConfigProvider.instance.baseUrl.toString();
+    return ConfigProvider.instance.bankingAccountsBaseURL.toString();
   }
 
   static String get bankingTransfesBaseURL {
-    return ConfigProvider.instance.baseUrl.toString();
+    return ConfigProvider.instance.bankingTransactionsBaseURL.toString();
   }
 
   static String get accountingBaseURL {
-    return ConfigProvider.instance.baseAdminUrl.toString();
+    return ConfigProvider.instance.accountingBaseURL.toString();
   }
 
   static String get communicationServiceBaseUrl {
-    return ConfigProvider.instance.baseAdminUrl.toString();
+    return ConfigProvider.instance.communicationServiceBaseURL.toString();
   }
 
   static String get painelAdminApiBaseUrl {
-    return ConfigProvider.instance.baseAdminUrl.toString();
+    return ConfigProvider.instance.painelAdminApiBaseURL.toString();
   }
 
   static Future<Map<String, dynamic>> get sessionHeaders async {

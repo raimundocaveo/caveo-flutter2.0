@@ -6,29 +6,40 @@ import 'logger_config.dart';
 
 class EnvironmentConfig {
   static LoggerConfig createLoggerConfig() {
-    final remoteConfig = RemoteConfigProvider.instance;
+    try {
+      final remoteConfig = RemoteConfigProvider.instance;
 
-    final logThresholdString = remoteConfig.getString(
-      RemoteConfigValues.logThreshold.valueKey,
-    );
+      final logThresholdString = remoteConfig.getString(
+        RemoteConfigValues.logThreshold.valueKey,
+      );
 
-    final logThreshold = LoggerConfig.parseLogLevel(logThresholdString);
+      final logThreshold = LoggerConfig.parseLogLevel(logThresholdString);
 
-    final errorTrackingPercentage = remoteConfig.getInt(
-      RemoteConfigValues.errorTrackingPercentage.valueKey,
-    );
+      final errorTrackingPercentage = remoteConfig.getInt(
+        RemoteConfigValues.errorTrackingPercentage.valueKey,
+      );
 
-    if (kDebugMode) {
-      return LoggerConfig.development().copyWith(
+      if (kDebugMode) {
+        return LoggerConfig.development().copyWith(
+          logThreshold: logThreshold,
+          errorTrackingPercentage: errorTrackingPercentage.toDouble(),
+        );
+      }
+
+      return LoggerConfig.production().copyWith(
         logThreshold: logThreshold,
         errorTrackingPercentage: errorTrackingPercentage.toDouble(),
       );
-    }
+    } on Exception catch (e) {
+      // Fallback to default configuration if Remote Config is not available
+      debugPrint('Using fallback logger config due to Remote Config error: $e');
 
-    return LoggerConfig.production().copyWith(
-      logThreshold: logThreshold,
-      errorTrackingPercentage: errorTrackingPercentage.toDouble(),
-    );
+      if (kDebugMode) {
+        return LoggerConfig.development();
+      }
+
+      return LoggerConfig.production();
+    }
   }
 
   static bool get suppressLogs {

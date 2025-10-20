@@ -21,6 +21,21 @@ class AppConfig {
   /// URL base do admin
   final Uri baseAdminUrl;
 
+  /// URL base do banking accounts
+  final Uri bankingAccountsBaseURL;
+
+  /// URL base do banking transactions
+  final Uri bankingTransactionsBaseURL;
+
+  /// URL base do communication service
+  final Uri communicationServiceBaseURL;
+
+  /// URL base do painel admin api
+  final Uri painelAdminApiBaseURL;
+
+  /// URL base do accounting
+  final Uri accountingBaseURL;
+
   /// Chave principal de API (Face Recon)
   final String apiKeyFaceRecon;
 
@@ -41,6 +56,11 @@ class AppConfig {
     required this.env,
     required this.baseUrl,
     required this.baseAdminUrl,
+    required this.bankingAccountsBaseURL,
+    required this.bankingTransactionsBaseURL,
+    required this.communicationServiceBaseURL,
+    required this.painelAdminApiBaseURL,
+    required this.accountingBaseURL,
     required this.apiKeyFaceRecon,
     required this.datadogClientToken,
     required this.datadogApplicationId,
@@ -53,6 +73,12 @@ class AppConfig {
     final envStr = map['ENV']?.toString().toLowerCase() ?? 'develop';
     final base = map['BASE_URL'] ?? '';
     final baseAdmin = map['BASE_ADMIN_URL'] ?? '';
+    final bankingAccountsBaseURL = map['BASE_API_BANKING_ACCOUNTS'] ?? '';
+    final bankingTransactionsBaseURL = map['BASE_API_BANKING_TRANSFERS'] ?? '';
+    final communicationServiceBaseURL =
+        map['BASE_API_COMMUNICATION_SERVICE'] ?? '';
+    final painelAdminApiBaseURL = map['BASE_API_PAINEL_ADMIN_API'] ?? '';
+    final accountingBaseURL = map['BASE_API_ACCOUNTING'] ?? '';
     final keyFaceRecon = map['API_KEY_FACE_RECON'] ?? '';
     final datadogClientToken = map['DD_CLIENT_TOKEN'] ?? '';
     final datadogApplicationId = map['DD_RUM_APPLICATION_ID'] ?? '';
@@ -68,6 +94,11 @@ class AppConfig {
       env: env,
       baseUrl: Uri.parse(base),
       baseAdminUrl: Uri.parse(baseAdmin),
+      bankingAccountsBaseURL: Uri.parse(bankingAccountsBaseURL),
+      bankingTransactionsBaseURL: Uri.parse(bankingTransactionsBaseURL),
+      communicationServiceBaseURL: Uri.parse(communicationServiceBaseURL),
+      painelAdminApiBaseURL: Uri.parse(painelAdminApiBaseURL),
+      accountingBaseURL: Uri.parse(accountingBaseURL),
       apiKeyFaceRecon: keyFaceRecon,
       datadogClientToken: datadogClientToken,
       datadogApplicationId: datadogApplicationId,
@@ -99,6 +130,35 @@ class AppConfig {
         'BASE_ADMIN_URL inválida: $baseAdminUrl',
       );
     }
+    if (!bankingAccountsBaseURL.hasScheme ||
+        !bankingAccountsBaseURL.hasAuthority) {
+      throw StateError(
+        'BASE_API_BANKING_ACCOUNTS inválida: $bankingAccountsBaseURL',
+      );
+    }
+    if (!bankingTransactionsBaseURL.hasScheme ||
+        !bankingTransactionsBaseURL.hasAuthority) {
+      throw StateError(
+        'BASE_API_BANKING_TRANSFERS inválida: $bankingTransactionsBaseURL',
+      );
+    }
+    if (!communicationServiceBaseURL.hasScheme ||
+        !communicationServiceBaseURL.hasAuthority) {
+      throw StateError(
+        'BASE_API_COMMUNICATION_SERVICE inválida: $communicationServiceBaseURL',
+      );
+    }
+    if (!painelAdminApiBaseURL.hasScheme ||
+        !painelAdminApiBaseURL.hasAuthority) {
+      throw StateError(
+        'BASE_API_PAINEL_ADMIN_API inválida: $painelAdminApiBaseURL',
+      );
+    }
+    if (!accountingBaseURL.hasScheme || !accountingBaseURL.hasAuthority) {
+      throw StateError(
+        'BASE_API_ACCOUNTING inválida: $accountingBaseURL',
+      );
+    }
     if (apiKeyFaceRecon.isEmpty || apiKeyFaceRecon.length < 20) {
       throw StateError(
         'API_KEY_FACE_RECON suspeita (vazia/curta).',
@@ -119,7 +179,7 @@ class AppConfig {
         'COGNITO_CLIENT_ID inválido: $cognitoClientId',
       );
     }
-    if (ipInfoToken.isEmpty || ipInfoToken.length < 20) {
+    if (ipInfoToken.isEmpty) {
       throw StateError(
         'IP_INFO_TOKEN inválido: $ipInfoToken',
       );
@@ -134,6 +194,15 @@ class AppConfig {
     );
     const base = String.fromEnvironment('BASE_URL');
     const baseAdmin = String.fromEnvironment('BASE_ADMIN_URL');
+    const bankingAccountsBaseURL =
+        String.fromEnvironment('BASE_API_BANKING_ACCOUNTS');
+    const bankingTransactionsBaseURL =
+        String.fromEnvironment('BASE_API_BANKING_TRANSFERS');
+    const communicationServiceBaseURL =
+        String.fromEnvironment('BASE_API_COMMUNICATION_SERVICE');
+    const painelAdminApiBaseURL =
+        String.fromEnvironment('BASE_API_PAINEL_ADMIN_API');
+    const accountingBaseURL = String.fromEnvironment('BASE_API_ACCOUNTING');
     const keyFaceRecon = String.fromEnvironment(
       'API_KEY_FACE_RECON',
     );
@@ -151,6 +220,11 @@ class AppConfig {
       env: env,
       baseUrl: Uri.parse(base),
       baseAdminUrl: Uri.parse(baseAdmin),
+      bankingAccountsBaseURL: Uri.parse(bankingAccountsBaseURL),
+      bankingTransactionsBaseURL: Uri.parse(bankingTransactionsBaseURL),
+      communicationServiceBaseURL: Uri.parse(communicationServiceBaseURL),
+      painelAdminApiBaseURL: Uri.parse(painelAdminApiBaseURL),
+      accountingBaseURL: Uri.parse(accountingBaseURL),
       apiKeyFaceRecon: keyFaceRecon,
       datadogClientToken: datadogClientToken,
       datadogApplicationId: datadogApplicationId,

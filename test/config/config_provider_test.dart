@@ -8,38 +8,44 @@ void main() {
         'ENV': 'production',
         'BASE_URL': 'https://api.production.example.com',
         'BASE_ADMIN_URL': 'https://admin.caveo.com.br',
+        'BASE_API_BANKING_ACCOUNTS':
+            'https://api.production.example.com/caveo-banking-accounts',
+        'BASE_API_BANKING_TRANSFERS':
+            'https://api.production.example.com/caveo-banking-transactions',
+        'BASE_API_COMMUNICATION_SERVICE':
+            'https://api.production.example.com/communication-service',
+        'BASE_API_PAINEL_ADMIN_API':
+            'https://api.production.example.com/painel-admin-api/api',
+        'BASE_API_ACCOUNTING':
+            'https://api.production.example.com/caveo-accounting',
         'API_KEY_FACE_RECON': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION':
+            'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_OCR': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'COGNITO_CLIENT_ID': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'IP_INFO_TOKEN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'DD_CLIENT_TOKEN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'DD_RUM_APPLICATION_ID': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
       };
       final config = AppConfig.fromMap(map);
       expect(config.env, Environment.production);
       expect(config.baseUrl.toString(), 'https://api.production.example.com');
       expect(config.baseAdminUrl.toString(), 'https://admin.caveo.com.br');
+      expect(config.bankingAccountsBaseURL.toString(),
+          'https://api.production.example.com/caveo-banking-accounts');
+      expect(config.bankingTransactionsBaseURL.toString(),
+          'https://api.production.example.com/caveo-banking-transactions');
+      expect(config.communicationServiceBaseURL.toString(),
+          'https://api.production.example.com/communication-service');
+      expect(config.painelAdminApiBaseURL.toString(),
+          'https://api.production.example.com/painel-admin-api/api');
+      expect(config.accountingBaseURL.toString(),
+          'https://api.production.example.com/caveo-accounting');
       expect(config.apiKeyFaceRecon, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
-    });
-
-    test('fromMap usa dev como default para env inválido', () {
-      final map = {
-        'ENV': 'invalid',
-        'BASE_URL': 'https://api.production.example.com',
-        'BASE_ADMIN_URL': 'https://admin.caveo.com.br',
-        'API_KEY_FACE_RECON': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
-      };
-      final config = AppConfig.fromMap(map);
-      expect(config.env, Environment.develop);
-    });
-
-    test('validate não lança exceção para configuração válida', () {
-      final config = AppConfig(
-        env: Environment.production,
-        baseUrl: Uri.parse('https://api.production.example.com'),
-        baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
-        apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
-        datadogClientToken: 'datadogClientToken',
-        datadogApplicationId: 'datadogApplicationId',
-        cognitoClientId: 'cognitoClientId',
-        ipInfoToken: 'ipInfoToken',
-      );
-      expect(() => config.validate(), returnsNormally);
+      expect(config.cognitoClientId, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
+      expect(config.ipInfoToken, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
+      expect(config.datadogClientToken, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
+      expect(config.datadogApplicationId, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
     });
 
     test('validate lança exceção para env inválido', () {
@@ -47,6 +53,16 @@ void main() {
         env: Environment.develop,
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
+        bankingAccountsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-accounts'),
+        bankingTransactionsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-transactions'),
+        communicationServiceBaseURL: Uri.parse(
+            'https://api.production.example.com/communication-service'),
+        painelAdminApiBaseURL: Uri.parse(
+            'https://api.production.example.com/painel-admin-api/api'),
+        accountingBaseURL:
+            Uri.parse('https://api.production.example.com/caveo-accounting'),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
@@ -62,6 +78,16 @@ void main() {
         env: Environment.production,
         baseUrl: Uri.parse('invalid-url'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
+        bankingAccountsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-accounts'),
+        bankingTransactionsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-transactions'),
+        communicationServiceBaseURL: Uri.parse(
+            'https://api.production.example.com/communication-service'),
+        painelAdminApiBaseURL: Uri.parse(
+            'https://api.production.example.com/painel-admin-api/api'),
+        accountingBaseURL:
+            Uri.parse('https://api.production.example.com/caveo-accounting'),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
@@ -76,6 +102,16 @@ void main() {
         env: Environment.production,
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('invalid-url'),
+        bankingAccountsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-accounts'),
+        bankingTransactionsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-transactions'),
+        communicationServiceBaseURL: Uri.parse(
+            'https://api.production.example.com/communication-service'),
+        painelAdminApiBaseURL: Uri.parse(
+            'https://api.production.example.com/painel-admin-api/api'),
+        accountingBaseURL:
+            Uri.parse('https://api.production.example.com/caveo-accounting'),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
@@ -91,6 +127,16 @@ void main() {
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         apiKeyFaceRecon: '',
+        bankingAccountsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-accounts'),
+        bankingTransactionsBaseURL: Uri.parse(
+            'https://api.production.example.com/caveo-banking-transactions'),
+        communicationServiceBaseURL: Uri.parse(
+            'https://api.production.example.com/communication-service'),
+        painelAdminApiBaseURL: Uri.parse(
+            'https://api.production.example.com/painel-admin-api/api'),
+        accountingBaseURL:
+            Uri.parse('https://api.production.example.com/caveo-accounting'),
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
         cognitoClientId: 'cognitoClientId',

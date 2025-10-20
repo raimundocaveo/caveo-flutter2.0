@@ -1,8 +1,7 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../core/domain/entities/logger_metadata.dart';
-import '../../shared/services/logger/logger_service.dart';
 import 'remote_config_values.dart';
 
 abstract class RemoteConfigProviderProtocol {
@@ -15,32 +14,28 @@ abstract class RemoteConfigProviderProtocol {
 class RemoteConfigProvider extends RemoteConfigProviderProtocol {
   static RemoteConfigProviderProtocol instance = RemoteConfigProvider._();
 
-  static final _remoteConfig = FirebaseRemoteConfig.instance;
+  static FirebaseRemoteConfig get _remoteConfig =>
+      FirebaseRemoteConfig.instance;
 
   RemoteConfigProvider._();
 
   @override
   Future<void> initialize() async {
     try {
+      if (Firebase.apps.isEmpty) {
+        debugPrint('Firebase not initialized, skipping Remote Config setup');
+        return;
+      }
+
       await _remoteConfig.setDefaults(RemoteConfigValues.defaultValues);
       await _remoteConfig.setConfigSettings(RemoteConfigSettings(
         fetchTimeout: const Duration(minutes: 1),
         minimumFetchInterval: const Duration(minutes: kDebugMode ? 1 : 120),
       ));
       await _remoteConfig.fetchAndActivate();
-    } on Exception catch (exception, stackTrace) {
-      LoggerService.error(
-        'Erro ao inicializar remote config',
-        error: exception,
-        metadata: LoggerMetadata(
-          resource: 'RemoteConfigProvider',
-          additionalData: {'action': 'initialize'},
-          response: {
-            'error_message': exception.toString(),
-            'stack_trace': stackTrace.toString(),
-          },
-        ),
-      );
+      debugPrint('Remote Config initialized successfully');
+    } on Exception catch (e) {
+      debugPrint('Erro ao inicializar remote config: $e');
     }
   }
 
