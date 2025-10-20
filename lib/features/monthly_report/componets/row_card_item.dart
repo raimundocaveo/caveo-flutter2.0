@@ -32,7 +32,7 @@ class RowCardItem extends StatelessWidget {
   });
 
   Color get _selectColor {
-    if (accentColor == colorValue) return colorValue.withOpacity(0.1);
+    if (accentColor == colorValue) return colorValue.withAlpha(25); // 0.1 * 255 = 25.5
 
     return ApplicationColors.lightGrey03;
   }

@@ -2,6 +2,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
 import '../../../../shared/services/v2/async_http_client.dart';
+import '../../auth/services/auth_storage.dart';
 import '../repositories/terms_repository.dart';
 import '../repositories/terms_repository_impl.dart';
 import '../services/terms_service.dart';
@@ -12,7 +13,9 @@ class TermsProviders {
   List<SingleChildWidget> execute() {
     return [
       Provider<AsyncHttpClientPainelAdmin>(
-        create: (context) => AsyncHttpClientPainelAdmin(),
+        create: (context) => AsyncHttpClientPainelAdmin(
+          authStorage: context.read<AuthStorage>(),
+        ),
       ),
       Provider<TermsService>(
         create: (context) => TermsServiceImpl(

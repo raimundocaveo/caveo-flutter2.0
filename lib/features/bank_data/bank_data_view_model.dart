@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../localization/localization.dart';
 import '../../support/extensions/double_formatter.dart';
 import '../banking/use_cases/get_bank_account_use_case.dart';
 import '../banking/use_cases/get_transactions_limits_use_case.dart';
@@ -85,6 +86,7 @@ class BankDataViewModel extends BankDataProtocol {
     } on DioException catch (exception, stackTrace) {
       onFailureGetBankData
           ?.call('Ops! Algo deu errado. Tente novamente mais tarde.');
+          debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(exception, stackTrace: stackTrace);
     } finally {
       setLoadingState(false);

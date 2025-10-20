@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../localization/localization.dart';
 import '../../support/utils/event_trigger.dart';
 import 'model/nps_arguments.dart';
 import 'model/nps_request.dart';
@@ -133,7 +134,8 @@ class NpsViewModel extends NpsProtocol {
         onSuccess?.call();
         _setLoading(false);
       },
-      failure: (error) {
+      failure: (error) async {
+                await Sentry.captureException(error);
         onFailure?.call(error.description);
         _setLoading(false);
       },

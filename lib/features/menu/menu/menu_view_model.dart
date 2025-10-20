@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/utils/session_manager.dart';
@@ -63,7 +63,6 @@ class MenuViewModel extends MenuProtocol {
     profileUserCase.execute(
       success: (profile) {
         _profile = profile;
-        // _switchValue = _company?.isProducing ?? true;
         _setIsLoading(isLoading: false);
       },
       failure: (error) {
@@ -166,17 +165,16 @@ class MenuViewModel extends MenuProtocol {
       notifyListeners();
     } on DioException catch (e, stackTrace) {
       final responseData = e.response?.data;
-
-      String? errorMessage;
-
+      debugPrintStack(stackTrace: stackTrace);
       if (responseData is Map<String, dynamic> &&
           responseData.containsKey('message')) {
-        errorMessage = responseData['message'];
+        debugPrint(responseData['message']);
+      await Sentry.captureException(e, stackTrace: stackTrace);  
       } else {
-        errorMessage = 'Unknown error occurred';
+        debugPrint('Unknown error occurred');
+        await Sentry.captureException(e, stackTrace: stackTrace);  
       }
-
-      await Sentry.captureException(errorMessage, stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 }

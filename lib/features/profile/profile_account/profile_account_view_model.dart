@@ -1,5 +1,7 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import '../../../localization/localization.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/enums/brazilian_states.dart';
@@ -130,7 +132,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         notifyListeners();
         _setLoading(false);
       },
-      failure: (error) {
+      failure: (error) async {
+         await Sentry.captureMessage('Erro ao buscar dados do usuário: ${error.description}');
         onFailureGetAccount?.call(error.description);
         _setLoading(false);
       },
@@ -198,7 +201,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
         onSuccessSaveUserData?.call();
         _setLoading(false);
       },
-      failure: (error) {
+      failure: (error) async {
+         await Sentry.captureMessage('Erro ao salvar dados do usuário: ${error.description}');
         onFailureGetAccount?.call(error.description);
         _setLoading(false);
       },
@@ -243,7 +247,8 @@ class ProfileAccountViewModel extends ProfileAccountProtocol {
   void _stopBilling() {
     stopBillingUseCase.execute(
       id: _account.enterprises?.first.id ?? '',
-      failure: (error) {
+      failure: (error)async {
+         await Sentry.captureMessage('Erro ao parar faturamento: ${error.description}');
         _isLoadingSwitch = false;
         onFailureStopBilling?.call(error.description);
         notifyListeners();

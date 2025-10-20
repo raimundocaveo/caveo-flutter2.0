@@ -36,7 +36,7 @@ class _DocumentValidatedErrorScreenState
     final documentValidatedViewModel =
         context.watch<DocumentValidatedViewModel>();
     return PopScope(
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           Navigator.of(context).popUntil(
             (route) => route.settings.name == '/onboarding/personal_document',
@@ -62,7 +62,7 @@ class _DocumentValidatedErrorScreenState
         body: ListenableBuilder(
             listenable: documentValidatedViewModel.getDocumentCommand,
             builder: (context, snapshot) {
-              if (documentValidatedViewModel.getDocumentCommand.isRunning) {
+              if (documentValidatedViewModel.getDocumentCommand.value.isRunning) {
                 return const Center(
                   child: CircularProgressIndicator(),
                 );

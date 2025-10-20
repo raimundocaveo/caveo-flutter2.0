@@ -34,7 +34,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
 
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
+    final textScaler = MediaQuery.textScalerOf(context);
     return DefaultNewScaffold(
       title: l10n.myFilesTitle,
       floatingActionButton: FloatingActionButton(
@@ -43,7 +43,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
         child: const Icon(Icons.add),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      toolbarHeight: textScale > 1.3 ? 250 : 92,
+      toolbarHeight: textScaler.scale(1.0) > 1.3 ? 250 : 92,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {
@@ -97,7 +97,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
               l10n.emptyLabel,
               style: AppFonts.golosTextMedium(
                 16,
-                AppColors.black.withOpacity(0.4),
+                AppColors.black.withAlpha(102),
               ),
             ),
           ),

@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:provider/provider.dart';
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -44,10 +43,10 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       final response = await GetBankAccountStatusUseCase(routes: bankAccountRoutes).execute();
       return response.status;
     } on Exception catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       if (e is DioException && e.response?.statusCode == 404) {
         return BankAccountStatusEnum.notFound;
-      }
-
+      } 
       await Sentry.captureException(e, stackTrace: stackTrace);
       return BankAccountStatusEnum.error;
     } finally {
@@ -104,7 +103,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
         ),
       ),
       builder: (context) => PopScope(
-        onPopInvoked: (didPop) {
+        onPopInvokedWithResult: (didPop, result) {
           loadingNotifier.setLoadingState('account_opening_loader', false);
         },
         child: Wrap(
@@ -134,13 +133,10 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       if(!context.mounted) return;
 
       await showFaceRecognition(context, confirmFaceRecognition);
-    } on DioException catch (e) {
-      final message = e.response?.data['message'];
-
-      await Sentry.captureException(
-        message,
-        stackTrace: e.stackTrace,
-      );
+    } on DioException catch (e, stackTrace) {
+      debugPrint(e.response?.data['message']);
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
@@ -166,16 +162,16 @@ class OnboardingBankingViewModel extends ChangeNotifier {
         throw Exception('CPF is null');
       }
 
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      final qitechDeviceScanPlugin = kyc.FlutterKycQitech();
 
       await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN',
-        eventId: sessionId,
-        documentNumber: user.cpf,
-      );
+       QitechApiKeys.deviceScanKey, 
+        user.cpf ?? '', 
+        sessionId, 
+        sessionId, 
+        'DEVICE_SCAN', 
+        QiTechEnvironmentKeys.deviceScanEnvironment,
+        );
 
       final kycPlugin = kyc.FlutterKycQitech();
 
@@ -211,13 +207,11 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       );
 
       await onComplete.call();
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] ?? e.message;
-
-      await Sentry.captureException(
-        message,
-        stackTrace: e.stackTrace,
-      );
+      debugPrint('DioException: $message');
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     } finally {
       loadingNotifier.setLoadingState('account_opening_loader', false);
     }

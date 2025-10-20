@@ -1,5 +1,3 @@
-import '../../support/extensions/general_extensions.dart';
-
 class QueryParameters {
   Map<String, dynamic>? params = {};
 
@@ -11,7 +9,7 @@ class QueryParameters {
   }
 
   bool equals(QueryParameters other) {
-    if (other.isNull()) return params == null;
+  if (identical(other, null)) return params == null;
     return params!.entries.toString() == other.params!.entries.toString();
   }
 
@@ -19,15 +17,12 @@ class QueryParameters {
     return params!.entries.map((e) => '${e.key}=${e.value}').toList().join('&');
   }
 
-int length() {
-  if (params != null) {
-    if (params!.keys.isNotEmpty) {
+  int length() {
+    if (params != null && params!.keys.isNotEmpty) {
       return params!.keys.length;
     }
+    return 0;
   }
-  return 0;
-}
-
 
   void clear() {
     params = {};

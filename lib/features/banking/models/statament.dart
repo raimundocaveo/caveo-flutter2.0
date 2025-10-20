@@ -123,30 +123,21 @@ class Statement extends BaseTransaction {
   final String pixMessage;
   final String pixTransferType;
   final String endToEndId;
-  final SourceAccount sourceAccounts;
   final TargetAccount targetAccount;
 
   Statement({
-    required String transactionKey,
-    required String sourceSubtype,
-    required String sourceSubtypeTranslationPtBr,
-    required DateTime transactedAt,
-    required DateTime transactedAtBr,
-    required num transactionAmount,
+    required super.transactionKey,
+    required super.sourceSubtype,
+    required super.sourceSubtypeTranslationPtBr,
+    required super.transactedAt,
+    required super.transactedAtBr,
+    required super.transactionAmount,
     required this.pixMessage,
     required this.pixTransferType,
     required this.endToEndId,
-    required this.sourceAccounts,
+    required super.sourceAccount,
     required this.targetAccount,
-  }) : super(
-          transactionKey: transactionKey,
-          sourceSubtype: sourceSubtype,
-          sourceSubtypeTranslationPtBr: sourceSubtypeTranslationPtBr,
-          transactedAt: transactedAt,
-          transactedAtBr: transactedAtBr,
-          transactionAmount: transactionAmount,
-          sourceAccount: sourceAccounts,
-        );
+  });
 
   factory Statement.fromMap(Map<String, dynamic> map) {
     return Statement(
@@ -159,7 +150,7 @@ class Statement extends BaseTransaction {
       pixMessage: map['pix_message'] ?? '',
       pixTransferType: map['pix_transfer_type'] ?? '',
       endToEndId: map['end_to_end_id'] ?? '',
-      sourceAccounts: SourceAccount.fromMap(map['source_account'] ?? {}),
+      sourceAccount: SourceAccount.fromMap(map['source_account'] ?? {}),
       targetAccount: TargetAccount.fromMap(map['target_account'] ?? {}),
     );
   }
@@ -169,23 +160,15 @@ class PayTaxes extends BaseTransaction {
   final BankSlip bankSlip;
 
   PayTaxes({
-    required String transactionKey,
-    required String sourceSubtype,
-    required String sourceSubtypeTranslationPtBr,
-    required DateTime transactedAt,
-    required DateTime transactedAtBr,
-    required num transactionAmount,
-    required SourceAccount sourceAccount,
+    required super.transactionKey,
+    required super.sourceSubtype,
+    required super.sourceSubtypeTranslationPtBr,
+    required super.transactedAt,
+    required super.transactedAtBr,
+    required super.transactionAmount,
+    required super.sourceAccount,
     required this.bankSlip,
-  }) : super(
-          transactionKey: transactionKey,
-          sourceSubtype: sourceSubtype,
-          sourceSubtypeTranslationPtBr: sourceSubtypeTranslationPtBr,
-          transactedAt: transactedAt,
-          transactedAtBr: transactedAtBr,
-          transactionAmount: transactionAmount,
-          sourceAccount: sourceAccount,
-        );
+  });
 
   factory PayTaxes.fromMap(Map<String, dynamic> map) {
     return PayTaxes(

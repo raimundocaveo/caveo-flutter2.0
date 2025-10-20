@@ -26,7 +26,7 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
   void _listenable() {
     final viewModel = context.read<HelpButtonViewModel>();
 
-    if (viewModel.helpCommand.isFailure) {
+    if (viewModel.helpCommand.value.isFailure) {
       debugPrint('jkflsjdalkf');
     }
   }
@@ -70,7 +70,7 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
           ListenableBuilder(
               listenable: viewModel.helpCommand,
               builder: (context, snapshot) {
-                if (viewModel.helpCommand.isRunning) {
+                if (viewModel.helpCommand.value.isRunning) {
                   return SizedBox(
                     height: 16,
                     width: 16,

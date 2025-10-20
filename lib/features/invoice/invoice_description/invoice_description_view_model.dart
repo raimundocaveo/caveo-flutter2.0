@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/invoice.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/utils/constants.dart';
@@ -79,10 +79,10 @@ class InvoiceDescriptionViewModel extends InvoiceDescriptionProtocol {
   }
 
   @override
-  void updateNSFE(String? description) {
+  void updateNSFE(String? observation) {
     setIsLoadingEditDescription(true);
 
-    invoice.observation = description;
+    invoice.observation = observation;
 
     updateClientUseCase.executeUpdateInvoice(
       invoice: invoice,

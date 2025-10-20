@@ -63,7 +63,6 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
       });
     };
 
-    //TODO (Marcio): Adjust navigation when the entire registration flow is ready.
     widget.viewModel.onPopNavigation = (client) {
       Navigator.pop(context, client);
     };
@@ -71,6 +70,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     widget.viewModel.onFailureGetAllClients = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

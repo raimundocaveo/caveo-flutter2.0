@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+// ...existing code...
 import '../../shared/models/notification/custom_notification_model.dart';
 import '../../shared/services/auth_service.dart';
 import '../../shared/services/notification/local_notification.dart';
@@ -54,6 +54,7 @@ class PushNotification {
         authService.registerDeviceTokenFirebase(newToken);
       });
     } on Exception catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
 
@@ -121,7 +122,7 @@ class PushNotification {
   void _messageHandler(RemoteMessage? message) {
     if (message == null || message.notification == null) return;
 
-    FlutterAppBadger.removeBadge();
+   
 
     final String route = message.data['route'] ?? '';
     final String linkExternal = message.data['link'] ?? '';

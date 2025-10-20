@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/enums/invoice_status.dart';
@@ -46,7 +46,7 @@ class InvoiceDetailsViewModel extends InvoiceDetailsProtocol {
   final ResendEmailUseCaseProtocol resendEmailUseCase;
 
   InvoiceDetailsViewModel({
-    required scrollController,
+    required ScrollController scrollController,
     required this.l10n,
     required this.invoice,
     required this.remoteConfig,

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+// ...existing code...
 import '../../../api/routes/profile_routes.dart';
 import '../../../api/routes/taxes_routes.dart';
 import '../use_cases/get_user_profile_use_case.dart';
@@ -50,7 +51,8 @@ class TaxSimulatorViewModel extends ChangeNotifier {
           await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace); 
       return null;
     }
   }
@@ -65,7 +67,8 @@ class TaxSimulatorViewModel extends ChangeNotifier {
       return const Success(unit);
     } on Exception catch (e, stackTrace) {
       _error = e.toString();
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace); 
       return Failure(Exception('Erro ao obter perfil do usuário'));
     } finally {
       notifyListeners();
@@ -123,8 +126,9 @@ class TaxSimulatorViewModel extends ChangeNotifier {
           await _useCase.execute(value: value, documentNumber: documentNumber);
       _response = result;
       shouldShowResult = true;
-    } on Exception catch (e) {
+    } on Exception catch (e, stackTrace) {
       _error = e.toString();
+      await Sentry.captureException(e, stackTrace: stackTrace);
     } finally {
       _isLoading = false;
       notifyListeners();

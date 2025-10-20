@@ -69,7 +69,7 @@ class ServiceFormStep extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: AppColors.lightBlue.withOpacity(0.5),
+                      color: AppColors.lightBlue.withAlpha(128), // 0.5 * 255 = 127.5
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(

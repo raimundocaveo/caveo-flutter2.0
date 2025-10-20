@@ -17,9 +17,9 @@ class Folder extends StatelessWidget {
       minLeadingWidth: 20,
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-      leading: const Column(
+      leading: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children:  [
+        children: const [
           SvgViewer(
             assetPath: Constants.icFolderPath,
             height: 20,

@@ -69,9 +69,6 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   Future<void> loadInitialContent();
   void verifyNextNps();
   void cancelPolling();
-
-  @override
-  bool get hasPixKey;
 }
 
 class HomeViewController extends StatefulWidget {
@@ -193,7 +190,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
       final verification = await storage.getSecureValue(
           key: Constants
-              .activeBankingAccountStorage); // TODO: save this on database
+              .activeBankingAccountStorage); 
 
       if (verification == 'true' && verification != null) {
         onCompleted?.call();
@@ -209,6 +206,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.showSubscriptionModal = () {
       showDefaultBottomSheet(
+        context: context,
         iconPath: Constants.imgNotificationPath,
         title: l10n.homeViewRenewalLabel,
         message: l10n.homeViewDontIdentifyPaymentLabel,
@@ -228,7 +226,6 @@ class _HomeViewControllerState extends State<HomeViewController>
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
       return await showModalBottomSheet(
         context: context,
-       
         isScrollControlled: true,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
@@ -237,7 +234,6 @@ class _HomeViewControllerState extends State<HomeViewController>
           ),
         ),
         builder: (context) => PopScope(
-          onPopInvoked: (didPop) {},
           child: Wrap(
             children: [
               PrivacyPolicyV2(
@@ -251,11 +247,7 @@ class _HomeViewControllerState extends State<HomeViewController>
                       await authService.saveAcceptedTermsOfServiceBanking();
                     } on DioException catch (e) {
                       final message = e.response?.data['message'];
-
-                      await Sentry.captureException(
-                        message,
-                        stackTrace: e.stackTrace,
-                      );
+                      debugPrint('DioException: $message');
                     }
                   },
                   terms: terms),
@@ -285,6 +277,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onCompanyIsNotReady = () {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertAttentionTitle,
         iconPath: Constants.icWarning,
         message: l10n.alertInvoiceCompanyTitle,
@@ -297,6 +290,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onDigitalCertificateExpiring = () {
       showDefaultBottomSheet(
+        context: context,
           iconPath: Constants.icCalendar3d,
           title: l10n.alertAttentionTitle,
           message: l10n.homeViewDigitalCertificateMessage,
@@ -311,6 +305,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
+        context: context,
           iconPath: Constants.icAttention,
           title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
           message: l10n.homeViewDigitalCertificateExpiredMessage,
@@ -323,18 +318,7 @@ class _HomeViewControllerState extends State<HomeViewController>
           actionSpacingBottom: 16);
     };
 
-    widget.viewModel.onOverdueTaxesExpiring = () {
-      // removendo por agora, pois vai ser alterado
-      // showDefaultPopUp(
-      //   iconPath: Constants.icCalendar3dYellow,
-      //   message: l10n.overdueTaxesExpiringMessage,
-      //   confirmButtonLabel: 'Ok!',
-      //   buttonFontSize: 16,
-      //   onTapConfirmButton: () {
-      //     Navigator.pushNamed(context, MonthTaxesViewController.route);
-      //   },
-      // );
-    };
+    
 
     widget.viewModel.onTapStatements = () {
       Navigator.pushNamed(context, BankingFactory.statementsRoute);
@@ -342,6 +326,7 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
+        context: context,
           title: 'Erro',
           iconPath: Constants.icRedClosePath,
           message: description,
@@ -372,6 +357,7 @@ class _HomeViewControllerState extends State<HomeViewController>
       Navigator.of(context).pop();
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: l10n.alertTryAgainLaterTitle,
@@ -400,6 +386,9 @@ class _HomeViewControllerState extends State<HomeViewController>
     } on DioException catch (error, stackTrace) {
       final request = error.requestOptions;
       final response = error.response;
+      debugPrint(
+          'DioException - Request: ${request.method} ${request.path} - Response: ${response?.statusCode} ${response?.data}');
+      debugPrintStack(stackTrace: stackTrace);
 
       await Sentry.captureMessage(
         'Failed to save push token',

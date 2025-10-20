@@ -1,6 +1,6 @@
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
-import 'package:sentry/sentry.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'remote_config_values.dart';
 
@@ -28,7 +28,9 @@ class RemoteConfigProvider extends RemoteConfigProviderProtocol {
       ));
       await _remoteConfig.fetchAndActivate();
     } on Exception catch (exception, stackTrace) {
-      await Sentry.captureException(exception, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+      debugPrint('Remote Config initialization error: $exception');
+       await Sentry.captureException(exception, stackTrace: stackTrace);
     }
   }
 

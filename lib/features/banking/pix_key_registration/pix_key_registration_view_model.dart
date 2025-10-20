@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
+
+
 import 'package:uuid/uuid.dart';
 
 import '../../../api/routes/banking_routes.dart';
@@ -74,7 +76,9 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
       await startPoolingForKycProccessId(kycProcessId: response.id);
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao carregar o status da conta';
-      await Sentry.captureException(message, stackTrace: stackTrace);
+      debugPrint('DioException: $message');
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
@@ -123,16 +127,16 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
         throw Exception('CPF is null');
       }
 
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      final qitechDeviceScanPlugin = kyc.FlutterKycQitech();
 
       await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN_AUTHORIZED_ACCOUNT_REGISTRATION',
-        eventId: sessionId,
-        documentNumber: user.cpf,
-      );
+        QitechApiKeys.deviceScanKey,
+        user.cpf ?? '', 
+        sessionId, 
+        sessionId, 
+        'DEVICE_SCAN_AUTHORIZED_ACCOUNT_REGISTRATION', 
+        QiTechEnvironmentKeys.deviceScanEnvironment,
+        );
 
       final kycPlugin = kyc.FlutterKycQitech();
 
@@ -167,7 +171,9 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
       _pixKeyAuthorizationStatus = faceRecognitionRequest.pixKeyAuthorizationStatus;
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao realizar o reconhecimento facial';
-      await Sentry.captureException(message, stackTrace: stackTrace);
+    debugPrint('DioException: $message');
+    debugPrintStack(stackTrace: stackTrace);
+    await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       loadingNotifier.setLoadingState('face_recognition_loader', false);
     }

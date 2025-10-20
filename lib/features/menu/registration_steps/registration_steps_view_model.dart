@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/general_extensions.dart';
@@ -142,7 +143,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _isFromSelectedCities = profile.isFromSaoPaulo ?? false;
         _getStepRegistration();
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureException(error);
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -169,7 +171,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
         _showAgreementDialogByCity();
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureException(error);
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -203,7 +206,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
 
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureException(error);
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -217,7 +221,8 @@ class RegistrationStepsViewModel extends RegistrationStepsProtocol {
         _openUrl(url);
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async {
+                await Sentry.captureException(error);
         onFailureRequest?.call(error.description);
         _changeLoadingStatus(false);
       },

@@ -1,13 +1,14 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
 import '../models/servico_model.dart';
 import '../models/servicos/sugestao_servico_model.dart';
-import '../repositories/apiclient.dart';
 import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class ServicoService extends HttpEntityService<Servico> {
-  ServicoService({required ApiClient client}) : super(client: client, resource: '/servico');
+  ServicoService({
+    required super.client
+  }) : super(resource: '/servico');
 
   @override
   Servico fromJson(Map<String, dynamic> json) {
@@ -94,9 +95,7 @@ class ServicoService extends HttpEntityService<Servico> {
       final response = await client.deleteSimple(request);
       return response.statusCode == 200;
     } on Exception catch (e) {
-      if (kDebugMode) {
-        print(e);
-      }
+      debugPrint('DioException: $e');
       return false;
     }
   }

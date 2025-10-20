@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';
@@ -59,7 +59,7 @@ class WalletDirectoryView extends StatelessWidget {
     return Text(
       l10n.emptyLabel,
       textAlign: TextAlign.center,
-      style: AppFonts.golosTextMedium(16, AppColors.black.withOpacity(0.4)),
+      style: AppFonts.golosTextMedium(16, AppColors.black.withAlpha(102)),
     );
   }
 

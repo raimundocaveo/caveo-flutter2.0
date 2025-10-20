@@ -13,7 +13,7 @@ enum ServicoStatus {
   naoFaturado,
   previsto,
   faturamentoSolicitado,
-  naoPrestado;
+  naoPrestado, ;
 }
 
 class Servico extends Model {

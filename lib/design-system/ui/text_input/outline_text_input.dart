@@ -1,42 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import 'text_input.dart';
 
 class OutlineTextInput extends TextInputWidget {
- OutlineTextInput({
-    Key? key,
-    String? label,
-    String? hintText,
-    Icon? rightIcon,
-    Icon? leftIcon,
-    bool disabled = false,
-    String? helperText,
-    bool loading = false,
-    bool error = false,
-    String? errorText,
-    TextEditingController? controller,
-    ValueChanged<String>? onChanged,
-    String? Function(String?)? validator,
-    VoidCallback? onTapIcon,
-    List<TextInputFormatter>? inputFormatters,
-    TextInputType keyboardType = TextInputType.text,
+  OutlineTextInput({
+    super.key,
+    super.label,
+    super.hintText,
+    super.rightIcon,
+    super.leftIcon,
+    super.disabled,
+    super.helperText,
+    super.loading,
+    super.error,
+    super.errorText,
+    super.controller,
+    super.onChanged,
+    super.validator,
+    super.onTapIcon,
+    super.inputFormatters = null,
+    super.keyboardType,
+    super.obscureText,
   }) : super(
-          key: key,
-          label: label,
-          hintText: hintText,
-          rightIcon: rightIcon,
-          leftIcon: leftIcon,
-          disabled: disabled,
-          helperText: helperText,
-          error: error,
-          errorText: errorText,
-          loading: loading,
-          controller: controller,
-          onChanged: onChanged,
-          validator: validator,
-          onTapIcon: onTapIcon,
-          keyboardType: keyboardType,
           prefixIconPadding: EdgeInsets.only(
             left: onTapIcon != null ? 0 : 12,
             right: onTapIcon != null ? 0 : 12,
@@ -45,7 +30,6 @@ class OutlineTextInput extends TextInputWidget {
             left: onTapIcon != null ? 0 : 12,
             right: onTapIcon != null ? 0 : 12,
           ),
-          inputFormatters: inputFormatters ?? [],
           contentPadding: const EdgeInsets.symmetric(
             vertical: 16,
             horizontal: 16,

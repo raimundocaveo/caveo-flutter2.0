@@ -147,7 +147,6 @@ class SignInView extends StatelessWidget {
     );
   }
 
-
   Widget _selectCaveoIconWidget() {
     if (viewModel.hasKeyboard) return const SizedBox.shrink();
 

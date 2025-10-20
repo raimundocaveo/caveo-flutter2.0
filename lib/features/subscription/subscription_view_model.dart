@@ -1,3 +1,5 @@
+import 'package:sentry_flutter/sentry_flutter.dart';
+
 import 'subscription_view_controller.dart';
 import 'uses_case/subscription_verify_use_case.dart';
 import 'uses_case/support_info_use_case.dart';
@@ -31,7 +33,8 @@ class SubscriptionViewModel extends SubscriptionProtocol {
         _url = message.whatsAppNumber;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async{
+        await Sentry.captureMessage('Erro ao obter número de WhatsApp: ${error.description}');
         onFailure?.call(error.description);
         _changeLoadingStatus(false);
       },

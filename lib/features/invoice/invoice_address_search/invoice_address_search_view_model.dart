@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/invoice.dart';
 import '../../../support/utils/constants.dart';
 import '../components/city_item/city_item_view.dart';

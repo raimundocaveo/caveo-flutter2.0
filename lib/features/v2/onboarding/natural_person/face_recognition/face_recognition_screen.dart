@@ -34,7 +34,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   }
 
   void _listenable() {
-    if (viewModel.faceRecognitionCommand.isSuccess) {
+    if (viewModel.faceRecognitionCommand.value.isSuccess) {
       Navigator.pushNamed(
         context,
         '/onboarding/personal_document/resume',
@@ -53,7 +53,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     final viewModel = context.watch<FaceRecognitionViewModel>();
 
     return PopScope(
-      onPopInvoked: (_) {
+      onPopInvokedWithResult: (_, __) {
         Navigator.canPop(context);
       },
       child: FaceRecognitionScaffoldWidget(
@@ -79,7 +79,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
               return SizedBox(
                 width: double.infinity,
                 child: ButtonWidget(
-                  isLoading: viewModel.faceRecognitionCommand.isRunning,
+                  isLoading: viewModel.faceRecognitionCommand.value.isRunning,
                   onPressed: () {
                     EventTrigger.triggerEvent(event: Event.clicouEnviarReconhecimentoFacial);
                     viewModel.faceRecognitionCommand.execute();

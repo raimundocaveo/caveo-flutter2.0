@@ -68,6 +68,7 @@ class _TransferRequestConfirmationViewControllerState extends State<TransferRequ
 
     widget.viewModel.onTwoFaCompleted = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Transferência efetuada',
         message: 'A transferência foi efetuada com sucesso.',
         iconPath: Constants.icSuccessInvoicingPath,
@@ -96,6 +97,7 @@ class _TransferRequestConfirmationViewControllerState extends State<TransferRequ
 
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao efetuar transferência',
         iconPath: Constants.icRedClosePath,
         message: description,

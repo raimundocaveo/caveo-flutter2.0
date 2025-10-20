@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../support/extensions/string_formatter.dart';
+import '../../localization/localization.dart';
 import '../../models/client.dart';
 import '../../models/company_data.dart';
 import '../../support/extensions/string_validations.dart';
@@ -149,6 +150,7 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
 
   @override
   void updateSecondaryEmail(String email) {
+
     _secondaryEmail = email;
   }
 
@@ -262,7 +264,8 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
         _changeLoadingStatus(false);
         _nextStep();
       },
-      failure: (error) {
+      failure: (error) async {
+          await Sentry.captureMessage('Erro ao buscar dados da empresa: ${error.description}');
         _changeLoadingStatus(false);
         onFailureGetCompanyData?.call(error.description);
       },
@@ -296,7 +299,8 @@ class RegisterCompanyViewModel extends RegisterCompanyProtocol {
     saveCompanyUseCase.execute(
       client: client,
       success: onFinishForm,
-      failure: (error) {
+      failure: (error) async {
+          await Sentry.captureMessage('Erro ao salvar dados da empresa: ${error.description}');
         onFailureSaveClient?.call(error.description);
         _changeLoadingStatus(false);
       },

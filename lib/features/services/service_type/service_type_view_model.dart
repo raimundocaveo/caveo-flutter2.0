@@ -1,3 +1,5 @@
+import 'package:sentry_flutter/sentry_flutter.dart';
+
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/models/tipo_model.dart';
 import '../components/type_selector/type_selector_item_view.dart';
@@ -35,7 +37,8 @@ class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorIt
       success: (typeServiceList) {
         _typeServiceList.addAll(typeServiceList);
       },
-      failure: (error) {
+      failure: (error) async  {
+        await Sentry.captureMessage('Erro ao obter lista de tipos de serviço: ${error.description}');
         onFailureGetTypeService?.call(error.description);
       },
       onComplete: () {

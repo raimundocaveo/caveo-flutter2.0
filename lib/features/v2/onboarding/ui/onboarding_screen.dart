@@ -40,8 +40,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _listenableGetUserData() async {
-    if (viewModel.getUserDataCommand.isFailure) {
+    if (viewModel.getUserDataCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao carregar as informações',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -54,17 +55,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   bool _isTermsChecked = false;
 
-
-
   void _listenableSendDocuments() {
-    if (viewModel.sendDocumentsCommand.isSuccess) {
+    if (viewModel.sendDocumentsCommand.value.isSuccess) {
       final result =
           viewModel.sendDocumentsCommand.value as SuccessCommand<String>;
       Navigator.of(context).pushNamed(result.value);
     }
 
-    if (viewModel.sendDocumentsCommand.isFailure) {
+    if (viewModel.sendDocumentsCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao enviar a documentação',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -78,8 +78,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _listenable() {
     final viewModel = context.read<OnboardingViewModel>();
 
-    if (viewModel.loadCommand.isFailure) {
+    if (viewModel.loadCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao carregar as informações',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -95,6 +96,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
     viewModel.loadCommand.removeListener(_listenable);
     viewModel.sendDocumentsCommand.removeListener(_listenableSendDocuments);
+    viewModel.getUserDataCommand.removeListener(_listenableGetUserData);
   }
 
   @override
@@ -124,7 +126,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: AnimatedBuilder(
           animation: viewModel.loadCommand,
           builder: (_, __) {
-            if (viewModel.loadCommand.isRunning) {
+            if (viewModel.loadCommand.value.isRunning) {
               return const LoadingPlaceholder();
             }
 
@@ -256,17 +258,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                     ).visibility(
                         viewModel.onboardingModel.bankingTerm != null &&
-                            !viewModel.loadCommand.isRunning),
+                            !viewModel.loadCommand.value.isRunning),
                     SizedBox(height: Tokens.spacing.s20),
                     ButtonWidget(
                       text: 'Enviar documentação',
                       onPressed: viewModel.sendDocumentsCommand.execute,
-                      isDisabled: viewModel.sendDocumentsCommand.isRunning ||
-                          viewModel.loadCommand.isRunning ||
+                      isDisabled: viewModel.sendDocumentsCommand.value.isRunning ||
+                          viewModel.loadCommand.value.isRunning ||
                          (viewModel.onboardingModel.bankingTerm != null && !_isTermsChecked),
-                      isLoading: viewModel.sendDocumentsCommand.isRunning ||
-                          viewModel.loadCommand.isRunning,
-                    ).visibility(!viewModel.loadCommand.isRunning),
+                      isLoading: viewModel.sendDocumentsCommand.value.isRunning ||
+                          viewModel.loadCommand.value.isRunning,
+                    ).visibility(!viewModel.loadCommand.value.isRunning),
                   ],
                 ),
               );

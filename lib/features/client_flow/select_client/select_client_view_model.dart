@@ -1,5 +1,7 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import '../../../localization/localization.dart';
 import '../../../models/client.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/string_formatter.dart';
@@ -100,7 +102,8 @@ class SelectClientViewModel extends SelectClientProtocol {
         _currentTypePerson = l10n.legalPersonLabel;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async{
+        await Sentry.captureException(error);
         onFailureGetAllClients?.call(error.description);
       },
     );

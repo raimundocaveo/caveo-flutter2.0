@@ -15,24 +15,20 @@ enum Event {
   visualizouBalancoMensal,
   visualizouRecuperarSenha,
   visualizouProgressoSituacaoCadastro,
-  //Clientes
   excluiuCliente,
   cadastrouCliente,
   visualizouClientes,
-  //Perfil
-  editouCRM,
+  editouCrm,
   editouTelefone,
   visualizouAjuda,
   visualizouPerfil,
   visualizouMinhaConta,
   visualizouDadosBancarios,
-  //Imposto
   gerouBoleto,
   copiarCodigo,
   visualizouImpostos,
   visualizouDetalheImposto,
   clicouNoLinkDeSuporteTributos,
-  //Notas Fiscais
   solicitouNotaFiscal,
   visualizouNotasFiscais,
   tentouCancelarNotaFiscal,
@@ -40,27 +36,20 @@ enum Event {
   visualizouDetalheNotaFiscal,
   cancelouSolicitacaoNotaFiscal,
   visualizouNotasFiscaisListagem,
-  //Servico
   editouServico,
   excluiuServico,
   adicionouServico,
   visualizouServicos,
   visualizouDetalheServico,
   visualizouServicosListagem,
-  //Calendário
   visualizouCalendario,
-  //Fatura
   duplicouFatura,
   tentouDuplicarFatura,
-  //Assinatura
   visualizouAssinatura,
-  //Coleta de documentos
   iniciouColetaDocumentos,
   finalizouColetaDocumentos,
   visualizouColetaDocumentos,
-  //Cadastro
   acessouFluxoCadastro,
-  //Carteira de Documentos
   visualizouCarteira,
   excluiuDocPessoal,
   excluiuDocEmpresa,
@@ -72,23 +61,23 @@ enum Event {
   visualizouRenovacaoAssinatura,
   clicouEmAssinarNovamente,
   clicouEmAssinarDepois,
-  // AGENDAMENTO ASSINATURA DIGITAL
   iniciouAgendamentoAssinaturaDigital,
   finalizouAgendamentoAssinaturaDigital,
-  //Ajuda
   clicouEmTooltip,
-  //NPS
   visualizouSolicitacaoNps,
   clicouNaoAvaliarNps,
   visualizouFormularioNps,
   enviouRespostaNps,
-  // CERTIFICADO DIGITAL
   clicouEmEmitirCertificadoDigital,
-
-  // ONBOARDING
   visualizouEtapasProcessoInicio,
   clicouEnviarDocumentacao,
   visualizouEnviarDocumentacao,
+  clicouEnviarReconhecimentoFacial,
+  visualizouRevisaoDadosPessoais,
+  clicouConfirmarDadosPessoais,
+  visualizouRevisaoDadosEmpresa,
+  clicouConfirmarDadosEmpresa,
+  clicouConfirmarCondicaoEv,
   selecionouRg,
   selecionouCnh,
   clicouTirarFotoCnh,
@@ -99,12 +88,6 @@ enum Event {
   visualizouModalDocumentoErro,
   visualizouDocumentoValidado,
   visualizouEnviarReconhecimentoFacial,
-  clicouEnviarReconhecimentoFacial,
-  visualizouRevisaoDadosPessoais,
-  clicouConfirmarDadosPessoais,
-  visualizouRevisaoDadosEmpresa,
-  clicouConfirmarDadosEmpresa,
-  clicouConfirmarCondicaoEvento
 }
 
 class EventTrigger {
@@ -116,20 +99,23 @@ class EventTrigger {
     String? company,
     String? id,
   }) async {
-    final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
+    final mixpanel = await Mixpanel.init(Constants.mixPanelToken, trackAutomaticEvents: true);
 
     if (!kDebugMode) {
       if (name != null && email != null) {
         final distinctId = await mixpanel.getDistinctId();
-        mixpanel.identify(id ?? distinctId);
+        await mixpanel.identify(id ?? distinctId);
 
         mixpanel.getPeople().set('name', name);
         mixpanel.getPeople().set('\$email', email);
         mixpanel.getPeople().set('\$company', company);
       }
 
-      mixpanel.track(event.name, properties: parameters);
-      await FirebaseAnalytics.instance.logEvent(name: event.name, parameters: parameters);
+      await mixpanel.track(event.name, properties: parameters);
+      await FirebaseAnalytics.instance.logEvent(
+        name: event.name,
+        parameters: parameters?.map((key, value) => MapEntry(key, value as Object)),
+      );
       await FirebaseInAppMessaging.instance.triggerEvent(event.name);
     }
   }

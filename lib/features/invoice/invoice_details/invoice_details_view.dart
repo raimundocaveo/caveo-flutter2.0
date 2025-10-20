@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
+import '../../../localization/localization.dart';
 import '../../../shared/components/dots_separator.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/extensions/widget_extension.dart';

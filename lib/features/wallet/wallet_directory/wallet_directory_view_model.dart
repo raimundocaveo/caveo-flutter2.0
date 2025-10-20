@@ -1,3 +1,5 @@
+import 'package:sentry_flutter/sentry_flutter.dart';
+
 import '../../../support/utils/download_file.dart';
 import '../components/document_item/document_item_view.dart';
 import '../components/document_item/documents_item_view_model.dart';
@@ -41,7 +43,6 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
 
   @override
   void didTapShareDocument({required String link}) {
-    // TODO: implement didTapShareDocument
   }
 
   @override
@@ -66,8 +67,9 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
         _hasTemporaryLink = false;
         dismissLoadingFile?.call();
       },
-      failure: () {
+      failure: () async{
         if (!_hasTemporaryLink) {
+          await Sentry.captureMessage('Erro ao baixar documento: ${_currentDocument.link}');
           _getTemporaryLink();
         }
       },
@@ -78,7 +80,10 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
     remoteFile.openFile(
       fileContent: file,
       fileName: _currentDocument.link,
-      failure: () => onFailureOpenDocument?.call(),
+      failure: () async {
+        await Sentry.captureMessage('Erro ao abrir documento: ${_currentDocument.link}');
+        onFailureOpenDocument?.call();
+      },
     );
   }
 
@@ -91,7 +96,8 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
         _hasTemporaryLink = true;
         _downloadFile();
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureMessage('Erro ao obter link temporário do documento: ${_currentDocument.id}');
         dismissLoadingFile?.call();
         onFailureGetTemporaryLink?.call(error.description);
       },
@@ -114,7 +120,8 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
         _deleteDocument();
         notifyListeners();
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureMessage('Erro ao deletar documento: ${_currentDocument.id}');
         onFailureDeleteDocument?.call(error.description);
       },
     );

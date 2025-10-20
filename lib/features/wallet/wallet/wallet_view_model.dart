@@ -1,3 +1,5 @@
+import 'package:sentry_flutter/sentry_flutter.dart';
+
 import '../../../support/enums/document_subtype.dart';
 import '../../../support/enums/document_type.dart';
 import '../../../support/utils/constants.dart';
@@ -110,7 +112,8 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
         _changeLoadingStatus(false);
         EventTrigger.triggerEvent(event: Event.visualizouCarteira);
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureMessage('Erro ao obter documentos da carteira: ${error.description}');
         onFailureGetDocuments?.call(error.description);
         _changeLoadingStatus(false);
       },
@@ -167,7 +170,8 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
         _deleteDocument();
         notifyListeners();
       },
-      failure: (error) {
+      failure: (error)  async {
+        await Sentry.captureMessage('Erro ao deletar documento da carteira: ${error.description}');
         onFailureDeleteDocument?.call(error.description);
       },
     );
@@ -181,7 +185,6 @@ class WalletViewModel extends WalletProtocol implements DocumentItemViewModelDel
 
   @override
   void didTapShareDocument({required String link}) {
-    // TODO: implement didTapShareDocument
   }
 
   @override

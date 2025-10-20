@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as qi_tech;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 
 import 'package:result_dart/result_dart.dart';
 
@@ -20,20 +19,21 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
     required String documentNumber,
   }) async {
     try {
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      final qitechDeviceScanPlugin = qi_tech.FlutterKycQitech();
 
       await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN',
-        eventId: sessionId,
-        documentNumber: documentNumber,
-      );
+        QitechApiKeys.deviceScanKey, 
+        documentNumber, 
+        sessionId, 
+        sessionId, 
+        'DEVICE_SCAN', 
+        QiTechEnvironmentKeys.deviceScanEnvironment,
+        );
 
-      final brandColor = Tokens.colors.brand.s700;
-      final brandColorString =
-          '#${brandColor.value.toRadixString(16).substring(2)}';
+  final brandColor = Tokens.colors.brand.s700;
+  final argb = brandColor.toARGB32();
+  final hex = argb.toRadixString(16).padLeft(8, '0').substring(2);
+  final brandColorString = '#$hex';
 
       final response = await qiTechPlugin.startFaceRecon(
         QitechApiKeys.faceReconKey,

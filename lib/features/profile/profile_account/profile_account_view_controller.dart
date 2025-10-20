@@ -44,6 +44,7 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
 
     widget.viewModel.onFailureGetAccount = (error) {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -55,6 +56,7 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
     widget.viewModel.onTapMoreInformations = () {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertAttentionTitle,
           iconPath: Constants.icRedClosePath,
           message: l10n.disableCompanyLabel,
@@ -66,6 +68,7 @@ class _ProfileViewControllerState extends State<ProfileViewController> {
 
     widget.viewModel.onNavigateBack = () {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.areYouSureMessage,
         onTapCancelButton: _stayOnScreen,
         onTapConfirmButton: _goToBackNavigator,

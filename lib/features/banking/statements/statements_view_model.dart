@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../models/statements.dart';
@@ -73,6 +74,7 @@ class StatementsViewModel extends StatementsProtocol {
       final taxes = await getStatementsUseCase.execute();
       _statements = taxes;
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace); 
     }
   }

@@ -7,9 +7,9 @@ class PortraitVideoPlayer extends StatefulWidget {
   final String videoLink;
 
   const PortraitVideoPlayer({
-    Key? key,
+    super.key,
     required this.videoLink,
-  }) : super(key: key);
+  });
 
   @override
   State<PortraitVideoPlayer> createState() => _PortraitVideoPlayerState();

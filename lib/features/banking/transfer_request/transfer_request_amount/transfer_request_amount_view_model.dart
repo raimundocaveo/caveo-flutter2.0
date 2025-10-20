@@ -43,7 +43,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   String _inputValue = 'R\$ 0,00';
   bool _isButtonDisabled = true;
   bool _isNationalSimpleOptant = true;
-  // Myself? _profile; // Removed unused field to fix compile error
+  
   num _balance = 0;
   double? _totalBilling;
   String? _billingError;
@@ -163,7 +163,8 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
 
       didTapNext?.call(total, pixKey, documentNumber);
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace); 
       showErrorMessage?.call(
           'Erro ao carregar informações da transferência, tente novamente mais tarde');
     }
@@ -188,8 +189,6 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
   Future<void> getProfile() async {
     final profile =
         await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
-    // _profile = profile; // Removed assignment to unused field
-
     setNationalSimpleOptant(
       profile.enterprises?.first.isNationalSimpleOptant ?? true,
     );
@@ -244,13 +243,15 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       final balance = await getBankAccountStatusUseCase.getAccountBalance();
       _balance = balance;
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+            await Sentry.captureException(e, stackTrace: stackTrace); 
+
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
+      debugPrint('DioException: $errorMessage');
+      debugPrintStack(stackTrace: stackTrace);
+            await Sentry.captureException(e, stackTrace: stackTrace); 
 
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting account balance',
-          stackTrace: stackTrace);
     }
   }
 
@@ -259,6 +260,7 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       return await GetTransactionsLimitsUseCase(routes: BankingRoutes())
           .execute();
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
       return TransactionsLimits(
         dailyAmountLimit: 0,
@@ -302,7 +304,8 @@ class TransferRequestAmountViewModel extends TransferRequestAmountProtocol {
       notifyListeners();
     } on Exception catch (e, stackTrace) {
       _billingError = 'Erro ao buscar faturamento ou simular impostos';
-      await Sentry.captureException(e, stackTrace: stackTrace);
+     debugPrintStack(stackTrace: stackTrace);
+           await Sentry.captureException(e, stackTrace: stackTrace); 
       showErrorMessage?.call(_billingError ?? 'Erro desconhecido');
     } finally {
       setLoadingState(false);

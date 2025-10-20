@@ -5,7 +5,7 @@ import 'package:result_command/result_command.dart';
 import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/text_input/outline_text_input.dart';
 
-import '../../../../../../../shared/services/address/address-service.dart';
+import '../../../../../../../shared/services/address/address_service.dart';
 import '../../../domain/models/legal_person.dart';
 import '../../../domain/validators/physical_address_validator.dart';
 import '../../view_models/legal_resume_viewmodel.dart';
@@ -49,7 +49,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
   }
 
   void _listenable() {
-    if (viewModel.updateZipCodeCommand.isSuccess) {
+    if (viewModel.updateZipCodeCommand.value.isSuccess) {
       final address = viewModel.updateZipCodeCommand.value
           as SuccessCommand<AddressServiceResponse>;
 
@@ -130,7 +130,7 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                     keyboardType: TextInputType.number,
                     controller: _zipCodeController,
                     inputFormatters: [cepFormatter],
-                    loading: viewModel.updateZipCodeCommand.isRunning,
+                    loading: viewModel.updateZipCodeCommand.value.isRunning,
                     validator: (value) => _validateUpdatedZipCode(
                       viewModel.legalPerson.enterpriseOpeningAddress,
                       value,
@@ -225,8 +225,8 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
           builder: (context, snapshot) {
             return ButtonWidget(
               text: 'Confirmar',
-              isLoading: viewModel.updateZipCodeCommand.isRunning,
-              isDisabled: viewModel.updateZipCodeCommand.isRunning,
+              isLoading: viewModel.updateZipCodeCommand.value.isRunning,
+              isDisabled: viewModel.updateZipCodeCommand.value.isRunning,
               onPressed: () {
                 final isValid = _formKey.currentState?.validate() ?? false;
 

@@ -52,8 +52,6 @@ class OCRQitechImpl implements OCRService {
         return kyc.CaaSDocumentType.cnh;
       case DocumentType.idCard:
         return kyc.CaaSDocumentType.rg;
-      default:
-        throw Exception('Unsupported document type');
     }
   }
 
@@ -63,9 +61,9 @@ class OCRQitechImpl implements OCRService {
     required String sessionId,
   }) async {
     try {
-      final brandColor = Tokens.colors.brand.s700;
-      final brandColorString =
-          '#${brandColor.value.toRadixString(16).substring(2)}';
+    final brandColor = Tokens.colors.brand.s700;
+    final argb = brandColor.toARGB32();
+    final brandColorString = '#${argb.toRadixString(16).substring(2)}';
 
       final result = await kycPlugin.startOcr(
         QitechApiKeys.ocrKey,

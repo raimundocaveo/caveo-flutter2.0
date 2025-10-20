@@ -45,6 +45,7 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
 
     widget.viewModel.onFailureSaveClient = (error) {
       showDefaultBottomSheet(
+        context: context,                        
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -55,6 +56,8 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
 
     widget.viewModel.onCloseForm = () {
       showDefaultBottomSheet(
+                context: context,                        
+
         height: 260,
         title: l10n.registerPersonAlertLeftRegisterLabel,
         message: l10n.registerPersonAlertLeftRegisterWithoutSaveLabel,

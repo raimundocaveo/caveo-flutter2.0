@@ -67,7 +67,7 @@ class TermsOfUseView extends StatelessWidget {
               margin: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.lightGrey.withOpacity(0.2)),
+                border: Border.all(color: AppColors.lightGrey.withAlpha(51)),
               ),
               child: Column(
                 children: viewModel.termsItemViewModels
@@ -102,9 +102,8 @@ class TermsOfUseView extends StatelessWidget {
             ),
             ListenableBuilder(
               listenable: viewModel,
-              builder: (_, __) {
-                final textScale = MediaQuery.textScalerOf(_).scale(1.0);
-
+              builder: (context, __) {
+                final textScale = MediaQuery.textScalerOf(context).scale(1.0);
                 return Column(
                   children: [
                     CheckboxListTile(

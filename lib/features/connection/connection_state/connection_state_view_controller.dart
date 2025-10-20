@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../splash/splash_factory.dart';
 import 'connection_state_view.dart';
 
-abstract class ConnectionStateProtocol extends ConnectionStateViewModelProtocol {
+abstract class ConnectionStateProtocol
+    extends ConnectionStateViewModelProtocol {
   void Function()? goToSplashScreen;
 }
 
@@ -13,10 +13,12 @@ class ConnectionStateViewController extends StatefulWidget {
   const ConnectionStateViewController({super.key, required this.viewModel});
 
   @override
-  State<ConnectionStateViewController> createState() => _ConnectionStateViewControllerState();
+  State<ConnectionStateViewController> createState() =>
+      _ConnectionStateViewControllerState();
 }
 
-class _ConnectionStateViewControllerState extends State<ConnectionStateViewController> {
+class _ConnectionStateViewControllerState
+    extends State<ConnectionStateViewController> {
   @override
   void initState() {
     super.initState();
@@ -30,7 +32,7 @@ class _ConnectionStateViewControllerState extends State<ConnectionStateViewContr
 
   void _bind() {
     widget.viewModel.goToSplashScreen = () {
-      Navigator.pushNamed(context, SplashFactory.route);
+      Navigator.pushNamed(context, '/splash');
     };
   }
 }

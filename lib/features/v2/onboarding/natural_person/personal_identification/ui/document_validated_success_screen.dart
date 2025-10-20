@@ -52,7 +52,7 @@ class _DocumentValidatedSuccessScreenState
     }
 
     return PopScope(
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         sendBackToPersonalDocuments();
       },
       child: Scaffold(
@@ -69,7 +69,7 @@ class _DocumentValidatedSuccessScreenState
         body: ListenableBuilder(
           listenable: documentValidatedViewModel.getDocumentCommand,
           builder: (context, snapshot) {
-            if (documentValidatedViewModel.getDocumentCommand.isRunning) {
+            if (documentValidatedViewModel.getDocumentCommand.value.isRunning) {
               return const Center(
                 child: CircularProgressIndicator(),
               );
@@ -109,9 +109,9 @@ class _DocumentValidatedSuccessScreenState
               builder: (context, snapshot) {
                 return ButtonWidget(
                   isDisabled:
-                      documentValidatedViewModel.getDocumentCommand.isRunning,
+                      documentValidatedViewModel.getDocumentCommand.value.isRunning,
                   isLoading:
-                      documentValidatedViewModel.getDocumentCommand.isRunning,
+                      documentValidatedViewModel.getDocumentCommand.value.isRunning,
                   onPressed: () {
                     Navigator.of(context).pushNamed(
                       '/onboarding/personal_document/face_recognition',

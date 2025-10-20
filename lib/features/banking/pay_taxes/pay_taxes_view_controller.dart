@@ -78,6 +78,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
 
     widget.viewModel.onPaymentsSuccessful = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Pagamentos efetuados com sucessos',
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Os pagamentos foram efetuados com sucesso.',
@@ -88,6 +89,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
 
     widget.viewModel.onPartialPaymentSuccessful = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Pagamento parcial realizado',
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Alguns pagamentos foram efetuados com sucesso. Verifique os restantes.',
@@ -98,6 +100,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
 
     widget.viewModel.onPaymentError = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao realizar os pagamentos',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao realizar os pagamentos. Por favor, tente novamente.',
@@ -109,6 +112,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
 
     widget.viewModel.onBalanceError = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao realizar os pagamentos',
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',

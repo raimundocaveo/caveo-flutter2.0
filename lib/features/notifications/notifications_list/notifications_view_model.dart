@@ -45,8 +45,9 @@ class NotificationsViewModel extends ChangeNotifier {
         );
 
       notifyListeners();
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       debugPrint('Error fetching notifications: $e');
+      await Sentry.captureException(e, stackTrace: stackTrace);
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }
@@ -77,7 +78,7 @@ class NotificationsViewModel extends ChangeNotifier {
 
       notifyListeners();
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
     } finally {
       loadingNotifier.setLoadingState('updating_notifications_read', false);
     }

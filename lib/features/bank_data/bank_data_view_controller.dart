@@ -40,6 +40,7 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
   void _bind() {
     widget.viewModel.onFailureGetBankData = (error) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao carregar dados bancários',
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -52,6 +53,7 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
     widget.viewModel.onCopyToClipboard = (text) {
       Clipboard.setData(ClipboardData(text: text));
       showDefaultBottomSheet(
+        context: context,
         title: 'Dados copiados',
         iconPath: Constants.icCheckPagePath,
         message: 'Os dados foram copiados para a área de transferência',

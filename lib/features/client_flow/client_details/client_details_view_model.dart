@@ -1,5 +1,7 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import '../../../localization/localization.dart';
 import '../../../models/client.dart';
 import '../components/client_info/client_info_view.dart';
 import '../components/client_info/client_info_view_model.dart';
@@ -41,7 +43,9 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
       success: (_) {
         onSuccessDelete?.call();
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureException(error);
+
         onFailureDeleteClient?.call(error.description);
       },
     );

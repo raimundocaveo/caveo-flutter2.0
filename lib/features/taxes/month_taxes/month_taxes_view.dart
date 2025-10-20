@@ -241,7 +241,7 @@ class MonthTaxesView extends StatelessWidget {
     return TaxItemView(viewModel: taxViewModel, onPressed: viewModel.didTapTax);
   }
 
-  Widget _taxItemSeparatorBuilder(context, index) {
+  Widget _taxItemSeparatorBuilder(BuildContext context, int index) {
     return const Divider();
   }
 }

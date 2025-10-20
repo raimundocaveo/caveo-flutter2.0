@@ -71,7 +71,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
   }
 
   void _listenable() {
-    if (viewModel.editOpeningAddressCommand.isSuccess) {
+    if (viewModel.editOpeningAddressCommand.value.isSuccess) {
       viewModel.updateEnterpriseOpeningAddress(EnterpriseAddress(
         addressType: viewModel.legalPerson.enterpriseOpeningAddress.addressType,
         isResidentialAvailable:
@@ -87,7 +87,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
       Navigator.pop(context);
     }
 
-    if (viewModel.editOpeningAddressCommand.isFailure) {
+    if (viewModel.editOpeningAddressCommand.value.isFailure) {
       final result =
           viewModel.editOpeningAddressCommand.value as FailureCommand;
 
@@ -125,6 +125,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
       }
 
       showDefaultBottomSheet(
+        context: context,   
         title: 'Erro ao salvar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -184,7 +185,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
               viewModel.loadCitiesCommand,
             ]),
             builder: (context, child) {
-              if (viewModel.loadCommand.isRunning) {
+              if (viewModel.loadCommand.value.isRunning) {
                 return const LoadingPlaceholder();
               }
 
@@ -215,7 +216,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                   ),
                   Expanded(
                     child: Builder(builder: (context) {
-                      if (viewModel.loadCitiesCommand.isRunning) {
+                      if (viewModel.loadCitiesCommand.value.isRunning) {
                         return const LoadingPlaceholder();
                       }
 
@@ -266,8 +267,8 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                   viewModel.editOpeningAddressCommand
                       .execute(selectedCity.cityId);
                 },
-                isLoading: viewModel.editOpeningAddressCommand.isRunning,
-                isDisabled: viewModel.editOpeningAddressCommand.isRunning,
+                isLoading: viewModel.editOpeningAddressCommand.value.isRunning,
+                isDisabled: viewModel.editOpeningAddressCommand.value.isRunning,
               );
             },
           ),

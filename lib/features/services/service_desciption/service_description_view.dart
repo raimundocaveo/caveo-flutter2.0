@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -82,7 +82,7 @@ class ServiceDescriptionView extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
-                          color: AppColors.lightBlue.withOpacity(0.5),
+                          color: AppColors.lightBlue.withAlpha(128),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
@@ -121,11 +121,11 @@ class ServiceDescriptionView extends StatelessWidget {
                         hintText: l10n.serviceDescriptionWriteHereInputHint,
                         hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
                         enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+                          borderSide: BorderSide(color: AppColors.lightGrey04.withAlpha(128)),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                         border: OutlineInputBorder(
-                          borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+                          borderSide: BorderSide(color: AppColors.blueHight.withAlpha(128)),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                       ),

@@ -1,5 +1,7 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import '../../../localization/localization.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../component/expansion_tile/expansion_tile_view.dart';
 import '../component/expansion_tile/expansion_tile_view_model.dart';
@@ -94,7 +96,8 @@ class MonthClosureViewModel extends MonthClosureProtocol {
         _monthClosure = monthClosure;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureException(error);
         onFailureGetMonthClosure?.call(error.description);
       },
     );

@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/ui/change_password_screen.dart';
+import '../../features/auth/ui/email_screen.dart';
+import '../../features/auth/ui/forgot_password_screen.dart';
+import '../../features/auth/ui/password_screen.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
@@ -33,7 +37,8 @@ import '../../features/scheduling/di/scheduling_factory.dart';
 import '../../features/select_bank/di/select_bank_factory.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
-import '../../features/splash/splash_factory.dart';
+
+import '../../features/splash/ui/splash_screen.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
@@ -54,13 +59,13 @@ import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../features/welcome/ui/welcome_screen.dart';
 import '../../models/client.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
 import '../../models/invoice.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
-import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
 
 class MobileRouter {
@@ -68,16 +73,42 @@ class MobileRouter {
 
   static final navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = SplashFactory.route;
+  static const String initialRoute = '/splash';
 
   static final removeAllPredicate = ((Route route) => false);
 
   static final Map<String, WidgetBuilder> routes = {
-    //SPLASH
-    SplashFactory.route: (_) => SplashFactory.splash(),
-
     //ONBOARDING
-    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+    // OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+
+    '/splash': (_) => const SplashScreen(),
+    '/welcome': (_) => const WelcomeScreen(),
+    '/login': (context) => const EmailScreen(),
+    '/login/password': (context) => const PasswordScreen(),
+    '/forgot-password': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      final email = arguments != null ? arguments['email'] as String? : null;
+      return ForgotPasswordScreen(
+        email: email,
+      );
+    },
+    '/change-password': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+      final email = arguments != null ? arguments['email'] as String? : null;
+      final session =
+          arguments != null ? arguments['session'] as String? : null;
+
+      final otp = arguments != null ? arguments['otp'] as bool? : false;
+
+      return ChangePasswordScreen(
+        email: email,
+        session: session,
+        otp: otp,
+      );
+    },
 
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;
@@ -226,8 +257,6 @@ class MobileRouter {
     InvoiceFactory.invoiceDescriptionEditRoute: (context) {
       final arguments = ModalRoute.of(context)?.settings.arguments
           as EditableFormArgument<Invoice>;
-      
-
       return InvoiceFactory.invoiceDescriptionEdit(arguments: arguments);
     },
 
@@ -330,7 +359,6 @@ class MobileRouter {
     ForceUpdateFactory.route: (context) => ForceUpdateFactory.forceUpdate(),
 
     //LEGACY
-    ResetPassword.route: (_) => const ResetPassword(),
 
     CompanyForm.route: (_) => const CompanyForm(),
 
@@ -461,23 +489,32 @@ class MobileRouter {
   };
 
   static void redirectToAuthentication() {
-    final predicate = ModalRoute.withName('/');
     final context = MobileRouter.navigatorKey.currentContext;
 
     if (context != null) {
       Navigator.pushNamedAndRemoveUntil(
         context,
-        SessionFactory.signInRoute,
-        predicate,
+        '/login',
+        (_) => false,
       );
     }
   }
 
-  static void pushNamed(String route) {
+  static Future<void> asyncRedirectToAuthentication() async {
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context == null) return;
+    await Navigator.pushReplacementNamed(
+      context,
+      '/login',
+    );
+  }
+
+  static void pushNamed(String route, {Object? arguments}) {
     final context = MobileRouter.navigatorKey.currentContext;
 
     if (context != null) {
-      Navigator.pushNamed(context, route);
+      Navigator.pushNamed(context, route, arguments: arguments);
     }
   }
 

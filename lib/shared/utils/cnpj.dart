@@ -1,9 +1,7 @@
-import '../../support/extensions/general_extensions.dart';
-
 class CNPJ {
   // Formatar número de CNPJ
-  static String? format(String cnpj) {
-    if (cnpj.isNull()) return null;
+  static String? format(String? cnpj) {
+    if (cnpj == null) return null;
 
     // Obter somente os números do CNPJ
     final numeros = cnpj.replaceAll(RegExp(r'[^0-9]'), '');
@@ -16,8 +14,8 @@ class CNPJ {
   }
 
   // Validar número de CNPJ
-  static bool isValid(String cnpj) {
-    if (cnpj.isNull()) return false;
+  static bool isValid(String? cnpj) {
+    if (cnpj == null) return false;
 
     // Obter somente os números do CNPJ
     final numeros = cnpj.replaceAll(RegExp(r'[^0-9]'), '');

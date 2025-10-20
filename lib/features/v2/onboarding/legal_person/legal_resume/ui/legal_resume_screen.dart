@@ -44,8 +44,9 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
   }
 
   void _listenable() {
-    if (viewModel.loadCommand.isFailure) {
+    if (viewModel.loadCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context, 
         title: 'Erro ao carregar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -55,7 +56,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
       );
     }
 
-    if (viewModel.loadCommand.isSuccess) {
+    if (viewModel.loadCommand.value.isSuccess) {
       viewModel.loadCitiesCommand.execute(
         viewModel.legalPerson.enterpriseOpeningAddress.state,
         viewModel.legalPerson.enterpriseOpeningAddress.city,
@@ -64,16 +65,18 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
   }
 
   void _listenableCities() {
-    if (viewModel.loadCitiesCommand.isFailure) {
+    if (viewModel.loadCitiesCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context,   
         title: 'Erro ao carregar as cidades',
       );
     }
   }
 
   void _listenableSave() {
-    if (viewModel.saveCommand.isFailure) {
+    if (viewModel.saveCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao salvar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -83,7 +86,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
       );
     }
 
-    if (viewModel.saveCommand.isSuccess) {
+    if (viewModel.saveCommand.value.isSuccess) {
       Navigator.pushNamedAndRemoveUntil(
         context,
         SchedulingFactory.schedulingHomeRoute,
@@ -135,7 +138,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
           child: AnimatedBuilder(
             animation: viewModel.loadCommand,
             builder: (context, child) {
-              if (viewModel.loadCommand.isRunning) {
+              if (viewModel.loadCommand.value.isRunning) {
                 return const LoadingPlaceholder();
               }
 
@@ -192,7 +195,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
       bottomNavigationBar: AnimatedBuilder(
         animation: viewModel.loadCommand,
         builder: (context, child) {
-          return viewModel.loadCommand.isRunning
+          return viewModel.loadCommand.value.isRunning
               ? const SizedBox.shrink()
               : _buildBottomBar(viewModel);
         },
@@ -240,10 +243,10 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
 
                 viewModel.saveCommand.execute();
               },
-              isLoading: viewModel.loadCommand.isRunning ||
-                  viewModel.saveCommand.isRunning,
-              isDisabled: viewModel.loadCommand.isRunning ||
-                  viewModel.saveCommand.isRunning ||
+              isLoading: viewModel.loadCommand.value.isRunning ||
+                  viewModel.saveCommand.value.isRunning,
+              isDisabled: viewModel.loadCommand.value.isRunning ||
+                  viewModel.saveCommand.value.isRunning ||
                   hasAcceptedTerms == false,
             );
           },

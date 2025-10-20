@@ -5,6 +5,7 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../../../models/user_session.dart';
 import '../../../../support/utils/session_manager.dart';
+import '../../../auth/services/auth_storage.dart';
 import '../../../home/home_factory.dart';
 import '../../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../../scheduling/di/scheduling_factory.dart';
@@ -16,6 +17,7 @@ import '../data/repositories/onboarding_repository.dart';
 
 class OnboardingViewModel extends ChangeNotifier {
   final OnboardingRepository onboardingRepository;
+  final AuthStorage authStorage;
   final SessionManagerProtocol _sessionManager = SessionManager.instance;
   final TermsRepository termsRepository;
 
@@ -29,12 +31,13 @@ class OnboardingViewModel extends ChangeNotifier {
   OnboardingViewModel({
     required this.onboardingRepository,
     required this.onboardingModel,
+    required this.authStorage,
     required this.termsRepository,
   });
 
   AsyncResult<Unit> logout() async {
     try {
-      await _sessionManager.removeSession();
+      await authStorage.deleteUser();
 
       return const Success(unit);
     } on Exception {

@@ -20,8 +20,7 @@ class ConnectionStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    final textScaler = MediaQuery.maybeTextScalerOf(context);
-    final scaleFactor = textScaler?.scale(1.0) ?? 1.0;
+    final textScale = MediaQuery.textScalerOf(context).scale(1.0);
 
     return Scaffold(
       body: DefaultScrollView(
@@ -67,7 +66,7 @@ class ConnectionStateView extends StatelessWidget {
                         flatColor: AppColors.waterGrey,
                         onPressed: viewModel.didTapTryAgain,
                         flatTextColor: AppColors.baseBlue03,
-                        height: scaleFactor > 1 ? 75 * scaleFactor : null,
+                        height: textScale > 1 ? 75 * textScale : null,
                       ),
                       const SizedBox(height: 80),
                     ],

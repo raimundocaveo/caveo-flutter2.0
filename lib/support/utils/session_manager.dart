@@ -10,7 +10,9 @@ abstract class SessionManagerProtocol {
 
   Future<void> verifySession();
   Future<void> removeSession();
+  Future<void> deleteSessionWithoutRedirect();
   Future<void> saveSession(UserSession user);
+  FlutterSecureStorage get secureStorage;
 }
 
 class SessionManager extends SessionManagerProtocol {
@@ -19,6 +21,9 @@ class SessionManager extends SessionManagerProtocol {
   final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
 
   SessionManager._();
+
+  @override
+  FlutterSecureStorage get secureStorage => _secureStorage;
 
   @override
   UserSession? get user => _user;
@@ -39,6 +44,8 @@ class SessionManager extends SessionManagerProtocol {
         'token': map['token'],
         'crm': map['crm'],
         'avatar': map['avatar'],
+        'userId': map['id'],
+        'resetPassword': map['resetPassword'] == 'true',
       });
     } on Exception catch (exception, stackTrace) {
       await Sentry.captureException(exception, stackTrace: stackTrace);
@@ -48,12 +55,17 @@ class SessionManager extends SessionManagerProtocol {
   }
 
   @override
-  Future<void> removeSession() async {
+  Future<void> deleteSessionWithoutRedirect() async {
     _user?.toMap().forEach((key, value) async {
       await _secureStorage.delete(key: key);
     });
 
     _user = null;
+  }
+
+  @override
+  Future<void> removeSession() async {
+    await deleteSessionWithoutRedirect();
 
     MobileRouter.redirectToAuthentication();
   }
@@ -63,7 +75,7 @@ class SessionManager extends SessionManagerProtocol {
     _user = user;
 
     user.toMap().forEach((key, value) async {
-      await _secureStorage.write(key: key, value: value);
+      await _secureStorage.write(key: key, value: value.toString());
     });
   }
 }

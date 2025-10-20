@@ -1,16 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../features/app_informations/data/repositories/app_informations_repository.dart';
+import '../features/app_informations/data/repositories/app_informations_repository_impl.dart';
+import '../features/auth/providers/auth_providers.dart';
+import '../features/auth/services/auth_storage.dart';
+import '../features/auth/services/auth_storage_impl.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
+import '../features/splash/view_model/splash_viewmodel.dart';
 import '../features/terms/providers/terms_providers.dart';
+import '../features/user/data/repository/user_repository.dart';
+import '../features/user/data/repository/user_repository_impl.dart';
+import '../features/user/services/user_storage.dart';
+import '../features/user/services/user_storage_impl.dart';
 import '../features/v2/onboarding/providers/onboarding_providers.dart';
 import '../support/utils/push_notification.dart';
+import '../support/utils/session_manager.dart';
 import 'caveo_app.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
-import 'services/address/address-service-impl.dart';
-import 'services/address/address-service.dart';
+import 'services/address/address_service.dart';
+import 'services/address/address_service_impl.dart';
 import 'services/auth_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
@@ -18,8 +29,9 @@ import 'services/ferramenta_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
 import 'services/v2/async_http_client.dart';
-import 'services/virtual-office-contract/virtual-office-contract-service-impl.dart';
-import 'services/virtual-office-contract/virtual-office-contract-service.dart';
+import 'services/virtual_office_contract/virtual_office_contract_service.dart';
+import 'services/virtual_office_contract/virtual_office_contract_service_impl.dart';
+import 'use-cases/redirect_page_usecase.dart';
 
 class AppModule extends StatelessWidget {
   const AppModule({super.key});
@@ -28,8 +40,31 @@ class AppModule extends StatelessWidget {
   Widget build(context) {
     return MultiProvider(
       providers: [
+        Provider<SessionManagerProtocol>(
+            create: (_) => SessionManager.instance),
         Provider<ApiClient>(create: (_) => ApiClient()),
-        Provider<StorageService>(create: (_) => StorageService()),
+        Provider<StorageService>(
+            create: (_) =>
+                StorageService(SessionManager.instance.secureStorage)),
+        Provider<AuthStorage>(
+          create: (context) => AuthStorageImpl(context.read<StorageService>(),
+              context.read<SessionManagerProtocol>()),
+        ),
+        Provider<UserStorage>(
+          create: (context) => UserStorageImpl(context.read<StorageService>()),
+        ),
+        Provider<UserRepository>(
+          create: (context) => UserRepositoryImpl(
+            AsyncHttpClient(authStorage: context.read<AuthStorage>()),
+          ),
+        ),
+        Provider<RedirectPageUseCase>(
+          create: (context) => RedirectPageUseCase(
+            context.read<AuthStorage>(),
+            context.read<UserRepository>(),
+            context.read<UserStorage>(),
+          ),
+        ),
         Provider<PushNotification>(create: (_) => PushNotification()),
         ChangeNotifierProvider(create: (_) => HomeAppProvider()),
         Provider<AuthService>(create: (context) {
@@ -56,20 +91,37 @@ class AppModule extends StatelessWidget {
         }),
         Provider<VirtualOfficeContractService>(
           create: (context) => VirtualOfficeContractServiceImpl(
-            client: AsyncHttpClient(),
+            client: AsyncHttpClient(authStorage: context.read<AuthStorage>()),
           ),
         ),
         Provider<AddressService>(
           create: (context) => AddressServiceImpl(
-            client: AsyncHttpClient(type: null),
+            client: AsyncHttpClient(
+                type: null, authStorage: context.read<AuthStorage>()),
           ),
         ),
         Provider<TaxSimulatorViewModel>(
             create: (context) => TaxSimulatorViewModel()),
         Provider<ContactButtonViewModel>(
             create: (context) => ContactButtonViewModel()),
-        ...OnboardingProviders().execute(),
+        Provider<AppInformationsRepository>(
+          create: (context) => AppInformationsRepositoryImpl(
+            client: AsyncHttpClient(
+                type: HttpClientType.painelAdmin,
+                authStorage: context.read<AuthStorage>()),
+          ),
+        ),
         ...TermsProviders().execute(),
+        Provider<SplashViewModel>(
+          create: (context) => SplashViewModel(
+            context.read<AuthStorage>(),
+            context.read<RedirectPageUseCase>(),
+            context.read<UserStorage>(),
+            context.read<AppInformationsRepository>(),
+          ),
+        ),
+        ...OnboardingProviders().execute(),
+        ...authProviders
       ],
       child: const CaveoApp(),
     );

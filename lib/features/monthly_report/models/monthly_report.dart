@@ -11,7 +11,6 @@ class MonthlyReport {
   double totalLiquid;
   double totalExpenses;
 
-  //TODO : Remove when we have a client criterion
   MonthlyReport.mock()
       : year = '2022',
         month = '11',

@@ -40,7 +40,7 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
 
     if(!mounted) return;
     
-    await Navigator.pushNamed(context, InvoiceFactory.invoiceAddressRoute, arguments: fatura);
+    await Navigator.pushNamed(context, InvoiceFactory.invoiceAddressRoute, arguments: fatura,);
   }
 
   Invoice _formatInvoice(Invoice fatura, Client client, Empresa? enterprise) {

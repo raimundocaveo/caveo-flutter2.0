@@ -58,6 +58,7 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTaxesRecalculatedTitle,
         iconPath: Constants.icRecalculatedTax,
         message: l10n.alertTaxesRecalculatedMessage,
@@ -80,6 +81,7 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.taxesRecalculatedErrorTitle,
         iconPath: Constants.icRedClosePath,
         message: l10n.taxesRecalculatedErrorMessage,
@@ -89,7 +91,7 @@ class _OverdueTaxesViewControllerState extends State<OverdueTaxesViewController>
           try {
             await LaunchUrl.launchInBrowser(whatsappUrl);
           } on Exception catch (error) {
-            debugPrint('Error launching whatsapp url: $error',);
+            debugPrint('Error launching whatsapp url: $error');
             ScaffoldMessenger.of(context).showSnackBar(
                 ToastAlerts.failureMessage(
                     message: 'Erro ao obter link do whatsapp: $error'));

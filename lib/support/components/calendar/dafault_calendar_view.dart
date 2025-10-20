@@ -16,7 +16,7 @@ abstract class CalendarViewModelProtocol<T> with ChangeNotifier {
       get singleMarkerBuilder;
 
   void didTapSelectDay(DateTime selectedDay, DateTime focusedDay);
-  void onPageChanged(focusedDay);
+  void onPageChanged(DateTime focusedDay);
 }
 
 class DefaultCalendar<T> extends StatelessWidget {
@@ -56,7 +56,7 @@ class DefaultCalendar<T> extends StatelessWidget {
             weekNumberTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
             selectedTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
             todayDecoration: BoxDecoration(
-              color: AppColors.blue.withOpacity(0.1),
+              color: AppColors.blue.withAlpha(25),
               shape: BoxShape.circle,
             ),
             selectedDecoration: BoxDecoration(

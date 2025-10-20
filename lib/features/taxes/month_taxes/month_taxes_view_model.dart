@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/month_taxes.dart';
 import '../../../models/tax.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -217,11 +218,13 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         EventTrigger.triggerEvent(event: Event.visualizouImpostos);
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async {
         if (error.isSubscriptionActive) {
+          await Sentry.captureMessage('Erro ao obter impostos do mês: ${error.description}');
           onFailureGetMonthTaxes?.call(error.description);
           _changeLoadingStatus(false);
         } else {
+          await Sentry.captureMessage('Erro ao obter impostos do mês (assinatura inativa): ${error.description}');
           verifySubscription?.call(error.isSubscriptionActive);
         }
       },
@@ -237,7 +240,8 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _isSelectable = false;
       },
       taxesIds: _selectedTaxesIds,
-      failure: (error) {
+      failure: (error) async {
+         await Sentry.captureMessage('Erro ao atualizar status dos impostos: ${error.description}');
         onFailureUpdateTaxesStatus?.call(error.description);
         _changeLoadingStatus(false);
       },

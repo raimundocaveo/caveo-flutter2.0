@@ -15,7 +15,7 @@ class NotificationItem extends StatelessWidget {
   final ValueChanged<bool?>? onCheckboxChanged;
 
   const NotificationItem({
-    Key? key,
+    super.key,
     required this.title,
     required this.createdAt,
     required this.description,
@@ -23,7 +23,7 @@ class NotificationItem extends StatelessWidget {
     required this.isRead,
     this.onTap,
     this.onCheckboxChanged,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

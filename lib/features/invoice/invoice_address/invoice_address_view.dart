@@ -121,7 +121,7 @@ class InvoiceAddressView extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: viewModel.isForbiddenToChangeInvoiceAddress
                               ? AppColors.lightGrey04
-                              : AppColors.blueHight.withOpacity(0.05),
+                              : AppColors.blueHight.withAlpha(13), // 0.05 * 255 = 12.75
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Center(

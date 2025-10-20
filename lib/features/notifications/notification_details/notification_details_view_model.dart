@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+// ...existing code...
 
 import '../../../shared/utils/loading_notifier.dart';
 import '../models/notification.dart' as notification_item;
@@ -38,7 +39,9 @@ class NotificationDetailsViewModel extends ChangeNotifier {
 
       notifyListeners();
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
+
     } finally {
       loadingNotifier.setLoadingState('page_loader', false);
     }

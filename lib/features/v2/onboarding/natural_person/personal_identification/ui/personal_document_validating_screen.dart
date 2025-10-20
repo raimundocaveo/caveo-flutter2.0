@@ -26,13 +26,13 @@ class _PersonalDocumentValidatingScreenState
   }
 
   void _listenable() {
-    if (viewModel.validatingFileCommand.isSuccess) {
+    if (viewModel.validatingFileCommand.value.isSuccess) {
       Navigator.of(context).pushNamed(
         '/onboarding/personal_document/validating/success',
       );
     }
 
-    if (viewModel.validatingFileCommand.isFailure) {
+    if (viewModel.validatingFileCommand.value.isFailure) {
       Navigator.of(context).pushNamed(
         '/onboarding/personal_document/validating/error',
       );

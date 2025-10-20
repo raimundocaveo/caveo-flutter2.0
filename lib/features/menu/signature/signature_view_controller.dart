@@ -50,6 +50,7 @@ class _SignatureViewControllerState extends State<SignatureViewController> {
       Navigator.pop(context);
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

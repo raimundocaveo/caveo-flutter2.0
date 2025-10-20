@@ -41,13 +41,13 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol> extends Statel
 
           return Stack(
             children: [
-              WebView(
-                initialUrl: viewModel.linkStripe,
-                javascriptMode: JavascriptMode.unrestricted,
-                onWebViewCreated: viewModel.updateWebViewController,
-                onPageFinished: (_) => viewModel.changeSecondaryLoading(),
-                onProgress: (_) => viewModel.runJavascript(),
-              ),
+              // WebView(
+              //   initialUrl: viewModel.linkStripe,
+              //   javascriptMode: JavascriptMode.unrestricted,
+              //   onWebViewCreated: viewModel.updateWebViewController,
+              //   onPageFinished: (_) => viewModel.changeSecondaryLoading(),
+              //   onProgress: (_) => viewModel.runJavascript(),
+              // ),
               _secondLoadingPlaceholder,
             ],
           );
@@ -55,4 +55,7 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol> extends Statel
       ),
     );
   }
+}
+
+class JavascriptMode {
 }

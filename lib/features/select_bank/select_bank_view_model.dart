@@ -1,3 +1,5 @@
+import 'package:sentry_flutter/sentry_flutter.dart';
+
 import '../../models/agency_bank.dart';
 import '../../support/extensions/string_formatter.dart';
 import '../../support/extensions/string_validations.dart';
@@ -32,7 +34,8 @@ class SelectBankViewModel extends SelectBankProtocol implements BankItemViewMode
         _agenciesBanks.addAll(banks);
         _setIsLoading(false);
       },
-      failure: (error) {
+      failure: (error) async {
+        await Sentry.captureMessage('Erro ao buscar bancos: ${error.description}');
         onFailureBanks?.call(error.description);
       },
     );

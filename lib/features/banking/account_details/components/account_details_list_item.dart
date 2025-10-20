@@ -36,8 +36,8 @@ class AccountDetailsListItem extends StatelessWidget {
         child: InkWell(
           onTap: onPressed,
           borderRadius: BorderRadius.circular(5),
-          splashColor: Colors.black.withOpacity(0.1),
-          highlightColor: Colors.black.withOpacity(0.05),
+          splashColor: Colors.black.withAlpha((0.1 * 255).toInt()),
+          highlightColor: Colors.black.withAlpha((0.05 * 255).toInt()),
           splashFactory: InkRipple.splashFactory,
           child: Container(
             decoration: BoxDecoration(

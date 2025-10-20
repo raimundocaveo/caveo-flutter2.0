@@ -18,7 +18,7 @@ class ClientListViewModel extends ClientListViewModelProtocol {
   Client client(int index) => clientList[index];
 
   @override
-  String clientName(int index) => clientList[index].name ;
+  String clientName(int index) => clientList[index].name;
 
   @override
   String formattedDocument(int index) {

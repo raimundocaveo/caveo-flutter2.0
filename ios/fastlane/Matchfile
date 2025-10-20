@@ -1,4 +1,0 @@
-readonly(false)
-storage_mode("git") # Storage com git, acesse https://docs.fastlane.tools/actions/match/#usage
-username("josef.elbez@caveo.com.br") # Email para acessar o Developer apple (Preferencia sempre mobile@jera.com.br)
-git_url("git@github.com:caveo-app/caveo-ios-certificates.git") #URL (SSH) do repositorio de certificados

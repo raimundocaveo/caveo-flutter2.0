@@ -68,6 +68,7 @@ class _EditComplementaryDataDateOfBirthScreenState
       }
     } on Exception {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao abrir o calendário',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',

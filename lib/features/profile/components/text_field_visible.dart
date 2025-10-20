@@ -43,11 +43,11 @@ class TextFieldVisible extends StatelessWidget {
           style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
           decoration: InputDecoration(
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+              borderSide: BorderSide(color: AppColors.lightGrey04.withAlpha(128)), // 0.5 * 255 = 127.5
               borderRadius: BorderRadius.circular(28),
             ),
             border: OutlineInputBorder(
-              borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+              borderSide: BorderSide(color: AppColors.blueHight.withAlpha(128)), // 0.5 * 255 = 127.5
               borderRadius: BorderRadius.circular(28),
             ),
             errorText: errorText,

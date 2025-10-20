@@ -149,7 +149,7 @@ class PersonalIdentificationViewModel extends ChangeNotifier {
 
       final eventType = isDrivingLicense
           ? Event.clicouTirarFotoCnh
-          : Event.clicouTirarFotoRg;
+          : Event. clicouTirarFotoRg;
 
       await EventTrigger.triggerEvent(event: eventType);
 

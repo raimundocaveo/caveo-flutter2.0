@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/enterprise_session.dart';
 import '../../../models/user_session.dart';
 import '../../../shared/services/storage_service.dart';
@@ -86,7 +87,8 @@ class SignInViewModel extends SignInProtocol {
           enterpriseSession: session.enterprise,
         );
       },
-      failure: (error, hasSubscription) {
+      failure: (error, hasSubscription) async {
+        await Sentry.captureMessage('Erro ao realizar login: ${error.description}');
         _failureSignIn(
           message: error.description,
           hasSubscription: hasSubscription,

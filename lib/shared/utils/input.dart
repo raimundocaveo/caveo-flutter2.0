@@ -5,16 +5,15 @@ import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
 import '../../support/styles/application_colors.dart';
 
-//TODO : Refatorar - Bagunça
 class ClearableInput extends StatefulWidget {
-  final hint;
-  final onSaved;
-  final maxLines;
-  final validator;
-  final showLabel;
-  final labelText;
-  final controller;
-  final keyboardType;
+  final String? hint;
+  final FormFieldSetter<String>? onSaved;
+  final int? maxLines;
+  final FormFieldValidator<String>? validator;
+  final bool? showLabel;
+  final String labelText;
+  final TextEditingController? controller;
+  final TextInputType? keyboardType;
   final int length;
   final bool showMaxLimit;
   final bool? enabled;
@@ -62,7 +61,7 @@ class ClearableInputState extends State<ClearableInput> {
       ),
       color: ApplicationColors.green,
       onPressed: () {
-        setState(() => widget.controller.clear());
+        setState(() => widget.controller?.clear());
         showCancel = false;
       },
     );
@@ -110,7 +109,7 @@ class ClearableInputState extends State<ClearableInput> {
             hintText: widget.hint,
             suffixIcon: clearContent(),
             labelStyle: AppFonts.golosTextMedium(16, AppColors.lightGrey02),
-            labelText: widget.showLabel ? widget.labelText : null,
+            labelText: (widget.showLabel ?? true) ? widget.labelText : null,
           ),
         ),
       ],
@@ -119,11 +118,11 @@ class ClearableInputState extends State<ClearableInput> {
 }
 
 class PasswordInput extends StatefulWidget {
-  final onChange;
-  final validator;
-  final hint;
-  final keyboardType;
-  final controller;
+  final Function(String value)? onChange;
+  final FormFieldValidator<String>? validator;
+  final String hint;
+  final TextInputType? keyboardType;
+  final TextEditingController controller;
 
   const PasswordInput({
     super.key,
@@ -141,7 +140,7 @@ class PasswordInput extends StatefulWidget {
 class PasswordInputState extends State<PasswordInput> {
   bool cachePassword = true;
 
-  String? _validator(value) {
+  String? _validator(dynamic value) {
     if (value == null || value.isEmpty) {
       return 'campo vazio';
     }
@@ -166,8 +165,8 @@ class PasswordInputState extends State<PasswordInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextFormField(
-          onChanged: widget.onChange ?? (String string) => {},
-          onSaved: widget.onChange ?? (String string) => {},
+          onChanged: widget.onChange ?? (String string) {},
+          onSaved: (widget.onChange != null) ? (value) => widget.onChange!(value ?? '') : null,
           validator: widget.validator ?? _validator,
           controller: widget.controller,
           style: AppFonts.golosTextRegular(18, AppColors.grey01),

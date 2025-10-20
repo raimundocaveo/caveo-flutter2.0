@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../support/enums/invoice_status.dart';
 
 class MonthlyInvoiceTab {
@@ -14,8 +14,6 @@ class MonthlyInvoiceTab {
       MonthlyInvoiceTab(name: l10n.requestedLabel, status: InvoiceStatus.billingRequested),
       MonthlyInvoiceTab(name: l10n.processingLabel, status: InvoiceStatus.processingBilling),
       MonthlyInvoiceTab(name: l10n.issuedInvoicesLabel, status: InvoiceStatus.billed),
-      //TODO:Comentamos essa tab pois não tratamos essa situação, mas caso solicitem iremos reativar
-      // MonthlyInvoiceTab(name: l10n.invoiceTabErrorTitle, status: InvoiceStatus.error),
       MonthlyInvoiceTab(name: l10n.invoiceTabCanceledTitle, status: InvoiceStatus.canceled),
     ];
   }

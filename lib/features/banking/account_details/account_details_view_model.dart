@@ -3,7 +3,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
 import '../../../shared/components/toast.dart';
@@ -36,7 +35,6 @@ class AccountDetailsViewModel extends ChangeNotifier {
 
     if(response == null) {
       debugPrint('Error while getting bank account details');
-      await Sentry.captureException(Exception('Error while getting bank account details'), stackTrace: StackTrace.current);
       loadingNotifier.setLoadingState('page_loader', false);
       return;
     }
@@ -47,7 +45,6 @@ class AccountDetailsViewModel extends ChangeNotifier {
 
     if(documentNumber == null) {
       debugPrint('Error while getting document number');
-      await Sentry.captureException(Exception('Error while getting document number'), stackTrace: StackTrace.current);
       loadingNotifier.setLoadingState('page_loader', false);
       return;
     }
@@ -55,8 +52,9 @@ class AccountDetailsViewModel extends ChangeNotifier {
     try {
       final pixKeyInfo = await GetPixKeyInfoUseCase(routes: BankingRoutes()).execute(response.accountPixKey, documentNumber);
       _bankName = pixKeyInfo?.financialInstitution;
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       debugPrint('Error while getting bank account details: $e');
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
 
     loadingNotifier.setLoadingState('page_loader', false);
@@ -83,8 +81,9 @@ class AccountDetailsViewModel extends ChangeNotifier {
   Future<BankInfo?> getBankAccountDetails() async {
     try {
       return await GetBankAccountUseCase(routes: BankingRoutes()).execute();
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       debugPrint('Error while getting bank account details: $e');
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return null;
     }
   }
@@ -94,6 +93,7 @@ class AccountDetailsViewModel extends ChangeNotifier {
       final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
       return null;
     }

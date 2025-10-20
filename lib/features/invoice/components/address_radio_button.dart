@@ -29,7 +29,7 @@ class AddressRadioButton extends StatelessWidget {
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: disabled ? AppColors.lightGrey.withOpacity(0.1) : Colors.transparent,
+          color: disabled ? AppColors.lightGrey.withValues(alpha: 0.1) : Colors.transparent,
           border: disabled ? null : Border.all(color: _borderColor),
           borderRadius: BorderRadius.circular(8),
         ),
@@ -52,7 +52,7 @@ class AddressRadioButton extends StatelessWidget {
   }
 
   Color get _borderColor {
-    if (disabled) return AppColors.lightGrey.withOpacity(0.3);
+  if (disabled) return AppColors.lightGrey.withValues(alpha: 0.3);
     
     return radioValue == radioGroup
         ? Tokens.colors.brand.s700

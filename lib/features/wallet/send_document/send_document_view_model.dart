@@ -1,9 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/file_request.dart';
 import '../../../support/enums/document_subtype.dart';
 import '../../../support/enums/document_type.dart';
@@ -91,7 +92,8 @@ class SendDocumentViewModel extends SendDocumentProtocol {
           success: (file) {
             _verifySize(file);
           },
-          failure: (error) {
+          failure: (error) async {
+            await Sentry.captureException(error);
             onFailureSendDocument?.call(error);
           },
         );
@@ -102,7 +104,8 @@ class SendDocumentViewModel extends SendDocumentProtocol {
           success: (file) {
             _verifySize(file);
           },
-          failure: (error) {
+          failure: (error) async{
+            await Sentry.captureException(error);
             onFailureSendDocument?.call(error);
           },
         );
@@ -112,7 +115,8 @@ class SendDocumentViewModel extends SendDocumentProtocol {
           success: (file) {
             _verifySize(file);
           },
-          failure: (error) {
+          failure: (error)async{
+            await Sentry.captureException(error); 
             onFailureSendDocument?.call(error);
           },
         );
@@ -156,7 +160,8 @@ class SendDocumentViewModel extends SendDocumentProtocol {
         onTapPreviousStep?.call(document);
         _changeLoadingButtonStatus(false);
       },
-      failure: (error) {
+      failure: (error) async{
+        await Sentry.captureMessage('Erro ao enviar documento: ${error.description}');
         onFailureSendDocument?.call(error.description);
         _changeLoadingButtonStatus(false);
       },

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1049058299183",
+    "project_id": "caveo-app-notification-hom",
+    "storage_bucket": "caveo-app-notification-hom.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1049058299183:android:homappid1234567890",
+        "android_client_info": {
+          "package_name": "br.com.caveo.app.hom"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1049058299183-homclientid.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyHomKeyExample1234567890"
+        }
+      ],
+      "services": {}
+    }
+  ],
+  "configuration_version": "1"
+}

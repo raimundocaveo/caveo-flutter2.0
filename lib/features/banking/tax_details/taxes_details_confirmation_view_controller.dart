@@ -65,6 +65,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
 
     widget.viewModel.onFailToLoadData = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao carregar dados',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao carregar os dados do imposto. Por favor, tente novamente.',
@@ -76,6 +77,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
 
     widget.viewModel.onFailToLoadBillFile = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao buscar o boleto',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao carregar o boleto. Por favor, tente novamente.',
@@ -87,6 +89,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
 
     widget.viewModel.onPaymentSuccessful = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Pagamento efetuado com sucesso',
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'O pagamento do imposto foi efetuado com sucesso!',
@@ -97,6 +100,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
 
     widget.viewModel.onRecalculateAlert = () {
        showDefaultBottomSheet(
+        context: context,
         title: l10n.confirmTaxesRecalculationTitle,
         iconPath: Constants.icWarning,
         message: l10n.confirmTaxesRecalculationMessage,
@@ -113,6 +117,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
 
     widget.viewModel.onFailToRecalculate = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao recalcular imposto',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao recalcular o imposto. Por favor, tente novamente.',
@@ -141,6 +146,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
 
     widget.viewModel.showBalanceError = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao realizar transferência',
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',
@@ -152,6 +158,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
 
     widget.viewModel.showPaymentError = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao realizar pagamento',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao realizar o pagamento. Por favor, tente novamente.',

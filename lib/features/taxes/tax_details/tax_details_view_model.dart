@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
 import '../../../shared/utils/launch_url.dart';
@@ -121,7 +122,8 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
           _tax = tax;
           _changeLoadingStatus(false);
         },
-        failure: (error) {
+        failure: (error) async {
+          await Sentry.captureMessage('Erro ao obter impostos por ID: ${error.description}');
           onFailureGetTax?.call(error.description);
           _changeLoadingStatus(false);
         },
@@ -137,7 +139,8 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
       success: () {
         onSuccessUpdateTaxesStatus?.call();
       },
-      failure: (error) {
+      failure: (error) async{
+        await Sentry.captureMessage('Erro ao atualizar status do imposto: ${error.description}');
         onFailureUpdateTaxesStatus?.call(error.description);
       },
     );
@@ -151,7 +154,8 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
       success: () {
         onSuccessReissueTaxBillTicket?.call();
       },
-      failure: (error) {
+      failure: (error) async{
+        await Sentry.captureMessage('Erro ao reemitir boleto do imposto: ${error.description}');
         onFailureReissueTaxBillTicket?.call(error.description);
       },
     );
@@ -180,7 +184,8 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
       success: (message) {
         onSuccessLetsbank?.call(message);
       },
-      failure: (error) {
+      failure: (error) async{
+        await Sentry.captureMessage('Erro ao pagar com Letsbank: ${error.description}');
         onFailureLetsbank?.call(error.description);
       },
     );

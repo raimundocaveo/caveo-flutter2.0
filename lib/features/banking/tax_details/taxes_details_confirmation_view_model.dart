@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -137,8 +138,10 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     try {
       await EventTrigger.triggerEvent(event: Event.gerouBoleto);
       await LaunchUrl.launchInBrowser(_file);
-    } on Exception catch (_) {
+    } on Exception catch (error, stackTrace) {
+      await Sentry.captureException(error, stackTrace: stackTrace);
       onFailToLoadBillFile?.call();
+
     }
   }
 
@@ -150,7 +153,8 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       await verifyIfUserHasBankingAccount();
       await loadAutomaticPaymentSettings();
       await getTaxDetails();
-    } on Exception {
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       onFailToLoadData?.call();
     } finally {
       setLoadingState(false);
@@ -175,7 +179,8 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     try {
       await Clipboard.setData(ClipboardData(text: barcode));
       onTapCopyToClipboard?.call();
-    } on Exception {
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       onFailToTapCopyToClipboard?.call();
     }
   }
@@ -193,10 +198,12 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       await reissueTaxesUseCase.execute(taxesIds: [_taxId.toInteger()]);
       await loadData();
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+     debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
       onFailToRecalculate?.call();
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+     debugPrintStack(stackTrace: stackTrace);
+     await Sentry.captureException(e, stackTrace: stackTrace); 
       onFailToRecalculate?.call();
     } finally {
       setRecalculatingTaxesLoadingState(false);
@@ -222,7 +229,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       }
 
       final response = await payBankingTaxesUseCase.execute(
-        taxId: _taxId,
+        taxId: _taxId.toInteger(),
         paymentAmount: _amount,
         approverDocumentNumber: bankAccountInfo.ownerDocumentNumber
       );
@@ -242,11 +249,13 @@ class TaxDetailViewModel extends TaxDetailProtocol {
         await loadData();
       }
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+     debugPrintStack(stackTrace: stackTrace);
       showPaymentError?.call();
+    await Sentry.captureException(e, stackTrace: stackTrace); 
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+    debugPrintStack(stackTrace: stackTrace);
       showPaymentError?.call();
+     await Sentry.captureException(e, stackTrace: stackTrace); 
     } finally {
       setPayingTaxLoadingState(false);
     }
@@ -271,10 +280,12 @@ class TaxDetailViewModel extends TaxDetailProtocol {
 
       return true;
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace); 
       return false;
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace); 
       return false;
     } finally {
       setUpdatingTaxStatusLoadingState(false);
@@ -297,13 +308,13 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       );
 
       await loadData();
-    } on Exception catch (e) {
+    } on Exception catch (e, stackTrace) {
       final error = e as DioException;
 
       final errorResponse = error.response?.data;
 
       final message = errorResponse != null ? errorResponse['message'] : 'Erro ao confirmar pagamento';
-
+      await Sentry.captureException(e, stackTrace: stackTrace); 
       throw Exception(message);
     }
   }
@@ -312,18 +323,16 @@ class TaxDetailViewModel extends TaxDetailProtocol {
     try {
       final accountStatusResponse = await getBankAccountStatusUseCase.getBankAccountStatus();
       _userHasActiveBankingAccount = accountStatusResponse == BankAccountStatusEnum.active;
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       final responseData = e.response?.data;
-
-      String? errorMessage;
-      
+      String errorMessage;
       if (responseData is Map<String, dynamic> && responseData.containsKey('message')) {
         errorMessage = responseData['message'];
       } else {
         errorMessage = 'Unknown error occurred';
       }
-
-      await Sentry.captureException(errorMessage);
+      debugPrint('Bank account error: $errorMessage');
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     }
   }
 
@@ -333,6 +342,7 @@ class TaxDetailViewModel extends TaxDetailProtocol {
       _isAutomaticPaymentOn = result.automaticPayment;
       notifyListeners();
     } on Exception catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }

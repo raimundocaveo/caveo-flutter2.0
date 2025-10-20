@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../api/routes/banking_routes.dart';
@@ -61,9 +62,10 @@ class SendFaceRecognitionKeyAuthorizedAccountsUseCase
       );
 
       return FaceRecognitionResponse.fromJson(response);
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao realizar o reconhecimento facial';
-      await Sentry.captureException(message, stackTrace: e.stackTrace);
+      debugPrint('DioException: $message');
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return FaceRecognitionResponse(id: '', status: 'error');
     }
   }

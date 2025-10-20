@@ -242,13 +242,13 @@ class _TaxDetailViewState extends State<TaxDetailView> {
     return Padding(
       padding: EdgeInsets.all(Tokens.spacing.s20),
       child: DottedBorder(
-        color: AppColors.blue01,
-        borderType: BorderType.RRect,
-        radius: const Radius.circular(8.0),
-        padding: EdgeInsets.zero,
+        // color: AppColors.blue01,
+        // borderType: BorderType.RRect,
+        // radius: const Radius.circular(8.0),
+        // padding: EdgeInsets.zero,
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.blue01.withOpacity(0.051),
+            color: AppColors.blue01.withAlpha((0.051 * 255).toInt()),
             borderRadius: const BorderRadius.all(Radius.circular(8.0)),
           ),
           padding: const EdgeInsets.all(16.0),
@@ -459,7 +459,7 @@ class _SelectableInputTileState extends State<SelectableInputTile>
                 color: hasConfirmed
                     ? Tokens.colors.success.s500
                     : Tokens.colors.neutral.s500,
-               ),
+                ),
             borderRadius: BorderRadius.circular(16),
             color: Colors.transparent,
           ),
@@ -545,25 +545,22 @@ class _ConfirmPaymentBottomSheetContentState
             isLoading: viewModel.isUpdatingTaxStatus,
             isDisabled: viewModel.isUpdatingTaxStatus,
             onPressed: () async {
-              // Captura o navigator antes da operação assíncrona
-              final navigator = Navigator.of(context);
-              
               final wasSuccessful = await viewModel.updateTaxStatus();
 
-              // Verifica se o widget ainda está montado
               if (!mounted) return;
 
               if (wasSuccessful) {
-                navigator.pop(true);
+                Navigator.of(context).pop(true);
               } else {
-                navigator.pop(false);
+                Navigator.of(context).pop(false);
                 showDefaultBottomSheet(
+                  context: context,
                   title: 'Erro ao marcar como pago',
                   iconPath: Constants.icRedClosePath,
                   message:
                       'Ocorreu um erro ao marcar tributo como pago. Por favor, tente novamente.',
                   cancelButtonLabel: 'Fechar',
-                  onTapCancelButton: () => navigator.pop(),
+                  onTapCancelButton: Navigator.of(context).pop,
                   height: 350,
                 );
               }
@@ -573,4 +570,4 @@ class _ConfirmPaymentBottomSheetContentState
       ),
     );
   }
-    }
+}

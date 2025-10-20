@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../api/routes/profile_routes.dart';
@@ -123,7 +123,7 @@ class TransferRequestConfirmationViewModel
       _bankName = response?.financialInstitution ?? '';
       _ownerName = response?.ownerName ?? '';
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+     debugPrintStack(stackTrace: stackTrace);
     }
   }
 
@@ -187,8 +187,9 @@ class TransferRequestConfirmationViewModel
 
       await createOutgoingPixUseCase.execute(pixKey);
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       showErrorMessage?.call('Erro ao realizar transferência PIX');
-      await Sentry.captureException(e, stackTrace: stackTrace);
+     
     }
   }
 
@@ -206,7 +207,7 @@ class TransferRequestConfirmationViewModel
           await createOutgoingPixUseCase.execute(pixKey);
         }
       } on DioException catch (e, stackTrace) {
-        await Sentry.captureException(e, stackTrace: stackTrace);
+       debugPrintStack(stackTrace: stackTrace);
       }
     } on Exception catch (e) {
       final error = e as DioException;
@@ -225,7 +226,7 @@ class TransferRequestConfirmationViewModel
     try {
       return await getTransactionsLimitsUseCase.execute();
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+    debugPrintStack(stackTrace: stackTrace);
       return TransactionsLimits(
         dailyAmountLimit: 0,
         dailyAmountPercentage: 0,
@@ -258,7 +259,7 @@ class TransferRequestConfirmationViewModel
     num balance = 0;
     final now = DateTime.now();
     final formattedDate = now.yyyyMMdd();
-    var totalBilling = 0.0;
+    double totalBilling = 0;
     dynamic taxes;
     final profile =
         await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
@@ -271,24 +272,22 @@ class TransferRequestConfirmationViewModel
     try {
       balance = await getBankAccountStatusUseCase.getAccountBalance();
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+     debugPrintStack(stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting account balance',
-          stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
+   debugPrint('DioException: $errorMessage');
     }
 
     try {
       totalBilling = await getMonthlyBillingUseCase.execute(
           enterpriseId: enterpriseId, date: formattedDate);
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+    debugPrintStack(stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting monthly billing',
-          stackTrace: stackTrace);
+      debugPrint('DioException: $errorMessage');
+      debugPrintStack(stackTrace: stackTrace);
     }
 
     try {
@@ -296,11 +295,11 @@ class TransferRequestConfirmationViewModel
       taxes = await taxSimulatorUseCase.execute(
           value: totalBilling, documentNumber: enterpriseDocumentNumber);
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(errorMessage ?? 'Error getting taxes',
-          stackTrace: stackTrace);
+      debugPrint('DioException: $errorMessage');
+      debugPrintStack(stackTrace: stackTrace);
     }
 
     final transfMax =

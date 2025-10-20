@@ -32,7 +32,7 @@ class SelectableAnwser extends StatelessWidget {
           border:
               selectBoolean ? Border.all(color: ApplicationColors.blue) : null,
           color: selectBoolean
-              ? ApplicationColors.blue.withOpacity(0.1)
+              ? ApplicationColors.blue.withAlpha(25) // 0.1 * 255 = 25.5
               : ApplicationColors.lightBlue,
         ),
         child: Row(

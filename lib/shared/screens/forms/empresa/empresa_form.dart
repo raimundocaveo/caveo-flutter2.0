@@ -127,8 +127,9 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
         cepInfo = responseCep;
       });
       return true;
-    } on Exception catch (e) {
-      debugPrint('Erro ao validar CEP: $e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       _showFormErrorDialog(context, 'Erro ao validar CEP', 'Digite um CEP válido');
       return false;
     }
@@ -210,9 +211,9 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
         });
         await Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const EmpresaSucesso()));
       }
-    } on Exception catch (e) {
-      debugPrint('Erro ao cadastrar empresa: $e');
-      // notifyFailure(context, 'Não foi possível cadastrar a empresa');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
     }
   }
 
@@ -230,8 +231,10 @@ class CompanyFormState extends State<CompanyForm> with TickerProviderStateMixin,
           } else {
             cepRequired = true;
           }
-        } on Exception catch (e) {
-          debugPrint('Erro ao consultar CEP: $e');
+        } on Exception catch (error, stackTrace) {
+          debugPrint(error.toString());
+          debugPrintStack(stackTrace: stackTrace);
+          cepRequired = true;
         }
       } else {
         cepRequired = true;

@@ -70,7 +70,6 @@ class FaturaSubmitActionState extends State<FaturaSubmitAction> {
                   Navigator.pop(context, false);
                   EventTrigger.triggerEvent(event: Event.cancelouSolicitacaoNotaFiscal);
                 },
-                //TODO : Componentizar
                 style: OutlinedButton.styleFrom(
                   foregroundColor: ApplicationColors.baseBlue01,
                   fixedSize: const Size.fromHeight(50),

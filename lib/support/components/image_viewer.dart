@@ -34,7 +34,7 @@ class ImageViewer extends StatelessWidget {
     );
   }
 
-  Widget _errorBuilder(_, __, ___) {
+  Widget _errorBuilder(BuildContext context, Object error, StackTrace? stackTrace) {
     if (assetErrorPath.isEmpty) {
       return Icon(
         Icons.image_not_supported_rounded,

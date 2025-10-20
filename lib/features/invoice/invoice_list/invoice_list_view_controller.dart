@@ -53,6 +53,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
     widget.viewModel.onFailureGetMonthlyInvoices = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,
@@ -65,6 +66,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
     widget.viewModel.onFailure = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context, 
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,
@@ -99,6 +101,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
 
     widget.viewModel.showActivationModal = () {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.inactiveCompanyLabel,
         iconPath: Constants.icRedClosePath,
         confirmButtonLabel: l10n.activeLabel,
@@ -110,6 +113,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
 
      widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
+        context: context,
         iconPath: Constants.icAttention,
         title: l10n.alertAttentionTitle,
         message: l10n.homeViewDigitalCertificateExpiredMessage,
@@ -139,6 +143,7 @@ class _InvoiceListViewControlleState extends State<InvoiceListViewControlle> {
       Navigator.of(context).pop();
 
       showDefaultBottomSheet(
+        context: context,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: l10n.alertTryAgainLaterTitle,

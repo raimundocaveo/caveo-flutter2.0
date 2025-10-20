@@ -1,12 +1,11 @@
 import '../models/cliente_model.dart';
-import '../repositories/apiclient.dart';
 import '../repositories/query_parameters.dart';
 import 'http_entity_service.dart';
 
 class ClienteService extends HttpEntityService<Cliente> {
   late QueryParameters params;
 
-  ClienteService({required ApiClient client}) : super(client: client, resource: 'cliente');
+  ClienteService({required super.client}) : super(resource: 'cliente');
 
   @override
   Cliente fromJson(Map<String, dynamic> json) {

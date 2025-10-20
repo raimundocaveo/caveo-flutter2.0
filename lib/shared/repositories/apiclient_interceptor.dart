@@ -1,19 +1,11 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 
 class ApiClientInterceptor {
   static bool debugEnabled = true;
 
   static InterceptorsWrapper interceptor() {
     return InterceptorsWrapper(
-      /*
- method: method ?? this.method,
-      sendTimeout: sendTimeout ?? this.sendTimeout,
-      receiveTimeout: receiveTimeout ?? this.receiveTimeout,
-      connectTimeout: connectTimeout ?? this.connectTimeout,
-      data: data ?? this.data,
-      path: path ?? this.path,
-      baseUrl: baseUrl ?? this.baseUrl,
-      */
       onError: (e, errorInterceptorHandler) {
         debugMessage('\n\n\n----------------- ERROR -------------------');
         debugMessage('request:  ${e.requestOptions}');
@@ -47,10 +39,12 @@ class ApiClientInterceptor {
     );
   }
 
-  static printWrapped(String text) {
-    final pattern = RegExp('.{1,501}');
-    if (debugEnabled) pattern.allMatches(text).forEach((match) => print(match.group(0)));
+  static void printWrapped(String text) {
+    final pattern =  RegExp('.{1,501}');
+    if (debugEnabled) pattern.allMatches(text).forEach((match) => debugPrint(match.group(0)));
   }
 
-  static void debugMessage(String msg) => debugEnabled ? print(msg) : '';
+  static void debugMessage(String msg) {
+    if (debugEnabled) debugPrint(msg);
+  }
 }

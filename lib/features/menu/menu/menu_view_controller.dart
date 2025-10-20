@@ -62,7 +62,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
     return MenuView(viewModel: widget.viewModel);
   }
 
-  //TODO :  Por hora os trigger dos eventos ficaram aqui, futuramente serão colocados nos initStates de cada view.
   void _bind() {
     final l10n = Localize.instance.l10n;
 
@@ -97,7 +96,6 @@ class _MenuViewControllerState extends State<MenuViewController> {
 
     widget.viewModel.onTapHelpMe = () {
       EventTrigger.triggerEvent(event: Event.visualizouAjuda);
-      // TODO : Implement UseCase for this next MR
       Provider.of<AuthService>(context, listen: false)
           .whatsAppNumber()
           .then((link) => LaunchUrl.launchInBrowser(link));
@@ -130,6 +128,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
 
     widget.viewModel.onTapSignOut = () {
       showDefaultBottomSheet(
+        context: context,
         hasDeleteButton: true,
         height: 232,
         title: l10n.wantToLeaveLabel,
@@ -148,6 +147,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onFailureGetProfile = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

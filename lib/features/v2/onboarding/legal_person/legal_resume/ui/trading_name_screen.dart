@@ -42,7 +42,6 @@ class _TradingNameScreenState extends State<TradingNameScreen> {
 
   @override
   Widget build(BuildContext context) {
-  
 
     return LegalResumeEditScaffoldWidget(
       title: 'Nome Fantasia da empresa',

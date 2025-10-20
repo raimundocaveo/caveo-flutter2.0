@@ -57,10 +57,8 @@ class _NpsViewState extends State<NpsView> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
-       if (!didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         widget.viewModel.didTapBack();
-        }
       },
       child: ListenableBuilder(
         listenable: widget.viewModel,
@@ -207,6 +205,7 @@ class _NpsViewState extends State<NpsView> {
 
     widget.viewModel.onFailure = (error) {
       showDefaultBottomSheet(
+        context: context,
         height: 440,
         message: error,
         title: l10n.alertTryAgainLaterTitle,
@@ -218,6 +217,7 @@ class _NpsViewState extends State<NpsView> {
 
     widget.viewModel.onSuccess = () {
       showDefaultBottomSheet(
+        context: context,
         height: 328,
         title: l10n.alertNpsSuccessTitleLabel,
         iconPath: Constants.icSuccessInvoicingPath,
@@ -235,6 +235,7 @@ class _NpsViewState extends State<NpsView> {
     final l10n = Localize.instance.l10n;
 
     showDefaultBottomSheet(
+      context: context,
       height: 480,
       svgHeight: 216,
       hasDeleteButton: true,

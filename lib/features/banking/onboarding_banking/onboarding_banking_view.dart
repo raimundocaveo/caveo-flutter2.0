@@ -45,7 +45,7 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
         builder: (context, viewModel, child) {
           return PopScope(
             canPop: false,
-            onPopInvoked: (didPop) async {
+            onPopInvokedWithResult: (bool didPop, Object? result) async {
               await Navigator.pushReplacementNamed(context, HomeFactory.route);
             },
             child: DefaultNewScaffold(

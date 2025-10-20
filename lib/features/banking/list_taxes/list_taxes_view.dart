@@ -264,7 +264,7 @@ class ListTaxesView extends StatelessWidget {
     );
   }
 
-  StatelessWidget _renderContent(selectedSegment) {
+  StatelessWidget _renderContent(TaxesListEnum selectedSegment) {
     switch (selectedSegment) {
       case TaxesListEnum.emAberto:
         return TaxPendingListView(viewModel: viewModel);
@@ -272,12 +272,10 @@ class ListTaxesView extends StatelessWidget {
         return TaxOverdueListView(viewModel: viewModel);
       case TaxesListEnum.pagos:
         return TaxPaidListView(viewModel: viewModel);
-      default:
-        throw Exception('Invalid segment');
     }
   }
 
-  bool actionVisibility(selectedSegment) {
+  bool actionVisibility(TaxesListEnum selectedSegment) {
     switch (selectedSegment) {
       case TaxesListEnum.emAberto:
         return viewModel.pendingTaxes.isNotEmpty;
@@ -285,8 +283,6 @@ class ListTaxesView extends StatelessWidget {
         return viewModel.overdueTaxes.isNotEmpty;
       case TaxesListEnum.pagos:
         return viewModel.paidTaxes.isNotEmpty;
-      default:
-        throw Exception('Invalid segment');
     }
   }
 }
@@ -343,7 +339,7 @@ class AutomaticPaymentSwitch extends StatelessWidget {
           child: Switch(
             value: isOn,
             onChanged: (_) => _handleToggle(context),
-            activeColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
+            activeThumbColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
             activeTrackColor:
                 isLoading ? Colors.blueGrey.shade400 : Tokens.colors.brand.s700,
             inactiveThumbColor:

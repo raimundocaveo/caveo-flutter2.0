@@ -70,7 +70,7 @@ class TaxesExplanationScreenBody extends StatelessWidget {
                   SizedBox(
                     width: 16,
                     child: Transform.translate(
-                      offset: const Offset(2, -4),
+                      offset: Offset(2, -4),
                       child: Text(
                         '•',
                         style: Tokens.typography.paragraph01Regular.copyWith(
@@ -96,7 +96,7 @@ class TaxesExplanationScreenBody extends StatelessWidget {
                   SizedBox(
                     width: 16,
                     child: Transform.translate(
-                      offset: const Offset(2, -4),
+                      offset: Offset(2, -4),
                       child: Text(
                         '•',
                         style: Tokens.typography.paragraph01Regular.copyWith(

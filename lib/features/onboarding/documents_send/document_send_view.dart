@@ -183,7 +183,6 @@ double calculateButtonHeight(
   final textPainter = TextPainter(
     text: textSpan,
     textDirection: TextDirection.ltr,
-   // ✅ Permite múltiplas linhas
   )..layout(
       maxWidth: maxWidth); // 📏 Define largura máxima para quebra de linha
 

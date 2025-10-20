@@ -95,7 +95,6 @@ class ButtonWidget extends StatelessWidget {
                 textColor: Tokens.colors.lightBackground.s500,
                 borderSide: BorderSide(
                   color: Tokens.colors.lightBackground.s500,
-               
                 ),
               );
 

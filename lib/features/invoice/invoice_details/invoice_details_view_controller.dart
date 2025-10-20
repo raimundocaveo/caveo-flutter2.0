@@ -190,6 +190,7 @@ class _InvoiceDetailsViewControllerState
 
     widget.viewModel.onFailureLoadInvoices = (error) {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -221,9 +222,9 @@ class _InvoiceDetailsViewControllerState
             SizedBox(height: Tokens.spacing.s24),
             ButtonWidget(
               text: 'Continuar',
-              onPressed: () async{
-                Navigator.pop(context); 
-               await widget.viewModel.createInvoice();
+              onPressed: () async {
+                Navigator.pop(context);
+                await widget.viewModel.createInvoice();
               },
             ),
           ],
@@ -274,6 +275,7 @@ class _InvoiceDetailsViewControllerState
 
     widget.viewModel.showModalExpiredInvoice = () {
       showDefaultBottomSheet(
+        context: context,
         height: 224,
         title: l10n.invoiceDetailsAttentionLabel,
         message: l10n.invoiceDetailsCancellationDaysLabel,
@@ -326,6 +328,7 @@ class _InvoiceDetailsViewControllerState
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
+        context: context,
           iconPath: Constants.icAttention,
           title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
           message: l10n.homeViewDigitalCertificateExpiredMessage,
@@ -356,6 +359,7 @@ class _InvoiceDetailsViewControllerState
       Navigator.of(context).pop();
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: l10n.alertTryAgainLaterTitle,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../api/routes/banking_routes.dart';
-import '../../../shared/screens/auth/reset-password.dart';
+import '../../../shared/screens/auth/reset_password.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../shared/utils/input.dart';
@@ -79,6 +79,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
     widget.viewModel.onFailureSignIn = (message) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertOpsTitle,
           iconPath: Constants.icError3d,
           message: message,
@@ -114,8 +115,6 @@ class _SignInViewControllerState extends State<SignInViewController> {
     };
   }
 
-  /* TODO : Esse método sera removido quando tivermos o design da nova tela de password recovery
-   por hora deixamos esse trecho de código da parte legado que já estava funcionando */
   void _showPasswordRecoveryDialog() {
     final l10n = Localize.instance.l10n;
     final recoveryFormKey = GlobalKey<FormState>();
@@ -169,6 +168,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
 
                       if (hasEmail) {
                         showDefaultBottomSheet(
+                          context: context,
                           title: l10n.almostThereTitle,
                           message: l10n.successPasswordRecoveryError,
                           iconPath: Constants.icEmail,
@@ -177,6 +177,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
                         );
                       } else {
                         showDefaultBottomSheet(
+                          context: context,
                           title: l10n.thereWasSomeMistakeTitle,
                           iconPath: Constants.icWarning,
                           message: l10n.failurePasswordRecoveryError,

@@ -74,10 +74,10 @@ class StatementsView extends StatelessWidget {
                                 return Column(
                                   children: [
                                     InkWell(
-                                      splashColor:
-                                          statement.color.withOpacity(0.2),
-                                      highlightColor:
-                                          statement.color.withOpacity(0.1),
+                    splashColor:
+                      statement.color.withAlpha((0.2 * 255).toInt()),
+                    highlightColor:
+                      statement.color.withAlpha((0.1 * 255).toInt()),
                                       onTap: () =>
                                           viewModel.didTapTax(statement.transactionKey),
                                       child: ListTile(
@@ -87,8 +87,8 @@ class StatementsView extends StatelessWidget {
                                           width: 40,
                                           height: 40,
                                           decoration: BoxDecoration(
-                                            color: statement.color
-                                                .withOpacity(0.1),
+                      color: statement.color
+                        .withAlpha((0.1 * 255).toInt()),
                                             shape: BoxShape.circle,
                                           ),
                                           child: Center(
@@ -136,8 +136,8 @@ class StatementsView extends StatelessWidget {
                                       ),
                                     ),
                                     Divider(
-                                      color:
-                                          AppColors.baseGrey.withOpacity(0.1),
+                    color:
+                      AppColors.baseGrey.withAlpha((0.1 * 255).toInt()),
                                       thickness: 1,
                                       height: 1,
                                     )

@@ -21,7 +21,6 @@ class SchedulingDoneView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-
     return Scaffold(
       backgroundColor: Tokens.colors.darkBackground.s500,
       body: GradientBackground(

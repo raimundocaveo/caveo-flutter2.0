@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:open_file_safe/open_file_safe.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../api/routes/documents_routes.dart';
@@ -55,7 +55,7 @@ class RemoteFile extends RemoteFileProtocol {
       final randomAccessfile = file.openSync(mode: FileMode.write);
       randomAccessfile.writeFromSync(fileContent);
       await randomAccessfile.close();
-      await OpenFile.open(file.path);
+      await OpenFilex.open(file.path);
     } on Exception {
       failure?.call();
     }

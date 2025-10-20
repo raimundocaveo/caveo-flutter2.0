@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -142,9 +141,11 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       }
 
       didTapNext?.call(total, pixKey, pixCPFOption!);
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       final message = e.response?.data['message'] as String? ?? 'Erro ao validar chave Pix';
-      await Sentry.captureException(message);
+      debugPrint('DioException: $message');
+      await Sentry.captureException(e, stackTrace: stackTrace); 
+      showErrorMessage?.call(message);
     } finally {
       setValidatingKeyState(false);
     }
@@ -168,15 +169,15 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
         throw Exception('CPF is null');
       }
 
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      final qitechDeviceScanPlugin = kyc.FlutterKycQitech();
 
       await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN_AUTHORIZED_ACCOUNT_REGISTRATION',
-        eventId: sessionId,
-        documentNumber: user.cpf,
+        QitechApiKeys.deviceScanKey,
+        user.cpf ?? '', 
+        sessionId, 
+        sessionId, 
+        'DEVICE_SCAN_AUTHORIZED_ACCOUNT_REGISTRATION', 
+        QiTechEnvironmentKeys.deviceScanEnvironment,
       );
 
       final kycPlugin = kyc.FlutterKycQitech();
@@ -224,8 +225,9 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
         documentNumber: pixCPFOption!  
       );
     } on DioException catch (e, stackTrace) {
-      final message = e.response?.data['message'] as String? ?? 'Erro ao realizar o reconhecimento facial';
-      await Sentry.captureException(message, stackTrace: stackTrace);
+      debugPrint('DioException: ${e.message}');
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
@@ -245,14 +247,15 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
       _inputValue = _pixKey;
       _isButtonDisabled = false;
       notifyListeners();
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       final statusCode = e.response?.statusCode;
 
       if (statusCode == 404) {
         _hasPixKey = false;
         return;
       }
-
+      debugPrint('DioException: ${e.message}');
+      await Sentry.captureException(e, stackTrace: stackTrace);
       showErrorMessage?.call('Erro ao carregar chave Pix');
     } on Exception {
       showErrorMessage?.call('Erro inesperado ao carregar chave Pix');
@@ -277,9 +280,12 @@ class TransferRequestKeyViewModel extends TransferRequestKeyProtocol {
 
       showErrorMessage?.call('Chave Pix não pertence ao usuário');
       return false;
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
+      debugPrint('DioException: ${e.message}');
+      await Sentry.captureException(e, stackTrace: stackTrace);
       _handlePixInfoDioError(e, key);
-    } on Exception {
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       showErrorMessage?.call('Erro inesperado ao validar chave Pix');
     }
 

@@ -1,3 +1,5 @@
+import 'package:sentry_flutter/sentry_flutter.dart';
+
 import '../../../../models/tax.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
@@ -51,7 +53,8 @@ class TransferRequestResponseViewModel extends TransferRequestResponseProtocol {
 
         setLoadingState(false);
       },
-      failure: (error) {
+      failure: (error) async{
+      await Sentry.captureException(error);
         setLoadingState(false);
       },
     );

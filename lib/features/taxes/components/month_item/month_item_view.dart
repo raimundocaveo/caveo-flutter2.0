@@ -17,9 +17,9 @@ abstract class MonthItemViewModelProtocol {
 class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
   final void Function(MonthTaxesSimple month) onPressed;
-  final double? padding; // Adicionado 'final'
+  final double? padding;
 
-  const MonthItemView({ // Adicionado 'const'
+  const MonthItemView({
     super.key,
     this.padding,
     required this.viewModel,
@@ -39,21 +39,20 @@ class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends Statel
               color: viewModel.statusColor,
             ),
             const SizedBox(width: 12),
-            Expanded( // Melhoramento: Wrapped Column with Expanded
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    viewModel.monthName,
-                    style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
-                  ),
-                  Text(
-                    viewModel.year,
-                    style: AppFonts.golosTextRegular(12, AppColors.lightGrey04),
-                  ),
-                ],
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  viewModel.monthName,
+                  style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),
+                ),
+                Text(
+                  viewModel.year,
+                  style: AppFonts.golosTextRegular(12, AppColors.lightGrey04),
+                ),
+              ],
             ),
+            const Spacer(),
             Text(
               viewModel.value,
               style: AppFonts.golosTextRegular(14, AppColors.darkGrey01),

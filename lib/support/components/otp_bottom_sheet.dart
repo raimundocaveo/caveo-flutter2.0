@@ -222,7 +222,7 @@ class OTPBottomSheetState extends State<OTPBottomSheet> {
                       if (isLoading)
                         Positioned.fill(
                           child: Container(
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withAlpha(179),
                             child: const Center(
                               child: CircularProgressIndicator(),
                             ),

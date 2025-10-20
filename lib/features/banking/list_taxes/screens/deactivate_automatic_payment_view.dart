@@ -158,7 +158,7 @@ class DeactivateAutomaticPaymentBody extends StatelessWidget {
     );
   }
 
-  Widget _renderList(viewModel) {
+  Widget _renderList(ListTaxesViewModelProtocol viewModel) {
     if (viewModel.pendingTaxes.isEmpty) {
       return _renderEmptyList();
     }

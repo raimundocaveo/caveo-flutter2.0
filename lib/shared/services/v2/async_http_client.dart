@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../api/setup/api_host.dart';
+import '../../../features/auth/services/auth_storage.dart';
 import 'base_async_result_http_client.dart';
 
 enum HttpClientType {
@@ -14,7 +15,8 @@ enum HttpClientType {
 final class AsyncHttpClient extends BaseAsyncResultDioClient {
   AsyncHttpClient({
     HttpClientType? type = HttpClientType.apiProd,
-  }) : super(AsyncHttpClient._createBaseOptions(type));
+    required AuthStorage authStorage,
+  }) : super(AsyncHttpClient._createBaseOptions(type), authStorage);
 
   static Map<HttpClientType, String> get baseUrl => {
         HttpClientType.apiProd: ApiHost.baseURL,
@@ -38,20 +40,21 @@ final class AsyncHttpClient extends BaseAsyncResultDioClient {
 }
 
 final class AsyncHttpClientPainelAdmin extends AsyncHttpClient {
-  AsyncHttpClientPainelAdmin() : super(type: HttpClientType.painelAdmin);
+  AsyncHttpClientPainelAdmin({required super.authStorage})
+      : super(type: HttpClientType.painelAdmin);
 }
 
 final class AsyncHttpClientBankingAccounts extends AsyncHttpClient {
-  AsyncHttpClientBankingAccounts()
+  AsyncHttpClientBankingAccounts({required super.authStorage})
       : super(type: HttpClientType.bankingAccounts);
 }
 
 final class AsyncHttpClientBankingTransactions extends AsyncHttpClient {
-  AsyncHttpClientBankingTransactions()
+  AsyncHttpClientBankingTransactions({required super.authStorage})
       : super(type: HttpClientType.bankingTransactions);
 }
 
 final class AsyncHttpClientCommunicationService extends AsyncHttpClient {
-  AsyncHttpClientCommunicationService()
+  AsyncHttpClientCommunicationService({required super.authStorage})
       : super(type: HttpClientType.communicationService);
 }

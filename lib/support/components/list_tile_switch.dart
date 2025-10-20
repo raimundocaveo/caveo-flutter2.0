@@ -40,7 +40,7 @@ class ListTileSwitch extends StatelessWidget {
       value: switchValue,
       key: const Key(Constants.switchWidgetKey),
       onChanged: onChangedSwitch,
-      activeColor: ApplicationColors.baseBlue01,
+      activeThumbColor: ApplicationColors.baseBlue01,
     );
   }
 

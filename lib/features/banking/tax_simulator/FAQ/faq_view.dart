@@ -54,7 +54,7 @@ class _FaqBodyState extends State<FaqBody> {
     return AnimatedBuilder(
       animation: widget.viewModel.getUserProfileCommand,
       builder: (context, _) {
-        if (widget.viewModel.getUserProfileCommand.isRunning) {
+        if (widget.viewModel.getUserProfileCommand.value.isRunning) {
           return const Center(child: LoadingPlaceholder());
         }
 

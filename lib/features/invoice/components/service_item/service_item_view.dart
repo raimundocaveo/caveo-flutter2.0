@@ -24,7 +24,7 @@ class ServiceItemView extends StatelessWidget {
       child: Container(
         height: 56,
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.lightGrey02.withOpacity(0.3)),
+          border: Border.all(color: AppColors.lightGrey02.withAlpha(76)), // 0.3 * 255 = 76
           borderRadius: BorderRadius.circular(8),
         ),
         child: Padding(
@@ -35,7 +35,7 @@ class ServiceItemView extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.blueHight.withOpacity(0.05),
+                  color: AppColors.blueHight.withAlpha(13), // 0.05 * 255 = 12.75
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Center(

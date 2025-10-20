@@ -37,13 +37,13 @@ class RenewalSubscriptionView extends StatelessWidget {
 
           return Stack(
             children: [
-              WebView(
-                initialUrl: viewModel.stripeLink,
-                javascriptMode: JavascriptMode.unrestricted,
-                onWebViewCreated: viewModel.updateWebViewController,
-                onPageFinished: (_) => viewModel.changeSecondaryLoading(),
-                onProgress: (_) => viewModel.runJavascript(),
-              ),
+              // WebView(
+              //   initialUrl: viewModel.stripeLink,
+              //   javascriptMode: JavascriptMode.unrestricted,
+              //   onWebViewCreated: viewModel.updateWebViewController,
+              //   onPageFinished: (_) => viewModel.changeSecondaryLoading(),
+              //   onProgress: (_) => viewModel.runJavascript(),
+              // ),
               _secondLoadingPlaceholder(),
             ],
           );

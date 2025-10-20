@@ -17,10 +17,6 @@ class TokenExpiredInterceptor extends QueuedInterceptor {
       return super.onError(err, handler);
     }
 
-    if (response.statusCode == 401 && sessionManager.hasSession) {
-      await sessionManager.removeSession();
-    }
-
     super.onError(err, handler);
   }
 }

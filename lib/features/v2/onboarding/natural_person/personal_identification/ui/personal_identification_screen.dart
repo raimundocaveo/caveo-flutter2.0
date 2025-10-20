@@ -33,21 +33,22 @@ class _PersonalIdentificationScreenState
   }
 
   void _listenable() {
-    if (viewModel.selectFileCommand.isSuccess) {
+    if (viewModel.selectFileCommand.value.isSuccess) {
       Navigator.of(context)
           .pushNamed('/onboarding/personal_document/validating');
     }
   }
 
   void _listenableOCR() {
-    if (viewModel.kycCommand.isSuccess) {
+    if (viewModel.kycCommand.value.isSuccess) {
       Navigator.of(context)
           .pushNamed('/onboarding/personal_document/validating/success');
     }
 
-    if (viewModel.kycCommand.isFailure) {
+    if (viewModel.kycCommand.value.isFailure) {
       EventTrigger.triggerEvent(event: Event.visualizouModalDocumentoErro);
       showDefaultBottomSheet(
+        context: context, 
         title: 'Falha ao validar o documento',
         iconPath: Constants.icRedClosePath,
         message: 'Houve um erro ao validar o documento. Tente novamente.',
@@ -110,7 +111,7 @@ class _BottomNavigation extends StatelessWidget {
                 listenable: viewModel.kycCommand,
                 builder: (context, snapshot) {
                   return ButtonWidget(
-                    isLoading: viewModel.kycCommand.isRunning,
+                    isLoading: viewModel.kycCommand.value.isRunning,
                     onPressed: () {
                       viewModel.kycCommand.execute();
                     },
@@ -127,7 +128,7 @@ class _BottomNavigation extends StatelessWidget {
                     return SizedBox(
                       width: double.infinity,
                       child: ButtonWidget(
-                        isLoading: viewModel.selectFileCommand.isRunning,
+                        isLoading: viewModel.selectFileCommand.value.isRunning,
                         isFill: false,
                         onPressed: () {
                           showModalBottomSheet(

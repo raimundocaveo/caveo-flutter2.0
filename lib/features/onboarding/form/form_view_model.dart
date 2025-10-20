@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/zip_code_query_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/enums/brazilian_states.dart';
@@ -202,9 +202,7 @@ class FormViewModel extends FormProtocol
   @override
   void didTapNextFormStep() {
     _groupValue = '';
-    //TODO : Funcionalidade por hora desativada
-    //_zipCodeValidate();
-
+   
     if (_isDisabledButton) return;
 
     _formVerifications();
@@ -390,6 +388,7 @@ class FormViewModel extends FormProtocol
     );
   }
 
+
   void _stateFieldFilling() {
     if (_currentStep.kind != _dropdownType) return;
 
@@ -534,7 +533,6 @@ class FormViewModel extends FormProtocol
     if (_currentStep.kind != Constants.imageHelperType) return;
     _isDisabledButton = false;
   }
-
 
   void _initializeProgressCount() {
     if (_isOldVersionAccountTransactionForm) {

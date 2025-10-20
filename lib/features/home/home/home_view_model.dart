@@ -1,12 +1,11 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../api/routes/banking_routes.dart';
+import '../../../localization/localization.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -194,13 +193,14 @@ class HomeViewModel extends HomeProtocol {
     try {
       await Future.wait(futures);
       _checkTaxesAlert(taxes: bankingTaxes);
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
       debugPrint('Error: $e');
       final message = e.response?.data['message'] as String? ??
           'Erro ao carregar o status da conta';
-      debugPrint('Error: $e');
+      debugPrint('Error: $message');
       showErrorMessage?.call('Erro inesperado ao carregar a página inicial');
-      await Sentry.captureException(message);
+      await Sentry.captureException(e, stackTrace: stackTrace);
+
     } finally {
       _changeChartLoading(false);
     }
@@ -224,6 +224,7 @@ class HomeViewModel extends HomeProtocol {
       final message = e.response?.data?['message'] as String? ??
           'Erro ao carregar o status da conta';
       debugPrint('Error while loading content: $message');
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(message, stackTrace: stackTrace);
     } finally {
       _changeChartLoading(false);
@@ -628,8 +629,12 @@ class HomeViewModel extends HomeProtocol {
 
       _balance = balance;
     } on Error catch (e, stackTrace) {
+      debugPrint('Error: $e');
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
+      debugPrint('Error: $e');
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
@@ -655,8 +660,8 @@ class HomeViewModel extends HomeProtocol {
       _totalIssuedInvoices = montlyTotal;
     } on DioException catch (e) {
       final errorMessage = e.response?.data?['message'];
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting monthly invoices data');
+      debugPrint('Error: $errorMessage');
+      await Sentry.captureException(e, stackTrace: e.stackTrace);
     }
   }
 
@@ -666,6 +671,8 @@ class HomeViewModel extends HomeProtocol {
 
       _automaticPayment = response.automaticPayment;
     } on DioException catch (e, stackTrace) {
+      debugPrint('Error: $e');
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
@@ -684,8 +691,12 @@ class HomeViewModel extends HomeProtocol {
       _userHasActiveBankingAccount =
           bankAccountStatus == BankAccountStatusEnum.active;
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrint('Error: $e');
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace); 
     } on DioException catch (e, stackTrace) {
+      debugPrint('Error: $e');
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }

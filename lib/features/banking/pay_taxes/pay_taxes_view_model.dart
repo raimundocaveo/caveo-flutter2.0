@@ -97,11 +97,12 @@ class PayTaxesViewModel extends PayTaxesProtocol {
       final balance = await getBankAccountStatusUseCase.getAccountBalance();
       _balance = balance;
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
       final errorMessage = e.response?.data['message'];
-
-      await Sentry.captureException(errorMessage ?? 'Error getting account balance', stackTrace: stackTrace);
+      debugPrint('DioException: $errorMessage');
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
 
@@ -131,6 +132,7 @@ class PayTaxesViewModel extends PayTaxesProtocol {
 
     _totalPayment = _totals.values.fold(0, (sum, value) => sum + value);
   } on DioException catch (e, stackTrace) {
+    debugPrintStack(stackTrace: stackTrace);
     await Sentry.captureException(e, stackTrace: stackTrace);
   }
 }
@@ -166,11 +168,13 @@ class PayTaxesViewModel extends PayTaxesProtocol {
     } on DioException catch (e, stackTrace) {
       final message = e.response?.data?['message'] as String? ?? 'Erro ao pagar os impostos';
       debugPrint('Error paying taxes: $message');
-      await Sentry.captureException(e, stackTrace: stackTrace); 
       onPaymentError?.call();
+      debugPrintStack(stackTrace: stackTrace);
+      await Sentry.captureException(e, stackTrace: stackTrace);
     } on Exception catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      debugPrintStack(stackTrace: stackTrace);
       onPaymentError?.call();
+      await Sentry.captureException(e, stackTrace: stackTrace);
     }
   }
   

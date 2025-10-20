@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../design-system/tokens.dart';
 import '../../design-system/ui/button.dart';
+import '../../localization/localization.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
 import '../../support/styles/app_colors.dart';
@@ -58,14 +58,11 @@ class RegisterPersonView extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: PopScope(
-      canPop: false,
-      onPopInvoked: (didPop) async {
-        if (!didPop) {
-          await viewModel.didTapCloseForm();
-          
-          Navigator.of(context).pop();
-        }
-      },
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) {
+              viewModel.didTapCloseForm();
+            }
+          },
           child: AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {

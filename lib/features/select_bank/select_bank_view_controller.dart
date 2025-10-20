@@ -44,6 +44,8 @@ class _SelectBankViewControllerState extends State<SelectBankViewController> {
 
     widget.viewModel.onFailureBanks = (error) {
       showDefaultBottomSheet(
+                context: context,                        
+
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

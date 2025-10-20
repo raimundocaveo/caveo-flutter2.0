@@ -115,7 +115,6 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                   const Spacer(),
                   SafeArea(
                     child: RoundedButton(
-                     
                       flatColor: AppColors.green,
                       label: l10n.taxConfirmPaymentLabel,
                       onPressed: viewModel.didTapConfirm,

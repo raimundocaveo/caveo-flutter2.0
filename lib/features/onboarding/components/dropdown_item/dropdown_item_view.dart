@@ -51,7 +51,7 @@ class DropdownItemView extends StatelessWidget {
         color: ApplicationColors.white,
         boxShadow: [
           BoxShadow(
-            color: ApplicationColors.grey.withOpacity(0.2),
+            color: ApplicationColors.grey.withAlpha(51), // 0.2 * 255 = 51
             spreadRadius: 5,
             blurRadius: 7,
           ),

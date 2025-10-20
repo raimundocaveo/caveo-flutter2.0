@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../design-system/ui/button.dart';
+import '../../localization/localization.dart';
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_fonts.dart';

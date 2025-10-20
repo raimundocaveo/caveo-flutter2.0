@@ -337,12 +337,12 @@ class CustomExpansionTile extends StatefulWidget {
   final String percentage;
 
   const CustomExpansionTile({
-    Key? key,
+    super.key,
     required this.totalTaxes,
     required this.das,
     required this.inss,
     required this.percentage,
-  }) : super(key: key);
+  });
 
   @override
   CustomExpansionTileState createState() => CustomExpansionTileState();

@@ -1,13 +1,11 @@
 import 'dart:core';
 
-import '../../support/extensions/general_extensions.dart';
-
-enum DomainType { none, alphabetic, numeric, alphaNumeric }
+enum Type { none, alphabetic, numeric, alphaNumeric }
 
 class EmailValidator {
   static int _index = 0;
   static const String _atomCharacters = "!#\$%&'*+-/=?^_`{|}~";
-  static DomainType _domainType = DomainType.none;
+  static Type _domainType = Type.none;
 
   static bool _isDigit(String c) {
     return c.codeUnitAt(0) >= 48 && c.codeUnitAt(0) <= 57;
@@ -31,12 +29,12 @@ class EmailValidator {
   static bool _isDomain(String c, bool allowInternational) {
     if (c.codeUnitAt(0) < 128) {
       if (_isLetter(c) || c == '-') {
-        _domainType = DomainType.alphabetic;
+        _domainType = Type.alphabetic;
         return true;
       }
 
       if (_isDigit(c)) {
-        _domainType = DomainType.numeric;
+        _domainType = Type.numeric;
         return true;
       }
 
@@ -44,7 +42,7 @@ class EmailValidator {
     }
 
     if (allowInternational) {
-      _domainType = DomainType.alphabetic;
+      _domainType = Type.alphabetic;
       return true;
     }
 
@@ -54,25 +52,27 @@ class EmailValidator {
   static bool _isDomainStart(String c, bool allowInternational) {
     if (c.codeUnitAt(0) < 128) {
       if (_isLetter(c)) {
-        _domainType = DomainType.alphabetic;
+        _domainType = Type.alphabetic;
         return true;
       }
 
       if (_isDigit(c)) {
-        _domainType = DomainType.numeric;
+        _domainType = Type.numeric;
         return true;
       }
 
-      _domainType = DomainType.none;
+      _domainType = Type.none;
+
       return false;
     }
 
     if (allowInternational) {
-      _domainType = DomainType.alphabetic;
+      _domainType = Type.alphabetic;
       return true;
     }
 
-    _domainType = DomainType.none;
+    _domainType = Type.none;
+
     return false;
   }
 
@@ -95,8 +95,8 @@ class EmailValidator {
 
     _index++;
 
-    while (_index < text.length && 
-           _isDomain(text[_index], allowInternational)) {
+    while (
+        _index < text.length && _isDomain(text[_index], allowInternational)) {
       _index++;
     }
 
@@ -104,10 +104,7 @@ class EmailValidator {
   }
 
   static bool _skipDomain(
-    String text, 
-    bool allowTopLevelDomains, 
-    bool allowInternational,
-  ) {
+      String text, bool allowTopLevelDomains, bool allowInternational) {
     if (!_skipSubDomain(text, allowInternational)) {
       return false;
     }
@@ -129,7 +126,7 @@ class EmailValidator {
     }
 
     // Note: by allowing AlphaNumeric, we get away with not having to support punycode.
-    if (_domainType == DomainType.numeric) {
+    if (_domainType == Type.numeric) {
       return false;
     }
 
@@ -165,6 +162,7 @@ class EmailValidator {
     }
 
     _index++;
+
     return true;
   }
 
@@ -206,18 +204,18 @@ class EmailValidator {
   // This needs to handle the following forms:
   //
   // IPv6-addr = IPv6-full / IPv6-comp / IPv6v4-full / IPv6v4-comp
-  // IPv6-hex = 1*4HEXDIG
+  // IPv6-hex  = 1*4HEXDIG
   // IPv6-full = IPv6-hex 7(":" IPv6-hex)
   // IPv6-comp = [IPv6-hex *5(":" IPv6-hex)] "::" [IPv6-hex *5(":" IPv6-hex)]
-  // ; The "::" represents at least 2 16-bit groups of zeros
-  // ; No more than 6 groups in addition to the "::" may be
-  // ; present
+  //             ; The "::" represents at least 2 16-bit groups of zeros
+  //             ; No more than 6 groups in addition to the "::" may be
+  //             ; present
   // IPv6v4-full = IPv6-hex 5(":" IPv6-hex) ":" IPv4-address-literal
   // IPv6v4-comp = [IPv6-hex *3(":" IPv6-hex)] "::"
-  // [IPv6-hex *3(":" IPv6-hex) ":"] IPv4-address-literal
-  // ; The "::" represents at least 2 16-bit groups of zeros
-  // ; No more than 4 groups in addition to the "::" and
-  // ; IPv4-address-literal may be present
+  //               [IPv6-hex *3(":" IPv6-hex) ":"] IPv4-address-literal
+  //             ; The "::" represents at least 2 16-bit groups of zeros
+  //             ; No more than 4 groups in addition to the "::" and
+  //             ; IPv4-address-literal may be present
   static bool _skipIPv6Literal(String text) {
     var compact = false;
     var colons = 0;
@@ -291,15 +289,11 @@ class EmailValidator {
   /// will use the newer International Email standards for validating the email address.
   ///
   /// Throws an [ArgumentError] if the email is null.
-  static bool validate(
-    String email, {
-    bool allowTopLevelDomains = false, 
-    bool allowInternational = true,
-  }) {
+  static bool validate(String? email,
+      [bool allowTopLevelDomains = false, bool allowInternational = true]) {
     _index = 0;
-
-    if (email.isNull()) {
-      throw ArgumentError('email');
+    if (email == null) {
+      return false;
     }
 
     if (email.isEmpty || email.length >= 255) {
@@ -307,7 +301,7 @@ class EmailValidator {
     }
 
     // Local-part = Dot-string / Quoted-string
-    // ; MAY be case-sensitive
+    //       ; MAY be case-sensitive
     //
     // Dot-string = Atom *("." Atom)
     //

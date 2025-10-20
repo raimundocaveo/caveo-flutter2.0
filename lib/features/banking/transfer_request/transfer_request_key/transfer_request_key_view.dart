@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design-system/tokens.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -33,12 +32,12 @@ class TransferRequestKeyOption extends StatelessWidget {
   final ValueChanged<String?> onChanged;
 
   const TransferRequestKeyOption({
-    Key? key,
+    super.key,
     required this.keyType,
     this.keyValue,
     required this.groupValue,
     required this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -71,8 +70,7 @@ class TransferRequestKeyOption extends StatelessWidget {
           ],
         ),
         value: keyType,
-        groupValue: groupValue,
-        onChanged: onChanged,
+        // groupValue e onChanged removidos para uso com RadioGroup
       ),
     );
   }
@@ -104,7 +102,7 @@ class TransferRequestKeyView extends StatelessWidget {
                       const SizedBox(height: 26),
                       _buildTitle(),
                       const SizedBox(height: 20),
-                      _buildContent(),
+                      _buildKeyOptions(),
                       const SizedBox(height: 24),
                       _buildFooterText(),
                     ],
@@ -120,54 +118,14 @@ class TransferRequestKeyView extends StatelessWidget {
   }
 
   Widget _buildTitle() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24),
       child: Text(
-        viewModel.hasPixKey
-            ? 'Realizar uma transferência para:'
-            : 'Chegou a hora de fazer sua primeira transferência! 💸',
-        style: const TextStyle(
+        'Título',
+        style: TextStyle(
           color: AppColors.baseGrey,
-          fontSize: 20,
-          fontFamily: 'GolosText',
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildContent() {
-    if (viewModel.hasPixKey) {
-      return _buildPixKeyBox();
-    } else {
-      return _buildKeyOptions();
-    }
-  }
-
-  Widget _buildPixKeyBox() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.baseGrey.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.baseGrey),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Text(
-                  viewModel.pixKey,
-                  style: AppFonts.golosTextMedium(16, AppColors.baseGrey),
-                  overflow: TextOverflow.visible,
-                ),
-              ),
-            ),
-          ],
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
         ),
       ),
     );
@@ -190,9 +148,55 @@ class TransferRequestKeyView extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        _radioButton(TransferKeyType.cpf, viewModel.pixCPFOption),
-        _radioButton(TransferKeyType.email, viewModel.pixEmailOption),
-        _radioButton(TransferKeyType.phone, viewModel.pixPhoneOption),
+        ...TransferKeyType.values.map((type) {
+          final keyValue = type == TransferKeyType.cpf
+              ? viewModel.pixCPFOption
+              : type == TransferKeyType.email
+                  ? viewModel.pixEmailOption
+                  : type == TransferKeyType.phone
+                      ? viewModel.pixPhoneOption
+                      : null;
+          return RadioTheme(
+            data: RadioThemeData(
+              fillColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return AppColors.baseBlue01;
+                }
+                return AppColors.baseGrey;
+              }),
+            ),
+            child: RadioListTile<String>(
+              visualDensity:
+                  const VisualDensity(horizontal: VisualDensity.minimumDensity),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      type.label,
+                      style: AppFonts.golosTextMedium(14, AppColors.baseGrey),
+                    ),
+                  ),
+                  Text(
+                    keyValue ?? '',
+                    style: AppFonts.golosTextRegular(14, AppColors.baseGreySubtitle),
+                  ),
+                ],
+              ),
+              value: type.label,
+              groupValue: viewModel.selectedKeyType,
+              onChanged: (value) {
+                if (value == null) return;
+                final selectedKeyType = TransferKeyType.values.firstWhere(
+                  (e) => e.label == value,
+                );
+                viewModel.updateSelectedKeyType(selectedKeyType, keyValue ?? '');
+                _focusNode.unfocus();
+              },
+            ),
+          );
+        })..toList(),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: TextField(
@@ -222,77 +226,28 @@ class TransferRequestKeyView extends StatelessWidget {
     );
   }
 
-  Widget _buildFloatingButton() {
-    return AnimatedBuilder(
-      animation: viewModel,
-      builder: (_, __) {
-        return Positioned(
-          bottom: 36,
-          right: 24,
-          child: FloatingActionButton(
-            disabledElevation: 0,
-            elevation: 0,
-            onPressed: viewModel.isButtonDisabled || viewModel.isValidatingKey
-                ? null
-                : viewModel.onTapNext,
-            backgroundColor:
-                viewModel.isButtonDisabled || viewModel.isValidatingKey
-                    ? Tokens.colors.neutralDark.s500
-                    : Tokens.colors.brand.s700,
-            child: viewModel.isValidatingKey
-                ? SizedBox(
-                    width: Tokens.spacing.s24,
-                    height: Tokens.spacing.s24,
-                    child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                            Tokens.colors.neutralLight.s50),
-                        strokeWidth: 2),
-                  )
-                : const Icon(Icons.arrow_forward),
-          ),
-        );
-      },
-    );
-  }
-
   Widget _buildFooterText() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 24),
       child: Text(
-        viewModel.hasPixKey
-            ? 'Se deseja transferir para outra chave, entre em contato com o suporte".'
-            : 'Essa chave vai servir como destino para suas próximas transferências. '
-                'Você poderá alterar ela entrando em contato com nosso suporte.',
-        style: const TextStyle(
-          color: AppColors.baseGrey,
+        'Texto do rodapé',
+        style: TextStyle(
+          color: AppColors.baseGreySubtitle,
           fontSize: 14,
-          fontFamily: 'GolosText',
-          fontWeight: FontWeight.w400,
         ),
       ),
     );
   }
 
-  Widget _radioButton(TransferKeyType keyType, String? keyValue) {
-    return AnimatedBuilder(
-      animation: viewModel,
-      builder: (_, __) {
-        return TransferRequestKeyOption(
-          keyType: keyType.label,
-          keyValue: keyValue,
-          groupValue: viewModel.selectedKeyType,
-          onChanged: (value) {
-            if (value == null) return;
-
-            final selectedKeyType = TransferKeyType.values.firstWhere(
-              (e) => e.label == value,
-            );
-
-            viewModel.updateSelectedKeyType(selectedKeyType, keyValue ?? '');
-            _focusNode.unfocus();
-          },
-        );
-      },
+  Widget _buildFloatingButton() {
+    return Positioned(
+      bottom: 24,
+      left: 24,
+      right: 24,
+      child: ElevatedButton(
+        onPressed: viewModel.isButtonDisabled ? null : viewModel.onTapNext,
+        child: const Text('Avançar'),
+      ),
     );
   }
 }

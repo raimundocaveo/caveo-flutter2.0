@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../models/statament.dart';
@@ -45,7 +46,9 @@ class StatementDetailsViewModel extends StatementDetailsProtocol {
 
       _statement = response;
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace); 
+
     } finally {
       setLoadingState(false);
     }

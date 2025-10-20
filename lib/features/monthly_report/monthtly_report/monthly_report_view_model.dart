@@ -1,8 +1,10 @@
 import 'dart:ui';
 
-import 'package:flutter_gen/gen_l10n/localization.dart';
+
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../localization/localization.dart';
 import '../../../support/enums/state_report.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
@@ -110,7 +112,8 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
         _monthlyReport = report;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async{
+                await Sentry.captureException(error);
         onFailureGetReport?.call(error.description);
       },
     );

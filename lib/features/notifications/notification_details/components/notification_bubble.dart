@@ -58,7 +58,7 @@ class NotificationBubble extends StatelessWidget {
                 color: AppColors.white,
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.black.withOpacity(0.1),
+                    color: AppColors.black.withAlpha(25), // 0.1 * 255 = 25.5
                     blurRadius: 6,
                     offset: const Offset(0, 6),
                   ),

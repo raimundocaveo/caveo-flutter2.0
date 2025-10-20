@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
 import '../../../design-system/ui/button.dart';
-import '../../../shared/utils/currency _input_formatter.dart';
+import '../../../shared/utils/currency_input_formatter.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/default_scroll_view.dart';
 import '../../../support/styles/app_colors.dart';
@@ -143,12 +143,12 @@ class _InvoiceAmountViewState extends State<InvoiceAmountView> {
                               14, AppColors.lightGrey04),
                           enabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
-                                color: AppColors.lightGrey04.withOpacity(0.5)),
+                                color: AppColors.lightGrey04..withValues(alpha: 0.5)),
                             borderRadius: BorderRadius.circular(30.0),
                           ),
                           border: OutlineInputBorder(
                             borderSide: BorderSide(
-                                color: AppColors.blueHight.withOpacity(0.5)),
+                                color: AppColors.blueHight.withValues(alpha: 0.5)),
                             borderRadius: BorderRadius.circular(30.0),
                           ),
                         ),

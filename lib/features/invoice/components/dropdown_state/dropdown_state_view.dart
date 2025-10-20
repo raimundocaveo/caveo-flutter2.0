@@ -23,7 +23,7 @@ class DropdownStateView extends StatelessWidget {
         splashColor: AppColors.transparent,
       ),
       child: DropdownButtonFormField<String>(
-        value: viewModel.initialValue,
+        initialValue: viewModel.initialValue,
         style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
         decoration: InputDecoration(
           enabledBorder: OutlineInputBorder(

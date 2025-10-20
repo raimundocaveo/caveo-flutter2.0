@@ -38,8 +38,9 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
   }
 
   void _listenable() {
-    if (viewModel.resumeCommand.isFailure) {
+    if (viewModel.resumeCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao carregar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Tente novamente mais tarde',
@@ -50,8 +51,9 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
   }
 
   void _listenableSaveResume() {
-    if (viewModel.saveResumeCommand.isFailure) {
+    if (viewModel.saveResumeCommand.value.isFailure) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao salvar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Tente novamente mais tarde',
@@ -60,7 +62,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
       );
     }
 
-    if (viewModel.saveResumeCommand.isSuccess) {
+    if (viewModel.saveResumeCommand.value.isSuccess) {
       final currentStep =
           viewModel.onboardingViewModel.onboardingModel.currentStep;
 
@@ -115,7 +117,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
           child: AnimatedBuilder(
             animation: viewModel.resumeCommand,
             builder: (context, child) {
-              if (viewModel.resumeCommand.isRunning) {
+              if (viewModel.resumeCommand.value.isRunning) {
                 return const LoadingPlaceholder();
               }
 
@@ -179,7 +181,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
       bottomNavigationBar: AnimatedBuilder(
         animation: viewModel.resumeCommand,
         builder: (context, child) {
-          return viewModel.resumeCommand.isRunning
+          return viewModel.resumeCommand.value.isRunning
               ? const SizedBox.shrink()
               : _buildBottomBar(viewModel);
         },
@@ -210,8 +212,8 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
             return ButtonWidget(
               text: 'Continuar',
               isDisabled: _handleValidateForm(viewModel),
-              isLoading: viewModel.resumeCommand.isRunning ||
-                  viewModel.saveResumeCommand.isRunning,
+              isLoading: viewModel.resumeCommand.value.isRunning ||
+                  viewModel.saveResumeCommand.value.isRunning,
               onPressed: () => viewModel.saveResumeCommand.execute(),
             );
           },
@@ -221,7 +223,8 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
   }
 
   bool _handleValidateForm(PersonalResumeViewModel viewModel) {
-    final isLoading = viewModel.resumeCommand.isRunning;
+    final isLoading = viewModel.resumeCommand.value.isRunning ||
+        viewModel.saveResumeCommand.value.isRunning;
     final isValid = viewModel.validator
         .validate(viewModel.personalResumeModelNotifier.value)
         .isValid;

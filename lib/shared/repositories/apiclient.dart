@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../.env.dart' as env;
+import '../../config/config_provider.dart';
 import 'apiclient_interceptor.dart';
 import 'request.dart';
 
@@ -12,14 +12,10 @@ class ApiClient {
   late Dio httpClient;
 
   static String get baseURL {
-    if (kDebugMode) {
-      return '${env.BASE_API_URL_STAGING}/api/v3';
-    } 
-    
-    return '${env.BASE_API_URL_PRODUCTION}/api/v3';
+    return '${ConfigProvider.instance.baseUrl}/api/v3';
   }
 
-  ApiClient({httpClient, baseUrl}) {
+  ApiClient({ Dio? httpClient, String? baseUrl}) {
     apiKey = 'apikey';
     this.baseUrl = baseURL;
     options = BaseOptions(
@@ -40,8 +36,9 @@ class ApiClient {
       final response =
           await httpClient.get('${request.resource}$queryFilter', options: Options(headers: request.headers));
       return response.data;
-    } on Exception catch (error) {
-      debugPrint(error as String?);
+    } on Exception catch (error, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
+      debugPrint('Error fetching data: $error');
     }
   }
 

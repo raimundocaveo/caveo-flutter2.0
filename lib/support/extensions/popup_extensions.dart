@@ -41,7 +41,7 @@ extension PopUpExtension on State {
                         width: iconBackContainerSize,
                         height: iconBackContainerSize,
                         decoration: BoxDecoration(
-                          border: Border.all(color: iconColor.withOpacity(0.25)),
+                          border: Border.all(color: iconColor.withAlpha(64)),
                           borderRadius: BorderRadius.circular(100),
                         ),
                         child: IconButton(

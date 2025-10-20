@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';

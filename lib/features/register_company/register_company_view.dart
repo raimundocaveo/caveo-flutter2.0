@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../design-system/tokens.dart';
+import '../../localization/localization.dart';
 import '../../shared/components/detail_row.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
@@ -65,14 +65,11 @@ class RegisterCompanyView extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: PopScope(
-      canPop: false,
-      onPopInvoked: (didPop) async {
-        if (!didPop) {
-          await viewModel.didTapCloseForm();
-          
-          Navigator.of(context).pop();
-        }
-      },
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) {
+              Navigator.of(context).pop();
+            }
+          },
           child: AnimatedBuilder(
             animation: viewModel,
             builder: (_, __) {

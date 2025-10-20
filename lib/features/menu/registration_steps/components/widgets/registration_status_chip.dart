@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../design-system/tokens.dart';
 
+
 class RegistrationStatusChip extends StatelessWidget {
   const RegistrationStatusChip({
     super.key,

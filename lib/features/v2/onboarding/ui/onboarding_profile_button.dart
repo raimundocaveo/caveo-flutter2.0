@@ -16,7 +16,7 @@ class OnboardingProfileButton extends StatelessWidget {
           isScrollControlled: true,
           elevation: 0,
           builder: (_) {
-            return const OnboardingLogoutBottomsheetWidget();
+            return OnboardingLogoutBottomsheetWidget();
           },
         );
       },

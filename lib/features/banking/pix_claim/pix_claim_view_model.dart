@@ -40,10 +40,10 @@ class PixClaimViewModel extends ChangeNotifier {
       final bankAccountRoutes = BankingRoutes();
       return await GetPixClaimStatusUseCaseUseCase(routes: bankAccountRoutes).execute();
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       if (e.response?.statusCode == 404) {
         return PixClaimStatusEnum.not_initialized;
       }
-
       await Sentry.captureException(e, stackTrace: stackTrace);
       return PixClaimStatusEnum.failed;
     }
@@ -54,31 +54,14 @@ class PixClaimViewModel extends ChangeNotifier {
       final userInfo = await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioException catch (e, stackTrace) {
+      debugPrintStack(stackTrace: stackTrace);
       await Sentry.captureException(e, stackTrace: stackTrace);
       return null;
     }
   }
 
   Future<void> startPixClaim(BuildContext context) async {
-    // loadingNotifier.setLoadingState('claim_pix_loader', true);
-
-    // final documentNumber = await getDocumentNumber();
-    
-    // if(documentNumber == null) {
-    //   debugPrint('Document number is empty');
-    //   return;
-    // }
-
-    // try {
-    //   await StartPixClaimUseCaseUseCase(routes: BankingRoutes()).execute(pixCnpjKey: documentNumber);
-    //   _pixClaimStatus = PixClaimStatusEnum.pending_confirmation;
-    // } on DioException catch (e, stackTrace) {
-    //   debugPrint('Error while starting pix claim: $e');
-    //   await Sentry.captureException(e, stackTrace: stackTrace);
-    // } finally {
-    //   loadingNotifier.setLoadingState('claim_pix_loader', false);
-    // }
-
+ 
     await Future.delayed(const Duration(seconds: 2));
 
     _pixClaimStatus = PixClaimStatusEnum.pending_confirmation;

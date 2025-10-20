@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
+import '../../../localization/localization.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/components/empty_state.dart';
 import '../../../support/components/default_new_scaffold.dart';

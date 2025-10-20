@@ -32,12 +32,12 @@ class SendDocumentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = Localize.instance.l10n;
-    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
+  final l10n = Localize.instance.l10n;
+  final textScaler = MediaQuery.textScalerOf(context);
 
     return DefaultNewScaffold(
       title: l10n.addDocumentLabel,
-      toolbarHeight: textScale > 1.3 ? 250 : 92,
+      toolbarHeight: textScaler.scale(1.0) > 1.3 ? 250 : 92,
       body: AnimatedBuilder(
         animation: viewModel,
         builder: (_, __) {

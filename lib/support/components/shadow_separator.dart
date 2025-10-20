@@ -27,9 +27,9 @@ class ShadowSeparator extends StatelessWidget {
           end: vertical ? Alignment.centerRight : Alignment.bottomCenter,
           colors: [
             color,
-            color.withOpacity(0.8),
-            color.withOpacity(0.5),
-            color.withOpacity(0),
+            color.withAlpha(204),
+            color.withAlpha(128),
+            color.withAlpha(0),
           ],
         ),
       ),

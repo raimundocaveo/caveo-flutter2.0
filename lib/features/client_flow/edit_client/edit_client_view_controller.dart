@@ -41,6 +41,7 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
     widget.viewModel.onFailureUpdate = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,
@@ -56,6 +57,7 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
 
     widget.viewModel.onConfirmAction = () {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.areYouSureMessage,
         onTapConfirmButton: _confirmOnConfirmAction,
         onTapCancelButton: _cancelOnConfirmAction,

@@ -1,5 +1,7 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import 'package:sentry_flutter/sentry_flutter.dart';
+
+import '../../../localization/localization.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
@@ -75,7 +77,8 @@ class ServiceListViewModel extends ServiceListProtocol {
         _mostRecentService = services.isEmpty ? null : services.first;
         _setIsLoading(false);
       },
-      failure: (error) {
+      failure: (error) async{
+          await Sentry.captureMessage('Erro ao buscar serviço recente: ${error.description}');  
         _setIsLoading(false);
         onFailureGetMonthlyServices?.call(error.description);
       },
@@ -87,7 +90,9 @@ class ServiceListViewModel extends ServiceListProtocol {
     getServiceByMonthUseCase.execute(success: (services) {
       _monthlyService = services;
       _setIsLoading(false);
-    }, failure: (error) {
+    }, failure: (error) async {
+        await Sentry.captureMessage('Erro ao buscar serviços por mês: ${error.description}');  
+        onFailureGetMonthlyServices?.call(error.description);
       _setIsLoading(false);
     });
   }

@@ -10,8 +10,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return DateFormat.yMMMMd('pt-BR').format(dateTime).toString();
-    } on Exception catch (e) {
-      debugPrint('Erro ao formatar data: $e');
+    } on Exception catch (e, stackTrace) {
+      debugPrint(e.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -21,8 +22,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date ?? '');
       return DateFormat.yMMMMd('pt-BR').format(dateTime).toString();
-    } on Exception catch (e) {
-      debugPrint('Erro ao formatar data: $e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -32,9 +34,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return StringUtils.capitalize(DateFormat.yMMMM('pt-BR').format(dateTime).toString());
-    } on Exception catch (e) {
-      
-      debugPrint('$e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -44,8 +46,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return StringUtils.capitalize(DateFormat.yM('pt-BR').format(dateTime).toString());
-    } on Exception catch (e) {
-    debugPrint('$e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -55,8 +58,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return DateFormat.yMd('pt-BR').format(dateTime).toString();
-    } on Exception catch (e) {
-    debugPrint('$e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -66,8 +70,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return StringUtils.capitalize(DateFormat.MMMM('pt-BR').format(dateTime).toString());
-    } on Exception catch (e) {
-    debugPrint('$e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -78,8 +83,9 @@ class DateFormatUtils {
       final dateTime = DateTime.parse(date);
 
       return StringUtils.capitalize(DateFormat.MMM('pt-BR').format(dateTime).toString());
-    } on Exception catch (e) {
-    debugPrint('$e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -89,8 +95,9 @@ class DateFormatUtils {
       initializeDateFormatting('pt-BR');
       final dateTime = DateTime.parse(date);
       return DateFormat.y('pt-BR').format(dateTime).toString();
-    } on Exception catch (e) {
-    debugPrint('$e');
+    } on Exception catch (error, stackTrace) {
+      debugPrint(error.toString());
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }

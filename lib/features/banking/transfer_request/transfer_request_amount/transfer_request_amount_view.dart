@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/alert/alert.dart';
 import '../../../../design-system/ui/modal.dart';
-import '../../../../shared/utils/currency _input_formatter.dart';
+import '../../../../shared/utils/currency_input_formatter.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/placeholders/loading_placeholder.dart';

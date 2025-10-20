@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../design-system/tokens.dart';
+import '../../../localization/localization.dart';
 import '../../../models/date_range.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/recent_item.dart';

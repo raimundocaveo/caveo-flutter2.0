@@ -15,20 +15,20 @@ extension WidgetExtension on Widget {
           begin: Alignment.topLeft,
           end: Alignment.topRight,
           colors: [
-            ApplicationColors.lightGrey80.withOpacity(0.5),
-            ApplicationColors.lightGrey80.withOpacity(0.6),
+            ApplicationColors.lightGrey80.withAlpha((0.5 * 255).toInt()),
+            ApplicationColors.lightGrey80.withAlpha((0.6 * 255).toInt()),
           ],
         ),
       ),
       child: ShaderMask(
         blendMode: BlendMode.srcOut,
-        shaderCallback: (_) {
+        shaderCallback: (rect) {
           return const LinearGradient(
             colors: [
               ApplicationColors.transparent,
               ApplicationColors.transparent,
             ],
-          ).createShader(_);
+          ).createShader(rect);
         },
         child: this,
       ),
@@ -52,8 +52,8 @@ extension WidgetExtension on Widget {
             begin: Alignment.topLeft,
             end: Alignment.topRight,
             colors: [
-              ApplicationColors.lightGrey80.withOpacity(0.5),
-              ApplicationColors.lightGrey80.withOpacity(0.6),
+              ApplicationColors.lightGrey80.withAlpha((0.5 * 255).toInt()),
+              ApplicationColors.lightGrey80.withAlpha((0.6 * 255).toInt()),
             ],
           ),
         ),

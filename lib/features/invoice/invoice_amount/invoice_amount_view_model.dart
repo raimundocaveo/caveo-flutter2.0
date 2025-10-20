@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
+// ...existing code...
 import '../../../api/routes/profile_routes.dart';
 import '../../../models/invoice.dart';
 import '../../../shared/models/myself_model.dart';
@@ -69,7 +69,7 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
           await GetUserProfileUseCase(routes: ProfileRoutes()).execute();
       return userInfo.enterprises?.first.documentNumber;
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      debugPrintStack(stackTrace: stackTrace);
       return null;
     }
   }
@@ -125,21 +125,20 @@ class InvoiceAmountViewModel extends InvoiceAmountProtocol {
     }
   }
 
-@override
-void updateNSFE(double? amount) {
-  invoice.amount = amount;
+  @override
+  void updateNSFE(double? amount) {
+    invoice.amount = amount;
 
-  updateClientUseCase.executeUpdateInvoice(
-    invoice: invoice,
-    success: (response) => {
-      debugPrint('Success'),
-    },
-    failure: (error) => {
-      debugPrint('Error'),
-    },
-  );
-}
-
+    updateClientUseCase.executeUpdateInvoice(
+      invoice: invoice,
+      success: (response) => {
+        debugPrint('Success'),
+      },
+      failure: (error) => {
+        debugPrint('Error'),
+      },
+    );
+  }
 
   @override
   void updateInvoiceAmount(String amount) {

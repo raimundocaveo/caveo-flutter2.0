@@ -82,6 +82,7 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
+        context: context, 
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -96,6 +97,7 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -108,6 +110,7 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
+        context: context, 
         iconPath: Constants.imgPaymentPath,
         title: l10n.confirmPayments,
         message: l10n.afterMarkingAPaymentYouCannotUndo,
@@ -135,6 +138,4 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
     Navigator.pop(context);
     widget.viewModel.updateTaxesStatus();
   }
-
-
 }

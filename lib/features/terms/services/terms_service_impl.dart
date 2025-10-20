@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../../../support/extensions/async_result_exception.dart';
@@ -24,15 +25,18 @@ class TermsServiceImpl implements TermsService {
       final response = result.getOrNull();
 
       if (response == null) {
+        await Sentry.captureMessage('Erro ao buscar termos');
         return Failure(AsyncResultException('Erro ao buscar termos'));
       }
 
       final terms = GetTermsResponse.fromJson(response.data);
 
       return Success(terms);
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao buscar termos: $e'));
-    } on Exception catch (e) {
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao buscar termos: $e'));
     }
   }
@@ -50,6 +54,7 @@ class TermsServiceImpl implements TermsService {
       );
 
       if (ipInfo.statusCode != 200) {
+        await Sentry.captureMessage('Erro ao buscar IP');
         return Failure(AsyncResultException('Erro ao buscar IP'));
       }
 
@@ -58,9 +63,11 @@ class TermsServiceImpl implements TermsService {
         'lat': ipInfo.data['geoplugin_latitude'],
         'long': ipInfo.data['geoplugin_longitude'],
       });
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao buscar IP: $e'));
-    } on Exception catch (e) {
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao buscar IP: $e'));
     }
   }
@@ -80,9 +87,11 @@ class TermsServiceImpl implements TermsService {
       });
 
       return const Success(unit);
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao aceitar termos: $e'));
-    } on Exception catch (e) {
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao aceitar termos: $e'));
     }
   }
@@ -98,15 +107,18 @@ class TermsServiceImpl implements TermsService {
       final response = result.getOrNull()?.data;
 
       if (response == null) {
+        await Sentry.captureMessage('Nenhum termo encontrado');
         return Failure(AsyncResultException('Nenhum termo encontrado'));
       }
 
       final term = Term.fromJson(response);
 
       return Success(term);
-    } on DioException catch (e) {
+    } on DioException catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao buscar termo: $e'));
-    } on Exception catch (e) {
+    } on Exception catch (e, stackTrace) {
+      await Sentry.captureException(e, stackTrace: stackTrace);
       return Failure(AsyncResultException('Erro ao buscar termo: $e'));
     }
   }
