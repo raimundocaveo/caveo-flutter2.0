@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 3.3.2+250
+version: 3.3.3+250
 description: A new Flutter project.
 
 environment:
@@ -93,7 +93,7 @@ dependencies:
   infinite_scroll_pagination: ^4.1.0
   month_picker_dialog: ^2.12.0
   device_info_plus: ^9.1.2
-  datadog_flutter_plugin: ^2.6.0
+  datadog_flutter_plugin: 2.6.0
 
 dependency_overrides:
   ffi: 2.0.1
