@@ -38,11 +38,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
     viewModel = Provider.of<FaceRecognitionViewModel>(context, listen: false);
 
-    personalIdentificationModel =
-        Provider.of<PersonalIdentificationModel>(context, listen: false);
+    personalIdentificationModel = Provider.of<PersonalIdentificationModel>(
+      context,
+      listen: false,
+    );
     viewModel.faceRecognitionCommand.addListener(_listenable);
     EventTrigger.triggerEvent(
-        event: Event.visualizouEnviarReconhecimentoFacial);
+      event: Event.visualizouEnviarReconhecimentoFacial,
+    );
   }
 
   void _listenable() {
@@ -55,10 +58,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         ),
       );
 
-      Navigator.pushNamed(
-        context,
-        '/onboarding/personal_document/resume',
-      );
+      Navigator.pushNamed(context, '/onboarding/personal_document/resume');
     } else if (viewModel.faceRecognitionCommand.value.isFailure) {
       LoggerService.error(
         'Erro no reconhecimento facial',
@@ -82,14 +82,15 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     final viewModel = context.watch<FaceRecognitionViewModel>();
 
     return PopScope(
-      onPopInvokedWithResult: (_, __) {
+      onPopInvokedWithResult: (_, _) {
         Navigator.canPop(context);
       },
       child: FaceRecognitionScaffoldWidget(
         title: Text(
           'Vamos fazer o reconhecimento facial para confirmar sua identidade',
-          style: Tokens.typography.heading01Bold
-              .copyWith(color: Tokens.colors.neutralDark.s500),
+          style: Tokens.typography.heading01Bold.copyWith(
+            color: Tokens.colors.neutralDark.s500,
+          ),
         ),
         body: const Flex(
           direction: Axis.vertical,
@@ -97,21 +98,22 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             FaceRecognitionInfo(),
             SizedBox(height: 24),
             FaceRecognitionStepsWidget(),
-            SizedBox(height: 62)
+            SizedBox(height: 62),
           ],
         ),
         bottomNavigation: SafeArea(
           minimum: const EdgeInsets.only(right: 16, left: 16, bottom: 14),
           child: ListenableBuilder(
             listenable: viewModel.faceRecognitionCommand,
-            builder: (_, __) {
+            builder: (_, _) {
               return SizedBox(
                 width: double.infinity,
                 child: ButtonWidget(
                   isLoading: viewModel.faceRecognitionCommand.value.isRunning,
                   onPressed: () {
                     EventTrigger.triggerEvent(
-                        event: Event.clicouEnviarReconhecimentoFacial);
+                      event: Event.clicouEnviarReconhecimentoFacial,
+                    );
                     viewModel.faceRecognitionCommand.execute();
                   },
                   text: 'Continuar',
@@ -126,9 +128,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 }
 
 class FaceRecognitionInfo extends StatelessWidget {
-  const FaceRecognitionInfo({
-    super.key,
-  });
+  const FaceRecognitionInfo({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -141,11 +141,7 @@ class FaceRecognitionInfo extends StatelessWidget {
         height: MediaQuery.of(context).size.height * 0.4,
         width: double.infinity,
         child: Center(
-          child: Icon(
-            Icons.face,
-            size: 160,
-            color: Tokens.colors.neutral.s50,
-          ),
+          child: Icon(Icons.face, size: 160, color: Tokens.colors.neutral.s50),
         ),
       ),
     );

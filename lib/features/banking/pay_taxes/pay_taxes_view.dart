@@ -33,7 +33,7 @@ class PayTaxesView extends StatelessWidget {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Consumer<PayTaxesViewModelProtocol>(
@@ -48,20 +48,26 @@ class PayTaxesView extends StatelessWidget {
                                 child: Text(
                                   'Resumo dos pagamentos',
                                   style: AppFonts.golosTextRegular(
-                                      24, AppColors.baseGrey),
+                                    24,
+                                    AppColors.baseGrey,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 16.0),
-                              _buildPaymentRow('Valor dos Pagamentos',
-                                  viewModel.totalPayment),
+                              _buildPaymentRow(
+                                'Valor dos Pagamentos',
+                                viewModel.totalPayment,
+                              ),
                               ...viewModel.taxTotals.map(
                                 (tax) => _buildPaymentRow(
                                   tax['label'] ?? '',
                                   tax['value'] ?? '',
                                 ),
                               ),
-                              _buildPaymentRow('Saldo Após o Pagamento',
-                                  viewModel.totalBalanceAfterPayment),
+                              _buildPaymentRow(
+                                'Saldo Após o Pagamento',
+                                viewModel.totalBalanceAfterPayment,
+                              ),
                               const SizedBox(height: 28.0),
                             ],
                           ),
@@ -103,8 +109,9 @@ class PayTaxesView extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22.0)
-                .copyWith(bottom: 8.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 22.0,
+            ).copyWith(bottom: 8.0),
             child: Text(
               amount,
               style: AppFonts.golosTextMedium(13, AppColors.baseGreySubtitle02),

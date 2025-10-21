@@ -13,16 +13,16 @@ class DatadogLoggerImpl implements Logger {
   DatadogLoggerImpl({
     required LoggerConfig config,
     datadog.DatadogSdk? datadogSdk,
-  })  : _config = config,
-        _datadogLogger = datadogSdk?.logs?.createLogger(
-          datadog.DatadogLoggerConfiguration(
-            remoteLogThreshold: _convertToDatadogLogLevelStatic(
-              config.logThreshold,
-            ),
-            remoteSampleRate: config.errorTrackingPercentage,
-            service: 'caveo-flutter-app',
-          ),
-        );
+  }) : _config = config,
+       _datadogLogger = datadogSdk?.logs?.createLogger(
+         datadog.DatadogLoggerConfiguration(
+           remoteLogThreshold: _convertToDatadogLogLevelStatic(
+             config.logThreshold,
+           ),
+           remoteSampleRate: config.errorTrackingPercentage,
+           service: 'caveo-flutter-app',
+         ),
+       );
 
   @override
   void info(String message, {LoggerMetadata? metadata}) {
@@ -64,8 +64,10 @@ class DatadogLoggerImpl implements Logger {
     _logToDatadog('debug', message, formattedMetadata);
   }
 
-  Map<String, dynamic>? _formatMetadata(LoggerMetadata? metadata,
-      {Object? error}) {
+  Map<String, dynamic>? _formatMetadata(
+    LoggerMetadata? metadata, {
+    Object? error,
+  }) {
     if (metadata == null && error == null) return null;
 
     final result = <String, dynamic>{};
@@ -110,8 +112,9 @@ class DatadogLoggerImpl implements Logger {
     // Recursively mask sensitive data in nested maps
     for (final entry in maskedData.entries) {
       if (entry.value is Map<String, dynamic>) {
-        maskedData[entry.key] =
-            _maskSensitiveData(entry.value as Map<String, dynamic>);
+        maskedData[entry.key] = _maskSensitiveData(
+          entry.value as Map<String, dynamic>,
+        );
       }
     }
 
@@ -119,8 +122,11 @@ class DatadogLoggerImpl implements Logger {
   }
 
   void _logToConsole(
-      String level, String message, Map<String, dynamic>? metadata,
-      {Object? error}) {
+    String level,
+    String message,
+    Map<String, dynamic>? metadata, {
+    Object? error,
+  }) {
     if (kDebugMode) {
       developer.log(
         message,
@@ -141,8 +147,11 @@ class DatadogLoggerImpl implements Logger {
   }
 
   void _logToDatadog(
-      String level, String message, Map<String, dynamic>? metadata,
-      {Object? error}) {
+    String level,
+    String message,
+    Map<String, dynamic>? metadata, {
+    Object? error,
+  }) {
     try {
       if (_datadogLogger == null) return;
 
@@ -151,32 +160,32 @@ class DatadogLoggerImpl implements Logger {
         for (final entry in metadata.entries) {
           // Only add non-null values to avoid null safety issues
           if (entry.value != null) {
-            _datadogLogger!.addAttribute(entry.key, entry.value.toString());
+            _datadogLogger.addAttribute(entry.key, entry.value.toString());
           }
         }
       }
 
       // Add error as attribute if available
       if (error != null) {
-        _datadogLogger!.addAttribute('error', error.toString());
+        _datadogLogger.addAttribute('error', error.toString());
       }
 
       // Log based on level using the correct Datadog API
       switch (level.toLowerCase()) {
         case 'debug':
-          _datadogLogger!.debug(message);
+          _datadogLogger.debug(message);
           break;
         case 'info':
-          _datadogLogger!.info(message);
+          _datadogLogger.info(message);
           break;
         case 'warn':
-          _datadogLogger!.warn(message);
+          _datadogLogger.warn(message);
           break;
         case 'error':
-          _datadogLogger!.error(message);
+          _datadogLogger.error(message);
           break;
         default:
-          _datadogLogger!.info(message);
+          _datadogLogger.info(message);
       }
     } on Exception catch (e) {
       // Fallback to console if Datadog logging fails
@@ -205,7 +214,8 @@ class DatadogLoggerImpl implements Logger {
 
   /// Converts our LogLevel enum to Datadog's LogLevel enum
   static datadog.LogLevel _convertToDatadogLogLevelStatic(
-      LogLevel ourLogLevel) {
+    LogLevel ourLogLevel,
+  ) {
     switch (ourLogLevel) {
       case LogLevel.debug:
         return datadog.LogLevel.debug;

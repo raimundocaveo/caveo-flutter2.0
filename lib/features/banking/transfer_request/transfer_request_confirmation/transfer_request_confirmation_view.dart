@@ -37,7 +37,7 @@ class TransferRequestConfirmationView extends StatelessWidget {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Consumer<TransferRequestConfirmationViewModelProtocol>(
@@ -49,26 +49,28 @@ class TransferRequestConfirmationView extends StatelessWidget {
                             children: [
                               const SizedBox(height: 26),
                               Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 24),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                ),
                                 child: Text(
                                   'Revise os detalhes da sua transferência',
                                   style: Tokens.typography.heading01Medium
                                       .copyWith(
-                                    color: Tokens.colors.neutralDark.s500,
-                                  ),
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
                                 ),
                               ),
                               SizedBox(height: Tokens.spacing.s4),
                               Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 24),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                ),
                                 child: Text(
                                   'Para sua conta pessoa física',
                                   style: Tokens.typography.heading02Regular
                                       .copyWith(
-                                          color:
-                                              Tokens.colors.neutralDark.s500),
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
                                 ),
                               ),
                               const SizedBox(height: 24),
@@ -79,7 +81,9 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                 color: Tokens.colors.neutralLight.s600,
                               ),
                               _buildText(
-                                  'Valor', viewModel.inputValueFormatted),
+                                'Valor',
+                                viewModel.inputValueFormatted,
+                              ),
                               Divider(
                                 height: 32,
                                 thickness: 1,
@@ -97,9 +101,7 @@ class TransferRequestConfirmationView extends StatelessWidget {
                                 thickness: 1,
                                 color: Tokens.colors.neutralLight.s600,
                               ),
-                              SizedBox(
-                                height: Tokens.spacing.s16,
-                              ),
+                              SizedBox(height: Tokens.spacing.s16),
                               if (viewModel.shouldShowWarning)
                                 warningMaxTransfer(),
                             ],
@@ -138,24 +140,26 @@ class TransferRequestConfirmationView extends StatelessWidget {
 
   Widget _buildText(String title, String description) {
     return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: Tokens.typography.paragraph01Regular.copyWith(
-                color: Tokens.colors.neutralDark.s500,
-              ),
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.neutralDark.s500,
             ),
-            SizedBox(height: Tokens.spacing.s4),
-            Text(
-              description,
-              style: Tokens.typography.heading02Medium
-                  .copyWith(color: Tokens.colors.neutralDark.s500),
+          ),
+          SizedBox(height: Tokens.spacing.s4),
+          Text(
+            description,
+            style: Tokens.typography.heading02Medium.copyWith(
+              color: Tokens.colors.neutralDark.s500,
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -174,14 +178,16 @@ Widget warningMaxTransfer() {
         children: [
           Text(
             'Este valor excede a sugestão máxima de transferência.',
-            style: Tokens.typography.paragraph01Regular
-                .copyWith(color: Tokens.colors.neutral.s600),
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.neutral.s600,
+            ),
           ),
           SizedBox(height: Tokens.spacing.s8),
           Text(
             'Você ultrapassou o valor sugerido para manter na conta. Essa sugestão serve para reservar o saldo necessário para o pagamento de tributos.',
-            style: Tokens.typography.paragraph02Regular
-                .copyWith(color: Tokens.colors.neutral.s400),
+            style: Tokens.typography.paragraph02Regular.copyWith(
+              color: Tokens.colors.neutral.s400,
+            ),
           ),
         ],
       ),

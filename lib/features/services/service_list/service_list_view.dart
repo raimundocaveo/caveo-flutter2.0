@@ -43,7 +43,7 @@ class ServiceListView extends StatelessWidget {
       ),
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return Column(

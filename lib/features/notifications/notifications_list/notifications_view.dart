@@ -20,12 +20,17 @@ class NotificationsView extends StatefulWidget {
   State<NotificationsView> createState() => _NotificationsViewState();
 }
 
-class _NotificationsViewState extends State<NotificationsView> with WidgetsBindingObserver, RouteAware {
+class _NotificationsViewState extends State<NotificationsView>
+    with WidgetsBindingObserver, RouteAware {
   static final NotificationRoutes notificationRoutes = NotificationRoutes();
 
   final viewModel = NotificationsViewModel(
-    getNotificationsUseCase: GetNotificationsUseCase(routes: notificationRoutes), 
-    readNotificationsUseCase: ReadNotificationsUseCase(routes: notificationRoutes)
+    getNotificationsUseCase: GetNotificationsUseCase(
+      routes: notificationRoutes,
+    ),
+    readNotificationsUseCase: ReadNotificationsUseCase(
+      routes: notificationRoutes,
+    ),
   );
 
   @override
@@ -76,7 +81,7 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
               onRefresh: viewModel.onPageRefresh,
               child: AnimatedBuilder(
                 animation: viewModel.loadingNotifier,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Padding(
@@ -87,21 +92,29 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
                           child: ListView.builder(
                             itemCount: viewModel.notifications.length,
                             itemBuilder: (context, index) {
-                              final notification = viewModel.notifications[index];
+                              final notification =
+                                  viewModel.notifications[index];
                               return Column(
                                 children: [
                                   NotificationItem(
                                     title: notification.title,
                                     createdAt: notification.createdAt,
                                     description: notification.description,
-                                    onTap: () async => await Navigator.of(context).pushNamed(NotificationsFactory.notificationDetailsRoute, arguments: notification.id),
+                                    onTap: () async =>
+                                        await Navigator.of(context).pushNamed(
+                                          NotificationsFactory
+                                              .notificationDetailsRoute,
+                                          arguments: notification.id,
+                                        ),
                                     isSelected: notification.isSelected,
-                                    onCheckboxChanged: (value) => viewModel.toggleSelection(index),
+                                    onCheckboxChanged: (value) =>
+                                        viewModel.toggleSelection(index),
                                     isRead: notification.read,
                                   ),
                                   Padding(
                                     padding: EdgeInsets.only(
-                                        left: Tokens.spacing.s48),
+                                      left: Tokens.spacing.s48,
+                                    ),
                                     child: Divider(
                                       height: 1,
                                       thickness: 1,
@@ -116,19 +129,20 @@ class _NotificationsViewState extends State<NotificationsView> with WidgetsBindi
                         SafeArea(
                           child: Padding(
                             padding: EdgeInsets.symmetric(
-                                horizontal: Tokens.spacing.s20,
-                                vertical: Tokens.spacing.s20),
+                              horizontal: Tokens.spacing.s20,
+                              vertical: Tokens.spacing.s20,
+                            ),
                             child: SizedBox(
                               width: double.infinity,
                               child: RoundedButton(
                                 onPressed: viewModel.readNotifications,
                                 label: 'Marcar como lidas',
-                                  flatBorderColor: Tokens.colors.brand.s700,
-                                  flatTextColor: Tokens.colors.brand.s700,
-                                  flatColor: Tokens.colors.neutralLight.s50,
+                                flatBorderColor: Tokens.colors.brand.s700,
+                                flatTextColor: Tokens.colors.brand.s700,
+                                flatColor: Tokens.colors.neutralLight.s50,
                                 disabled: viewModel.isUpdatingNotificationsRead,
                                 loading: viewModel.isUpdatingNotificationsRead,
-                              ) 
+                              ),
                             ),
                           ),
                         ),

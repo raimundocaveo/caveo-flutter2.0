@@ -31,10 +31,7 @@ abstract class TransferRequestAmountViewModelProtocol with ChangeNotifier {
 class TransferRequestAmountView extends StatefulWidget {
   final TransferRequestAmountViewModelProtocol viewModel;
 
-  const TransferRequestAmountView({
-    super.key,
-    required this.viewModel,
-  });
+  const TransferRequestAmountView({super.key, required this.viewModel});
 
   @override
   State<TransferRequestAmountView> createState() =>
@@ -54,7 +51,7 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: widget.viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (widget.viewModel.isLoading) {
                     return const LoadingPlaceholder();
                   }
@@ -69,30 +66,33 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
                               SizedBox(height: Tokens.spacing.s24),
                               Padding(
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: Tokens.spacing.s24),
+                                  horizontal: Tokens.spacing.s24,
+                                ),
                                 child: Text(
                                   'Qual é o valor da transferência?',
                                   style: Tokens.typography.heading01Medium
                                       .copyWith(
-                                    color: Tokens.colors.neutralDark.s500,
-                                  ),
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
                                 ),
                               ),
                               SizedBox(height: Tokens.spacing.s4),
                               Padding(
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: Tokens.spacing.s24),
+                                  horizontal: Tokens.spacing.s24,
+                                ),
                                 child: Text(
                                   'Saldo disponível: ${viewModel.balance}',
                                   style: Tokens.typography.heading02Regular
                                       .copyWith(
-                                    color: Tokens.colors.neutralDark.s500,
-                                  ),
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
                                 ),
                               ),
                               Padding(
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: Tokens.spacing.s24),
+                                  horizontal: Tokens.spacing.s24,
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -105,31 +105,39 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
                                       onChanged: viewModel.updateInputValue,
                                       style: Tokens.typography.heading02Regular
                                           .copyWith(
-                                        color: Tokens.colors.neutralDark.s300,
-                                      ),
+                                            color:
+                                                Tokens.colors.neutralDark.s300,
+                                          ),
                                       decoration: InputDecoration(
                                         hintText: viewModel.inputValue,
                                         hintStyle: Tokens
-                                            .typography.heading02Regular
+                                            .typography
+                                            .heading02Regular
                                             .copyWith(
-                                          color: Tokens.colors.neutralDark.s300,
-                                        ),
+                                              color: Tokens
+                                                  .colors
+                                                  .neutralDark
+                                                  .s300,
+                                            ),
                                         border: const OutlineInputBorder(
                                           borderSide: BorderSide.none,
                                         ),
                                         enabledBorder: UnderlineInputBorder(
                                           borderSide: BorderSide(
-                                              color: Tokens
-                                                  .colors.neutralDark.s300),
+                                            color:
+                                                Tokens.colors.neutralDark.s300,
+                                          ),
                                         ),
                                         focusedBorder: UnderlineInputBorder(
                                           borderSide: BorderSide(
-                                              color: Tokens.colors.brand.s500),
+                                            color: Tokens.colors.brand.s500,
+                                          ),
                                         ),
                                       ),
                                       keyboardType:
                                           const TextInputType.numberWithOptions(
-                                              decimal: true),
+                                            decimal: true,
+                                          ),
                                     ),
                                     SizedBox(height: Tokens.spacing.s4),
                                     Visibility(
@@ -137,18 +145,18 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
                                       child: Text(
                                         'Sugerimos que transfira até ${viewModel.availableBalanceAfterTaxes}',
                                         style: Tokens
-                                            .typography.paragraph02Regular
+                                            .typography
+                                            .paragraph02Regular
                                             .copyWith(
-                                          color: Tokens.colors.neutralDark.s300,
-                                        ),
+                                              color: Tokens
+                                                  .colors
+                                                  .neutralDark
+                                                  .s300,
+                                            ),
                                       ),
                                     ),
-                                    SizedBox(
-                                      height: Tokens.spacing.s24,
-                                    ),
-                                    SizedBox(
-                                      height: Tokens.spacing.s16,
-                                    ),
+                                    SizedBox(height: Tokens.spacing.s24),
+                                    SizedBox(height: Tokens.spacing.s16),
                                     Visibility(
                                       visible: viewModel.isNationalSimpleOptant,
                                       child: const MaxTransferAlert(),
@@ -161,19 +169,21 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
                           ),
                           AnimatedBuilder(
                             animation: viewModel,
-                            builder: (_, __) {
+                            builder: (_, _) {
                               return Positioned(
                                 bottom: Tokens.spacing.s36,
                                 right: Tokens.spacing.s24,
                                 child: FloatingActionButton(
                                   disabledElevation: 0,
                                   elevation: 0,
-                                  onPressed: viewModel.isButtonDisabled ||
+                                  onPressed:
+                                      viewModel.isButtonDisabled ||
                                           viewModel.isSubmitting ||
                                           viewModel.isLoading
                                       ? null
                                       : viewModel.onPressContinue,
-                                  backgroundColor: viewModel.isButtonDisabled ||
+                                  backgroundColor:
+                                      viewModel.isButtonDisabled ||
                                           viewModel.isSubmitting ||
                                           viewModel.isLoading
                                       ? Tokens.colors.darkBackground.s200
@@ -183,15 +193,20 @@ class _TransferRequestAmountViewState extends State<TransferRequestAmountView> {
                                           width: Tokens.spacing.s24,
                                           height: Tokens.spacing.s24,
                                           child: CircularProgressIndicator(
-                                            valueColor: AlwaysStoppedAnimation<
-                                                    Color>(
-                                                Tokens.colors.neutralLight.s50),
+                                            valueColor:
+                                                AlwaysStoppedAnimation<Color>(
+                                                  Tokens
+                                                      .colors
+                                                      .neutralLight
+                                                      .s50,
+                                                ),
                                             strokeWidth: 2,
                                           ),
                                         )
-                                      : Icon(Icons.arrow_forward,
-                                          color:
-                                              Tokens.colors.neutralLight.s50),
+                                      : Icon(
+                                          Icons.arrow_forward,
+                                          color: Tokens.colors.neutralLight.s50,
+                                        ),
                                 ),
                               );
                             },
@@ -254,23 +269,24 @@ class MaxTransferBody extends StatelessWidget {
                 size: 18,
                 color: Tokens.colors.neutralDark.s500,
               ),
-              onPressed: () => showModal(
-                context: context,
-                body: const ModalContent(),
-              ),
+              onPressed: () =>
+                  showModal(context: context, body: const ModalContent()),
             ),
           ],
         ),
         Text(
           totalTaxes,
           style: Tokens.typography.paragraph01Medium.copyWith(
-              color: Tokens.colors.neutral.s800, fontWeight: FontWeight.w500),
+            color: Tokens.colors.neutral.s800,
+            fontWeight: FontWeight.w500,
+          ),
         ),
         SizedBox(height: Tokens.spacing.s8),
         Text(
           'Com base nos tributos previstos referente as notas fiscais emitidas até o momento sugerimos que mantenha esse saldo em conta.',
-          style: Tokens.typography.paragraph02Regular
-              .copyWith(color: Tokens.colors.neutral.s500),
+          style: Tokens.typography.paragraph02Regular.copyWith(
+            color: Tokens.colors.neutral.s500,
+          ),
         ),
       ],
     );
@@ -301,20 +317,24 @@ class ModalContent extends StatelessWidget {
             children: [
               const TextSpan(text: 'A Transferência Sugerida '),
               TextSpan(
-                  text:
-                      'é uma recomendação para que você deixe, em sua conta, o valor estimado dos tributos ',
-                  style: Tokens.typography.paragraph01Medium),
+                text:
+                    'é uma recomendação para que você deixe, em sua conta, o valor estimado dos tributos ',
+                style: Tokens.typography.paragraph01Medium,
+              ),
               const TextSpan(text: 'que serão pagos futuramente. '),
               TextSpan(
-                  text: 'Ela não é obrigatória, ',
-                  style: Tokens.typography.paragraph01Medium),
+                text: 'Ela não é obrigatória, ',
+                style: Tokens.typography.paragraph01Medium,
+              ),
               const TextSpan(
-                  text:
-                      'mas ajuda a garantir que os recursos estejam disponíveis no momento do pagamento. '),
+                text:
+                    'mas ajuda a garantir que os recursos estejam disponíveis no momento do pagamento. ',
+              ),
               TextSpan(
-                  text:
-                      'Essa sugestão tem como objetivo apoiar o controle financeiro e evitar imprevistos com as obrigações fiscais.',
-                  style: Tokens.typography.paragraph01Medium),
+                text:
+                    'Essa sugestão tem como objetivo apoiar o controle financeiro e evitar imprevistos com as obrigações fiscais.',
+                style: Tokens.typography.paragraph01Medium,
+              ),
             ],
           ),
         ),

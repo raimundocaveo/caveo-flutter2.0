@@ -15,7 +15,8 @@ abstract class ExpansionTileViewModelProtocol with ChangeNotifier {
   void onExpansionChanged(bool? isExpanded);
 }
 
-class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extends StatelessWidget {
+class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol>
+    extends StatelessWidget {
   final String title;
   final String amount;
   final ViewModel viewModel;
@@ -28,11 +29,15 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
   });
 
   Color get _colorTrailing {
-    return viewModel.isNotExpense ? ApplicationColors.baseBlue01 : ApplicationColors.lightRed;
+    return viewModel.isNotExpense
+        ? ApplicationColors.baseBlue01
+        : ApplicationColors.lightRed;
   }
 
   Widget get _selectIcon {
-    if (viewModel.isNotExpense) return SvgPicture.asset(Constants.icPaperMoneyPath);
+    if (viewModel.isNotExpense) {
+      return SvgPicture.asset(Constants.icPaperMoneyPath);
+    }
 
     return SvgPicture.asset(Constants.icExpensesPath);
   }
@@ -40,10 +45,12 @@ class ExpansionTileView<ViewModel extends ExpansionTileViewModelProtocol> extend
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: Theme.of(context).copyWith(dividerColor: ApplicationColors.transparent),
+      data: Theme.of(
+        context,
+      ).copyWith(dividerColor: ApplicationColors.transparent),
       child: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return ExpansionTile(
             onExpansionChanged: viewModel.onExpansionChanged,
             childrenPadding: const EdgeInsets.symmetric(horizontal: 16),

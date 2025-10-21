@@ -62,7 +62,7 @@ import 'localization_pt.dart';
 /// property.
 abstract class Localization {
   Localization(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -85,11 +85,11 @@ abstract class Localization {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('pt')];
@@ -3345,7 +3345,9 @@ abstract class Localization {
   /// In pt, this message translates to:
   /// **'{caracters}/{totalCaracters}'**
   String clientFlowTotalCaractersIndicatorLabel(
-      Object caracters, Object totalCaracters);
+    Object caracters,
+    Object totalCaracters,
+  );
 
   /// No description provided for @clientSecondaryEmailLabel.
   ///
@@ -3880,7 +3882,9 @@ abstract class Localization {
   /// In pt, this message translates to:
   /// **'Até o momento, você tem cerca de {total_estimated_tribute} em impostos a serem pagos no próximo mês.\n\nAs guias com os valores totais estarão disponíveis na aba Impostos até o dia 20 de {current_month} para você pagar de forma simples e rápida.'**
   String alertInvoiceIssuedMessage(
-      Object current_month, Object total_estimated_tribute);
+    Object current_month,
+    Object total_estimated_tribute,
+  );
 
   /// No description provided for @concurrentFirstInvoiceIssueTitle.
   ///
@@ -3985,8 +3989,9 @@ Localization lookupLocalization(Locale locale) {
   }
 
   throw FlutterError(
-      'Localization.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'Localization.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

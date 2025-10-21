@@ -13,7 +13,7 @@ abstract class CalendarViewModelProtocol<T> with ChangeNotifier {
 
   List<T> Function(DateTime date)? get eventLoader;
   Widget? Function(BuildContext context, DateTime day, T data)?
-      get singleMarkerBuilder;
+  get singleMarkerBuilder;
 
   void didTapSelectDay(DateTime selectedDay, DateTime focusedDay);
   void onPageChanged(DateTime focusedDay);
@@ -29,7 +29,7 @@ class DefaultCalendar<T> extends StatelessWidget {
     final locale = Localizations.localeOf(context);
     return AnimatedBuilder(
       animation: viewModel,
-      builder: (_, __) {
+      builder: (_, _) {
         return TableCalendar<T>(
           rowHeight: 44,
           rangeStartDay: viewModel.controller.kFirstDay,
@@ -50,8 +50,10 @@ class DefaultCalendar<T> extends StatelessWidget {
             defaultTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
             todayTextStyle: AppFonts.golosTextRegular(14, AppColors.blue),
             weekendTextStyle: AppFonts.golosTextRegular(14, AppColors.grey),
-            outsideTextStyle:
-                AppFonts.golosTextRegular(14, AppColors.lightGrey80),
+            outsideTextStyle: AppFonts.golosTextRegular(
+              14,
+              AppColors.lightGrey80,
+            ),
             disabledTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
             weekNumberTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
             selectedTextStyle: AppFonts.golosTextRegular(14, AppColors.white),
@@ -87,7 +89,10 @@ class DefaultCalendar<T> extends StatelessWidget {
   }
 
   Widget _disabledDateBuilder(
-      BuildContext context, DateTime date, DateTime focusedDay) {
+    BuildContext context,
+    DateTime date,
+    DateTime focusedDay,
+  ) {
     return Center(
       child: Text(
         date.day.toString(),

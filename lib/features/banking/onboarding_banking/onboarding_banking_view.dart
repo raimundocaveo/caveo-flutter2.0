@@ -63,7 +63,7 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
                 onRefresh: viewModel.loadContent,
                 child: AnimatedBuilder(
                   animation: viewModel.loadingNotifier,
-                  builder: (_, __) {
+                  builder: (_, _) {
                     if (viewModel.isLoading) return const LoadingPlaceholder();
 
                     return _renderContent();

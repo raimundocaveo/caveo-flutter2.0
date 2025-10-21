@@ -50,12 +50,17 @@ class SubscriptionView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(l10n.signatureTitle, style: AppFonts.golosTextMedium(18, AppColors.white)),
-        flexibleSpace: Container(decoration: CaveoGradients.baseGradient(context)),
+        title: Text(
+          l10n.signatureTitle,
+          style: AppFonts.golosTextMedium(18, AppColors.white),
+        ),
+        flexibleSpace: Container(
+          decoration: CaveoGradients.baseGradient(context),
+        ),
       ),
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) {
             return const LoadingPlaceholder();
           }
@@ -67,7 +72,8 @@ class SubscriptionView extends StatelessWidget {
                 const Spacer(),
                 EmptyPlaceholder(
                   isSubscription: true,
-                  message: viewModel.message ?? l10n.canceledSubscriptionMessage,
+                  message:
+                      viewModel.message ?? l10n.canceledSubscriptionMessage,
                 ),
                 const Spacer(),
                 const SizedBox(height: 16),

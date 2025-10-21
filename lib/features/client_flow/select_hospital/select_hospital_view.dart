@@ -42,7 +42,7 @@ class SelectHospitalView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: AnimatedBuilder(
           animation: viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             if (viewModel.isLoading) return const LoadingPlaceholder();
 
             return Column(
@@ -61,7 +61,8 @@ class SelectHospitalView extends StatelessWidget {
                 const SizedBox(height: 24),
                 Text(
                   l10n.selectHospitaClientsLabel(
-                      viewModel.clientItemViewModels.length),
+                    viewModel.clientItemViewModels.length,
+                  ),
                   style: AppFonts.golosTextMedium(14, AppColors.lightGrey),
                 ),
                 const SizedBox(height: 16),

@@ -75,7 +75,7 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: widget.viewModel,
-      builder: (_, __) {
+      builder: (_, _) {
         return Scaffold(
           backgroundColor: Tokens.colors.neutral.s50,
           appBar: AppBar(

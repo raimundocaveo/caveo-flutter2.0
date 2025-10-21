@@ -18,18 +18,18 @@ class InvoiceListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<PagingState<int, InvoiceListItem>>(
       valueListenable: viewModel.pagingController,
-      builder: (_, state, __) {
+      builder: (_, state, _) {
         final isLoading = state.status == PagingStatus.loadingFirstPage;
         if (isLoading) {
           return _buildSkeletonList();
         }
         return PagedListView<int, InvoiceListItem>.separated(
-          separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
+          separatorBuilder: (_, _) => SizedBox(height: Tokens.spacing.s12),
           pagingController: viewModel.pagingController,
           builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
             animateTransitions: true,
             transitionDuration: const Duration(milliseconds: 600),
-            itemBuilder: (_, item, __) => InvoiceContainerWidget(
+            itemBuilder: (_, item, _) => InvoiceContainerWidget(
               expectedDate: item.expectedDate,
               enterpriseName: item.businessPayer.name,
               amount: item.total.toMoney(),
@@ -39,9 +39,7 @@ class InvoiceListWidget extends StatelessWidget {
                 Navigator.pushNamed(
                   context,
                   AppRoutes.invoiceDetail,
-                  arguments: {
-                    'id': item.id,
-                  },
+                  arguments: {'id': item.id},
                 );
               },
             ),
@@ -58,7 +56,7 @@ class InvoiceListWidget extends StatelessWidget {
       itemCount: 5,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      separatorBuilder: (_, __) => SizedBox(height: Tokens.spacing.s12),
+      separatorBuilder: (_, _) => SizedBox(height: Tokens.spacing.s12),
       itemBuilder: (_, index) => Skeletonizer(
         child: InvoiceContainerWidget(
           id: index.toString(),

@@ -15,7 +15,8 @@ abstract class SignatureViewModelProtocol extends ChangeNotifier {
   void updateWebViewController(WebViewController controller);
 }
 
-class SignatureView<ViewModel extends SignatureViewModelProtocol> extends StatelessWidget {
+class SignatureView<ViewModel extends SignatureViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const SignatureView({super.key, required this.viewModel});
@@ -34,7 +35,7 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol> extends Statel
       title: l10n.signatureTitle,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) {
             return const LoadingPlaceholder();
           }
@@ -57,5 +58,4 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol> extends Statel
   }
 }
 
-class JavascriptMode {
-}
+class JavascriptMode {}

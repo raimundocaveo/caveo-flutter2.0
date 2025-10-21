@@ -51,13 +51,10 @@ class _LoadingScreenState extends State<LoadingScreen> {
   void _onStateChanged() {
     if (widget.command.value.isSuccess && !_navigated && mounted) {
       _navigated = true;
-      Future.delayed(
-        const Duration(seconds: 2),
-        () {
-          if (!mounted) return;
-          widget.onCallback();
-        },
-      );
+      Future.delayed(const Duration(seconds: 2), () {
+        if (!mounted) return;
+        widget.onCallback();
+      });
     }
   }
 
@@ -105,7 +102,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
       body: Center(
         child: AnimatedBuilder(
           animation: widget.listenable,
-          builder: (_, __) {
+          builder: (_, _) {
             return Padding(
               padding: EdgeInsets.all(Tokens.spacing.s20),
               child: Column(
@@ -153,10 +150,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
 class _SuccessState extends StatelessWidget {
   final String title;
   final String description;
-  const _SuccessState({
-    required this.title,
-    required this.description,
-  });
+  const _SuccessState({required this.title, required this.description});
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -164,8 +158,9 @@ class _SuccessState extends StatelessWidget {
       children: [
         Text(
           title,
-          style: Tokens.typography.heading01Bold
-              .copyWith(color: Tokens.colors.neutralDark.s600),
+          style: Tokens.typography.heading01Bold.copyWith(
+            color: Tokens.colors.neutralDark.s600,
+          ),
           textAlign: TextAlign.center,
         ),
         SizedBox(height: Tokens.spacing.s12),
@@ -184,10 +179,7 @@ class _SuccessState extends StatelessWidget {
 class _ErrorState extends StatelessWidget {
   final String title;
   final String description;
-  const _ErrorState({
-    required this.title,
-    required this.description,
-  });
+  const _ErrorState({required this.title, required this.description});
   @override
   Widget build(BuildContext context) {
     final viewModel = context.watch<HelpButtonViewModel>();
@@ -197,8 +189,9 @@ class _ErrorState extends StatelessWidget {
       children: [
         Text(
           title,
-          style: Tokens.typography.heading01Bold
-              .copyWith(color: Tokens.colors.neutralDark.s600),
+          style: Tokens.typography.heading01Bold.copyWith(
+            color: Tokens.colors.neutralDark.s600,
+          ),
           textAlign: TextAlign.center,
         ),
         SizedBox(height: Tokens.spacing.s12),
@@ -228,7 +221,7 @@ class _ErrorState extends StatelessWidget {
           onPressed: () {
             Navigator.of(context).pop();
           },
-        )
+        ),
       ],
     );
   }

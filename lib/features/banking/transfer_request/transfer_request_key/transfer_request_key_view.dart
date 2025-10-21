@@ -51,8 +51,9 @@ class TransferRequestKeyOption extends StatelessWidget {
         }),
       ),
       child: RadioListTile<String>(
-        visualDensity:
-            const VisualDensity(horizontal: VisualDensity.minimumDensity),
+        visualDensity: const VisualDensity(
+          horizontal: VisualDensity.minimumDensity,
+        ),
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -88,31 +89,33 @@ class TransferRequestKeyView extends StatelessWidget {
       title: 'Pix',
       body: RefreshIndicator(
         onRefresh: () => viewModel.loadContent(),
-        child: LayoutBuilder(builder: (_, constraints) {
-          return AnimatedBuilder(
-            animation: viewModel,
-            builder: (_, __) {
-              if (viewModel.isLoading) return const LoadingPlaceholder();
+        child: LayoutBuilder(
+          builder: (_, constraints) {
+            return AnimatedBuilder(
+              animation: viewModel,
+              builder: (_, _) {
+                if (viewModel.isLoading) return const LoadingPlaceholder();
 
-              return Stack(
-                children: [
-                  ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    children: [
-                      const SizedBox(height: 26),
-                      _buildTitle(),
-                      const SizedBox(height: 20),
-                      _buildKeyOptions(),
-                      const SizedBox(height: 24),
-                      _buildFooterText(),
-                    ],
-                  ),
-                  _buildFloatingButton(),
-                ],
-              );
-            },
-          );
-        }),
+                return Stack(
+                  children: [
+                    ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        const SizedBox(height: 26),
+                        _buildTitle(),
+                        const SizedBox(height: 20),
+                        _buildKeyOptions(),
+                        const SizedBox(height: 24),
+                        _buildFooterText(),
+                      ],
+                    ),
+                    _buildFloatingButton(),
+                  ],
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }
@@ -152,10 +155,10 @@ class TransferRequestKeyView extends StatelessWidget {
           final keyValue = type == TransferKeyType.cpf
               ? viewModel.pixCPFOption
               : type == TransferKeyType.email
-                  ? viewModel.pixEmailOption
-                  : type == TransferKeyType.phone
-                      ? viewModel.pixPhoneOption
-                      : null;
+              ? viewModel.pixEmailOption
+              : type == TransferKeyType.phone
+              ? viewModel.pixPhoneOption
+              : null;
           return RadioTheme(
             data: RadioThemeData(
               fillColor: WidgetStateProperty.resolveWith((states) {
@@ -166,8 +169,9 @@ class TransferRequestKeyView extends StatelessWidget {
               }),
             ),
             child: RadioListTile<String>(
-              visualDensity:
-                  const VisualDensity(horizontal: VisualDensity.minimumDensity),
+              visualDensity: const VisualDensity(
+                horizontal: VisualDensity.minimumDensity,
+              ),
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -181,7 +185,9 @@ class TransferRequestKeyView extends StatelessWidget {
                   Text(
                     keyValue ?? '',
                     style: AppFonts.golosTextRegular(
-                        14, AppColors.baseGreySubtitle),
+                      14,
+                      AppColors.baseGreySubtitle,
+                    ),
                   ),
                 ],
               ),
@@ -193,13 +199,14 @@ class TransferRequestKeyView extends StatelessWidget {
                   (e) => e.label == value,
                 );
                 viewModel.updateSelectedKeyType(
-                    selectedKeyType, keyValue ?? '');
+                  selectedKeyType,
+                  keyValue ?? '',
+                );
                 _focusNode.unfocus();
               },
             ),
           );
-        })
-          ..toList(),
+        })..toList(),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: TextField(
@@ -209,7 +216,8 @@ class TransferRequestKeyView extends StatelessWidget {
               TextEditingValue(
                 text: viewModel.inputValue,
                 selection: TextSelection.collapsed(
-                    offset: viewModel.inputValue.length),
+                  offset: viewModel.inputValue.length,
+                ),
               ),
             ),
             decoration: InputDecoration(
@@ -234,10 +242,7 @@ class TransferRequestKeyView extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 24),
       child: Text(
         'Texto do rodapé',
-        style: TextStyle(
-          color: AppColors.baseGreySubtitle,
-          fontSize: 14,
-        ),
+        style: TextStyle(color: AppColors.baseGreySubtitle, fontSize: 14),
       ),
     );
   }

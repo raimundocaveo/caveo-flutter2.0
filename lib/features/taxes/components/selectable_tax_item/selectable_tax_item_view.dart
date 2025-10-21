@@ -17,11 +17,18 @@ abstract class SelectableTaxItemViewModelProtocol with ChangeNotifier {
   void didUpdateSelection(bool? isSelected);
 }
 
-class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol> extends StatelessWidget {
+class SelectableTaxItemView<
+  ViewModel extends SelectableTaxItemViewModelProtocol
+>
+    extends StatelessWidget {
   final ViewModel viewModel;
   final void Function(int id) onPressed;
 
-  const SelectableTaxItemView({super.key, required this.viewModel, required this.onPressed});
+  const SelectableTaxItemView({
+    super.key,
+    required this.viewModel,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -45,21 +52,31 @@ class SelectableTaxItemView<ViewModel extends SelectableTaxItemViewModelProtocol
                 const SizedBox(height: 4),
                 AnimatedBuilder(
                   animation: viewModel,
-                  builder: (_, __) {
+                  builder: (_, _) {
                     return Row(
                       children: [
                         Checkbox(
                           value: viewModel.isSelected,
                           onChanged: _didUpdateSelection,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                          visualDensity: const VisualDensity(vertical: -4, horizontal: -4),
-                          fillColor: WidgetStateProperty.resolveWith<Color>((states) {
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          visualDensity: const VisualDensity(
+                            vertical: -4,
+                            horizontal: -4,
+                          ),
+                          fillColor: WidgetStateProperty.resolveWith<Color>((
+                            states,
+                          ) {
                             return ApplicationColors.green;
                           }),
                         ),
                         Text(
                           viewModel.status,
-                          style: AppFonts.golosTextRegular(12, AppColors.lightGrey),
+                          style: AppFonts.golosTextRegular(
+                            12,
+                            AppColors.lightGrey,
+                          ),
                         ),
                       ],
                     );

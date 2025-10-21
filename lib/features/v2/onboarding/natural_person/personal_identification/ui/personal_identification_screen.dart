@@ -35,8 +35,10 @@ class _PersonalIdentificationScreenState
       ),
     );
 
-    viewModel =
-        Provider.of<PersonalIdentificationViewModel>(context, listen: false);
+    viewModel = Provider.of<PersonalIdentificationViewModel>(
+      context,
+      listen: false,
+    );
 
     viewModel.selectFileCommand.addListener(_listenable);
     viewModel.kycCommand.addListener(_listenableOCR);
@@ -44,8 +46,9 @@ class _PersonalIdentificationScreenState
 
   void _listenable() {
     if (viewModel.selectFileCommand.value.isSuccess) {
-      Navigator.of(context)
-          .pushNamed('/onboarding/personal_document/validating');
+      Navigator.of(
+        context,
+      ).pushNamed('/onboarding/personal_document/validating');
     }
 
     if (viewModel.selectFileCommand.value.isFailure) {
@@ -69,8 +72,9 @@ class _PersonalIdentificationScreenState
         ),
       );
 
-      Navigator.of(context)
-          .pushNamed('/onboarding/personal_document/validating/success');
+      Navigator.of(
+        context,
+      ).pushNamed('/onboarding/personal_document/validating/success');
     }
 
     if (viewModel.kycCommand.value.isFailure) {
@@ -120,10 +124,7 @@ class _PersonalIdentificationScreenState
         ),
       ),
       body: const Column(
-        children: [
-          PersonalDocumentVerificationWidget(),
-          SizedBox(height: 24),
-        ],
+        children: [PersonalDocumentVerificationWidget(), SizedBox(height: 24)],
       ),
       bottomNavigation: const _BottomNavigation(),
     );
@@ -144,23 +145,24 @@ class _BottomNavigation extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: ListenableBuilder(
-                listenable: viewModel.kycCommand,
-                builder: (context, snapshot) {
-                  return ButtonWidget(
-                    isLoading: viewModel.kycCommand.value.isRunning,
-                    onPressed: () {
-                      viewModel.kycCommand.execute();
-                    },
-                    text: 'Tirar foto do documento',
-                  );
-                }),
+              listenable: viewModel.kycCommand,
+              builder: (context, snapshot) {
+                return ButtonWidget(
+                  isLoading: viewModel.kycCommand.value.isRunning,
+                  onPressed: () {
+                    viewModel.kycCommand.execute();
+                  },
+                  text: 'Tirar foto do documento',
+                );
+              },
+            ),
           ),
           const SizedBox(height: 8),
           viewModel.isIdCard
               ? const SizedBox.shrink()
               : ListenableBuilder(
                   listenable: viewModel.selectFileCommand,
-                  builder: (_, __) {
+                  builder: (_, _) {
                     return SizedBox(
                       width: double.infinity,
                       child: ButtonWidget(
@@ -179,7 +181,7 @@ class _BottomNavigation extends StatelessWidget {
                       ),
                     );
                   },
-                )
+                ),
         ],
       ),
     );

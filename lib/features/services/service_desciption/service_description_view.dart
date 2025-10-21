@@ -42,7 +42,7 @@ class ServiceDescriptionView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: AnimatedBuilder(
           animation: viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             if (viewModel.isLoading) {
               return const LoadingPlaceholder();
             }
@@ -79,12 +79,14 @@ class ServiceDescriptionView extends StatelessWidget {
                             Text(
                               viewModel.serviceType,
                               style: AppFonts.golosTextMedium(
-                                  14, AppColors.blueHight),
+                                14,
+                                AppColors.blueHight,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
                 const SizedBox(height: 32),
@@ -103,15 +105,19 @@ class ServiceDescriptionView extends StatelessWidget {
                       decoration: InputDecoration(
                         hintText: l10n.serviceDescriptionWriteHereInputHint,
                         hintStyle: AppFonts.golosTextRegular(
-                            14, AppColors.lightGrey04),
+                          14,
+                          AppColors.lightGrey04,
+                        ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: AppColors.lightGrey04.withAlpha(128)),
+                            color: AppColors.lightGrey04.withAlpha(128),
+                          ),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: AppColors.blueHight.withAlpha(128)),
+                            color: AppColors.blueHight.withAlpha(128),
+                          ),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                       ),
@@ -137,7 +143,7 @@ class ServiceDescriptionView extends StatelessWidget {
       ),
       floatingActionButton: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return RoundedButton(
             label: l10n.serviceDescriptionContinueInputTitle,
             disabled: viewModel.isButtonDisabled,

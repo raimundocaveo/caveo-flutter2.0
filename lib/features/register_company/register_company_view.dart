@@ -72,7 +72,7 @@ class RegisterCompanyView extends StatelessWidget {
           },
           child: AnimatedBuilder(
             animation: viewModel,
-            builder: (_, __) {
+            builder: (_, _) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -100,12 +100,16 @@ class RegisterCompanyView extends StatelessWidget {
                         ListView(
                           children: [
                             Padding(
-                              padding:
-                                  const EdgeInsets.only(top: 20, bottom: 24),
+                              padding: const EdgeInsets.only(
+                                top: 20,
+                                bottom: 24,
+                              ),
                               child: Text(
                                 l10n.registerCompanyConfirmDataTitle,
                                 style: AppFonts.golosTextSemiBold(
-                                    16, AppColors.black),
+                                  16,
+                                  AppColors.black,
+                                ),
                               ),
                             ),
                             DetailRow(
@@ -118,8 +122,9 @@ class RegisterCompanyView extends StatelessWidget {
                               body: viewModel.activityDescription ?? '',
                               iconPath: Constants.icCompanyActivityPath,
                             ).visibility(
-                                viewModel.activityDescription?.isNotEmpty ??
-                                    false),
+                              viewModel.activityDescription?.isNotEmpty ??
+                                  false,
+                            ),
                             const SizedBox(height: 8),
                             DetailRow(
                               title: l10n.registerCompanyAddressTitle,
@@ -183,7 +188,7 @@ class RegisterCompanyView extends StatelessWidget {
                     ),
                     child: _buildTextInfoWidget(),
                   ),
-                  SizedBox(height: Tokens.spacing.s32)
+                  SizedBox(height: Tokens.spacing.s32),
                 ],
               );
             },

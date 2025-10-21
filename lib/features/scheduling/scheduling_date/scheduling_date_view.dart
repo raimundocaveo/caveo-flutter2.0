@@ -46,7 +46,6 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         surfaceTintColor: AppColors.transparent,
@@ -68,7 +67,7 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: ListenableBuilder(
           listenable: widget.viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             return AnimatedSwitcher(
               duration: const Duration(milliseconds: 500),
               child: widget.viewModel.firstStep
@@ -84,11 +83,12 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
         padding: const EdgeInsets.all(24),
         child: ListenableBuilder(
           listenable: widget.viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             return ButtonWidget(
-                text: widget.viewModel.buttonLabel,
-                onPressed: widget.viewModel.didTapNextStep,
-                isDisabled: widget.viewModel.isDisabled);
+              text: widget.viewModel.buttonLabel,
+              onPressed: widget.viewModel.didTapNextStep,
+              isDisabled: widget.viewModel.isDisabled,
+            );
           },
         ),
       ),
@@ -134,72 +134,75 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
 
   Widget get _dateSelectionWidget {
     final l10n = Localize.instance.l10n;
-  final textScale = MediaQuery.of(context).textScaler.scale(1.0);    return Padding(
-        padding: EdgeInsets.only(bottom: textScale > 1 ? 230 : 0),
-        child: Column(
-          key: const Key('date'),
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 20),
-            Text(
-              l10n.schedulingDateSelectDateLabel,
-              style: Tokens.typography.heading01Medium
-                  .copyWith(color: Tokens.colors.neutralDark.s700),
+    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
+    return Padding(
+      padding: EdgeInsets.only(bottom: textScale > 1 ? 230 : 0),
+      child: Column(
+        key: const Key('date'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 20),
+          Text(
+            l10n.schedulingDateSelectDateLabel,
+            style: Tokens.typography.heading01Medium.copyWith(
+              color: Tokens.colors.neutralDark.s700,
             ),
-            const SizedBox(height: 24),
-            OptionItem(
-              label: l10n.schedulingDateInformDateInputTitle,
-              resultLabel: widget.viewModel.date,
-              onTap: widget.viewModel.didTapDatePicker,
-              height: textScale > 1 ? textScale * 65 : 50,
-            ),
-            const SizedBox(height: 24),
-            InkWell(
-              onTap: () {},
-              child: Container(
-                height: textScale > 1 ? textScale * 70 : 50,
-                width: double.maxFinite,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  color: Tokens.colors.lightBackground.s500,
-                ),
-                child: Row(
-                  children: [
-                    const SizedBox(width: 20),
-                    Expanded(
-                        flex: 5,
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
-                            isExpanded: true,
-                            value: widget.viewModel.period,
-                            hint: SizedBox(
-                              width: double.infinity,
-                              child: Text(
-                                l10n.schedulingDateInformPeriodInputTitle,
-                                style: Tokens.typography.paragraph01Regular
-                                    .copyWith(
-                                        color: Tokens.colors.neutralDark.s500),
-                                softWrap: true,
-                                overflow: TextOverflow.visible,
+          ),
+          const SizedBox(height: 24),
+          OptionItem(
+            label: l10n.schedulingDateInformDateInputTitle,
+            resultLabel: widget.viewModel.date,
+            onTap: widget.viewModel.didTapDatePicker,
+            height: textScale > 1 ? textScale * 65 : 50,
+          ),
+          const SizedBox(height: 24),
+          InkWell(
+            onTap: () {},
+            child: Container(
+              height: textScale > 1 ? textScale * 70 : 50,
+              width: double.maxFinite,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: Tokens.colors.lightBackground.s500,
+              ),
+              child: Row(
+                children: [
+                  const SizedBox(width: 20),
+                  Expanded(
+                    flex: 5,
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        isExpanded: true,
+                        value: widget.viewModel.period,
+                        hint: SizedBox(
+                          width: double.infinity,
+                          child: Text(
+                            l10n.schedulingDateInformPeriodInputTitle,
+                            style: Tokens.typography.paragraph01Regular
+                                .copyWith(
+                                  color: Tokens.colors.neutralDark.s500,
+                                ),
+                            softWrap: true,
+                            overflow: TextOverflow.visible,
+                          ),
+                        ),
+                        icon: widget.viewModel.period.isNull()
+                            ? Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                size: 18,
+                                color: Tokens.colors.neutralDark.s500,
+                              )
+                            : const Padding(
+                                padding: EdgeInsets.only(left: 4),
+                                child: Icon(
+                                  Icons.check_rounded,
+                                  color: AppColors.green,
+                                ),
                               ),
-                            ),
-                            icon: widget.viewModel.period.isNull()
-                                ? Icon(
-                                    Icons.arrow_forward_ios_rounded,
-                                    size: 18,
-                                    color: Tokens.colors.neutralDark.s500,
-                                  )
-                                : const Padding(
-                                    padding: EdgeInsets.only(left: 4),
-                                    child: Icon(
-                                      Icons.check_rounded,
-                                      color: AppColors.green,
-                                    ),
-                                  ),
-                            onChanged: widget.viewModel.didTapPeriodPicker,
-                            focusNode: meuFocusNode,
-                            items: widget.viewModel.periodList
-                                .map<DropdownMenuItem<String>>((String value) {
+                        onChanged: widget.viewModel.didTapPeriodPicker,
+                        focusNode: meuFocusNode,
+                        items: widget.viewModel.periodList
+                            .map<DropdownMenuItem<String>>((String value) {
                               return DropdownMenuItem<String>(
                                 value: value,
                                 alignment: Alignment.centerLeft,
@@ -207,20 +210,23 @@ class _SchedulingDateViewState extends State<SchedulingDateView> {
                                   value,
                                   style: Tokens.typography.paragraph01Regular
                                       .copyWith(
-                                          color:
-                                              Tokens.colors.neutralDark.s500),
+                                        color: Tokens.colors.neutralDark.s500,
+                                      ),
                                   softWrap: true,
                                 ),
                               );
-                            }).toList(),
-                          ),
-                        )),
-                    const SizedBox(width: 16),
-                  ],
-                ),
+                            })
+                            .toList(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                ],
               ),
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 }

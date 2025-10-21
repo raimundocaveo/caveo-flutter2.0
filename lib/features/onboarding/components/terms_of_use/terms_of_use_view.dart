@@ -71,9 +71,9 @@ class TermsOfUseView extends StatelessWidget {
               ),
               child: Column(
                 children: viewModel.termsItemViewModels
-                    .map((viewModel) => TermsOfUseItemView(
-                          viewModel: viewModel,
-                        ))
+                    .map(
+                      (viewModel) => TermsOfUseItemView(viewModel: viewModel),
+                    )
                     .toList(),
               ),
             ),
@@ -102,7 +102,7 @@ class TermsOfUseView extends StatelessWidget {
             ),
             ListenableBuilder(
               listenable: viewModel,
-              builder: (context, __) {
+              builder: (context, _) {
                 final textScale = MediaQuery.textScalerOf(context).scale(1.0);
                 return Column(
                   children: [

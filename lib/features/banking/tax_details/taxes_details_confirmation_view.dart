@@ -40,11 +40,12 @@ abstract class TaxDetailViewModelProtocol with ChangeNotifier {
   void alertRecalculate();
   void payTax();
   Future<void> resendCode();
-  Future<void> confirm2faCode(
-      {required String code,
-      required String paymentKey,
-      required String accountId,
-      required String billCode});
+  Future<void> confirm2faCode({
+    required String code,
+    required String paymentKey,
+    required String accountId,
+    required String billCode,
+  });
   Future<bool> updateTaxStatus();
 }
 
@@ -70,10 +71,11 @@ class _TaxDetailViewState extends State<TaxDetailView> {
           onPressed: widget.viewModel.didTapGenerateBill,
           child: Text(
             'Download do boleto',
-            style: Tokens.typography.paragraph01Regular
-                .copyWith(color: Tokens.colors.brand.s600),
+            style: Tokens.typography.paragraph01Regular.copyWith(
+              color: Tokens.colors.brand.s600,
+            ),
           ),
-        )
+        ),
       ],
     );
   }
@@ -90,7 +92,7 @@ class _TaxDetailViewState extends State<TaxDetailView> {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: widget.viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (widget.viewModel.isLoading) {
                     return const LoadingPlaceholder();
                   }
@@ -100,25 +102,30 @@ class _TaxDetailViewState extends State<TaxDetailView> {
                       return Stack(
                         children: [
                           ListView(
-                            padding:
-                                const EdgeInsets.only(bottom: 80.0, top: 22.0),
+                            padding: const EdgeInsets.only(
+                              bottom: 80.0,
+                              top: 22.0,
+                            ),
                             children: [
                               const SelectableInputTile(
                                 label: 'Marcar como pago',
                                 isSelected: false,
                               ).visibility(viewModel.isUpdateVisible),
                               _renderRow(
-                                  title: 'Valor',
-                                  value: viewModel.amount,
-                                  icon: Constants.icBankMoneyPath),
+                                title: 'Valor',
+                                value: viewModel.amount,
+                                icon: Constants.icBankMoneyPath,
+                              ),
                               _renderRow(
-                                  title: 'Emissor',
-                                  value: viewModel.issuer,
-                                  icon: Constants.icBankOutline),
+                                title: 'Emissor',
+                                value: viewModel.issuer,
+                                icon: Constants.icBankOutline,
+                              ),
                               _renderRow(
-                                  title: 'Vencimento',
-                                  value: viewModel.dueDate,
-                                  icon: Constants.icCalendarPath),
+                                title: 'Vencimento',
+                                value: viewModel.dueDate,
+                                icon: Constants.icCalendarPath,
+                              ),
                               _renderStatus(
                                 title: 'Pagamento',
                                 status: viewModel.status,
@@ -126,21 +133,27 @@ class _TaxDetailViewState extends State<TaxDetailView> {
                                 icon: Constants.icPaperMoneyPath,
                               ),
                               _renderRow(
-                                      title: 'Data de Pagamento',
-                                      value: viewModel.paymentDate,
-                                      icon: Constants.icCalendarPath)
-                                  .visibility(viewModel.isPaymentDateAvailable),
+                                title: 'Data de Pagamento',
+                                value: viewModel.paymentDate,
+                                icon: Constants.icCalendarPath,
+                              ).visibility(viewModel.isPaymentDateAvailable),
                               Padding(
-                                padding:
-                                    const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                                padding: const EdgeInsets.fromLTRB(
+                                  20,
+                                  20,
+                                  20,
+                                  8,
+                                ),
                                 child: _renderAction(),
                               ),
-                              _renderBillcodeRow()
-                                  .visibility(viewModel.isBillcodeVisible),
+                              _renderBillcodeRow().visibility(
+                                viewModel.isBillcodeVisible,
+                              ),
                               _billDownload().visibility(
-                                  viewModel.status != TaxStatus.paid),
+                                viewModel.status != TaxStatus.paid,
+                              ),
                             ],
-                          )
+                          ),
                         ],
                       );
                     },
@@ -165,11 +178,7 @@ class _TaxDetailViewState extends State<TaxDetailView> {
           padding: const EdgeInsets.all(20.0),
           child: Row(
             children: [
-              SvgViewer(
-                height: 24,
-                assetPath: icon,
-                color: AppColors.grey,
-              ),
+              SvgViewer(height: 24, assetPath: icon, color: AppColors.grey),
               const SizedBox(width: 12.0),
               Text(
                 title,
@@ -179,15 +188,14 @@ class _TaxDetailViewState extends State<TaxDetailView> {
               Text(
                 value,
                 style: AppFonts.golosTextMedium(
-                    14, AppColors.baseGrayDarkerSubtitle),
+                  14,
+                  AppColors.baseGrayDarkerSubtitle,
+                ),
               ),
             ],
           ),
         ),
-        const Divider(
-          thickness: 1.0,
-          color: AppColors.baseGrayWithOpactity,
-        ),
+        const Divider(thickness: 1.0, color: AppColors.baseGrayWithOpactity),
       ],
     );
   }
@@ -204,11 +212,7 @@ class _TaxDetailViewState extends State<TaxDetailView> {
           padding: const EdgeInsets.all(24.0),
           child: Row(
             children: [
-              SvgViewer(
-                height: 24,
-                assetPath: icon,
-                color: AppColors.grey,
-              ),
+              SvgViewer(height: 24, assetPath: icon, color: AppColors.grey),
               const SizedBox(width: 12.0),
               Text(
                 title,
@@ -216,8 +220,10 @@ class _TaxDetailViewState extends State<TaxDetailView> {
               ),
               const Spacer(),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24.0,
+                  vertical: 8.0,
+                ),
                 decoration: BoxDecoration(
                   color: _badgeColor().withAlpha(30),
                   borderRadius: const BorderRadius.all(Radius.circular(100.0)),
@@ -230,10 +236,7 @@ class _TaxDetailViewState extends State<TaxDetailView> {
             ],
           ),
         ),
-        const Divider(
-          thickness: 1.0,
-          color: AppColors.baseGrayWithOpactity,
-        ),
+        const Divider(thickness: 1.0, color: AppColors.baseGrayWithOpactity),
       ],
     );
   }
@@ -369,9 +372,12 @@ class _SelectableInputTileState extends State<SelectableInputTile>
 
   Future<void> _handleTap() async {
     final confirmed = await BottomSheetHelper.showSimpleBottomSheet(
-        context: context,
-        viewModel:
-            Provider.of<TaxDetailViewModelProtocol>(context, listen: false));
+      context: context,
+      viewModel: Provider.of<TaxDetailViewModelProtocol>(
+        context,
+        listen: false,
+      ),
+    );
 
     if (!mounted || !confirmed) return;
 
@@ -453,7 +459,9 @@ class _SelectableInputTileState extends State<SelectableInputTile>
         onTap: _handleTap,
         child: Container(
           padding: EdgeInsets.symmetric(
-              horizontal: Tokens.spacing.s16, vertical: Tokens.spacing.s12),
+            horizontal: Tokens.spacing.s16,
+            vertical: Tokens.spacing.s12,
+          ),
           decoration: BoxDecoration(
             border: Border.all(
               color: hasConfirmed
@@ -468,8 +476,9 @@ class _SelectableInputTileState extends State<SelectableInputTile>
               Expanded(
                 child: Text(
                   hasConfirmed ? 'Imposto pago' : widget.label,
-                  style: Tokens.typography.paragraph01Regular
-                      .copyWith(color: Tokens.colors.neutral.s600),
+                  style: Tokens.typography.paragraph01Regular.copyWith(
+                    color: Tokens.colors.neutral.s600,
+                  ),
                 ),
               ),
               trailing,

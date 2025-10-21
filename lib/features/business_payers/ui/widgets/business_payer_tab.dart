@@ -25,8 +25,9 @@ class BusinessPayerTab extends StatefulWidget {
 class _BusinessPayerTabState extends State<BusinessPayerTab> {
   late final BusinessPayerViewModel _viewModel;
 
-  late final String? returnTo = (ModalRoute.of(context)?.settings.arguments
-      as Map<String, dynamic>?)?['returnTo'];
+  late final String? returnTo =
+      (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['returnTo'];
 
   @override
   void initState() {
@@ -38,9 +39,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
   Widget build(BuildContext context) {
     final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
     if (_viewModel.getBusinessPayerListCommand.value.isFailure) {
-      return const Center(
-        child: Text('Erro ao carregar clientes'),
-      );
+      return const Center(child: Text('Erro ao carregar clientes'));
     }
 
     return RefreshIndicator(
@@ -50,15 +49,13 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
             sliver: PagedSliverList<int, BusinessPayerItem>.separated(
-              separatorBuilder: (_, __) => Divider(
-                height: 1,
-                color: Tokens.colors.darkBackground.s50,
-              ),
+              separatorBuilder: (_, _) =>
+                  Divider(height: 1, color: Tokens.colors.darkBackground.s50),
               pagingController: _viewModel.pagingController,
               builderDelegate: PagedChildBuilderDelegate<BusinessPayerItem>(
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
-                itemBuilder: (_, item, __) => BusinessPayerItemWidget(
+                itemBuilder: (_, item, _) => BusinessPayerItemWidget(
                   onTap: () {
                     invoiceFormViewModel.updatePayer(
                       PayerEntity.createBusinessPayer(
@@ -80,10 +77,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
                     if (isCreating) {
                       _handleCreatingInvoice(
-                        Provider.of<InvoiceViewModel>(
-                          context,
-                          listen: false,
-                        ),
+                        Provider.of<InvoiceViewModel>(context, listen: false),
                       );
 
                       return;
@@ -109,10 +103,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
   void _handleCreatingInvoice(InvoiceViewModel invoiceViewModel) {
     if (invoiceViewModel.canChangeServiceCity) {
-      Navigator.pushNamed(
-        context,
-        AppRoutes.serviceProvisionCity,
-      );
+      Navigator.pushNamed(context, AppRoutes.serviceProvisionCity);
 
       return;
     }
@@ -123,9 +114,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
   Widget _buildLoadingIndicator() {
     return Padding(
       padding: EdgeInsets.only(top: Tokens.spacing.s16),
-      child: Center(
-        child: Lottie.asset(Constants.lottieLoadingPath),
-      ),
+      child: Center(child: Lottie.asset(Constants.lottieLoadingPath)),
     );
   }
 

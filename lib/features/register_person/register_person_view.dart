@@ -65,7 +65,7 @@ class RegisterPersonView extends StatelessWidget {
           },
           child: AnimatedBuilder(
             animation: viewModel,
-            builder: (_, __) {
+            builder: (_, _) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -101,7 +101,8 @@ class RegisterPersonView extends StatelessWidget {
                           keyboardType: TextInputType.number,
                         ),
                         AddressFormView(
-                            viewModel: viewModel.addressFormViewModel),
+                          viewModel: viewModel.addressFormViewModel,
+                        ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressNumber,
                           maxLength: 10,
@@ -148,7 +149,7 @@ class RegisterPersonView extends StatelessWidget {
                         : l10n.registerPersonContinueInputTitle,
                     isLoading: viewModel.isLoading,
                   ),
-                  SizedBox(height: Tokens.spacing.s32)
+                  SizedBox(height: Tokens.spacing.s32),
                 ],
               );
             },

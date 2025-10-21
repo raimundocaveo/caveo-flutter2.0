@@ -1754,7 +1754,9 @@ class LocalizationPt extends Localization {
 
   @override
   String clientFlowTotalCaractersIndicatorLabel(
-      Object caracters, Object totalCaracters) {
+    Object caracters,
+    Object totalCaracters,
+  ) {
     return '$caracters/$totalCaracters';
   }
 
@@ -2055,7 +2057,9 @@ class LocalizationPt extends Localization {
 
   @override
   String alertInvoiceIssuedMessage(
-      Object current_month, Object total_estimated_tribute) {
+    Object current_month,
+    Object total_estimated_tribute,
+  ) {
     return 'Até o momento, você tem cerca de $total_estimated_tribute em impostos a serem pagos no próximo mês.\n\nAs guias com os valores totais estarão disponíveis na aba Impostos até o dia 20 de $current_month para você pagar de forma simples e rápida.';
   }
 

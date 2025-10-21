@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -81,9 +80,7 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
       final desiredRoute = widget.desiredRoute;
 
       if (desiredRoute != null && desiredRoute.name != null) {
-        await Navigator.of(context).pushReplacementNamed(
-          desiredRoute.name!,
-        );
+        await Navigator.of(context).pushReplacementNamed(desiredRoute.name!);
 
         return;
       }
@@ -147,21 +144,19 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
                       SizedBox(height: Tokens.spacing.s20),
                       ValueListenableBuilder(
                         valueListenable: viewModel.loadCommand,
-                        builder: (context, _, __) {
+                        builder: (context, _, _) {
                           final mediaQuery = MediaQuery.of(context);
 
                           if (viewModel.loadCommand.value.isRunning) {
                             return SizedBox(
                               height: mediaQuery.size.height * 0.5,
-                              child: const Center(
-                                child: LoadingPlaceholder(),
-                              ),
+                              child: const Center(child: LoadingPlaceholder()),
                             );
                           }
 
                           return _buildTermsList(viewModel);
                         },
-                      )
+                      ),
                     ],
                   ),
                 ),

@@ -24,10 +24,10 @@ class StatementsView extends StatelessWidget {
   const StatementsView({super.key, required this.viewModel});
 
   String _formatDate(DateTime date) {
-    return DateFormat('dd MMM', 'pt_BR')
-        .format(date)
-        .toUpperCase()
-        .replaceAll('.', '');
+    return DateFormat(
+      'dd MMM',
+      'pt_BR',
+    ).format(date).toUpperCase().replaceAll('.', '');
   }
 
   String _formatValue(double value) {
@@ -51,7 +51,7 @@ class StatementsView extends StatelessWidget {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Consumer<StatementsViewModelProtocol>(
@@ -74,12 +74,15 @@ class StatementsView extends StatelessWidget {
                                 return Column(
                                   children: [
                                     InkWell(
-                    splashColor:
-                      statement.color.withAlpha((0.2 * 255).toInt()),
-                    highlightColor:
-                      statement.color.withAlpha((0.1 * 255).toInt()),
-                                      onTap: () =>
-                                          viewModel.didTapTax(statement.transactionKey),
+                                      splashColor: statement.color.withAlpha(
+                                        (0.2 * 255).toInt(),
+                                      ),
+                                      highlightColor: statement.color.withAlpha(
+                                        (0.1 * 255).toInt(),
+                                      ),
+                                      onTap: () => viewModel.didTapTax(
+                                        statement.transactionKey,
+                                      ),
                                       child: ListTile(
                                         titleAlignment:
                                             ListTileTitleAlignment.center,
@@ -87,8 +90,9 @@ class StatementsView extends StatelessWidget {
                                           width: 40,
                                           height: 40,
                                           decoration: BoxDecoration(
-                      color: statement.color
-                        .withAlpha((0.1 * 255).toInt()),
+                                            color: statement.color.withAlpha(
+                                              (0.1 * 255).toInt(),
+                                            ),
                                             shape: BoxShape.circle,
                                           ),
                                           child: Center(
@@ -102,45 +106,51 @@ class StatementsView extends StatelessWidget {
                                         title: Text(
                                           statement.type.descriptionPtBr,
                                           style: AppFonts.golosTextMedium(
-                                              16, AppColors.baseGrey),
+                                            16,
+                                            AppColors.baseGrey,
+                                          ),
                                         ),
                                         subtitle: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                                statement
-                                                    .beneficiaryOrPayerName,
-                                                style:
-                                                    AppFonts.golosTextRegular(
-                                                        12,
-                                                        AppColors
-                                                            .baseGrayTitle)),
+                                              statement.beneficiaryOrPayerName,
+                                              style: AppFonts.golosTextRegular(
+                                                12,
+                                                AppColors.baseGrayTitle,
+                                              ),
+                                            ),
                                             const SizedBox(height: 4),
                                             Text(
-                                              _formatValue(statement
-                                                  .transactionAmount
-                                                  .toDouble()),
+                                              _formatValue(
+                                                statement.transactionAmount
+                                                    .toDouble(),
+                                              ),
                                               style: AppFonts.golosTextRegular(
-                                                  12, AppColors.baseGrey),
+                                                12,
+                                                AppColors.baseGrey,
+                                              ),
                                             ),
                                           ],
                                         ),
                                         trailing: Text(
                                           _formatDate(statement.createdAt),
                                           style: const TextStyle(
-                                              color: Colors.grey),
+                                            color: Colors.grey,
+                                          ),
                                         ),
                                         isThreeLine: true,
                                         dense: true,
                                       ),
                                     ),
                                     Divider(
-                    color:
-                      AppColors.baseGrey.withAlpha((0.1 * 255).toInt()),
+                                      color: AppColors.baseGrey.withAlpha(
+                                        (0.1 * 255).toInt(),
+                                      ),
                                       thickness: 1,
                                       height: 1,
-                                    )
+                                    ),
                                   ],
                                 );
                               },

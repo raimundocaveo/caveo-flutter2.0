@@ -58,9 +58,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         metadata: LoggerMetadata(
           resource: 'OnboardingScreenV2',
           additionalData: {'action': 'get_user_data'},
-          response: {
-            'error': exception.error,
-          },
+          response: {'error': exception.error},
         ),
       );
 
@@ -107,8 +105,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           response: {
             'next_screen': result.value,
             'current_step': viewModel.onboardingModel.currentStep.toString(),
-            'current_answer':
-                viewModel.onboardingModel.currentAnswer.toString(),
+            'current_answer': viewModel.onboardingModel.currentAnswer
+                .toString(),
           },
         ),
       );
@@ -125,8 +123,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           additionalData: {'action': 'send_documents'},
           response: {
             'current_step': viewModel.onboardingModel.currentStep.toString(),
-            'current_answer':
-                viewModel.onboardingModel.currentAnswer.toString(),
+            'current_answer': viewModel.onboardingModel.currentAnswer
+                .toString(),
           },
         ),
       );
@@ -174,8 +172,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           additionalData: {'action': 'load_onboarding_data'},
           response: {
             'current_step': viewModel.onboardingModel.currentStep.toString(),
-            'current_answer':
-                viewModel.onboardingModel.currentAnswer.toString(),
+            'current_answer': viewModel.onboardingModel.currentAnswer
+                .toString(),
             'has_banking_term': viewModel.onboardingModel.bankingTerm != null,
           },
         ),
@@ -210,14 +208,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(),
-          )
+          ),
         ],
       ),
       body: RefreshIndicator(
         onRefresh: viewModel.loadCommand.execute,
         child: AnimatedBuilder(
           animation: viewModel.loadCommand,
-          builder: (_, __) {
+          builder: (_, _) {
             if (viewModel.loadCommand.value.isRunning) {
               return const LoadingPlaceholder();
             }
@@ -230,16 +228,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Olá, ${viewModel.user?.name ?? '-'}',
-                          style: Tokens.typography.heading02Regular
-                              .copyWith(color: Tokens.colors.neutralDark.s400)),
+                      Text(
+                        'Olá, ${viewModel.user?.name ?? '-'}',
+                        style: Tokens.typography.heading02Regular.copyWith(
+                          color: Tokens.colors.neutralDark.s400,
+                        ),
+                      ),
                       SizedBox(height: Tokens.spacing.s4),
                       Text(
-                          'Vamos começar a abrir a sua\n'
-                          'empresa? Tudo acontece por aqui! É\n'
-                          'só seguir os passos abaixo.',
-                          style: Tokens.typography.heading01Bold
-                              .copyWith(color: Tokens.colors.neutralDark.s500)),
+                        'Vamos começar a abrir a sua\n'
+                        'empresa? Tudo acontece por aqui! É\n'
+                        'só seguir os passos abaixo.',
+                        style: Tokens.typography.heading01Bold.copyWith(
+                          color: Tokens.colors.neutralDark.s500,
+                        ),
+                      ),
                       SizedBox(height: Tokens.spacing.s24),
                       OnboardingTimelineWidget(
                         currentStep: viewModel.onboardingModel.currentStep,
@@ -260,11 +263,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               viewModel.loadCommand,
               viewModel.sendDocumentsCommand,
             ]),
-            builder: (_, __) {
+            builder: (_, _) {
               return SafeArea(
-                minimum: const EdgeInsets.only(
-                  bottom: 14,
-                ),
+                minimum: const EdgeInsets.only(bottom: 14),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -313,19 +314,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       text:
                                           'Declaro que li e estou de acordo com os ',
                                       style: Tokens
-                                          .typography.paragraph02Regular
+                                          .typography
+                                          .paragraph02Regular
                                           .copyWith(
-                                        color: Tokens.colors.neutralDark.s500,
-                                      ),
+                                            color:
+                                                Tokens.colors.neutralDark.s500,
+                                          ),
                                     ),
                                     TextSpan(
                                       text: 'termos de abertura',
                                       style: Tokens
-                                          .typography.paragraph02Regular
+                                          .typography
+                                          .paragraph02Regular
                                           .copyWith(
-                                        color: Tokens.colors.neutralDark.s500,
-                                        decoration: TextDecoration.underline,
-                                      ),
+                                            color:
+                                                Tokens.colors.neutralDark.s500,
+                                            decoration:
+                                                TextDecoration.underline,
+                                          ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
                                           LoggerService.info(
@@ -334,19 +340,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                               resource: 'OnboardingScreenV2',
                                               userId: viewModel.user?.userId,
                                               additionalData: {
-                                                'action': 'view_terms'
+                                                'action': 'view_terms',
                                               },
                                               response: {
                                                 'terms_id': viewModel
                                                     .onboardingModel
                                                     .bankingTerm
-                                                    ?.id
+                                                    ?.id,
                                               },
                                             ),
                                           );
 
                                           final bankingTerm = viewModel
-                                              .onboardingModel.bankingTerm;
+                                              .onboardingModel
+                                              .bankingTerm;
 
                                           if (bankingTerm == null) {
                                             LoggerService.warn(
@@ -354,7 +361,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                               metadata: const LoggerMetadata(
                                                 resource: 'OnboardingScreenV2',
                                                 additionalData: {
-                                                  'action': 'view_terms'
+                                                  'action': 'view_terms',
                                                 },
                                               ),
                                             );
@@ -372,10 +379,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                       text:
                                           ' da conta de pagamento PJ da Caveo.',
                                       style: Tokens
-                                          .typography.paragraph02Regular
+                                          .typography
+                                          .paragraph02Regular
                                           .copyWith(
-                                        color: Tokens.colors.neutralDark.s500,
-                                      ),
+                                            color:
+                                                Tokens.colors.neutralDark.s500,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -385,8 +394,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                     ).visibility(
-                        viewModel.onboardingModel.bankingTerm != null &&
-                            !viewModel.loadCommand.value.isRunning),
+                      viewModel.onboardingModel.bankingTerm != null &&
+                          !viewModel.loadCommand.value.isRunning,
+                    ),
                     SizedBox(height: Tokens.spacing.s20),
                     ButtonWidget(
                       text: 'Enviar documentação',
@@ -399,10 +409,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             additionalData: {'action': 'send_documents_button'},
                             response: {
                               'current_step': viewModel
-                                  .onboardingModel.currentStep
+                                  .onboardingModel
+                                  .currentStep
                                   .toString(),
                               'current_answer': viewModel
-                                  .onboardingModel.currentAnswer
+                                  .onboardingModel
+                                  .currentAnswer
                                   .toString(),
                               'terms_checked': _isTermsChecked,
                               'has_banking_term':
@@ -415,12 +427,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       },
                       isDisabled:
                           viewModel.sendDocumentsCommand.value.isRunning ||
-                              viewModel.loadCommand.value.isRunning ||
-                              (viewModel.onboardingModel.bankingTerm != null &&
-                                  !_isTermsChecked),
+                          viewModel.loadCommand.value.isRunning ||
+                          (viewModel.onboardingModel.bankingTerm != null &&
+                              !_isTermsChecked),
                       isLoading:
                           viewModel.sendDocumentsCommand.value.isRunning ||
-                              viewModel.loadCommand.value.isRunning,
+                          viewModel.loadCommand.value.isRunning,
                     ).visibility(!viewModel.loadCommand.value.isRunning),
                   ],
                 ),

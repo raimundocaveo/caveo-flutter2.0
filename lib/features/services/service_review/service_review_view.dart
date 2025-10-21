@@ -51,7 +51,7 @@ class ServiceReviewView extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: viewModel,
-      builder: (_, __) {
+      builder: (_, _) {
         return DefaultNewScaffold(
           autoResize: true,
           title: 'Agenda de plantões',
@@ -141,7 +141,7 @@ class ServiceReviewView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   _statusWidget,
-                  const SizedBox(height: 160)
+                  const SizedBox(height: 160),
                 ],
               ),
             ),

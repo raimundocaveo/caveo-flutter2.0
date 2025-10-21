@@ -7,7 +7,9 @@ import '../../../../support/placeholders/loading_placeholder.dart';
 import 'components/monthly_service_item.dart';
 import 'components/monthly_service_list/monthly_service_list.dart';
 
-abstract class MonthlyServicesViewModelProtocol with ChangeNotifier implements MonthlyServiceItemDelegate {
+abstract class MonthlyServicesViewModelProtocol
+    with ChangeNotifier
+    implements MonthlyServiceItemDelegate {
   List<(String, MonthlyServiceListViewModelProtocol)> get tabs;
   bool get isLoading;
 
@@ -20,7 +22,11 @@ abstract class MonthlyServicesViewModelProtocol with ChangeNotifier implements M
 class MonthlyServicesView extends StatelessWidget {
   final TabController tabController;
   final MonthlyServicesViewModelProtocol viewModel;
-  const MonthlyServicesView({super.key, required this.tabController, required this.viewModel});
+  const MonthlyServicesView({
+    super.key,
+    required this.tabController,
+    required this.viewModel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +58,7 @@ class MonthlyServicesView extends StatelessWidget {
           Expanded(
             child: AnimatedBuilder(
               animation: viewModel,
-              builder: ((_, __) {
+              builder: ((_, _) {
                 if (viewModel.isLoading) return const LoadingPlaceholder();
                 return TabBarView(
                   controller: tabController,
