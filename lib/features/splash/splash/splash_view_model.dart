@@ -9,7 +9,6 @@ import '../../../shared/services/storage_service.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/force_update.dart';
 import '../../../support/utils/session_manager.dart';
-import '../../../support/utils/tracking_handler.dart';
 import '../../permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../../terms/repositories/terms_repository.dart';
 import 'splash_view_controller.dart';
@@ -33,8 +32,6 @@ class SplashViewModel extends SplashProtocol {
 
       ForceUpdate.instance.verifyVersion(
         success: () async {
-          await TrackingHandler.initTrackingRequest(context);
-
           if (!context.mounted) return;
 
           if (!sessionManager.hasSession) {
@@ -87,16 +84,5 @@ class SplashViewModel extends SplashProtocol {
     } on Exception catch (_) {
       return hasTerms;
     }
-  }
-
-  @override
-  Future<bool> verifyIfHasPermissions() async {
-    final activityPermission = permissionsViewModel.activityPermissionStatus.statusGranted;
-
-    final allRequiredPermissionsGranted = Platform.isIOS ? activityPermission : true;
-
-    if (allRequiredPermissionsGranted) return true;
-
-    return false;
   }
 }

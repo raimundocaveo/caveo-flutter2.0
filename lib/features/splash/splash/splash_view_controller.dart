@@ -20,7 +20,6 @@ abstract class SplashProtocol extends SplashViewModelProtocol {
   Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
-  Future<bool> verifyIfHasPermissions();
   Future<bool> verifyIfHasTerms();
 }
 

@@ -1,6 +1,4 @@
 PODS:
-  - app_tracking_transparency (0.0.1):
-    - Flutter
   - datadog_flutter_plugin (0.0.1):
     - DatadogCore (= 2.30.1)
     - DatadogCrashReporting (= 2.30.1)
@@ -343,7 +341,6 @@ PODS:
     - GoogleMLKit/FaceDetection (~> 8.0)
 
 DEPENDENCIES:
-  - app_tracking_transparency (from `.symlinks/plugins/app_tracking_transparency/ios`)
   - datadog_flutter_plugin (from `.symlinks/plugins/datadog_flutter_plugin/ios`)
   - device_info_plus (from `.symlinks/plugins/device_info_plus/ios`)
   - file_picker (from `.symlinks/plugins/file_picker/ios`)
@@ -423,8 +420,6 @@ SPEC REPOS:
     - SwiftyGif
 
 EXTERNAL SOURCES:
-  app_tracking_transparency:
-    :path: ".symlinks/plugins/app_tracking_transparency/ios"
   datadog_flutter_plugin:
     :path: ".symlinks/plugins/datadog_flutter_plugin/ios"
   device_info_plus:
@@ -485,7 +480,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/webview_flutter_wkwebview/darwin"
 
 SPEC CHECKSUMS:
-  app_tracking_transparency: 3d84f147f67ca82d3c15355c36b1fa6b66ca7c92
   datadog_flutter_plugin: 8cbbf0d89820bc9db1fa48e02bb87ee92d55d59c
   DatadogCore: c09c6b3345d200ad8df6b8424562afc4c274d85e
   DatadogCrashReporting: 19c67670fe9ee01cc4cbc3c859d6c69dc6344e9e

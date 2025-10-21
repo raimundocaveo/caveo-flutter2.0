@@ -1,5 +1,6 @@
 import UIKit
 import Flutter
+import GeneratedPluginRegistrant
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {

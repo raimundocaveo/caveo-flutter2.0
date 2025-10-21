@@ -15,7 +15,6 @@ import 'support/remote_config/remote_config_provider.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Inicialize o ConfigProvider antes de qualquer acesso a configs
   ConfigProvider.init();
 
   await Firebase.initializeApp(
@@ -24,30 +23,34 @@ Future<void> main() async {
 
   await RemoteConfigProvider.instance.initialize();
 
-  // Inicialize o Datadog com a configuração correta para o ambiente
   await datadog.DatadogSdk.runApp(
-      DatadogConfig.configuration, datadog.TrackingConsent.granted, () async {
-    LoggerService.initialize(
-      config: EnvironmentConfig.createLoggerConfig(),
-      datadogSdk: datadog.DatadogSdk.instance,
-    );
+    DatadogConfig.configuration,
+    datadog.TrackingConsent.granted,
+    () async => await startApp(),
+  );
+}
 
-    final packageInfo = await PackageInfo.fromPlatform();
+Future<void> startApp() async {
+  LoggerService.initialize(
+    config: EnvironmentConfig.createLoggerConfig(),
+    datadogSdk: datadog.DatadogSdk.instance,
+  );
 
-    runApp(const AppModule());
+  final packageInfo = await PackageInfo.fromPlatform();
 
-    LoggerService.info(
-      'Aplicativo inicializado com sucesso',
-      metadata: LoggerMetadata(
-        resource: 'ApplicationInitialization',
-        request: {
-          'environment': 'production',
-          'version': packageInfo.version,
-        },
-        additionalData: {
-          'action': 'app_initialization',
-        },
-      ),
-    );
-  });
+  runApp(const AppModule());
+
+  LoggerService.info(
+    'Aplicativo inicializado com sucesso',
+    metadata: LoggerMetadata(
+      resource: 'ApplicationInitialization',
+      request: {
+        'environment': 'production',
+        'version': packageInfo.version,
+      },
+      additionalData: {
+        'action': 'app_initialization',
+      },
+    ),
+  );
 }
