@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -46,18 +45,6 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
     _viewModel.loadCommand.removeListener(_listenableLoad);
     _viewModel.acceptTermsCommand.removeListener(_listenableAcceptTerms);
     super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      _checkPermissions();
-    }
-  }
-
-  Future<void> _checkPermissions() async {
-    if (!mounted) return;
-    // Permissions logic removed
   }
 
   Future<void> _listenableLoad() async {

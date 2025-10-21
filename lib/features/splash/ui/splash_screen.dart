@@ -4,7 +4,6 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import '../../../domain/entities/user.entity.dart';
-import '../../../support/utils/tracking_handler.dart';
 
 import '../../connection/di/connection_factory.dart';
 import '../../force_update/force_update_factory.dart';
@@ -73,9 +72,11 @@ class SplashScreenState extends State<SplashScreen>
       }
 
       if (viewModel.isAuthenticatedUserCommand.isSuccess) {
-        final result = viewModel.isAuthenticatedUserCommand.value as SuccessCommand<LoggedUser>;
-        
-        final response = await viewModel.redirectPageUseCase.execute(result.value);
+        final result = viewModel.isAuthenticatedUserCommand.value
+            as SuccessCommand<LoggedUser>;
+
+        final response =
+            await viewModel.redirectPageUseCase.execute(result.value);
 
         if (response.isError()) {
           await handleFallbackPage();
