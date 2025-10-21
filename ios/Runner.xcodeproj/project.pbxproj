@@ -41,21 +41,34 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		073EDEBCA24375CA7FB1A3F2 /* Pods-Runner.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-staging.xcconfig"; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		18F0A6246B8BB6C32CD44742 /* Pods-RunnerTests.profile-develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-develop.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-develop.xcconfig"; sourceTree = "<group>"; };
 		1B2FF72D22F4079F006B8991 /* Pods-RunnerTests.releaselocal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.releaselocal.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.releaselocal.xcconfig"; sourceTree = "<group>"; };
 		1FC0B14397D956E2E61186CD /* Pods-RunnerTests.releasedelevop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.releasedelevop.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.releasedelevop.xcconfig"; sourceTree = "<group>"; };
 		224297135B2E3943420F0AF4 /* Pods-Runner.profileproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profileproduction.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profileproduction.xcconfig"; sourceTree = "<group>"; };
+		26EFDEA040A145D3726D637E /* Pods-RunnerTests.release-local.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-local.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-local.xcconfig"; sourceTree = "<group>"; };
+		28069308611928F9CB3773C8 /* Pods-Runner.release-develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-develop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-develop.xcconfig"; sourceTree = "<group>"; };
 		2C045E8479233A610D0FAEB6 /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		3315274F097064D0B5AAD77E /* Pods-RunnerTests.debugdevelop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugdevelop.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugdevelop.xcconfig"; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		335FC21FAEC757795D6D627B /* Pods-Runner.profile-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-staging.xcconfig"; sourceTree = "<group>"; };
+		34419D5B4FDFE4E36D213779 /* Pods-RunnerTests.debug-develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-develop.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-develop.xcconfig"; sourceTree = "<group>"; };
 		36042CD9853B1D69FE4F2BFD /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		38C707DFD71D971B0C38107E /* Pods-Runner.debug-sandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-sandbox.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-sandbox.xcconfig"; sourceTree = "<group>"; };
+		38D14D99EE7CDEBFB7AF5912 /* Pods-RunnerTests.release-sandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-sandbox.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-sandbox.xcconfig"; sourceTree = "<group>"; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		3C1500C7256B8D6BC956CCA0 /* Pods-Runner.profile-sandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-sandbox.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-sandbox.xcconfig"; sourceTree = "<group>"; };
 		41AE0A81957A26EDE50C7721 /* Pods-RunnerTests.profilelocal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profilelocal.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profilelocal.xcconfig"; sourceTree = "<group>"; };
+		435B3BF6E6576E3A050D14E0 /* Pods-Runner.debug-local.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-local.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-local.xcconfig"; sourceTree = "<group>"; };
+		45C83E3D96BF653FF64C2305 /* Pods-RunnerTests.debug-local.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-local.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-local.xcconfig"; sourceTree = "<group>"; };
 		47B4FEB81EF0B971B909F9CB /* Pods-RunnerTests.profilesandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profilesandbox.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profilesandbox.xcconfig"; sourceTree = "<group>"; };
 		4CA47A307E54EB7B7675DB4B /* Pods-RunnerTests.releasestaging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.releasestaging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.releasestaging.xcconfig"; sourceTree = "<group>"; };
 		4E996A6D73194B0544EFD13C /* Pods-Runner.debuglocal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debuglocal.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debuglocal.xcconfig"; sourceTree = "<group>"; };
 		5040666E9566B7DFC7A47135 /* Pods-RunnerTests.profiledevelop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profiledevelop.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profiledevelop.xcconfig"; sourceTree = "<group>"; };
+		5560AE3911189FCEC3DE362C /* Pods-RunnerTests.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-staging.xcconfig"; sourceTree = "<group>"; };
+		55F93186EA97E7B3BC23EB06 /* Pods-RunnerTests.debug-sandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-sandbox.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-sandbox.xcconfig"; sourceTree = "<group>"; };
 		569ADF89914402C7DD1634D5 /* Pods-RunnerTests.releasedev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.releasedev.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.releasedev.xcconfig"; sourceTree = "<group>"; };
 		5BD3A9A70157B51662CFD4CA /* Pods-Runner.releaselocal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.releaselocal.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.releaselocal.xcconfig"; sourceTree = "<group>"; };
 		5CCAC68D8D4D2E80EBCC9DE0 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -66,12 +79,16 @@
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		76962D7FED098A90D23B4A31 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
+		79D2006C33CF8D5A48FB8EAA /* Pods-RunnerTests.release-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-production.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-production.xcconfig"; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
 		7B08C1689EB013D1C9533F0F /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		811A14F32F417A54F42A5FD9 /* Pods-RunnerTests.releasesandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.releasesandbox.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.releasesandbox.xcconfig"; sourceTree = "<group>"; };
 		82DD16B256BFD8C8BB07BDD4 /* Pods-Runner.releasedelevop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.releasedelevop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.releasedelevop.xcconfig"; sourceTree = "<group>"; };
+		867657051D994089B66B2CA8 /* Pods-Runner.release-delevop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-delevop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-delevop.xcconfig"; sourceTree = "<group>"; };
+		89402A81E7CF8BE439A9AB8B /* Pods-RunnerTests.debug-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-production.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-production.xcconfig"; sourceTree = "<group>"; };
 		8D42CB321469C045DE69ABFE /* Pods-Runner.profilelocal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profilelocal.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profilelocal.xcconfig"; sourceTree = "<group>"; };
 		8D57399F68E85197AFA682B9 /* Pods-Runner.releasestaging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.releasestaging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.releasestaging.xcconfig"; sourceTree = "<group>"; };
+		921202B40451B1248A9DBB53 /* Pods-Runner.release-local.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-local.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-local.xcconfig"; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
 		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
 		975B52FD68C24871BE3F23D7 /* Pods-Runner.debugproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debugproduction.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debugproduction.xcconfig"; sourceTree = "<group>"; };
@@ -81,23 +98,38 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		99314790945885F773F54DDB /* Pods-Runner.debugdev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debugdev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debugdev.xcconfig"; sourceTree = "<group>"; };
+		9B4A0852A4FDCEBFF40DB605 /* Pods-Runner.profile-develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-develop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-develop.xcconfig"; sourceTree = "<group>"; };
+		A3889E1BD87DF1E704E2E8DF /* Pods-RunnerTests.release-develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-develop.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-develop.xcconfig"; sourceTree = "<group>"; };
+		A513EC31D9B9A28EEDC10C5A /* Pods-RunnerTests.profile-local.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-local.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-local.xcconfig"; sourceTree = "<group>"; };
 		A68C91E99315726C9B047366 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		B2E98B61757F281379169319 /* Pods-Runner.releaseproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.releaseproduction.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.releaseproduction.xcconfig"; sourceTree = "<group>"; };
 		B4A01EF7C510F15C1609EBC6 /* Pods-RunnerTests.debugdev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugdev.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugdev.xcconfig"; sourceTree = "<group>"; };
 		B52500F979E88A00F82889EA /* Pods-Runner.debugstaging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debugstaging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debugstaging.xcconfig"; sourceTree = "<group>"; };
+		B861BC480522032095F06ED8 /* Pods-Runner.release-sandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-sandbox.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-sandbox.xcconfig"; sourceTree = "<group>"; };
+		B93447BF920DFD7A8E340B49 /* Pods-RunnerTests.release-delevop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release-delevop.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release-delevop.xcconfig"; sourceTree = "<group>"; };
 		BA27BE7EB7C915503582758A /* Pods-RunnerTests.debugstaging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugstaging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugstaging.xcconfig"; sourceTree = "<group>"; };
+		BC9B4A20EB2E6CB52F02E479 /* Pods-Runner.debug-develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-develop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-develop.xcconfig"; sourceTree = "<group>"; };
 		BCB76A9BAD18085CB2488263 /* Pods-Runner.profiledevelop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profiledevelop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profiledevelop.xcconfig"; sourceTree = "<group>"; };
 		C584B249E313E745E7C21E5F /* Pods-RunnerTests.profileproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profileproduction.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profileproduction.xcconfig"; sourceTree = "<group>"; };
 		C87C090613F57F7F83587ACD /* Pods-RunnerTests.profilestaging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profilestaging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profilestaging.xcconfig"; sourceTree = "<group>"; };
 		CEAC651302A05086A86B2AD0 /* Pods-RunnerTests.debugsandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugsandbox.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugsandbox.xcconfig"; sourceTree = "<group>"; };
+		D129E9C3D8576125517BCFC9 /* Pods-RunnerTests.profile-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-staging.xcconfig"; sourceTree = "<group>"; };
 		D34B3FF678F0D0EB8CA99242 /* Pods-RunnerTests.debuglocal.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debuglocal.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debuglocal.xcconfig"; sourceTree = "<group>"; };
 		DBCEB7925935DAB8F28B70AC /* Pods-Runner.profilesandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profilesandbox.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profilesandbox.xcconfig"; sourceTree = "<group>"; };
+		DBD1D0CE6F9272C374049794 /* Pods-Runner.debug-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-staging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-staging.xcconfig"; sourceTree = "<group>"; };
 		DC5890017864ED6A930F9D37 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		E15FE0A5718AEB24BACA35E5 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
+		E308DCE40FA6844D088EA44E /* Pods-Runner.release-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release-production.xcconfig"; sourceTree = "<group>"; };
+		E3AB064750AAC19D824C0D5B /* Pods-RunnerTests.debug-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug-staging.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug-staging.xcconfig"; sourceTree = "<group>"; };
 		E40080DA7C3E035FCEA05549 /* Pods-Runner.debugdevelop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debugdevelop.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debugdevelop.xcconfig"; sourceTree = "<group>"; };
+		E5ED0AD80F759AA46DA7BEC9 /* Pods-Runner.debug-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug-production.xcconfig"; sourceTree = "<group>"; };
 		E6662EA294EFC612E3DC6904 /* Pods-Runner.releasedev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.releasedev.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.releasedev.xcconfig"; sourceTree = "<group>"; };
 		EB782C8D42C9C57EA7D46EFD /* Pods-Runner.profilestaging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profilestaging.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profilestaging.xcconfig"; sourceTree = "<group>"; };
+		ED001C4EEBACAB1BA76333BA /* Pods-RunnerTests.profile-sandbox.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-sandbox.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-sandbox.xcconfig"; sourceTree = "<group>"; };
 		F28875867F702CA1EE3CAC92 /* Pods-RunnerTests.debugproduction.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debugproduction.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debugproduction.xcconfig"; sourceTree = "<group>"; };
+		F67E5F49A5C453C92EB6CA25 /* Pods-Runner.profile-local.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-local.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-local.xcconfig"; sourceTree = "<group>"; };
+		FA60C91838CFE75AF2910B61 /* Pods-Runner.profile-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-production.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-production.xcconfig"; sourceTree = "<group>"; };
+		FDF2288FB8A60A4080FA5979 /* Pods-RunnerTests.profile-production.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile-production.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile-production.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -172,6 +204,38 @@
 				47B4FEB81EF0B971B909F9CB /* Pods-RunnerTests.profilesandbox.xcconfig */,
 				C87C090613F57F7F83587ACD /* Pods-RunnerTests.profilestaging.xcconfig */,
 				5040666E9566B7DFC7A47135 /* Pods-RunnerTests.profiledevelop.xcconfig */,
+				435B3BF6E6576E3A050D14E0 /* Pods-Runner.debug-local.xcconfig */,
+				E308DCE40FA6844D088EA44E /* Pods-Runner.release-production.xcconfig */,
+				E5ED0AD80F759AA46DA7BEC9 /* Pods-Runner.debug-production.xcconfig */,
+				38C707DFD71D971B0C38107E /* Pods-Runner.debug-sandbox.xcconfig */,
+				DBD1D0CE6F9272C374049794 /* Pods-Runner.debug-staging.xcconfig */,
+				BC9B4A20EB2E6CB52F02E479 /* Pods-Runner.debug-develop.xcconfig */,
+				921202B40451B1248A9DBB53 /* Pods-Runner.release-local.xcconfig */,
+				B861BC480522032095F06ED8 /* Pods-Runner.release-sandbox.xcconfig */,
+				073EDEBCA24375CA7FB1A3F2 /* Pods-Runner.release-staging.xcconfig */,
+				867657051D994089B66B2CA8 /* Pods-Runner.release-delevop.xcconfig */,
+				F67E5F49A5C453C92EB6CA25 /* Pods-Runner.profile-local.xcconfig */,
+				FA60C91838CFE75AF2910B61 /* Pods-Runner.profile-production.xcconfig */,
+				3C1500C7256B8D6BC956CCA0 /* Pods-Runner.profile-sandbox.xcconfig */,
+				335FC21FAEC757795D6D627B /* Pods-Runner.profile-staging.xcconfig */,
+				9B4A0852A4FDCEBFF40DB605 /* Pods-Runner.profile-develop.xcconfig */,
+				45C83E3D96BF653FF64C2305 /* Pods-RunnerTests.debug-local.xcconfig */,
+				79D2006C33CF8D5A48FB8EAA /* Pods-RunnerTests.release-production.xcconfig */,
+				89402A81E7CF8BE439A9AB8B /* Pods-RunnerTests.debug-production.xcconfig */,
+				55F93186EA97E7B3BC23EB06 /* Pods-RunnerTests.debug-sandbox.xcconfig */,
+				E3AB064750AAC19D824C0D5B /* Pods-RunnerTests.debug-staging.xcconfig */,
+				34419D5B4FDFE4E36D213779 /* Pods-RunnerTests.debug-develop.xcconfig */,
+				26EFDEA040A145D3726D637E /* Pods-RunnerTests.release-local.xcconfig */,
+				38D14D99EE7CDEBFB7AF5912 /* Pods-RunnerTests.release-sandbox.xcconfig */,
+				5560AE3911189FCEC3DE362C /* Pods-RunnerTests.release-staging.xcconfig */,
+				B93447BF920DFD7A8E340B49 /* Pods-RunnerTests.release-delevop.xcconfig */,
+				A513EC31D9B9A28EEDC10C5A /* Pods-RunnerTests.profile-local.xcconfig */,
+				FDF2288FB8A60A4080FA5979 /* Pods-RunnerTests.profile-production.xcconfig */,
+				ED001C4EEBACAB1BA76333BA /* Pods-RunnerTests.profile-sandbox.xcconfig */,
+				D129E9C3D8576125517BCFC9 /* Pods-RunnerTests.profile-staging.xcconfig */,
+				18F0A6246B8BB6C32CD44742 /* Pods-RunnerTests.profile-develop.xcconfig */,
+				28069308611928F9CB3773C8 /* Pods-Runner.release-develop.xcconfig */,
+				A3889E1BD87DF1E704E2E8DF /* Pods-RunnerTests.release-develop.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -557,7 +621,6 @@
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -565,7 +628,7 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -574,7 +637,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -630,7 +692,7 @@
 			};
 			name = Profile;
 		};
-		370A9C122EA6C12600DF06A1 /* DebugStaging */ = {
+		370A9C122EA6C12600DF06A1 /* Debug-Staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -685,14 +747,13 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = DebugStaging;
+			name = "Debug-Staging";
 		};
-		370A9C132EA6C12600DF06A1 /* DebugStaging */ = {
+		370A9C132EA6C12600DF06A1 /* Debug-Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			baseConfigurationReference = DBD1D0CE6F9272C374049794 /* Pods-Runner.debug-staging.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -700,41 +761,40 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = DebugStaging;
+			name = "Debug-Staging";
 		};
-		370A9C142EA6C12600DF06A1 /* DebugStaging */ = {
+		370A9C142EA6C12600DF06A1 /* Debug-Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BA27BE7EB7C915503582758A /* Pods-RunnerTests.debugstaging.xcconfig */;
+			baseConfigurationReference = E3AB064750AAC19D824C0D5B /* Pods-RunnerTests.debug-staging.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = DebugStaging;
+			name = "Debug-Staging";
 		};
-		370A9C152EA6C13900DF06A1 /* DebugSandbox */ = {
+		370A9C152EA6C13900DF06A1 /* Debug-Sandbox */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -789,14 +849,13 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = DebugSandbox;
+			name = "Debug-Sandbox";
 		};
-		370A9C162EA6C13900DF06A1 /* DebugSandbox */ = {
+		370A9C162EA6C13900DF06A1 /* Debug-Sandbox */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			baseConfigurationReference = 38C707DFD71D971B0C38107E /* Pods-Runner.debug-sandbox.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -804,41 +863,40 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = DebugSandbox;
+			name = "Debug-Sandbox";
 		};
-		370A9C172EA6C13900DF06A1 /* DebugSandbox */ = {
+		370A9C172EA6C13900DF06A1 /* Debug-Sandbox */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CEAC651302A05086A86B2AD0 /* Pods-RunnerTests.debugsandbox.xcconfig */;
+			baseConfigurationReference = 55F93186EA97E7B3BC23EB06 /* Pods-RunnerTests.debug-sandbox.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.sandbox;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = DebugSandbox;
+			name = "Debug-Sandbox";
 		};
-		370A9C1B2EA6C14C00DF06A1 /* ReleaseStaging */ = {
+		370A9C1B2EA6C14C00DF06A1 /* Release-Staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -885,19 +943,18 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_COMPILATION_MODE = singlefile;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ReleaseStaging;
+			name = "Release-Staging";
 		};
-		370A9C1C2EA6C14C00DF06A1 /* ReleaseStaging */ = {
+		370A9C1C2EA6C14C00DF06A1 /* Release-Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = 073EDEBCA24375CA7FB1A3F2 /* Pods-Runner.release-staging.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -905,22 +962,21 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ReleaseStaging;
+			name = "Release-Staging";
 		};
-		370A9C1D2EA6C14C00DF06A1 /* ReleaseStaging */ = {
+		370A9C1D2EA6C14C00DF06A1 /* Release-Staging */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 76962D7FED098A90D23B4A31 /* Pods-RunnerTests.release.xcconfig */;
 			buildSettings = {
@@ -929,14 +985,14 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ReleaseStaging;
+			name = "Release-Staging";
 		};
-		370A9C1E2EA6C15300DF06A1 /* ReleaseSandbox */ = {
+		370A9C1E2EA6C15300DF06A1 /* Release-Sandbox */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -983,19 +1039,18 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_COMPILATION_MODE = singlefile;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ReleaseSandbox;
+			name = "Release-Sandbox";
 		};
-		370A9C1F2EA6C15300DF06A1 /* ReleaseSandbox */ = {
+		370A9C1F2EA6C15300DF06A1 /* Release-Sandbox */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = B861BC480522032095F06ED8 /* Pods-Runner.release-sandbox.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1003,22 +1058,21 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ReleaseSandbox;
+			name = "Release-Sandbox";
 		};
-		370A9C202EA6C15300DF06A1 /* ReleaseSandbox */ = {
+		370A9C202EA6C15300DF06A1 /* Release-Sandbox */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 76962D7FED098A90D23B4A31 /* Pods-RunnerTests.release.xcconfig */;
 			buildSettings = {
@@ -1027,14 +1081,14 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.sandbox;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ReleaseSandbox;
+			name = "Release-Sandbox";
 		};
-		370A9C212EA6C16C00DF06A1 /* ProfileDevelop */ = {
+		370A9C212EA6C16C00DF06A1 /* Profile-Develop */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1084,14 +1138,13 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ProfileDevelop;
+			name = "Profile-Develop";
 		};
-		370A9C222EA6C16C00DF06A1 /* ProfileDevelop */ = {
+		370A9C222EA6C16C00DF06A1 /* Profile-Develop */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = 9B4A0852A4FDCEBFF40DB605 /* Pods-Runner.profile-develop.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1099,38 +1152,37 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.sandbox;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ProfileDevelop;
+			name = "Profile-Develop";
 		};
-		370A9C232EA6C16C00DF06A1 /* ProfileDevelop */ = {
+		370A9C232EA6C16C00DF06A1 /* Profile-Develop */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5040666E9566B7DFC7A47135 /* Pods-RunnerTests.profiledevelop.xcconfig */;
+			baseConfigurationReference = 18F0A6246B8BB6C32CD44742 /* Pods-RunnerTests.profile-develop.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.develop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ProfileDevelop;
+			name = "Profile-Develop";
 		};
-		370A9C242EA6C17200DF06A1 /* ProfileStaging */ = {
+		370A9C242EA6C17200DF06A1 /* Profile-Staging */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1180,14 +1232,13 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ProfileStaging;
+			name = "Profile-Staging";
 		};
-		370A9C252EA6C17200DF06A1 /* ProfileStaging */ = {
+		370A9C252EA6C17200DF06A1 /* Profile-Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = 335FC21FAEC757795D6D627B /* Pods-Runner.profile-staging.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1195,38 +1246,37 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ProfileStaging;
+			name = "Profile-Staging";
 		};
-		370A9C262EA6C17200DF06A1 /* ProfileStaging */ = {
+		370A9C262EA6C17200DF06A1 /* Profile-Staging */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C87C090613F57F7F83587ACD /* Pods-RunnerTests.profilestaging.xcconfig */;
+			baseConfigurationReference = D129E9C3D8576125517BCFC9 /* Pods-RunnerTests.profile-staging.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ProfileStaging;
+			name = "Profile-Staging";
 		};
-		370A9C272EA6C17600DF06A1 /* ProfileSandbox */ = {
+		370A9C272EA6C17600DF06A1 /* Profile-Sandbox */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1276,14 +1326,13 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ProfileSandbox;
+			name = "Profile-Sandbox";
 		};
-		370A9C282EA6C17600DF06A1 /* ProfileSandbox */ = {
+		370A9C282EA6C17600DF06A1 /* Profile-Sandbox */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = 3C1500C7256B8D6BC956CCA0 /* Pods-Runner.profile-sandbox.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1291,38 +1340,37 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ProfileSandbox;
+			name = "Profile-Sandbox";
 		};
-		370A9C292EA6C17600DF06A1 /* ProfileSandbox */ = {
+		370A9C292EA6C17600DF06A1 /* Profile-Sandbox */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 47B4FEB81EF0B971B909F9CB /* Pods-RunnerTests.profilesandbox.xcconfig */;
+			baseConfigurationReference = ED001C4EEBACAB1BA76333BA /* Pods-RunnerTests.profile-sandbox.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.sandbox;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ProfileSandbox;
+			name = "Profile-Sandbox";
 		};
-		370A9C2A2EA6C18200DF06A1 /* DebugProduction */ = {
+		370A9C2A2EA6C18200DF06A1 /* Debug-Production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1377,14 +1425,13 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = DebugProduction;
+			name = "Debug-Production";
 		};
-		370A9C2B2EA6C18200DF06A1 /* DebugProduction */ = {
+		370A9C2B2EA6C18200DF06A1 /* Debug-Production */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			baseConfigurationReference = E5ED0AD80F759AA46DA7BEC9 /* Pods-Runner.debug-production.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1392,7 +1439,7 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1401,32 +1448,31 @@
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = DebugProduction;
+			name = "Debug-Production";
 		};
-		370A9C2C2EA6C18200DF06A1 /* DebugProduction */ = {
+		370A9C2C2EA6C18200DF06A1 /* Debug-Production */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F28875867F702CA1EE3CAC92 /* Pods-RunnerTests.debugproduction.xcconfig */;
+			baseConfigurationReference = 89402A81E7CF8BE439A9AB8B /* Pods-RunnerTests.debug-production.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = DebugProduction;
+			name = "Debug-Production";
 		};
-		370A9C2D2EA6C18800DF06A1 /* ReleaseProduction */ = {
+		370A9C2D2EA6C18800DF06A1 /* Release-Production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1481,14 +1527,13 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = ReleaseProduction;
+			name = "Release-Production";
 		};
-		370A9C2E2EA6C18800DF06A1 /* ReleaseProduction */ = {
+		370A9C2E2EA6C18800DF06A1 /* Release-Production */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			baseConfigurationReference = E308DCE40FA6844D088EA44E /* Pods-Runner.release-production.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1496,7 +1541,7 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1505,32 +1550,31 @@
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ReleaseProduction;
+			name = "Release-Production";
 		};
-		370A9C2F2EA6C18800DF06A1 /* ReleaseProduction */ = {
+		370A9C2F2EA6C18800DF06A1 /* Release-Production */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6FB6A5DA008A3593C510D61F /* Pods-RunnerTests.releaseproduction.xcconfig */;
+			baseConfigurationReference = 79D2006C33CF8D5A48FB8EAA /* Pods-RunnerTests.release-production.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ReleaseProduction;
+			name = "Release-Production";
 		};
-		370A9C302EA6C18F00DF06A1 /* ProfileProduction */ = {
+		370A9C302EA6C18F00DF06A1 /* Profile-Production */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1580,14 +1624,13 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ProfileProduction;
+			name = "Profile-Production";
 		};
-		370A9C312EA6C18F00DF06A1 /* ProfileProduction */ = {
+		370A9C312EA6C18F00DF06A1 /* Profile-Production */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1595,7 +1638,7 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1604,29 +1647,28 @@
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ProfileProduction;
+			name = "Profile-Production";
 		};
-		370A9C322EA6C18F00DF06A1 /* ProfileProduction */ = {
+		370A9C322EA6C18F00DF06A1 /* Profile-Production */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C584B249E313E745E7C21E5F /* Pods-RunnerTests.profileproduction.xcconfig */;
+			baseConfigurationReference = FDF2288FB8A60A4080FA5979 /* Pods-RunnerTests.profile-production.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ProfileProduction;
+			name = "Profile-Production";
 		};
-		370A9C332EA6C1A100DF06A1 /* DebugLocal */ = {
+		370A9C332EA6C1A100DF06A1 /* Debug-Local */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1681,14 +1723,13 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = DebugLocal;
+			name = "Debug-Local";
 		};
-		370A9C342EA6C1A100DF06A1 /* DebugLocal */ = {
+		370A9C342EA6C1A100DF06A1 /* Debug-Local */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			baseConfigurationReference = 435B3BF6E6576E3A050D14E0 /* Pods-Runner.debug-local.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1696,7 +1737,7 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1705,32 +1746,31 @@
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = DebugLocal;
+			name = "Debug-Local";
 		};
-		370A9C352EA6C1A100DF06A1 /* DebugLocal */ = {
+		370A9C352EA6C1A100DF06A1 /* Debug-Local */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D34B3FF678F0D0EB8CA99242 /* Pods-RunnerTests.debuglocal.xcconfig */;
+			baseConfigurationReference = 45C83E3D96BF653FF64C2305 /* Pods-RunnerTests.debug-local.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = DebugLocal;
+			name = "Debug-Local";
 		};
-		370A9C362EA6C1A800DF06A1 /* ReleaseLocal */ = {
+		370A9C362EA6C1A800DF06A1 /* Release-Local */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1777,19 +1817,18 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_COMPILATION_MODE = singlefile;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ReleaseLocal;
+			name = "Release-Local";
 		};
-		370A9C372EA6C1A800DF06A1 /* ReleaseLocal */ = {
+		370A9C372EA6C1A800DF06A1 /* Release-Local */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = 921202B40451B1248A9DBB53 /* Pods-Runner.release-local.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1797,22 +1836,21 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ReleaseLocal;
+			name = "Release-Local";
 		};
-		370A9C382EA6C1A800DF06A1 /* ReleaseLocal */ = {
+		370A9C382EA6C1A800DF06A1 /* Release-Local */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 76962D7FED098A90D23B4A31 /* Pods-RunnerTests.release.xcconfig */;
 			buildSettings = {
@@ -1821,14 +1859,14 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ReleaseLocal;
+			name = "Release-Local";
 		};
-		370A9C392EA6C1AF00DF06A1 /* ProfileLocal */ = {
+		370A9C392EA6C1AF00DF06A1 /* Profile-Local */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -1878,14 +1916,13 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ProfileLocal;
+			name = "Profile-Local";
 		};
-		370A9C3A2EA6C1AF00DF06A1 /* ProfileLocal */ = {
+		370A9C3A2EA6C1AF00DF06A1 /* Profile-Local */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -1893,36 +1930,35 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ProfileLocal;
+			name = "Profile-Local";
 		};
-		370A9C3B2EA6C1AF00DF06A1 /* ProfileLocal */ = {
+		370A9C3B2EA6C1AF00DF06A1 /* Profile-Local */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 41AE0A81957A26EDE50C7721 /* Pods-RunnerTests.profilelocal.xcconfig */;
+			baseConfigurationReference = A513EC31D9B9A28EEDC10C5A /* Pods-RunnerTests.profile-local.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ProfileLocal;
+			name = "Profile-Local";
 		};
 		97C147031CF9000F007C117D /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -2028,7 +2064,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_COMPILATION_MODE = singlefile;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -2037,10 +2073,9 @@
 		};
 		97C147061CF9000F007C117D /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			baseConfigurationReference = DC5890017864ED6A930F9D37 /* Pods-Runner.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -2048,16 +2083,15 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.local;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -2069,7 +2103,6 @@
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -2077,7 +2110,7 @@
 				CURRENT_PROJECT_VERSION = 20251011.3239;
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2086,13 +2119,12 @@
 				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
 		};
-		9C10FBE92E8FF8CD00A9F4FB /* ReleaseDelevop */ = {
+		9C10FBE92E8FF8CD00A9F4FB /* Release-Develop */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -2139,54 +2171,52 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_COMPILATION_MODE = singlefile;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
-			name = ReleaseDelevop;
+			name = "Release-Develop";
 		};
-		9C10FBEA2E8FF8CD00A9F4FB /* ReleaseDelevop */ = {
+		9C10FBEA2E8FF8CD00A9F4FB /* Release-Develop */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.develop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = ReleaseDelevop;
+			name = "Release-Develop";
 		};
-		9C10FBEB2E8FF8CD00A9F4FB /* ReleaseDelevop */ = {
+		9C10FBEB2E8FF8CD00A9F4FB /* Release-Develop */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 1FC0B14397D956E2E61186CD /* Pods-RunnerTests.releasedelevop.xcconfig */;
+			baseConfigurationReference = A3889E1BD87DF1E704E2E8DF /* Pods-RunnerTests.release-develop.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.develop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = ReleaseDelevop;
+			name = "Release-Develop";
 		};
-		9C10FBEC2E8FF8DF00A9F4FB /* DebugDevelop */ = {
+		9C10FBEC2E8FF8DF00A9F4FB /* Debug-Develop */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -2241,50 +2271,48 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = DebugDevelop;
+			name = "Debug-Develop";
 		};
-		9C10FBED2E8FF8DF00A9F4FB /* DebugDevelop */ = {
+		9C10FBED2E8FF8DF00A9F4FB /* Debug-Develop */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			baseConfigurationReference = BC9B4A20EB2E6CB52F02E479 /* Pods-Runner.debug-develop.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = 3XQUVNPNN6;
 				ENABLE_BITCODE = NO;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "$(inherited)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.develop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
-			name = DebugDevelop;
+			name = "Debug-Develop";
 		};
-		9C10FBEE2E8FF8DF00A9F4FB /* DebugDevelop */ = {
+		9C10FBEE2E8FF8DF00A9F4FB /* Debug-Develop */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3315274F097064D0B5AAD77E /* Pods-RunnerTests.debugdevelop.xcconfig */;
+			baseConfigurationReference = 34419D5B4FDFE4E36D213779 /* Pods-RunnerTests.debug-develop.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.RunnerTests;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.caveo.caveoapp.develop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
-			name = DebugDevelop;
+			name = "Debug-Develop";
 		};
 /* End XCBuildConfiguration section */
 
@@ -2293,23 +2321,23 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				331C8088294A63A400263BE5 /* Debug */,
-				370A9C352EA6C1A100DF06A1 /* DebugLocal */,
-				370A9C2F2EA6C18800DF06A1 /* ReleaseProduction */,
-				370A9C2C2EA6C18200DF06A1 /* DebugProduction */,
-				370A9C172EA6C13900DF06A1 /* DebugSandbox */,
-				370A9C142EA6C12600DF06A1 /* DebugStaging */,
-				9C10FBEE2E8FF8DF00A9F4FB /* DebugDevelop */,
+				370A9C352EA6C1A100DF06A1 /* Debug-Local */,
+				370A9C2F2EA6C18800DF06A1 /* Release-Production */,
+				370A9C2C2EA6C18200DF06A1 /* Debug-Production */,
+				370A9C172EA6C13900DF06A1 /* Debug-Sandbox */,
+				370A9C142EA6C12600DF06A1 /* Debug-Staging */,
+				9C10FBEE2E8FF8DF00A9F4FB /* Debug-Develop */,
 				331C8089294A63A400263BE5 /* Release */,
-				370A9C382EA6C1A800DF06A1 /* ReleaseLocal */,
-				370A9C202EA6C15300DF06A1 /* ReleaseSandbox */,
-				370A9C1D2EA6C14C00DF06A1 /* ReleaseStaging */,
-				9C10FBEB2E8FF8CD00A9F4FB /* ReleaseDelevop */,
+				370A9C382EA6C1A800DF06A1 /* Release-Local */,
+				370A9C202EA6C15300DF06A1 /* Release-Sandbox */,
+				370A9C1D2EA6C14C00DF06A1 /* Release-Staging */,
+				9C10FBEB2E8FF8CD00A9F4FB /* Release-Develop */,
 				331C808A294A63A400263BE5 /* Profile */,
-				370A9C3B2EA6C1AF00DF06A1 /* ProfileLocal */,
-				370A9C322EA6C18F00DF06A1 /* ProfileProduction */,
-				370A9C292EA6C17600DF06A1 /* ProfileSandbox */,
-				370A9C262EA6C17200DF06A1 /* ProfileStaging */,
-				370A9C232EA6C16C00DF06A1 /* ProfileDevelop */,
+				370A9C3B2EA6C1AF00DF06A1 /* Profile-Local */,
+				370A9C322EA6C18F00DF06A1 /* Profile-Production */,
+				370A9C292EA6C17600DF06A1 /* Profile-Sandbox */,
+				370A9C262EA6C17200DF06A1 /* Profile-Staging */,
+				370A9C232EA6C16C00DF06A1 /* Profile-Develop */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -2318,23 +2346,23 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				97C147031CF9000F007C117D /* Debug */,
-				370A9C332EA6C1A100DF06A1 /* DebugLocal */,
-				370A9C2D2EA6C18800DF06A1 /* ReleaseProduction */,
-				370A9C2A2EA6C18200DF06A1 /* DebugProduction */,
-				370A9C152EA6C13900DF06A1 /* DebugSandbox */,
-				370A9C122EA6C12600DF06A1 /* DebugStaging */,
-				9C10FBEC2E8FF8DF00A9F4FB /* DebugDevelop */,
+				370A9C332EA6C1A100DF06A1 /* Debug-Local */,
+				370A9C2D2EA6C18800DF06A1 /* Release-Production */,
+				370A9C2A2EA6C18200DF06A1 /* Debug-Production */,
+				370A9C152EA6C13900DF06A1 /* Debug-Sandbox */,
+				370A9C122EA6C12600DF06A1 /* Debug-Staging */,
+				9C10FBEC2E8FF8DF00A9F4FB /* Debug-Develop */,
 				97C147041CF9000F007C117D /* Release */,
-				370A9C362EA6C1A800DF06A1 /* ReleaseLocal */,
-				370A9C1E2EA6C15300DF06A1 /* ReleaseSandbox */,
-				370A9C1B2EA6C14C00DF06A1 /* ReleaseStaging */,
-				9C10FBE92E8FF8CD00A9F4FB /* ReleaseDelevop */,
+				370A9C362EA6C1A800DF06A1 /* Release-Local */,
+				370A9C1E2EA6C15300DF06A1 /* Release-Sandbox */,
+				370A9C1B2EA6C14C00DF06A1 /* Release-Staging */,
+				9C10FBE92E8FF8CD00A9F4FB /* Release-Develop */,
 				249021D3217E4FDB00AE95B9 /* Profile */,
-				370A9C392EA6C1AF00DF06A1 /* ProfileLocal */,
-				370A9C302EA6C18F00DF06A1 /* ProfileProduction */,
-				370A9C272EA6C17600DF06A1 /* ProfileSandbox */,
-				370A9C242EA6C17200DF06A1 /* ProfileStaging */,
-				370A9C212EA6C16C00DF06A1 /* ProfileDevelop */,
+				370A9C392EA6C1AF00DF06A1 /* Profile-Local */,
+				370A9C302EA6C18F00DF06A1 /* Profile-Production */,
+				370A9C272EA6C17600DF06A1 /* Profile-Sandbox */,
+				370A9C242EA6C17200DF06A1 /* Profile-Staging */,
+				370A9C212EA6C16C00DF06A1 /* Profile-Develop */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -2343,23 +2371,23 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				97C147061CF9000F007C117D /* Debug */,
-				370A9C342EA6C1A100DF06A1 /* DebugLocal */,
-				370A9C2E2EA6C18800DF06A1 /* ReleaseProduction */,
-				370A9C2B2EA6C18200DF06A1 /* DebugProduction */,
-				370A9C162EA6C13900DF06A1 /* DebugSandbox */,
-				370A9C132EA6C12600DF06A1 /* DebugStaging */,
-				9C10FBED2E8FF8DF00A9F4FB /* DebugDevelop */,
+				370A9C342EA6C1A100DF06A1 /* Debug-Local */,
+				370A9C2E2EA6C18800DF06A1 /* Release-Production */,
+				370A9C2B2EA6C18200DF06A1 /* Debug-Production */,
+				370A9C162EA6C13900DF06A1 /* Debug-Sandbox */,
+				370A9C132EA6C12600DF06A1 /* Debug-Staging */,
+				9C10FBED2E8FF8DF00A9F4FB /* Debug-Develop */,
 				97C147071CF9000F007C117D /* Release */,
-				370A9C372EA6C1A800DF06A1 /* ReleaseLocal */,
-				370A9C1F2EA6C15300DF06A1 /* ReleaseSandbox */,
-				370A9C1C2EA6C14C00DF06A1 /* ReleaseStaging */,
-				9C10FBEA2E8FF8CD00A9F4FB /* ReleaseDelevop */,
+				370A9C372EA6C1A800DF06A1 /* Release-Local */,
+				370A9C1F2EA6C15300DF06A1 /* Release-Sandbox */,
+				370A9C1C2EA6C14C00DF06A1 /* Release-Staging */,
+				9C10FBEA2E8FF8CD00A9F4FB /* Release-Develop */,
 				249021D4217E4FDB00AE95B9 /* Profile */,
-				370A9C3A2EA6C1AF00DF06A1 /* ProfileLocal */,
-				370A9C312EA6C18F00DF06A1 /* ProfileProduction */,
-				370A9C282EA6C17600DF06A1 /* ProfileSandbox */,
-				370A9C252EA6C17200DF06A1 /* ProfileStaging */,
-				370A9C222EA6C16C00DF06A1 /* ProfileDevelop */,
+				370A9C3A2EA6C1AF00DF06A1 /* Profile-Local */,
+				370A9C312EA6C18F00DF06A1 /* Profile-Production */,
+				370A9C282EA6C17600DF06A1 /* Profile-Sandbox */,
+				370A9C252EA6C17200DF06A1 /* Profile-Staging */,
+				370A9C222EA6C16C00DF06A1 /* Profile-Develop */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

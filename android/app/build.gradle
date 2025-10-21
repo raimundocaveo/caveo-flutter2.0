@@ -62,18 +62,22 @@ android {
         local {
             dimension "env"
             versionNameSuffix "-local"
+            applicationIdSuffix ".local"
         }
         develop {
             dimension "env"
             versionNameSuffix "-develop"
+            applicationIdSuffix ".develop"
         }
         sandbox {
             dimension "env"
             versionNameSuffix "-sandbox"
+            applicationIdSuffix ".sandbox"
         }
         staging {
             dimension "env"
             versionNameSuffix "-staging"
+            applicationIdSuffix ".staging"
         }
         production {
             dimension "env"
