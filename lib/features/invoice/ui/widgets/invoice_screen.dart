@@ -305,36 +305,47 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
               ),
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-                sliver: PagedSliverList<int, InvoiceListItem>.separated(
-                  separatorBuilder: (_, _) =>
-                      SizedBox(height: Tokens.spacing.s12),
-                  pagingController: viewModel.pagingController,
-                  builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
-                    animateTransitions: true,
-                    transitionDuration: const Duration(milliseconds: 600),
-                    itemBuilder: (_, invoice, _) => InvoiceContainerWidget(
-                      amount: invoice.total.toMoney(),
-                      expectedDate: viewModel.handleExpectedDate(invoice),
-                      enterpriseName: invoice.businessPayer.name,
-                      status: invoice.status,
-                      id: invoice.id,
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          AppRoutes.invoiceDetail,
-                          arguments: {'id': invoice.id},
-                        );
-                      },
-                    ),
-                    newPageProgressIndicatorBuilder: (_) =>
-                        _buildLoadingIndicator(),
-                    noItemsFoundIndicatorBuilder: (_) =>
-                        const _EmptyListWidget(),
-                    firstPageErrorIndicatorBuilder: (_) =>
-                        const _EmptyListWidget(),
-                    firstPageProgressIndicatorBuilder: (_) =>
-                        _buildSkeletonList(),
-                  ),
+                sliver: PagingListener<int, InvoiceListItem>(
+                  controller: viewModel.pagingController,
+                  builder: (context, state, fetchNextPage) =>
+                      PagedSliverList<int, InvoiceListItem>.separated(
+                        separatorBuilder: (_, _) =>
+                            SizedBox(height: Tokens.spacing.s12),
+                        state: state,
+                        fetchNextPage: fetchNextPage,
+                        builderDelegate:
+                            PagedChildBuilderDelegate<InvoiceListItem>(
+                              animateTransitions: true,
+                              transitionDuration: const Duration(
+                                milliseconds: 600,
+                              ),
+                              itemBuilder: (_, invoice, _) =>
+                                  InvoiceContainerWidget(
+                                    amount: invoice.total.toMoney(),
+                                    expectedDate: viewModel.handleExpectedDate(
+                                      invoice,
+                                    ),
+                                    enterpriseName: invoice.businessPayer.name,
+                                    status: invoice.status,
+                                    id: invoice.id,
+                                    onTap: () {
+                                      Navigator.pushNamed(
+                                        context,
+                                        AppRoutes.invoiceDetail,
+                                        arguments: {'id': invoice.id},
+                                      );
+                                    },
+                                  ),
+                              newPageProgressIndicatorBuilder: (_) =>
+                                  _buildLoadingIndicator(),
+                              noItemsFoundIndicatorBuilder: (_) =>
+                                  const _EmptyListWidget(),
+                              firstPageErrorIndicatorBuilder: (_) =>
+                                  const _EmptyListWidget(),
+                              firstPageProgressIndicatorBuilder: (_) =>
+                                  _buildSkeletonList(),
+                            ),
+                      ),
                 ),
               ),
             ],

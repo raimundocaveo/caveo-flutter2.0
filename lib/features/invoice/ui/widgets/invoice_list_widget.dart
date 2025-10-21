@@ -16,16 +16,17 @@ class InvoiceListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<PagingState<int, InvoiceListItem>>(
-      valueListenable: viewModel.pagingController,
-      builder: (_, state, _) {
+    return PagingListener<int, InvoiceListItem>(
+      controller: viewModel.pagingController,
+      builder: (context, state, fetchNextPage) {
         final isLoading = state.status == PagingStatus.loadingFirstPage;
         if (isLoading) {
           return _buildSkeletonList();
         }
         return PagedListView<int, InvoiceListItem>.separated(
           separatorBuilder: (_, _) => SizedBox(height: Tokens.spacing.s12),
-          pagingController: viewModel.pagingController,
+          state: state,
+          fetchNextPage: fetchNextPage,
           builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
             animateTransitions: true,
             transitionDuration: const Duration(milliseconds: 600),

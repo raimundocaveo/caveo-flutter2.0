@@ -48,52 +48,68 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
         slivers: [
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-            sliver: PagedSliverList<int, BusinessPayerItem>.separated(
-              separatorBuilder: (_, _) =>
-                  Divider(height: 1, color: Tokens.colors.darkBackground.s50),
-              pagingController: _viewModel.pagingController,
-              builderDelegate: PagedChildBuilderDelegate<BusinessPayerItem>(
-                animateTransitions: true,
-                transitionDuration: const Duration(milliseconds: 600),
-                itemBuilder: (_, item, _) => BusinessPayerItemWidget(
-                  onTap: () {
-                    invoiceFormViewModel.updatePayer(
-                      PayerEntity.createBusinessPayer(
-                        businessPayer: BusinessPayerEntity.create(
-                          id: item.id,
-                          name: item.name,
-                          documentNumber: item.documentNumber.formattedValue,
-                          email: item.email,
+            sliver: PagingListener<int, BusinessPayerItem>(
+              controller: _viewModel.pagingController,
+              builder: (context, state, fetchNextPage) =>
+                  PagedSliverList<int, BusinessPayerItem>.separated(
+                    separatorBuilder: (_, _) => Divider(
+                      height: 1,
+                      color: Tokens.colors.darkBackground.s50,
+                    ),
+                    state: state,
+                    fetchNextPage: fetchNextPage,
+                    builderDelegate:
+                        PagedChildBuilderDelegate<BusinessPayerItem>(
+                          animateTransitions: true,
+                          transitionDuration: const Duration(milliseconds: 600),
+                          itemBuilder: (_, item, _) => BusinessPayerItemWidget(
+                            onTap: () {
+                              invoiceFormViewModel.updatePayer(
+                                PayerEntity.createBusinessPayer(
+                                  businessPayer: BusinessPayerEntity.create(
+                                    id: item.id,
+                                    name: item.name,
+                                    documentNumber:
+                                        item.documentNumber.formattedValue,
+                                    email: item.email,
+                                  ),
+                                ),
+                              );
+
+                              final formVm = Provider.of<InvoiceFormViewModel>(
+                                context,
+                                listen: false,
+                              );
+
+                              final isCreating =
+                                  formVm.formMode == FormMode.create;
+
+                              if (isCreating) {
+                                _handleCreatingInvoice(
+                                  Provider.of<InvoiceViewModel>(
+                                    context,
+                                    listen: false,
+                                  ),
+                                );
+
+                                return;
+                              }
+
+                              Navigator.of(context).pop();
+                            },
+                            documentNumber: item.documentNumber.formattedValue,
+                            enterpriseName: item.name,
+                          ),
+                          newPageProgressIndicatorBuilder: (_) =>
+                              _buildLoadingIndicator(),
+                          noItemsFoundIndicatorBuilder: (_) =>
+                              const _EmptyListWidget(),
+                          firstPageErrorIndicatorBuilder: (_) =>
+                              const _EmptyListWidget(),
+                          firstPageProgressIndicatorBuilder: (_) =>
+                              _buildSkeletonList(),
                         ),
-                      ),
-                    );
-
-                    final formVm = Provider.of<InvoiceFormViewModel>(
-                      context,
-                      listen: false,
-                    );
-
-                    final isCreating = formVm.formMode == FormMode.create;
-
-                    if (isCreating) {
-                      _handleCreatingInvoice(
-                        Provider.of<InvoiceViewModel>(context, listen: false),
-                      );
-
-                      return;
-                    }
-
-                    Navigator.of(context).pop();
-                  },
-                  documentNumber: item.documentNumber.formattedValue,
-                  enterpriseName: item.name,
-                ),
-                newPageProgressIndicatorBuilder: (_) =>
-                    _buildLoadingIndicator(),
-                noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
-                firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
-                firstPageProgressIndicatorBuilder: (_) => _buildSkeletonList(),
-              ),
+                  ),
             ),
           ),
         ],

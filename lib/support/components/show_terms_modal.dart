@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:markdown_widget/markdown_widget.dart';
 
 void showTermsModal(BuildContext context, String title, String rawText) {
   showModalBottomSheet(
@@ -30,10 +30,12 @@ void showTermsModal(BuildContext context, String title, String rawText) {
                   ],
                 ),
                 Expanded(
-                  child: Markdown(
-                    padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-                    data: rawText,
-                    controller: scrollController,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 16,
+                      horizontal: 8,
+                    ),
+                    child: MarkdownWidget(data: rawText),
                   ),
                 ),
               ],

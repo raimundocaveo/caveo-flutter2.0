@@ -14,28 +14,16 @@ class PersonalPayerViewModel extends ChangeNotifier {
 
   NaturalPersonPayerItem? mostRecentInvoice;
   List<NaturalPersonPayerItem> invoiceList = [];
-  final PagingController<int, NaturalPersonPayerItem> pagingController =
-      PagingController(firstPageKey: 1);
+  late final PagingController<int, NaturalPersonPayerItem> pagingController;
 
   PersonalPayerViewModel({
     required GetNaturalPersonPayerRepository getPersonalPayerRepository,
     required this.userProfile,
   }) : _getPersonalPayerRepository = getPersonalPayerRepository {
-    pagingController.addPageRequestListener((pageKey) async {
-      try {
-        final result = await _getPersonalPayerList(pageKey);
-        result.fold(
-          (success) => null,
-          (failure) {
-            pagingController.error = failure;
-            notifyListeners();
-          },
-        );
-      } on Exception catch (e) {
-        pagingController.error = e;
-        notifyListeners();
-      }
-    });
+    pagingController = PagingController<int, NaturalPersonPayerItem>(
+      getNextPageKey: (state) => state.lastPageIsEmpty ? null : state.nextIntPageKey,
+      fetchPage: (pageKey) => _fetchPage(pageKey),
+    );
   }
 
   @override
@@ -44,38 +32,41 @@ class PersonalPayerViewModel extends ChangeNotifier {
     super.dispose();
   }
 
-  AsyncResult<Unit> _getPersonalPayerList(int page) async {
+  Future<List<NaturalPersonPayerItem>> _fetchPage(int pageKey) async {
     final enterpriseId = userProfile.enterprises.first.documentNumber;
 
     if (enterpriseId == null) {
-      return Failure(Exception('Document number is empty'));
+      throw Exception('Document number is empty');
     }
 
     final response = await _getPersonalPayerRepository.getPersonalPayers(
       GetNaturalPersonPayerRepositoryInput(
         enterpriseId: enterpriseId,
-        page: page,
+        page: pageKey,
         pageSize: 20, // Adjust page size as needed
       ),
     );
 
     return response.fold(
       (payers) {
-        final isLastPage = payers.length < 20;
-        if (isLastPage) {
-          pagingController.appendLastPage(payers);
-        } else {
-          final nextPageKey = page + 1;
-          pagingController.appendPage(payers, nextPageKey);
-        }
-
         notifyListeners();
-        return const Success(unit);
+        return payers;
       },
       (error) {
         notifyListeners();
-        return Failure(error);
+        throw error;
       },
     );
+  }
+
+  AsyncResult<Unit> _getPersonalPayerList(int page) async {
+    try {
+      await _fetchPage(page);
+      return const Success(unit);
+    } on Exception catch (error) {
+      return Failure(error);
+    } on Object catch (error) {
+      return Failure(Exception(error.toString()));
+    }
   }
 }

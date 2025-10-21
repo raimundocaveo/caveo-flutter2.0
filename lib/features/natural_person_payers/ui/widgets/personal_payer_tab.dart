@@ -57,55 +57,59 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
         slivers: [
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-            sliver: PagedSliverList<int, NaturalPersonPayerItem>.separated(
-              separatorBuilder: (_, _) =>
-                  Divider(height: 1, color: Tokens.colors.darkBackground.s50),
-              pagingController: _viewModel.pagingController,
-              builderDelegate:
-                  PagedChildBuilderDelegate<NaturalPersonPayerItem>(
-                    animateTransitions: true,
-                    transitionDuration: const Duration(milliseconds: 600),
-                    itemBuilder: (_, item, _) => NaturalPersonPayerItemWidget(
-                      onTap: () {
-                        invoiceViewModel.updatePayer(
-                          PayerEntity.createNaturalPersonPayer(
-                            naturalPerson: NaturalPersonPayerEntity.create(
-                              id: item.id,
-                              name: item.name,
-                              documentNumber:
-                                  item.documentNumber.formattedValue,
-                              email: item.email,
-                            ),
-                          ),
-                        );
-
-                        final isCreating =
-                            invoiceViewModel.formMode == FormMode.create;
-
-                        if (isCreating) {
-                          _handleCreatingInvoice(
-                            Provider.of<InvoiceViewModel>(
-                              context,
-                              listen: false,
+            sliver: PagingListener<int, NaturalPersonPayerItem>(
+              controller: _viewModel.pagingController,
+              builder: (context, state, fetchNextPage) => PagedSliverList<int, NaturalPersonPayerItem>.separated(
+                separatorBuilder: (_, _) =>
+                    Divider(height: 1, color: Tokens.colors.darkBackground.s50),
+                state: state,
+                fetchNextPage: fetchNextPage,
+                builderDelegate:
+                    PagedChildBuilderDelegate<NaturalPersonPayerItem>(
+                      animateTransitions: true,
+                      transitionDuration: const Duration(milliseconds: 600),
+                      itemBuilder: (_, item, _) => NaturalPersonPayerItemWidget(
+                        onTap: () {
+                          invoiceViewModel.updatePayer(
+                            PayerEntity.createNaturalPersonPayer(
+                              naturalPerson: NaturalPersonPayerEntity.create(
+                                id: item.id,
+                                name: item.name,
+                                documentNumber:
+                                    item.documentNumber.formattedValue,
+                                email: item.email,
+                              ),
                             ),
                           );
-                          return;
-                        }
 
-                        Navigator.of(context).pop();
-                      },
-                      documentNumber: item.documentNumber.formattedValue,
-                      enterpriseName: item.name,
+                          final isCreating =
+                              invoiceViewModel.formMode == FormMode.create;
+
+                          if (isCreating) {
+                            _handleCreatingInvoice(
+                              Provider.of<InvoiceViewModel>(
+                                context,
+                                listen: false,
+                              ),
+                            );
+                            return;
+                          }
+
+                          Navigator.of(context).pop();
+                        },
+                        documentNumber: item.documentNumber.formattedValue,
+                        enterpriseName: item.name,
+                      ),
+                      newPageProgressIndicatorBuilder: (_) =>
+                          _buildLoadingIndicator(),
+                      noItemsFoundIndicatorBuilder: (_) =>
+                          const _EmptyListWidget(),
+                      firstPageErrorIndicatorBuilder: (_) =>
+                          const _EmptyListWidget(),
+                      firstPageProgressIndicatorBuilder: (_) =>
+                          _buildSkeletonList(),
                     ),
-                    newPageProgressIndicatorBuilder: (_) =>
-                        _buildLoadingIndicator(),
-                    noItemsFoundIndicatorBuilder: (_) =>
-                        const _EmptyListWidget(),
-                    firstPageErrorIndicatorBuilder: (_) =>
-                        const _EmptyListWidget(),
-                    firstPageProgressIndicatorBuilder: (_) =>
-                        _buildSkeletonList(),
-                  ),
+              ),
             ),
           ),
         ],
