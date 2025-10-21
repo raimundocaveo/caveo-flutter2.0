@@ -36,7 +36,7 @@ class GradientBackground extends StatelessWidget {
           center: Alignment.bottomCenter,
           radius: 1.0,
           colors: [
-            Tokens.colors.digitalBlue.s500.withOpacity(0.15),
+            Tokens.colors.digitalBlue.s500.withValues(alpha: 0.15),
             const Color(0x00004A59),
           ],
           stops: const [0.1, 0.60],
