@@ -69,8 +69,6 @@
 		</array>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
-		<key>NSUserTrackingUsageDescription</key>
-		<string>Para melhorar sua experiência, precisamos da sua permissão para coletar dados de uso.</string>
 		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>
