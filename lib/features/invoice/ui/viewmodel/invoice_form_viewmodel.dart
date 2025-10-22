@@ -60,6 +60,14 @@ class InvoiceFormViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  DateTime handleInitialDate(InvoiceFormViewModel invoiceViewModel) {
+    return invoiceViewModel.invoice.previewReceivedAt != null &&
+            !invoiceViewModel.invoice.previewReceivedAt!
+                .isBefore(DateTime.now())
+        ? invoiceViewModel.invoice.previewReceivedAt!
+        : DateTime.now();
+  }
+
   void updateServiceCity(GetAllowedCitiesListOutput city) {
     _invoice = _invoice.copyWith(
       serviceCity: InvoiceServiceCityEntity(
@@ -88,11 +96,11 @@ class InvoiceFormViewModel extends ChangeNotifier {
 
   void updateIssueDate(DateTime newIssueDate) {
     try {
-      _invoice = _invoice.copyWith(
-          expectedDate: InvoiceExpectedDateValueObject.create(newIssueDate));
+      invoice.updateExpectedDate(newIssueDate);
     } on ArgumentError {
       _invoice = _invoice.copyWith(
-          expectedDate: InvoiceExpectedDateValueObject.empty());
+        expectedDate: InvoiceExpectedDateValueObject.empty(),
+      );
     }
 
     notifyListeners();

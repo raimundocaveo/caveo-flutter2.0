@@ -16,7 +16,7 @@ class InvoiceEntity {
   InvoiceExpectedDateValueObject expectedDate;
   InvoiceServiceCityEntity serviceCity;
   String status;
-  DateTime previewReceivedAt;
+  DateTime? previewReceivedAt;
 
   InvoiceEntity._({
     required this.id,
@@ -37,7 +37,7 @@ class InvoiceEntity {
     required DateTime expectedDate,
     required String status,
     required InvoiceServiceCityEntity serviceCity,
-    required DateTime previewReceivedAt,
+    required DateTime? previewReceivedAt,
   }) {
     return InvoiceEntity._(
       id: id,
@@ -89,8 +89,18 @@ class InvoiceEntity {
     );
   }
 
+  void updateExpectedDate(DateTime newDate) {
+    expectedDate = InvoiceExpectedDateValueObject.create(newDate);
+    if (previewReceivedAt != null && newDate.isAfter(previewReceivedAt!)) {
+      previewReceivedAt = null;
+    }
+  }
+
   Result<InvoiceEntity> validate() {
     try {
+      if (previewReceivedAt == null) {
+        throw ArgumentError('Previsão de recebimento inválida.');
+      }
       return Success(
         InvoiceEntity.create(
           id: id,

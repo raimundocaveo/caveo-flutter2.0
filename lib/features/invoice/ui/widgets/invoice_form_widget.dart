@@ -128,9 +128,10 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   icon: Icons.calendar_month_outlined,
                   title: 'Previsão de recebimento',
                   description: invoiceFormViewModel.invoice.previewReceivedAt
-                      .toFormattedString(
-                    DateFormatType.shortDisplay,
-                  ),
+                          ?.toFormattedString(
+                        DateFormatType.shortDisplay,
+                      ) ??
+                      'Não informada',
                   onTapChange: () {
                     invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).push(

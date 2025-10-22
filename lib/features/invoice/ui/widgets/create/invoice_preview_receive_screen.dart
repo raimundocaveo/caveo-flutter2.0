@@ -38,7 +38,8 @@ class _InvoicePreviewReceiveScreenState
                 ),
               ),
               CalendarDatePicker(
-                initialDate: DateTime.now(),
+                initialDate:
+                    invoiceViewModel.handleInitialDate(invoiceViewModel),
                 firstDate: DateTime.now(),
                 currentDate: invoiceViewModel.invoice.previewReceivedAt,
                 lastDate: DateTime.now().add(const Duration(days: 365)),
