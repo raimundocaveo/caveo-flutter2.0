@@ -1,4 +1,4 @@
-class AppRoutes {
+class AccountingAppRoutes {
   static const String invoice = 'invoice';
   static const String invoiceValue = 'invoice/value';
   static const String invoiceDescription = 'invoice/description';
@@ -12,17 +12,24 @@ class AppRoutes {
   static const String error = 'error';
   static const String payer = 'payer';
   static const String businessPayer = 'business/payer';
-  static const String personalPayer = 'personal/payer';
+  static const String personalPayer = 'natural/person/payer';
   static const String businessPayerResume = 'business/payer/resume';
   static const String businessPayerEmail = 'business/payer/email';
   static const String businessPayerFeedback = 'business/payer/feedback';
+  static const String businessPayerEditEmail = 'business/payer/edit/email';
 
-  static const String naturalPersonPayerData = 'personal/payer/data';
-  static const String naturalPersonPayerAddress = 'personal/payer/address';
-  static const String naturalPersonPayerResume = 'personal/payer/resume';
-  static const String naturalPersonPayerFeedback = 'personal/payer/feedback';
+  static const String naturalPersonPayerData = 'natural/person/payer/data';
+  static const String naturalPersonPayerAddress =
+      'natural/person/payer/address';
+  static const String naturalPersonPayerResume = 'natural/person/payer/resume';
+  static const String naturalPersonPayerFeedback =
+      'natural/person/payer/feedback';
+  static const String naturalPersonPayerEdit = 'natural/person/payer/edit';
+  static const String naturalPersonPayerEditPersonalData =
+      'natural/person/payer/edit/personal';
 
   static const String serviceProvisionCity = 'service/provision/city';
   static const String serviceProvisionAddressAllowed =
       'service/provision/cities/allowed';
+  static const String updateBusinessPayer = 'business/payer/update';
 }

@@ -3,17 +3,17 @@ import 'package:result_dart/result_dart.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../ui/model/business_payer_item.dart';
 import '../model/api_business_payer_item_dto.dart';
-import 'get_business_payer_repository.dart';
+import 'get_business_payer_list_repository.dart';
 
-final class GetBusinessPayerRepositoryImpl
-    implements GetBusinessPayerRepository {
+final class GetBusinessPayerListRepositoryImpl
+    implements GetBusinessPayerListRepository {
   final AsyncHttpClient httpClient;
 
-  GetBusinessPayerRepositoryImpl(this.httpClient);
+  GetBusinessPayerListRepositoryImpl(this.httpClient);
 
   @override
   AsyncResult<List<BusinessPayerItem>> getBusinessPayers(
-    GetBusinessPayerRepositoryInput input,
+    GetBusinessPayerListRepositoryInput input,
   ) async {
     try {
       final response = await httpClient.get(

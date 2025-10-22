@@ -1,7 +1,8 @@
 import 'package:result_dart/result_dart.dart';
-import '../../../../shared/services/v2/async_http_client.dart';
+import '../../../../../shared/services/v2/async_http_client.dart';
+
+import '../models/payer_api_model.dart';
 import 'get_payer_by_document_number_repository.dart';
-import 'models/payer_api_model.dart';
 
 class GetPayerByDocumentNumberRepositoryImpl
     implements GetPayerByDocumentNumberRepository {

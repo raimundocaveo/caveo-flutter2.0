@@ -8,13 +8,13 @@ enum PayerKind {
   const PayerKind(this.value);
 }
 
-class GetBusinessPayerRepositoryInput {
+class GetBusinessPayerListRepositoryInput {
   String enterpriseId;
   int page;
   int pageSize;
   PayerKind? payerKind;
 
-  GetBusinessPayerRepositoryInput({
+  GetBusinessPayerListRepositoryInput({
     required this.enterpriseId,
     required this.page,
     required this.pageSize,
@@ -22,8 +22,8 @@ class GetBusinessPayerRepositoryInput {
   });
 }
 
-abstract class GetBusinessPayerRepository {
+abstract class GetBusinessPayerListRepository {
   AsyncResult<List<BusinessPayerItem>> getBusinessPayers(
-    GetBusinessPayerRepositoryInput input,
+    GetBusinessPayerListRepositoryInput input,
   );
 }

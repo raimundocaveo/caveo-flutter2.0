@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/gradient_background/header_backgroud.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 
 class BusinessPayerCreateFeedbackScreen extends StatefulWidget {
   const BusinessPayerCreateFeedbackScreen({super.key});
@@ -56,7 +56,8 @@ class _State extends State<BusinessPayerCreateFeedbackScreen> {
                 ButtonWidget(
                   onPressed: () {
                     Navigator.of(context).popUntil(
-                      (route) => route.settings.name == AppRoutes.payer,
+                      (route) =>
+                          route.settings.name == AccountingAppRoutes.payer,
                     );
                   },
                   text: 'Continuar com a emissão',

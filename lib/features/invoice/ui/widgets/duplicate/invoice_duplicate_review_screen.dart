@@ -5,7 +5,7 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
@@ -39,8 +39,8 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
           as SuccessCommand<CreateInvoiceRepositoryOutput>;
 
       Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.invoiceDetail,
-        ModalRoute.withName(AppRoutes.invoice),
+        AccountingAppRoutes.invoiceDetail,
+        ModalRoute.withName(AccountingAppRoutes.invoice),
         arguments: {
           'id': output.value.invoiceId.toString(),
           'emitSuccess': true,
@@ -159,7 +159,8 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
                     text: 'Emitir em outro momento',
                     onPressed: () {
                       Navigator.of(context).popUntil(
-                        (route) => route.settings.name == AppRoutes.invoice,
+                        (route) =>
+                            route.settings.name == AccountingAppRoutes.invoice,
                       );
                     },
                   )

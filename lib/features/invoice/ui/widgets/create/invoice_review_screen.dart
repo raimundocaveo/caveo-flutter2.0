@@ -4,7 +4,7 @@ import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
@@ -40,13 +40,13 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
 
       if (id == null) {
         Navigator.of(context).popUntil(
-          (route) => route.settings.name == AppRoutes.invoice,
+          (route) => route.settings.name == AccountingAppRoutes.invoice,
         );
       }
 
       Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.invoiceDetail,
-        ModalRoute.withName(AppRoutes.invoice),
+        AccountingAppRoutes.invoiceDetail,
+        ModalRoute.withName(AccountingAppRoutes.invoice),
         arguments: {
           'id': id.toString(),
           'emitSuccess': true,
@@ -105,9 +105,9 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                           );
                           return;
                         }
-                        invoiceViewModel.createInvoiceCommand.execute(
-                          timeout: const Duration(seconds: 10),
-                        );
+
+                        invoiceViewModel.createInvoiceCommand
+                            .execute(timeout: const Duration(seconds: 10));
                         Navigator.of(context).push(
                           context.createPageUpTransition(
                             AnimatedBuilder(
@@ -141,7 +141,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                       text: 'Emitir em outro momento',
                       onPressed: () {
                         Navigator.of(context).popUntil((route) =>
-                            route.settings.name == AppRoutes.invoice);
+                            route.settings.name == AccountingAppRoutes.invoice);
                       },
                     )
                   ],
@@ -215,7 +215,8 @@ class InvoiceReviewItemWidget extends StatelessWidget {
                       color: Tokens.colors.neutralDark.s500,
                     ),
                     softWrap: true,
-                    overflow: TextOverflow.clip,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 5,
                   ),
                 ],
               ),

@@ -8,15 +8,19 @@ import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../shared/services/address/address-service.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../validator/natural_person_payer_form_validator_raw.dart';
 import '../../model/natural_person_payer_form_raw.dart';
 import '../../view_model/create_natural_person_payer_viewmodel.dart';
 
 class NaturalPersonPayerAddressScreen extends StatefulWidget {
+  final void Function(PersonalPayerAddressRaw)? onPayerCreated;
+  final PersonalPayerAddressRaw? addressRaw;
   const NaturalPersonPayerAddressScreen({
     super.key,
+    this.onPayerCreated,
+    this.addressRaw,
   });
 
   @override
@@ -56,21 +60,24 @@ class _NaturalPersonPayerAddressScreenState
       (_) {
         final address = viewModel.formEntityRaw.address;
 
-        _zipCodeController.text = address.zipCode;
-        _streetController.text = address.street;
+        _zipCodeController.text = widget.addressRaw?.zipCode ?? address.zipCode;
+        _streetController.text = widget.addressRaw?.street ?? address.street;
         _numberController.text =
-            address.number != null ? address.number.toString() : '';
-        _complementController.text = address.complement ?? '';
-        _neighborhoodController.text = address.neighborhood;
-        _cityController.text = address.city;
-        _stateController.text = address.state;
+            widget.addressRaw?.number.toString() ?? address.number.toString();
+        _complementController.text =
+            widget.addressRaw?.complement ?? address.complement ?? '';
+        _neighborhoodController.text =
+            widget.addressRaw?.neighborhood ?? address.neighborhood;
+        _cityController.text = widget.addressRaw?.city ?? address.city;
+        _stateController.text = widget.addressRaw?.state ?? address.state;
       },
     );
   }
 
   void _createPersonalPayerListener() {
     if (viewModel.confirmDataCommand.isSuccess) {
-      Navigator.of(context).pushNamed(AppRoutes.naturalPersonPayerResume);
+      Navigator.of(context)
+          .pushNamed(AccountingAppRoutes.naturalPersonPayerResume);
     }
 
     if (viewModel.confirmDataCommand.isFailure) {
@@ -113,7 +120,9 @@ class _NaturalPersonPayerAddressScreenState
   }
 
   String? _validateUpdatedZipCode(
-      NaturalPersonPayerFormEntityRaw model, String? zipCode) {
+    NaturalPersonPayerFormEntityRaw model,
+    String? zipCode,
+  ) {
     return validator.byField(
       model.copyWith(
         address: model.address.copyWith(
@@ -243,7 +252,7 @@ class _NaturalPersonPayerAddressScreenState
                         viewModel.formEntityRaw,
                         value,
                       ),
-                      disabled: true,
+                      disabled: viewModel.updateZipCodeCommand.isRunning,
                       hintText: 'Endereço',
                     ),
                   ),
@@ -281,8 +290,8 @@ class _NaturalPersonPayerAddressScreenState
                   viewModel.formEntityRaw,
                   value,
                 ),
+                disabled: viewModel.updateZipCodeCommand.isRunning,
                 hintText: 'Bairro',
-                disabled: true,
               ),
               SizedBox(height: Tokens.spacing.s16),
               Row(
@@ -318,37 +327,44 @@ class _NaturalPersonPayerAddressScreenState
         ),
       ),
       floatingActionButton: ListenableBuilder(
-          listenable: viewModel.updateZipCodeCommand,
-          builder: (context, snapshot) {
-            return ButtonWidget(
-              text: 'Confirmar',
-              isLoading: viewModel.updateZipCodeCommand.isRunning,
-              isDisabled: viewModel.updateZipCodeCommand.isRunning,
-              onPressed: () {
-                final formIsValid = _formKey.currentState?.validate() ?? false;
+        listenable: viewModel.updateZipCodeCommand,
+        builder: (context, snapshot) {
+          return ButtonWidget(
+            text: 'Confirmar',
+            isLoading: viewModel.updateZipCodeCommand.isRunning,
+            isDisabled: viewModel.updateZipCodeCommand.isRunning,
+            onPressed: () {
+              final formIsValid = _formKey.currentState?.validate() ?? false;
 
-                if (!formIsValid) {
-                  return;
-                }
+              if (!formIsValid) {
+                return;
+              }
 
-                viewModel.updateAddress(
-                  viewModel.formEntityRaw.copyWith(
-                    address: viewModel.formEntityRaw.address.copyWith(
-                      zipCode: _zipCodeController.text,
-                      street: _streetController.text,
-                      number: _numberController.text,
-                      complement: _complementController.text,
-                      neighborhood: _neighborhoodController.text,
-                      city: _cityController.text,
-                      state: _stateController.text,
-                    ),
-                  ),
-                );
+              final updatedAddress = viewModel.formEntityRaw.address.copyWith(
+                zipCode: _zipCodeController.text,
+                street: _streetController.text,
+                number: _numberController.text,
+                complement: _complementController.text,
+                neighborhood: _neighborhoodController.text,
+                city: _cityController.text,
+                state: _stateController.text,
+              );
 
-                viewModel.confirmDataCommand.execute();
-              },
-            );
-          }),
+              if (widget.onPayerCreated != null) {
+                widget.onPayerCreated!(updatedAddress);
+
+                return;
+              }
+
+              viewModel.updateAddress(
+                viewModel.formEntityRaw.copyWith(address: updatedAddress),
+              );
+
+              viewModel.confirmDataCommand.execute();
+            },
+          );
+        },
+      ),
     );
   }
 }

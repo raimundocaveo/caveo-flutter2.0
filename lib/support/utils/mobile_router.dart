@@ -9,6 +9,8 @@ import '../../features/business_payers/ui/widgets/create/business_payer_create_f
 import '../../features/business_payers/ui/widgets/create/business_payer_create_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_email_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_review_screen.dart';
+import '../../features/business_payers/ui/widgets/edit/business_payer_edit_email_screen.dart';
+import '../../features/business_payers/ui/widgets/edit/business_payer_edit_screen.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
@@ -37,6 +39,8 @@ import '../../features/natural_person_payers/ui/widgets/create/natural_perso_pay
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_address_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_data_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_resume_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_personal_data_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_screen.dart';
 import '../../features/notifications/notifications_factory.dart';
 import '../../features/nps/model/nps_arguments.dart';
 import '../../features/nps/nps_factory.dart';
@@ -83,7 +87,7 @@ import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
 import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
-import 'app_routes.dart';
+import 'accounting_app_routes.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -220,37 +224,51 @@ class MobileRouter {
     },
 
     //INVOICE
-    AppRoutes.invoice: (_) => const InvoiceScreen(),
-    AppRoutes.invoiceValue: (_) => const InvoiceAmountScreen(),
-    AppRoutes.invoiceDescription: (_) => const InvoiceDescriptionScreen(),
-    AppRoutes.invoiceReview: (_) => const InvoiceReviewScreen(),
-    AppRoutes.invoiceIssueDate: (_) => const InvoiceIssueDateScreen(),
-    AppRoutes.invoiceDetail: (_) => const InvoiceDetailScreen(),
-    AppRoutes.error: (_) => const ErrorScreen(),
-    AppRoutes.invoiceEditReview: (_) => const InvoiceEditReviewScreen(),
-    AppRoutes.invoiceDuplicateReview: (_) =>
+    AccountingAppRoutes.invoice: (_) => const InvoiceScreen(),
+    AccountingAppRoutes.invoiceValue: (_) => const InvoiceAmountScreen(),
+    AccountingAppRoutes.invoiceDescription: (_) =>
+        const InvoiceDescriptionScreen(),
+    AccountingAppRoutes.invoiceReview: (_) => const InvoiceReviewScreen(),
+    AccountingAppRoutes.invoiceIssueDate: (_) => const InvoiceIssueDateScreen(),
+    AccountingAppRoutes.invoiceDetail: (_) => const InvoiceDetailScreen(),
+    AccountingAppRoutes.error: (_) => const ErrorScreen(),
+    AccountingAppRoutes.invoiceEditReview: (_) =>
+        const InvoiceEditReviewScreen(),
+    AccountingAppRoutes.invoiceDuplicateReview: (_) =>
         const InvoiceDuplicateReviewScreen(),
     AppRoutes.invoicePreviewReceive: (_) => const InvoicePreviewReceiveScreen(),
 
-    AppRoutes.payer: (_) => const PayerScreen(),
-    AppRoutes.businessPayer: (_) => const BusinessPayerCreateScreen(),
-    AppRoutes.businessPayerResume: (_) => const BusinessPayerReviewScreen(),
-    AppRoutes.businessPayerEmail: (_) => const BusinessPayerEmailScreen(),
-    AppRoutes.businessPayerFeedback: (_) =>
+    AccountingAppRoutes.payer: (_) => const PayerScreen(),
+    AccountingAppRoutes.businessPayer: (_) => const BusinessPayerCreateScreen(),
+    AccountingAppRoutes.businessPayerResume: (_) =>
+        const BusinessPayerReviewScreen(),
+    AccountingAppRoutes.businessPayerEmail: (_) =>
+        const BusinessPayerEmailScreen(),
+    AccountingAppRoutes.businessPayerFeedback: (_) =>
         const BusinessPayerCreateFeedbackScreen(),
+    AccountingAppRoutes.updateBusinessPayer: (_) =>
+        const BusinessPayerEditScreen(),
+    AccountingAppRoutes.businessPayerEditEmail: (_) =>
+        const BusinessPayerEditEmailScreen(),
 
-    AppRoutes.naturalPersonPayerData: (_) =>
+    AccountingAppRoutes.naturalPersonPayerData: (_) =>
         const NaturalPersonPayerDataScreen(),
-    AppRoutes.naturalPersonPayerAddress: (_) =>
+    AccountingAppRoutes.naturalPersonPayerAddress: (_) =>
         const NaturalPersonPayerAddressScreen(),
-    AppRoutes.naturalPersonPayerResume: (_) =>
+    AccountingAppRoutes.naturalPersonPayerResume: (_) =>
         const PersonalPayerResumeScreen(),
-    AppRoutes.naturalPersonPayerFeedback: (_) =>
+    AccountingAppRoutes.naturalPersonPayerFeedback: (_) =>
         const NaturalPersonPayerCreateFeedbackScreen(),
+    AccountingAppRoutes.naturalPersonPayerEdit: (_) =>
+        const NaturalPersonEditScreen(),
+    AccountingAppRoutes.naturalPersonPayerEditPersonalData: (_) =>
+        const NaturalPersonEditPersonalDataScreen(),
 
-    AppRoutes.serviceProvisionCity: (_) => const ServiceProvisionCityScreen(),
-    AppRoutes.serviceProvisionAddressAllowed: (_) =>
+    AccountingAppRoutes.serviceProvisionCity: (_) =>
+        const ServiceProvisionCityScreen(),
+    AccountingAppRoutes.serviceProvisionAddressAllowed: (_) =>
         const ServiceProvisionAddressAllowedScreen(),
+
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 

@@ -4,11 +4,13 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/app_routes.dart';
+import '../../../../support/utils/accounting_app_routes.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../business_payers/ui/widgets/edit/delete_payer_widget.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+import '../../../payer/ui/widgets/payer_edit_options.dart';
 import '../../domain/natural_person_payer_entity.dart';
 import '../model/natural_person_payer_item.dart';
 import '../view_model/natural_person_payer_viewmodel.dart';
@@ -37,13 +39,13 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
     if (invoiceViewModel.canChangeServiceCity) {
       Navigator.pushNamed(
         context,
-        AppRoutes.serviceProvisionCity,
+        AccountingAppRoutes.serviceProvisionCity,
       );
 
       return;
     }
 
-    Navigator.pushNamed(context, AppRoutes.invoiceValue);
+    Navigator.pushNamed(context, AccountingAppRoutes.invoiceValue);
   }
 
   @override
@@ -72,6 +74,34 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => NaturalPersonPayerItemWidget(
+                  trayOptions: [
+                    PayerEditOptions(
+                      payerId: item.id,
+                      onEditTap: () {
+                        Navigator.popAndPushNamed(
+                          context,
+                          AccountingAppRoutes.naturalPersonPayerEdit,
+                          arguments: item.id,
+                        );
+                      },
+                      onDeleteTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          elevation: 0,
+                          builder: (_) {
+                            return DeletePayerWidget(
+                              payerId: item.id,
+                              payerName: item.name,
+                              onDeleteSuccess: () {
+                                _viewModel.pagingController.refresh();
+                              },
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ],
                   onTap: () {
                     invoiceViewModel.updatePayer(
                       PayerEntity.createNaturalPersonPayer(
@@ -139,6 +169,7 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
   Widget _buildSkeletonItem() {
     return Skeletonizer(
       child: NaturalPersonPayerItemWidget(
+        trayOptions: const [],
         documentNumber: 'Carregando...',
         enterpriseName: 'Carregando...',
         onTap: () {},

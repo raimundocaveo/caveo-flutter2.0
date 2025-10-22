@@ -9,7 +9,7 @@ import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
-import '../../../../../support/utils/app_routes.dart';
+import '../../../../../support/utils/accounting_app_routes.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
 import '../../viewmodel/invoice_detail_viewmodel.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
@@ -64,13 +64,13 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
 
   void navigateToErrorScreen() {
     Navigator.of(context).pushNamed(
-      AppRoutes.error,
+      AccountingAppRoutes.error,
       arguments: {
         'title': 'Erro ao buscar nota fiscal',
         'message': 'Não foi possível carregar os detalhes da nota fiscal.',
         'onError': () {
           Navigator.of(context).popUntil(
-            ModalRoute.withName(AppRoutes.invoice),
+            ModalRoute.withName(AccountingAppRoutes.invoice),
           );
         }
       },
@@ -292,7 +292,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             formViewModel.formMode = FormMode.duplicate;
                             Navigator.pushNamed(
                               context,
-                              AppRoutes.invoiceDuplicateReview,
+                              AccountingAppRoutes.invoiceDuplicateReview,
                               arguments: {'invoice': viewModel.invoice},
                             );
                           } on ArgumentError {
@@ -318,7 +318,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             vm.formMode = FormMode.edit;
                             Navigator.pushNamed(
                               context,
-                              AppRoutes.invoiceEditReview,
+                              AccountingAppRoutes.invoiceEditReview,
                             );
                           } on ArgumentError {
                             navigateToErrorScreen();

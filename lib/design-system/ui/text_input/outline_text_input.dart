@@ -24,6 +24,7 @@ class OutlineTextInput extends TextInputWidget {
     int? maxLines,
     int? maxLength,
     int? minLines,
+    bool autocorrect = false,
     final EdgeInsetsGeometry? contentPadding,
     FocusNode? focusNode,
   }) : super(
@@ -46,6 +47,7 @@ class OutlineTextInput extends TextInputWidget {
           maxLines: maxLines,
           minLines: minLines,
           focusNode: focusNode,
+          autocorrect: autocorrect,
           prefixIconPadding: EdgeInsets.only(
             left: onTapIcon != null ? 0 : 12,
             right: onTapIcon != null ? 0 : 12,

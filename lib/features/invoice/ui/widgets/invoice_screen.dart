@@ -11,7 +11,7 @@ import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
-import '../../../../support/utils/app_routes.dart';
+import '../../../../support/utils/accounting_app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../v2/onboarding/view_models/help_button_viewmodel.dart';
 import '../../domain/value-object/invoice_status.dart';
@@ -90,7 +90,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     final viewModel = Provider.of<InvoiceFormViewModel>(context, listen: false);
     viewModel.formMode = FormMode.create;
     viewModel.resetInvoice();
-    await Navigator.of(context).pushNamed(AppRoutes.payer);
+    await Navigator.of(context).pushNamed(AccountingAppRoutes.payer);
   }
 
   @override
@@ -247,7 +247,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                                 onTap: () {
                                   Navigator.pushNamed(
                                     context,
-                                    AppRoutes.invoiceDetail,
+                                    AccountingAppRoutes.invoiceDetail,
                                     arguments: {
                                       'id': invoice.id,
                                     },
@@ -331,7 +331,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                         onTap: () {
                           Navigator.pushNamed(
                             context,
-                            AppRoutes.invoiceDetail,
+                            AccountingAppRoutes.invoiceDetail,
                             arguments: {
                               'id': invoice.id,
                             },

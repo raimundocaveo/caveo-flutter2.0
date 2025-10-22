@@ -4,16 +4,17 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../design-system/tokens.dart';
-import '../../../../support/utils/app_routes.dart';
+import '../../../../support/utils/accounting_app_routes.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../invoice/domain/entities/payer.dart';
 import '../../../invoice/ui/viewmodel/invoice_form_viewmodel.dart';
-
 import '../../../invoice/ui/viewmodel/invoice_viewmodel.dart';
+import '../../../payer/ui/widgets/payer_edit_options.dart';
 import '../../domain/business_payer_entity.dart';
 import '../model/business_payer_item.dart';
 import '../view_model/business_payer_viewmodel.dart';
 import 'business_payer_item.dart';
+import 'edit/delete_payer_widget.dart';
 
 class BusinessPayerTab extends StatefulWidget {
   const BusinessPayerTab({super.key});
@@ -32,19 +33,41 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
   void initState() {
     super.initState();
     _viewModel = context.read<BusinessPayerViewModel>();
+    _viewModel.deletePayerCommand.addListener(_listenerDeletePayer);
+  }
+
+  void _listenerDeletePayer() {
+    if (_viewModel.deletePayerCommand.isSuccess) {
+      _viewModel.pagingController.refresh();
+    }
+  }
+
+  void navigateToErrorScreen() {
+    Navigator.of(context).pop();
+    Navigator.pushNamed(
+      context,
+      AccountingAppRoutes.error,
+    );
+  }
+
+  @override
+  void dispose() {
+    _viewModel.deletePayerCommand.removeListener(_listenerDeletePayer);
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
-    if (_viewModel.getBusinessPayerListCommand.isFailure) {
+    final payerViewModel = context.watch<BusinessPayerViewModel>();
+    if (payerViewModel.getBusinessPayerListCommand.isFailure) {
       return const Center(
         child: Text('Erro ao carregar clientes'),
       );
     }
 
     return RefreshIndicator(
-      onRefresh: () async => _viewModel.pagingController.refresh(),
+      onRefresh: () async => payerViewModel.pagingController.refresh(),
       child: CustomScrollView(
         slivers: [
           SliverPadding(
@@ -54,11 +77,39 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
                 height: 1,
                 color: Tokens.colors.darkBackground.s50,
               ),
-              pagingController: _viewModel.pagingController,
+              pagingController: payerViewModel.pagingController,
               builderDelegate: PagedChildBuilderDelegate<BusinessPayerItem>(
                 animateTransitions: true,
                 transitionDuration: const Duration(milliseconds: 600),
                 itemBuilder: (_, item, __) => BusinessPayerItemWidget(
+                  trayOptions: [
+                    PayerEditOptions(
+                      payerId: item.id,
+                      onEditTap: () {
+                        Navigator.popAndPushNamed(
+                          context,
+                          AccountingAppRoutes.updateBusinessPayer,
+                          arguments: item.id,
+                        );
+                      },
+                      onDeleteTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          elevation: 0,
+                          builder: (_) {
+                            return DeletePayerWidget(
+                              payerId: item.id,
+                              payerName: item.name,
+                              onDeleteSuccess: () {
+                                _viewModel.pagingController.refresh();
+                              },
+                            );
+                          },
+                        );
+                      },
+                    )
+                  ],
                   onTap: () {
                     invoiceFormViewModel.updatePayer(
                       PayerEntity.createBusinessPayer(
@@ -111,13 +162,13 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
     if (invoiceViewModel.canChangeServiceCity) {
       Navigator.pushNamed(
         context,
-        AppRoutes.serviceProvisionCity,
+        AccountingAppRoutes.serviceProvisionCity,
       );
 
       return;
     }
 
-    Navigator.pushNamed(context, AppRoutes.invoiceValue);
+    Navigator.pushNamed(context, AccountingAppRoutes.invoiceValue);
   }
 
   Widget _buildLoadingIndicator() {
@@ -146,6 +197,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
       child: BusinessPayerItemWidget(
         documentNumber: 'Carregando...',
         enterpriseName: 'Carregando...',
+        trayOptions: const [],
         onTap: () {},
       ),
     );

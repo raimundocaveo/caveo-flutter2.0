@@ -2,12 +2,16 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import '../../../core/domain/entities/user_profile.dart';
 import '../../../shared/services/v2/async_http_client.dart';
-import '../../business_payers/data/repository/get_business_payer_repository.dart';
-import '../../business_payers/data/repository/get_business_payer_repository_impl.dart';
+import '../../business_payers/data/repository/get_business_payer_list_repository.dart';
+import '../../business_payers/data/repository/get_business_payer_list_repository_impl.dart';
 import '../../business_payers/ui/view_model/business_payer_viewmodel.dart';
 import '../../natural_person_payers/data/repository/get_natural_person_payer_repository.dart';
 import '../../natural_person_payers/data/repository/get_personal_payer_repository_impl.dart';
 import '../../natural_person_payers/ui/view_model/natural_person_payer_viewmodel.dart';
+import '../../payer/ui/data/repository/delete_payer_repository.dart';
+import '../../payer/ui/data/repository/delete_payer_repository_impl.dart';
+import '../../payer/ui/data/repository/get_payer_repository.dart';
+import '../../payer/ui/data/repository/get_payer_repository_impl.dart';
 import '../data/repository/cancel_invoice_repository.dart';
 import '../data/repository/cancel_invoice_repository_impl.dart';
 import '../data/repository/create_invoice_repository.dart';
@@ -106,19 +110,41 @@ class InvoiceProviders {
               context.read<GetAllowedCitiesRepository>(),
         ),
       ),
-      Provider<GetBusinessPayerRepository>(
-        create: (context) => GetBusinessPayerRepositoryImpl(
-            AsyncHttpClient(type: HttpClientType.accountingService)),
+      Provider<GetPayerRepository>(
+        create: (context) => GetPayerRepositoryImpl(
+          AsyncHttpClient(type: HttpClientType.accountingService),
+        ),
+      ),
+      Provider<GetBusinessPayerListRepository>(
+        create: (context) => GetBusinessPayerListRepositoryImpl(
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+          ),
+        ),
+      ),
+      Provider<DeletePayerRepository>(
+        create: (context) => DeletePayerRepositoryImpl(
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+          ),
+        ),
       ),
       ChangeNotifierProvider<BusinessPayerViewModel>(
         create: (context) => BusinessPayerViewModel(
           getBusinessPayerRepository:
-              context.read<GetBusinessPayerRepository>(),
+              context.read<GetBusinessPayerListRepository>(),
+          getBusinessPayerDetailRepository: context.read<GetPayerRepository>(),
           userProfile: context.read<UserProfile>(),
+          deletePayerRepository: context.read<DeletePayerRepository>(),
         ),
       ),
       Provider<GetNaturalPersonPayerRepository>(
         create: (context) => GetPersonalPayerRepositoryImpl(
+          AsyncHttpClient(type: HttpClientType.accountingService),
+        ),
+      ),
+      Provider<GetPayerRepository>(
+        create: (context) => GetPayerRepositoryImpl(
           AsyncHttpClient(type: HttpClientType.accountingService),
         ),
       ),
@@ -127,6 +153,7 @@ class InvoiceProviders {
           getPersonalPayerRepository:
               context.read<GetNaturalPersonPayerRepository>(),
           userProfile: context.read<UserProfile>(),
+          getPayerRepository: context.read<GetPayerRepository>(),
         ),
       ),
       Provider<GetInvoiceGateway>(
