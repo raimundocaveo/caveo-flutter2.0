@@ -1,6 +1,8 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+
 import '../../../../../shared/localization/localization_service.dart';
+import '../../../../face_recognition/providers/face_recognition_providers.dart';
 import '../../data/repositories/onboarding_repository.dart';
 import '../../data/repositories/onboarding_repository_impl.dart';
 import '../../services/onboarding_service.dart';
@@ -40,6 +42,7 @@ class LegalPersonProviders {
         ),
       ),
       ...LegalResumeProviders().execute(),
+      ...FaceRecognitionProviders().execute(),
     ];
   }
 }

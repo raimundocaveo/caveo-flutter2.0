@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../domain/entities/user.entity.dart';
@@ -10,6 +9,7 @@ import '../models/myself_model.dart';
 import 'handlers/change_password_redirect_handler.dart';
 import 'handlers/document_form_redirect_handler.dart';
 import 'handlers/enterprise_opening_redirect_handler.dart';
+import 'handlers/face_recognition_redirect_handler.dart';
 import 'handlers/onboarding_banking_redirect_handler.dart';
 import 'handlers/redirect_handler.dart';
 import 'handlers/schedule_ecpf_redirect_handler.dart';
@@ -33,6 +33,7 @@ class RedirectPageUseCase {
     _redirectHandler
         .setNext(TermsRedirectHandler())
         .setNext(DocumentFormRedirectHandler())
+        .setNext(FaceRecognitionRedirectHandler())
         .setNext(ScheduleECPFRedirectHandler())
         .setNext(EnterpriseOpeningRedirectHandler())
         .setNext(OnboardingBankingRedirectHandler());
@@ -57,8 +58,9 @@ class RedirectPageUseCase {
       final termsData = terms.getOrNull();
 
       final hasUnsignedTerms = termsData?.terms.isNotEmpty ?? false;
-      
-      final hasAcceptedTerms = (data.acceptedTermsOfUse ?? false) && !hasUnsignedTerms;
+
+      final hasAcceptedTerms =
+          (data.acceptedTermsOfUse ?? false) && !hasUnsignedTerms;
 
       final myself = Myself(
         acceptedTermsOfUse: hasAcceptedTerms,
@@ -77,6 +79,7 @@ class RedirectPageUseCase {
         documentsCollected: data.documentsCollected,
         hasScheduling: data.hasScheduling,
         cadastralStatus: data.cadastralStatus,
+        isFaceRecognitionRequired: data.isFaceRecognitionRequired,
       );
 
       await _userStorage.saveMySelfData(myself);

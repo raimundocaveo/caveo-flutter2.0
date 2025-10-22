@@ -32,6 +32,7 @@ class Myself extends Model {
   BusinessProfile? businessProfile;
   Nps? nps;
   bool? isFromSaoPaulo;
+  bool? isFaceRecognitionRequired;
 
   Myself({
     this.name,
@@ -50,6 +51,7 @@ class Myself extends Model {
     this.documentsCollected,
     this.hasScheduling,
     this.cadastralStatus,
+    this.isFaceRecognitionRequired,
   });
 
   Myself.fromJson(Map<String, dynamic> json) {
@@ -80,6 +82,7 @@ class Myself extends Model {
         json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
     nps = json['nps'] != null ? Nps.fromMap(json['nps']) : null;
     isFromSaoPaulo = json['isFromSaoPaulo'];
+    isFaceRecognitionRequired = json['isFaceRecognitionRequired'] ?? false;
   }
 
   @override
@@ -94,7 +97,11 @@ class Myself extends Model {
       'userDocument': userDocument,
       'acceptedTermsOfUse': acceptedTermsOfUse,
       'enterprises': List<Map<String, dynamic>>.from(
-          enterprises!.map((enterprise) => enterprise.toJson())),
+        enterprises!.map(
+          (enterprise) => enterprise.toJson(),
+        ),
+      ),
+      'isFaceRecognitionRequired': isFaceRecognitionRequired,
     };
   }
 }

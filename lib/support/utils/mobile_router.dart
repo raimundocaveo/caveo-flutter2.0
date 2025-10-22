@@ -20,6 +20,7 @@ import '../../features/client_flow/select_client/select_client_view_controller.d
 import '../../features/connection/di/connection_factory.dart';
 import '../../features/error/error_screen.dart';
 import '../../features/extract/extract_factory.dart';
+import '../../features/face_recognition/face_recognition_screen.dart' as face_recognition_screen;
 import '../../features/force_update/force_update_factory.dart';
 import '../../features/home/home/widgets/home_loading_error_screen.dart';
 import '../../features/home/home_factory.dart';
@@ -67,7 +68,7 @@ import '../../features/terms/ui/terms_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_opening_city/select_address_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/address/select_physical_address_verification_screen.dart';
 import '../../features/v2/onboarding/legal_person/legal_resume/ui/legal_resume_screen.dart';
-import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart';
+import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_screen.dart' as face_recognition_screen_v2;
 import '../../features/v2/onboarding/natural_person/face_recognition/face_recognition_validation_error.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_error_screen.dart';
 import '../../features/v2/onboarding/natural_person/personal_identification/ui/document_validated_success_screen.dart';
@@ -143,8 +144,9 @@ class MobileRouter {
           arguments != null ? arguments['session'] as String? : null;
       final temporaryPassword =
           arguments != null ? arguments['temporaryPassword'] as String? : null;
-      final isNewPasswordRequired =
-          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
 
       final otp = arguments != null ? arguments['otp'] as bool? : false;
 
@@ -165,11 +167,13 @@ class MobileRouter {
       final otp = arguments != null ? arguments['otp'] as bool? : false;
       final temporaryPassword =
           arguments != null ? arguments['temporaryPassword'] as String? : null;
-      final isNewPasswordRequired =
-          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
-      final isForgotPasswordLegacy =
-          arguments != null ? arguments['isForgotPasswordLegacy'] as bool? : false;
-      
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
+      final isForgotPasswordLegacy = arguments != null
+          ? arguments['isForgotPasswordLegacy'] as bool?
+          : false;
+
       return ChangePasswordSuccessScreen(
         email: email,
         session: session,
@@ -521,7 +525,7 @@ class MobileRouter {
     '/onboarding/personal_document/validating/success': (_) =>
         const DocumentValidatedSuccessScreen(),
     '/onboarding/personal_document/face_recognition': (_) =>
-        const FaceRecognitionScreen(),
+        const face_recognition_screen_v2.FaceRecognitionScreen(),
     '/onboarding/personal_document/face_recognition/error': (_) =>
         const FaceRecognitionValidationError(),
     '/onboarding/personal_document/resume': (_) => const PersonResumeScreen(),
@@ -531,6 +535,7 @@ class MobileRouter {
     '/onboarding/legal_person/legal_resume/edit_enterprise_address/verification':
         (_) => const SelectPhysicalAddressScreenVerification(),
     '/terms': (_) => const TermsScreen(),
+    '/face_recognition': (_) => const face_recognition_screen.FaceRecognitionScreen(),
   };
 
   static void redirectToAuthentication() {
