@@ -77,3 +77,5 @@ pubspec.lock
 
 # FVM Version Cache
 .fvm/
+
+/ios/build/ios
