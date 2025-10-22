@@ -136,7 +136,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                     invoiceFormViewModel.formMode = FormMode.edit;
                     Navigator.of(context).push(
                       context.createPageUpTransitionByName(
-                        AppRoutes.invoicePreviewReceive,
+                        AccountingAppRoutes.invoicePreviewReceive,
                       ),
                     );
                   },

@@ -236,7 +236,8 @@ class MobileRouter {
         const InvoiceEditReviewScreen(),
     AccountingAppRoutes.invoiceDuplicateReview: (_) =>
         const InvoiceDuplicateReviewScreen(),
-    AppRoutes.invoicePreviewReceive: (_) => const InvoicePreviewReceiveScreen(),
+    AccountingAppRoutes.invoicePreviewReceive: (_) =>
+        const InvoicePreviewReceiveScreen(),
 
     AccountingAppRoutes.payer: (_) => const PayerScreen(),
     AccountingAppRoutes.businessPayer: (_) => const BusinessPayerCreateScreen(),

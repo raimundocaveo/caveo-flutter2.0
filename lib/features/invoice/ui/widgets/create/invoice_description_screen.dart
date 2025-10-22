@@ -130,7 +130,8 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
               return;
             }
 
-            Navigator.of(context).pushNamed(AccountingAppRoutes.invoiceReview);
+            Navigator.of(context)
+                .pushNamed(AccountingAppRoutes.invoicePreviewReceive);
           },
         ),
       ),
