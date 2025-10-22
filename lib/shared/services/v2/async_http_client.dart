@@ -11,7 +11,7 @@ enum HttpClientType {
   bankingAccounts,
   bankingTransactions,
   communicationService,
-  accountingService,
+  accountingService
 }
 
 final class AsyncHttpClient extends BaseAsyncResultDioClient {

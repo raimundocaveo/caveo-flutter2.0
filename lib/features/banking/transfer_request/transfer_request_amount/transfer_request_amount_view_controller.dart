@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:result_command/result_command.dart';
 
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/utils/constants.dart';
@@ -7,7 +8,8 @@ import 'transfer_request_amount_view.dart';
 
 abstract class TransferRequestAmountProtocol
     extends TransferRequestAmountViewModelProtocol {
-  void Function(num inputValue, String? pixKey, String documentNumber)? didTapNext;
+  void Function(num inputValue, String? pixKey, String documentNumber)?
+      didTapNext;
   void setLoadingState(bool isLoading);
 
   void Function()? showBalanceError;
@@ -18,8 +20,10 @@ class TransferRequestAmountViewController<
     ViewModel extends TransferRequestAmountProtocol> extends StatefulWidget {
   final ViewModel viewModel;
 
-  const TransferRequestAmountViewController(
-      {super.key, required this.viewModel});
+  const TransferRequestAmountViewController({
+    super.key,
+    required this.viewModel,
+  });
 
   @override
   State<TransferRequestAmountViewController> createState() =>
@@ -46,12 +50,18 @@ class _TransferRequestAmountViewControllerState
 
   @override
   Widget build(BuildContext context) {
-    return TransferRequestAmountView(viewModel: widget.viewModel);
+    return TransferRequestAmountView(
+      viewModel: widget.viewModel,
+      handleUpdateConfig: Command1(
+        widget.viewModel.handleUpdateConfig,
+      ),
+    );
   }
 
   Future<void> _bind() async {
-    widget.viewModel.didTapNext = (num inputValue, String? pixKey, String documentNumber) async {
-      if(pixKey == null) {
+    widget.viewModel.didTapNext =
+        (num inputValue, String? pixKey, String documentNumber) async {
+      if (pixKey == null) {
         await Navigator.pushNamed(
           context,
           BankingFactory.transferRequestKeyRoute,

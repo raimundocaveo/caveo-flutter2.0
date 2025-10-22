@@ -83,7 +83,28 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Object? body,
   }) async {
     try {
-      final response = await dio.put(
+      final response = await dio.patch(
+        resource,
+        data: body,
+        options: Options(headers: headers),
+      );
+
+      return Success(response);
+    } on DioException catch (_) {
+      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    } on Exception catch (_) {
+      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    }
+  }
+
+  @override
+  AsyncResult<Response> patch(
+    String resource, {
+    Map<String, String>? headers,
+    Object? body,
+  }) async {
+    try {
+      final response = await dio.patch(
         resource,
         data: body,
         options: Options(headers: headers),

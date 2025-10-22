@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/domain/entities/user_profile.dart';
+import '../features/automatic_transfer/data/repositories/repository.dart';
+import '../features/automatic_transfer/viewmodel/automatic_transfer_viewmodel.dart';
 import '../features/banking/tax_simulator/FAQ/components/contact_button_viewmodel.dart';
 import '../features/banking/tax_simulator/tax_simulator_view_model.dart';
 import '../features/business_payers/providers/payer_provider.dart';
@@ -102,6 +104,31 @@ class AppModule extends StatelessWidget {
         ),
         ...OnboardingProviders().execute(),
         ...TermsProviders().execute(),
+        Provider<GetAutomaticTransferConfigRepository>(
+          create: (context) => GetAutomaticTransferConfigRepositoryImpl(
+            client: AsyncHttpClient(type: HttpClientType.bankingAccounts),
+          ),
+        ),
+        Provider<SaveAutomaticTransferConfigRepository>(
+          create: (context) => SaveAutomaticTransferConfigRepositoryImpl(
+            client: AsyncHttpClient(type: HttpClientType.bankingAccounts),
+          ),
+        ),
+        Provider<InvoiceToBeReceivedRepository>(
+          create: (context) => InvoiceToBeReceivedRepositoryImpl(
+            httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+          ),
+        ),
+        ChangeNotifierProvider<AutomaticTransferViewModel>(
+          create: (context) => AutomaticTransferViewModel(
+            saveAutomaticTransferConfig:
+                context.read<SaveAutomaticTransferConfigRepository>(),
+            getAutomaticTransferConfig:
+                context.read<GetAutomaticTransferConfigRepository>(),
+            invoiceToBeReceivedRepository:
+                context.read<InvoiceToBeReceivedRepository>(),
+          ),
+        ),
         ...NetIncomeProvider().execute(),
         ...PayerProvider().execute(),
         ...InvoiceProviders().execute()

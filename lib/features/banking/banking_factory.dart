@@ -3,6 +3,9 @@ import 'package:flutter/widgets.dart';
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/taxes_routes.dart';
+import '../../shared/services/v2/async_http_client.dart';
+import '../automatic_transfer/data/repositories/save_automatic_transfer_config_repository.dart';
+import '../automatic_transfer/data/repositories/impl/save_automatic_transfer_config_repository_impl.dart';
 import '../profile/uses_cases/profile_use_case.dart';
 import '../taxes/use_cases/get_current_month_taxes_by_status_use_case.dart';
 import 'account_details/account_details_view.dart';
@@ -53,8 +56,8 @@ import 'use_cases/get_transactions_limits_use_case.dart';
 import 'use_cases/get_user_profile_use_case.dart';
 import 'use_cases/pay_banking_taxes_use_case.dart';
 import 'use_cases/reissue_taxes_use_case.dart';
-import 'use_cases/tax_simulator_use_case.dart';
 import 'use_cases/set_automatic_payment_status_use_case.dart';
+import 'use_cases/tax_simulator_use_case.dart';
 import 'use_cases/tax_simulator_without_billing_use_case.dart';
 import 'use_cases/transfer_pix_use_case.dart';
 import 'use_cases/update_tax_status_use_case.dart';
@@ -207,6 +210,13 @@ class BankingFactory {
     final getBankAccountStatusUseCase =
         GetBankAccountStatusUseCase(routes: bankingRoutes);
 
+    final SaveAutomaticTransferConfigRepository saveAutomaticTransferConfig =
+        SaveAutomaticTransferConfigRepositoryImpl(
+      client: AsyncHttpClient(
+        type: HttpClientType.accountingService,
+      ),
+    );
+
     final viewModel = TransferRequestAmountViewModel(
       getBankDetailsUseCase: getBankDetailsUseCase,
       getBankAccountStatusUseCase: getBankAccountStatusUseCase,
@@ -215,6 +225,7 @@ class BankingFactory {
       taxSimulatorWithoutBillingUseCase:
           TaxSimulatorWithoutBillingUseCase(routes: taxesRoutes),
       profileUseCase: ProfileUseCase(routes: profileRoutes),
+      saveAutomaticTransferConfig: saveAutomaticTransferConfig,
     );
 
     return TransferRequestAmountViewController(viewModel: viewModel);

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../features/automatic_transfer/ui/automatic_transfer_carousel.dart';
+import '../../features/automatic_transfer/ui/automatic_transfer_deactivate_screen.dart';
+import '../../features/automatic_transfer/ui/automatic_transfer_screen_contract.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_create_feedback_screen.dart';
@@ -312,6 +315,12 @@ class MobileRouter {
         SchedulingFactory.schedulingDate(),
     SchedulingFactory.schedulingDoneRoute: (_) =>
         SchedulingFactory.schedulingDone(),
+
+    '/automatic_transfer': (_) => const AutomaticTransferCarouselScreen(),
+    '/automatic_transfer/activation': (_) =>
+        const AutomaticTransferScreenContract(),
+    '/automatic_transfer/deactivation': (_) =>
+        const AutomaticTransferDeactivateScreen(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),

@@ -29,6 +29,14 @@ enum RemoteConfigValues {
     'mobile_welcome_screen_banking',
     true,
   ),
+  automaticTransfer(
+    'automatic_transfer',
+    true,
+  ),
+  descubraMais(
+    'descubra_mais',
+    false,
+  ),
   automaticPayment(
     'debito_automatico',
     false,

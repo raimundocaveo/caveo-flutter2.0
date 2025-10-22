@@ -230,6 +230,14 @@ class Constants {
   static const String icError3d = '$_svgImagesPath/ic_error_3d.svg';
   static const String icTerms = '$_svgImagesPath/ic_terms.svg';
   static const String icEmail = '$_svgImagesPath/ic_email.svg';
+  static const String icAutomaticTransfer =
+      '$_svgImagesPath/automatic_transfer_1.svg';
+  static const String icAutomaticTransfer2 =
+      '$_svgImagesPath/automatic_transfer_2.svg';
+  static const String icAutomaticTransfer3 =
+      '$_svgImagesPath/automatic_transfer_3.svg';
+  static const String icAutomaticTransfer4 =
+      '$_svgImagesPath/automatic_transfer_4.svg';
   static const String icArrowBack = '$_svgImagesPath/ic_arrow_back.svg';
   static const String icCalendar3d = '$_svgImagesPath/ic_calendar_3d.svg';
   static const String icCalendar3dYellow =
