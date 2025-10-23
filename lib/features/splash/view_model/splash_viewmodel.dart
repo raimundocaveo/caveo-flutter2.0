@@ -34,7 +34,8 @@ class SplashViewModel {
     return actualVersion;
   }
 
-  bool _isValidVersion(RequiredVersionResponse minimumVersion, PackageInfo currentVersion) {
+  bool _isValidVersion(
+      RequiredVersionResponse minimumVersion, PackageInfo currentVersion) {
     final actualVersion = _currentVersion(currentVersion.version);
     final minVersion = minimumVersion.versionNumber;
 
@@ -96,7 +97,7 @@ class SplashViewModel {
       resetPassword: user.resetPassword,
       refreshToken: user.refreshToken,
     );
-    
+
     final savedUserResult = await _authStorage.saveUser(loggedUser);
 
     if (savedUserResult.isError()) {

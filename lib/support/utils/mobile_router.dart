@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../../features/automatic_transfer/ui/automatic_transfer_carousel.dart';
-import '../../features/automatic_transfer/ui/automatic_transfer_deactivate_screen.dart';
-import '../../features/automatic_transfer/ui/automatic_transfer_screen_contract.dart';
+import '../../features/auth/ui/change_password_screen.dart';
+import '../../features/auth/ui/change_password_success_screen.dart';
+import '../../features/auth/ui/email_screen.dart';
+import '../../features/auth/ui/forgot_password_screen.dart';
+import '../../features/auth/ui/password_screen.dart';
+import '../../features/auth/ui/reset_password_success_screen.dart';
+import '../../features/auth/ui/temporary_password_success_screen.dart';
 import '../../features/bank_data/di/bank_data_factory.dart';
 import '../../features/banking/banking_factory.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_create_feedback_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_create_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_email_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_review_screen.dart';
-import '../../features/business_payers/ui/widgets/edit/business_payer_edit_email_screen.dart';
-import '../../features/business_payers/ui/widgets/edit/business_payer_edit_screen.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
@@ -24,7 +26,6 @@ import '../../features/home/home_factory.dart';
 import '../../features/invoice/ui/widgets/create/invoice_amount_screen.dart';
 import '../../features/invoice/ui/widgets/create/invoice_description_screen.dart';
 import '../../features/invoice/ui/widgets/create/invoice_issue_date_screen.dart';
-import '../../features/invoice/ui/widgets/create/invoice_preview_receive_screen.dart';
 import '../../features/invoice/ui/widgets/create/invoice_review_screen.dart';
 import '../../features/invoice/ui/widgets/details/invoice_details_screen.dart';
 import '../../features/invoice/ui/widgets/duplicate/invoice_duplicate_review_screen.dart';
@@ -39,8 +40,6 @@ import '../../features/natural_person_payers/ui/widgets/create/natural_perso_pay
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_address_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_data_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_resume_screen.dart';
-import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_personal_data_screen.dart';
-import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_screen.dart';
 import '../../features/notifications/notifications_factory.dart';
 import '../../features/nps/model/nps_arguments.dart';
 import '../../features/nps/nps_factory.dart';
@@ -59,7 +58,6 @@ import '../../features/service_provision_city/service_provision_address_allowed_
 import '../../features/service_provision_city/service_provision_city_screen.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
-
 import '../../features/splash/ui/splash_screen.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
@@ -81,6 +79,7 @@ import '../../features/wallet/models/document_arguments.dart';
 import '../../features/wallet/models/wallet_directory_arguments.dart';
 import '../../features/wallet/wallet/wallet_view_controller.dart';
 import '../../features/wallet/wallet_factory.dart';
+import '../../features/welcome/ui/welcome_screen.dart';
 import '../../models/client.dart';
 import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
@@ -95,17 +94,94 @@ class MobileRouter {
 
   static final navigatorKey = GlobalKey<NavigatorState>();
 
-  // static const String initialRoute = SplashFactory.route;
+  static const String initialRoute = '/splash';
 
   static final removeAllPredicate = ((Route route) => false);
 
   static final Map<String, WidgetBuilder> routes = {
-    //SPLASH
-    '/splash': (_) => const SplashScreen(),
-
     //ONBOARDING
-    OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
+    // OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
 
+    '/splash': (_) => const SplashScreen(),
+    '/welcome': (_) => const WelcomeScreen(),
+    '/login': (context) => const EmailScreen(),
+    '/login/password': (context) => const PasswordScreen(),
+    '/forgot-password': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      final email = arguments != null ? arguments['email'] as String? : null;
+      return ForgotPasswordScreen(
+        email: email,
+      );
+    },
+    '/reset-password/success': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      final email = arguments != null ? arguments['email'] as String? : null;
+
+      return ResetPasswordSuccessScreen(
+        email: email,
+      );
+    },
+    '/temporary-password/success': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+
+      final email = arguments != null ? arguments['email'] as String? : null;
+
+      return TemporaryPasswordSuccessScreen(
+        email: email,
+      );
+    },
+    '/change-password': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+      final email = arguments != null ? arguments['email'] as String? : null;
+      final session =
+          arguments != null ? arguments['session'] as String? : null;
+      final temporaryPassword =
+          arguments != null ? arguments['temporaryPassword'] as String? : null;
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
+
+      final otp = arguments != null ? arguments['otp'] as bool? : false;
+
+      return ChangePasswordScreen(
+        email: email,
+        session: session,
+        otp: otp,
+        temporaryPassword: temporaryPassword,
+        isNewPasswordRequired: isNewPasswordRequired,
+      );
+    },
+    '/change-password/success': (context) {
+      final arguments =
+          ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+      final email = arguments != null ? arguments['email'] as String? : null;
+      final session =
+          arguments != null ? arguments['session'] as String? : null;
+      final otp = arguments != null ? arguments['otp'] as bool? : false;
+      final temporaryPassword =
+          arguments != null ? arguments['temporaryPassword'] as String? : null;
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
+      final isForgotPasswordLegacy = arguments != null
+          ? arguments['isForgotPasswordLegacy'] as bool?
+          : false;
+
+      return ChangePasswordSuccessScreen(
+        email: email,
+        session: session,
+        otp: otp,
+        temporaryPassword: temporaryPassword,
+        isNewPasswordRequired: isNewPasswordRequired,
+        isForgotPasswordLegacy: isForgotPasswordLegacy,
+      );
+    },
     OnboardingFactory.documentSendRoute: (context) {
       final profile = ModalRoute.of(context)?.settings.arguments as Myself;
 
@@ -237,8 +313,6 @@ class MobileRouter {
         const InvoiceEditReviewScreen(),
     AccountingAppRoutes.invoiceDuplicateReview: (_) =>
         const InvoiceDuplicateReviewScreen(),
-    AccountingAppRoutes.invoicePreviewReceive: (_) =>
-        const InvoicePreviewReceiveScreen(),
 
     AccountingAppRoutes.payer: (_) => const PayerScreen(),
     AccountingAppRoutes.businessPayer: (_) => const BusinessPayerCreateScreen(),
@@ -248,10 +322,6 @@ class MobileRouter {
         const BusinessPayerEmailScreen(),
     AccountingAppRoutes.businessPayerFeedback: (_) =>
         const BusinessPayerCreateFeedbackScreen(),
-    AccountingAppRoutes.updateBusinessPayer: (_) =>
-        const BusinessPayerEditScreen(),
-    AccountingAppRoutes.businessPayerEditEmail: (_) =>
-        const BusinessPayerEditEmailScreen(),
 
     AccountingAppRoutes.naturalPersonPayerData: (_) =>
         const NaturalPersonPayerDataScreen(),
@@ -261,16 +331,11 @@ class MobileRouter {
         const PersonalPayerResumeScreen(),
     AccountingAppRoutes.naturalPersonPayerFeedback: (_) =>
         const NaturalPersonPayerCreateFeedbackScreen(),
-    AccountingAppRoutes.naturalPersonPayerEdit: (_) =>
-        const NaturalPersonEditScreen(),
-    AccountingAppRoutes.naturalPersonPayerEditPersonalData: (_) =>
-        const NaturalPersonEditPersonalDataScreen(),
 
     AccountingAppRoutes.serviceProvisionCity: (_) =>
         const ServiceProvisionCityScreen(),
     AccountingAppRoutes.serviceProvisionAddressAllowed: (_) =>
         const ServiceProvisionAddressAllowedScreen(),
-
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 
@@ -335,12 +400,6 @@ class MobileRouter {
         SchedulingFactory.schedulingDate(),
     SchedulingFactory.schedulingDoneRoute: (_) =>
         SchedulingFactory.schedulingDone(),
-
-    '/automatic_transfer': (_) => const AutomaticTransferCarouselScreen(),
-    '/automatic_transfer/activation': (_) =>
-        const AutomaticTransferScreenContract(),
-    '/automatic_transfer/deactivation': (_) =>
-        const AutomaticTransferDeactivateScreen(),
 
     //MENU
     MenuFactory.menuRoute: (_) => MenuFactory.menu(),
@@ -483,16 +542,25 @@ class MobileRouter {
   };
 
   static void redirectToAuthentication() {
-    final predicate = ModalRoute.withName('/');
     final context = MobileRouter.navigatorKey.currentContext;
 
     if (context != null) {
       Navigator.pushNamedAndRemoveUntil(
         context,
-        SessionFactory.signInRoute,
-        predicate,
+        '/login',
+        (_) => false,
       );
     }
+  }
+
+  static Future<void> asyncRedirectToAuthentication() async {
+    final context = MobileRouter.navigatorKey.currentContext;
+
+    if (context == null) return;
+    await Navigator.pushReplacementNamed(
+      context,
+      '/login',
+    );
   }
 
   static void pushNamed(String route, {Object? arguments}) {

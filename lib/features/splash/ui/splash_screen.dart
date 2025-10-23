@@ -69,17 +69,17 @@ class SplashScreenState extends State<SplashScreen>
       if (!mounted) return;
 
       if (viewModel.isAuthenticatedUserCommand.isFailure) {
-        await handleFallbackPage();
+        return await handleFallbackPage();
       }
 
-      if (viewModel.isAuthenticatedUserCommand.isSuccess) {
-        final result = viewModel.isAuthenticatedUserCommand.value as SuccessCommand<LoggedUser>;
-        
-        final response = await viewModel.redirectPageUseCase.execute(result.value);
+      final result = viewModel.isAuthenticatedUserCommand.value
+          as SuccessCommand<LoggedUser>;
 
-        if (response.isError()) {
-          await handleFallbackPage();
-        }
+      final response =
+          await viewModel.redirectPageUseCase.execute(result.value);
+
+      if (response.isError()) {
+        await handleFallbackPage();
       }
     } on Exception catch (_) {
       await handleFallbackPage();

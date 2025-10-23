@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:provider/provider.dart';
@@ -63,30 +62,32 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
     }
 
     return MaterialApp(
-        routes: MobileRouter.routes,
-        navigatorKey: MobileRouter.navigatorKey,
-        theme: ApplicationThemes.theme,
-        debugShowCheckedModeBanner: false,
-        home: TermsGuardedRouteWrapper(
-          authStorage: context.read<AuthStorage>(),
-          termsRepository: TermsRepositoryImpl(
-            getGeolocationRepository: GeolocatorServiceImpl(
-              httpClient: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>()),
-            ),
-            termsService: TermsServiceImpl(
-              httpClient: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>()),
-            ),
+      routes: MobileRouter.routes,
+      navigatorKey: MobileRouter.navigatorKey,
+      theme: ApplicationThemes.theme,
+      debugShowCheckedModeBanner: false,
+      home: TermsGuardedRouteWrapper(
+        authStorage: context.read<AuthStorage>(),
+        termsRepository: TermsRepositoryImpl(
+          getGeolocationRepository: GeolocatorServiceImpl(
+            httpClient: AsyncHttpClientPainelAdmin(
+                authStorage: context.read<AuthStorage>()),
           ),
-          canShowTerms: canShowTerms,
-          child: const SplashScreen(),
+          termsService: TermsServiceImpl(
+            httpClient: AsyncHttpClientPainelAdmin(
+                authStorage: context.read<AuthStorage>()),
+          ),
         ),
-        supportedLocales: Localization.supportedLocales,
-        localizationsDelegates: Localization.localizationsDelegates,
-        onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
-        navigatorObservers: [
-          if (appRouteObserver != null) appRouteObserver!,
-          routeObserver,
-        ],
-      );
+        canShowTerms: canShowTerms,
+        child: const SplashScreen(),
+      ),
+      supportedLocales: Localization.supportedLocales,
+      localizationsDelegates: Localization.localizationsDelegates,
+      onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
+      navigatorObservers: [
+        if (appRouteObserver != null) appRouteObserver!,
+        routeObserver,
+      ],
+    );
   }
 }
