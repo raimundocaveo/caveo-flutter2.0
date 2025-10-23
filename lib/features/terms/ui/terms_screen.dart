@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -22,12 +23,14 @@ class TermsScreen extends StatefulWidget {
   State<TermsScreen> createState() => _TermsScreenState();
 }
 
-class _TermsScreenState extends State<TermsScreen> {
+class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
   late TermsViewModel _viewModel;
 
   @override
   void initState() {
     super.initState();
+
+    WidgetsBinding.instance.addObserver(this);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _viewModel = context.read<TermsViewModel>();
@@ -39,9 +42,22 @@ class _TermsScreenState extends State<TermsScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _viewModel.loadCommand.removeListener(_listenableLoad);
     _viewModel.acceptTermsCommand.removeListener(_listenableAcceptTerms);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _checkPermissions();
+    }
+  }
+
+  Future<void> _checkPermissions() async {
+    if (!mounted) return;
+    // Permissions logic removed
   }
 
   Future<void> _listenableLoad() async {

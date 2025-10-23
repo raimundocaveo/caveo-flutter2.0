@@ -19,8 +19,8 @@ abstract class SplashProtocol extends SplashViewModelProtocol {
   Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
+  Future<bool> verifyIfHasPermissions();
   Future<bool> verifyIfHasTerms();
-  Future<void> Function()? initTracking;
 }
 
 class SplashViewController extends StatefulWidget {
@@ -54,11 +54,18 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
     widget.viewModel.onHasSession = () async {
       try {
-        final bankAccountStatus = await GetBankAccountStatusUseCase(routes: BankingRoutes()).getBankAccountStatus();
+        final bankAccountStatus =
+            await GetBankAccountStatusUseCase(routes: BankingRoutes())
+                .getBankAccountStatus();
 
         final remoteConfig = RemoteConfigProvider.instance;
 
-        final isFeatureEnabled = remoteConfig.getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+        final isFeatureEnabled = remoteConfig
+            .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+
+        if (!mounted) return;
+
+        // Permissions logic removed
 
         final hasTerms = await widget.viewModel.verifyIfHasTerms();
 
@@ -69,7 +76,9 @@ class _SplashViewControllerState extends State<SplashViewController> {
           return;
         }
 
-        final isPendingVerification = bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition || bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
+        final isPendingVerification =
+            bankAccountStatus == BankAccountStatusEnum.pendingFaceRecognition ||
+                bankAccountStatus == BankAccountStatusEnum.pendingContractSign;
 
         if (!isPendingVerification || !isFeatureEnabled) {
           await Navigator.pushReplacementNamed(
@@ -109,7 +118,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
       await Navigator.pushReplacementNamed(
         context,
         OnboardingFactory.onboardingRoute,
-      );
+      ); 
     };
   }
 }

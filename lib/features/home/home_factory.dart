@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 
 import '../../api/routes/banking_routes.dart';
@@ -6,10 +7,13 @@ import '../../api/routes/notification_routes.dart';
 import '../../api/routes/payment_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../core/domain/entities/user_profile.dart';
+import '../../shared/services/storage_service.dart';
 import '../../shared/services/v2/async_http_client.dart';
 import '../../support/remote_config/remote_config_provider.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
+import '../../support/utils/session_manager.dart';
+import '../auth/services/auth_storage_impl.dart';
 import '../banking/use_cases/get_all_taxes_use_case.dart';
 import '../banking/use_cases/get_automatic_payment_status_use_case.dart';
 import '../banking/use_cases/get_bank_account_status_use_case.dart';
@@ -79,7 +83,15 @@ class HomeFactory {
       ),
       userProfile: userProfile,
       currentBillingRepository: CurrentBillingRepositoryImpl(
-        httpClient: AsyncHttpClient(type: HttpClientType.accountingService),
+        httpClient: AsyncHttpClient(
+          type: HttpClientType.accountingService,
+          authStorage: AuthStorageImpl(
+            StorageService(
+              const FlutterSecureStorage(),
+            ),
+            SessionManager.instance,
+          ),
+        ),
       ),
     );
 

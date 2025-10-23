@@ -625,6 +625,159 @@ abstract class _CapitalCity implements CapitalCity {
       throw _privateConstructorUsedError;
 }
 
+PriorityCity _$PriorityCityFromJson(Map<String, dynamic> json) {
+  return _PriorityCity.fromJson(json);
+}
+
+/// @nodoc
+mixin _$PriorityCity {
+  int get id => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $PriorityCityCopyWith<PriorityCity> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $PriorityCityCopyWith<$Res> {
+  factory $PriorityCityCopyWith(
+          PriorityCity value, $Res Function(PriorityCity) then) =
+      _$PriorityCityCopyWithImpl<$Res, PriorityCity>;
+  @useResult
+  $Res call({int id, String name});
+}
+
+/// @nodoc
+class _$PriorityCityCopyWithImpl<$Res, $Val extends PriorityCity>
+    implements $PriorityCityCopyWith<$Res> {
+  _$PriorityCityCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+  }) {
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$PriorityCityImplCopyWith<$Res>
+    implements $PriorityCityCopyWith<$Res> {
+  factory _$$PriorityCityImplCopyWith(
+          _$PriorityCityImpl value, $Res Function(_$PriorityCityImpl) then) =
+      __$$PriorityCityImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({int id, String name});
+}
+
+/// @nodoc
+class __$$PriorityCityImplCopyWithImpl<$Res>
+    extends _$PriorityCityCopyWithImpl<$Res, _$PriorityCityImpl>
+    implements _$$PriorityCityImplCopyWith<$Res> {
+  __$$PriorityCityImplCopyWithImpl(
+      _$PriorityCityImpl _value, $Res Function(_$PriorityCityImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? name = null,
+  }) {
+    return _then(_$PriorityCityImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$PriorityCityImpl implements _PriorityCity {
+  const _$PriorityCityImpl({required this.id, required this.name});
+
+  factory _$PriorityCityImpl.fromJson(Map<String, dynamic> json) =>
+      _$$PriorityCityImplFromJson(json);
+
+  @override
+  final int id;
+  @override
+  final String name;
+
+  @override
+  String toString() {
+    return 'PriorityCity(id: $id, name: $name)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$PriorityCityImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$PriorityCityImplCopyWith<_$PriorityCityImpl> get copyWith =>
+      __$$PriorityCityImplCopyWithImpl<_$PriorityCityImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$PriorityCityImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _PriorityCity implements PriorityCity {
+  const factory _PriorityCity(
+      {required final int id, required final String name}) = _$PriorityCityImpl;
+
+  factory _PriorityCity.fromJson(Map<String, dynamic> json) =
+      _$PriorityCityImpl.fromJson;
+
+  @override
+  int get id;
+  @override
+  String get name;
+  @override
+  @JsonKey(ignore: true)
+  _$$PriorityCityImplCopyWith<_$PriorityCityImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
 OpeningState _$OpeningStateFromJson(Map<String, dynamic> json) {
   return _OpeningState.fromJson(json);
 }
@@ -633,9 +786,11 @@ OpeningState _$OpeningStateFromJson(Map<String, dynamic> json) {
 mixin _$OpeningState {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  String get uf => throw _privateConstructorUsedError;
   String get isoCode => throw _privateConstructorUsedError;
   bool get isSupported => throw _privateConstructorUsedError;
   CapitalCity get capitalCity => throw _privateConstructorUsedError;
+  PriorityCity? get priorityCity => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -652,11 +807,14 @@ abstract class $OpeningStateCopyWith<$Res> {
   $Res call(
       {int id,
       String name,
+      String uf,
       String isoCode,
       bool isSupported,
-      CapitalCity capitalCity});
+      CapitalCity capitalCity,
+      PriorityCity? priorityCity});
 
   $CapitalCityCopyWith<$Res> get capitalCity;
+  $PriorityCityCopyWith<$Res>? get priorityCity;
 }
 
 /// @nodoc
@@ -674,9 +832,11 @@ class _$OpeningStateCopyWithImpl<$Res, $Val extends OpeningState>
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? uf = null,
     Object? isoCode = null,
     Object? isSupported = null,
     Object? capitalCity = null,
+    Object? priorityCity = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -686,6 +846,10 @@ class _$OpeningStateCopyWithImpl<$Res, $Val extends OpeningState>
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      uf: null == uf
+          ? _value.uf
+          : uf // ignore: cast_nullable_to_non_nullable
               as String,
       isoCode: null == isoCode
           ? _value.isoCode
@@ -699,6 +863,10 @@ class _$OpeningStateCopyWithImpl<$Res, $Val extends OpeningState>
           ? _value.capitalCity
           : capitalCity // ignore: cast_nullable_to_non_nullable
               as CapitalCity,
+      priorityCity: freezed == priorityCity
+          ? _value.priorityCity
+          : priorityCity // ignore: cast_nullable_to_non_nullable
+              as PriorityCity?,
     ) as $Val);
   }
 
@@ -707,6 +875,18 @@ class _$OpeningStateCopyWithImpl<$Res, $Val extends OpeningState>
   $CapitalCityCopyWith<$Res> get capitalCity {
     return $CapitalCityCopyWith<$Res>(_value.capitalCity, (value) {
       return _then(_value.copyWith(capitalCity: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $PriorityCityCopyWith<$Res>? get priorityCity {
+    if (_value.priorityCity == null) {
+      return null;
+    }
+
+    return $PriorityCityCopyWith<$Res>(_value.priorityCity!, (value) {
+      return _then(_value.copyWith(priorityCity: value) as $Val);
     });
   }
 }
@@ -722,12 +902,16 @@ abstract class _$$OpeningStateImplCopyWith<$Res>
   $Res call(
       {int id,
       String name,
+      String uf,
       String isoCode,
       bool isSupported,
-      CapitalCity capitalCity});
+      CapitalCity capitalCity,
+      PriorityCity? priorityCity});
 
   @override
   $CapitalCityCopyWith<$Res> get capitalCity;
+  @override
+  $PriorityCityCopyWith<$Res>? get priorityCity;
 }
 
 /// @nodoc
@@ -743,9 +927,11 @@ class __$$OpeningStateImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? uf = null,
     Object? isoCode = null,
     Object? isSupported = null,
     Object? capitalCity = null,
+    Object? priorityCity = freezed,
   }) {
     return _then(_$OpeningStateImpl(
       id: null == id
@@ -755,6 +941,10 @@ class __$$OpeningStateImplCopyWithImpl<$Res>
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      uf: null == uf
+          ? _value.uf
+          : uf // ignore: cast_nullable_to_non_nullable
               as String,
       isoCode: null == isoCode
           ? _value.isoCode
@@ -768,6 +958,10 @@ class __$$OpeningStateImplCopyWithImpl<$Res>
           ? _value.capitalCity
           : capitalCity // ignore: cast_nullable_to_non_nullable
               as CapitalCity,
+      priorityCity: freezed == priorityCity
+          ? _value.priorityCity
+          : priorityCity // ignore: cast_nullable_to_non_nullable
+              as PriorityCity?,
     ));
   }
 }
@@ -778,9 +972,11 @@ class _$OpeningStateImpl implements _OpeningState {
   const _$OpeningStateImpl(
       {required this.id,
       required this.name,
+      required this.uf,
       required this.isoCode,
       required this.isSupported,
-      required this.capitalCity});
+      required this.capitalCity,
+      this.priorityCity});
 
   factory _$OpeningStateImpl.fromJson(Map<String, dynamic> json) =>
       _$$OpeningStateImplFromJson(json);
@@ -790,15 +986,19 @@ class _$OpeningStateImpl implements _OpeningState {
   @override
   final String name;
   @override
+  final String uf;
+  @override
   final String isoCode;
   @override
   final bool isSupported;
   @override
   final CapitalCity capitalCity;
+  @override
+  final PriorityCity? priorityCity;
 
   @override
   String toString() {
-    return 'OpeningState(id: $id, name: $name, isoCode: $isoCode, isSupported: $isSupported, capitalCity: $capitalCity)';
+    return 'OpeningState(id: $id, name: $name, uf: $uf, isoCode: $isoCode, isSupported: $isSupported, capitalCity: $capitalCity, priorityCity: $priorityCity)';
   }
 
   @override
@@ -808,17 +1008,20 @@ class _$OpeningStateImpl implements _OpeningState {
             other is _$OpeningStateImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.uf, uf) || other.uf == uf) &&
             (identical(other.isoCode, isoCode) || other.isoCode == isoCode) &&
             (identical(other.isSupported, isSupported) ||
                 other.isSupported == isSupported) &&
             (identical(other.capitalCity, capitalCity) ||
-                other.capitalCity == capitalCity));
+                other.capitalCity == capitalCity) &&
+            (identical(other.priorityCity, priorityCity) ||
+                other.priorityCity == priorityCity));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, name, isoCode, isSupported, capitalCity);
+  int get hashCode => Object.hash(runtimeType, id, name, uf, isoCode,
+      isSupported, capitalCity, priorityCity);
 
   @JsonKey(ignore: true)
   @override
@@ -838,9 +1041,11 @@ abstract class _OpeningState implements OpeningState {
   const factory _OpeningState(
       {required final int id,
       required final String name,
+      required final String uf,
       required final String isoCode,
       required final bool isSupported,
-      required final CapitalCity capitalCity}) = _$OpeningStateImpl;
+      required final CapitalCity capitalCity,
+      final PriorityCity? priorityCity}) = _$OpeningStateImpl;
 
   factory _OpeningState.fromJson(Map<String, dynamic> json) =
       _$OpeningStateImpl.fromJson;
@@ -850,11 +1055,15 @@ abstract class _OpeningState implements OpeningState {
   @override
   String get name;
   @override
+  String get uf;
+  @override
   String get isoCode;
   @override
   bool get isSupported;
   @override
   CapitalCity get capitalCity;
+  @override
+  PriorityCity? get priorityCity;
   @override
   @JsonKey(ignore: true)
   _$$OpeningStateImplCopyWith<_$OpeningStateImpl> get copyWith =>

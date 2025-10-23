@@ -36,7 +36,7 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
           ),
           SizedBox(height: Tokens.spacing.s16),
           UnderlineTextInput(
-            autoCorrect: false,
+            autocorrect: false,
             hintText: 'cliente@gmail.com',
             keyboardType: TextInputType.emailAddress,
             onChanged: vm.setPayerEmail,

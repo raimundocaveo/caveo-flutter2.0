@@ -1,14 +1,188 @@
+import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../features/auth/services/auth_provider_cognito.dart';
+import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
-import '../../../support/utils/session_manager.dart';
+import '../../../support/utils/mobile_router.dart';
 import 'async_result_client.dart';
+
+class TokenExpiredDioException {
+  final Dio dio;
+  final AuthStorage authStorage;
+
+  bool _isRefreshing = false;
+  bool _isLoggingOut = false;
+
+  Completer<void>? _refreshCompleter;
+  Completer<void>? _logoutCompleter;
+
+  TokenExpiredDioException(this.dio, this.authStorage) {
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: _onRequest,
+        onError: _onError,
+      ),
+    );
+  }
+
+  Future<void> _onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
+    if (_isLoggingOut) {
+      return _cancelRequest(options, handler, 'Usuário está deslogando.');
+    }
+
+    if (_isRefreshing) {
+      try {
+        await _refreshCompleter!.future;
+      } on Exception catch (_) {
+        return _cancelRequest(options, handler, 'Erro ao aguardar refresh.');
+      }
+
+      if (_isLoggingOut) {
+        return _cancelRequest(options, handler, 'Logout após refresh.');
+      }
+    }
+
+    final token = (await authStorage.getTokens()).getOrNull()?.token;
+    if (token != null) {
+      options.headers['Authorization'] = 'Bearer $token';
+    }
+
+    handler.next(options);
+  }
+
+  Future<void> _onError(
+      DioException error, ErrorInterceptorHandler handler) async {
+    if (error.response?.statusCode != 401 || _isLoggingOut) {
+      return handler.next(error);
+    }
+
+    AsyncResult<Unit> refreshResult;
+    try {
+      refreshResult = _handleRefreshOrLogout();
+    } on Exception catch (_) {
+      return _cancelRequest(
+          error.requestOptions, handler, 'Falha no refresh/logout.');
+    }
+
+    if (await refreshResult.isError()) {
+      return _cancelRequest(
+          error.requestOptions, handler, 'Token inválido após refresh.');
+    }
+
+    final token = (await authStorage.getTokens()).getOrNull()?.token;
+    if (token == null) {
+      return _cancelRequest(
+          error.requestOptions, handler, 'Token ausente após refresh.');
+    }
+
+    final cloned = await _retryRequest(error.requestOptions, token);
+    handler.resolve(cloned);
+  }
+
+  AsyncResult<Unit> _handleRefreshOrLogout() async {
+    if (_isRefreshing) {
+      await _refreshCompleter!.future;
+      return const Success(unit);
+    }
+
+    _isRefreshing = true;
+    _refreshCompleter ??= Completer<void>();
+
+    final result = await _tryRefreshToken();
+
+    _isRefreshing = false;
+    if (!_refreshCompleter!.isCompleted) {
+      _refreshCompleter!.complete();
+    }
+
+    if (!result.isError()) return result;
+
+    if (_isLoggingOut) {
+      await _logoutCompleter!.future;
+      return Failure(Exception('Logout em andamento'));
+    }
+
+    _isLoggingOut = true;
+    _logoutCompleter ??= Completer<void>();
+
+    await authStorage.deleteUser();
+    MobileRouter.redirectToAuthentication();
+
+    if (!_logoutCompleter!.isCompleted) {
+      _logoutCompleter!.complete();
+    }
+
+    return Failure(Exception('Logout executado'));
+  }
+
+  Future<Response<dynamic>> _retryRequest(RequestOptions opts, String token) {
+    final options = Options(
+      method: opts.method,
+      headers: {
+        ...opts.headers,
+        'Authorization': 'Bearer $token',
+      },
+    );
+    return dio.request(
+      opts.path,
+      data: opts.data,
+      queryParameters: opts.queryParameters,
+      options: options,
+    );
+  }
+
+  AsyncResult<Unit> _tryRefreshToken() async {
+    final tokens = await authStorage.getTokens();
+    final refreshToken = tokens.getOrNull()?.refreshToken;
+
+    if (tokens.isError() || refreshToken == null) {
+      return Failure(Exception('Refresh token ausente'));
+    }
+
+    final result = await AuthProviderCognito(dio: Dio())
+        .refreshToken(refreshToken: refreshToken);
+    final data = result.getOrNull();
+
+    if (result.isError() || data == null) {
+      return Failure(Exception('Falha ao renovar token'));
+    }
+
+    return await authStorage.saveToken(
+      refreshToken: data.refreshToken,
+      token: data.accessToken,
+    );
+  }
+
+  Future<void> _cancelRequest(
+    RequestOptions opts,
+    dynamic handler,
+    String message,
+  ) {
+    final exception = DioException(
+      requestOptions: opts,
+      error: message,
+      type: DioExceptionType.cancel,
+    );
+
+    if (handler is RequestInterceptorHandler) {
+      handler.reject(exception);
+    } else if (handler is ErrorInterceptorHandler) {
+      handler.reject(exception);
+    }
+
+    return Future.value();
+  }
+}
 
 base class BaseAsyncResultDioClient implements AsyncResultClient {
   final Dio dio;
+  final AuthStorage authStorage;
 
-  BaseAsyncResultDioClient(BaseOptions options) : dio = Dio(options) {
+  BaseAsyncResultDioClient(BaseOptions options, this.authStorage)
+      : dio = Dio(options) {
     dio.options = options;
 
     dio.interceptors.add(LogInterceptor(
@@ -17,16 +191,9 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       responseHeader: false,
     ));
 
-    dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (options, handler) async {
-          final token = SessionManager.instance.user?.token;
-          if (token == null) return handler.next(options);
-
-          options.headers['Authorization'] = 'Bearer $token';
-          return handler.next(options);
-        },
-      ),
+    TokenExpiredDioException(
+      dio,
+      authStorage,
     );
   }
 
@@ -47,7 +214,8 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
 
       return Success(response);
     } on DioException catch (exception) {
-      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+      return Failure(AsyncResultException(
+          exception.message ?? 'Ocorreu um erro inesperado'));
     } on Exception catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }

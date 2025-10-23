@@ -47,6 +47,9 @@ class Myself extends Model {
     this.userDocument,
     this.urlPdfCadastralStatus,
     this.isFromSaoPaulo,
+    this.documentsCollected,
+    this.hasScheduling,
+    this.cadastralStatus,
   });
 
   Myself.fromJson(Map<String, dynamic> json) {
@@ -61,6 +64,7 @@ class Myself extends Model {
     pendingTaxes = json['pendingTaxes'];
     userDocument = json['userDocument'];
     documentsCollected = json['documentsCollected'];
+    hasScheduling = json['hasScheduling'];
     cadastralStatus = json['enterpriseOpeningProcess'].toDouble();
     balanceOfTheMonthPdf = json['balanceOfTheMonthPdf'];
     acceptedTermsOfUse = json['acceptedTermsOfUse'];

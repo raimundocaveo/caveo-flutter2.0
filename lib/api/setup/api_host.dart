@@ -53,7 +53,9 @@ class ApiHost {
   }
 
   static Future<Map<String, dynamic>> get sessionHeaders async {
-    final token = SessionManager.instance.user?.token;
+    final token =
+        await SessionManager.instance.secureStorage.read(key: 'token');
+
     final accessToken = 'Bearer $token';
 
     return <String, dynamic>{'Authorization': accessToken};

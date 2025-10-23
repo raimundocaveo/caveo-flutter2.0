@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 2.98.0+210
+version: 3.2.4+243
 description: A new Flutter project.
 
 environment:
@@ -86,11 +86,14 @@ dependencies:
   json_annotation: ^4.9.0
   timelines_plus: ^1.0.6
   flutter_native_splash: ^2.3.10
+  carousel_slider: ^5.0.0
+  amazon_cognito_identity_dart_2: ^3.8.1
+  permission_handler: ^11.3.1
   mocktail: ^1.0.4
   skeletonizer: ^1.4.3
   infinite_scroll_pagination: ^4.1.0
   month_picker_dialog: ^2.12.0
-  carousel_slider: ^5.0.0
+  device_info_plus: ^9.1.2
 
 dependency_overrides:
   ffi: 2.0.1

@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/services/auth_storage.dart';
 import '../../features/terms/repositories/terms_repository.dart';
 import '../../features/terms/terms_viewmodel.dart';
 import '../../features/terms/ui/terms_screen.dart';
 import '../../shared/caveo_app.dart';
-import 'session_manager.dart';
 
 class TermsGuardedRouteWrapper extends StatefulWidget {
   final Widget child;
   final TermsRepository termsRepository;
-  final SessionManagerProtocol sessionManager;
+  final AuthStorage authStorage;
+  final bool Function()? canShowTerms;
 
   const TermsGuardedRouteWrapper({
     super.key,
     required this.child,
     required this.termsRepository,
-    required this.sessionManager,
+    required this.authStorage,
+    this.canShowTerms,
   });
 
   @override
@@ -23,9 +25,10 @@ class TermsGuardedRouteWrapper extends StatefulWidget {
       _TermsGuardedRouteWrapperState();
 }
 
-class _TermsGuardedRouteWrapperState extends State<TermsGuardedRouteWrapper>
-    with RouteAware {
+class _TermsGuardedRouteWrapperState extends State<TermsGuardedRouteWrapper> with RouteAware {
   late final TermsViewModel _viewModel;
+
+  bool _hasCheckedTerms = false;
 
   @override
   void initState() {
@@ -56,23 +59,35 @@ class _TermsGuardedRouteWrapperState extends State<TermsGuardedRouteWrapper>
 
     final route = ModalRoute.of(context);
 
-    final isLogged = widget.sessionManager.hasSession;
+    final userResult = await widget.authStorage.getUser();
+
+    final isLogged = userResult.isSuccess();
+
+    if (!isLogged) return;
 
     if (route == null || !isLogged) return;
 
+    if (widget.canShowTerms != null && !widget.canShowTerms!()) return;
+
+    if (route.settings.name == '/terms') return;
+  
+    if (_hasCheckedTerms && _viewModel.terms.isEmpty) return;
+
     await _viewModel.loadCommand.execute();
 
+    if (!mounted) return;
+
     final hasUnsignedTerms = _viewModel.terms.isNotEmpty;
+    
+    _hasCheckedTerms = true;
 
-    if (hasUnsignedTerms) {
-      _redirectToTermsThen(route.settings);
+    if (!hasUnsignedTerms) {
+      return;
     }
-  }
 
-  void _redirectToTermsThen(RouteSettings intendedRoute) {
-    Navigator.of(context).push(
+   await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => TermsScreen(desiredRoute: intendedRoute),
+        builder: (_) => TermsScreen(desiredRoute: route.settings),
       ),
     );
   }

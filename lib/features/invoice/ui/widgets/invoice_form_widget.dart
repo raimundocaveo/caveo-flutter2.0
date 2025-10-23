@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
+import '../../../../design-system/ui/gradient_background/header_title.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/router_page_up_transition_extension.dart';
@@ -31,14 +32,18 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
   Widget build(BuildContext context) {
     final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
     final invoiceViewModel = context.watch<InvoiceViewModel>();
+
+    final headerTitle = HeaderTitle(
+      title: widget.title,
+      titleColor: Tokens.colors.neutralLight.s500);
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             HeaderBackground(
-              titleColor: Tokens.colors.neutralLight.s500,
-              title: widget.title,
+              title: headerTitle,
               description: widget.description,
               descriptionColor: Tokens.colors.neutralLight.s600,
               backgroundColor: Tokens.colors.darkBackground.s500,

@@ -13,10 +13,12 @@ import '../../../../../data/models/get_opening_cities_response.dart';
 import '../../../../../ui/onboarding_header_widget.dart';
 import '../../../../domain/models/legal_person.dart';
 import '../../../data/exceptions/not_supported_city_exception.dart';
+import '../../../data/exceptions/not_supported_city_with_priority_exception.dart';
 import '../../../data/exceptions/not_supported_state_exception.dart';
 import '../../../view_models/legal_resume_viewmodel.dart';
 import 'widgets/cities_list_view.dart';
 import 'widgets/not_supported_city_bottom_sheet.dart';
+import 'widgets/not_supported_city_with_priority_bottom_sheet.dart';
 import 'widgets/not_supported_state_bottom_sheet.dart';
 
 class SelectOpeningCityScreen extends StatefulWidget {
@@ -88,8 +90,24 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
     }
 
     if (viewModel.editOpeningAddressCommand.isFailure) {
-      final result =
-          viewModel.editOpeningAddressCommand.value as FailureCommand;
+      final result = viewModel.editOpeningAddressCommand.value as FailureCommand;
+
+      if (result.error is NotSupportedCityWithPriorityException) {
+        final error = result.error as NotSupportedCityWithPriorityException;
+        
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          builder: (_) {
+            return NotSupportedCityWithPriorityBottomSheet(
+              state: error.state,
+              priorityCity: error.priorityCity,
+            );
+          },
+        );
+
+        return;
+      }
 
       if (result.error is NotSupportedStateException) {
         final error = result.error as NotSupportedStateException;
@@ -116,7 +134,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
           builder: (_) {
             return NotSupportedCityBottomSheet(
               state: error.state,
-              city: error.city,
+              capitalCity: error.capitalCity,
             );
           },
         );
@@ -226,7 +244,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
                           setState(() {
                             selectedCity = _Address(
                               city: city.name,
-                              state: city.state.name,
+                              state: city.state.uf,
                               cityId: city.id.toString(),
                               stateId: city.state.id.toString(),
                               propertyType:

@@ -4,6 +4,7 @@ import 'package:provider/single_child_widget.dart';
 import '../../../core/domain/entities/user_profile.dart';
 import '../../../shared/services/address/address-service.dart';
 import '../../../shared/services/v2/async_http_client.dart';
+import '../../auth/services/auth_storage.dart';
 import '../../natural_person_payers/data/repository/create_natural_person_payer_repository.dart';
 import '../../natural_person_payers/data/repository/create_natural_person_payer_repository_impl.dart';
 import '../../natural_person_payers/ui/model/natural_person_payer_form_raw.dart';
@@ -28,9 +29,10 @@ class PayerProvider {
   List<SingleChildWidget> execute() {
     return [
       Provider<CheckPayerExistRepository>(
-        create: (_) => CheckPayerExistRepositoryImpl(
+        create: (context) => CheckPayerExistRepositoryImpl(
           AsyncHttpClient(
             type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
           ),
         ),
       ),
@@ -63,6 +65,7 @@ class PayerProvider {
         create: (context) => CreateNaturalPersonRepositoryImpl(
           AsyncHttpClient(
             type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
           ),
         ),
       ),
@@ -70,6 +73,7 @@ class PayerProvider {
         create: (context) => GetPayerByDocumentNumberRepositoryImpl(
           AsyncHttpClient(
             type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
           ),
         ),
       ),
@@ -95,12 +99,16 @@ class PayerProvider {
         create: (context) => ConsultEnterpriseDataRepositoryImpl(
           AsyncHttpClient(
             type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
           ),
         ),
       ),
       Provider<CreateEnterpriseRepository>(
         create: (context) => CreateEnterpriseRepositoryImpl(
-          AsyncHttpClient(type: HttpClientType.accountingService),
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       ChangeNotifierProvider<CreatePayerViewModel>(

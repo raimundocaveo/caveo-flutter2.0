@@ -59,7 +59,8 @@ import '../../features/service_provision_city/service_provision_address_allowed_
 import '../../features/service_provision_city/service_provision_city_screen.dart';
 import '../../features/services/di/service_factory.dart';
 import '../../features/session/session_factory.dart';
-import '../../features/splash/splash_factory.dart';
+
+import '../../features/splash/ui/splash_screen.dart';
 import '../../features/subscription/subscription_factory.dart';
 import '../../features/subscription/subscription_view_controller.dart';
 import '../../features/taxes/overdue_taxes/overdue_taxes_view_controller.dart';
@@ -94,13 +95,13 @@ class MobileRouter {
 
   static final navigatorKey = GlobalKey<NavigatorState>();
 
-  static const String initialRoute = SplashFactory.route;
+  // static const String initialRoute = SplashFactory.route;
 
   static final removeAllPredicate = ((Route route) => false);
 
   static final Map<String, WidgetBuilder> routes = {
     //SPLASH
-    SplashFactory.route: (_) => SplashFactory.splash(),
+    '/splash': (_) => const SplashScreen(),
 
     //ONBOARDING
     OnboardingFactory.onboardingRoute: (_) => OnboardingFactory.onboarding(),
@@ -417,8 +418,8 @@ class MobileRouter {
 
       return BankingFactory.transferRequestKey(total, pixKey, documentNumber);
     },
-    BankingFactory.transferRequestAmountRoute: (_) =>
-        BankingFactory.transferRequestAmount(),
+    BankingFactory.transferRequestAmountRoute: (context) =>
+        BankingFactory.transferRequestAmount(context),
     BankingFactory.transferRequestConfirmationRoute: (context) {
       final args =
           ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>;
@@ -494,11 +495,11 @@ class MobileRouter {
     }
   }
 
-  static void pushNamed(String route) {
+  static void pushNamed(String route, {Object? arguments}) {
     final context = MobileRouter.navigatorKey.currentContext;
 
     if (context != null) {
-      Navigator.pushNamed(context, route);
+      Navigator.pushNamed(context, route, arguments: arguments);
     }
   }
 

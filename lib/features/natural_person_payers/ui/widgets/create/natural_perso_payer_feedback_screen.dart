@@ -4,6 +4,7 @@ import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../../support/utils/accounting_app_routes.dart';
+import '../../../../../design-system/ui/gradient_background/header_title.dart';
 
 class NaturalPersonPayerCreateFeedbackScreen extends StatefulWidget {
   const NaturalPersonPayerCreateFeedbackScreen({super.key});
@@ -13,6 +14,10 @@ class NaturalPersonPayerCreateFeedbackScreen extends StatefulWidget {
 }
 
 class _State extends State<NaturalPersonPayerCreateFeedbackScreen> {
+  final headerTitle = HeaderTitle(
+      title: 'Cliente cadastrado com sucesso!',
+      titleColor: Tokens.colors.neutralLight.s500);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,8 +26,7 @@ class _State extends State<NaturalPersonPayerCreateFeedbackScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             HeaderBackground(
-              titleColor: Tokens.colors.neutralLight.s500,
-              title: 'Cliente cadastrado com sucesso!',
+              title: headerTitle,
               descriptionColor: Tokens.colors.neutralLight.s600,
               backgroundColor: Tokens.colors.darkBackground.s500,
             ),
