@@ -1,0 +1,10 @@
+# flutter pub run flutter_launcher_icons:main -f flutter_launcher_icons-staging.yaml
+flutter_launcher_icons:
+  image_path: "assets/icon_caveo.png"
+
+  android: "launcher_icon"
+  min_sdk_android: 16
+  adaptive_icon_background: "#A29BFE" # Roxo para staging
+
+  ios: true
+  remove_alpha_channel_ios: true

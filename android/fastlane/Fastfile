@@ -21,6 +21,174 @@ platform :android do
     gradle(task: "test")
   end
 
+  # Helper method to get Play Store credentials
+  # Returns the path to the credentials file (either existing or temp)
+  # Stores result in lane context so it can be reused
+  private_lane :get_play_store_credentials do
+    # Return cached value if already fetched
+    if lane_context[:PLAY_STORE_JSON_KEY_PATH]
+      next lane_context[:PLAY_STORE_JSON_KEY_PATH]
+    end
+    
+    json_key_param = nil
+    
+    if ENV['PLAY_STORE_JSON_KEY']
+      # Use environment variable (inline JSON content)
+      UI.message("📦 Using PLAY_STORE_JSON_KEY environment variable")
+      json_key_param = ENV['PLAY_STORE_JSON_KEY']
+    elsif ENV['PLAY_STORE_JSON_KEY_PATH']
+      # Use path from environment variable
+      UI.message("📦 Using PLAY_STORE_JSON_KEY_PATH: #{ENV['PLAY_STORE_JSON_KEY_PATH']}")
+      json_key_param = ENV['PLAY_STORE_JSON_KEY_PATH']
+    elsif File.exist?("../play-store-credentials.json")
+      # Use local file if exists
+      UI.message("📦 Using local file: play-store-credentials.json")
+      json_key_param = "../play-store-credentials.json"
+    else
+      # Try to fetch from AWS Secrets Manager
+      UI.message("🔍 Checking AWS Secrets Manager...")
+      
+      # Check if AWS CLI is available
+      aws_available = system("command -v aws > /dev/null 2>&1")
+      
+      if aws_available
+        begin
+          # Fetch the secret from AWS
+          secret_id = ENV['AWS_SECRET_ID'] || "caveo-flutter/android/credentials"
+          region = ENV['AWS_REGION'] || "us-east-1"
+          
+          UI.message("📦 Fetching credentials from AWS Secrets Manager: #{secret_id}")
+          
+          # Get the secret value
+          secret_json = sh(
+            "aws", "secretsmanager", "get-secret-value",
+            "--secret-id", secret_id,
+            "--region", region,
+            "--query", "SecretString",
+            "--output", "text"
+          ).strip
+          
+          # Parse the secret and extract PLAY_STORE_CONFIG_JSON
+          require 'json'
+          secrets = JSON.parse(secret_json)
+          
+          if secrets['PLAY_STORE_CONFIG_JSON']
+            # The value may be multiple-times JSON encoded, parse until we get a Hash
+            play_store_json = secrets['PLAY_STORE_CONFIG_JSON']
+            
+            # Keep parsing while it's a string
+            while play_store_json.is_a?(String)
+              begin
+                parsed = JSON.parse(play_store_json)
+                play_store_json = parsed
+              rescue JSON::ParserError
+                # If parsing fails, it means we have the actual JSON string
+                break
+              end
+            end
+            
+            # At this point play_store_json should be a Hash or still a String
+            # If it's still a string, it means it contains the JSON content directly
+            if play_store_json.is_a?(Hash)
+              # Write the hash as JSON to temp file
+              temp_file = "/tmp/play-store-credentials-#{Time.now.to_i}.json"
+              File.write(temp_file, JSON.pretty_generate(play_store_json))
+              json_key_param = temp_file
+              UI.success("✅ Successfully fetched and parsed credentials from AWS Secrets Manager")
+            elsif play_store_json.is_a?(String)
+              # Write the string directly (it should be valid JSON)
+              temp_file = "/tmp/play-store-credentials-#{Time.now.to_i}.json"
+              File.write(temp_file, play_store_json)
+              json_key_param = temp_file
+              UI.success("✅ Successfully fetched credentials from AWS Secrets Manager")
+            else
+              UI.error("❌ PLAY_STORE_CONFIG_JSON has unexpected format")
+              raise "Unexpected format for PLAY_STORE_CONFIG_JSON"
+            end
+          else
+            UI.error("❌ PLAY_STORE_CONFIG_JSON not found in AWS secret")
+            raise "Missing PLAY_STORE_CONFIG_JSON in AWS secret"
+          end
+        rescue => e
+          UI.error("❌ Failed to fetch from AWS Secrets Manager: #{e.message}")
+          UI.user_error!("Please configure credentials using one of the methods below")
+        end
+      end
+      
+      # If still no credentials found, show error
+      unless json_key_param
+        UI.user_error!("❌ Play Store credentials not found!")
+        UI.user_error!("")
+        UI.user_error!("   Set one of the following:")
+        UI.user_error!("   1. PLAY_STORE_JSON_KEY environment variable (JSON content)")
+        UI.user_error!("   2. PLAY_STORE_JSON_KEY_PATH environment variable (file path)")
+        UI.user_error!("   3. Place 'play-store-credentials.json' in android directory")
+        UI.user_error!("   4. Configure AWS CLI and fetch from AWS Secrets Manager")
+        UI.user_error!("")
+        UI.user_error!("   For AWS Secrets Manager:")
+        UI.user_error!("   - Install and configure AWS CLI: aws configure")
+        UI.user_error!("   - Ensure you have access to: #{ENV['AWS_SECRET_ID'] || 'caveo-flutter/android/credentials'}")
+        UI.user_error!("")
+        UI.user_error!("   See docs/ANDROID_SECRETS_GENERATION.md for details")
+      end
+    end
+    
+    # Cache the result in lane context
+    lane_context[:PLAY_STORE_JSON_KEY_PATH] = json_key_param
+    
+    json_key_param
+  end
+
+  desc "Get next version code from Play Store"
+  lane :get_next_version_code do |options|
+    track = options[:track] || "production"
+    flavor = options[:flavor] || "production"
+    
+    # Determine package name based on flavor
+    package_name = "br.com.caveo.app"
+    if flavor != "production"
+      package_name = "#{package_name}.#{flavor}"
+    end
+    
+    # Get credentials
+    json_key_param = get_play_store_credentials
+    
+    UI.message("🔍 Checking version code for: #{package_name}")
+    
+    # Get the current version code from Play Store
+    current_version_code = google_play_track_version_codes(
+      track: track,
+      json_key: json_key_param,
+      package_name: package_name
+    ).first || 260
+    
+    next_version_code = current_version_code + 1
+    
+    UI.success("Current version code on Play Store: #{current_version_code}")
+    UI.success("Next version code: #{next_version_code}")
+    
+    next_version_code
+  end
+
+  desc "Build Flutter app with auto-incremented version"
+  lane :build_flutter do |options|
+    flavor = options[:flavor] || "production"
+    track = options[:track] || "production"
+    
+    # Get next version code (pass flavor to check correct app)
+    next_version_code = get_next_version_code(track: track, flavor: flavor)
+    
+    # Build Flutter app
+    Dir.chdir("../..") do
+      sh("flutter", "build", "appbundle", 
+         "--release",
+         "--flavor", flavor,
+         "--build-number=#{next_version_code}")
+    end
+    
+    UI.success("Built app with version code: #{next_version_code}")
+  end
+
   desc "Submit a new Beta Build to Crashlytics Beta"
   lane :beta do
     appcenter_upload(
@@ -33,8 +201,79 @@ platform :android do
     )
   end
 
-  desc "Deploy a new version to the Google Play"
-  lane :deploy do
+  desc "Build only (without upload) for parallel builds"
+  lane :build_only do |options|
+    flavor = options[:flavor] || "production"
+    track = options[:track] || "internal"
+    
+    # Get next version code
+    next_version_code = get_next_version_code(track: track)
+    
+    # Build Flutter app
+    Dir.chdir("../..") do
+      sh("fvm", "flutter", "build", "appbundle", 
+         "--release",
+         "--flavor", flavor,
+         "-t", "lib/main.dart",
+         "--dart-define-from-file=lib/env/#{flavor}.json",
+         "--build-number=#{next_version_code}")
+    end
+    
+    UI.success("Built app with version code: #{next_version_code}")
+  end
+
+  desc "Upload only (assumes build is already done)"
+  lane :upload_only do |options|
+    flavor = options[:flavor] || "production"
+    track = options[:track] || "production"
+    
+    # Get credentials
+    json_key_param = get_play_store_credentials
+    
+    # Upload to Play Store
+    upload_to_play_store(
+      track: track,
+      aab: "../build/app/outputs/bundle/#{flavor}Release/app-#{flavor}-release.aab",
+      json_key: json_key_param
+    )
+  end
+
+  desc "Build and Deploy to Play Store with auto version"
+  lane :deploy do |options|
+    flavor = options[:flavor] || "production"
+    track = options[:track] || "production"
+    release_status = options[:release_status] || "completed"  # Can be 'completed' or 'draft'
+    
+    # Build with auto-incremented version
+    build_flutter(flavor: flavor, track: track)
+    
+    # Get credentials
+    json_key_param = get_play_store_credentials
+    
+    # Determine package name based on flavor
+    package_name = "br.com.caveo.app"
+    
+    if flavor != "production"
+      package_name = "#{package_name}.#{flavor}"
+    end
+    
+    UI.message("📦 Uploading to Play Store:")
+    UI.message("   Package: #{package_name}")
+    UI.message("   Track: #{track}")
+    UI.message("   Status: #{release_status}")
+    
+    # Upload to Play Store
+    upload_to_play_store(
+      track: track,
+      aab: "../build/app/outputs/bundle/#{flavor}Release/app-#{flavor}-release.aab",
+      json_key: json_key_param,
+      package_name: package_name,
+      release_status: release_status
+    )
+  end
+  
+  desc "Deploy a new version to Google Play (legacy)"
+  lane :deploy_legacy do
     gradle(task: "clean assembleRelease")
     upload_to_play_store
   end

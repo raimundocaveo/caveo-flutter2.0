@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>219733502148-c5auaq3aulcsg8vkpq88nssvsr59msab.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.219733502148-c5auaq3aulcsg8vkpq88nssvsr59msab</string>
+	<key>API_KEY</key>
+	<string>AIzaSyC2OSRdS0E_Th0ouqxwUJNzx8zQ9cXYR0c</string>
+	<key>GCM_SENDER_ID</key>
+	<string>219733502148</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>br.com.caveo.caveoapp.local</string>
+	<key>PROJECT_ID</key>
+	<string>caveo-app-development</string>
+	<key>STORAGE_BUCKET</key>
+	<string>caveo-app-development.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:219733502148:ios:1e1e24700c5d9b40608191</string>
+</dict>
+</plist>

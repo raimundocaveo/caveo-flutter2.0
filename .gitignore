@@ -79,3 +79,16 @@ pubspec.lock
 .fvm/
 
 /ios/build/ios
+
+# Secrets and sensitive files
+secrets-temp/
+.github/.secrets
+*.p12
+*.mobileprovision
+upload-keystore.jks
+play-store-credentials.json
+google-services-*.json
+*-credentials.json
+*.base64
+.env
+.secrets
