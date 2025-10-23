@@ -1,72 +1,33 @@
 import 'package:flutter/material.dart';
 
 import '../../tokens.dart';
-import '../tray/tray_widget.dart';
 
 class CustomListItem extends StatelessWidget {
-  final VoidCallback onTap;
   final String title;
   final String description;
-  final List<Widget> trayOptions;
+  // final List<Widget> trayOptions;
 
   const CustomListItem({
     super.key,
-    required this.onTap,
     required this.title,
     required this.description,
-    required this.trayOptions,
+    // required this.trayOptions,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(Tokens.spacing.s12),
-      clipBehavior: Clip.antiAlias,
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.transparent,
+    return Row(
+      children: [
+        const Expanded(child: InvoiceContainerIcon()),
+        SizedBox(width: Tokens.spacing.s12),
+        Expanded(
+          flex: 7,
+          child: InvoiceContainerContent(
+            documentNumber: title,
+            enterpriseName: description,
+          ),
         ),
-        child: Row(
-          children: [
-            const Expanded(
-              child: InvoiceContainerIcon(),
-            ),
-            SizedBox(width: Tokens.spacing.s12),
-            Expanded(
-              flex: 7,
-              child: InvoiceContainerContent(
-                documentNumber: title,
-                enterpriseName: description,
-              ),
-            ),
-            SizedBox(width: Tokens.spacing.s12),
-            Expanded(
-              child: InkWell(
-                onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    builder: (context) {
-                      return TrayWidget(
-                        children: trayOptions,
-                      );
-                    },
-                  );
-                },
-                child: SizedBox(
-                  width: Tokens.spacing.s28,
-                  height: Tokens.spacing.s28,
-                  child: Icon(
-                    Icons.more_vert_outlined,
-                    color: Tokens.colors.neutral.s500,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+      ],
     );
   }
 }

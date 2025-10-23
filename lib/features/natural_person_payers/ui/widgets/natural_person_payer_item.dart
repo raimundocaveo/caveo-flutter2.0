@@ -31,10 +31,9 @@ class NaturalPersonPayerItemWidget extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(Tokens.spacing.s12),
             child: CustomListItem(
-                onTap: onTap,
-                title: documentNumber ?? '-',
-                description: enterpriseName,
-                trayOptions: trayOptions),
+              title: documentNumber ?? '-',
+              description: enterpriseName,
+            ),
           ),
         ),
       ),
