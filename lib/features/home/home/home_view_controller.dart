@@ -232,7 +232,11 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
-      await Navigator.pushNamedAndRemoveUntil(context, AppRoutes.terms, (route) => false);
+      await Navigator.pushNamedAndRemoveUntil(
+        context,
+        '/terms',
+        (route) => false,
+      );
     };
 
     widget.viewModel.showDocumentCollector = (profile) {

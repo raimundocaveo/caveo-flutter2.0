@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
 import '../../api/routes/taxes_routes.dart';
 import '../../shared/services/v2/async_http_client.dart';
+import '../auth/services/auth_storage.dart';
 import '../automatic_transfer/data/repositories/save_automatic_transfer_config_repository.dart';
 import '../automatic_transfer/data/repositories/impl/save_automatic_transfer_config_repository_impl.dart';
 import '../profile/uses_cases/profile_use_case.dart';
@@ -201,7 +203,7 @@ class BankingFactory {
     return TransferRequestKeyViewController(viewModel: viewModel);
   }
 
-  static StatefulWidget transferRequestAmount() {
+  static StatefulWidget transferRequestAmount(BuildContext context) {
     final bankingRoutes = BankingRoutes();
     final taxesRoutes = TaxesRoutes();
     final profileRoutes = ProfileRoutes();
@@ -214,6 +216,7 @@ class BankingFactory {
         SaveAutomaticTransferConfigRepositoryImpl(
       client: AsyncHttpClient(
         type: HttpClientType.accountingService,
+        authStorage: context.read<AuthStorage>(),
       ),
     );
 

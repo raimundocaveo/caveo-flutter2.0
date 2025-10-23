@@ -10,7 +10,6 @@ import '../../../shared/utils/validators.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
@@ -108,8 +107,9 @@ class _SignInViewControllerState extends State<SignInViewController> {
       final hasUnsignedTerms = termsViewModel.terms.isNotEmpty;
       if (hasUnsignedTerms) {
         if (!mounted) return;
-        
-        await Navigator.pushNamedAndRemoveUntil(context, AppRoutes.terms, (route) => false);
+
+        await Navigator.pushNamedAndRemoveUntil(
+            context, '/terms', (route) => false);
         return;
       }
 

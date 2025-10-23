@@ -16,7 +16,7 @@ import '../../../qitech_keys.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/general_extensions.dart';
-import '../../../support/utils/app_routes.dart';
+
 import '../../home/home_factory.dart';
 import '../banking_factory.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
@@ -39,14 +39,18 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   BankAccountStatusEnum get bankingAccountStatus => _bankingAccountStatus;
 
   Future<BankAccountStatusEnum> getBankAccountStatus() async {
-    final getBankAccountStatusUseCase = GetBankAccountStatusUseCase(routes: BankingRoutes());
+    final getBankAccountStatusUseCase =
+        GetBankAccountStatusUseCase(routes: BankingRoutes());
 
     try {
-      final bankAccountStatus = await getBankAccountStatusUseCase.getBankAccountStatus();
+      final bankAccountStatus =
+          await getBankAccountStatusUseCase.getBankAccountStatus();
 
-      final isBankingAccountPendingBackoffice = getBankAccountStatusUseCase.isBankingAccountPendingBackOffice(bankAccountStatus);
+      final isBankingAccountPendingBackoffice = getBankAccountStatusUseCase
+          .isBankingAccountPendingBackOffice(bankAccountStatus);
 
-      final isBankingAccountNotAvailable = getBankAccountStatusUseCase.isBankingAccountNotAvailable(bankAccountStatus);
+      final isBankingAccountNotAvailable = getBankAccountStatusUseCase
+          .isBankingAccountNotAvailable(bankAccountStatus);
 
       if (isBankingAccountPendingBackoffice || isBankingAccountNotAvailable) {
         return BankAccountStatusEnum.notFound;
@@ -59,7 +63,7 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       }
 
       await Sentry.captureException(e, stackTrace: stackTrace);
-      
+
       return BankAccountStatusEnum.error;
     } finally {
       notifyListeners();
@@ -81,7 +85,8 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       case BankAccountStatusEnum.pendingContractSign:
         loadingNotifier.setLoadingState('account_opening_loader', true);
         if (!context.mounted) return;
-        await showTermsOfServiceModal(context, () => confirmContractSign(context));
+        await showTermsOfServiceModal(
+            context, () => confirmContractSign(context));
         break;
       case BankAccountStatusEnum.pendingFaceRecognition:
         loadingNotifier.setLoadingState('account_opening_loader', true);
@@ -105,8 +110,10 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       return;
     }
 
-    await Navigator.of(context)
-        .pushNamedAndRemoveUntil(AppRoutes.terms, (route) => false);
+    await Navigator.of(context).pushNamedAndRemoveUntil(
+      '/terms',
+      (route) => false,
+    );
   }
 
   Future<void> confirmContractSign(BuildContext context) async {

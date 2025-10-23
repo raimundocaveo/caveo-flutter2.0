@@ -38,13 +38,17 @@ class PayerProvider {
       ),
       Provider<CreateEnterpriseRepository>(
         create: (context) => CreateEnterpriseRepositoryImpl(
-          AsyncHttpClient(type: HttpClientType.accountingService),
+          AsyncHttpClient(
+            type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
+          ),
         ),
       ),
       Provider<DeletePayerRepository>(
         create: (context) => DeletePayerRepositoryImpl(
           AsyncHttpClient(
             type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
           ),
         ),
       ),
@@ -52,6 +56,7 @@ class PayerProvider {
         create: (context) => EditPayerRepositoryImpl(
           AsyncHttpClient(
             type: HttpClientType.accountingService,
+            authStorage: context.read<AuthStorage>(),
           ),
         ),
       ),

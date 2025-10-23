@@ -1,10 +1,7 @@
-
 import 'package:flutter/material.dart';
-
 import '../../features/auth/services/auth_storage.dart';
 import '../../features/terms/terms_viewmodel.dart';
 import '../../features/terms/ui/terms_screen.dart';
-import 'app_routes.dart';
 
 class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
   final TermsViewModel termsViewModel;
@@ -38,8 +35,8 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
     final userResult = await authStorage.getUser();
 
     if (userResult.isError()) return;
-    
-    if (route.settings.name == AppRoutes.terms) return;
+
+    if (route.settings.name == '/terms') return;
 
     await termsViewModel.loadCommand.execute();
 
@@ -47,7 +44,7 @@ class AppRouteObserver extends RouteObserver<PageRoute<dynamic>> {
 
     await route.navigator?.push(
       MaterialPageRoute(
-        settings: const RouteSettings(name: AppRoutes.terms),
+        settings: const RouteSettings(name: '/terms'),
         builder: (_) => TermsScreen(desiredRoute: route.settings),
       ),
     );

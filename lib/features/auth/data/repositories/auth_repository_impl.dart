@@ -83,7 +83,8 @@ class AuthRepositoryImpl implements AuthRepository {
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
     try {
       final remoteConfig = RemoteConfigProvider.instance;
-      final useCognitoAuth = remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+      final useCognitoAuth =
+          remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
 
       AuthProvider provider;
 
@@ -395,8 +396,9 @@ class AuthRepositoryImpl implements AuthRepository {
           final error = response.exceptionOrNull();
 
           if (error.toString().contains('Senha temporária inválida')) {
-            return Failure(Exception(
-                'Senha temporária inválida. Verifique se a senha está correta.'),
+            return Failure(
+              Exception(
+                  'Senha temporária inválida. Verifique se a senha está correta.'),
             );
           } else if (error.toString().contains('Senha temporária expirada')) {
             return Failure(Exception(
