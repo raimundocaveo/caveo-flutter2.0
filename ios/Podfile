@@ -51,8 +51,8 @@ post_install do |installer|
       File.open(xcconfig_path, "w") { |file| file << xcconfig_mod }
       config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'NO'
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
-
-      if config.name == 'Debug'
+      
+      if ['Debug', 'Debug-develop', 'Debug-sandbox', 'Debug-staging'].include?(config.name)
         config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
       end
     end
