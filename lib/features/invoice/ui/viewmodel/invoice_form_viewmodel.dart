@@ -63,9 +63,9 @@ class InvoiceFormViewModel extends ChangeNotifier {
   DateTime handleInitialDate(InvoiceFormViewModel invoiceViewModel) {
     return invoiceViewModel.invoice.previewReceivedAt != null &&
             !invoiceViewModel.invoice.previewReceivedAt!
-                .isBefore(DateTime.now())
+                .isBefore(invoiceViewModel.invoice.expectedDate.value)
         ? invoiceViewModel.invoice.previewReceivedAt!
-        : DateTime.now();
+        : invoiceViewModel.invoice.expectedDate.value;
   }
 
   void updateServiceCity(GetAllowedCitiesListOutput city) {

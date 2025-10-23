@@ -21,6 +21,12 @@ class _InvoicePreviewReceiveScreenState
   @override
   Widget build(BuildContext context) {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
+
+    DateTime dateOnly(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
+
+    final today = dateOnly(DateTime.now());
+    final lastDate = today.add(const Duration(days: 365));
+
     return DefaultNewScaffold(
       iconGoBack: invoiceViewModel.formMode == FormMode.edit
           ? Icons.close
@@ -39,32 +45,10 @@ class _InvoicePreviewReceiveScreenState
                 ),
               ),
               CalendarDatePicker(
-                initialDate:
-                    invoiceViewModel.handleInitialDate(invoiceViewModel),
-                firstDate: DateTime.now(),
-                currentDate: invoiceViewModel.invoice.previewReceivedAt,
-                lastDate: DateTime.now().add(const Duration(days: 365)),
-                onDateChanged: (date) {
-                  try {
-                    invoiceViewModel.updateReceivedPreviewDate(date);
-                  } on ArgumentError {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Data inválida. Por favor, escolha uma data válida.',
-                        ),
-                      ),
-                    );
-                  } on Object {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Erro ao atualizar a data de emissão.',
-                        ),
-                      ),
-                    );
-                  }
-                },
+                initialDate: invoiceViewModel.invoice.expectedDate.value,
+                firstDate: invoiceViewModel.invoice.expectedDate.value,
+                lastDate: lastDate,
+                onDateChanged: invoiceViewModel.updateReceivedPreviewDate,
               )
             ],
           ),
