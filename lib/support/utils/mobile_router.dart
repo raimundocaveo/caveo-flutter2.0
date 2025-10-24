@@ -314,6 +314,8 @@ class MobileRouter {
         const InvoiceEditReviewScreen(),
     AccountingAppRoutes.invoiceDuplicateReview: (_) =>
         const InvoiceDuplicateReviewScreen(),
+    AccountingAppRoutes.updateBusinessPayer: (_) =>
+        const BusinessPayerReviewScreen(),
 
     AccountingAppRoutes.invoicePreviewReceive: (_) =>
         const InvoicePreviewReceiveScreen(),
