@@ -13,6 +13,8 @@ import '../../features/business_payers/ui/widgets/create/business_payer_create_f
 import '../../features/business_payers/ui/widgets/create/business_payer_create_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_email_screen.dart';
 import '../../features/business_payers/ui/widgets/create/business_payer_review_screen.dart';
+import '../../features/business_payers/ui/widgets/edit/business_payer_edit_email_screen.dart';
+import '../../features/business_payers/ui/widgets/edit/business_payer_edit_screen.dart';
 import '../../features/client_flow/client_details/client_details_view_controller.dart';
 import '../../features/client_flow/client_flow_factory.dart';
 import '../../features/client_flow/edit_client/edit_client_view_controller.dart';
@@ -41,6 +43,8 @@ import '../../features/natural_person_payers/ui/widgets/create/natural_perso_pay
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_address_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_data_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_resume_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_personal_data_screen.dart';
+import '../../features/natural_person_payers/ui/widgets/edit/natural_person_edit_screen.dart';
 import '../../features/notifications/notifications_factory.dart';
 import '../../features/nps/model/nps_arguments.dart';
 import '../../features/nps/nps_factory.dart';
@@ -314,8 +318,6 @@ class MobileRouter {
         const InvoiceEditReviewScreen(),
     AccountingAppRoutes.invoiceDuplicateReview: (_) =>
         const InvoiceDuplicateReviewScreen(),
-    AccountingAppRoutes.updateBusinessPayer: (_) =>
-        const BusinessPayerReviewScreen(),
 
     AccountingAppRoutes.invoicePreviewReceive: (_) =>
         const InvoicePreviewReceiveScreen(),
@@ -342,6 +344,14 @@ class MobileRouter {
         const ServiceProvisionCityScreen(),
     AccountingAppRoutes.serviceProvisionAddressAllowed: (_) =>
         const ServiceProvisionAddressAllowedScreen(),
+    AccountingAppRoutes.naturalPersonPayerEdit: (_) =>
+        const NaturalPersonEditScreen(),
+    AccountingAppRoutes.naturalPersonPayerEditPersonalData: (_) =>
+        const NaturalPersonEditPersonalDataScreen(),
+    AccountingAppRoutes.updateBusinessPayer: (_) =>
+        const BusinessPayerEditScreen(),
+    AccountingAppRoutes.businessPayerEditEmail: (_) =>
+        const BusinessPayerEditEmailScreen(),
     //SIGNATURE
     SignatureViewController.route: (_) => MenuFactory.signature(),
 
