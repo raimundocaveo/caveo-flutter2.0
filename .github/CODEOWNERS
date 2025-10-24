@@ -1,0 +1,26 @@
+# CODEOWNERS - Define code owners for the Caveo Flutter project
+# These users will be automatically requested for review when PRs are opened
+
+# Default owners for everything in the repo
+# Unless a later match takes precedence, these users will be requested for review
+* @josefelbez. @marciooliveira-caveo
+
+# You can also specify owners for specific directories or file types
+# Examples (uncomment and modify as needed):
+
+# Flutter/Dart code
+# /lib/ @josef.elbez@caveo.com.br @marcio.oliveira@caveo.com.br
+
+# Android specific
+# /android/ @josef.elbez@caveo.com.br @marcio.oliveira@caveo.com.br
+
+# iOS specific
+# /ios/ @josef.elbez@caveo.com.br @marcio.oliveira@caveo.com.br
+
+# CI/CD workflows
+# /.github/workflows/ @josef.elbez@caveo.com.br @marcio.oliveira@caveo.com.br
+
+# Documentation
+# /docs/ @josef.elbez@caveo.com.br @marcio.oliveira@caveo.com.br
+# *.md @josef.elbez@caveo.com.br @marcio.oliveira@caveo.com.br
+
