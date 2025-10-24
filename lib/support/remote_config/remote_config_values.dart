@@ -30,7 +30,7 @@ enum RemoteConfigValues {
     true,
   ),
   automaticTransfer(
-    'automatic_transfer',
+    'transferencia_automatica',
     true,
   ),
   descubraMais(
