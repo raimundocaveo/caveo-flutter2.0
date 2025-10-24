@@ -220,7 +220,7 @@ class _TransferRequestKeyViewState extends State<TransferRequestKeyView> {
                   children: [
                     Radio<String>(
                       value: type.label,
-                      // TODO: Migrar para RadioGroup quando disponível no Flutter
+                      // TODO: Migrar para RadioGroup
                       // ignore: deprecated_member_use
                       groupValue: widget.viewModel.selectedKeyType,
                       // ignore: deprecated_member_use

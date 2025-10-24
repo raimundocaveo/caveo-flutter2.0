@@ -53,7 +53,7 @@ class SelectableAnwser extends StatelessWidget {
               child: Radio<String>(
                 value: radioValue,
                 toggleable: true,
-                // TODO: Migrar para RadioGroup quando disponível no Flutter
+                // TODO: Migrar para RadioGroup
                 // ignore: deprecated_member_use
                 groupValue: groupValue,
                 // ignore: deprecated_member_use
