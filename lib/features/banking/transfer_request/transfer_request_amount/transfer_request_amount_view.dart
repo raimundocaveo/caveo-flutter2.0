@@ -459,18 +459,21 @@ class ModalContent extends StatelessWidget {
               TextSpan(
                   text:
                       'é uma recomendação para que você deixe, em sua conta, o valor estimado dos tributos ',
-                  style: Tokens.typography.paragraph01Medium),
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
               const TextSpan(text: 'que serão pagos futuramente. '),
               TextSpan(
                   text: 'Ela não é obrigatória, ',
-                  style: Tokens.typography.paragraph01Medium),
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
               const TextSpan(
                   text:
                       'mas ajuda a garantir que os recursos estejam disponíveis no momento do pagamento. '),
               TextSpan(
                   text:
                       'Essa sugestão tem como objetivo apoiar o controle financeiro e evitar imprevistos com as obrigações fiscais.',
-                  style: Tokens.typography.paragraph01Medium),
+                  style: Tokens.typography.paragraph01Bold
+                      .copyWith(fontWeight: FontWeight.w500)),
             ],
           ),
         ),

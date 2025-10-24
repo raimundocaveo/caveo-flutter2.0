@@ -57,7 +57,7 @@ class CreateInvoiceGatewayInput {
       'description': description,
       'enterprise': serviceTaker.toJson(),
       'payer': payer.toJson(),
-      'previewReceivedAt': previewReceivedAt,
+      'previewReceivedAt': previewReceivedAt?.toIsoDateString(),
     };
   }
 

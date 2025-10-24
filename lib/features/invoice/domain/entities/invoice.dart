@@ -91,8 +91,14 @@ class InvoiceEntity {
 
   void updateExpectedDate(DateTime newDate) {
     expectedDate = InvoiceExpectedDateValueObject.create(newDate);
+
     if (previewReceivedAt != null && newDate.isAfter(previewReceivedAt!)) {
       previewReceivedAt = null;
+    }
+
+    // Garante consistência com o calendário
+    if (previewReceivedAt == null || previewReceivedAt!.isBefore(newDate)) {
+      previewReceivedAt = newDate;
     }
   }
 
