@@ -57,13 +57,19 @@ class CompanyFormState extends State<CompanyForm>
   late CEPInfo cepInfo;
 
   final cnpjFormatter = MaskTextInputFormatter(
-      mask: '##.###.###/####-##', filter: {'#': RegExp(r'[0-9]')});
+    mask: '##.###.###/####-##',
+    filter: {'#': RegExp(r'[0-9]')},
+  );
 
   final cepFormatter = MaskTextInputFormatter(
-      mask: '#####-###', filter: {'#': RegExp(r'[0-9]')});
+    mask: '#####-###',
+    filter: {'#': RegExp(r'[0-9]')},
+  );
 
   final phoneFormatter = MaskTextInputFormatter(
-      mask: '(##) #########', filter: {'#': RegExp(r'[0-9]')});
+    mask: '(##) #########',
+    filter: {'#': RegExp(r'[0-9]')},
+  );
 
   final checkChar = RegExp(r'[a-zA-Z]+');
   final checkNum = RegExp(r'[0-9]+');
@@ -95,14 +101,8 @@ class CompanyFormState extends State<CompanyForm>
     if (documento != null) {
       return widgets;
     } else {
-      widgets.insert(
-        1,
-        (context) => _buildCNPJDetalhes(context),
-      );
-      widgets.insert(
-        3,
-        (context) => _buildIMField(context),
-      );
+      widgets.insert(1, (context) => _buildCNPJDetalhes(context));
+      widgets.insert(3, (context) => _buildIMField(context));
       return widgets;
     }
   }
@@ -127,9 +127,12 @@ class CompanyFormState extends State<CompanyForm>
 
   Future<bool> validateCEP() async {
     try {
-      final ferramentaService =
-          Provider.of<FerramentaService>(context, listen: false);
+      final ferramentaService = Provider.of<FerramentaService>(
+        context,
+        listen: false,
+      );
       final responseCep = await ferramentaService.consultarCEP(cep!);
+      if (!mounted) return false;
       setState(() {
         cepInfo = responseCep;
       });
@@ -147,8 +150,13 @@ class CompanyFormState extends State<CompanyForm>
           },
         ),
       );
+
+      if (!mounted) return false;
       _showFormErrorDialog(
-          context, 'Erro ao validar CEP', 'Digite um CEP válido');
+        context,
+        'Erro ao validar CEP',
+        'Digite um CEP válido',
+      );
       return false;
     }
   }
@@ -159,10 +167,13 @@ class CompanyFormState extends State<CompanyForm>
       case 0:
         erroCnpj = null;
         if (documento!.length == 14) {
-          final ferramentaService =
-              Provider.of<FerramentaService>(context, listen: false);
-          final responseCNPJ =
-              await ferramentaService.consultarCNPJ(documento!);
+          final ferramentaService = Provider.of<FerramentaService>(
+            context,
+            listen: false,
+          );
+          final responseCNPJ = await ferramentaService.consultarCNPJ(
+            documento!,
+          );
 
           try {
             setState(() {
@@ -229,8 +240,11 @@ class CompanyFormState extends State<CompanyForm>
         setState(() {
           //   loadingBar.dismiss();
         });
-        await Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (context) => const EmpresaSucesso()));
+        if (!context.mounted) return;
+        await Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const EmpresaSucesso()),
+        );
       }
     } on Exception catch (error, stackTrace) {
       debugPrint(error.toString());
@@ -240,14 +254,17 @@ class CompanyFormState extends State<CompanyForm>
 
   @override
   Future<void> onStepSubmit(BuildContext context, {int? index}) async {
-    final ferramentaService =
-        Provider.of<FerramentaService>(context, listen: false);
+    final ferramentaService = Provider.of<FerramentaService>(
+      context,
+      listen: false,
+    );
     if (index == 0) {
       if (documento!.length == 14) {
         try {
           if (cnpjInfo.cep!.isNotEmpty) {
-            final responseCep =
-                await ferramentaService.consultarCEP(cnpjInfo.cep!);
+            final responseCep = await ferramentaService.consultarCEP(
+              cnpjInfo.cep!,
+            );
             setState(() {
               cepInfo = responseCep;
             });
@@ -274,15 +291,12 @@ class CompanyFormState extends State<CompanyForm>
             padding: const EdgeInsets.only(bottom: 16),
             child: Text(
               'Confirme seus dados',
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
-          CNPJDetalhes(
-            cnpjInfo: cnpjInfo,
-          )
+          CNPJDetalhes(cnpjInfo: cnpjInfo),
         ],
       ),
     );
@@ -322,9 +336,11 @@ class CompanyFormState extends State<CompanyForm>
         ),
         Align(
           alignment: Alignment.centerRight,
-          child: SkipButton(onPressed: () {
-            Navigator.pushNamed(context, HomeFactory.route);
-          }),
+          child: SkipButton(
+            onPressed: () {
+              Navigator.pushNamed(context, HomeFactory.route);
+            },
+          ),
         ),
       ],
     );
@@ -423,7 +439,10 @@ class CompanyFormState extends State<CompanyForm>
   }
 
   void _showFormErrorDialog(
-      BuildContext context, String title, String content) {
+    BuildContext context,
+    String title,
+    String content,
+  ) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -432,7 +451,8 @@ class CompanyFormState extends State<CompanyForm>
         actions: [
           TextButton(
             style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).primaryColor),
+              foregroundColor: Theme.of(context).primaryColor,
+            ),
             child: Text(
               'OK',
               style: AppFonts.golosTextSemiBold(14, AppColors.white),
@@ -440,7 +460,7 @@ class CompanyFormState extends State<CompanyForm>
             onPressed: () {
               Navigator.pop(context);
             },
-          )
+          ),
         ],
       ),
     );

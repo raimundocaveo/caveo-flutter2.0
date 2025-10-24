@@ -77,25 +77,62 @@ class TransferRequestKeyOption extends StatelessWidget {
   }
 }
 
-class TransferRequestKeyView extends StatelessWidget {
+class TransferRequestKeyView extends StatefulWidget {
   final TransferRequestKeyViewModelProtocol viewModel;
-  final FocusNode _focusNode = FocusNode();
 
-  TransferRequestKeyView({super.key, required this.viewModel});
+  const TransferRequestKeyView({super.key, required this.viewModel});
+
+  @override
+  State<TransferRequestKeyView> createState() => _TransferRequestKeyViewState();
+}
+
+class _TransferRequestKeyViewState extends State<TransferRequestKeyView> {
+  late final FocusNode _focusNode;
+  late final TextEditingController _textController;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode = FocusNode();
+    _textController = TextEditingController();
+
+    // Sincroniza o controller com o viewModel
+    widget.viewModel.addListener(_updateTextField);
+  }
+
+  @override
+  void dispose() {
+    widget.viewModel.removeListener(_updateTextField);
+    _focusNode.dispose();
+    _textController.dispose();
+    super.dispose();
+  }
+
+  void _updateTextField() {
+    if (_textController.text != widget.viewModel.inputValue) {
+      _textController.value = TextEditingValue(
+        text: widget.viewModel.inputValue,
+        selection: TextSelection.collapsed(
+          offset: widget.viewModel.inputValue.length,
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return DefaultNewScaffold(
       title: 'Pix',
       body: RefreshIndicator(
-        onRefresh: () => viewModel.loadContent(),
+        onRefresh: () => widget.viewModel.loadContent(),
         child: LayoutBuilder(
           builder: (_, constraints) {
             return AnimatedBuilder(
-              animation: viewModel,
+              animation: widget.viewModel,
               builder: (_, _) {
-                if (viewModel.isLoading) return const LoadingPlaceholder();
-
+                if (widget.viewModel.isLoading) {
+                  return const LoadingPlaceholder();
+                }
                 return Stack(
                   children: [
                     ListView(
@@ -153,12 +190,13 @@ class TransferRequestKeyView extends StatelessWidget {
         const SizedBox(height: 10),
         ...TransferKeyType.values.map((type) {
           final keyValue = type == TransferKeyType.cpf
-              ? viewModel.pixCPFOption
+              ? widget.viewModel.pixCPFOption
               : type == TransferKeyType.email
-              ? viewModel.pixEmailOption
+              ? widget.viewModel.pixEmailOption
               : type == TransferKeyType.phone
-              ? viewModel.pixPhoneOption
+              ? widget.viewModel.pixPhoneOption
               : null;
+
           return RadioTheme(
             data: RadioThemeData(
               fillColor: WidgetStateProperty.resolveWith((states) {
@@ -168,58 +206,75 @@ class TransferRequestKeyView extends StatelessWidget {
                 return AppColors.baseGrey;
               }),
             ),
-            child: RadioListTile<String>(
-              visualDensity: const VisualDensity(
-                horizontal: VisualDensity.minimumDensity,
-              ),
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      type.label,
-                      style: AppFonts.golosTextMedium(14, AppColors.baseGrey),
-                    ),
-                  ),
-                  Text(
-                    keyValue ?? '',
-                    style: AppFonts.golosTextRegular(
-                      14,
-                      AppColors.baseGreySubtitle,
-                    ),
-                  ),
-                ],
-              ),
-              value: type.label,
-              groupValue: viewModel.selectedKeyType,
-              onChanged: (value) {
-                if (value == null) return;
-                final selectedKeyType = TransferKeyType.values.firstWhere(
-                  (e) => e.label == value,
-                );
-                viewModel.updateSelectedKeyType(
-                  selectedKeyType,
-                  keyValue ?? '',
-                );
+            child: InkWell(
+              onTap: () {
+                widget.viewModel.updateSelectedKeyType(type, keyValue ?? '');
                 _focusNode.unfocus();
               },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 8,
+                ),
+                child: Row(
+                  children: [
+                    Radio<String>(
+                      value: type.label,
+                      // TODO: Migrar para RadioGroup quando disponível no Flutter
+                      // ignore: deprecated_member_use
+                      groupValue: widget.viewModel.selectedKeyType,
+                      // ignore: deprecated_member_use
+                      onChanged: (value) {
+                        if (value == null) return;
+                        widget.viewModel.updateSelectedKeyType(
+                          type,
+                          keyValue ?? '',
+                        );
+                        _focusNode.unfocus();
+                      },
+                      visualDensity: const VisualDensity(
+                        horizontal: VisualDensity.minimumDensity,
+                      ),
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              type.label,
+                              style: AppFonts.golosTextMedium(
+                                14,
+                                AppColors.baseGrey,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            keyValue ?? '',
+                            style: AppFonts.golosTextRegular(
+                              14,
+                              AppColors.baseGreySubtitle,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           );
-        })..toList(),
+        }),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: TextField(
             focusNode: _focusNode,
-            onChanged: viewModel.updateInputValue,
-            controller: TextEditingController.fromValue(
-              TextEditingValue(
-                text: viewModel.inputValue,
-                selection: TextSelection.collapsed(
-                  offset: viewModel.inputValue.length,
-                ),
-              ),
-            ),
+            controller: _textController,
+            onChanged: (value) {
+              widget.viewModel.updateInputValue(value);
+            },
             decoration: InputDecoration(
               hintStyle: AppFonts.golosTextRegular(14, AppColors.baseGrey),
               hintText: 'Outra chave (CPF, e-mail, telefone ou aleatória)',
@@ -253,7 +308,9 @@ class TransferRequestKeyView extends StatelessWidget {
       left: 24,
       right: 24,
       child: ElevatedButton(
-        onPressed: viewModel.isButtonDisabled ? null : viewModel.onTapNext,
+        onPressed: widget.viewModel.isButtonDisabled
+            ? null
+            : widget.viewModel.onTapNext,
         child: const Text('Avançar'),
       ),
     );

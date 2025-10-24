@@ -54,14 +54,20 @@ class _OverdueTaxesViewControllerState
 
   void _bind() {
     widget.viewModel.onTapTax = (id) {
-      Navigator.pushNamed(context, TaxDetailsViewController.route,
-              arguments: id)
-          .then((haveChanged) {
-        widget.viewModel.getDueTaxes();
+      Navigator.pushNamed(
+        context,
+        TaxDetailsViewController.route,
+        arguments: id,
+      ).then((haveChanged) {
+        if (mounted) {
+          widget.viewModel.getDueTaxes();
+        }
       });
     };
 
     widget.viewModel.onShowRecalculatedTaxesAlert = () {
+      if (!mounted) return;
+
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
@@ -81,13 +87,17 @@ class _OverdueTaxesViewControllerState
     };
 
     widget.viewModel.onFailureRecalculateTaxes = (error) async {
+      if (!mounted) return;
+
       final l10n = Localize.instance.l10n;
       final suporte = Provider.of<AuthService>(context, listen: false);
       final whatsappUrl = await suporte.whatsAppNumber();
 
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       setState(() => _isLoading = false);
+
+      if (!mounted) return;
 
       showDefaultBottomSheet(
         context: context,
@@ -96,7 +106,9 @@ class _OverdueTaxesViewControllerState
         message: l10n.taxesRecalculatedErrorMessage,
         confirmButtonLabel: l10n.taxesRecalculatedErrorButton,
         onTapConfirmButton: () async {
+          if (!mounted) return;
           Navigator.of(context).pop();
+
           try {
             await LaunchUrl.launchInBrowser(whatsappUrl);
           } on Error catch (e, stackTrace) {
@@ -113,11 +125,12 @@ class _OverdueTaxesViewControllerState
               ),
             );
 
-            if (!context.mounted) return;
+            if (!mounted) return;
 
             ScaffoldMessenger.of(context).showSnackBar(
               ToastAlerts.failureMessage(
-                  message: 'Erro ao abrir link do whatsapp: $error'),
+                message: 'Erro ao abrir link do whatsapp: $error',
+              ),
             );
           }
         },

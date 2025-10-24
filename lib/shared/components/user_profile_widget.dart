@@ -55,8 +55,11 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
   }
 
   Future<void> _pickAndUploadImage(ImageSource source) async {
-    final picked =
-        await _picker.pickImage(source: source, maxHeight: 300, maxWidth: 300);
+    final picked = await _picker.pickImage(
+      source: source,
+      maxHeight: 300,
+      maxWidth: 300,
+    );
     if (picked == null) return;
 
     final bytes = File(picked.path).readAsBytesSync();
@@ -64,20 +67,33 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     final format = picked.path.split('.').last;
     final dataUri = 'data:image/$format;base64,$base64Image';
 
+    if (!mounted) return;
     Navigator.pop(context);
+
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       ToastAlerts().alertMessage(
-          message: 'Atualizando foto de perfil...', showIcon: false),
+        message: 'Atualizando foto de perfil...',
+        showIcon: false,
+      ),
     );
 
+    if (!mounted) return;
     final newUrl = await context.read<AuthService>().photoUploud('', dataUri);
+
+    if (!mounted) return;
     await context.read<HomeAppProvider>().updateAvatar(newUrl);
 
+    if (!mounted) return;
     if (widget.onImageUpdated != null) {
       await widget.onImageUpdated!();
     } else {
+      if (!mounted) return;
       await Navigator.pushNamedAndRemoveUntil(
-          context, HomeFactory.route, ModalRoute.withName('/'));
+        context,
+        HomeFactory.route,
+        ModalRoute.withName('/'),
+      );
     }
   }
 
@@ -85,15 +101,23 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: Text('Escolha uma opção',
-            style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
+        title: Text(
+          'Escolha uma opção',
+          style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _imageOption(Icons.camera_alt, 'Câmera',
-                () => _pickAndUploadImage(ImageSource.camera)),
-            _imageOption(Icons.photo_library, 'Galeria',
-                () => _pickAndUploadImage(ImageSource.gallery)),
+            _imageOption(
+              Icons.camera_alt,
+              'Câmera',
+              () => _pickAndUploadImage(ImageSource.camera),
+            ),
+            _imageOption(
+              Icons.photo_library,
+              'Galeria',
+              () => _pickAndUploadImage(ImageSource.gallery),
+            ),
           ],
         ),
       ),
@@ -107,8 +131,10 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
         children: [
           Icon(icon),
           const SizedBox(width: 10),
-          Text(label,
-              style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey)),
+          Text(
+            label,
+            style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+          ),
         ],
       ),
     );
@@ -133,21 +159,29 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
           const SizedBox(height: 16),
           Text(
             StringUtils.getTheFirstTwoWordsOfASentence(
-                widget.userName ?? '', 2),
+              widget.userName ?? '',
+              2,
+            ),
             style: AppFonts.golosTextSemiBold(20, AppColors.whiteAlpha),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
-          Text('CRM $crm',
-              style: AppFonts.golosTextRegular(13, AppColors.waterGrey02)),
+          Text(
+            'CRM $crm',
+            style: AppFonts.golosTextRegular(13, AppColors.waterGrey02),
+          ),
           if ((widget.cnpjNumber ?? '').isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text(StringUtils.formatCnpj(widget.cnpjNumber!),
-                style: AppFonts.golosTextRegular(13, AppColors.waterGrey02)),
+            Text(
+              StringUtils.formatCnpj(widget.cnpjNumber!),
+              style: AppFonts.golosTextRegular(13, AppColors.waterGrey02),
+            ),
           ],
           const SizedBox(height: 4),
-          Text('v. $_versionNumber',
-              style: AppFonts.golosTextRegular(12, AppColors.blueCircleAvatar)),
+          Text(
+            'v. $_versionNumber',
+            style: AppFonts.golosTextRegular(12, AppColors.blueCircleAvatar),
+          ),
         ],
       ),
     );
