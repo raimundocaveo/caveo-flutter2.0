@@ -19,7 +19,6 @@ abstract class SplashProtocol extends SplashViewModelProtocol {
   Future<void> Function()? onHasNotSession;
 
   void verifyIfHasSession(BuildContext context);
-  Future<bool> verifyIfHasPermissions();
   Future<bool> verifyIfHasTerms();
 }
 
@@ -64,8 +63,6 @@ class _SplashViewControllerState extends State<SplashViewController> {
             .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
 
         if (!mounted) return;
-
-        // Permissions logic removed
 
         final hasTerms = await widget.viewModel.verifyIfHasTerms();
 
@@ -118,7 +115,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
       await Navigator.pushReplacementNamed(
         context,
         OnboardingFactory.onboardingRoute,
-      ); 
+      );
     };
   }
 }
