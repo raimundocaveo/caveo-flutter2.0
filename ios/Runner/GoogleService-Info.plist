@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>219733502148-c5auaq3aulcsg8vkpq88nssvsr59msab.apps.googleusercontent.com</string>
+	<string>219733502148-l8hbp1f01aeh3ovs9e1fn5lvpb4qh7n4.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.219733502148-c5auaq3aulcsg8vkpq88nssvsr59msab</string>
+	<string>com.googleusercontent.apps.219733502148-l8hbp1f01aeh3ovs9e1fn5lvpb4qh7n4</string>
 	<key>API_KEY</key>
 	<string>AIzaSyC2OSRdS0E_Th0ouqxwUJNzx8zQ9cXYR0c</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>br.com.caveo.caveoapp.local</string>
+	<string>br.com.caveo.caveoapp.sandbox</string>
 	<key>PROJECT_ID</key>
 	<string>caveo-app-development</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:219733502148:ios:1e1e24700c5d9b40608191</string>
+	<string>1:219733502148:ios:3701ddbca9620f69608191</string>
 </dict>
 </plist>

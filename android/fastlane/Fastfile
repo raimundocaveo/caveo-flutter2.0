@@ -53,8 +53,24 @@ platform :android do
       
       if aws_available
         begin
-          # Fetch the secret from AWS
-          secret_id = ENV['AWS_SECRET_ID'] || "caveo-flutter/android/credentials"
+          # Determine secret ID based on flavor
+          flavor = ENV['FLAVOR'] || 'production'
+          
+          secret_id = case flavor
+            when 'sandbox'
+              'sb-caveo-flutter/android/credentials'
+            when 'staging'
+              'stg-caveo-flutter/android/credentials'
+            when 'develop'
+              'caveo-flutter/android/credentials'
+            when 'production'
+              'caveo-flutter/android/credentials'
+            else
+              'caveo-flutter/android/credentials'
+            end
+          
+          # Allow override via environment variable
+          secret_id = ENV['AWS_SECRET_ID'] if ENV['AWS_SECRET_ID']
           region = ENV['AWS_REGION'] || "us-east-1"
           
           UI.message("📦 Fetching credentials from AWS Secrets Manager: #{secret_id}")
@@ -127,7 +143,22 @@ platform :android do
         UI.user_error!("")
         UI.user_error!("   For AWS Secrets Manager:")
         UI.user_error!("   - Install and configure AWS CLI: aws configure")
-        UI.user_error!("   - Ensure you have access to: #{ENV['AWS_SECRET_ID'] || 'caveo-flutter/android/credentials'}")
+        
+        flavor = ENV['FLAVOR'] || 'production'
+        default_secret = case flavor
+          when 'sandbox'
+            'sb-caveo-flutter/android/credentials'
+          when 'staging'
+            'stg-caveo-flutter/android/credentials'
+          when 'develop'
+            'caveo-flutter/android/credentials'
+          when 'production'
+            'caveo-flutter/android/credentials'
+          else
+            'caveo-flutter/android/credentials'
+          end
+        
+        UI.user_error!("   - Ensure you have access to: #{ENV['AWS_SECRET_ID'] || default_secret}")
         UI.user_error!("")
         UI.user_error!("   See docs/ANDROID_SECRETS_GENERATION.md for details")
       end
@@ -206,8 +237,11 @@ platform :android do
     flavor = options[:flavor] || "production"
     track = options[:track] || "internal"
     
-    # Get next version code
-    next_version_code = get_next_version_code(track: track)
+    # Set FLAVOR environment variable for get_play_store_credentials
+    ENV['FLAVOR'] = flavor
+    
+    # Get next version code (pass flavor to check correct app)
+    next_version_code = get_next_version_code(track: track, flavor: flavor)
     
     # Build Flutter app
     Dir.chdir("../..") do
@@ -227,14 +261,28 @@ platform :android do
     flavor = options[:flavor] || "production"
     track = options[:track] || "production"
     
+    # Set FLAVOR environment variable for get_play_store_credentials
+    ENV['FLAVOR'] = flavor
+    
     # Get credentials
     json_key_param = get_play_store_credentials
+    
+    # Determine package name based on flavor
+    package_name = "br.com.caveo.app"
+    if flavor != "production"
+      package_name = "#{package_name}.#{flavor}"
+    end
+    
+    UI.message("📦 Uploading to Play Store:")
+    UI.message("   Package: #{package_name}")
+    UI.message("   Track: #{track}")
     
     # Upload to Play Store
     upload_to_play_store(
       track: track,
       aab: "../build/app/outputs/bundle/#{flavor}Release/app-#{flavor}-release.aab",
-      json_key: json_key_param
+      json_key: json_key_param,
+      package_name: package_name
     )
   end
 
@@ -243,6 +291,9 @@ platform :android do
     flavor = options[:flavor] || "production"
     track = options[:track] || "production"
     release_status = options[:release_status] || "completed"  # Can be 'completed' or 'draft'
+    
+    # Set FLAVOR environment variable for get_play_store_credentials
+    ENV['FLAVOR'] = flavor
     
     # Build with auto-incremented version
     build_flutter(flavor: flavor, track: track)

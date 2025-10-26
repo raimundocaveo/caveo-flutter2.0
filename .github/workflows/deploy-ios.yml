@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version_type:
-        description: 'Version bump type'
+        description: "Version bump type"
         required: true
         type: choice
         options:
@@ -12,7 +12,7 @@ on:
           - major
           - patch
       flavor:
-        description: 'Build flavor'
+        description: "Build flavor"
         required: true
         type: choice
         options:
@@ -22,36 +22,36 @@ on:
           - staging
           - production
       skip_upload:
-        description: 'Skip upload to TestFlight (build only)'
+        description: "Skip upload to TestFlight (build only)"
         required: false
         type: boolean
         default: false
-  
+
   workflow_call:
     inputs:
       version_type:
-        description: 'Version bump type'
+        description: "Version bump type"
         required: true
         type: string
       flavor:
-        description: 'Build flavor'
+        description: "Build flavor"
         required: true
         type: string
       skip_upload:
-        description: 'Skip upload to TestFlight (build only)'
+        description: "Skip upload to TestFlight (build only)"
         required: false
         type: boolean
         default: false
 
 env:
-  FLUTTER_VERSION: '3.24.0'
-  AWS_REGION: 'us-east-1'
+  FLUTTER_VERSION: "3.24.0"
+  AWS_REGION: "us-east-1"
 
 jobs:
   deploy-ios:
     name: Build and Deploy iOS
     runs-on: macos-latest
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -68,28 +68,49 @@ jobs:
       - name: Retrieve secrets from AWS Secrets Manager
         id: secrets
         run: |
+          # Determine secret ID based on flavor
+          case "${{ inputs.flavor }}" in
+            sandbox)
+              SECRET_ID="sb-caveo-flutter/ios/credentials"
+              ;;
+            staging)
+              SECRET_ID="stg-caveo-flutter/ios/credentials"
+              ;;
+            develop)
+              SECRET_ID="caveo-flutter/ios/credentials"
+              ;;
+            production)
+              SECRET_ID="caveo-flutter/ios/credentials"
+              ;;
+            *)
+              SECRET_ID="caveo-flutter/ios/credentials"
+              ;;
+          esac
+
+          echo "📦 Fetching credentials from AWS Secrets Manager: $SECRET_ID"
+
           # Fetch iOS secrets
           IOS_SECRETS=$(aws secretsmanager get-secret-value \
-            --secret-id caveo-flutter/ios/credentials \
+            --secret-id $SECRET_ID \
             --query SecretString --output text)
-          
+
           # Parse and export secrets
           echo "IOS_API_KEY=$(echo $IOS_SECRETS | jq -r '.IOS_API_KEY')" >> $GITHUB_ENV
           echo "IOS_API_ISSUER=$(echo $IOS_SECRETS | jq -r '.IOS_API_ISSUER')" >> $GITHUB_ENV
-          
+
           # Get certificates and profiles (stored as base64)
           echo "BUILD_CERTIFICATE_BASE64=$(echo $IOS_SECRETS | jq -r '.BUILD_CERTIFICATE_BASE64')" >> $GITHUB_ENV
           echo "P12_PASSWORD=$(echo $IOS_SECRETS | jq -r '.P12_PASSWORD')" >> $GITHUB_ENV
           echo "BUILD_PROVISION_PROFILE_BASE64=$(echo $IOS_SECRETS | jq -r '.BUILD_PROVISION_PROFILE_BASE64')" >> $GITHUB_ENV
           echo "KEYCHAIN_PASSWORD=$(echo $IOS_SECRETS | jq -r '.KEYCHAIN_PASSWORD')" >> $GITHUB_ENV
-          
-          echo "✅ Secrets retrieved from AWS Secrets Manager"
+
+          echo "✅ Secrets retrieved from AWS Secrets Manager ($SECRET_ID)"
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: 'stable'
+          channel: "stable"
           cache: true
 
       - name: Get current version
@@ -103,7 +124,7 @@ jobs:
         id: new_version
         run: |
           IFS='.' read -r MAJOR MINOR PATCH <<< "${{ steps.current_version.outputs.version }}"
-          
+
           if [[ "${{ inputs.version_type }}" == "major" ]]; then
             MAJOR=$((MAJOR + 1))
             MINOR=0
@@ -114,7 +135,7 @@ jobs:
           else
             PATCH=$((PATCH + 1))
           fi
-          
+
           NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
           echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
           echo "New version: $NEW_VERSION"
@@ -150,12 +171,12 @@ jobs:
             --apiKey "${{ env.IOS_API_KEY }}" \
             --apiIssuer "${{ env.IOS_API_ISSUER }}" \
             2>/dev/null | grep -E "^[0-9]+" | awk '{print $1}' | sort -n | tail -1 || echo "0")
-          
+
           if [ -z "$LATEST_BUILD" ] || [ "$LATEST_BUILD" == "0" ]; then
             echo "⚠️ No builds found in TestFlight, starting from 1"
             LATEST_BUILD=0
           fi
-          
+
           NEW_BUILD=$((LATEST_BUILD + 1))
           echo "build_number=$NEW_BUILD" >> $GITHUB_OUTPUT
           echo "Latest build: $LATEST_BUILD"
@@ -171,10 +192,29 @@ jobs:
         run: |
           flutter pub get
 
+      - name: Copy GoogleService-Info.plist for flavor
+        run: |
+          # Capitalize flavor name (e.g., sandbox -> Sandbox)
+          FLAVOR_CAPITALIZED=$(echo "${{ inputs.flavor }}" | awk '{print toupper(substr($0,1,1)) tolower(substr($0,2))}')
+          PLIST_SOURCE="ios/Runner/Config/${FLAVOR_CAPITALIZED}/GoogleService-Info.plist"
+          PLIST_DEST="ios/Runner/GoogleService-Info.plist"
+
+          echo "📋 Copying GoogleService-Info.plist for flavor: ${{ inputs.flavor }}"
+          echo "   Source: $PLIST_SOURCE"
+          echo "   Destination: $PLIST_DEST"
+
+          if [ -f "$PLIST_SOURCE" ]; then
+            cp "$PLIST_SOURCE" "$PLIST_DEST"
+            echo "✅ GoogleService-Info.plist copied successfully"
+          else
+            echo "❌ Error: GoogleService-Info.plist not found at $PLIST_SOURCE"
+            exit 1
+          fi
+
       - name: Setup Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: 'latest-stable'
+          xcode-version: "latest-stable"
 
       - name: Install CocoaPods
         run: |
@@ -250,11 +290,11 @@ jobs:
           release_name: iOS ${{ steps.new_version.outputs.version }} (${{ steps.build_number.outputs.build_number }})
           body: |
             ## iOS Release - ${{ inputs.flavor }}
-            
+
             **Version:** ${{ steps.new_version.outputs.version }}
             **Build Number:** ${{ steps.build_number.outputs.build_number }}
             **Flavor:** ${{ inputs.flavor }}
-            
+
             Deployed to TestFlight ✅
           draft: false
           prerelease: false

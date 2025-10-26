@@ -22,7 +22,7 @@ NC='\033[0m' # No Color
 # Configuration
 API_KEY="J28Q796XB4"
 API_ISSUER="df2f9521-618d-4370-a67f-755f90e6e364"
-BUNDLE_ID_BASE="br.com.caveo.app"
+BUNDLE_ID_BASE="br.com.caveo.caveoapp"
 
 # Function to print colored messages
 print_info() {
@@ -176,6 +176,20 @@ fvm flutter clean
 
 print_info "Getting Flutter dependencies..."
 fvm flutter pub get
+
+# Copy GoogleService-Info.plist for the correct flavor
+print_info "Copying GoogleService-Info.plist for flavor: $FLAVOR..."
+FLAVOR_CAPITALIZED=$(echo "$FLAVOR" | awk '{print toupper(substr($0,1,1)) tolower(substr($0,2))}')
+PLIST_SOURCE="ios/Runner/Config/${FLAVOR_CAPITALIZED}/GoogleService-Info.plist"
+PLIST_DEST="ios/Runner/GoogleService-Info.plist"
+
+if [ -f "$PLIST_SOURCE" ]; then
+    cp "$PLIST_SOURCE" "$PLIST_DEST"
+    print_info "✅ Copied GoogleService-Info.plist from $PLIST_SOURCE"
+else
+    print_error "GoogleService-Info.plist not found at $PLIST_SOURCE"
+    exit 1
+fi
 
 # Install iOS pods
 print_info "Installing iOS pods..."

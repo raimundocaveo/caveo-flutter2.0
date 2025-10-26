@@ -7,6 +7,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'config/config_provider.dart';
 import 'core/datadog/datadog_config.dart';
+import 'firebase_options.dart';
 import 'shared/app_module.dart';
 import 'shared/services/logger/logger.dart';
 import 'support/remote_config/remote_config_provider.dart';
@@ -16,7 +17,7 @@ Future<void> main() async {
 
   ConfigProvider.init();
 
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   await RemoteConfigProvider.instance.initialize();
 
