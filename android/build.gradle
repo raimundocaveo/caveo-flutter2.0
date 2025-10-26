@@ -17,6 +17,7 @@ buildscript {
 allprojects {
     repositories {
         maven { url 'https://sdks.zaig.com.br/' }
+        maven { url 'https://repo.survicate.com' }
         google()
         mavenCentral()
     }

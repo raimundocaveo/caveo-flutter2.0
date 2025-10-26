@@ -1554,6 +1554,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  survicate_sdk:
+    dependency: "direct main"
+    description:
+      name: survicate_sdk
+      sha256: "60db50829d76bb0de81d0be74443c4d7ce58379e49fbe2ee53c42dfd137a602e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.4.2"
   synchronized:
     dependency: transitive
     description:

@@ -57,5 +57,10 @@
 	<string>
 		Este aplicativo precisa de acesso à galeria de fotos para atualizar sua foto de perfil.
 	</string>
+	<key>Survicate</key>
+	<dict>
+		<key>WorkspaceKey</key>
+		<string>6e1eee0c23aca35d7b9c80a163c54a74</string>
+	</dict>
 </dict>
 </plist>

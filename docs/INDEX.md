@@ -15,6 +15,7 @@ Este índice reúne os principais documentos técnicos e guias do projeto. Use c
 - [README do Projeto](../README.md)
 - [Testes unitarios](../TESTES.md)
 - [Restricoes IA](../RESTRICOES_IA.md)
+- [Guia do Survicate](../SURVICATE.md)
 
 ---
 

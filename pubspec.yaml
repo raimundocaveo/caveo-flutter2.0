@@ -87,6 +87,7 @@ dependencies:
   month_picker_dialog: ^6.5.0
   device_info_plus: ^12.2.0
   local_auth: ^3.0.0
+  survicate_sdk: ^6.4.2
 
 dev_dependencies:
   flutter_test:

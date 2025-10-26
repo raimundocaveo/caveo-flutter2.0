@@ -14,6 +14,10 @@
     <application
         android:label="Caveo"
         android:icon="@mipmap/launcher_icon">
+        <!-- Survicate Configuration -->
+        <meta-data
+            android:name="com.survicate.surveys.workspaceKey"
+            android:value="6e1eee0c23aca35d7b9c80a163c54a74"/>
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="high_importance_channel"/>
