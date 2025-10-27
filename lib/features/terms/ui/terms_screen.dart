@@ -47,18 +47,6 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      _checkPermissions();
-    }
-  }
-
-  Future<void> _checkPermissions() async {
-    if (!mounted) return;
-    // Permissions logic removed
-  }
-
   Future<void> _listenableLoad() async {
     if (_viewModel.loadCommand.value.isFailure) {
       await showModalBottomSheet(
