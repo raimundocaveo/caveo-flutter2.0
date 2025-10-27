@@ -31,16 +31,26 @@ void main() {
       expect(config.env, Environment.production);
       expect(config.baseUrl.toString(), 'https://api.production.example.com');
       expect(config.baseAdminUrl.toString(), 'https://admin.caveo.com.br');
-      expect(config.bankingAccountsBaseURL.toString(),
-          'https://api.production.example.com/caveo-banking-accounts');
-      expect(config.bankingTransactionsBaseURL.toString(),
-          'https://api.production.example.com/caveo-banking-transactions');
-      expect(config.communicationServiceBaseURL.toString(),
-          'https://api.production.example.com/communication-service');
-      expect(config.painelAdminApiBaseURL.toString(),
-          'https://api.production.example.com/painel-admin-api/api');
-      expect(config.accountingBaseURL.toString(),
-          'https://api.production.example.com/caveo-accounting');
+      expect(
+        config.bankingAccountsBaseURL.toString(),
+        'https://api.production.example.com/caveo-banking-accounts',
+      );
+      expect(
+        config.bankingTransactionsBaseURL.toString(),
+        'https://api.production.example.com/caveo-banking-transactions',
+      );
+      expect(
+        config.communicationServiceBaseURL.toString(),
+        'https://api.production.example.com/communication-service',
+      );
+      expect(
+        config.painelAdminApiBaseURL.toString(),
+        'https://api.production.example.com/painel-admin-api/api',
+      );
+      expect(
+        config.accountingBaseURL.toString(),
+        'https://api.production.example.com/caveo-accounting',
+      );
       expect(config.apiKeyFaceRecon, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
       expect(config.cognitoClientId, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
       expect(config.ipInfoToken, 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx');
@@ -54,20 +64,36 @@ void main() {
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         bankingAccountsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-accounts'),
+          'https://api.production.example.com/caveo-banking-accounts',
+        ),
         bankingTransactionsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-transactions'),
+          'https://api.production.example.com/caveo-banking-transactions',
+        ),
         communicationServiceBaseURL: Uri.parse(
-            'https://api.production.example.com/communication-service'),
+          'https://api.production.example.com/communication-service',
+        ),
         painelAdminApiBaseURL: Uri.parse(
-            'https://api.production.example.com/painel-admin-api/api'),
-        accountingBaseURL:
-            Uri.parse('https://api.production.example.com/caveo-accounting'),
+          'https://api.production.example.com/painel-admin-api/api',
+        ),
+        accountingBaseURL: Uri.parse(
+          'https://api.production.example.com/caveo-accounting',
+        ),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
         cognitoClientId: 'cognitoClientId',
         ipInfoToken: 'ipInfoToken',
+        firebaseAndroidApiKey: 'firebaseAndroidApiKey',
+        firebaseAndroidAppId: 'firebaseAndroidAppId',
+        firebaseAndroidMessagingSenderId: 'firebaseAndroidMessagingSenderId',
+        firebaseAndroidProjectId: 'firebaseAndroidProjectId',
+        firebaseAndroidStorageBucket: 'firebaseAndroidStorageBucket',
+        firebaseIosApiKey: 'firebaseIosApiKey',
+        firebaseIosAppId: 'firebaseIosAppId',
+        firebaseIosMessagingSenderId: 'firebaseIosMessagingSenderId',
+        firebaseIosProjectId: 'firebaseIosProjectId',
+        firebaseIosStorageBucket: 'firebaseIosStorageBucket',
+        firebaseIosBundleId: 'firebaseIosBundleId',
       );
       // dev é válido, então não lança exceção
       expect(() => config.validate(), returnsNormally);
@@ -79,20 +105,36 @@ void main() {
         baseUrl: Uri.parse('invalid-url'),
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         bankingAccountsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-accounts'),
+          'https://api.production.example.com/caveo-banking-accounts',
+        ),
         bankingTransactionsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-transactions'),
+          'https://api.production.example.com/caveo-banking-transactions',
+        ),
         communicationServiceBaseURL: Uri.parse(
-            'https://api.production.example.com/communication-service'),
+          'https://api.production.example.com/communication-service',
+        ),
         painelAdminApiBaseURL: Uri.parse(
-            'https://api.production.example.com/painel-admin-api/api'),
-        accountingBaseURL:
-            Uri.parse('https://api.production.example.com/caveo-accounting'),
+          'https://api.production.example.com/painel-admin-api/api',
+        ),
+        accountingBaseURL: Uri.parse(
+          'https://api.production.example.com/caveo-accounting',
+        ),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
         cognitoClientId: 'cognitoClientId',
         ipInfoToken: 'ipInfoToken',
+        firebaseAndroidApiKey: 'firebaseAndroidApiKey',
+        firebaseAndroidAppId: 'firebaseAndroidAppId',
+        firebaseAndroidMessagingSenderId: 'firebaseAndroidMessagingSenderId',
+        firebaseAndroidProjectId: 'firebaseAndroidProjectId',
+        firebaseAndroidStorageBucket: 'firebaseAndroidStorageBucket',
+        firebaseIosApiKey: 'firebaseIosApiKey',
+        firebaseIosAppId: 'firebaseIosAppId',
+        firebaseIosMessagingSenderId: 'firebaseIosMessagingSenderId',
+        firebaseIosProjectId: 'firebaseIosProjectId',
+        firebaseIosStorageBucket: 'firebaseIosStorageBucket',
+        firebaseIosBundleId: 'firebaseIosBundleId',
       );
       expect(() => config.validate(), throwsStateError);
     });
@@ -103,20 +145,36 @@ void main() {
         baseUrl: Uri.parse('https://api.production.example.com'),
         baseAdminUrl: Uri.parse('invalid-url'),
         bankingAccountsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-accounts'),
+          'https://api.production.example.com/caveo-banking-accounts',
+        ),
         bankingTransactionsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-transactions'),
+          'https://api.production.example.com/caveo-banking-transactions',
+        ),
         communicationServiceBaseURL: Uri.parse(
-            'https://api.production.example.com/communication-service'),
+          'https://api.production.example.com/communication-service',
+        ),
         painelAdminApiBaseURL: Uri.parse(
-            'https://api.production.example.com/painel-admin-api/api'),
-        accountingBaseURL:
-            Uri.parse('https://api.production.example.com/caveo-accounting'),
+          'https://api.production.example.com/painel-admin-api/api',
+        ),
+        accountingBaseURL: Uri.parse(
+          'https://api.production.example.com/caveo-accounting',
+        ),
         apiKeyFaceRecon: 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
         cognitoClientId: 'cognitoClientId',
         ipInfoToken: 'ipInfoToken',
+        firebaseAndroidApiKey: 'firebaseAndroidApiKey',
+        firebaseAndroidAppId: 'firebaseAndroidAppId',
+        firebaseAndroidMessagingSenderId: 'firebaseAndroidMessagingSenderId',
+        firebaseAndroidProjectId: 'firebaseAndroidProjectId',
+        firebaseAndroidStorageBucket: 'firebaseAndroidStorageBucket',
+        firebaseIosApiKey: 'firebaseIosApiKey',
+        firebaseIosAppId: 'firebaseIosAppId',
+        firebaseIosMessagingSenderId: 'firebaseIosMessagingSenderId',
+        firebaseIosProjectId: 'firebaseIosProjectId',
+        firebaseIosStorageBucket: 'firebaseIosStorageBucket',
+        firebaseIosBundleId: 'firebaseIosBundleId',
       );
       expect(() => config.validate(), throwsStateError);
     });
@@ -128,19 +186,35 @@ void main() {
         baseAdminUrl: Uri.parse('https://admin.caveo.com.br'),
         apiKeyFaceRecon: '',
         bankingAccountsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-accounts'),
+          'https://api.production.example.com/caveo-banking-accounts',
+        ),
         bankingTransactionsBaseURL: Uri.parse(
-            'https://api.production.example.com/caveo-banking-transactions'),
+          'https://api.production.example.com/caveo-banking-transactions',
+        ),
         communicationServiceBaseURL: Uri.parse(
-            'https://api.production.example.com/communication-service'),
+          'https://api.production.example.com/communication-service',
+        ),
         painelAdminApiBaseURL: Uri.parse(
-            'https://api.production.example.com/painel-admin-api/api'),
-        accountingBaseURL:
-            Uri.parse('https://api.production.example.com/caveo-accounting'),
+          'https://api.production.example.com/painel-admin-api/api',
+        ),
+        accountingBaseURL: Uri.parse(
+          'https://api.production.example.com/caveo-accounting',
+        ),
         datadogClientToken: 'datadogClientToken',
         datadogApplicationId: 'datadogApplicationId',
         cognitoClientId: 'cognitoClientId',
         ipInfoToken: 'ipInfoToken',
+        firebaseAndroidApiKey: 'firebaseAndroidApiKey',
+        firebaseAndroidAppId: 'firebaseAndroidAppId',
+        firebaseAndroidMessagingSenderId: 'firebaseAndroidMessagingSenderId',
+        firebaseAndroidProjectId: 'firebaseAndroidProjectId',
+        firebaseAndroidStorageBucket: 'firebaseAndroidStorageBucket',
+        firebaseIosApiKey: 'firebaseIosApiKey',
+        firebaseIosAppId: 'firebaseIosAppId',
+        firebaseIosMessagingSenderId: 'firebaseIosMessagingSenderId',
+        firebaseIosProjectId: 'firebaseIosProjectId',
+        firebaseIosStorageBucket: 'firebaseIosStorageBucket',
+        firebaseIosBundleId: 'firebaseIosBundleId',
       );
       expect(() => config.validate(), throwsStateError);
     });
@@ -156,13 +230,7 @@ void main() {
     });
 
     test('parsing é case-insensitive', () {
-      final values = [
-        'LOCAL',
-        'Develop',
-        'SANDBOX',
-        'Staging',
-        'Production',
-      ];
+      final values = ['LOCAL', 'Develop', 'SANDBOX', 'Staging', 'Production'];
       final expected = [
         Environment.local,
         Environment.develop,

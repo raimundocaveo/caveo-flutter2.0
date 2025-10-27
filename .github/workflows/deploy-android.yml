@@ -1,271 +1,292 @@
 name: Deploy Android
 
 on:
-    workflow_dispatch:
-        inputs:
-            version_type:
-                description: "Version bump type"
-                required: true
-                type: choice
-                options:
-                    - minor
-                    - major
-                    - patch
-            flavor:
-                description: "Build flavor"
-                required: true
-                type: choice
-                options:
-                    - local
-                    - develop
-                    - sandbox
-                    - staging
-                    - production
-            track:
-                description: "Play Store track"
-                required: true
-                type: choice
-                options:
-                    - internal
-                    - alpha
-                    - beta
-                    - production
-            skip_upload:
-                description: "Skip upload to Play Store (build only)"
-                required: false
-                type: boolean
-                default: false
+  workflow_dispatch:
+    inputs:
+      version_type:
+        description: "Version bump type"
+        required: true
+        type: choice
+        options:
+          - minor
+          - major
+          - patch
+      flavor:
+        description: "Build flavor"
+        required: true
+        type: choice
+        options:
+          - local
+          - develop
+          - sandbox
+          - staging
+          - production
+      track:
+        description: "Play Store track"
+        required: true
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      skip_upload:
+        description: "Skip upload to Play Store (build only)"
+        required: false
+        type: boolean
+        default: false
 
-    workflow_call:
-        inputs:
-            version_type:
-                description: "Version bump type"
-                required: true
-                type: string
-            flavor:
-                description: "Build flavor"
-                required: true
-                type: string
-            track:
-                description: "Play Store track"
-                required: true
-                type: string
-            skip_upload:
-                description: "Skip upload to Play Store (build only)"
-                required: false
-                type: boolean
-                default: false
+  workflow_call:
+    inputs:
+      version_type:
+        description: "Version bump type"
+        required: true
+        type: string
+      flavor:
+        description: "Build flavor"
+        required: true
+        type: string
+      track:
+        description: "Play Store track"
+        required: true
+        type: string
+      skip_upload:
+        description: "Skip upload to Play Store (build only)"
+        required: false
+        type: boolean
+        default: false
 
 env:
-    FLUTTER_VERSION: "3.24.0"
-    JAVA_VERSION: "17"
-    AWS_REGION: "us-east-1"
+  FLUTTER_VERSION: "3.24.0"
+  JAVA_VERSION: "17"
+  AWS_REGION: "us-east-1"
 
 jobs:
-    deploy-android:
-        name: Build and Deploy Android
-        runs-on: ubuntu-latest
+  deploy-android:
+    name: Build and Deploy Android
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v4
-              with:
-                  fetch-depth: 0
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-            - name: Configure AWS Credentials
-              uses: aws-actions/configure-aws-credentials@v4
-              with:
-                  aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-                  aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-                  aws-region: ${{ env.AWS_REGION }}
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
 
-            - name: Retrieve secrets from AWS Secrets Manager
-              id: secrets
-              run: |
-                  # Fetch Android secrets
-                  ANDROID_SECRETS=$(aws secretsmanager get-secret-value \
-                    --secret-id caveo-flutter/android/credentials \
-                    --query SecretString --output text)
+      - name: Retrieve secrets from AWS Secrets Manager
+        id: secrets
+        run: |
+          # Determine secret ID based on flavor
+          case "${{ inputs.flavor }}" in
+            sandbox)
+              SECRET_ID="sb-caveo-flutter/android/credentials"
+              ;;
+            staging)
+              SECRET_ID="stg-caveo-flutter/android/credentials"
+              ;;
+            develop)
+              SECRET_ID="caveo-flutter/android/credentials"
+              ;;
+            production)
+              SECRET_ID="caveo-flutter/android/credentials"
+              ;;
+            *)
+              SECRET_ID="caveo-flutter/android/credentials"
+              ;;
+          esac
 
-                  # Parse and export secrets
-                  echo "KEYSTORE_BASE64=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_BASE64')" >> $GITHUB_ENV
-                  echo "KEYSTORE_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_PASSWORD')" >> $GITHUB_ENV
-                  echo "KEY_ALIAS=$(echo $ANDROID_SECRETS | jq -r '.KEY_ALIAS')" >> $GITHUB_ENV
-                  echo "KEY_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEY_PASSWORD')" >> $GITHUB_ENV
-                  echo "PLAY_STORE_CONFIG_JSON=$(echo $ANDROID_SECRETS | jq -r '.PLAY_STORE_CONFIG_JSON')" >> $GITHUB_ENV
+          echo "📦 Fetching credentials from AWS Secrets Manager: $SECRET_ID"
 
-                  echo "✅ Android secrets retrieved from AWS Secrets Manager"
+          # Fetch Android secrets
+          ANDROID_SECRETS=$(aws secretsmanager get-secret-value \
+            --secret-id $SECRET_ID \
+            --query SecretString --output text)
 
-            - name: Setup Java
-              uses: actions/setup-java@v4
-              with:
-                  distribution: "zulu"
-                  java-version: ${{ env.JAVA_VERSION }}
-                  cache: "gradle"
+          # Parse and export secrets
+          echo "KEYSTORE_BASE64=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_BASE64')" >> $GITHUB_ENV
+          echo "KEYSTORE_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_PASSWORD')" >> $GITHUB_ENV
+          echo "KEY_ALIAS=$(echo $ANDROID_SECRETS | jq -r '.KEY_ALIAS')" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEY_PASSWORD')" >> $GITHUB_ENV
+          echo "PLAY_STORE_CONFIG_JSON=$(echo $ANDROID_SECRETS | jq -r '.PLAY_STORE_CONFIG_JSON')" >> $GITHUB_ENV
 
-            - name: Setup Flutter
-              uses: subosito/flutter-action@v2
-              with:
-                  flutter-version: ${{ env.FLUTTER_VERSION }}
-                  channel: "stable"
-                  cache: true
+          echo "✅ Android secrets retrieved from AWS Secrets Manager ($SECRET_ID)"
 
-            - name: Setup Ruby
-              uses: ruby/setup-ruby@v1
-              with:
-                  ruby-version: "3.0.0"
-                  bundler-cache: true
-                  working-directory: android
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "zulu"
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: "gradle"
 
-            - name: Get current version
-              id: current_version
-              run: |
-                  CURRENT_VERSION=$(grep "^version:" pubspec.yaml | sed 's/version: //' | sed 's/+.*//' | tr -d ' ')
-                  echo "version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
-                  echo "Current version: $CURRENT_VERSION"
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: "stable"
+          cache: true
 
-            - name: Calculate new version
-              id: new_version
-              run: |
-                  IFS='.' read -r MAJOR MINOR PATCH <<< "${{ steps.current_version.outputs.version }}"
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.0.0"
+          bundler-cache: true
+          working-directory: android
 
-                  if [[ "${{ inputs.version_type }}" == "major" ]]; then
-                    MAJOR=$((MAJOR + 1))
-                    MINOR=0
-                    PATCH=0
-                  elif [[ "${{ inputs.version_type }}" == "minor" ]]; then
-                    MINOR=$((MINOR + 1))
-                    PATCH=0
-                  else
-                    PATCH=$((PATCH + 1))
-                  fi
+      - name: Get current version
+        id: current_version
+        run: |
+          CURRENT_VERSION=$(grep "^version:" pubspec.yaml | sed 's/version: //' | sed 's/+.*//' | tr -d ' ')
+          echo "version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
+          echo "Current version: $CURRENT_VERSION"
 
-                  NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
-                  echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
-                  echo "New version: $NEW_VERSION"
+      - name: Calculate new version
+        id: new_version
+        run: |
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${{ steps.current_version.outputs.version }}"
 
-            - name: Get package name
-              id: package_name
-              run: |
-                  case "${{ inputs.flavor }}" in
-                    local)
-                      PACKAGE_NAME="br.com.caveo.app.local"
-                      ;;
-                    develop)
-                      PACKAGE_NAME="br.com.caveo.app.develop"
-                      ;;
-                    sandbox)
-                      PACKAGE_NAME="br.com.caveo.app.sandbox"
-                      ;;
-                    staging)
-                      PACKAGE_NAME="br.com.caveo.app.staging"
-                      ;;
-                    production)
-                      PACKAGE_NAME="br.com.caveo.app"
-                      ;;
-                  esac
-                  echo "package_name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
-                  echo "Package name: $PACKAGE_NAME"
+          if [[ "${{ inputs.version_type }}" == "major" ]]; then
+            MAJOR=$((MAJOR + 1))
+            MINOR=0
+            PATCH=0
+          elif [[ "${{ inputs.version_type }}" == "minor" ]]; then
+            MINOR=$((MINOR + 1))
+            PATCH=0
+          else
+            PATCH=$((PATCH + 1))
+          fi
 
-            - name: Update pubspec.yaml version
-              run: |
-                  sed -i "s/^version:.*/version: ${{ steps.new_version.outputs.version }}/" pubspec.yaml
-                  cat pubspec.yaml | grep "^version:"
+          NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "New version: $NEW_VERSION"
 
-            - name: Install Flutter dependencies
-              run: |
-                  flutter pub get
+      - name: Get package name
+        id: package_name
+        run: |
+          case "${{ inputs.flavor }}" in
+            local)
+              PACKAGE_NAME="br.com.caveo.app.local"
+              ;;
+            develop)
+              PACKAGE_NAME="br.com.caveo.app.develop"
+              ;;
+            sandbox)
+              PACKAGE_NAME="br.com.caveo.app.sandbox"
+              ;;
+            staging)
+              PACKAGE_NAME="br.com.caveo.app.staging"
+              ;;
+            production)
+              PACKAGE_NAME="br.com.caveo.app"
+              ;;
+          esac
+          echo "package_name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
+          echo "Package name: $PACKAGE_NAME"
 
-            - name: Decode keystore
-              run: |
-                  echo "$KEYSTORE_BASE64" | base64 --decode > android/keystore/upload-keystore.jks
+      - name: Update pubspec.yaml version
+        run: |
+          sed -i "s/^version:.*/version: ${{ steps.new_version.outputs.version }}/" pubspec.yaml
+          cat pubspec.yaml | grep "^version:"
 
-            - name: Create key.properties
-              run: |
-                  cat > android/keystore/key.properties << EOF
-                  storePassword=$KEYSTORE_PASSWORD
-                  keyPassword=$KEY_PASSWORD
-                  keyAlias=$KEY_ALIAS
-                  storeFile=keystore/upload-keystore.jks
-                  EOF
+      - name: Install Flutter dependencies
+        run: |
+          flutter pub get
 
-            - name: Decode Google Play service account
-              run: |
-                  echo "$PLAY_STORE_CONFIG_JSON" > android/play-store-credentials.json
+      - name: Decode keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/keystore/upload-keystore.jks
 
-            - name: Build AAB (Build Only)
-              if: inputs.skip_upload
-              working-directory: android
-              run: |
-                  bundle exec fastlane android build_only flavor:${{ inputs.flavor }} track:${{ inputs.track }}
+      - name: Create key.properties
+        run: |
+          cat > android/keystore/key.properties << EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=keystore/upload-keystore.jks
+          EOF
 
-            - name: Build and Deploy AAB (Full Deploy)
-              if: ${{ !inputs.skip_upload }}
-              working-directory: android
-              run: |
-                  bundle exec fastlane android deploy flavor:${{ inputs.flavor }} track:${{ inputs.track }}
+      - name: Decode Google Play service account
+        run: |
+          echo "$PLAY_STORE_CONFIG_JSON" > android/play-store-credentials.json
 
-            - name: Upload AAB artifact
-              uses: actions/upload-artifact@v4
-              with:
-                  name: android-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
-                  path: android/app/build/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
-                  retention-days: 30
+      - name: Build AAB (Build Only)
+        if: inputs.skip_upload
+        working-directory: android
+        run: |
+          bundle exec fastlane android build_only flavor:${{ inputs.flavor }} track:${{ inputs.track }}
 
-            - name: Upload APK artifact (if exists)
-              uses: actions/upload-artifact@v4
-              if: always()
-              with:
-                  name: android-apk-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
-                  path: android/app/build/outputs/apk/${{ inputs.flavor }}/release/app-${{ inputs.flavor }}-release.apk
-                  retention-days: 30
-                  if-no-files-found: ignore
+      - name: Build and Deploy AAB (Full Deploy)
+        if: ${{ !inputs.skip_upload }}
+        working-directory: android
+        run: |
+          bundle exec fastlane android deploy flavor:${{ inputs.flavor }} track:${{ inputs.track }}
 
-            - name: Commit version bump
-              if: success()
-              run: |
-                  git config user.name "GitHub Actions Bot"
-                  git config user.email "actions@github.com"
-                  git add pubspec.yaml
-                  git commit -m "chore: bump Android version to ${{ steps.new_version.outputs.version }} for ${{ inputs.flavor }}"
-                  git push
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
+          path: android/app/build/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
+          retention-days: 30
 
-            - name: Create GitHub Release
-              if: inputs.flavor == 'production' && inputs.track == 'production' && !inputs.skip_upload
-              uses: actions/create-release@v1
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              with:
-                  tag_name: android-v${{ steps.new_version.outputs.version }}
-                  release_name: Android ${{ steps.new_version.outputs.version }}
-                  body: |
-                      ## Android Release - ${{ inputs.flavor }}
+      - name: Upload APK artifact (if exists)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-apk-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
+          path: android/app/build/outputs/apk/${{ inputs.flavor }}/release/app-${{ inputs.flavor }}-release.apk
+          retention-days: 30
+          if-no-files-found: ignore
 
-                      **Version:** ${{ steps.new_version.outputs.version }}
-                      **Flavor:** ${{ inputs.flavor }}
-                      **Track:** ${{ inputs.track }}
+      - name: Commit version bump
+        if: success()
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add pubspec.yaml
+          git commit -m "chore: bump Android version to ${{ steps.new_version.outputs.version }} for ${{ inputs.flavor }}"
+          git push
 
-                      Deployed to Google Play Store ✅
-                  draft: false
-                  prerelease: false
+      - name: Create GitHub Release
+        if: inputs.flavor == 'production' && inputs.track == 'production' && !inputs.skip_upload
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: android-v${{ steps.new_version.outputs.version }}
+          release_name: Android ${{ steps.new_version.outputs.version }}
+          body: |
+            ## Android Release - ${{ inputs.flavor }}
 
-            - name: Clean up secrets
-              if: always()
-              run: |
-                  rm -f android/keystore/upload-keystore.jks
-                  rm -f android/keystore/key.properties
-                  rm -f android/play-store-credentials.json
+            **Version:** ${{ steps.new_version.outputs.version }}
+            **Flavor:** ${{ inputs.flavor }}
+            **Track:** ${{ inputs.track }}
 
-            - name: Deployment Summary
-              if: success()
-              run: |
-                  echo "=========================================="
-                  echo "✅ Android Deployment Completed!"
-                  echo "=========================================="
-                  echo "Flavor:        ${{ inputs.flavor }}"
-                  echo "Track:         ${{ inputs.track }}"
-                  echo "Version:       ${{ steps.new_version.outputs.version }}"
-                  echo "Package:       ${{ steps.package_name.outputs.package_name }}"
-                  echo "=========================================="
-                  echo "Check Google Play Console for processing status"
-                  echo "=========================================="
+            Deployed to Google Play Store ✅
+          draft: false
+          prerelease: false
+
+      - name: Clean up secrets
+        if: always()
+        run: |
+          rm -f android/keystore/upload-keystore.jks
+          rm -f android/keystore/key.properties
+          rm -f android/play-store-credentials.json
+
+      - name: Deployment Summary
+        if: success()
+        run: |
+          echo "=========================================="
+          echo "✅ Android Deployment Completed!"
+          echo "=========================================="
+          echo "Flavor:        ${{ inputs.flavor }}"
+          echo "Track:         ${{ inputs.track }}"
+          echo "Version:       ${{ steps.new_version.outputs.version }}"
+          echo "Package:       ${{ steps.package_name.outputs.package_name }}"
+          echo "=========================================="
+          echo "Check Google Play Console for processing status"
+          echo "=========================================="

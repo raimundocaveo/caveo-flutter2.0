@@ -272,6 +272,19 @@ fvm flutter pub get
 
 # Install iOS pods if building iOS
 if [ "$BUILD_IOS" = true ]; then
+    print_info "Copying GoogleService-Info.plist for flavor: $FLAVOR..."
+    FLAVOR_CAPITALIZED=$(echo "$FLAVOR" | awk '{print toupper(substr($0,1,1)) tolower(substr($0,2))}')
+    PLIST_SOURCE="ios/Runner/Config/${FLAVOR_CAPITALIZED}/GoogleService-Info.plist"
+    PLIST_DEST="ios/Runner/GoogleService-Info.plist"
+    
+    if [ -f "$PLIST_SOURCE" ]; then
+        cp "$PLIST_SOURCE" "$PLIST_DEST"
+        print_info "✅ Copied GoogleService-Info.plist from $PLIST_SOURCE"
+    else
+        print_error "GoogleService-Info.plist not found at $PLIST_SOURCE"
+        exit 1
+    fi
+    
     print_info "Installing iOS pods..."
     cd ios
     pod install

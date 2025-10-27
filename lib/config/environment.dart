@@ -1,13 +1,7 @@
 /// Enum que representa os ambientes suportados pelo app.
 /// Use para diferenciar configurações de dev, stage e produção.
 // Suporta todos os flavors usados no projeto
-enum Environment {
-  local,
-  develop,
-  sandbox,
-  staging,
-  production,
-}
+enum Environment { local, develop, sandbox, staging, production }
 
 /// Classe principal de configuração do app.
 /// Carrega variáveis de ambiente via dart-define e valida os dados.
@@ -51,6 +45,21 @@ class AppConfig {
   /// Token do IP Info
   final String ipInfoToken;
 
+  // Firebase Android configuration
+  final String firebaseAndroidApiKey;
+  final String firebaseAndroidAppId;
+  final String firebaseAndroidMessagingSenderId;
+  final String firebaseAndroidProjectId;
+  final String firebaseAndroidStorageBucket;
+
+  // Firebase iOS configuration
+  final String firebaseIosApiKey;
+  final String firebaseIosAppId;
+  final String firebaseIosMessagingSenderId;
+  final String firebaseIosProjectId;
+  final String firebaseIosStorageBucket;
+  final String firebaseIosBundleId;
+
   /// Construtor da configuração
   const AppConfig({
     required this.env,
@@ -66,6 +75,17 @@ class AppConfig {
     required this.datadogApplicationId,
     required this.cognitoClientId,
     required this.ipInfoToken,
+    required this.firebaseAndroidApiKey,
+    required this.firebaseAndroidAppId,
+    required this.firebaseAndroidMessagingSenderId,
+    required this.firebaseAndroidProjectId,
+    required this.firebaseAndroidStorageBucket,
+    required this.firebaseIosApiKey,
+    required this.firebaseIosAppId,
+    required this.firebaseIosMessagingSenderId,
+    required this.firebaseIosProjectId,
+    required this.firebaseIosStorageBucket,
+    required this.firebaseIosBundleId,
   });
 
   /// Cria configuração a partir de um Map (ex: JSON)
@@ -84,6 +104,22 @@ class AppConfig {
     final datadogApplicationId = map['DD_RUM_APPLICATION_ID'] ?? '';
     final cognitoClientId = map['COGNITO_CLIENT_ID'] ?? '';
     final ipInfoToken = map['IP_INFO_TOKEN'] ?? '';
+
+    // Firebase configuration
+    final firebaseAndroidApiKey = map['FIREBASE_ANDROID_API_KEY'] ?? '';
+    final firebaseAndroidAppId = map['FIREBASE_ANDROID_APP_ID'] ?? '';
+    final firebaseAndroidMessagingSenderId =
+        map['FIREBASE_ANDROID_MESSAGING_SENDER_ID'] ?? '';
+    final firebaseAndroidProjectId = map['FIREBASE_ANDROID_PROJECT_ID'] ?? '';
+    final firebaseAndroidStorageBucket =
+        map['FIREBASE_ANDROID_STORAGE_BUCKET'] ?? '';
+    final firebaseIosApiKey = map['FIREBASE_IOS_API_KEY'] ?? '';
+    final firebaseIosAppId = map['FIREBASE_IOS_APP_ID'] ?? '';
+    final firebaseIosMessagingSenderId =
+        map['FIREBASE_IOS_MESSAGING_SENDER_ID'] ?? '';
+    final firebaseIosProjectId = map['FIREBASE_IOS_PROJECT_ID'] ?? '';
+    final firebaseIosStorageBucket = map['FIREBASE_IOS_STORAGE_BUCKET'] ?? '';
+    final firebaseIosBundleId = map['FIREBASE_IOS_BUNDLE_ID'] ?? '';
 
     final env = Environment.values.firstWhere(
       (e) => e.name.toLowerCase() == envStr,
@@ -104,6 +140,17 @@ class AppConfig {
       datadogApplicationId: datadogApplicationId,
       cognitoClientId: cognitoClientId,
       ipInfoToken: ipInfoToken,
+      firebaseAndroidApiKey: firebaseAndroidApiKey,
+      firebaseAndroidAppId: firebaseAndroidAppId,
+      firebaseAndroidMessagingSenderId: firebaseAndroidMessagingSenderId,
+      firebaseAndroidProjectId: firebaseAndroidProjectId,
+      firebaseAndroidStorageBucket: firebaseAndroidStorageBucket,
+      firebaseIosApiKey: firebaseIosApiKey,
+      firebaseIosAppId: firebaseIosAppId,
+      firebaseIosMessagingSenderId: firebaseIosMessagingSenderId,
+      firebaseIosProjectId: firebaseIosProjectId,
+      firebaseIosStorageBucket: firebaseIosStorageBucket,
+      firebaseIosBundleId: firebaseIosBundleId,
     );
   }
 
@@ -117,7 +164,7 @@ class AppConfig {
       'production',
       'dev',
       'stage',
-      'prod'
+      'prod',
     ];
     if (!validEnvs.contains(env.name)) {
       throw StateError('Env inválido: ${env.name}');
@@ -126,9 +173,7 @@ class AppConfig {
       throw StateError('BASE_URL inválida: $baseUrl');
     }
     if (!baseAdminUrl.hasScheme || !baseAdminUrl.hasAuthority) {
-      throw StateError(
-        'BASE_ADMIN_URL inválida: $baseAdminUrl',
-      );
+      throw StateError('BASE_ADMIN_URL inválida: $baseAdminUrl');
     }
     if (!bankingAccountsBaseURL.hasScheme ||
         !bankingAccountsBaseURL.hasAuthority) {
@@ -155,62 +200,82 @@ class AppConfig {
       );
     }
     if (!accountingBaseURL.hasScheme || !accountingBaseURL.hasAuthority) {
-      throw StateError(
-        'BASE_API_ACCOUNTING inválida: $accountingBaseURL',
-      );
+      throw StateError('BASE_API_ACCOUNTING inválida: $accountingBaseURL');
     }
     if (apiKeyFaceRecon.isEmpty || apiKeyFaceRecon.length < 20) {
-      throw StateError(
-        'API_KEY_FACE_RECON suspeita (vazia/curta).',
-      );
+      throw StateError('API_KEY_FACE_RECON suspeita (vazia/curta).');
     }
     if (datadogClientToken.isEmpty || datadogClientToken.length < 20) {
-      throw StateError(
-        'DD_CLIENT_TOKEN inválida: $datadogClientToken',
-      );
+      throw StateError('DD_CLIENT_TOKEN inválida: $datadogClientToken');
     }
     if (datadogApplicationId.isEmpty || datadogApplicationId.length < 20) {
-      throw StateError(
-        'DD_RUM_APPLICATION_ID inválida: $datadogApplicationId',
-      );
+      throw StateError('DD_RUM_APPLICATION_ID inválida: $datadogApplicationId');
     }
     if (cognitoClientId.isEmpty || cognitoClientId.length < 20) {
-      throw StateError(
-        'COGNITO_CLIENT_ID inválido: $cognitoClientId',
-      );
+      throw StateError('COGNITO_CLIENT_ID inválido: $cognitoClientId');
     }
     if (ipInfoToken.isEmpty) {
-      throw StateError(
-        'IP_INFO_TOKEN inválido: $ipInfoToken',
-      );
+      throw StateError('IP_INFO_TOKEN inválido: $ipInfoToken');
     }
   }
 
   /// Cria configuração a partir das variáveis passadas via dart-define
   static AppConfig fromDartDefine() {
-    const envStr = String.fromEnvironment(
-      'ENV',
-      defaultValue: 'dev',
-    );
+    const envStr = String.fromEnvironment('ENV', defaultValue: 'dev');
     const base = String.fromEnvironment('BASE_URL');
     const baseAdmin = String.fromEnvironment('BASE_ADMIN_URL');
-    const bankingAccountsBaseURL =
-        String.fromEnvironment('BASE_API_BANKING_ACCOUNTS');
-    const bankingTransactionsBaseURL =
-        String.fromEnvironment('BASE_API_BANKING_TRANSFERS');
-    const communicationServiceBaseURL =
-        String.fromEnvironment('BASE_API_COMMUNICATION_SERVICE');
-    const painelAdminApiBaseURL =
-        String.fromEnvironment('BASE_API_PAINEL_ADMIN_API');
-    const accountingBaseURL = String.fromEnvironment('BASE_API_ACCOUNTING');
-    const keyFaceRecon = String.fromEnvironment(
-      'API_KEY_FACE_RECON',
+    const bankingAccountsBaseURL = String.fromEnvironment(
+      'BASE_API_BANKING_ACCOUNTS',
     );
+    const bankingTransactionsBaseURL = String.fromEnvironment(
+      'BASE_API_BANKING_TRANSFERS',
+    );
+    const communicationServiceBaseURL = String.fromEnvironment(
+      'BASE_API_COMMUNICATION_SERVICE',
+    );
+    const painelAdminApiBaseURL = String.fromEnvironment(
+      'BASE_API_PAINEL_ADMIN_API',
+    );
+    const accountingBaseURL = String.fromEnvironment('BASE_API_ACCOUNTING');
+    const keyFaceRecon = String.fromEnvironment('API_KEY_FACE_RECON');
     const datadogClientToken = String.fromEnvironment('DD_CLIENT_TOKEN');
-    const datadogApplicationId =
-        String.fromEnvironment('DD_RUM_APPLICATION_ID');
+    const datadogApplicationId = String.fromEnvironment(
+      'DD_RUM_APPLICATION_ID',
+    );
     const cognitoClientId = String.fromEnvironment('COGNITO_CLIENT_ID');
     const ipInfoToken = String.fromEnvironment('IP_INFO_TOKEN');
+
+    // Firebase configuration
+    const firebaseAndroidApiKey = String.fromEnvironment(
+      'FIREBASE_ANDROID_API_KEY',
+    );
+    const firebaseAndroidAppId = String.fromEnvironment(
+      'FIREBASE_ANDROID_APP_ID',
+    );
+    const firebaseAndroidMessagingSenderId = String.fromEnvironment(
+      'FIREBASE_ANDROID_MESSAGING_SENDER_ID',
+    );
+    const firebaseAndroidProjectId = String.fromEnvironment(
+      'FIREBASE_ANDROID_PROJECT_ID',
+    );
+    const firebaseAndroidStorageBucket = String.fromEnvironment(
+      'FIREBASE_ANDROID_STORAGE_BUCKET',
+    );
+    const firebaseIosApiKey = String.fromEnvironment('FIREBASE_IOS_API_KEY');
+    const firebaseIosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID');
+    const firebaseIosMessagingSenderId = String.fromEnvironment(
+      'FIREBASE_IOS_MESSAGING_SENDER_ID',
+    );
+    const firebaseIosProjectId = String.fromEnvironment(
+      'FIREBASE_IOS_PROJECT_ID',
+    );
+    const firebaseIosStorageBucket = String.fromEnvironment(
+      'FIREBASE_IOS_STORAGE_BUCKET',
+    );
+    const firebaseIosBundleId = String.fromEnvironment(
+      'FIREBASE_IOS_BUNDLE_ID',
+    );
+
     final env = Environment.values.firstWhere(
       (e) => e.name.toLowerCase() == envStr.toLowerCase(),
       orElse: () => Environment.develop,
@@ -230,6 +295,17 @@ class AppConfig {
       datadogApplicationId: datadogApplicationId,
       cognitoClientId: cognitoClientId,
       ipInfoToken: ipInfoToken,
+      firebaseAndroidApiKey: firebaseAndroidApiKey,
+      firebaseAndroidAppId: firebaseAndroidAppId,
+      firebaseAndroidMessagingSenderId: firebaseAndroidMessagingSenderId,
+      firebaseAndroidProjectId: firebaseAndroidProjectId,
+      firebaseAndroidStorageBucket: firebaseAndroidStorageBucket,
+      firebaseIosApiKey: firebaseIosApiKey,
+      firebaseIosAppId: firebaseIosAppId,
+      firebaseIosMessagingSenderId: firebaseIosMessagingSenderId,
+      firebaseIosProjectId: firebaseIosProjectId,
+      firebaseIosStorageBucket: firebaseIosStorageBucket,
+      firebaseIosBundleId: firebaseIosBundleId,
     );
     config.validate();
     return config;
