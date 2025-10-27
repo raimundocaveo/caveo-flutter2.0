@@ -1,77 +1,207 @@
-name: CI/CD - Build & Release
+name: CI/CD - Sandbox
 on:
+  push:
+    branches:
+      - CHA/bump-flutter
   workflow_dispatch:
+      inputs:
+        version_type:
+            description: 'Version bump type'
+            required: false
+            default: 'patch'
+            type: choice
+            options:
+              - 'major'
+              - 'minor'
+              - 'patch'
+        flavor:
+                description: "Build flavor"
+                required: true
+                type: choice
+                options:
+                  - 'sandbox'
+                  - 'production'
+                  - 'staging'
+                  - 'develop'
+        track:
+                description: "Google Play track"
+                required: true
+                type: choice
+                options:
+                  - 'internal'
+                  - 'alpha'
+                  - 'beta'
+                  - 'production'
+  workflow_call:
+      inputs:
+        version_type:
+            description: "Version bump type"
+            required: true
+            type: string
+        flavor:
+            description: "Build flavor"
+            required: true
+            type: string
+        track:
+            description: "Play Store track"
+            required: true
+            type: string
+        skip_upload:
+            description: "Skip upload to Play Store (build only)"
+            required: false
+            type: boolean
+            default: false
 
 env:
-  FLUTTER_VERSION: '3.16.9'
+    FLUTTER_VERSION: "3.35.5"
+    JAVA_VERSION: "17"
+    AWS_REGION: "us-east-1"
+    FLAVOR: ${{ inputs.flavor }}
+    GOOGLE_PLAY_TRACK: ${{ inputs.track }}
+    SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
 jobs:
   # ========================================
   # JOB 1: CONTINUOUS INTEGRATION (CI)
   # ========================================
-  ci:
-    name: 🧪 Continuous Integration
+  cicd:
+    name: 🧪 CICD - Sandbox
     runs-on: ubuntu-latest
     steps:
+
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
+      - name: 🔒 Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+     
+      - name: Retrieve secrets from AWS Secrets Manager
+        id: secrets
+        run: |
+          # Determinar o secret ID baseado no flavor
+          case "${{ env.FLAVOR }}" in
+            "staging")
+              SECRET_ID="stg-caveo-flutter/android/credentials"
+              echo "🎯 Using STAGING secrets"
+              ;;
+            "sandbox")
+              SECRET_ID="sb-caveo-flutter/android/credentials"
+              echo "🎯 Using SANDBOX secrets"
+              ;;
+            "production")
+              SECRET_ID="caveo-flutter/android/credentials"
+              echo "🎯 Using PRODUCTION secrets"
+              ;;
+            "develop")
+              SECRET_ID="caveo-flutter/android/credentials"
+              echo "🎯 Using DEVELOP secrets (same as production)"
+              ;;  
+            *)
+              echo "❌ Unknown flavor: ${{ env.FLAVOR }}"
+              echo "Available flavors: staging, sandbox, production, develop"
+              exit 1
+              ;;
+          esac
+    
+          echo "🔍 Fetching secrets from: $SECRET_ID"
+
+
+          # Fetch Android secrets
+          ANDROID_SECRETS=$(aws secretsmanager get-secret-value \
+          --secret-id $SECRET_ID \
+          --query SecretString --output text)
+
+          if [ $? -ne 0 ] || [ -z "$ANDROID_SECRETS" ]; then
+            echo "❌ Failed to retrieve secrets from $SECRET_ID"
+            exit 1
+          fi
+
+          # Parse and export secrets
+          echo "KEYSTORE_BASE64=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_BASE64')" >> $GITHUB_ENV
+          echo "KEYSTORE_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_PASSWORD')" >> $GITHUB_ENV
+          echo "KEY_ALIAS=$(echo $ANDROID_SECRETS | jq -r '.KEY_ALIAS')" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEY_PASSWORD')" >> $GITHUB_ENV
+          echo "PLAY_STORE_CONFIG_JSON=$(echo $ANDROID_SECRETS | jq -r '.PLAY_STORE_CONFIG_JSON')" >> $GITHUB_ENV
+
+          echo "✅ Android secrets retrieved from AWS Secrets Manager"  
+
+      - name: Get current version
+        id: current_version
+        run: |
+          CURRENT_VERSION=$(grep "^version:" pubspec.yaml | sed 's/version: //' | sed 's/+.*//' | tr -d ' ')
+          echo "version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
+          echo "Current version: $CURRENT_VERSION"
+
+      - name: Calculate new version
+        id: new_version
+        run: |
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${{ steps.current_version.outputs.version }}"
+
+          if [[ "${{ inputs.version_type }}" == "major" ]]; then
+            MAJOR=$((MAJOR + 1))
+            MINOR=0
+            PATCH=0
+          elif [[ "${{ inputs.version_type }}" == "minor" ]]; then
+            MINOR=$((MINOR + 1))
+            PATCH=0
+          else
+            PATCH=$((PATCH + 1))
+          fi
+
+          NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "New version: $NEW_VERSION"
+          
+      - name: Get package name
+        id: package_name
+        run: |
+          case "${{ inputs.flavor }}" in
+            local)
+              PACKAGE_NAME="br.com.caveo.app.local"
+              ;;
+            develop)
+              PACKAGE_NAME="br.com.caveo.app.develop"
+              ;;
+            sandbox)
+              PACKAGE_NAME="br.com.caveo.app.sandbox"
+              ;;
+            staging)
+              PACKAGE_NAME="br.com.caveo.app.staging"
+              ;;
+            production)
+              PACKAGE_NAME="br.com.caveo.app"
+              ;;
+          esac
+          echo "package_name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
+          echo "Package name: $PACKAGE_NAME"
+    
+      - name: Update pubspec.yaml version
+        run: |
+          sed -i "s/^version:.*/version: ${{ steps.new_version.outputs.version }}/" pubspec.yaml
+          cat pubspec.yaml | grep "^version:"
+      
       - name: 🔍 Debug Info
         run: |
           echo "🔍 DEBUG INFORMATION:"
+          echo "Environment: ${{ env.FLAVOR }}"
+          echo "Flavor: ${{ env.FLAVOR }}"
           echo "Working Directory: $(pwd)"
-          echo "Estrutura completa:"
           echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
-          echo "Conteúdo da raiz atual:"
+          echo "Conteúdo da raiz:"
           ls -la
-          echo ""
-          echo "Verificando pubspec.yaml:"
-          [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado na raiz" || echo "❌ pubspec.yaml não encontrado"
-          echo ""
-          echo "Verificando android/:"
-          [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"
-          if [ -d "android" ]; then
-            echo "Conteúdo de android/:"
-            ls -la android/
-            echo ""
-            echo "Verificando android/gradlew:"
-            [ -f "android/gradlew" ] && echo "✅ gradlew encontrado" || echo "❌ gradlew não encontrado"
-          fi
+          [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado" || echo "❌ pubspec.yaml não encontrado"
+          [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"      
 
       - name: ☕ Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
-
-      - name: 🛠️ Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: 'stable'
-          cache: true
-
-      - name: 📦 Install Dependencies
-        run: flutter pub get
-
-
-  # ========================================
-  # JOB 2: BUILD ANDROID
-  # ========================================
-  build-android:
-    name: 🤖 Build Android
-    runs-on: ubuntu-latest
-    needs: ci
-    if: github.ref == 'refs/heads/develop'
-    steps:
-      - name: 📥 Checkout Code
-        uses: actions/checkout@v4
-
-      - name: ☕ Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+          java-version: ${{ env.JAVA_VERSION}}
+          cache: gradle
 
       - name: 🛠️ Setup Flutter
         uses: subosito/flutter-action@v2
@@ -83,200 +213,49 @@ jobs:
       - name: 🤖 Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 26
-          build-tools: 26.0.0
-       
+            api-level: 26
+            build-tools: 26.0.0    
+
       - name: 🔧 Generate local.properties
         run: |
           LOCAL_PROPERTIES_PATH="android/local.properties"
           export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
-          echo "🔍 FLUTTER_SDK derivado: $FLUTTER_SDK"
+          echo "🔍 FLUTTER_SDK: $FLUTTER_SDK"
           if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
-            echo "⚠️ local.properties não encontrado - gerando automaticamente..."
+            echo "⚠️ local.properties não encontrado - gerando..."
             echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
             echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
-            echo "✅ local.properties gerado:"
-            cat $LOCAL_PROPERTIES_PATH
+            echo "✅ local.properties gerado"
           else
-            echo "✅ local.properties já existe (atualizando flutter.sdk se necessário):"
+            echo "✅ Atualizando local.properties"
             sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH
-            cat $LOCAL_PROPERTIES_PATH
           fi
-          SCRIPT_PATH="$FLUTTER_SDK/packages/flutter_tools/gradle/app_plugin_loader.gradle"
-          [ -f "$SCRIPT_PATH" ] && echo "✅ Script app_plugin_loader.gradle encontrado em $SCRIPT_PATH" || echo "❌ Script não encontrado - verifique FLUTTER_SDK"
+          cat $LOCAL_PROPERTIES_PATH      
 
-      # Bootstrap do Gradle 7.5 e geração do wrapper se não existir
-      - name: 🧰 Ensure Gradle Wrapper 7.5 (bootstrap sem SDKMAN)
-        run: |
-          set -e
-          if [ ! -d "android" ]; then
-            echo "❌ Pasta android/ não encontrada. Gere-a localmente e faça commit."
-            exit 1
-          fi
-
-          GRADLE_VERSION=7.5
-          if [ ! -f "android/gradlew" ]; then
-            echo "⚠️ gradlew ausente -> baixando Gradle ${GRADLE_VERSION} e gerando wrapper"
-            curl -Ls -o gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"
-            unzip -q gradle.zip -d "$HOME/gradle"
-            export PATH="$HOME/gradle/gradle-${GRADLE_VERSION}/bin:$PATH"
-            (cd android && gradle wrapper --gradle-version ${GRADLE_VERSION} --distribution-type bin)
-          else
-            echo "✅ gradlew já presente"
-          fi
-
-          # Garante que o wrapper use 7.5
-          sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties || true
-          chmod +x android/gradlew
-          (cd android && ./gradlew -v)
-
-      # Cache do Gradle (após o wrapper existir)
-      - name: 📦 Setup Gradle cache
-        uses: gradle/actions/setup-gradle@v3
-
-     
       - name: 🔧 Setup Project & Build
         run: |
-          echo "🔍 Verificando estrutura atual:"
-          echo "PWD: $(pwd)"
-          ls -la
-
+          echo "🎯 Building flavor: ${{ env.FLAVOR }} "
           echo ""
           echo "📦 Instalando dependências..."
           flutter pub get
 
           echo ""
-          echo "🔧 Verificando Gradle..."
-          if [ -f "android/gradlew" ]; then
-            echo "✅ gradlew encontrado"
-            chmod +x android/gradlew
-            ls -la android/gradlew
-          else
-            echo "❌ gradlew não encontrado após geração"
-            exit 1
-          fi
-
-          echo ""
           echo "🔧 Aceitando licenças do SDK..."
           export ANDROID_HOME=$ANDROID_SDK_ROOT
-          export ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT
-          yes | sdkmanager --licenses
+          yes | sdkmanager --licenses || true
 
           echo ""
           echo "🔨 Building APK..."
-          flutter build apk --release --verbose
+          flutter build apk --release --flavor ${{ env.FLAVOR }} -t lib/main_${{ env.FLAVOR }}.dart --verbose
 
           echo ""
           echo "📦 Building App Bundle..."
-          flutter build appbundle --release --verbose
+          flutter build appbundle --release --flavor ${{ env.FLAVOR }} -t lib/main_${{ env.FLAVOR }}.dart --verbose
 
           echo ""
           echo "✅ Verificando arquivos gerados:"
-          ls -la build/app/outputs/bundle/release/ || echo "❌ Bundle não encontrado"
+          ls -la build/app/outputs/bundle/${{ env.FLAVOR }}Release/ || echo "❌ Bundle não encontrado"
           ls -la build/app/outputs/flutter-apk/ || echo "❌ APK não encontrado"
-
-      - name: 📤 Upload App Bundle Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-artifacts
-          path: build/app/outputs/bundle/release/app-release.aab
-          retention-days: 1
-
-      - name: 📤 Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-apk-artifact
-          path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 1
-
-      # Publica o wrapper gerado para ser reutilizado no release
-      - name: 📤 Upload Android Directory Artifact (wrapper only)
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-dir-artifact
-          path: |
-            android/gradlew
-            android/gradlew.bat
-            android/gradle/wrapper/gradle-wrapper.jar
-            android/gradle/wrapper/gradle-wrapper.properties
-          retention-days: 1
-
-
-  # ========================================
-  # JOB 3: RELEASE - SHOREBIRD
-  # ========================================
-  release-shorebird:
-    name: 🚀 Release to Shorebird
-    runs-on: ubuntu-latest
-    needs: [ci, build-android]
-    if: github.ref == 'refs/heads/develop'
-    env:
-      SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
-    steps:
-      - name: 📥 Checkout Code
-        uses: actions/checkout@v4
-
-      - name: 📦 Download Android Directory Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: android-dir-artifact
-          path: android/
-
-      - name: 📦 Download App Bundle Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: android-artifacts
-          path: build/app/outputs/bundle/release/
-          
-      - name: 📦 Download APK Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: android-apk-artifact
-          path: build/app/outputs/flutter-apk/
-
-      - name: ☕ Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: 🛠️ Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: 'stable'
-          cache: true
-
-      # Cache do Gradle (wrapper já presente via artifact)
-      - name: 📦 Setup Gradle cache
-        uses: gradle/actions/setup-gradle@v3
-
-      # Garante (idempotente) o uso do Gradle 7.5
-      - name: 🔒 Ensure Gradle Wrapper uses 7.5 (Release)
-        run: |
-          set -e
-          if [ ! -f "android/gradlew" ]; then
-            echo "❌ gradlew não encontrado mesmo após download do artifact"
-            exit 1
-          fi
-          sed -i 's|^distributionUrl=.*|distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip|' android/gradle/wrapper/gradle-wrapper.properties || true
-          chmod +x android/gradlew
-          (cd android && ./gradlew -v)
-
-      - name: 🔧 Generate local.properties in Release Job
-        run: |
-          LOCAL_PROPERTIES_PATH="android/local.properties"
-          export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
-          if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
-            echo "⚠️ local.properties não encontrado - gerando automaticamente..."
-            echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
-            echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
-            echo "✅ local.properties gerado:"
-            cat $LOCAL_PROPERTIES_PATH
-          else
-            echo "✅ local.properties já existe:"
-            cat $LOCAL_PROPERTIES_PATH
-          fi
 
       - name: 🏗️ Setup Shorebird
         uses: shorebirdtech/setup-shorebird@v1.0.1
@@ -284,35 +263,19 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
 
       - name: 🚀 Shorebird Release
-        uses: shorebirdtech/shorebird-release@v1
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          platform: android
-          args: "--artifact=apk"
-
-  # ========================================
-  # JOB 4: DEPLOY TO GOOGLE PLAY
-  # ========================================
-  deploy-google-play:
-    name: 📲 Deploy to Google Play Store
-    runs-on: ubuntu-latest
-    needs: [release-shorebird]
-    if: github.ref == 'refs/heads/develop'
-    steps:
-      - name: 📥 Checkout Code
-        uses: actions/checkout@v4
-
-      - name: 📦 Download App Bundle
-        uses: actions/download-artifact@v4
-        with:
-          name: android-artifacts
-          path: ./
-
+        run: |
+          echo "🚀 Releasing ${{ env.FLAVOR }} to Shorebird..."
+          shorebird release android \
+            --flavor ${{ env.FLAVOR }} \
+            --target lib/main_${{ env.FLAVOR }}.dart \
+            --artifact aab \
+      
       - name: 🚀 Upload to Google Play
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: ${{ secrets.ANDROID_PACKAGE_NAME }}
-          releaseFiles: app-release.aab
-          track: internal
+          releaseFiles: app-${{ env.FLAVOR }}-release.aab
+          track: ${{ env.GOOGLE_PLAY_TRACK }}
           status: completed
+            
