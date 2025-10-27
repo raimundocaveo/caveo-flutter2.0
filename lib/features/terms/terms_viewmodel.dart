@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
@@ -6,8 +5,6 @@ import 'package:result_dart/result_dart.dart';
 
 import '../../api/routes/banking_routes.dart';
 import '../../api/routes/profile_routes.dart';
-import '../../shared/services/event_analytics/mixpanel_event_analytics.dart';
-import '../../support/utils/event_trigger.dart';
 import '../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../banking/use_cases/get_user_profile_use_case.dart';
 import 'data/models/get_terms_response.dart';
@@ -64,7 +61,6 @@ class TermsViewModel extends ChangeNotifier {
 
   AsyncResult<Unit> _handleAcceptTerms(List<int> termIds) async {
 
-    unawaited(MixPanelEventAnalytics().trackEvent(Event.clicou_confirmar_condicao_ev.name));
     final response = await termsRepository.acceptTerms(termIds);
 
     if (response.isError()) {
