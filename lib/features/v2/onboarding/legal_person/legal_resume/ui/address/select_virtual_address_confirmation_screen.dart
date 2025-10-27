@@ -1,14 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../design-system/tokens.dart';
 import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/checkbox/checkbox.dart';
+import '../../../../../../../shared/services/event_analytics/mixpanel_event_analytics.dart';
+import '../../../../../../../support/utils/event_trigger.dart';
 import '../../../domain/models/legal_person.dart';
 import '../../view_models/legal_resume_viewmodel.dart';
 import '../widgets/legal_resume_edit_scaffold_widget.dart';
 
 class SelectVirtualAddressConfirmationScreen extends StatefulWidget {
-  const  SelectVirtualAddressConfirmationScreen({super.key});
+  const SelectVirtualAddressConfirmationScreen({super.key});
 
   @override
   State<SelectVirtualAddressConfirmationScreen> createState() =>
@@ -191,6 +195,8 @@ class _SelectVirtualAddressConfirmationScreenState
       footer: ButtonWidget(
         text: 'Confirmar',
         onPressed: () {
+          unawaited(MixPanelEventAnalytics()
+              .trackEvent(Event.clicou_confirmar_condicao_ev.name));
           viewModel
               .updateEnterpriseAddressType(EnterpriseAddressType.virtualCaveo);
 

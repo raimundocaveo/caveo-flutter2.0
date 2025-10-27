@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../models/user_session.dart';
+import '../../../../shared/services/event_analytics/mixpanel_event_analytics.dart';
+import '../../../../support/utils/event_trigger.dart';
 import '../../../../support/utils/session_manager.dart';
 import '../../../auth/services/auth_storage.dart';
 import '../../../home/home_factory.dart';
@@ -60,7 +64,7 @@ class OnboardingViewModel extends ChangeNotifier {
       final currentStep = response.getOrThrow().step;
 
       final currentAnswer = response.getOrThrow().currentQuestion;
-      
+
       onboardingModel = onboardingModel.copyWith(
         currentStep: currentStep,
         currentAnswer: currentAnswer,
@@ -92,13 +96,19 @@ class OnboardingViewModel extends ChangeNotifier {
 
   final answerToScreenMap = {
     OpeningQuestion.personalIdentification: '/onboarding/personal_document',
-    OpeningQuestion.faceRecognition: '/onboarding/personal_document/face_recognition',
-    OpeningQuestion.personalInformation: '/onboarding/legal_person/legal_resume',
-    OpeningQuestion.enterpriseInformation: '/onboarding/personal_document/face_recognition',
-    OpeningQuestion.onboardingFinished: '/onboarding/personal_document/face_recognition',
+    OpeningQuestion.faceRecognition:
+        '/onboarding/personal_document/face_recognition',
+    OpeningQuestion.personalInformation:
+        '/onboarding/legal_person/legal_resume',
+    OpeningQuestion.enterpriseInformation:
+        '/onboarding/personal_document/face_recognition',
+    OpeningQuestion.onboardingFinished:
+        '/onboarding/personal_document/face_recognition',
   };
 
   AsyncResult<String> _handleSendDocuments() async {
+    unawaited(MixPanelEventAnalytics()
+        .trackEvent(Event.clicou_enviar_documentacao.name));
     try {
       final screen = answerToScreenMap[onboardingModel.currentAnswer];
 
