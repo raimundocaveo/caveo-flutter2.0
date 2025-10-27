@@ -195,8 +195,8 @@ class _SelectVirtualAddressConfirmationScreenState
       footer: ButtonWidget(
         text: 'Confirmar',
         onPressed: () {
-          unawaited(MixPanelEventAnalytics()
-              .trackEvent(Event.clicou_confirmar_condicao_ev.name));
+          MixPanelEventAnalytics()
+              .trackEvent(Event.clicou_confirmar_condicao_ev.name);
           viewModel
               .updateEnterpriseAddressType(EnterpriseAddressType.virtualCaveo);
 

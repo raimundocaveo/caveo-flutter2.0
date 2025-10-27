@@ -226,7 +226,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
 
   AsyncResult<Unit> _saveResume() async {
 
-    unawaited(MixPanelEventAnalytics().trackEvent(Event.clicou_confirmar_dados_pessoais.name));
+    await MixPanelEventAnalytics().trackEvent(Event.clicou_confirmar_dados_pessoais.name);
     final modelValidator = validator.validate(personalResumeModel);
 
     if (!modelValidator.isValid) {

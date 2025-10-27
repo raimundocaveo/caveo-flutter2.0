@@ -263,7 +263,7 @@ class LegalResumeViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _saveCommand() async {
-    unawaited(MixPanelEventAnalytics().trackEvent(Event.clicou_confirmar_dados_empresa.name));
+    await MixPanelEventAnalytics().trackEvent(Event.clicou_confirmar_dados_empresa.name);
     if (_legalPerson.enterpriseAddressType ==
         EnterpriseAddressType.virtualCaveo) {
       final virtualOfficeTerms = await _termsRepository.getLatestTermByKind(

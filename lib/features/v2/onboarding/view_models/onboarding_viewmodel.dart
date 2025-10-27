@@ -107,8 +107,8 @@ class OnboardingViewModel extends ChangeNotifier {
   };
 
   AsyncResult<String> _handleSendDocuments() async {
-    unawaited(MixPanelEventAnalytics()
-        .trackEvent(Event.clicou_enviar_documentacao.name));
+    await MixPanelEventAnalytics()
+        .trackEvent(Event.clicou_enviar_documentacao.name);
     try {
       final screen = answerToScreenMap[onboardingModel.currentAnswer];
 
