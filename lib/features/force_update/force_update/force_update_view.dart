@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../design-system/tokens.dart';
+import '../../../design-system/ui/button.dart';
 import '../../../shared/components/gradient_button.dart';
 import '../../../shared/utils/gradients.dart';
 import '../../../support/styles/app_colors.dart';
@@ -31,33 +33,37 @@ class ForceUpdateView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 40),
-                SvgPicture.asset(Constants.icCaveoPath),
-                const SizedBox(height: 40),
-                const Spacer(flex: 2),
+                const SizedBox(height: 64),
                 Text(
                   l10n.forceUpdateHasUpdatePendingLabel,
-                  style: AppFonts.golosTextSemiBold(24, AppColors.white),
+                  style: Tokens.typography.display01SemiBold
+                      .copyWith(color: Tokens.colors.neutralLight.s500),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.forceUpdateContinueUsingTheAppLabel,
-                  style: AppFonts.golosTextMedium(16, AppColors.lightBlue),
+                  style: Tokens.typography.paragraph01Regular
+                      .copyWith(color: Tokens.colors.darkBackground.s100),
                 ),
                 const SizedBox(height: 16),
                 const Spacer(flex: 4),
-                GradientButton(
+                // GradientButton(
+                //   onPressed: viewModel.didTapUpdate,
+                //   endColor: ApplicationColors.white,
+                //   startColor: ApplicationColors.white,
+                //   borderRadius: BorderRadius.circular(32),
+                //   child: Text(
+                //     l10n.forceUpdateToUpdateLabel,
+                //     style: AppFonts.golosTextSemiBold(
+                //       18,
+                //       AppColors.baseBlue01,
+                //     ),
+                //   ),
+                // ),
+                ButtonWidget(
                   onPressed: viewModel.didTapUpdate,
-                  endColor: ApplicationColors.white,
-                  startColor: ApplicationColors.white,
-                  borderRadius: BorderRadius.circular(32),
-                  child: Text(
-                    l10n.forceUpdateToUpdateLabel,
-                    style: AppFonts.golosTextSemiBold(
-                      18,
-                      AppColors.baseBlue01,
-                    ),
-                  ),
+                  text: l10n.forceUpdateToUpdateLabel,
+                  variant: ButtonVariant.secondary,
                 ),
                 const Spacer(),
               ],

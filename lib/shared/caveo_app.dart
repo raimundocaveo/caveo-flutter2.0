@@ -3,6 +3,7 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:provider/provider.dart';
 
 import '../features/auth/services/auth_storage.dart';
+import '../features/force_update/force_update_factory.dart';
 import '../features/geolocation/data/services/geolocator_service_impl.dart';
 import '../features/splash/ui/splash_screen.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
@@ -61,21 +62,22 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
       navigatorKey: MobileRouter.navigatorKey,
       theme: ApplicationThemes.theme,
       debugShowCheckedModeBanner: false,
-      home: TermsGuardedRouteWrapper(
-        authStorage: context.read<AuthStorage>(),
-        termsRepository: TermsRepositoryImpl(
-          getGeolocationRepository: GeolocatorServiceImpl(
-            httpClient: AsyncHttpClientPainelAdmin(
-                authStorage: context.read<AuthStorage>()),
-          ),
-          termsService: TermsServiceImpl(
-            httpClient: AsyncHttpClientPainelAdmin(
-                authStorage: context.read<AuthStorage>()),
-          ),
-        ),
-        canShowTerms: canShowTerms,
-        child: const SplashScreen(),
-      ),
+      // home: TermsGuardedRouteWrapper(
+      //   authStorage: context.read<AuthStorage>(),
+      //   termsRepository: TermsRepositoryImpl(
+      //     getGeolocationRepository: GeolocatorServiceImpl(
+      //       httpClient: AsyncHttpClientPainelAdmin(
+      //           authStorage: context.read<AuthStorage>()),
+      //     ),
+      //     termsService: TermsServiceImpl(
+      //       httpClient: AsyncHttpClientPainelAdmin(
+      //           authStorage: context.read<AuthStorage>()),
+      //     ),
+      //   ),
+      //   canShowTerms: canShowTerms,
+      //   child: const SplashScreen(),
+      // ),
+      home: ForceUpdateFactory.forceUpdate(),
       supportedLocales: Localization.supportedLocales,
       localizationsDelegates: Localization.localizationsDelegates,
       onGenerateTitle: (context) => Localize.instance.of(context).appTitle,
