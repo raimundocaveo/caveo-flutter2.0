@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -5,8 +6,10 @@ import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../../../shared/services/address/address-service.dart';
+import '../../../../../../shared/services/event_analytics/mixpanel_event_analytics.dart';
 import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
 import '../../../../../../support/extensions/files_extension.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../../../../../terms/data/enums/terms_kind_enum.dart';
 import '../../../../../terms/repositories/terms_repository.dart';
 import '../../../data/models/get_opening_cities_response.dart';
@@ -260,6 +263,7 @@ class LegalResumeViewModel extends ChangeNotifier {
   }
 
   AsyncResult<Unit> _saveCommand() async {
+    unawaited(MixPanelEventAnalytics().trackEvent(Event.clicou_confirmar_dados_empresa.name));
     if (_legalPerson.enterpriseAddressType ==
         EnterpriseAddressType.virtualCaveo) {
       final virtualOfficeTerms = await _termsRepository.getLatestTermByKind(

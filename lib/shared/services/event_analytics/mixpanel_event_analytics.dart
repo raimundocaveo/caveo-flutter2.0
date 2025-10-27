@@ -5,11 +5,18 @@ import '../../../support/utils/constants.dart';
 import 'event_analytics.dart';
 
 class MixPanelEventAnalytics extends EventAnalytics<Mixpanel> {
+  Mixpanel? _mixpanelInstance;
+
   @override
   AsyncResult<Mixpanel> setup() async {
+    final instance = _mixpanelInstance;
+    if (instance != null) {
+      return Success(instance);
+    }
+
     try {
       final mixpanel = await Mixpanel.init(Constants.mixPanelToken);
-
+      _mixpanelInstance = mixpanel;
       return Success(mixpanel);
     } on Exception catch (e) {
       return Failure(

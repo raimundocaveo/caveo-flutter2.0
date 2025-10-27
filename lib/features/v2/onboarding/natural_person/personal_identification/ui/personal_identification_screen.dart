@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../shared/services/event_analytics/mixpanel_event_analytics.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../../../../../../support/utils/event_trigger.dart';
@@ -30,6 +31,7 @@ class _PersonalIdentificationScreenState
 
     viewModel.selectFileCommand.addListener(_listenable);
     viewModel.kycCommand.addListener(_listenableOCR);
+    MixPanelEventAnalytics().trackEvent(Event.clicou_enviar_documentacao.name);
   }
 
   void _listenable() {

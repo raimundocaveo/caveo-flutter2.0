@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../shared/services/event_analytics/mixpanel_event_analytics.dart';
 import '../../../../../../support/extensions/general_extensions.dart';
+import '../../../../../../support/utils/event_trigger.dart';
 import '../../../data/models/onboarding_enums.dart';
 import '../../../data/models/save_answers_request.dart';
 import '../../../data/repositories/onboarding_repository.dart';
@@ -221,6 +225,8 @@ class PersonalResumeViewModel extends ChangeNotifier {
           : 'Não sou sócio em outra empresa';
 
   AsyncResult<Unit> _saveResume() async {
+
+    unawaited(MixPanelEventAnalytics().trackEvent(Event.clicou_confirmar_dados_pessoais.name));
     final modelValidator = validator.validate(personalResumeModel);
 
     if (!modelValidator.isValid) {

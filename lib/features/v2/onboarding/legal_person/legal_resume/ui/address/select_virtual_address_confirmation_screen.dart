@@ -8,7 +8,7 @@ import '../../view_models/legal_resume_viewmodel.dart';
 import '../widgets/legal_resume_edit_scaffold_widget.dart';
 
 class SelectVirtualAddressConfirmationScreen extends StatefulWidget {
-  const SelectVirtualAddressConfirmationScreen({super.key});
+  const  SelectVirtualAddressConfirmationScreen({super.key});
 
   @override
   State<SelectVirtualAddressConfirmationScreen> createState() =>
