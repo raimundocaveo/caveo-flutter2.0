@@ -72,11 +72,10 @@ jobs:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      - name: 🔒 Configure AWS Credentials
+      - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::891376990979:role/github-ecr
           aws-region: ${{ env.AWS_REGION }}
      
       - name: Retrieve secrets from AWS Secrets Manager
@@ -209,7 +208,24 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: 'stable'
           cache: true
+      
+      - name: Decode keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/keystore/upload-keystore.jks
 
+      - name: Create key.properties
+        run: |
+          cat > android/keystore/key.properties << EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=keystore/upload-keystore.jks
+          EOF    
+      
+      - name: Decode Google Play service account
+        run: |
+          echo "$PLAY_STORE_CONFIG_JSON" > android/play-store-credentials.json
+          
       - name: 🤖 Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
@@ -244,19 +260,6 @@ jobs:
           export ANDROID_HOME=$ANDROID_SDK_ROOT
           yes | sdkmanager --licenses || true
 
-          echo ""
-          echo "🔨 Building APK..."
-          flutter build apk --release --flavor ${{ env.FLAVOR }} -t lib/main_${{ env.FLAVOR }}.dart --verbose
-
-          echo ""
-          echo "📦 Building App Bundle..."
-          flutter build appbundle --release --flavor ${{ env.FLAVOR }} -t lib/main_${{ env.FLAVOR }}.dart --verbose
-
-          echo ""
-          echo "✅ Verificando arquivos gerados:"
-          ls -la build/app/outputs/bundle/${{ env.FLAVOR }}Release/ || echo "❌ Bundle não encontrado"
-          ls -la build/app/outputs/flutter-apk/ || echo "❌ APK não encontrado"
-
       - name: 🏗️ Setup Shorebird
         uses: shorebirdtech/setup-shorebird@v1.0.1
         with:
@@ -270,6 +273,13 @@ jobs:
             --target lib/main_${{ env.FLAVOR }}.dart \
             --artifact aab \
       
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
+          path: android/app/build/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
+          retention-days: 30
+          
       - name: 🚀 Upload to Google Play
         uses: r0adkll/upload-google-play@v1
         with:
@@ -278,4 +288,55 @@ jobs:
           releaseFiles: app-${{ env.FLAVOR }}-release.aab
           track: ${{ env.GOOGLE_PLAY_TRACK }}
           status: completed
+      
+      - name: Commit version bump
+        if: success()
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add pubspec.yaml
+          git commit -m "chore: bump Android version to ${{ steps.new_version.outputs.version }} for ${{ inputs.flavor }}"
+          git push
+
+      - name: Create GitHub Release
+        if: inputs.flavor == 'production' && inputs.track == 'production' && !inputs.skip_upload
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: android-v${{ steps.new_version.outputs.version }}
+          release_name: Android ${{ steps.new_version.outputs.version }}
+          body: |
+            ## Android Release - ${{ inputs.flavor }}
+
+            **Version:** ${{ steps.new_version.outputs.version }}
+            **Flavor:** ${{ inputs.flavor }}
+            **Track:** ${{ inputs.track }}
+
+            Deployed to Google Play Store ✅
+          draft: false
+          prerelease: false
+
+      - name: Clean up secrets
+        if: always()
+        run: |
+          rm -f android/keystore/upload-keystore.jks
+          rm -f android/keystore/key.properties
+          rm -f android/play-store-credentials.json
+
+      - name: Deployment Summary
+        if: success()
+        run: |
+          echo "=========================================="
+          echo "✅ Android Deployment Completed!"
+          echo "=========================================="
+          echo "Flavor:        ${{ inputs.flavor }}"
+          echo "Track:         ${{ inputs.track }}"
+          echo "Version:       ${{ steps.new_version.outputs.version }}"
+          echo "Package:       ${{ steps.package_name.outputs.package_name }}"
+          echo "=========================================="
+          echo "Check Google Play Console for processing status"
+          echo "=========================================="
+
+      
             
