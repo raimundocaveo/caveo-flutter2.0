@@ -1,94 +1,281 @@
-# When running locally with nektos/act, use:
-# act --artifact-server-path /tmp/artifacts
-# (Make sure to create the directory first: mkdir -p /tmp/artifacts)
-
-name: CICD - Production
-
+name: CI/CD - Sandbox
 on:
+  push:
+    branches:
+      - CHA/bump-flutter
   workflow_dispatch:
+      inputs:
+        version_type:
+            description: 'Version bump type'
+            required: false
+            default: 'patch'
+            type: choice
+            options:
+              - 'major'
+              - 'minor'
+              - 'patch'
+        flavor:
+                description: "Build flavor"
+                required: true
+                type: choice
+                options:
+                  - 'sandbox'
+                  - 'production'
+                  - 'staging'
+                  - 'develop'
+        track:
+                description: "Google Play track"
+                required: true
+                type: choice
+                options:
+                  - 'internal'
+                  - 'alpha'
+                  - 'beta'
+                  - 'production'
+  workflow_call:
+      inputs:
+        version_type:
+            description: "Version bump type"
+            required: true
+            type: string
+        flavor:
+            description: "Build flavor"
+            required: true
+            type: string
+        track:
+            description: "Play Store track"
+            required: true
+            type: string
+        skip_upload:
+            description: "Skip upload to Play Store (build only)"
+            required: false
+            type: boolean
+            default: false
+
+env:
+    FLUTTER_VERSION: "3.35.5"
+    JAVA_VERSION: "17"
+    AWS_REGION: "us-east-1"
+    FLAVOR: ${{ inputs.flavor }}
+    GOOGLE_PLAY_TRACK: ${{ inputs.track }}
+    SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
 jobs:
-  build:
-    name: Build iOS Production Development
-    runs-on: macos-latest
+  # ========================================
+  # JOB 1: CONTINUOUS INTEGRATION (CI)
+  # ========================================
+  cicd:
+    name: 🧪 CICD - Sandbox
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: 3.16.9
-      - run: flutter clean
-      - run: flutter pub get
-      - name: Delete existing temporary keychain if it exists
-        run: |
-          KEYCHAIN_PATH="$HOME/Library/Keychains/signing_temp.keychain-db"
-          if [ -f "$KEYCHAIN_PATH" ]; then
-            security delete-keychain "$KEYCHAIN_PATH"
-            echo "Deleted existing temporary keychain."
-          else
-            echo "No existing temporary keychain found."
-          fi
-      - name: Import code-signing certificates
-        uses: apple-actions/import-codesign-certs@v3
-        with:
-          p12-file-base64: ${{ secrets.APPSTORE_CERTIFICATES_FILE_BASE64 }}
-          p12-password: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
 
-      - name: Build IPA
-        run: |
-          flutter build ipa \
-            --release
-          # Debug - list files to ensure IPA path is correct
-          find $(pwd)/build -name "*.ipa"
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
 
-      - name: Upload IPA
-        uses: actions/upload-artifact@v4
+      - name: 🔒 Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
         with:
-          name: ios-ipa
-          path: build/ios/ipa/*.ipa
-          if-no-files-found: warn
-
-      - name: Find IPA file
-        id: find-ipa
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+     
+      - name: Retrieve secrets from AWS Secrets Manager
+        id: secrets
         run: |
-          IPA_PATH=$(find $(pwd)/build -name "*.ipa" | head -n 1)
-          if [ -n "$IPA_PATH" ]; then
-            echo "Found IPA at: $IPA_PATH"
-            echo "ipa_path=$IPA_PATH" >> $GITHUB_OUTPUT
-          else
-            echo "No IPA file found!"
+          # Determinar o secret ID baseado no flavor
+          case "${{ env.FLAVOR }}" in
+            "staging")
+              SECRET_ID="stg-caveo-flutter/android/credentials"
+              echo "🎯 Using STAGING secrets"
+              ;;
+            "sandbox")
+              SECRET_ID="sb-caveo-flutter/android/credentials"
+              echo "🎯 Using SANDBOX secrets"
+              ;;
+            "production")
+              SECRET_ID="caveo-flutter/android/credentials"
+              echo "🎯 Using PRODUCTION secrets"
+              ;;
+            "develop")
+              SECRET_ID="caveo-flutter/android/credentials"
+              echo "🎯 Using DEVELOP secrets (same as production)"
+              ;;  
+            *)
+              echo "❌ Unknown flavor: ${{ env.FLAVOR }}"
+              echo "Available flavors: staging, sandbox, production, develop"
+              exit 1
+              ;;
+          esac
+    
+          echo "🔍 Fetching secrets from: $SECRET_ID"
+
+
+          # Fetch Android secrets
+          ANDROID_SECRETS=$(aws secretsmanager get-secret-value \
+          --secret-id $SECRET_ID \
+          --query SecretString --output text)
+
+          if [ $? -ne 0 ] || [ -z "$ANDROID_SECRETS" ]; then
+            echo "❌ Failed to retrieve secrets from $SECRET_ID"
             exit 1
           fi
 
-      - name: Upload iOS build artifact
-        uses: actions/upload-artifact@v4
+          # Parse and export secrets
+          echo "KEYSTORE_BASE64=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_BASE64')" >> $GITHUB_ENV
+          echo "KEYSTORE_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_PASSWORD')" >> $GITHUB_ENV
+          echo "KEY_ALIAS=$(echo $ANDROID_SECRETS | jq -r '.KEY_ALIAS')" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEY_PASSWORD')" >> $GITHUB_ENV
+          echo "PLAY_STORE_CONFIG_JSON=$(echo $ANDROID_SECRETS | jq -r '.PLAY_STORE_CONFIG_JSON')" >> $GITHUB_ENV
+
+          echo "✅ Android secrets retrieved from AWS Secrets Manager"  
+
+      - name: Get current version
+        id: current_version
+        run: |
+          CURRENT_VERSION=$(grep "^version:" pubspec.yaml | sed 's/version: //' | sed 's/+.*//' | tr -d ' ')
+          echo "version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
+          echo "Current version: $CURRENT_VERSION"
+
+      - name: Calculate new version
+        id: new_version
+        run: |
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${{ steps.current_version.outputs.version }}"
+
+          if [[ "${{ inputs.version_type }}" == "major" ]]; then
+            MAJOR=$((MAJOR + 1))
+            MINOR=0
+            PATCH=0
+          elif [[ "${{ inputs.version_type }}" == "minor" ]]; then
+            MINOR=$((MINOR + 1))
+            PATCH=0
+          else
+            PATCH=$((PATCH + 1))
+          fi
+
+          NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "New version: $NEW_VERSION"
+          
+      - name: Get package name
+        id: package_name
+        run: |
+          case "${{ inputs.flavor }}" in
+            local)
+              PACKAGE_NAME="br.com.caveo.app.local"
+              ;;
+            develop)
+              PACKAGE_NAME="br.com.caveo.app.develop"
+              ;;
+            sandbox)
+              PACKAGE_NAME="br.com.caveo.app.sandbox"
+              ;;
+            staging)
+              PACKAGE_NAME="br.com.caveo.app.staging"
+              ;;
+            production)
+              PACKAGE_NAME="br.com.caveo.app"
+              ;;
+          esac
+          echo "package_name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
+          echo "Package name: $PACKAGE_NAME"
+    
+      - name: Update pubspec.yaml version
+        run: |
+          sed -i "s/^version:.*/version: ${{ steps.new_version.outputs.version }}/" pubspec.yaml
+          cat pubspec.yaml | grep "^version:"
+      
+      - name: 🔍 Debug Info
+        run: |
+          echo "🔍 DEBUG INFORMATION:"
+          echo "Environment: ${{ env.FLAVOR }}"
+          echo "Flavor: ${{ env.FLAVOR }}"
+          echo "Working Directory: $(pwd)"
+          echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
+          echo "Conteúdo da raiz:"
+          ls -la
+          [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado" || echo "❌ pubspec.yaml não encontrado"
+          [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"      
+
+      - name: ☕ Setup Java
+        uses: actions/setup-java@v4
         with:
-          name: ios-release-app
-          path: ${{ steps.find-ipa.outputs.ipa_path }}
-          if-no-files-found: error
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION}}
+          cache: gradle
 
-      - name: Install private API key P8
-        env:
-          PRIVATE_API_KEY_BASE64: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-          API_KEY: ${{ secrets.APPSTORE_API_KEY_ID }}
+      - name: 🛠️ Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: 🤖 Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+            api-level: 26
+            build-tools: 26.0.0    
+
+      - name: 🔧 Generate local.properties
         run: |
-          mkdir -p ~/private_keys
-          echo -n "$PRIVATE_API_KEY_BASE64" | base64 --decode --output ~/private_keys/AuthKey_$API_KEY.p8
+          LOCAL_PROPERTIES_PATH="android/local.properties"
+          export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
+          echo "🔍 FLUTTER_SDK: $FLUTTER_SDK"
+          if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
+            echo "⚠️ local.properties não encontrado - gerando..."
+            echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
+            echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
+            echo "✅ local.properties gerado"
+          else
+            echo "✅ Atualizando local.properties"
+            sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH
+          fi
+          cat $LOCAL_PROPERTIES_PATH      
 
-      - name: Upload to TestFlight with Fastlane
-        env:
-          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-          API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
-          API_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
-          APP_BUNDLE_ID: com.yourcompany.yourapp
+      - name: 🔧 Setup Project & Build
         run: |
-          mkdir -p ./fastlane
-          echo -n "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > ./fastlane/AuthKey_$API_KEY_ID.p8
+          echo "🎯 Building flavor: ${{ env.FLAVOR }} "
+          echo ""
+          echo "📦 Instalando dependências..."
+          flutter pub get
 
-          fastlane pilot upload \
-            --ipa ${{ steps.find-ipa.outputs.ipa_path }} \
-            --api_key_path ./fastlane/AuthKey_$API_KEY_ID.p8 \
-            --api_key_id $API_KEY_ID \
-            --issuer_id $API_ISSUER_ID \
-            --app_identifier $APP_BUNDLE_ID \
-            --groups "Developers"
+          echo ""
+          echo "🔧 Aceitando licenças do SDK..."
+          export ANDROID_HOME=$ANDROID_SDK_ROOT
+          yes | sdkmanager --licenses || true
+
+          echo ""
+          echo "🔨 Building APK..."
+          flutter build apk --release --flavor ${{ env.FLAVOR }} -t lib/main_${{ env.FLAVOR }}.dart --verbose
+
+          echo ""
+          echo "📦 Building App Bundle..."
+          flutter build appbundle --release --flavor ${{ env.FLAVOR }} -t lib/main_${{ env.FLAVOR }}.dart --verbose
+
+          echo ""
+          echo "✅ Verificando arquivos gerados:"
+          ls -la build/app/outputs/bundle/${{ env.FLAVOR }}Release/ || echo "❌ Bundle não encontrado"
+          ls -la build/app/outputs/flutter-apk/ || echo "❌ APK não encontrado"
+
+      - name: 🏗️ Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1.0.1
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: 🚀 Shorebird Release
+        run: |
+          echo "🚀 Releasing ${{ env.FLAVOR }} to Shorebird..."
+          shorebird release android \
+            --flavor ${{ env.FLAVOR }} \
+            --target lib/main_${{ env.FLAVOR }}.dart \
+            --artifact aab \
+      
+      - name: 🚀 Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ secrets.ANDROID_PACKAGE_NAME }}
+          releaseFiles: app-${{ env.FLAVOR }}-release.aab
+          track: ${{ env.GOOGLE_PLAY_TRACK }}
+          status: completed
+            
