@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
 import '../../../design-system/ui/button.dart';
+import '../../../shared/services/survicate/survicate_service.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -30,6 +31,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   @override
   void initState() {
     super.initState();
+
+    // Notifica o Survicate que o usuário entrou na tela de boas-vindas
+    SurvicateService.enterScreen('WelcomeScreen');
 
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 500),
@@ -63,6 +67,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           .resolve(const ImageConfiguration())
           .removeListener(_imageStreamListener!);
     }
+
+    // Notifica o Survicate que o usuário saiu da tela de boas-vindas
+    SurvicateService.leaveScreen('WelcomeScreen');
 
     super.dispose();
   }
@@ -166,6 +173,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   const SizedBox(height: 16),
                   ButtonWidget(
                     onPressed: () {
+                      // Dispara o evento do Survicate para exibir a pesquisa
+                      SurvicateService.invokeEvent('botao_comecar_clicado');
+
                       Navigator.pushNamed(context, '/login');
                     },
                     text: 'Começar',

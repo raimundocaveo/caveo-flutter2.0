@@ -10,12 +10,16 @@ import 'core/datadog/datadog_config.dart';
 import 'firebase_options.dart';
 import 'shared/app_module.dart';
 import 'shared/services/logger/logger.dart';
+import 'shared/services/survicate/survicate_service.dart';
 import 'support/remote_config/remote_config_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   ConfigProvider.init();
+
+  // Inicializa o Survicate SDK
+  SurvicateService.initialize();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
