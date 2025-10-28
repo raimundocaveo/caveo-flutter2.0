@@ -257,6 +257,10 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
 
+      - name: Override org.gradle.java.home for CI
+        run: |
+          sed -i "s|^org.gradle.java.home=.*|org.gradle.java.home=$JAVA_HOME|" android/gradle.properties
+
       - name: 🚀 Shorebird Release
         uses: shorebirdtech/shorebird-release@v1
         with:
