@@ -37,7 +37,6 @@ class Constants {
   static const String _pngImagesPath = 'assets/images/png';
   static const String _svgImagesPath = 'assets/images/svg';
 
-  static const String mixPanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
   static const String oneSignalToken = '99c838c0-4cfc-4036-8b18-6b731ad24f71';
   static const String uxCamKey = '77o5vgty6eq9mst';
 
@@ -49,28 +48,45 @@ class Constants {
   static const String contractOfUse =
       'https://admin.caveo.com.br/contrato-prestacao-servico';
 
-    static const String baseApiUrlStaging = 'https://admin.dev.caveo.com.br';
-    static const String baseApiUrlProduction = 'https://admin.dev.caveo.com.br';
-    static const String baseAdminUrlProduction = 'https://admin.caveo.com.br';
-    static const String baseApiBankingAccountsStaging = 'https://api.dev.caveo.com.br/caveo-banking-accounts';
-    static const String baseApiBankingAccountsProduction = 'https://api.dev.caveo.com.br/caveo-banking-accounts';
-    static const String baseApiBankingTransfersStaging = 'https://api.dev.caveo.com.br/caveo-banking-transactions';
-    static const String baseApiBankingTransfersProduction = 'https://api.dev.caveo.com.br/caveo-banking-transactions';
-    static const String apiKeyFaceReconStaging = '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5';
-    static const String apiKeyFaceReconProduction = 'b59dba62-7cc1-4275-9352-37846dd0b129';
-    static const String apiKeyDeviceScanStaging = '46e0cdba-1b34-4821-966a-0b022a24cabb';
-    static const String apiKeyDeviceScanProduction = 'b59dba62-7cc1-4275-9352-37846dd0b129';
-    static const String baseApiCommunicationServiceStaging = 'https://api.dev.caveo.com.br/communication-service';
-    static const String baseApiCommunicationServiceProduction = 'https://api.dev.caveo.com.br/communication-service';
-    static const String baseApiPainelAdminApiStaging = 'https://api.dev.caveo.com.br/painel-admin-api/api';
-    static const String baseApiPainelAdminApiProduction = 'https://api.dev.caveo.com.br/painel-admin-api/api';
-    static const String baseApiAccountingStaging = 'http://localhost:3060';
-    static const String baseApiAccountingProduction = 'https://api.dev.caveo.com.br/caveo-accounting';
-    static const String apiKeyFaceReconAccountAuthorizationStaging = '23feb744-9cfb-4901-99d6-08d7caf88ec2';
-    static const String apiKeyFaceReconAccountAuthorizationProduction = 'b3f6d6a4-46ff-4a06-98d3-0c7d262e1f07';
-    static const String apiKeyOcrStaging = '49a000e6-0385-4d26-bfef-3ead996b1f6c';
-    static const String apiKeyOcrProduction = '0b8582b8-3dcc-449f-be42-c4c49bc46b1c';
-    static const String linkPdf = '[baseApiUrlStaging]/termsOfUseAndPrivacyPolicies';
+  static const String baseApiUrlStaging = 'https://admin.dev.caveo.com.br';
+  static const String baseApiUrlProduction = 'https://admin.dev.caveo.com.br';
+  static const String baseAdminUrlProduction = 'https://admin.caveo.com.br';
+  static const String baseApiBankingAccountsStaging =
+      'https://api.dev.caveo.com.br/caveo-banking-accounts';
+  static const String baseApiBankingAccountsProduction =
+      'https://api.dev.caveo.com.br/caveo-banking-accounts';
+  static const String baseApiBankingTransfersStaging =
+      'https://api.dev.caveo.com.br/caveo-banking-transactions';
+  static const String baseApiBankingTransfersProduction =
+      'https://api.dev.caveo.com.br/caveo-banking-transactions';
+  static const String apiKeyFaceReconStaging =
+      '95ffca18-9345-41c6-b6b8-f4eb7f4d37c5';
+  static const String apiKeyFaceReconProduction =
+      'b59dba62-7cc1-4275-9352-37846dd0b129';
+  static const String apiKeyDeviceScanStaging =
+      '46e0cdba-1b34-4821-966a-0b022a24cabb';
+  static const String apiKeyDeviceScanProduction =
+      'b59dba62-7cc1-4275-9352-37846dd0b129';
+  static const String baseApiCommunicationServiceStaging =
+      'https://api.dev.caveo.com.br/communication-service';
+  static const String baseApiCommunicationServiceProduction =
+      'https://api.dev.caveo.com.br/communication-service';
+  static const String baseApiPainelAdminApiStaging =
+      'https://api.dev.caveo.com.br/painel-admin-api/api';
+  static const String baseApiPainelAdminApiProduction =
+      'https://api.dev.caveo.com.br/painel-admin-api/api';
+  static const String baseApiAccountingStaging = 'http://localhost:3060';
+  static const String baseApiAccountingProduction =
+      'https://api.dev.caveo.com.br/caveo-accounting';
+  static const String apiKeyFaceReconAccountAuthorizationStaging =
+      '23feb744-9cfb-4901-99d6-08d7caf88ec2';
+  static const String apiKeyFaceReconAccountAuthorizationProduction =
+      'b3f6d6a4-46ff-4a06-98d3-0c7d262e1f07';
+  static const String apiKeyOcrStaging = '49a000e6-0385-4d26-bfef-3ead996b1f6c';
+  static const String apiKeyOcrProduction =
+      '0b8582b8-3dcc-449f-be42-c4c49bc46b1c';
+  static const String linkPdf =
+      '[baseApiUrlStaging]/termsOfUseAndPrivacyPolicies';
   static const String privacyPolicy =
       '$linkPdf/Politica_de_Privacidade_CAVEO_Versao4_12-11-2024.pdf';
   static const String stripeSuccessParam = '/successful-subscription-renewal';
@@ -310,7 +326,8 @@ class Constants {
       '$_svgImagesPath/ic_file_uploaded_success.svg';
   static const String icUploadedFileError =
       '$_svgImagesPath/ic_file_uploaded_error.svg';
-  static const String icCurrencyExchange = '$_svgImagesPath/ic_currency_exchange.svg';
+  static const String icCurrencyExchange =
+      '$_svgImagesPath/ic_currency_exchange.svg';
   static const String icPayTaxes = '$_svgImagesPath/ic_pay_taxes.svg';
   static const String icTimer = '$_svgImagesPath/ic_timer.svg';
   //Animations

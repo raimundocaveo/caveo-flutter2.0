@@ -94,6 +94,7 @@ void main() {
         firebaseIosProjectId: 'firebaseIosProjectId',
         firebaseIosStorageBucket: 'firebaseIosStorageBucket',
         firebaseIosBundleId: 'firebaseIosBundleId',
+        mixpanelToken: 'mixpanelToken',
       );
       // dev é válido, então não lança exceção
       expect(() => config.validate(), returnsNormally);
@@ -135,6 +136,7 @@ void main() {
         firebaseIosProjectId: 'firebaseIosProjectId',
         firebaseIosStorageBucket: 'firebaseIosStorageBucket',
         firebaseIosBundleId: 'firebaseIosBundleId',
+        mixpanelToken: 'mixpanelToken',
       );
       expect(() => config.validate(), throwsStateError);
     });
@@ -175,6 +177,7 @@ void main() {
         firebaseIosProjectId: 'firebaseIosProjectId',
         firebaseIosStorageBucket: 'firebaseIosStorageBucket',
         firebaseIosBundleId: 'firebaseIosBundleId',
+        mixpanelToken: 'mixpanelToken',
       );
       expect(() => config.validate(), throwsStateError);
     });
@@ -215,6 +218,7 @@ void main() {
         firebaseIosProjectId: 'firebaseIosProjectId',
         firebaseIosStorageBucket: 'firebaseIosStorageBucket',
         firebaseIosBundleId: 'firebaseIosBundleId',
+        mixpanelToken: 'mixpanelToken',
       );
       expect(() => config.validate(), throwsStateError);
     });

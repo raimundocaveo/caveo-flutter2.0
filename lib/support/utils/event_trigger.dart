@@ -3,7 +3,7 @@ import 'package:firebase_in_app_messaging/firebase_in_app_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 
-import 'constants.dart';
+import '../../config/config_provider.dart';
 
 enum Event {
   //Gerais
@@ -99,8 +99,15 @@ class EventTrigger {
     String? company,
     String? id,
   }) async {
-    final mixpanel = await Mixpanel.init(Constants.mixPanelToken, trackAutomaticEvents: true);
+    final mixpanel = await Mixpanel.init(
+      ConfigProvider.instance.mixpanelToken,
+      trackAutomaticEvents: true,
+    );
 
+    // Mixpanel: sempre envia eventos (debug e release)
+    await mixpanel.track(event.name, properties: parameters);
+
+    // Firebase e identificação: apenas em release
     if (!kDebugMode) {
       if (name != null && email != null) {
         final distinctId = await mixpanel.getDistinctId();
@@ -111,10 +118,11 @@ class EventTrigger {
         mixpanel.getPeople().set('\$company', company);
       }
 
-      await mixpanel.track(event.name, properties: parameters);
       await FirebaseAnalytics.instance.logEvent(
         name: event.name,
-        parameters: parameters?.map((key, value) => MapEntry(key, value as Object)),
+        parameters: parameters?.map(
+          (key, value) => MapEntry(key, value as Object),
+        ),
       );
       await FirebaseInAppMessaging.instance.triggerEvent(event.name);
     }

@@ -25,5 +25,6 @@
   "FIREBASE_IOS_MESSAGING_SENDER_ID": "1049058299183",
   "FIREBASE_IOS_PROJECT_ID": "caveo-app-notification",
   "FIREBASE_IOS_STORAGE_BUCKET": "caveo-app-notification.firebasestorage.app",
-  "FIREBASE_IOS_BUNDLE_ID": "br.com.caveo.caveoapp"
+  "FIREBASE_IOS_BUNDLE_ID": "br.com.caveo.caveoapp",
+  "MIXPANEL_TOKEN": "7c7168e6bc1b88aefbe3af5f7ceb2622"
 }

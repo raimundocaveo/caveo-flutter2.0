@@ -22,9 +22,9 @@ class ApiProvider {
 
     _dio = dio ?? Dio(baseOptions);
 
-    _dio.interceptors.add(ApiLoggingInterceptor(
-      sessionManager: SessionManager.instance,
-    ));
+    _dio.interceptors.add(
+      ApiLoggingInterceptor(sessionManager: SessionManager.instance),
+    );
 
     TokenExpiredDioException(
       _dio,
@@ -49,7 +49,8 @@ class ApiProvider {
     };
     _dio.options.method = endpoint.method.name;
     _dio.options.queryParameters = endpoint.queryParameters ?? {};
-    _dio.options.baseUrl = ApiHost.baseURL;
+    // Para endpoints externos, não usar baseUrl (path já é URL completa)
+    _dio.options.baseUrl = endpoint.external == true ? '' : ApiHost.baseURL;
     _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;
     _dio.options.responseType = responseType ?? ResponseType.json;
 
@@ -79,13 +80,12 @@ class ApiProvider {
     }
   }
 
-  Future<dynamic> requestAsync({
-    required Endpoint endpoint,
-  }) async {
+  Future<dynamic> requestAsync({required Endpoint endpoint}) async {
     _dio.options.method = endpoint.method.name;
     _dio.options.headers = await ApiHost.sessionHeaders;
     _dio.options.queryParameters = endpoint.queryParameters ?? {};
-    _dio.options.baseUrl = ApiHost.baseURL;
+    // Para endpoints externos, não usar baseUrl (path já é URL completa)
+    _dio.options.baseUrl = endpoint.external == true ? '' : ApiHost.baseURL;
     _dio.options.contentType = endpoint.contentType ?? ContentType.json.value;
     _dio.options.responseType = ResponseType.json;
 

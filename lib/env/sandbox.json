@@ -1,7 +1,7 @@
 {
   "ENV": "sandbox",
-  "BASE_URL": "http://localhost:3000",
-  "BASE_ADMIN_URL": "http://localhost:3000",
+  "BASE_URL": "https://admin.sandbox.caveo.com.br",
+  "BASE_ADMIN_URL": "https://admin.sandbox.caveo.com.br",
   "BASE_API_BANKING_ACCOUNTS": "https://api.sandbox.caveo.com.br/caveo-banking-accounts",
   "BASE_API_BANKING_TRANSFERS": "https://api.sandbox.caveo.com.br/caveo-banking-transactions",
   "API_KEY_FACE_RECON": "95ffca18-9345-41c6-b6b8-f4eb7f4d37c5",
@@ -25,5 +25,7 @@
   "FIREBASE_IOS_MESSAGING_SENDER_ID": "219733502148",
   "FIREBASE_IOS_PROJECT_ID": "caveo-app-development",
   "FIREBASE_IOS_STORAGE_BUCKET": "caveo-app-development.firebasestorage.app",
-  "FIREBASE_IOS_BUNDLE_ID": "br.com.caveo.caveoapp.sandbox"
+  "FIREBASE_IOS_BUNDLE_ID": "br.com.caveo.caveoapp.sandbox",
+  "MIXPANEL_TOKEN": "5a5815879d4f7f12e9409b87572e6a40"
+
 }

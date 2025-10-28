@@ -60,6 +60,9 @@ class AppConfig {
   final String firebaseIosStorageBucket;
   final String firebaseIosBundleId;
 
+  // Mixpanel token
+  final String mixpanelToken;
+
   /// Construtor da configuração
   const AppConfig({
     required this.env,
@@ -86,6 +89,7 @@ class AppConfig {
     required this.firebaseIosProjectId,
     required this.firebaseIosStorageBucket,
     required this.firebaseIosBundleId,
+    required this.mixpanelToken,
   });
 
   /// Cria configuração a partir de um Map (ex: JSON)
@@ -120,7 +124,7 @@ class AppConfig {
     final firebaseIosProjectId = map['FIREBASE_IOS_PROJECT_ID'] ?? '';
     final firebaseIosStorageBucket = map['FIREBASE_IOS_STORAGE_BUCKET'] ?? '';
     final firebaseIosBundleId = map['FIREBASE_IOS_BUNDLE_ID'] ?? '';
-
+    final mixpanelToken = map['MIXPANEL_TOKEN'] ?? '';
     final env = Environment.values.firstWhere(
       (e) => e.name.toLowerCase() == envStr,
       orElse: () => Environment.develop,
@@ -151,6 +155,7 @@ class AppConfig {
       firebaseIosProjectId: firebaseIosProjectId,
       firebaseIosStorageBucket: firebaseIosStorageBucket,
       firebaseIosBundleId: firebaseIosBundleId,
+      mixpanelToken: mixpanelToken,
     );
   }
 
@@ -217,6 +222,9 @@ class AppConfig {
     if (ipInfoToken.isEmpty) {
       throw StateError('IP_INFO_TOKEN inválido: $ipInfoToken');
     }
+    if (mixpanelToken.isEmpty || mixpanelToken.length < 20) {
+      throw StateError('MIXPANEL_TOKEN inválido: $mixpanelToken');
+    }
   }
 
   /// Cria configuração a partir das variáveis passadas via dart-define
@@ -281,6 +289,23 @@ class AppConfig {
       orElse: () => Environment.develop,
     );
 
+    // Tenta obter token do dart-define, com fallback por ambiente se necessário
+    var mixpanelToken = String.fromEnvironment('MIXPANEL_TOKEN');
+    if (mixpanelToken.isEmpty) {
+      // Fallback para tokens padrão por ambiente (usado quando dart-define não funciona)
+      switch (env) {
+        case Environment.production:
+          mixpanelToken = '7c7168e6bc1b88aefbe3af5f7ceb2622';
+          break;
+        case Environment.local:
+        case Environment.develop:
+        case Environment.sandbox:
+        case Environment.staging:
+          mixpanelToken = '5a5815879d4f7f12e9409b87572e6a40';
+          break;
+      }
+    }
+
     final config = AppConfig(
       env: env,
       baseUrl: Uri.parse(base),
@@ -306,6 +331,7 @@ class AppConfig {
       firebaseIosProjectId: firebaseIosProjectId,
       firebaseIosStorageBucket: firebaseIosStorageBucket,
       firebaseIosBundleId: firebaseIosBundleId,
+      mixpanelToken: mixpanelToken,
     );
     config.validate();
     return config;
