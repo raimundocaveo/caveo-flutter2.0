@@ -4,62 +4,62 @@ on:
     branches:
       - CHA/bump-flutter
   workflow_dispatch:
-      inputs:
-        version_type:
-            description: 'Version bump type'
-            required: false
-            default: 'patch'
-            type: choice
-            options:
-              - 'major'
-              - 'minor'
-              - 'patch'
-        flavor:
-                description: "Build flavor"
-                required: true
-                type: choice
-                options:
-                  - 'sandbox'
-                  - 'production'
-                  - 'staging'
-                  - 'develop'
-                  - 'internal'
-        track:
-                description: "Google Play track"
-                required: true
-                type: choice
-                options:
-                  - 'internal'
-                  - 'alpha'
-                  - 'beta'
-                  - 'production'
+    inputs:
+      version_type:
+        description: "Version bump type"
+        required: false
+        default: "patch"
+        type: choice
+        options:
+          - "major"
+          - "minor"
+          - "patch"
+      flavor:
+        description: "Build flavor"
+        required: true
+        type: choice
+        options:
+          - "sandbox"
+          - "production"
+          - "staging"
+          - "develop"
+          - "internal"
+      track:
+        description: "Google Play track"
+        required: true
+        type: choice
+        options:
+          - "internal"
+          - "alpha"
+          - "beta"
+          - "production"
   workflow_call:
-      inputs:
-        version_type:
-            description: "Version bump type"
-            required: true
-            type: string
-        flavor:
-            description: "Build flavor"
-            required: true
-            type: string
-        track:
-            description: "Play Store track"
-            required: true
-            type: string
-        skip_upload:
-            description: "Skip upload to Play Store (build only)"
-            required: false
-            type: boolean
-            default: false
+    inputs:
+      version_type:
+        description: "Version bump type"
+        required: true
+        type: string
+      flavor:
+        description: "Build flavor"
+        required: true
+        type: string
+      track:
+        description: "Play Store track"
+        required: true
+        type: string
+      skip_upload:
+        description: "Skip upload to Play Store (build only)"
+        required: false
+        type: boolean
+        default: false
 
 env:
-    FLUTTER_VERSION: "3.35.5"
-    JAVA_VERSION: "17"
-    AWS_REGION: "us-east-1"
-    FLAVOR: ${{ inputs.flavor }}
-    GOOGLE_PLAY_TRACK: ${{ inputs.track }}
-    SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+  FLUTTER_VERSION: "3.35.5"
+  JAVA_VERSION: "17"
+  AWS_REGION: "us-east-1"
+  FLAVOR: ${{ inputs.flavor }}
+  GOOGLE_PLAY_TRACK: ${{ inputs.track }}
+  SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
 jobs:
   # ========================================
@@ -72,10 +72,9 @@ jobs:
       id-token: write
       contents: read
     steps:
-
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
-     
+
       - name: 🔐 Load secrets based on flavor
         id: secrets
         run: |
@@ -118,7 +117,7 @@ jobs:
               exit 1
               ;;
           esac
-          
+
           echo "✅ Secrets loaded from GitHub Secrets"
 
       - name: Get current version
@@ -147,7 +146,7 @@ jobs:
           NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
           echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
           echo "New version: $NEW_VERSION"
-          
+
       - name: Get package name
         id: package_name
         run: |
@@ -170,12 +169,12 @@ jobs:
           esac
           echo "package_name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
           echo "Package name: $PACKAGE_NAME"
-    
+
       - name: Update pubspec.yaml version
         run: |
           sed -i "s/^version:.*/version: ${{ steps.new_version.outputs.version }}/" pubspec.yaml
           cat pubspec.yaml | grep "^version:"
-      
+
       - name: 🔍 Debug Info
         run: |
           echo "🔍 DEBUG INFORMATION:"
@@ -186,12 +185,12 @@ jobs:
           echo "Conteúdo da raiz:"
           ls -la
           [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado" || echo "❌ pubspec.yaml não encontrado"
-          [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"      
+          [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"
 
       - name: ☕ Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: "temurin"
           java-version: ${{ env.JAVA_VERSION}}
           cache: gradle
 
@@ -199,12 +198,12 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: 'stable'
+          channel: "stable"
           cache: true
-      
+
       - name: Decode keystore
         run: |
-           printf '%s' "$KEYSTORE_BASE64" | base64 -di > android/keystore/upload-keystore.jks
+          printf '%s' "$KEYSTORE_BASE64" | base64 -di > android/keystore/upload-keystore.jks
 
       - name: Create key.properties
         run: |
@@ -213,17 +212,17 @@ jobs:
           keyPassword=$KEY_PASSWORD
           keyAlias=$KEY_ALIAS
           storeFile=keystore/upload-keystore.jks
-          EOF    
-      
+          EOF
+
       - name: Decode Google Play service account
         run: |
           echo "$PLAY_STORE_CONFIG_JSON" > android/play-store-credentials.json
-          
+
       - name: 🤖 Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-            api-level: 26
-            build-tools: 26.0.0    
+          api-level: 26
+          build-tools: 26.0.0
 
       - name: 🔧 Generate local.properties
         run: |
@@ -239,7 +238,7 @@ jobs:
             echo "✅ Atualizando local.properties"
             sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH
           fi
-          cat $LOCAL_PROPERTIES_PATH      
+          cat $LOCAL_PROPERTIES_PATH
 
       - name: 🔧 Setup Project & Build
         run: |
@@ -264,23 +263,23 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           platform: android
           args: --flavor=${{ env.FLAVOR }} --target=lib/main_${{ env.FLAVOR }}.dart --artifact=aab
-      
+
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
           path: android/app/build/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
           retention-days: 30
-          
+
       - name: 🚀 Upload to Google Play
         uses: r0adkll/upload-google-play@v1
         with:
-          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: ${{ secrets.ANDROID_PACKAGE_NAME }}
+          serviceAccountJsonPlainText: ${{ env.PLAY_STORE_CONFIG_JSON }}
+          packageName: ${{ steps.package_name.outputs.package_name }}
           releaseFiles: app-${{ env.FLAVOR }}-release.aab
           track: ${{ env.GOOGLE_PLAY_TRACK }}
           status: completed
-      
+
       - name: Commit version bump
         if: success()
         run: |
@@ -289,25 +288,6 @@ jobs:
           git add pubspec.yaml
           git commit -m "chore: bump Android version to ${{ steps.new_version.outputs.version }} for ${{ inputs.flavor }}"
           git push
-
-      - name: Create GitHub Release
-        if: inputs.flavor == 'production' && inputs.track == 'production' && !inputs.skip_upload
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: android-v${{ steps.new_version.outputs.version }}
-          release_name: Android ${{ steps.new_version.outputs.version }}
-          body: |
-            ## Android Release - ${{ inputs.flavor }}
-
-            **Version:** ${{ steps.new_version.outputs.version }}
-            **Flavor:** ${{ inputs.flavor }}
-            **Track:** ${{ inputs.track }}
-
-            Deployed to Google Play Store ✅
-          draft: false
-          prerelease: false
 
       - name: Clean up secrets
         if: always()
@@ -329,6 +309,3 @@ jobs:
           echo "=========================================="
           echo "Check Google Play Console for processing status"
           echo "=========================================="
-
-      
-            
