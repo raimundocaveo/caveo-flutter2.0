@@ -3,7 +3,6 @@ import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:provider/provider.dart';
 
 import '../features/auth/services/auth_storage.dart';
-import '../features/force_update/force_update_factory.dart';
 import '../features/geolocation/data/services/geolocator_service_impl.dart';
 import '../features/splash/ui/splash_screen.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
