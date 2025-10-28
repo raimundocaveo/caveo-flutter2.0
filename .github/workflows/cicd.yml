@@ -23,6 +23,7 @@ on:
                   - 'production'
                   - 'staging'
                   - 'develop'
+                  - 'internal'
         track:
                 description: "Google Play track"
                 required: true
@@ -74,33 +75,42 @@ jobs:
 
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::891376990979:role/github-ecr
-          aws-region: ${{ env.AWS_REGION }}
      
-      - name: Retrieve secrets from AWS Secrets Manager
+      - name: 🔐 Load secrets based on flavor
         id: secrets
         run: |
-          # Determinar o secret ID baseado no flavor
           case "${{ env.FLAVOR }}" in
             "staging")
-              SECRET_ID="stg-caveo-flutter/android/credentials"
               echo "🎯 Using STAGING secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.STG_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=${{ secrets.STG_KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+              echo "KEY_ALIAS=${{ secrets.STG_KEY_ALIAS }}" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=${{ secrets.STG_KEY_PASSWORD }}" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.STG_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
               ;;
             "sandbox")
-              SECRET_ID="sb-caveo-flutter/android/credentials"
               echo "🎯 Using SANDBOX secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.SB_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=${{ secrets.SB_KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+              echo "KEY_ALIAS=${{ secrets.SB_KEY_ALIAS }}" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=${{ secrets.SB_KEY_PASSWORD }}" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.SB_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
               ;;
             "production")
-              SECRET_ID="caveo-flutter/android/credentials"
               echo "🎯 Using PRODUCTION secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.PROD_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=${{ secrets.PROD_KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+              echo "KEY_ALIAS=${{ secrets.PROD_KEY_ALIAS }}" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=${{ secrets.PROD_KEY_PASSWORD }}" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.PROD_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
               ;;
             "develop")
-              SECRET_ID="caveo-flutter/android/credentials"
-              echo "🎯 Using DEVELOP secrets (same as production)"
+              echo "🎯 Using DEVELOP secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.DEV_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=${{ secrets.DEV_KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+              echo "KEY_ALIAS=${{ secrets.DEV_KEY_ALIAS }}" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=${{ secrets.DEV_KEY_PASSWORD }}" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.DEV_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
               ;;  
             *)
               echo "❌ Unknown flavor: ${{ env.FLAVOR }}"
@@ -108,28 +118,8 @@ jobs:
               exit 1
               ;;
           esac
-    
-          echo "🔍 Fetching secrets from: $SECRET_ID"
-
-
-          # Fetch Android secrets
-          ANDROID_SECRETS=$(aws secretsmanager get-secret-value \
-          --secret-id $SECRET_ID \
-          --query SecretString --output text)
-
-          if [ $? -ne 0 ] || [ -z "$ANDROID_SECRETS" ]; then
-            echo "❌ Failed to retrieve secrets from $SECRET_ID"
-            exit 1
-          fi
-
-          # Parse and export secrets
-          echo "KEYSTORE_BASE64=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_BASE64')" >> $GITHUB_ENV
-          echo "KEYSTORE_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEYSTORE_PASSWORD')" >> $GITHUB_ENV
-          echo "KEY_ALIAS=$(echo $ANDROID_SECRETS | jq -r '.KEY_ALIAS')" >> $GITHUB_ENV
-          echo "KEY_PASSWORD=$(echo $ANDROID_SECRETS | jq -r '.KEY_PASSWORD')" >> $GITHUB_ENV
-          echo "PLAY_STORE_CONFIG_JSON=$(echo $ANDROID_SECRETS | jq -r '.PLAY_STORE_CONFIG_JSON')" >> $GITHUB_ENV
-
-          echo "✅ Android secrets retrieved from AWS Secrets Manager"  
+          
+          echo "✅ Secrets loaded from GitHub Secrets"
 
       - name: Get current version
         id: current_version
