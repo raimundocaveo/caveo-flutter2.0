@@ -1,4 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../design-system/tokens.dart';
 
 class WelcomeBackgroundImage extends StatelessWidget {
   final String imagePath;
@@ -14,7 +17,9 @@ class WelcomeBackgroundImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned.fill(
-      child: Stack(
+      child: Container(
+        color: Tokens.colors.darkBackground.s500,
+        child: Stack(
         fit: StackFit.expand,
         children: [
           AnimatedSwitcher(
@@ -41,16 +46,21 @@ class WelcomeBackgroundImage extends StatelessWidget {
                 const Color(0xFF1E3A8A).withOpacity(0.4),
                 BlendMode.overlay,
               ),
-              child: Image.asset(
-                imagePath,
+              child: CachedNetworkImage(
+                imageUrl: imagePath,
                 key: ValueKey<int>(current),
                 fit: BoxFit.cover,
-                gaplessPlayback: true,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                errorWidget: (context, url, error) => const Center(
+                  child: Icon(Icons.error, color: Colors.white),
+                ),
               ),
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 }

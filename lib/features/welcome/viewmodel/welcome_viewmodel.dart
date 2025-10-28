@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
@@ -13,9 +14,9 @@ class WelcomeViewModel extends ChangeNotifier {
   ];
 
   final List<String> imageList = [
-    'assets/images/png/welcome_screen_1.png',
-    'assets/images/png/welcome_screen_2.png',
-    'assets/images/png/welcome_screen_3.png',
+    'https://caveo-static.pages.dev/images/welcome_screen_1.png',
+    'https://caveo-static.pages.dev/images/welcome_screen_2.png',
+    'https://caveo-static.pages.dev/images/welcome_screen_3.png',
   ];
 
   int _current = 0;
@@ -57,7 +58,10 @@ class WelcomeViewModel extends ChangeNotifier {
 
   void preloadImages(BuildContext context) {
     for (final imagePath in imageList) {
-      precacheImage(AssetImage(imagePath), context);
+      precacheImage(
+        CachedNetworkImageProvider(imagePath),
+        context,
+      );
     }
   }
 }
