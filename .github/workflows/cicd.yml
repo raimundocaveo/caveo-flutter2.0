@@ -262,7 +262,7 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           platform: android
-          args: --flavor=${{ env.FLAVOR }} --target=lib/main_${{ env.FLAVOR }}.dart --artifact=aab
+          args: --flavor=${{ env.FLAVOR }} --target=lib/main.dart --artifact=aab
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
