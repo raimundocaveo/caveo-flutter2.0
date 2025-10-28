@@ -23,6 +23,7 @@ on:
                   - 'production'
                   - 'staging'
                   - 'develop'
+                  - 'internal'
         track:
                 description: "Google Play track"
                 required: true
@@ -86,8 +87,6 @@ jobs:
               echo "KEY_ALIAS=${{ secrets.STG_KEY_ALIAS }}" >> $GITHUB_ENV
               echo "KEY_PASSWORD=${{ secrets.STG_KEY_PASSWORD }}" >> $GITHUB_ENV
               echo "PLAY_STORE_CONFIG_JSON=${{ secrets.STG_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
-              echo "ANDROID_PACKAGE_NAME=${{ secrets.STG_ANDROID_PACKAGE_NAME }}" >> $GITHUB_ENV
-              echo "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON=${{ secrets.STG_GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}" >> $GITHUB_ENV
               ;;
             "sandbox")
               echo "🎯 Using SANDBOX secrets"
@@ -96,8 +95,6 @@ jobs:
               echo "KEY_ALIAS=${{ secrets.SB_KEY_ALIAS }}" >> $GITHUB_ENV
               echo "KEY_PASSWORD=${{ secrets.SB_KEY_PASSWORD }}" >> $GITHUB_ENV
               echo "PLAY_STORE_CONFIG_JSON=${{ secrets.SB_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
-              echo "ANDROID_PACKAGE_NAME=${{ secrets.SB_ANDROID_PACKAGE_NAME }}" >> $GITHUB_ENV
-              echo "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON=${{ secrets.SB_GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}" >> $GITHUB_ENV
               ;;
             "production")
               echo "🎯 Using PRODUCTION secrets"
@@ -106,8 +103,6 @@ jobs:
               echo "KEY_ALIAS=${{ secrets.PROD_KEY_ALIAS }}" >> $GITHUB_ENV
               echo "KEY_PASSWORD=${{ secrets.PROD_KEY_PASSWORD }}" >> $GITHUB_ENV
               echo "PLAY_STORE_CONFIG_JSON=${{ secrets.PROD_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
-              echo "ANDROID_PACKAGE_NAME=${{ secrets.PROD_ANDROID_PACKAGE_NAME }}" >> $GITHUB_ENV
-              echo "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON=${{ secrets.PROD_GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}" >> $GITHUB_ENV
               ;;
             "develop")
               echo "🎯 Using DEVELOP secrets"
@@ -116,8 +111,6 @@ jobs:
               echo "KEY_ALIAS=${{ secrets.DEV_KEY_ALIAS }}" >> $GITHUB_ENV
               echo "KEY_PASSWORD=${{ secrets.DEV_KEY_PASSWORD }}" >> $GITHUB_ENV
               echo "PLAY_STORE_CONFIG_JSON=${{ secrets.DEV_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
-              echo "ANDROID_PACKAGE_NAME=${{ secrets.DEV_ANDROID_PACKAGE_NAME }}" >> $GITHUB_ENV
-              echo "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON=${{ secrets.DEV_GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}" >> $GITHUB_ENV
               ;;  
             *)
               echo "❌ Unknown flavor: ${{ env.FLAVOR }}"
