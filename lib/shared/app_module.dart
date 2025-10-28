@@ -20,6 +20,7 @@ import '../features/user/data/repository/user_repository_impl.dart';
 import '../features/user/services/user_storage.dart';
 import '../features/user/services/user_storage_impl.dart';
 import '../features/v2/onboarding/providers/onboarding_providers.dart';
+import '../features/welcome/providers/welcome_provider.dart';
 import '../support/utils/push_notification.dart';
 import '../support/utils/session_manager.dart';
 import 'caveo_app.dart';
@@ -161,6 +162,7 @@ class AppModule extends StatelessWidget {
         Provider<ContactButtonViewModel>(
           create: (context) => ContactButtonViewModel(),
         ),
+        ...WelcomeProviders().execute(),
       ],
       child: const CaveoApp(),
     );

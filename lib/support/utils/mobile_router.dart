@@ -143,8 +143,9 @@ class MobileRouter {
           arguments != null ? arguments['session'] as String? : null;
       final temporaryPassword =
           arguments != null ? arguments['temporaryPassword'] as String? : null;
-      final isNewPasswordRequired =
-          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
 
       final otp = arguments != null ? arguments['otp'] as bool? : false;
 
@@ -165,11 +166,13 @@ class MobileRouter {
       final otp = arguments != null ? arguments['otp'] as bool? : false;
       final temporaryPassword =
           arguments != null ? arguments['temporaryPassword'] as String? : null;
-      final isNewPasswordRequired =
-          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
-      final isForgotPasswordLegacy =
-          arguments != null ? arguments['isForgotPasswordLegacy'] as bool? : false;
-      
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
+      final isForgotPasswordLegacy = arguments != null
+          ? arguments['isForgotPasswordLegacy'] as bool?
+          : false;
+
       return ChangePasswordSuccessScreen(
         email: email,
         session: session,
