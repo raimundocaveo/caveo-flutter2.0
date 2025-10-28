@@ -1,7 +1,7 @@
 {
   "ENV": "sandbox",
-  "BASE_URL": "http://localhost:3000",
-  "BASE_ADMIN_URL": "http://localhost:3000",
+  "BASE_URL": "https://admin.sandbox.caveo.com.br",
+  "BASE_ADMIN_URL": "https://admin.sandbox.caveo.com.br",
   "BASE_API_BANKING_ACCOUNTS": "https://api.sandbox.caveo.com.br/caveo-banking-accounts",
   "BASE_API_BANKING_TRANSFERS": "https://api.sandbox.caveo.com.br/caveo-banking-transactions",
   "API_KEY_FACE_RECON": "95ffca18-9345-41c6-b6b8-f4eb7f4d37c5",
