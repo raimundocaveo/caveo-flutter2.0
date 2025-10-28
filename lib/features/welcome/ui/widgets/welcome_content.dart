@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../design-system/tokens.dart';
+
 class WelcomeContent extends StatelessWidget {
   final Widget carousel;
   final Widget pageIndicators;
@@ -17,17 +19,17 @@ class WelcomeContent extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: SafeArea(
         maintainBottomViewPadding: true,
-        minimum: const EdgeInsets.only(
-          top: 16,
-          left: 16,
-          right: 16,
-          bottom: 48,
+        minimum: EdgeInsets.only(
+          top: Tokens.spacing.s16,
+          left: Tokens.spacing.s16,
+          right: Tokens.spacing.s16,
+          bottom: Tokens.spacing.s48,
         ),
         child: Column(
           children: [
             Expanded(child: carousel),
             pageIndicators,
-            const SizedBox(height: 16),
+            SizedBox(height: Tokens.spacing.s16),
             button,
           ],
         ),

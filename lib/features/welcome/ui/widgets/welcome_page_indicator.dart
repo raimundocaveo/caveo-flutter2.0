@@ -56,7 +56,6 @@ class WelcomePageIndicators extends StatelessWidget {
                         key: ValueKey<int>(progressVersion),
                         duration: progressDuration,
                         tween: Tween(begin: 0.0, end: 1.0),
-                        curve: Curves.linear,
                         onEnd: onProgressComplete,
                         builder: (context, value, child) {
                           return FractionallySizedBox(

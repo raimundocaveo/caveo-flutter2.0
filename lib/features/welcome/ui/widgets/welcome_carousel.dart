@@ -1,6 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../design-system/tokens.dart';
+
 class WelcomeCarousel extends StatelessWidget {
   final CarouselSliderController controller;
   final int itemCount;
@@ -22,7 +24,7 @@ class WelcomeCarousel extends StatelessWidget {
       itemBuilder: (context, index, realIndex) {
         return SizedBox.expand(
           child: Padding(
-            padding: const EdgeInsets.only(bottom: 24),
+            padding: EdgeInsets.only(bottom: Tokens.spacing.s24),
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Text(
