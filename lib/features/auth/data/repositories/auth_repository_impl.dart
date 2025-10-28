@@ -154,72 +154,34 @@ class AuthRepositoryImpl implements AuthRepository {
         return Failure(Exception('Authentication failed'));
       }
 
-      if (useCognitoAuth) {
-        final authResponse = await _painelAdminclient.post(
-          '/v3/auth/login',
-          body: {
-            'email': credentials.email,
-            'password': credentials.password,
-          },
-        );
+      final myselfResponse = await _apiClient.get('/v3/auth/myself');
 
-        final authResponseData = authResponse.getOrNull();
-
-        if (authResponseData == null || authResponse.isError()) {
-          return Failure(
-            Exception(authResponse.exceptionOrNull()),
-          );
-        }
-
-        final authDTO = AuthResponse(
-          avatar: authResponseData.data['data']['avatar'] ?? '',
-          crm: authResponseData.data['data']['crm'] ?? '',
-          email: credentials.email,
-          id: authResponseData.data['data']['id'].toString(),
-          name: authResponseData.data['data']['name'] ?? '',
-          resetPassword:
-              authResponseData.data['data']['resetPassword'] ?? false,
-          token: accessToken,
-          refreshToken: refreshToken,
-        );
-
-        return Success(authDTO);
-      } else {
-        try {
-          final myselfResponse = await _apiClient.get('/v3/auth/myself');
-
-          if (myselfResponse.isError()) {
-            return Failure(Exception('Failed to get user data'));
-          }
-
-          if (myselfResponse.isError()) {
-            return Failure(Exception('Failed to get user data'));
-          }
-
-          final myselfData = myselfResponse.getOrNull()?.data;
-
-          if (myselfData == null) {
-            return Failure(Exception('Invalid user data format'));
-          }
-
-          final authDTO = AuthResponse(
-            avatar: myselfData['avatar'] ?? '',
-            crm: myselfData['crm'] ?? '',
-            email: credentials.email,
-            id: myselfData['id']?.toString() ?? '',
-            name: myselfData['name'] ?? '',
-            resetPassword: myselfData['resetPassword'] ?? false,
-            token: accessToken,
-            refreshToken: refreshToken,
-          );
-
-          return Success(authDTO);
-        } on Exception catch (e) {
-          return Failure(e);
-        } on Object catch (e) {
-          return Failure(Exception('Unexpected error getting user data: $e'));
-        }
+      if (myselfResponse.isError()) {
+        return Failure(Exception('Failed to get user data'));
       }
+
+      if (myselfResponse.isError()) {
+        return Failure(Exception('Failed to get user data'));
+      }
+
+      final myselfData = myselfResponse.getOrNull()?.data;
+
+      if (myselfData == null) {
+        return Failure(Exception('Invalid user data format'));
+      }
+
+      final authDTO = AuthResponse(
+        avatar: myselfData['avatar'] ?? '',
+        crm: myselfData['crm'] ?? '',
+        email: credentials.email,
+        id: myselfData['id']?.toString() ?? '',
+        name: myselfData['name'] ?? '',
+        resetPassword: myselfData['resetPassword'] ?? false,
+        token: accessToken,
+        refreshToken: refreshToken,
+      );
+
+      return Success(authDTO);
     } on Exception catch (e) {
       return Failure(e);
     }
