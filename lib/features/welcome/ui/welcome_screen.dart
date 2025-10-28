@@ -10,9 +10,7 @@ class WelcomeScreen extends StatefulWidget {
   State<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
-class _WelcomeScreenState extends State<WelcomeScreen>
-    with SingleTickerProviderStateMixin {
-  // Constants
+class _WelcomeScreenState extends State<WelcomeScreen> {
   static const int _itemCount = 3;
   static const double _indicatorHeight = 2.0;
   static const double _indicatorSpacing = 8.0;
@@ -34,31 +32,16 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   int _current = 0;
   final CarouselSliderController _controller = CarouselSliderController();
 
-  late final AnimationController _animationController;
-  late final Animation<double> _fadeAnimation;
-
   @override
-  void initState() {
-    super.initState();
-
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 500),
-      vsync: this,
-    );
-
-    _fadeAnimation = CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeInOut,
-    );
-
-    // Start the animation immediately
-    _animationController.forward();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _preloadImages();
   }
 
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
+  void _preloadImages() {
+    for (final imagePath in imageList) {
+      precacheImage(AssetImage(imagePath), context);
+    }
   }
 
   void _onPageChanged(int index) {
@@ -66,10 +49,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       setState(() {
         _current = index;
       });
-
-      // Restart animation for image transition
-      _animationController.reset();
-      _animationController.forward();
     }
   }
 
@@ -88,12 +67,28 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
   Widget _buildBackgroundImage() {
     return Positioned.fill(
-      child: FadeTransition(
-        opacity: _fadeAnimation,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 700),
+        transitionBuilder: (Widget child, Animation<double> animation) {
+          return FadeTransition(
+            opacity: animation,
+            child: child,
+          );
+        },
+        layoutBuilder: (currentChild, previousChildren) {
+          return Stack(
+            fit: StackFit.expand,
+            children: <Widget>[
+              ...previousChildren,
+              if (currentChild != null) currentChild,
+            ],
+          );
+        },
         child: Image.asset(
           imageList[_current],
-          key: ValueKey<int>(_current), // Force rebuild on change
+          key: ValueKey<int>(_current),
           fit: BoxFit.cover,
+          gaplessPlayback: true,
         ),
       ),
     );
