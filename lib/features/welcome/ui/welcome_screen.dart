@@ -67,29 +67,40 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   Widget _buildBackgroundImage() {
     return Positioned.fill(
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 700),
-        transitionBuilder: (Widget child, Animation<double> animation) {
-          return FadeTransition(
-            opacity: animation,
-            child: child,
-          );
-        },
-        layoutBuilder: (currentChild, previousChildren) {
-          return Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              ...previousChildren,
-              if (currentChild != null) currentChild,
-            ],
-          );
-        },
-        child: Image.asset(
-          imageList[_current],
-          key: ValueKey<int>(_current),
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-        ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 700),
+            transitionBuilder: (Widget child, Animation<double> animation) {
+              return FadeTransition(
+                opacity: animation,
+                child: child,
+              );
+            },
+            layoutBuilder: (currentChild, previousChildren) {
+              return Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  ...previousChildren,
+                  if (currentChild != null) currentChild,
+                ],
+              );
+            },
+            child: ColorFiltered(
+              colorFilter: ColorFilter.mode(
+                const Color(0xFF1E3A8A).withOpacity(0.4),
+                BlendMode.overlay,
+              ),
+              child: Image.asset(
+                imageList[_current],
+                key: ValueKey<int>(_current),
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
