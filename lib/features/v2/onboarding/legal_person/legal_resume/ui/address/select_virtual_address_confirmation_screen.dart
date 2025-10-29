@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../design-system/tokens.dart';
@@ -194,9 +192,12 @@ class _SelectVirtualAddressConfirmationScreenState
       ),
       footer: ButtonWidget(
         text: 'Confirmar',
-        onPressed: () {
-          MixPanelEventAnalytics()
+        onPressed: () async {
+          await MixPanelEventAnalytics()
               .trackEvent(Event.clicou_confirmar_condicao_ev.name);
+
+          if(!context.mounted) return;
+
           viewModel
               .updateEnterpriseAddressType(EnterpriseAddressType.virtualCaveo);
 

@@ -26,12 +26,13 @@ class _PersonalIdentificationScreenState
   @override
   void initState() {
     super.initState();
+    MixPanelEventAnalytics().trackEvent(Event.visualizou_enviar_documentacao.name);
+
     viewModel =
         Provider.of<PersonalIdentificationViewModel>(context, listen: false);
 
     viewModel.selectFileCommand.addListener(_listenable);
     viewModel.kycCommand.addListener(_listenableOCR);
-    MixPanelEventAnalytics().trackEvent(Event.clicou_enviar_documentacao.name);
   }
 
   void _listenable() {
