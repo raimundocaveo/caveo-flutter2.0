@@ -24,23 +24,23 @@ class ForceUpdateView extends StatelessWidget {
         child: GradientBackground(
           child: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
+              padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(height: 64),
+                  SizedBox(height: Tokens.spacing.s64),
                   Text(
                     l10n.forceUpdateHasUpdatePendingLabel,
                     style: Tokens.typography.display01SemiBold
                         .copyWith(color: Tokens.colors.neutralLight.s500),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: Tokens.spacing.s16),
                   Text(
                     l10n.forceUpdateContinueUsingTheAppLabel,
                     style: Tokens.typography.paragraph01Regular
                         .copyWith(color: Tokens.colors.darkBackground.s100),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: Tokens.spacing.s16),
                   const Spacer(flex: 16),
                   ButtonWidget(
                     onPressed: viewModel.didTapUpdate,
