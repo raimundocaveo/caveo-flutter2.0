@@ -1,8 +1,9 @@
+import 'package:caveo/shared/services/survicate/survicate_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:survicate_sdk/survicate_sdk.dart';
 import 'package:survicate_sdk/user_trait.dart';
-import 'package:caveo/shared/services/survicate/survicate_service.dart';
+
 
 // Mock classes
 class MockSurvicateSdk extends Mock implements SurvicateSdk {}

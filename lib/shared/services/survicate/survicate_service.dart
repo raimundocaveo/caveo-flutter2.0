@@ -1,6 +1,8 @@
 import 'package:survicate_sdk/survicate_sdk.dart';
 import 'package:survicate_sdk/user_trait.dart';
 
+import '../logger/logger_service.dart';
+
 /// Serviço wrapper para o Survicate SDK
 ///
 /// Este serviço encapsula todas as funcionalidades do Survicate SDK,
@@ -51,56 +53,51 @@ class SurvicateService {
       return;
     }
 
-    try {
-      SurvicateSdk.initializeSdk();
-      _isInitialized = true;
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.initializeSdk(),
+      onSuccess: () => _isInitialized = true,
+      operationName: 'initialize',
+    );
   }
 
   /// Define a workspace key do Survicate programaticamente
   static void setWorkspaceKey(String workspaceKey) {
     if (workspaceKey.isEmpty) return;
 
-    try {
-      SurvicateSdk.setWorkspaceKey(workspaceKey);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.setWorkspaceKey(workspaceKey),
+      operationName: 'setWorkspaceKey',
+    );
   }
 
   /// Notifica o Survicate que o usuário entrou em uma tela
   static void enterScreen(String screenName) {
     if (screenName.isEmpty) return;
 
-    try {
-      SurvicateSdk.enterScreen(screenName);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.enterScreen(screenName),
+      operationName: 'enterScreen',
+    );
   }
 
   /// Notifica o Survicate que o usuário saiu de uma tela
   static void leaveScreen(String screenName) {
     if (screenName.isEmpty) return;
 
-    try {
-      SurvicateSdk.leaveScreen(screenName);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.leaveScreen(screenName),
+      operationName: 'leaveScreen',
+    );
   }
 
   /// Dispara um evento personalizado
   static void invokeEvent(String eventName) {
     if (eventName.isEmpty) return;
 
-    try {
-      SurvicateSdk.invokeEvent(eventName);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.invokeEvent(eventName),
+      operationName: 'invokeEvent',
+    );
   }
 
   /// Dispara um evento personalizado com propriedades adicionais
@@ -110,11 +107,11 @@ class SurvicateService {
   ) {
     if (eventName.isEmpty) return;
 
-    try {
-      SurvicateSdk.invokeEvent(eventName, eventProperties: properties);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () =>
+          SurvicateSdk.invokeEvent(eventName, eventProperties: properties),
+      operationName: 'invokeEventWithProperties',
+    );
   }
 
   /// Define uma característica (trait) do usuário
@@ -126,11 +123,10 @@ class SurvicateService {
   /// SurvicateService.setUserTrait(UserTrait.bool('isPremium', true));
   /// ```
   static void setUserTrait(UserTrait trait) {
-    try {
-      SurvicateSdk.setUserTrait(trait);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.setUserTrait(trait),
+      operationName: 'setUserTrait',
+    );
   }
 
   /// Define múltiplas características (traits) do usuário de uma vez
@@ -147,11 +143,10 @@ class SurvicateService {
   static void setUserTraits(List<UserTrait> traits) {
     if (traits.isEmpty) return;
 
-    try {
-      SurvicateSdk.setUserTraits(traits);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.setUserTraits(traits),
+      operationName: 'setUserTraits',
+    );
   }
 
   /// Define o locale do usuário
@@ -164,11 +159,10 @@ class SurvicateService {
   static void setLocale(String locale) {
     if (locale.isEmpty) return;
 
-    try {
-      SurvicateSdk.setLocale(locale);
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.setLocale(locale),
+      operationName: 'setLocale',
+    );
   }
 
   /// Reseta o SDK, removendo todas as informações do usuário
@@ -181,12 +175,11 @@ class SurvicateService {
   /// }
   /// ```
   static void reset() {
-    try {
-      SurvicateSdk.reset();
-      _isInitialized = false;
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () => SurvicateSdk.reset(),
+      onSuccess: () => _isInitialized = false,
+      operationName: 'reset',
+    );
   }
 
   /// Adiciona event listeners para eventos do Survicate
@@ -202,10 +195,10 @@ class SurvicateService {
   ///   super.initState();
   ///   _survicateListener = SurvicateService.addEventListeners(
   ///     onSurveyDisplayed: (event) {
-  ///       print('Survey exibida: ${event.surveyId}');
+  ///       debugPrint('Survey exibida: ${event.surveyId}');
   ///     },
   ///     onSurveyCompleted: (event) {
-  ///       print('Survey completada: ${event.surveyId}');
+  ///       debugPrint('Survey completada: ${event.surveyId}');
   ///     },
   ///   );
   /// }
@@ -217,10 +210,10 @@ class SurvicateService {
   /// }
   /// ```
   static SurvicateEventListener addEventListeners({
-    Function(SurveyDisplayedEvent)? onSurveyDisplayed,
-    Function(QuestionAnsweredEvent)? onQuestionAnswered,
-    Function(SurveyClosedEvent)? onSurveyClosed,
-    Function(SurveyCompletedEvent)? onSurveyCompleted,
+    void Function(SurveyDisplayedEvent)? onSurveyDisplayed,
+    void Function(QuestionAnsweredEvent)? onQuestionAnswered,
+    void Function(SurveyClosedEvent)? onSurveyClosed,
+    void Function(SurveyCompletedEvent)? onSurveyCompleted,
   }) {
     final listener = SurvicateEventListener(
       onSurveyDisplayed: onSurveyDisplayed,
@@ -237,29 +230,64 @@ class SurvicateService {
 
   /// Remove um event listener específico
   static void removeEventListener(SurvicateEventListener listener) {
-    try {
-      SurvicateSdk.removeSurvicateEventListener(listener);
-
-      if (_eventListener == listener) {
-        _eventListener = null;
-      }
-    } catch (_) {
-      // Ignora erros silenciosamente
-    }
+    _executeSafely(
+      operation: () {
+        SurvicateSdk.removeSurvicateEventListener(listener);
+        if (_eventListener == listener) {
+          _eventListener = null;
+        }
+      },
+      operationName: 'removeEventListener',
+    );
   }
 
   /// Remove o event listener global (se existir)
   static void removeDefaultEventListener() {
     if (_eventListener != null) {
-      try {
-        SurvicateSdk.removeSurvicateEventListener(_eventListener!);
-        _eventListener = null;
-      } catch (_) {
-        // Ignora erros silenciosamente
-      }
+      _executeSafely(
+        operation: () {
+          SurvicateSdk.removeSurvicateEventListener(_eventListener!);
+          _eventListener = null;
+        },
+        operationName: 'removeDefaultEventListener',
+      );
     }
   }
 
   /// Retorna se o SDK foi inicializado
   static bool get isInitialized => _isInitialized;
+
+  /// Executa uma operação de forma segura, capturando exceções
+  ///
+  /// Aplica o princípio DRY (Don't Repeat Yourself) centralizando
+  /// o tratamento de erros em um único lugar.
+  ///
+  /// [operation] - Função a ser executada
+  /// [onSuccess] - Callback opcional para executar em caso de sucesso
+  /// [operationName] - Nome da operação para logs
+  static void _executeSafely({
+    required void Function() operation,
+    void Function()? onSuccess,
+    required String operationName,
+  }) {
+    try {
+      operation();
+      onSuccess?.call();
+    } on Exception catch (error) {
+      // Loga erro específico usando LoggerService
+      LoggerService.error(
+        'Erro no Survicate [$operationName]: $error',
+        error: error,
+      );
+
+      // Em produção, pode enviar para analytics
+      // AnalyticsService.logError('survicate_error', error: error);
+    } on Error catch (error) {
+      // Captura erros não tratados (Error)
+      LoggerService.error(
+        'Erro crítico no Survicate [$operationName]: $error',
+        error: error,
+      );
+    }
+  }
 }
