@@ -208,9 +208,9 @@ jobs:
       - name: Create key.properties
         run: |
           cat > android/keystore/key.properties << EOF
-          storePassword=$KEYSTORE_PASSWORD
-          keyPassword=$KEY_PASSWORD
-          keyAlias=$KEY_ALIAS
+          storePassword=${{ env.KEYSTORE_PASSWORD }}
+          keyPassword=${{ env.KEY_PASSWORD }}
+          keyAlias=${{ env.KEY_ALIAS }}
           storeFile=keystore/upload-keystore.jks
           EOF
 
