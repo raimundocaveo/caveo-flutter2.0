@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../features/nps/model/nps.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 
@@ -23,7 +22,6 @@ class UserProfile extends ChangeNotifier {
   bool hasScheduling;
 
   BusinessProfile businessProfile;
-  Nps? nps;
   bool isFromSaoPaulo;
 
   UserProfile({
@@ -44,7 +42,6 @@ class UserProfile extends ChangeNotifier {
     required this.hasSubscription,
     required this.hasScheduling,
     required this.businessProfile,
-    this.nps,
     required this.isFromSaoPaulo,
   });
 
@@ -73,7 +70,6 @@ class UserProfile extends ChangeNotifier {
     hasSubscription = model.hasSubscription ?? false;
     hasScheduling = model.hasScheduling ?? false;
     businessProfile = model.businessProfile ?? BusinessProfile.companyOpening;
-    nps = model.nps;
     isFromSaoPaulo = model.isFromSaoPaulo ?? false;
 
     notifyListeners();

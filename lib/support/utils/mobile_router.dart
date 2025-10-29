@@ -41,8 +41,6 @@ import '../../features/natural_person_payers/ui/widgets/create/natural_person_pa
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_data_screen.dart';
 import '../../features/natural_person_payers/ui/widgets/create/natural_person_payer_resume_screen.dart';
 import '../../features/notifications/notifications_factory.dart';
-import '../../features/nps/model/nps_arguments.dart';
-import '../../features/nps/nps_factory.dart';
 import '../../features/onboarding/models/finished_form_arguments.dart';
 import '../../features/onboarding/models/form_arguments.dart';
 import '../../features/onboarding/onboarding_factory.dart';
@@ -425,14 +423,6 @@ class MobileRouter {
 
     //Select Bank
     SelectBankFactory.route: (_) => SelectBankFactory.selectBank(),
-
-    //NPS
-    NpsFactory.route: (context) {
-      final npsArguments =
-          ModalRoute.of(context)?.settings.arguments as NpsArguments;
-
-      return NpsFactory.nps(npsArguments: npsArguments);
-    },
 
     // Banking Routes
     BankingFactory.listTaxesRoute: (_) => BankingFactory.taxesList(),

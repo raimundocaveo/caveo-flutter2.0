@@ -16,7 +16,6 @@ import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../../../support/extensions/general_extensions.dart';
-import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../banking/models/taxes.dart';
@@ -32,7 +31,6 @@ import '../../digital_certificate/models/digital_certificate_models.dart';
 import '../../digital_certificate/use_cases/validate_digital_certificate_use_case.dart';
 import '../../invoice/data/repository/current_billing_repository.dart';
 import '../../notifications/use_cases/get_notifications_count_use_case.dart';
-import '../../nps/model/nps_arguments.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
 import '../../taxes/models/overdue_taxes.dart';
 import '../../taxes/use_cases/get_overdue_statements_use_case.dart';
@@ -501,7 +499,6 @@ class HomeViewModel extends HomeProtocol {
     if (_verifySubscription()) return;
 
     if (_verifyScheduling()) return;
-    if (verifyNextNps()) return;
 
     _verifyCompanyDigitalCertificate();
     verifyOverdueTaxes();
@@ -749,22 +746,6 @@ class HomeViewModel extends HomeProtocol {
     );
 
     onTapNotifications?.call();
-  }
-
-  @override
-  bool verifyNextNps() {
-    final nps = _profile?.nps;
-    final userId = _profile?.userId?.toInteger();
-
-    if (nps == null || userId == null || nps.show == false || userId == -1) {
-      return false;
-    }
-
-    final npsArguments = NpsArguments(nps: nps, userId: userId);
-
-    showNps?.call(npsArguments);
-
-    return true;
   }
 
   @override

@@ -1,4 +1,3 @@
-import '../../features/nps/model/nps_request.dart';
 import '../../features/scheduling/models/scheduling_request.dart';
 import '../../features/session/models/sign_in_request.dart';
 import '../setup/api_provider.dart';
@@ -12,7 +11,6 @@ abstract class ProfileRoutesProtocol {
   void scheduling({required SchedulingRequest schedulingRequest, Success? success, Failure? failure});
   void getWhatsAppUrl({Success? success, Failure? failure});
   void sendAgreement({required String date, Success? success, Failure? failure});
-  void sendNps({required NpsRequest npsRequest, Success? success, Failure? failure});
   Future<dynamic> getProfileAsync();
 }
 
@@ -112,18 +110,6 @@ class ProfileRoutes extends ProfileRoutesProtocol {
       data: {
         'date': date,
       },
-    );
-
-    _provider.request(endpoint: endpoint, success: success, failure: failure);
-  }
-
-  @override
-  void sendNps({required NpsRequest npsRequest, Success? success, Failure? failure}) {
-    final endpoint = Endpoint(
-      version: 'v3',
-      path: '/auth/nps',
-      method: Method.post,
-      data: npsRequest.toMap(),
     );
 
     _provider.request(endpoint: endpoint, success: success, failure: failure);

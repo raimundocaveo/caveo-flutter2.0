@@ -23,8 +23,6 @@ import '../../menu/registration_steps/registration_steps_view_controller.dart';
 import '../../month_closure/month_closure_factory.dart';
 import '../../monthly_report/monthly_report_factory.dart';
 import '../../notifications/notifications_factory.dart';
-import '../../nps/model/nps_arguments.dart';
-import '../../nps/nps_factory.dart';
 import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
@@ -55,7 +53,6 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onNavigateToBankingAccountOnboarding;
 
   void Function()? showStatusCompany;
-  void Function(NpsArguments npsArguments)? showNps;
   void Function()? showSubscriptionModal;
 
   void Function()? onTapBankAccountOpening;
@@ -66,7 +63,6 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
 
   Future<void> loadContent();
   Future<void> loadInitialContent();
-  void verifyNextNps();
   void cancelPolling();
 }
 
@@ -242,10 +238,6 @@ class _HomeViewControllerState extends State<HomeViewController>
   void _bind() {
     final l10n = Localize.instance.l10n;
 
-    widget.viewModel.showNps = (npsArguments) {
-      Navigator.pushNamed(context, NpsFactory.route, arguments: npsArguments);
-    };
-
     widget.viewModel.onTapMenu = () {
       Navigator.pushNamed(context, MenuFactory.menuRoute);
     };
@@ -347,7 +339,6 @@ class _HomeViewControllerState extends State<HomeViewController>
       Navigator.pushReplacementNamed(
               context, RegistrationStepsViewController.route)
           .then((_) {
-        widget.viewModel.verifyNextNps();
       });
     };
 
