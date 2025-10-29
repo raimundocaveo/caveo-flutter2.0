@@ -35,22 +35,24 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   current: viewModel.current,
                   transitionDuration: WelcomeViewModel.transitionDuration,
                 ),
-                WelcomeContent(
-                  carousel: WelcomeCarousel(
-                    controller: viewModel.controller,
-                    itemCount: WelcomeViewModel.itemCount,
-                    textList: viewModel.textList,
-                    onPageChanged: viewModel.onPageChanged,
+                SafeArea(
+                  child: WelcomeContent(
+                    carousel: WelcomeCarousel(
+                      controller: viewModel.controller,
+                      itemCount: WelcomeViewModel.itemCount,
+                      textList: viewModel.textList,
+                      onPageChanged: viewModel.onPageChanged,
+                    ),
+                    pageIndicators: WelcomePageIndicators(
+                      itemCount: WelcomeViewModel.itemCount,
+                      currentIndex: viewModel.current,
+                      progressVersion: viewModel.progressVersion,
+                      progressDuration: WelcomeViewModel.progressDuration,
+                      onProgressComplete: viewModel.onProgressComplete,
+                      onIndicatorTap: viewModel.onIndicatorTap,
+                    ),
+                    button: const WelcomeButton(),
                   ),
-                  pageIndicators: WelcomePageIndicators(
-                    itemCount: WelcomeViewModel.itemCount,
-                    currentIndex: viewModel.current,
-                    progressVersion: viewModel.progressVersion,
-                    progressDuration: WelcomeViewModel.progressDuration,
-                    onProgressComplete: viewModel.onProgressComplete,
-                    onIndicatorTap: viewModel.onIndicatorTap,
-                  ),
-                  button: const WelcomeButton(),
                 ),
               ],
             ),
