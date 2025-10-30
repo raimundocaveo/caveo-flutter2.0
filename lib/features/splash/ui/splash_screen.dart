@@ -49,8 +49,7 @@ class SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _handleForceUpdate() async {
-    final isValidVersion =
-        viewModel.isForceUpdateCommand.value as SuccessCommand<bool>;
+    final isValidVersion = viewModel.isForceUpdateCommand.value as SuccessCommand<bool>;
 
     if (isValidVersion.value) {
       await viewModel.isAuthenticatedUserCommand.execute();
@@ -69,17 +68,17 @@ class SplashScreenState extends State<SplashScreen>
 
       if (viewModel.isAuthenticatedUserCommand.isFailure) {
         await handleFallbackPage();
+        return;
       }
 
       if (viewModel.isAuthenticatedUserCommand.isSuccess) {
-        final result = viewModel.isAuthenticatedUserCommand.value
-            as SuccessCommand<LoggedUser>;
+        final result = viewModel.isAuthenticatedUserCommand.value as SuccessCommand<LoggedUser>;
 
-        final response =
-            await viewModel.redirectPageUseCase.execute(result.value);
+        final response = await viewModel.redirectPageUseCase.execute(result.value);
 
         if (response.isError()) {
           await handleFallbackPage();
+          return;
         }
       }
     } on Exception catch (_) {
