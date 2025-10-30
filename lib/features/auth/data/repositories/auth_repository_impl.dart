@@ -155,15 +155,7 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       final myselfResponse = await _apiClient.get('/v3/auth/myself');
-
-      if (myselfResponse.isError()) {
-        return Failure(Exception('Failed to get user data'));
-      }
-
-      if (myselfResponse.isError()) {
-        return Failure(Exception('Failed to get user data'));
-      }
-
+      
       final myselfData = myselfResponse.getOrNull()?.data;
 
       if (myselfData == null) {
