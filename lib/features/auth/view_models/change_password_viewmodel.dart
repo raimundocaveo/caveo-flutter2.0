@@ -83,6 +83,13 @@ class ChangePasswordViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void clearWithoutNotify() {
+    _changePassword.newPassword = '';
+    _changePassword.confirmPassword = '';
+    _changePassword.otpCode = null;
+    _hasTypedConfirmPassword = false;
+  }
+
   @override
   void dispose() {
     updatePasswordCommand.removeListener(() {});

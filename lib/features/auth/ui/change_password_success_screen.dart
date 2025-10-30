@@ -99,9 +99,7 @@ class _ChangePasswordSuccessScreenState
 
   @override
   void dispose() {
-    viewModel.setNewPassword('');
-    viewModel.setConfirmPassword('');
-    viewModel.setOTPCode(null);
+    viewModel.clearWithoutNotify();
     viewModel.updatePasswordCommand.removeListener(_listenable);
     super.dispose();
   }
