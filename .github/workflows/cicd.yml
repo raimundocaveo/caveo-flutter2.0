@@ -278,6 +278,21 @@ jobs:
           platform: android
           args: --flavor=${{ env.FLAVOR }} --target=lib/main.dart --artifact=aab
 
+
+      - name: 🔍 Find generated files
+        run: |
+          echo "=== Searching for ALL AAB files ==="
+          find . -name "*.aab" -type f 2>/dev/null || echo "No AAB files found"
+          echo ""
+          echo "=== Checking expected path ==="
+          ls -lh android/app/build/outputs/bundle/${{ env.FLAVOR }}Release/ 2>/dev/null || echo "Directory does not exist"
+          echo ""
+          echo "=== Checking all bundle outputs ==="
+          ls -lhR android/app/build/outputs/bundle/ 2>/dev/null || echo "No bundle directory"
+          echo ""
+          echo "=== Checking build directory structure ==="
+          ls -lhR android/app/build/outputs/ 2>/dev/null || echo "No outputs directory"
+
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
