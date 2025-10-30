@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../shared/components/rounded_button.dart';
 import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -9,7 +9,6 @@ import '../../../support/extensions/widget_extension.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../components/suggestion/suggestion_item_view.dart';
 
@@ -43,7 +42,7 @@ class ServiceDescriptionView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: AnimatedBuilder(
           animation: viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             if (viewModel.isLoading) {
               return const LoadingPlaceholder();
             }
@@ -62,26 +61,10 @@ class ServiceDescriptionView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     Expanded(
-                      flex: 2,
-                      child: Column(
-                        children: [
-                          // DescriptionTile(
-                          //   title: viewModel.serviceDate,
-                          //   iconPath: Constants.icDotPath,
-                          // ),
-                          // const SizedBox(height: 17),
-                          // DescriptionTile(
-                          //   title: viewModel.clientName,
-                          //   iconPath: Constants.icCompanyPath,
-                          // ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
                       child: Container(
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
-                          color: AppColors.lightBlue.withOpacity(0.5),
+                          color: AppColors.lightBlue.withAlpha(128),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
@@ -96,12 +79,14 @@ class ServiceDescriptionView extends StatelessWidget {
                             Text(
                               viewModel.serviceType,
                               style: AppFonts.golosTextMedium(
-                                  14, AppColors.blueHight),
+                                14,
+                                AppColors.blueHight,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
                 const SizedBox(height: 32),
@@ -120,15 +105,19 @@ class ServiceDescriptionView extends StatelessWidget {
                       decoration: InputDecoration(
                         hintText: l10n.serviceDescriptionWriteHereInputHint,
                         hintStyle: AppFonts.golosTextRegular(
-                            14, AppColors.lightGrey04),
+                          14,
+                          AppColors.lightGrey04,
+                        ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: AppColors.lightGrey04.withOpacity(0.5)),
+                            color: AppColors.lightGrey04.withAlpha(128),
+                          ),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                         border: OutlineInputBorder(
                           borderSide: BorderSide(
-                              color: AppColors.blueHight.withOpacity(0.5)),
+                            color: AppColors.blueHight.withAlpha(128),
+                          ),
                           borderRadius: BorderRadius.circular(30.0),
                         ),
                       ),
@@ -154,7 +143,7 @@ class ServiceDescriptionView extends StatelessWidget {
       ),
       floatingActionButton: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return RoundedButton(
             label: l10n.serviceDescriptionContinueInputTitle,
             disabled: viewModel.isButtonDisabled,

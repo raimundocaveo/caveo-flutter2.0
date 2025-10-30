@@ -47,8 +47,8 @@ class _EmailScreenState extends State<EmailScreen> {
         focusColor: Tokens.colors.brand.s700,
         hoverColor: Tokens.colors.brand.s700,
         style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.resolveWith((states) {
-            if (states.contains(MaterialState.disabled)) {
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) {
               return Tokens.colors.neutral.s400;
             }
             return Tokens.colors.brand.s700;
@@ -74,8 +74,9 @@ class _EmailScreenState extends State<EmailScreen> {
                 controller: viewModel.emailController,
                 keyboardType: TextInputType.emailAddress,
                 onChanged: viewModel.setEmail,
-                rightIcon: viewModel.emailController.text.isNotEmpty ?
-                const Icon(Icons.close, size: 20) : null,
+                rightIcon: viewModel.emailController.text.isNotEmpty
+                    ? const Icon(Icons.close, size: 20)
+                    : null,
                 autocorrect: false,
                 onTapIcon: () {
                   viewModel.emailController.clear();
@@ -133,7 +134,9 @@ class _EmailScreenState extends State<EmailScreen> {
         null;
 
     return isEmailValid
-        ? () => Navigator.pushNamed(context, '/login/password')
+        ? () {
+            Navigator.pushNamed(context, '/login/password');
+          }
         : null;
   }
 }

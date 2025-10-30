@@ -9,17 +9,16 @@ class QueryParameters {
   }
 
   bool equals(QueryParameters other) {
-    if (other == null) return params == null;
+  if (identical(other, null)) return params == null;
     return params!.entries.toString() == other.params!.entries.toString();
   }
 
   String formatted() {
     return params!.entries.map((e) => '${e.key}=${e.value}').toList().join('&');
-    return '';
   }
 
   int length() {
-    if (params != null) if (params!.keys.isNotEmpty) {
+    if (params != null && params!.keys.isNotEmpty) {
       return params!.keys.length;
     }
     return 0;

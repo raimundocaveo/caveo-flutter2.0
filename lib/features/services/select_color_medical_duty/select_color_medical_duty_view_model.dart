@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/enums/select_tag_color.dart';

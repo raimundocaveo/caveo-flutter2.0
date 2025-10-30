@@ -8,8 +8,8 @@ import 'invoice_detail_issue_data.dart';
 
 class InvoiceDetailWidget extends StatelessWidget {
   const InvoiceDetailWidget({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

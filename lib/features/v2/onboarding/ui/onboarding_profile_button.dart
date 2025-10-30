@@ -8,7 +8,7 @@ class OnboardingProfileButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       style: const ButtonStyle(
-        backgroundColor: MaterialStatePropertyAll<Color>(Color(0xFFF3F4F6)),
+        backgroundColor: WidgetStatePropertyAll<Color>(Color(0xFFF3F4F6)),
       ),
       onPressed: () {
         showModalBottomSheet(

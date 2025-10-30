@@ -25,8 +25,9 @@ class BusinessPayerTab extends StatefulWidget {
 class _BusinessPayerTabState extends State<BusinessPayerTab> {
   late final BusinessPayerViewModel _viewModel;
 
-  late final String? returnTo = (ModalRoute.of(context)?.settings.arguments
-      as Map<String, dynamic>?)?['returnTo'];
+  late final String? returnTo =
+      (ModalRoute.of(context)?.settings.arguments
+          as Map<String, dynamic>?)?['returnTo'];
 
   @override
   void initState() {
@@ -37,10 +38,8 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
   @override
   Widget build(BuildContext context) {
     final invoiceFormViewModel = context.watch<InvoiceFormViewModel>();
-    if (_viewModel.getBusinessPayerListCommand.isFailure) {
-      return const Center(
-        child: Text('Erro ao carregar clientes'),
-      );
+    if (_viewModel.getBusinessPayerListCommand.value.isFailure) {
+      return const Center(child: Text('Erro ao carregar clientes'));
     }
 
     return RefreshIndicator(
@@ -49,57 +48,68 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
         slivers: [
           SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-            sliver: PagedSliverList<int, BusinessPayerItem>.separated(
-              separatorBuilder: (_, __) => Divider(
-                height: 1,
-                color: Tokens.colors.darkBackground.s50,
-              ),
-              pagingController: _viewModel.pagingController,
-              builderDelegate: PagedChildBuilderDelegate<BusinessPayerItem>(
-                animateTransitions: true,
-                transitionDuration: const Duration(milliseconds: 600),
-                itemBuilder: (_, item, __) => BusinessPayerItemWidget(
-                  onTap: () {
-                    invoiceFormViewModel.updatePayer(
-                      PayerEntity.createBusinessPayer(
-                        businessPayer: BusinessPayerEntity.create(
-                          id: item.id,
-                          name: item.name,
-                          documentNumber: item.documentNumber.formattedValue,
-                          email: item.email,
+            sliver: PagingListener<int, BusinessPayerItem>(
+              controller: _viewModel.pagingController,
+              builder: (context, state, fetchNextPage) =>
+                  PagedSliverList<int, BusinessPayerItem>.separated(
+                    separatorBuilder: (_, _) => Divider(
+                      height: 1,
+                      color: Tokens.colors.darkBackground.s50,
+                    ),
+                    state: state,
+                    fetchNextPage: fetchNextPage,
+                    builderDelegate:
+                        PagedChildBuilderDelegate<BusinessPayerItem>(
+                          animateTransitions: true,
+                          transitionDuration: const Duration(milliseconds: 600),
+                          itemBuilder: (_, item, _) => BusinessPayerItemWidget(
+                            onTap: () {
+                              invoiceFormViewModel.updatePayer(
+                                PayerEntity.createBusinessPayer(
+                                  businessPayer: BusinessPayerEntity.create(
+                                    id: item.id,
+                                    name: item.name,
+                                    documentNumber:
+                                        item.documentNumber.formattedValue,
+                                    email: item.email,
+                                  ),
+                                ),
+                              );
+
+                              final formVm = Provider.of<InvoiceFormViewModel>(
+                                context,
+                                listen: false,
+                              );
+
+                              final isCreating =
+                                  formVm.formMode == FormMode.create;
+
+                              if (isCreating) {
+                                _handleCreatingInvoice(
+                                  Provider.of<InvoiceViewModel>(
+                                    context,
+                                    listen: false,
+                                  ),
+                                );
+
+                                return;
+                              }
+
+                              Navigator.of(context).pop();
+                            },
+                            documentNumber: item.documentNumber.formattedValue,
+                            enterpriseName: item.name,
+                          ),
+                          newPageProgressIndicatorBuilder: (_) =>
+                              _buildLoadingIndicator(),
+                          noItemsFoundIndicatorBuilder: (_) =>
+                              const _EmptyListWidget(),
+                          firstPageErrorIndicatorBuilder: (_) =>
+                              const _EmptyListWidget(),
+                          firstPageProgressIndicatorBuilder: (_) =>
+                              _buildSkeletonList(),
                         ),
-                      ),
-                    );
-
-                    final formVm = Provider.of<InvoiceFormViewModel>(
-                      context,
-                      listen: false,
-                    );
-
-                    final isCreating = formVm.formMode == FormMode.create;
-
-                    if (isCreating) {
-                      _handleCreatingInvoice(
-                        Provider.of<InvoiceViewModel>(
-                          context,
-                          listen: false,
-                        ),
-                      );
-
-                      return;
-                    }
-
-                    Navigator.of(context).pop();
-                  },
-                  documentNumber: item.documentNumber.formattedValue,
-                  enterpriseName: item.name,
-                ),
-                newPageProgressIndicatorBuilder: (_) =>
-                    _buildLoadingIndicator(),
-                noItemsFoundIndicatorBuilder: (_) => const _EmptyListWidget(),
-                firstPageErrorIndicatorBuilder: (_) => const _EmptyListWidget(),
-                firstPageProgressIndicatorBuilder: (_) => _buildSkeletonList(),
-              ),
+                  ),
             ),
           ),
         ],
@@ -109,10 +119,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
 
   void _handleCreatingInvoice(InvoiceViewModel invoiceViewModel) {
     if (invoiceViewModel.canChangeServiceCity) {
-      Navigator.pushNamed(
-        context,
-        AppRoutes.serviceProvisionCity,
-      );
+      Navigator.pushNamed(context, AppRoutes.serviceProvisionCity);
 
       return;
     }
@@ -123,9 +130,7 @@ class _BusinessPayerTabState extends State<BusinessPayerTab> {
   Widget _buildLoadingIndicator() {
     return Padding(
       padding: EdgeInsets.only(top: Tokens.spacing.s16),
-      child: Center(
-        child: Lottie.asset(Constants.lottieLoadingPath),
-      ),
+      child: Center(child: Lottie.asset(Constants.lottieLoadingPath)),
     );
   }
 

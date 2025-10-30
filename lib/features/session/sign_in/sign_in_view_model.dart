@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/enterprise_session.dart';
 import '../../../models/user_session.dart';
 import '../../../shared/services/storage_service.dart';
@@ -76,7 +76,8 @@ class SignInViewModel extends SignInProtocol {
     if (_validationSignIn) return;
     _changeLoading(true);
 
-    final signInRequest = SignInRequest(email: _email.trim(), password: _password);
+    final signInRequest =
+        SignInRequest(email: _email.trim(), password: _password);
 
     signInUseCase.execute(
       signInRequest: signInRequest,
@@ -99,8 +100,12 @@ class SignInViewModel extends SignInProtocol {
   Future<void> verifySavedCredentials() async {
     if (kDebugMode) return;
 
-    final cachedEmail = await storageService.getSecureValue(key: Constants.emailKeyStorage) ?? '';
-    final cachedPassword = await storageService.getSecureValue(key: Constants.passwordKeyStorage) ?? '';
+    final cachedEmail =
+        await storageService.getSecureValue(key: Constants.emailKeyStorage) ??
+            '';
+    final cachedPassword = await storageService.getSecureValue(
+            key: Constants.passwordKeyStorage) ??
+        '';
 
     if (cachedPassword.isNotEmpty && cachedEmail.isNotEmpty) {
       await _loginWithBiometry(email: cachedEmail, password: cachedPassword);
@@ -139,10 +144,16 @@ class SignInViewModel extends SignInProtocol {
   }
 
   void _sendMixPanelProfile({String? name, String? company, String? userId}) {
-    EventTrigger.triggerEvent(event: Event.login, name: name, email: _email, company: company, id: userId);
+    EventTrigger.triggerEvent(
+        event: Event.login,
+        name: name,
+        email: _email,
+        company: company,
+        id: userId);
   }
 
-  void _failureSignIn({required String message, required bool hasSubscription}) {
+  void _failureSignIn(
+      {required String message, required bool hasSubscription}) {
     _changeLoading(false);
 
     if (hasSubscription) {
@@ -152,7 +163,8 @@ class SignInViewModel extends SignInProtocol {
     }
   }
 
-  Future<void> _loginWithBiometry({required String email, required String password}) async {
+  Future<void> _loginWithBiometry(
+      {required String email, required String password}) async {
     if (await LocalAuthManager.instance.authenticate()) {
       _email = email;
       _password = password;
@@ -161,8 +173,10 @@ class SignInViewModel extends SignInProtocol {
   }
 
   Future<void> _saveCredentials() async {
-    await storageService.setSecureValue(key: Constants.emailKeyStorage, value: _email);
-    await storageService.setSecureValue(key: Constants.passwordKeyStorage, value: _password);
+    await storageService.setSecureValue(
+        key: Constants.emailKeyStorage, value: _email);
+    await storageService.setSecureValue(
+        key: Constants.passwordKeyStorage, value: _password);
   }
 
   String? _getErrorTextFromEmail() {

@@ -27,7 +27,7 @@ class SelectBankView extends StatelessWidget {
       title: l10n.selectBankTitle,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return Padding(
@@ -56,10 +56,12 @@ class SelectBankView extends StatelessWidget {
                   child: ListView.builder(
                     itemCount: viewModel.bankItemViewModels.length,
                     itemBuilder: (_, index) {
-                      return BankItemView(viewModel: viewModel.bankItemViewModels[index]);
+                      return BankItemView(
+                        viewModel: viewModel.bankItemViewModels[index],
+                      );
                     },
                   ),
-                )
+                ),
               ],
             ),
           );

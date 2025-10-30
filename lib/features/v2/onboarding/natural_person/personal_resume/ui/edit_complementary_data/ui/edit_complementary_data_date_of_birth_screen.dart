@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/text_input/underline_text_input.dart';
-import '../../../../../../../../shared/utils/datetime_util.dart';
 import '../../../../../../../../support/extensions/date_time_formatter.dart';
 import '../../../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../../../support/utils/constants.dart';
@@ -68,7 +67,9 @@ class _EditComplementaryDataDateOfBirthScreenState
             picked.toFormattedString(DateFormatType.shortDisplay);
       }
     } on Exception {
+      if (!context.mounted) return;
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao abrir o calendário',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',

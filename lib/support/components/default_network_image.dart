@@ -15,8 +15,8 @@ class DefaultNetworkImage extends StatelessWidget {
       height: height,
       imageUrl: path,
       fit: BoxFit.fitHeight,
-      placeholder: (_, __) => const LoadingPlaceholder(),
-      errorWidget: (_, __, ___) => const Icon(Icons.error),
+      placeholder: (_, _) => const LoadingPlaceholder(),
+      errorWidget: (_, _, _) => const Icon(Icons.error),
     );
   }
 }

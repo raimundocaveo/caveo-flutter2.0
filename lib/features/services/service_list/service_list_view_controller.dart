@@ -45,6 +45,8 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
     widget.viewModel.onFailureGetMonthlyServices = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+                  context: context,                        
+
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

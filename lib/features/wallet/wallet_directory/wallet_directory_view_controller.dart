@@ -51,6 +51,7 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
 
     widget.viewModel.onFailureOpenDocument = () {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertOpsTitle,
         iconPath: Constants.icRedClosePath,
         message: l10n.alertTryAgainLaterTitle,
@@ -61,6 +62,7 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
 
     widget.viewModel.onFailureGetTemporaryLink = (error) {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -71,6 +73,7 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
 
     widget.viewModel.onFailureDeleteDocument = (error) {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -83,6 +86,7 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
+        context: context,
         hasDeleteButton: true,
         title: l10n.deleteFileLabel,
         message: l10n.deleteFileMessage,

@@ -22,7 +22,7 @@ class DateSelector extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
-              color: Colors.grey.withOpacity(0.5),
+              color: Colors.grey.withAlpha(128),
             ),
           ),
         ),
@@ -39,7 +39,7 @@ class DateSelector extends StatelessWidget {
             ),
             Icon(
               FontAwesomeIcons.calendar,
-              color: ApplicationColors.lightGrey.withOpacity(0.7),
+              color: ApplicationColors.lightGrey.withAlpha(179),
               size: 12,
             ),
           ],

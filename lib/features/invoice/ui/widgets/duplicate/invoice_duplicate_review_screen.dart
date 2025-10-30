@@ -9,7 +9,6 @@ import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
-import '../../../domain/entities/invoice.dart';
 import '../../model/invoice_detail.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
@@ -48,10 +47,8 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
       );
 
       Future.microtask(() {
+        if (!context.mounted) return;
         context.read<InvoiceViewModel>().getMostRecentCommand.execute();
-      });
-
-      Future.microtask(() {
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
     }
@@ -75,8 +72,10 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
                 children: [
                   ButtonWidget(
                     text: 'Emitir nota fiscal',
-                    isLoading: invoiceViewModel.createInvoiceCommand.isRunning,
-                    isDisabled: invoiceViewModel.createInvoiceCommand.isRunning,
+                    isLoading:
+                        invoiceViewModel.createInvoiceCommand.value.isRunning,
+                    isDisabled:
+                        invoiceViewModel.createInvoiceCommand.value.isRunning,
                     onPressed: () {
                       if (invoiceViewModel.isTheSameInvoice(originalInvoice)) {
                         showModalBottomSheet(

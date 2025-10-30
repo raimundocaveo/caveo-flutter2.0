@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../localization/localization.dart';
 import '../../../../models/client.dart';
 import '../../../../support/extensions/string_formatter.dart';
 import '../../../../support/utils/constants.dart';
@@ -24,7 +24,6 @@ class ClientInfoViewModel extends ClientInfoViewModelProtocol {
   @override
   String get name => _client.name;
 
-  //TODO:Débito Técnico: Criar um objeto para exibir o endereço sem precisar concatenar
   @override
   String get address =>
       '${_client.street}, ${_client.number}, ${_client.neighborhood}, CEP: ${_client.zipCode.formatAsCep()}';

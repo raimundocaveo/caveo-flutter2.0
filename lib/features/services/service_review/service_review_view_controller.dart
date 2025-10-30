@@ -53,7 +53,7 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
   @override
   void initState() {
     super.initState();
-    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_servico);
+    EventTrigger.triggerEvent(event: Event.visualizouDetalheServico);
 
     _bind();
   }
@@ -87,6 +87,8 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     widget.viewModel.onFailure = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+                  context: context,                        
+
           title: widget.viewModel.l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

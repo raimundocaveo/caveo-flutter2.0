@@ -6,8 +6,7 @@ import '../../../design-system/ui/button.dart';
 class TemporaryPasswordSuccessScreen extends StatefulWidget {
   final String? email;
 
-  const TemporaryPasswordSuccessScreen({Key? key, required this.email})
-      : super(key: key);
+  const TemporaryPasswordSuccessScreen({super.key, required this.email});
 
   @override
   State<TemporaryPasswordSuccessScreen> createState() =>
@@ -20,7 +19,7 @@ class _TemporaryPasswordSuccessScreenState
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Navigator.popUntil(
             context,

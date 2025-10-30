@@ -1,19 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../features/services/di/service_factory.dart';
 import '../../support/styles/application_colors.dart';
-import '../../support/utils/event_trigger.dart';
 import '../icons/caveo_icons_icons.dart';
 import '../models/myself_model.dart';
-import '../models/servico_model.dart';
-import '../models/tipo_model.dart';
 import '../screens/forms/empresa/empresa_form.dart';
-import '../screens/forms/fatura/faturar_form.dart';
-import '../screens/forms/servico/plantao/calendar_view.dart';
 import '../utils/check_function.dart';
 import 'main_actions.dart';
 
-class FloatingButtonCaveo extends StatelessWidget {
+class FloatingButtonCaveo extends StatefulWidget {
   final double cadastralStatus;
   final BusinessProfile businessProfile;
   final VoidCallback showDialog;
@@ -25,75 +19,68 @@ class FloatingButtonCaveo extends StatelessWidget {
   });
 
   @override
+  State<FloatingButtonCaveo> createState() => _FloatingButtonCaveoState();
+}
+
+class _FloatingButtonCaveoState extends State<FloatingButtonCaveo> {
+  @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
       elevation: 0,
-      backgroundColor: ApplicationColors.blueHight.withOpacity(0.95),
+      backgroundColor: ApplicationColors.blueHight.withValues(alpha: 0.95),
       onPressed: () {
         showModalBottomSheet(
           context: context,
           backgroundColor: ApplicationColors.transparent,
           elevation: 32,
-          builder: (BuildContext bc) {
+          builder: (BuildContext bottomSheetContext) {
             return MainActions(
               itens: [
                 ActionMenu(
-                  label: 'Calendário',
-                  icon: Icons.calendar_today_outlined,
+                  label: 'OCR Qitech',
+                  icon: CaveoIcons.logo,
                   callback: () async {
-                    await EventTrigger.triggerEvent(event: Event.visualizou_calendario);
-                    final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                    if (checkHasEmpresaSet) {
-                      await Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => CalendarView(
-                            servico: Servico(
-                              tipo: Tipo(description: 'Plantão', id: '3'),
-                            ),
-                          ),
-                        ),
-                      );
-                    } else {
-                      await Navigator.pushReplacement(
-                          context, MaterialPageRoute(builder: (context) => const CompanyForm()));
-                    }
-                  },
-                ),
-                ActionMenu(
-                  label: 'Registrar serviço',
-                  icon: CaveoIcons.clientes,
-                  callback: () async {
-                    final checkHasEmpresaSet = await CheckFunctions.checkHasCompany(context);
-                    if (checkHasEmpresaSet) {
-                      await Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute);
-                    } else {
-                      await Navigator.pushReplacement(
-                          context, MaterialPageRoute(builder: (context) => const CompanyForm()));
-                    }
+                    // Capturar o contexto antes da operação assíncrona
+                    final navigationContext = bottomSheetContext;
+                    await Navigator.of(navigationContext)
+                        .pushNamed('/ocr_qitech');
                   },
                 ),
                 ActionMenu(
                   label: 'Emitir nota fiscal',
                   icon: CaveoIcons.money,
                   callback: () async {
-                    final hasCompanySet = await CheckFunctions.checkHasCompany(context);
                     const companyIsReady = 6;
+                    // Capturar o contexto antes da operação assíncrona
+                    final navigationContext = bottomSheetContext;
+
+                    final hasCompanySet =
+                        await CheckFunctions.checkHasCompany(navigationContext);
+
+                    // Verificar se o widget ainda está montado após a operação assíncrona
+                    if (!navigationContext.mounted) return;
 
                     if (!hasCompanySet) {
                       await Navigator.pushReplacement(
-                          context, MaterialPageRoute(builder: (context) => const CompanyForm()));
+                        navigationContext,
+                        MaterialPageRoute(builder: (_) => const CompanyForm()),
+                      );
                       return;
-                    } else if (cadastralStatus == companyIsReady ||
-                    businessProfile == BusinessProfile.accountingExchange) {
-                      await Navigator.pushNamed(context, '/invoice_list');
+                    } else if (widget.cadastralStatus == companyIsReady ||
+                        widget.businessProfile ==
+                            BusinessProfile.accountingExchange) {
+                      await Navigator.pushNamed(
+                          navigationContext, '/invoice_list');
+                      if (!mounted) return;
                       return;
                     }
 
-                    showDialog();
-                    
+                    // Verificar se ainda está montado antes de chamar showDialog
+                    if (mounted) {
+                      widget.showDialog();
+                    }
                   },
-                )
+                ),
               ],
             );
           },

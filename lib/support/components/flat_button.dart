@@ -12,15 +12,15 @@ class FlatButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double textScaleFactor = MediaQuery.of(context).textScaleFactor;
-    double height = 50 * textScaleFactor;
+    final textScaler = MediaQuery.textScalerOf(context);
+    final height = textScaler.scale(50);
 
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: MediaQuery.of(context).textScaleFactor * 50,
+        height: height,
         decoration: BoxDecoration(
-          color: ApplicationColors.blue.withOpacity(0.1),
+          color: ApplicationColors.blue.withAlpha((0.1 * 255).toInt()),
           borderRadius: const BorderRadius.all(
             Radius.circular(8),
           ),
@@ -29,6 +29,7 @@ class FlatButton extends StatelessWidget {
           child: Text(
             label,
             style: AppFonts.golosTextMedium(18, AppColors.baseBlue01),
+            textScaler: textScaler,
           ),
         ),
       ),

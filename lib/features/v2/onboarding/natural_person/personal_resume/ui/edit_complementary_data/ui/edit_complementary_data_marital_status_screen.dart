@@ -63,9 +63,7 @@ class _EditComplementaryMaritalStatusScreenState
 }
 
 class _MarriedStatus extends StatelessWidget {
-  const _MarriedStatus({
-    super.key,
-  });
+  const _MarriedStatus();
 
   @override
   Widget build(BuildContext context) {

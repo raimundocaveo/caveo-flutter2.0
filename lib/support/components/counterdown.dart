@@ -9,9 +9,9 @@ class Counterdown extends StatefulWidget {
   final VoidCallback onFinishedTimer;
 
   const Counterdown({
-    Key? key,
+    super.key,
     required this.onFinishedTimer,
-  }) : super(key: key);
+  });
 
   @override
   State<Counterdown> createState() => _CounterdownState();

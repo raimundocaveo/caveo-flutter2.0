@@ -38,8 +38,8 @@ class HomeAccountDetailsWidget extends StatelessWidget {
             Material(
               color: Colors.transparent,
               child: InkWell(
-                splashColor: Tokens.colors.brand.s800.withOpacity(0.7),
-                highlightColor: Tokens.colors.brand.s800.withOpacity(0.7),
+                splashColor: Tokens.colors.brand.s800.withValues(alpha: (0.7 * 255)),
+                highlightColor: Tokens.colors.brand.s800.withValues(alpha: (0.7 * 255)),
                 borderRadius: BorderRadius.circular(Tokens.spacing.s8),
                 onTap: () => onTapAccountDetails(context),
                 child: Row(

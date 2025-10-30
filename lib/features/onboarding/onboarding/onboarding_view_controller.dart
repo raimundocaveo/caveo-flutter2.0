@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../shared/services/storage_service.dart';
 import '../../../support/utils/constants.dart';
-import '../../session/session_factory.dart';
 import 'onboarding_view.dart';
 
 abstract class OnboardingProtocol extends OnboardingViewModelProtocol {

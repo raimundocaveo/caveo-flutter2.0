@@ -1,6 +1,6 @@
 class CPF {
   // Formatar número de CPF
-  static String? format(String cpf) {
+  static String? format(String? cpf) {
     if (cpf == null) return null;
 
     // Obter somente os números do CPF
@@ -14,7 +14,7 @@ class CPF {
   }
 
   // Validar número de CPF
-  static bool isValid(String cpf) {
+  static bool isValid(String? cpf) {
     if (cpf == null) return false;
 
     // Obter somente os números do CPF
@@ -27,7 +27,7 @@ class CPF {
     if (RegExp(r'^(\d)\1*$').hasMatch(numeros)) return false;
 
     // Dividir dígitos
-    var digitos = numeros.split('').map((String d) => int.parse(d)).toList();
+    final digitos = numeros.split('').map((String d) => int.parse(d)).toList();
 
     // Calcular o primeiro dígito verificador
     var calcDv1 = 0;

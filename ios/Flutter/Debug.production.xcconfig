@@ -1,0 +1,6 @@
+PODS_ROOT = $(SRCROOT)/Pods
+
+PODS_SUFFIX[config=Debug] = debug PODS_SUFFIX[config=Release] = release PODS_SUFFIX[config=Profile] = profile PODS_SUFFIX[config=Debug-develop] = debug-develop PODS_SUFFIX[config=Release-develop] = release-develop PODS_SUFFIX[config=Profile-develop] = profile-develop
+
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.$(PODS_SUFFIX).xcconfig" #include "Generated.xcconfig"
+#include "Define.production.xcconfig"

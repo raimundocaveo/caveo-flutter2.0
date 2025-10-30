@@ -48,7 +48,7 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _listenableLoad() async {
-    if (_viewModel.loadCommand.isFailure) {
+    if (_viewModel.loadCommand.value.isFailure) {
       await showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -64,13 +64,11 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _listenableAcceptTerms() async {
-    if (_viewModel.acceptTermsCommand.isSuccess) {
+    if (_viewModel.acceptTermsCommand.value.isSuccess) {
       final desiredRoute = widget.desiredRoute;
 
       if (desiredRoute != null && desiredRoute.name != null) {
-        await Navigator.of(context).pushReplacementNamed(
-          desiredRoute.name!,
-        );
+        await Navigator.of(context).pushReplacementNamed(desiredRoute.name!);
 
         return;
       }
@@ -134,21 +132,19 @@ class _TermsScreenState extends State<TermsScreen> with WidgetsBindingObserver {
                       SizedBox(height: Tokens.spacing.s20),
                       ValueListenableBuilder(
                         valueListenable: viewModel.loadCommand,
-                        builder: (context, _, __) {
+                        builder: (context, _, _) {
                           final mediaQuery = MediaQuery.of(context);
 
-                          if (viewModel.loadCommand.isRunning) {
+                          if (viewModel.loadCommand.value.isRunning) {
                             return SizedBox(
                               height: mediaQuery.size.height * 0.5,
-                              child: const Center(
-                                child: LoadingPlaceholder(),
-                              ),
+                              child: const Center(child: LoadingPlaceholder()),
                             );
                           }
 
                           return _buildTermsList(viewModel);
                         },
-                      )
+                      ),
                     ],
                   ),
                 ),

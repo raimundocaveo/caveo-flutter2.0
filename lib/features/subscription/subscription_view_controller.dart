@@ -4,7 +4,6 @@ import '../../shared/utils/launch_url.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/localize.dart';
-import '../session/session_factory.dart';
 import 'subscription_view.dart';
 
 abstract class SubscriptionProtocol extends SubscriptionViewModelProtocol {
@@ -50,6 +49,7 @@ class _SubscriptionViewControllerState
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

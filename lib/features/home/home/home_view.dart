@@ -51,16 +51,31 @@ abstract class HomeViewModelProtocol with ChangeNotifier {
   Future<void> didTapDiscoverMore(String link);
 }
 
-class HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
   final HomeViewModelProtocol viewModel;
 
   const HomeView({required this.viewModel, super.key});
 
   @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: viewModel,
-      builder: (_, __) {
+      animation: widget.viewModel,
+      builder: (_, _) {
         return Scaffold(
           backgroundColor: Tokens.colors.neutral.s50,
           appBar: AppBar(
@@ -74,10 +89,12 @@ class HomeView extends StatelessWidget {
           body: RefreshIndicator(
             backgroundColor: Tokens.colors.darkBackground.s500,
             color: Tokens.colors.neutral.s50,
-            onRefresh: () async => viewModel.refreshHome(),
+            onRefresh: () async {
+              widget.viewModel.refreshHome();
+            },
             child: LayoutBuilder(
               builder: (_, constraints) {
-                if (viewModel.isLoading) {
+                if (widget.viewModel.isLoading) {
                   return Container(
                     color: Tokens.colors.darkBackground.s500,
                     child: const LoadingPlaceholder(),
@@ -98,8 +115,8 @@ class HomeView extends StatelessWidget {
                     SingleChildScrollView(
                       child: Column(
                         children: [
-                          HomeHeaderWidget(viewModel: viewModel),
-                          HomeMainContent(vm: viewModel),
+                          HomeHeaderWidget(viewModel: widget.viewModel),
+                          HomeMainContent(vm: widget.viewModel),
                         ],
                       ),
                     ),

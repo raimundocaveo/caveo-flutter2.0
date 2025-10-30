@@ -33,15 +33,20 @@ class _OnboardingLogoutBottomsheetWidgetState
   }
 
   Future<void> _listenableLogout() async {
-    if (onboardingViewModel.logoutCommand.isSuccess) {
+    if (onboardingViewModel.logoutCommand.value.isSuccess) {
       await MobileRouter.navigatorKey.currentState?.pushNamedAndRemoveUntil(
         '/login',
         (_) => false,
       );
+
+      return;
     }
 
-    if (onboardingViewModel.logoutCommand.isFailure) {
+    if (onboardingViewModel.logoutCommand.value.isFailure) {
+      if (!context.mounted) return;
+
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao sair da conta',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -110,7 +115,8 @@ class _OnboardingLogoutBottomsheetWidgetState
                     builder: (context, child) {
                       return ButtonWidget(
                         variant: ButtonVariant.secondary,
-                        isLoading: onboardingViewModel.logoutCommand.isRunning,
+                        isLoading:
+                            onboardingViewModel.logoutCommand.value.isRunning,
                         text: 'Sair da conta',
                         onPressed: () =>
                             onboardingViewModel.logoutCommand.execute(),

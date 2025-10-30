@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:lottie/lottie.dart';
-import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/tray/tray_widget.dart';
@@ -20,8 +21,6 @@ import '../viewmodel/invoice_form_viewmodel.dart';
 import '../viewmodel/invoice_viewmodel.dart';
 import 'invoice_container_widget.dart';
 
-import 'package:flutter/services.dart';
-
 class InvoiceScreen extends StatefulWidget {
   const InvoiceScreen({super.key});
 
@@ -35,27 +34,25 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   InvoiceListItem? mostRecentInvoice;
 
   Future<void> _selectMonthYear(BuildContext context) async {
-    final picked = await showMonthPicker(
-      headerColor: Tokens.colors.brand.s700,
-      backgroundColor: Tokens.colors.neutral.s50,
-      currentMonthTextColor: Tokens.colors.brand.s900,
-      unselectedMonthTextColor: Tokens.colors.neutral.s700,
-      selectedMonthTextColor: Tokens.colors.neutral.s50,
-      selectedMonthBackgroundColor: Tokens.colors.brand.s700,
-      cancelWidget: Text(
-        'Cancelar',
-        style: Tokens.typography.paragraph01Regular.copyWith(
-          color: Tokens.colors.neutral.s500,
-        ),
-      ),
-      confirmWidget: Text(
-        'Confirmar',
-        style: Tokens.typography.paragraph01Regular.copyWith(
-          color: Tokens.colors.brand.s700,
-        ),
-      ),
+    final picked = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2030),
+      initialDatePickerMode: DatePickerMode.year,
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.light(
+              primary: Tokens.colors.brand.s700,
+              onPrimary: Tokens.colors.neutral.s50,
+              surface: Tokens.colors.neutral.s50,
+              onSurface: Tokens.colors.neutral.s700,
+            ),
+          ),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
     );
 
     if (picked != null) {
@@ -75,8 +72,9 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
       timeout: const Duration(seconds: 5),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      viewModel.getMostRecentCommand
-          .execute(timeout: const Duration(seconds: 5));
+      viewModel.getMostRecentCommand.execute(
+        timeout: const Duration(seconds: 5),
+      );
     });
   }
 
@@ -106,7 +104,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.07),
+              color: Colors.black.withValues(alpha: 0.07),
               blurRadius: 15,
             ),
           ],
@@ -119,8 +117,8 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
             top: Tokens.spacing.s32,
           ),
           child: ButtonWidget(
-            isDisabled: viewModel.getAllowedCitiesCommand.isRunning,
-            isLoading: viewModel.getAllowedCitiesCommand.isRunning,
+            isDisabled: viewModel.getAllowedCitiesCommand.value.isRunning,
+            isLoading: viewModel.getAllowedCitiesCommand.value.isRunning,
             onPressed: () async {
               if (viewModel.canEmitInvoice()) {
                 unawaited(HapticFeedback.lightImpact());
@@ -144,18 +142,14 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                           color: Tokens.colors.neutralDark.s600,
                         ),
                       ),
-                      SizedBox(
-                        height: Tokens.spacing.s12,
-                      ),
+                      SizedBox(height: Tokens.spacing.s12),
                       Text(
                         viewModel.certificateDescription,
                         style: Tokens.typography.paragraph01Regular.copyWith(
                           color: Tokens.colors.neutralDark.s500,
                         ),
                       ),
-                      SizedBox(
-                        height: Tokens.spacing.s12,
-                      ),
+                      SizedBox(height: Tokens.spacing.s12),
                       Visibility(
                         visible: viewModel.canSeeCertificateButton,
                         child: ButtonWidget(
@@ -170,12 +164,11 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                           },
                         ),
                       ),
-                      SizedBox(
-                        height: Tokens.spacing.s20,
-                      ),
+                      SizedBox(height: Tokens.spacing.s20),
                       ButtonWidget(
                         variant: ButtonVariant.secondary,
-                        text: viewModel.getInvoiceStatus() ==
+                        text:
+                            viewModel.getInvoiceStatus() ==
                                 CertificateStatus.expiringSoon
                             ? 'Continuar mesmo assim'
                             : 'Voltar',
@@ -198,9 +191,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.only(
-          top: Tokens.spacing.s20,
-        ),
+        padding: EdgeInsets.only(top: Tokens.spacing.s20),
         child: RefreshIndicator(
           onRefresh: () async {
             viewModel.pagingController.refresh();
@@ -221,8 +212,8 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                     SizedBox(height: Tokens.spacing.s12),
                     AnimatedBuilder(
                       animation: viewModel.getMostRecentCommand,
-                      builder: (_, __) {
-                        if (viewModel.getMostRecentCommand.isRunning) {
+                      builder: (_, _) {
+                        if (viewModel.getMostRecentCommand.value.isRunning) {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -238,19 +229,18 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                           children: [
                             if (invoice != null)
                               InvoiceContainerWidget(
-                                expectedDate:
-                                    viewModel.handleExpectedDate(invoice),
+                                expectedDate: viewModel.handleExpectedDate(
+                                  invoice,
+                                ),
                                 enterpriseName: invoice.businessPayer.name,
-                                amount: invoice.total?.toMoney() ?? 'N/A',
+                                amount: invoice.total.toMoney(),
                                 status: invoice.status,
                                 id: invoice.id,
                                 onTap: () {
                                   Navigator.pushNamed(
                                     context,
                                     AppRoutes.invoiceDetail,
-                                    arguments: {
-                                      'id': invoice.id,
-                                    },
+                                    arguments: {'id': invoice.id},
                                   );
                                 },
                               )
@@ -259,8 +249,8 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                                 'Nenhuma nota fiscal encontrada',
                                 style: Tokens.typography.paragraph01Regular
                                     .copyWith(
-                                  color: Tokens.colors.neutral.s500,
-                                ),
+                                      color: Tokens.colors.neutral.s500,
+                                    ),
                               ),
                             SizedBox(height: Tokens.spacing.s32),
                           ],
@@ -295,10 +285,10 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                           children: [
                             Text(
                               viewModel.formatedSelectedDate(),
-                              style:
-                                  Tokens.typography.paragraph02Medium.copyWith(
-                                color: Tokens.colors.neutralDark.s500,
-                              ),
+                              style: Tokens.typography.paragraph02Medium
+                                  .copyWith(
+                                    color: Tokens.colors.neutralDark.s500,
+                                  ),
                             ),
                             SizedBox(width: Tokens.spacing.s4),
                             Icon(
@@ -308,44 +298,54 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                             ),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
               SliverPadding(
                 padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
-                sliver: PagedSliverList<int, InvoiceListItem>.separated(
-                  separatorBuilder: (_, __) =>
-                      SizedBox(height: Tokens.spacing.s12),
-                  pagingController: viewModel.pagingController,
-                  builderDelegate: PagedChildBuilderDelegate<InvoiceListItem>(
-                    animateTransitions: true,
-                    transitionDuration: const Duration(milliseconds: 600),
-                    itemBuilder: (_, invoice, __) => InvoiceContainerWidget(
-                        amount: invoice.total?.toMoney() ?? 'N/A',
-                        expectedDate: viewModel.handleExpectedDate(invoice),
-                        enterpriseName: invoice.businessPayer.name,
-                        status: invoice.status,
-                        id: invoice.id,
-                        onTap: () {
-                          Navigator.pushNamed(
-                            context,
-                            AppRoutes.invoiceDetail,
-                            arguments: {
-                              'id': invoice.id,
-                            },
-                          );
-                        }),
-                    newPageProgressIndicatorBuilder: (_) =>
-                        _buildLoadingIndicator(),
-                    noItemsFoundIndicatorBuilder: (_) =>
-                        const _EmptyListWidget(),
-                    firstPageErrorIndicatorBuilder: (_) =>
-                        const _EmptyListWidget(),
-                    firstPageProgressIndicatorBuilder: (_) =>
-                        _buildSkeletonList(),
-                  ),
+                sliver: PagingListener<int, InvoiceListItem>(
+                  controller: viewModel.pagingController,
+                  builder: (context, state, fetchNextPage) =>
+                      PagedSliverList<int, InvoiceListItem>.separated(
+                        separatorBuilder: (_, _) =>
+                            SizedBox(height: Tokens.spacing.s12),
+                        state: state,
+                        fetchNextPage: fetchNextPage,
+                        builderDelegate:
+                            PagedChildBuilderDelegate<InvoiceListItem>(
+                              animateTransitions: true,
+                              transitionDuration: const Duration(
+                                milliseconds: 600,
+                              ),
+                              itemBuilder: (_, invoice, _) =>
+                                  InvoiceContainerWidget(
+                                    amount: invoice.total.toMoney(),
+                                    expectedDate: viewModel.handleExpectedDate(
+                                      invoice,
+                                    ),
+                                    enterpriseName: invoice.businessPayer.name,
+                                    status: invoice.status,
+                                    id: invoice.id,
+                                    onTap: () {
+                                      Navigator.pushNamed(
+                                        context,
+                                        AppRoutes.invoiceDetail,
+                                        arguments: {'id': invoice.id},
+                                      );
+                                    },
+                                  ),
+                              newPageProgressIndicatorBuilder: (_) =>
+                                  _buildLoadingIndicator(),
+                              noItemsFoundIndicatorBuilder: (_) =>
+                                  const _EmptyListWidget(),
+                              firstPageErrorIndicatorBuilder: (_) =>
+                                  const _EmptyListWidget(),
+                              firstPageProgressIndicatorBuilder: (_) =>
+                                  _buildSkeletonList(),
+                            ),
+                      ),
                 ),
               ),
             ],
@@ -383,9 +383,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   Widget _buildLoadingIndicator() {
     return Padding(
       padding: EdgeInsets.only(top: Tokens.spacing.s16),
-      child: Center(
-        child: Lottie.asset(Constants.lottieLoadingPath),
-      ),
+      child: Center(child: Lottie.asset(Constants.lottieLoadingPath)),
     );
   }
 }

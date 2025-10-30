@@ -1,11 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1430"
+   LastUpgradeVersion = "1510"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
-      buildImplicitDependencies = "YES"
-      buildArchitectures = "Automatic">
+      buildImplicitDependencies = "YES">
+      <PreActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Run Script"
+               scriptText = "#!/bin/bash&#10;set -euo pipefail&#10;&#10;# Fun&#xe7;&#xe3;o para decodificar base64 (compat&#xed;vel macOS/Linux)&#10;decode_b64() {&#10;  local input=&quot;$1&quot;&#10;  if printf &apos;%s&apos; &quot;$input&quot; | base64 --decode &gt;/dev/null 2&gt;&amp;1; then&#10;    printf &apos;%s&apos; &quot;$input&quot; | base64 --decode&#10;  else&#10;    printf &apos;%s&apos; &quot;$input&quot; | base64 -D&#10;  fi&#10;}&#10;&#10;# Verifica se DART_DEFINES existe&#10;if [[ -z &quot;${DART_DEFINES:-}&quot; ]]; then&#10;  echo &quot;DART_DEFINES vazio - nada para processar&quot;&#10;  exit 0&#10;fi&#10;&#10;# Separa por v&#xed;rgula e processa cada item&#10;IFS=&apos;,&apos; read -r -a define_items &lt;&lt;&lt; &quot;$DART_DEFINES&quot;&#10;&#10;echo &quot;Processando DART_DEFINES...&quot;&#10;for item in &quot;${define_items[@]}&quot;; do&#10;  # Decodifica o item base64&#10;  decoded=$(decode_b64 &quot;$item&quot;)&#10;  &#10;  # Extrai chave=valor&#10;  key=&quot;${decoded%%=*}&quot;&#10;  value=&quot;${decoded#*=}&quot;&#10;  &#10;  # Sanitiza o nome da vari&#xe1;vel (apenas A-Z, a-z, 0-9, _)&#10;  clean_key=$(echo &quot;$key&quot; | sed &apos;s/[^A-Za-z0-9_]/_/g&apos;)&#10;  &#10;  # Exporta como vari&#xe1;vel de ambiente&#10;  export &quot;$clean_key=$value&quot;&#10;  &#10;  echo &quot;Exportado: $clean_key&quot;&#10;done&#10;&#10;echo &quot;DART_DEFINES processado com sucesso!&quot;&#10;">
+               <EnvironmentBuildable>
+                  <BuildableReference
+                     BuildableIdentifier = "primary"
+                     BlueprintIdentifier = "97C146ED1CF9000F007C117D"
+                     BuildableName = "Runner.app"
+                     BlueprintName = "Runner"
+                     ReferencedContainer = "container:Runner.xcodeproj">
+                  </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PreActions>
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
@@ -27,18 +44,42 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES"
-      shouldAutocreateTestPlan = "YES">
+      customLLDBInitFile = "$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"
+      shouldUseLaunchSchemeArgsEnv = "YES">
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "97C146ED1CF9000F007C117D"
+            BuildableName = "Runner.app"
+            BlueprintName = "Runner"
+            ReferencedContainer = "container:Runner.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
+      <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "331C8080294A63A400263BE5"
+               BuildableName = "RunnerTests.xctest"
+               BlueprintName = "RunnerTests"
+               ReferencedContainer = "container:Runner.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      customLLDBInitFile = "$(SRCROOT)/Flutter/ephemeral/flutter_lldbinit"
       launchStyle = "0"
       useCustomWorkingDirectory = "NO"
       ignoresPersistentStateOnLaunch = "NO"
       debugDocumentVersioning = "YES"
       debugServiceExtension = "internal"
+      enableGPUValidationMode = "1"
       allowLocationSimulation = "YES">
       <BuildableProductRunnable
          runnableDebuggingMode = "0">
@@ -52,7 +93,7 @@
       </BuildableProductRunnable>
    </LaunchAction>
    <ProfileAction
-      buildConfiguration = "Release"
+      buildConfiguration = "Profile"
       shouldUseLaunchSchemeArgsEnv = "YES"
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"

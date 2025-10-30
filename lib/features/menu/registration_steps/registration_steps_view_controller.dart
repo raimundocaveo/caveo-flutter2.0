@@ -80,7 +80,7 @@ class _RegistrationStepsViewControllerState
     };
 
     widget.viewModel.goToMyWallet = (enterpriseId) {
-      EventTrigger.triggerEvent(event: Event.visualizou_documentos);
+      EventTrigger.triggerEvent(event: Event.visualizouDocumentos);
 
       Navigator.pushNamed(context, WalletViewController.route,
           arguments: enterpriseId);
@@ -106,6 +106,7 @@ class _RegistrationStepsViewControllerState
 
     widget.viewModel.showAgreementDialog = () {
       showDefaultBottomSheet(
+        context: context,
         height: 500,
         title: l10n.alertStepsDocumentsLinkMessage,
         message: l10n.alertStepsDocumentsLinkDescription,
@@ -125,6 +126,7 @@ class _RegistrationStepsViewControllerState
 
     widget.viewModel.showSelectedCitiesAgreementDialog = () {
       showDefaultBottomSheet(
+        context: context,
         height: 584,
         title: l10n.alertStepsDocumentsLinkMessage,
         message: l10n.alertSelectedCitiesDocumentsLinkDescription,
@@ -143,6 +145,7 @@ class _RegistrationStepsViewControllerState
 
     widget.viewModel.onFailureRequest = (error) {
       showDefaultBottomSheet(
+        context: context, 
         height: 440,
         message: error,
         title: l10n.alertTryAgainLaterTitle,
@@ -154,6 +157,7 @@ class _RegistrationStepsViewControllerState
 
     widget.viewModel.onFailureLaunchUrl = () {
       showDefaultBottomSheet(
+        context: context,
         height: 400,
         message: l10n.alertFailureLaunchUrlMessage,
         title: l10n.alertTryAgainLaterTitle,

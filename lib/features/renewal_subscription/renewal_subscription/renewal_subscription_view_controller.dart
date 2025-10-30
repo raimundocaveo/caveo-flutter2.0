@@ -44,6 +44,8 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
 
       Navigator.pop(context);
       showDefaultBottomSheet(
+                context: context,                        
+
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

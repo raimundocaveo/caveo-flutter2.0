@@ -12,8 +12,6 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../bank_data/di/bank_data_factory.dart';
-import '../../client_flow/select_client/select_client_view_controller.dart';
-import '../../onboarding/onboarding_factory.dart';
 import '../../profile/profile_account_factory.dart';
 import '../../wallet/wallet/wallet_view_controller.dart';
 import '../registration_steps/registration_steps_view_controller.dart';
@@ -64,31 +62,30 @@ class _MenuViewControllerState extends State<MenuViewController> {
     return MenuView(viewModel: widget.viewModel);
   }
 
-  //TODO :  Por hora os trigger dos eventos ficaram aqui, futuramente serão colocados nos initStates de cada view.
   void _bind() {
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.onTapBank = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_dados_bancarios);
+      EventTrigger.triggerEvent(event: Event.visualizouDadosBancarios);
       Navigator.pushNamed(context, BankDataFactory.route);
     };
 
     widget.viewModel.onTapRegistrationSteps = () {
       EventTrigger.triggerEvent(
-          event: Event.visualizou_progresso_situacao_cadastro);
+          event: Event.visualizouProgressoSituacaoCadastro);
 
       Navigator.pushNamed(context, RegistrationStepsViewController.route);
     };
 
     widget.viewModel.onTapCompanyWallet = (document) {
-      EventTrigger.triggerEvent(event: Event.visualizou_documentos);
+      EventTrigger.triggerEvent(event: Event.visualizouDocumentos);
 
       Navigator.pushNamed(context, WalletViewController.route,
           arguments: document);
     };
 
     widget.viewModel.onTapCustomers = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_clientes);
+      EventTrigger.triggerEvent(event: Event.visualizouClientes);
 
       Navigator.pushNamed(context, AppRoutes.payer);
     };
@@ -98,40 +95,40 @@ class _MenuViewControllerState extends State<MenuViewController> {
     };
 
     widget.viewModel.onTapHelpMe = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_ajuda);
-      // TODO : Implement UseCase for this next MR
+      EventTrigger.triggerEvent(event: Event.visualizouAjuda);
       Provider.of<AuthService>(context, listen: false)
           .whatsAppNumber()
           .then((link) => LaunchUrl.launchInBrowser(link));
     };
 
     widget.viewModel.onTapMyData = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_perfil);
+      EventTrigger.triggerEvent(event: Event.visualizouPerfil);
 
       Navigator.pushNamed(context, ProfileAccountFactory.route);
     };
 
     widget.viewModel.onTapMyWallet = (enterpriseId) {
-      EventTrigger.triggerEvent(event: Event.visualizou_documentos);
+      EventTrigger.triggerEvent(event: Event.visualizouDocumentos);
 
       Navigator.pushNamed(context, WalletViewController.route,
           arguments: enterpriseId);
     };
 
     widget.viewModel.onTapSendDocuments = (user) {
-      EventTrigger.triggerEvent(event: Event.visualizou_coleta_documentos);
+      EventTrigger.triggerEvent(event: Event.visualizouColetaDocumentos);
 
       Navigator.pushNamed(context, '/onboarding', arguments: user);
     };
 
     widget.viewModel.onTapSign = () {
-      EventTrigger.triggerEvent(event: Event.visualizou_assinatura);
+      EventTrigger.triggerEvent(event: Event.visualizouAssinatura);
 
       Navigator.pushNamed(context, SignatureViewController.route);
     };
 
     widget.viewModel.onTapSignOut = () {
       showDefaultBottomSheet(
+        context: context,
         hasDeleteButton: true,
         height: 232,
         title: l10n.wantToLeaveLabel,
@@ -150,6 +147,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onFailureGetProfile = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

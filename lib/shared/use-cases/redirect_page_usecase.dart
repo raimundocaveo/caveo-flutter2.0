@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../domain/entities/user.entity.dart';
@@ -57,8 +56,9 @@ class RedirectPageUseCase {
       final termsData = terms.getOrNull();
 
       final hasUnsignedTerms = termsData?.terms.isNotEmpty ?? false;
-      
-      final hasAcceptedTerms = (data.acceptedTermsOfUse ?? false) && !hasUnsignedTerms;
+
+      final hasAcceptedTerms =
+          (data.acceptedTermsOfUse ?? false) && !hasUnsignedTerms;
 
       final myself = Myself(
         acceptedTermsOfUse: hasAcceptedTerms,

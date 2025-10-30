@@ -23,7 +23,8 @@ abstract class MonthClosureViewModelProtocol with ChangeNotifier {
   void didTapPayNow();
 }
 
-class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends StatelessWidget {
+class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const MonthClosureView({super.key, required this.viewModel});
@@ -38,7 +39,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
         padding: const EdgeInsets.only(top: 12),
         child: AnimatedBuilder(
           animation: viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             if (viewModel.isLoading) return const LoadingPlaceholder();
 
             return Column(
@@ -82,7 +83,10 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                       const SizedBox(height: 8),
                       Text(
                         l10n.monthClosureTotalReceivableLabel,
-                        style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
+                        style: AppFonts.golosTextRegular(
+                          12,
+                          AppColors.lightGrey02,
+                        ),
                       ),
                     ],
                   ),
@@ -95,7 +99,10 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
                       const SizedBox(height: 8),
                       Text(
                         viewModel.totalRevenue,
-                        style: AppFonts.golosTextRegular(12, AppColors.lightGrey02),
+                        style: AppFonts.golosTextRegular(
+                          12,
+                          AppColors.lightGrey02,
+                        ),
                       ),
                     ],
                   ),
@@ -108,7 +115,7 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
       ),
       floatingActionButton: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const SizedBox.shrink();
 
           return InkWell(
@@ -133,13 +140,13 @@ class MonthClosureView<ViewModel extends MonthClosureViewModelProtocol> extends 
 
     if (viewModel.isLoadingButton) {
       return FittedBox(
-        child: SpinKitThreeBounce(
-          size: 30,
-          color: Colors.white.withAlpha(100),
-        ),
+        child: SpinKitThreeBounce(size: 30, color: Colors.white.withAlpha(100)),
       );
     }
 
-    return Text(l10n.payNowLabel, style: AppFonts.golosTextRegular(17, AppColors.white));
+    return Text(
+      l10n.payNowLabel,
+      style: AppFonts.golosTextRegular(17, AppColors.white),
+    );
   }
 }

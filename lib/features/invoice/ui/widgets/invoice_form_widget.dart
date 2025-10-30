@@ -34,8 +34,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
     final invoiceViewModel = context.watch<InvoiceViewModel>();
 
     final headerTitle = HeaderTitle(
-      title: widget.title,
-      titleColor: Tokens.colors.neutralLight.s500);
+        title: widget.title, titleColor: Tokens.colors.neutralLight.s500);
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -156,7 +155,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.07),
+              color: Colors.black.withValues(alpha: 0.07),
               blurRadius: 15,
             ),
           ],

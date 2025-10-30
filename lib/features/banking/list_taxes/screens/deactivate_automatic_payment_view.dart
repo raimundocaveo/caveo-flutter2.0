@@ -158,7 +158,7 @@ class DeactivateAutomaticPaymentBody extends StatelessWidget {
     );
   }
 
-  Widget _renderList(viewModel) {
+  Widget _renderList(ListTaxesViewModelProtocol viewModel) {
     if (viewModel.pendingTaxes.isEmpty) {
       return _renderEmptyList();
     }
@@ -274,10 +274,10 @@ class TaxItem extends StatefulWidget {
   });
 
   @override
-  _TaxItemState createState() => _TaxItemState();
+  TaxItemState createState() => TaxItemState();
 }
 
-class _TaxItemState extends State<TaxItem> {
+class TaxItemState extends State<TaxItem> {
   @override
   Widget build(BuildContext context) {
     return Row(

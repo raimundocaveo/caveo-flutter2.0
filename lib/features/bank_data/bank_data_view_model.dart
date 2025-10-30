@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../core/domain/entities/logger_metadata.dart';
+import '../../localization/localization.dart';
+import '../../shared/services/logger/logger_service.dart';
 import '../../support/extensions/double_formatter.dart';
 import '../banking/use_cases/get_bank_account_use_case.dart';
 import '../banking/use_cases/get_transactions_limits_use_case.dart';
@@ -85,7 +86,23 @@ class BankDataViewModel extends BankDataProtocol {
     } on DioException catch (exception, stackTrace) {
       onFailureGetBankData
           ?.call('Ops! Algo deu errado. Tente novamente mais tarde.');
-      await Sentry.captureException(exception, stackTrace: stackTrace);
+
+      LoggerService.error(
+        'Erro ao carregar dados bancários',
+        error: exception,
+        metadata: LoggerMetadata(
+          resource: 'BankDataViewModel',
+          additionalData: {
+            'action': 'load_content',
+          },
+          response: {
+            'error_message': exception.response?.data?['message'] ??
+                'Erro ao carregar dados bancários',
+            'status_code': exception.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } finally {
       setLoadingState(false);
     }

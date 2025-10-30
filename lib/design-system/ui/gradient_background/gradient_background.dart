@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vector_math/vector_math_64.dart';
 import '../../tokens.dart';
 
 class HorizontalStretchTransform extends GradientTransform {
@@ -12,9 +13,9 @@ class HorizontalStretchTransform extends GradientTransform {
     final centerY = bounds.height;
 
     return Matrix4.identity()
-      ..translate(centerX, centerY)
-      ..scale(scaleX, 1.0)
-      ..translate(-centerX, -centerY);
+      ..translateByVector3(Vector3(centerX, centerY, 0.0))
+      ..scaleByVector3(Vector3(scaleX, 1.0, 1.0))
+      ..translateByVector3(Vector3(-centerX, -centerY, 0.0));
   }
 }
 
@@ -35,7 +36,7 @@ class GradientBackground extends StatelessWidget {
           center: Alignment.bottomCenter,
           radius: 1.0,
           colors: [
-            Tokens.colors.digitalBlue.s500.withOpacity(0.15),
+            Tokens.colors.digitalBlue.s500.withValues(alpha: 0.15),
             const Color(0x00004A59),
           ],
           stops: const [0.1, 0.60],

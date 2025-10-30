@@ -37,7 +37,7 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
         _renewalLink = renewalLink;
         _isSecondLoading = true;
         _changeLoadingStatus(false);
-        EventTrigger.triggerEvent(event: Event.visualizou_renovacao_assinatura);
+        EventTrigger.triggerEvent(event: Event.visualizouRenovacaoAssinatura);
       },
       failure: (error) {
         onFailureGetLink?.call(error.description);
@@ -47,14 +47,18 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
 
   @override
   void runJavascript() {
-    _webViewController.runJavascript(Constants.removeStripeHeaderScript);
+    _webViewController.runJavaScript(Constants.removeStripeHeaderScript);
 
-    _webViewController.currentUrl().then((link) => _verifyRenewalSuccess(link ?? ''));
+    _webViewController
+        .currentUrl()
+        .then((link) => _verifyRenewalSuccess(link ?? ''));
   }
 
   @override
   void changeSecondaryLoading() {
-    _webViewController.runJavascript(Constants.removeStripeHeaderScript).whenComplete(() {
+    _webViewController
+        .runJavaScript(Constants.removeStripeHeaderScript)
+        .whenComplete(() {
       _isSecondLoading = false;
       Future.delayed(const Duration(milliseconds: 500), () {
         notifyListeners();

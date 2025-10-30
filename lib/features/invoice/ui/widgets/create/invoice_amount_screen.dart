@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/underline_text_input.dart';
-import '../../../../../shared/utils/currency _input_formatter.dart';
+import '../../../../../shared/utils/currency_input_formatter.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
@@ -182,9 +182,10 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                 icon: const Icon(
                   Icons.arrow_forward_outlined,
                 ),
-                isLoading: netIncomeViewModel.simulateCommand.isRunning,
+                isLoading: netIncomeViewModel.simulateCommand.value.isRunning,
                 isDisabled:
-                    netIncomeViewModel.simulateCommand.isRunning || !_isValid,
+                    netIncomeViewModel.simulateCommand.value.isRunning ||
+                        !_isValid,
                 onPressed: () {
                   final vm =
                       Provider.of<InvoiceFormViewModel>(context, listen: false);

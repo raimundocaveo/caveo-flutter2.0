@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../localization/localization.dart';
 import '../../support/utils/event_trigger.dart';
 import 'model/nps_arguments.dart';
 import 'model/nps_request.dart';
@@ -28,7 +28,7 @@ class NpsViewModel extends NpsProtocol {
     required this.npsArguments,
     required this.sendNpsUseCase,
   }) {
-    _sendNpsEvent(Event.visualizou_solicitacao_nps);
+    _sendNpsEvent(Event.visualizouSolicitacaoNps);
   }
 
   @override
@@ -82,7 +82,7 @@ class NpsViewModel extends NpsProtocol {
       curve: Curves.easeInOut,
     );
 
-    _sendNpsEvent(Event.visualizou_formulario_nps);
+    _sendNpsEvent(Event.visualizouFormularioNps);
 
     notifyListeners();
   }
@@ -91,7 +91,7 @@ class NpsViewModel extends NpsProtocol {
   void didTapRefuse() {
     if (_isLoading) return;
 
-    _sendNpsEvent(Event.clicou_em_tooltip);
+    _sendNpsEvent(Event.clicouEmTooltip);
 
     _setLoading(true);
 
@@ -110,7 +110,7 @@ class NpsViewModel extends NpsProtocol {
     if (_isLoading) return;
     if (_isNpsInvalid) return;
 
-    _sendNpsEvent(Event.enviou_resposta_nps);
+    _sendNpsEvent(Event.enviouRespostaNps);
 
     _setLoading(true);
 

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/localize.dart';
 import '../models/registration_status_enum.dart';
 import '../models/step_registration.dart';
@@ -28,15 +27,21 @@ class RegistrationStepsSummary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(title,
-            style: Tokens.typography.display01Medium
-                .copyWith(color: Tokens.colors.brandWhite.s50)),
+        Text(
+          title,
+          style: Tokens.typography.display01Medium.copyWith(
+            color: Tokens.colors.brandWhite.s50,
+          ),
+        ),
         const SizedBox(height: 12),
         Text(
           l10n.registrationStepsCompletesLabel(
-              steps.countCompleteRegistrations, steps.length),
-          style: Tokens.typography.heading02Regular
-              .copyWith(color: AppColors.white07),
+            steps.countCompleteRegistrations,
+            steps.length,
+          ),
+          style: Tokens.typography.heading02Regular.copyWith(
+            color: AppColors.white07,
+          ),
         ),
         const SizedBox(height: 24),
         Wrap(
@@ -44,7 +49,9 @@ class RegistrationStepsSummary extends StatelessWidget {
           runSpacing: 8,
           children: RegistrationStatusEnum.values.reversed.map((status) {
             return RegistrationStatusChip(
-                title: status.title, color: status.color);
+              title: status.title,
+              color: status.color,
+            );
           }).toList(),
         ),
         const SizedBox(height: 24),
@@ -60,7 +67,7 @@ class RegistrationStepsSummary extends StatelessWidget {
               onTap: () => onTap?.call(index),
             );
           },
-          separatorBuilder: (_, __) => const SizedBox(height: 16),
+          separatorBuilder: (_, _) => const SizedBox(height: 16),
         ),
         const SizedBox(height: 24),
       ],

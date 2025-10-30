@@ -5,12 +5,22 @@
     
     
       
-      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000455402">
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000282">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="1: appcenter_upload" time="34.536820393">
+      <testcase classname="fastlane.lanes" name="1: Switch to android get_play_store_credentials lane" time="0.000117">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="2: aws secretsmanager get-secret-value --secret-id sb-caveo-flutter/android/credentials --region us-east-1 --query SecretString --output text" time="12.930504">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="3: upload_to_play_store" time="83.162926">
         
       </testcase>
     

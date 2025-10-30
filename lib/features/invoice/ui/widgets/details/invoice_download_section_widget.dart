@@ -65,7 +65,7 @@ class _ResendInvoiceEmailState extends State<_ResendInvoiceEmail> {
   }
 
   void _listenable() {
-    if (viewModel.resendInvoiceCommand.isSuccess) {
+    if (viewModel.resendInvoiceCommand.value.isSuccess) {
       Navigator.of(context).pop();
 
       viewModel.resendInvoiceCommand.reset();
@@ -116,10 +116,11 @@ class _ResendInvoiceEmailState extends State<_ResendInvoiceEmail> {
                         return Visibility(
                           visible: !viewModel.isSendAttemptingLimitExceeded,
                           child: ButtonWidget(
-                            isDisabled:
-                                viewModel.resendInvoiceCommand.isRunning ||
-                                    viewModel.isSendAttemptingLimitExceeded,
-                            isLoading: viewModel.resendInvoiceCommand.isRunning,
+                            isDisabled: viewModel
+                                    .resendInvoiceCommand.value.isRunning ||
+                                viewModel.isSendAttemptingLimitExceeded,
+                            isLoading:
+                                viewModel.resendInvoiceCommand.value.isRunning,
                             onPressed: viewModel.resendInvoiceCommand.execute,
                             text: 'Confirmar',
                           ),

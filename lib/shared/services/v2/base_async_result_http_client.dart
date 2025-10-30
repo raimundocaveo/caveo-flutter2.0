@@ -6,6 +6,8 @@ import '../../../features/auth/services/auth_provider_cognito.dart';
 import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
 import '../../../support/utils/mobile_router.dart';
+import '../../../support/utils/session_manager.dart';
+import '../logger/api_logging_interceptor.dart';
 import 'async_result_client.dart';
 
 class TokenExpiredDioException {
@@ -126,6 +128,7 @@ class TokenExpiredDioException {
         'Authorization': 'Bearer $token',
       },
     );
+
     return dio.request(
       opts.path,
       data: opts.data,
@@ -185,10 +188,8 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       : dio = Dio(options) {
     dio.options = options;
 
-    dio.interceptors.add(LogInterceptor(
-      request: false,
-      requestHeader: false,
-      responseHeader: false,
+    dio.interceptors.add(ApiLoggingInterceptor(
+      sessionManager: SessionManager.instance,
     ));
 
     TokenExpiredDioException(
@@ -213,9 +214,17 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       );
 
       return Success(response);
-    } on DioException catch (exception) {
-      return Failure(AsyncResultException(
-          exception.message ?? 'Ocorreu um erro inesperado'));
+    } on DioException catch (e) {
+      final errorResponse = e.response;
+      final errorData = errorResponse?.data['error'];
+      final errorDataMessage = errorData?['message'];
+      final errorMessage = errorResponse?.data['message'];
+
+      return Failure(
+        AsyncResultException(
+          errorMessage ?? errorDataMessage ?? 'Ocorreu um erro inesperado',
+        ),
+      );
     } on Exception catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }
@@ -236,10 +245,17 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
 
       return Success(response);
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data['error']?['message'] ?? 'Ocorreu um erro inesperado';
-      return Failure(AsyncResultException(errorMessage));
-    } on Exception catch (error) {
+      final errorResponse = e.response;
+      final errorData = errorResponse?.data['error'];
+      final errorDataMessage = errorData?['message'];
+      final errorMessage = errorResponse?.data['message'];
+
+      return Failure(
+        AsyncResultException(
+          errorMessage ?? errorDataMessage ?? 'Ocorreu um erro inesperado',
+        ),
+      );
+    } on Exception {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }
   }
@@ -258,8 +274,17 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       );
 
       return Success(response);
-    } on DioException catch (_) {
-      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    } on DioException catch (e) {
+      final errorResponse = e.response;
+      final errorData = errorResponse?.data['error'];
+      final errorDataMessage = errorData?['message'];
+      final errorMessage = errorResponse?.data['message'];
+
+      return Failure(
+        AsyncResultException(
+          errorMessage ?? errorDataMessage ?? 'Ocorreu um erro inesperado',
+        ),
+      );
     } on Exception catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }
@@ -277,8 +302,17 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       );
 
       return Success(response);
-    } on DioException catch (_) {
-      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    } on DioException catch (e) {
+      final errorResponse = e.response;
+      final errorData = errorResponse?.data['error'];
+      final errorDataMessage = errorData?['message'];
+      final errorMessage = errorResponse?.data['message'];
+
+      return Failure(
+        AsyncResultException(
+          errorMessage ?? errorDataMessage ?? 'Ocorreu um erro inesperado',
+        ),
+      );
     } on Exception catch (_) {
       return Failure(AsyncResultException('Ocorreu um erro inesperado'));
     }

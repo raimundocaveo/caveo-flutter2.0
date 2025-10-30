@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/month_taxes.dart';
 import '../../../models/tax.dart';
 import '../../../support/extensions/date_time_formatter.dart';
@@ -86,9 +86,13 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
 
   @override
   List<TaxItemViewModelProtocol> get taxesViewModels {
-    return _currentTaxList.map((tax) {
-      return TaxItemViewModel(tax: tax);
-    }).toList().where((element) => element.status != 'Vencido').toList();
+    return _currentTaxList
+        .map((tax) {
+          return TaxItemViewModel(tax: tax);
+        })
+        .toList()
+        .where((element) => element.status != 'Vencido')
+        .toList();
   }
 
   @override
@@ -197,7 +201,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   @override
   void didTapSupportLink() {
     if (!hasSupportLink) return;
-    EventTrigger.triggerEvent(event: Event.clicou_no_link_de_suporte_tributos);
+    EventTrigger.triggerEvent(event: Event.clicouNoLinkDeSuporteTributos);
 
     launchUrlString(_monthTaxes?.supportLink ?? '',
         mode: LaunchMode.externalApplication);
@@ -214,7 +218,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
         _hasExpiredTaxes = monthTaxes.totalOverdue > 0;
         _currentTaxStatus = TaxStatus.pending;
         _filterByTaxStatus();
-        EventTrigger.triggerEvent(event: Event.visualizou_impostos);
+        EventTrigger.triggerEvent(event: Event.visualizouImpostos);
         _changeLoadingStatus(false);
       },
       failure: (error) {
@@ -276,7 +280,7 @@ class MonthTaxesViewModel extends MonthTaxesProtocol {
   bool _selectableTaxPredicate(Tax tax) {
     return tax.status == TaxStatus.pending;
   }
-  
+
   @override
   void tapExpiredTaxes() {
     onTapExpiredTaxes?.call();

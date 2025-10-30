@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../shared/components/card_button.dart';
 import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 
 abstract class ClientItemViewModelProtocol {
   String get abbreviationName;

@@ -131,11 +131,11 @@ class _TimelineDotIndicator extends StatelessWidget {
     return DotIndicator(
       size: 24.0,
       color: isActive
-          ? Tokens.colors.brand.s500.withOpacity(0.10)
+          ? Tokens.colors.brand.s500.withAlpha(25)
           : Tokens.colors.neutral.s50,
       border: Border.all(
         color: isActive
-            ? Tokens.colors.brand.s500.withOpacity(0.10)
+            ? Tokens.colors.brand.s500.withAlpha(25)
             : Tokens.colors.neutral.s300,
         width: 2.0,
       ),
@@ -169,7 +169,7 @@ class _TimelineDotIndicator extends StatelessWidget {
       width: outerSize,
       height: outerSize,
       decoration: BoxDecoration(
-        color: Tokens.colors.brand.s500.withOpacity(0.10),
+        color: Tokens.colors.brand.s500.withAlpha(25),
         shape: BoxShape.circle,
       ),
       child: Center(

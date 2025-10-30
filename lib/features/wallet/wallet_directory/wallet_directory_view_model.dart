@@ -7,7 +7,8 @@ import '../use_cases/delete_document_use_case.dart';
 import '../use_cases/get_link_temporary_use_case.dart';
 import 'wallet_directory_view_controller.dart';
 
-class WalletDirectoryViewModel extends WalletDirectoryProtocol implements DocumentItemViewModelDelegate {
+class WalletDirectoryViewModel extends WalletDirectoryProtocol
+    implements DocumentItemViewModelDelegate {
   late WalletDocument _currentDocument;
   bool _hasTemporaryLink = false;
 
@@ -40,9 +41,7 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
   }
 
   @override
-  void didTapShareDocument({required String link}) {
-    // TODO: implement didTapShareDocument
-  }
+  void didTapShareDocument({required String link}) {}
 
   @override
   List<DocumentItemViewModelProtocol> get documentsItemViewModels {
@@ -78,7 +77,9 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
     remoteFile.openFile(
       fileContent: file,
       fileName: _currentDocument.link,
-      failure: () => onFailureOpenDocument?.call(),
+      failure: () {
+        onFailureOpenDocument?.call();
+      },
     );
   }
 

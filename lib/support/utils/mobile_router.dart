@@ -85,9 +85,8 @@ import '../../models/date_range.dart';
 import '../../models/editable_form_arguments.dart';
 import '../../shared/models/myself_model.dart';
 import '../../shared/models/servico_model.dart';
-import '../../shared/screens/auth/reset-password.dart';
 import '../../shared/screens/forms/empresa/empresa_form.dart';
-import '../../support/utils/app_routes.dart';
+import 'app_routes.dart';
 
 class MobileRouter {
   MobileRouter._();
@@ -143,8 +142,9 @@ class MobileRouter {
           arguments != null ? arguments['session'] as String? : null;
       final temporaryPassword =
           arguments != null ? arguments['temporaryPassword'] as String? : null;
-      final isNewPasswordRequired =
-          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
 
       final otp = arguments != null ? arguments['otp'] as bool? : false;
 
@@ -165,11 +165,13 @@ class MobileRouter {
       final otp = arguments != null ? arguments['otp'] as bool? : false;
       final temporaryPassword =
           arguments != null ? arguments['temporaryPassword'] as String? : null;
-      final isNewPasswordRequired =
-          arguments != null ? arguments['isNewPasswordRequired'] as bool? : false;
-      final isForgotPasswordLegacy =
-          arguments != null ? arguments['isForgotPasswordLegacy'] as bool? : false;
-      
+      final isNewPasswordRequired = arguments != null
+          ? arguments['isNewPasswordRequired'] as bool?
+          : false;
+      final isForgotPasswordLegacy = arguments != null
+          ? arguments['isForgotPasswordLegacy'] as bool?
+          : false;
+
       return ChangePasswordSuccessScreen(
         email: email,
         session: session,
@@ -403,7 +405,6 @@ class MobileRouter {
     ForceUpdateFactory.route: (context) => ForceUpdateFactory.forceUpdate(),
 
     //LEGACY
-    ResetPassword.route: (_) => const ResetPassword(),
 
     CompanyForm.route: (_) => const CompanyForm(),
 

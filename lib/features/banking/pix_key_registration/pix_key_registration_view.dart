@@ -22,7 +22,7 @@ abstract class PixKeyRegistrationViewModelProtocol with ChangeNotifier {
 
   Future<void> reloadData();
   Future<void> retryFaceRecognition();
-  
+
   void didTapApprovedAccountAction();
 }
 
@@ -43,19 +43,17 @@ class PixKeyRegistrationView extends StatelessWidget {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: viewModel.loadingNotifier,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Consumer<PixKeyRegistrationViewModelProtocol>(
                     builder: (context, viewModel, _) {
                       return Stack(
                         children: [
-                         ListView(
+                          ListView(
                             padding: const EdgeInsets.only(bottom: 120.0),
                             physics: const AlwaysScrollableScrollPhysics(),
-                            children: [
-                              _renderContent(),                     
-                            ],
+                            children: [_renderContent()],
                           ),
                           Positioned(
                             bottom: 32.0,
@@ -77,14 +75,12 @@ class PixKeyRegistrationView extends StatelessWidget {
   }
 
   StatelessWidget _renderContent() {
-    debugPrint('viewModel.pixKeyAuthorizationStatus: ${viewModel.pixKeyAuthorizationStatus}');
-
     switch (viewModel.pixKeyAuthorizationStatus) {
       case PixKeyAuthorizationStatus.authorized:
         return PixKeyRegistrationAuthorizedView(viewModel: viewModel);
       case PixKeyAuthorizationStatus.error:
         return PixKeyRegistrationErrorView(viewModel: viewModel);
-      default:        
+      default:
         return PixKeyRegistrationPendingView(viewModel: viewModel);
     }
   }
@@ -93,7 +89,9 @@ class PixKeyRegistrationView extends StatelessWidget {
     switch (viewModel.pixKeyAuthorizationStatus) {
       case PixKeyAuthorizationStatus.pending:
         return RoundedButton(
-          onPressed: () => Navigator.of(context).popUntil((route) => route.settings.name == HomeFactory.route),
+          onPressed: () => Navigator.of(
+            context,
+          ).popUntil((route) => route.settings.name == HomeFactory.route),
           label: 'Voltar para Início',
         );
       case PixKeyAuthorizationStatus.authorized:
@@ -105,7 +103,9 @@ class PixKeyRegistrationView extends StatelessWidget {
             ),
             const SizedBox(height: 12.0),
             RoundedButton(
-              onPressed: () => Navigator.of(context).popUntil((route) => route.settings.name == HomeFactory.route),
+              onPressed: () => Navigator.of(
+                context,
+              ).popUntil((route) => route.settings.name == HomeFactory.route),
               label: 'Voltar para Início',
               flatColor: AppColors.transparent,
               flatTextColor: AppColors.green,

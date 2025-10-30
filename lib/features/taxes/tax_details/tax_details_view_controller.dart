@@ -54,7 +54,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     super.initState();
     _bind();
     widget.viewModel.getTaxesById();
-    EventTrigger.triggerEvent(event: Event.visualizou_detalhe_imposto);
+    EventTrigger.triggerEvent(event: Event.visualizouDetalheImposto);
   }
 
   @override
@@ -72,6 +72,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
     widget.viewModel.onTapPayTax = () {
       showDefaultBottomSheet(
+        context: context,
         iconPath: Constants.imgPaymentPath,
         title: _l10n.confirmPayments,
         message: _l10n.afterMarkingAPaymentYouCannotUndo,
@@ -86,6 +87,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -97,6 +99,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
     widget.viewModel.onFailureTimer = (error) {
       final l10n = Localize.instance.l10n;
       showDefaultBottomSheet(
+        context: context, 
         title: l10n.paymentUnavailableLabel,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -113,6 +116,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
     widget.viewModel.onTapReissueBillTicket = () {
       showDefaultBottomSheet(
+        context: context,
         iconPath: Constants.imgLatePaymentPath,
         title: _l10n.issueNewTicket,
         message: _l10n.youWillReceiveTheNewTicket,
@@ -134,6 +138,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
+        context: context,
         title: _l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -155,6 +160,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       if (mounted) setState(() => _isLoading = false);
 
       showDefaultBottomSheet(
+        context: context,
         title: _l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -211,6 +217,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
+        context: context,
         title: 'Seu Imposto Foi Recalculado!',
         iconPath: Constants.icRecalculatedTax,
         message: 'Seu imposto foi recalculado e está disponível para pagamento novamente.\n\nAtenção: Os impostos recalculados tem a data de vencimento no mesmo dia da solicitação.',

@@ -1,5 +1,4 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../localization/localization.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../component/expansion_tile/expansion_tile_view.dart';
 import '../component/expansion_tile/expansion_tile_view_model.dart';
@@ -103,11 +102,6 @@ class MonthClosureViewModel extends MonthClosureProtocol {
   /// Private function
   void _changeLoadingStatus(bool isLoading) {
     _isLoading = isLoading;
-    notifyListeners();
-  }
-
-  void _setLoadingButton(bool isLoading) {
-    _isLoadingButton = isLoading;
     notifyListeners();
   }
 }

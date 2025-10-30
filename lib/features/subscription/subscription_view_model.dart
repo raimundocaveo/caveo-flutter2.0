@@ -12,7 +12,8 @@ class SubscriptionViewModel extends SubscriptionProtocol {
   final SubscriptionVerifyUseCaseProtocol verifyUseCase;
   final SupportInfoUseCaseProtocol infoUseCase;
 
-  SubscriptionViewModel({required this.infoUseCase, this.message, required this.verifyUseCase});
+  SubscriptionViewModel(
+      {required this.infoUseCase, this.message, required this.verifyUseCase});
 
   @override
   bool get isLoading => _isLoading ?? false;

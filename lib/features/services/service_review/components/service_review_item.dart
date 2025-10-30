@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../shared/utils/currency _input_formatter.dart';
+import '../../../../shared/utils/currency_input_formatter.dart';
 import '../../../../support/extensions/general_extensions.dart';
 import '../../../../support/extensions/string_validations.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -101,11 +101,11 @@ class ServiceReviewItem extends StatelessWidget {
       keyboardType: isMoneyInput == true ? TextInputType.number : null,
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+          borderSide: BorderSide(color: AppColors.lightGrey04.withAlpha(128)),
           borderRadius: BorderRadius.circular(28),
         ),
         border: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+          borderSide: BorderSide(color: AppColors.blueHight.withAlpha(128)),
           borderRadius: BorderRadius.circular(28),
         ),
         label: Text(title, style: AppFonts.golosTextRegular(14, AppColors.grey)),

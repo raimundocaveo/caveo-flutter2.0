@@ -11,10 +11,10 @@ class PasswordScreen extends StatefulWidget {
   const PasswordScreen({super.key});
 
   @override
-  State<PasswordScreen> createState() => _PasswordScreenState();
+  State<PasswordScreen> createState() => PasswordScreenState();
 }
 
-class _PasswordScreenState extends State<PasswordScreen> {
+class PasswordScreenState extends State<PasswordScreen> {
   final FocusNode _focusNode = FocusNode();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _isObscured = true;
@@ -25,7 +25,6 @@ class _PasswordScreenState extends State<PasswordScreen> {
   @override
   void initState() {
     super.initState();
-
     _focusNode.requestFocus();
     viewModel = Provider.of<LoginViewModel>(context, listen: false);
 
@@ -44,7 +43,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
   }
 
   Future<void> _listenable() async {
-    if (viewModel.logginCommand.isFailure) {
+    if (viewModel.logginCommand.value.isFailure) {
       loginError.value = 'E-mail ou senha inválidos';
     }
   }
@@ -75,10 +74,10 @@ class _PasswordScreenState extends State<PasswordScreen> {
                 validator: viewModel.credentialsValidation
                     .byField(viewModel.credentials, 'password'),
                 keyboardType: TextInputType.visiblePassword,
-                onTapIcon: () => {
+                onTapIcon: () {
                   setState(() {
                     _isObscured = !_isObscured;
-                  })
+                  });
                 },
                 rightIcon: Icon(
                   _isObscured
@@ -99,7 +98,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
           listenable: viewModel.logginCommand,
           builder: (context, _) {
             return ButtonWidget(
-              isLoading: viewModel.logginCommand.isRunning,
+              isLoading: viewModel.logginCommand.value.isRunning,
               onPressed: () async {
                 if (_formKey.currentState!.validate()) {
                   await viewModel.logginCommand.execute(
@@ -107,7 +106,7 @@ class _PasswordScreenState extends State<PasswordScreen> {
                   );
                 }
               },
-              isDisabled: viewModel.logginCommand.isRunning ||
+              isDisabled: viewModel.logginCommand.value.isRunning ||
                   !viewModel.credentialsValidation
                       .validate(
                         viewModel.credentials,

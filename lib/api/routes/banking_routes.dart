@@ -1,7 +1,5 @@
 import 'dart:async';
-
 import 'package:flutter/widgets.dart';
-
 import '../../features/banking/models/taxes.dart';
 import '../../models/tax.dart';
 import '../../support/extensions/general_extensions.dart';
@@ -32,9 +30,9 @@ abstract class BankingRoutesProtocol {
   Future<Map<String, dynamic>> getPaymentSummary();
   Future<dynamic> getStatements();
   Future<dynamic> payTaxes({
-    required taxId,
-    required paymentAmount,
-    required approverDocumentNumber,
+    required int taxId,
+    required num paymentAmount,
+    required String approverDocumentNumber,
   });
   Future<dynamic> confirm2faTaxesPayment({ required String code, required String paymentKey, required String accountId, required String billCode });
   Future<dynamic> confirm2faPixPayment(String accountKey, String pixTransferKey, String token);

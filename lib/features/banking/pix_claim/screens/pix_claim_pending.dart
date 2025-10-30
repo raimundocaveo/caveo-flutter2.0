@@ -38,7 +38,7 @@ class PixClaimPending extends StatelessWidget {
         const SizedBox(height: 20),
 
         Divider(
-          color: AppColors.baseGrey.withOpacity(0.3),
+          color: AppColors.baseGrey.withAlpha((0.3 * 255).toInt()),
           thickness: 0.3,
         ),
 

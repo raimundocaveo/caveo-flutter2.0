@@ -5,12 +5,10 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/gradient_background/gradient_background.dart';
-import '../../../support/components/shadow_separator.dart';
 import '../../../support/placeholders/empty_placeholder.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../menu/menu_view.dart';
 import 'components/registration_congratulations.dart';
 import 'components/registration_drawer.dart';
 import 'components/registration_page_view.dart';
@@ -50,13 +48,15 @@ class RegistrationStepsView extends StatelessWidget {
 
     return ListenableBuilder(
       listenable: viewModel,
-      builder: (context, __) {
+      builder: (context, _) {
         if (viewModel.isLoading) {
           return Scaffold(
             backgroundColor: Tokens.colors.darkBackground.s500,
             body: Center(
               child: LoadingAnimationWidget.inkDrop(
-                  size: 40, color: AppColors.white),
+                size: 40,
+                color: AppColors.white,
+              ),
             ),
           );
         }
@@ -93,8 +93,10 @@ class RegistrationStepsView extends StatelessWidget {
                           const SizedBox(width: 8),
                           IconButton(
                             onPressed: () => _key.currentState?.openDrawer(),
-                            icon:
-                                const Icon(Icons.menu, color: AppColors.white),
+                            icon: const Icon(
+                              Icons.menu,
+                              color: AppColors.white,
+                            ),
                           ),
                           Expanded(
                             child: Stack(
@@ -120,7 +122,8 @@ class RegistrationStepsView extends StatelessWidget {
                                         child: Padding(
                                           padding: EdgeInsets.only(
                                             left: index == 0 ? 16 : 0,
-                                            right: index ==
+                                            right:
+                                                index ==
                                                     (viewModel.steps.length - 1)
                                                 ? 16
                                                 : 0,
@@ -130,23 +133,25 @@ class RegistrationStepsView extends StatelessWidget {
                                             didTap: () {
                                               viewModel.pageScrollController
                                                   ?.animateToPage(
-                                                index,
-                                                duration: const Duration(
-                                                    milliseconds: 250),
-                                                curve: Curves.ease,
-                                              );
+                                                    index,
+                                                    duration: const Duration(
+                                                      milliseconds: 250,
+                                                    ),
+                                                    curve: Curves.ease,
+                                                  );
                                             },
                                           ),
                                         ),
                                       );
                                     },
-                                    separatorBuilder: (_, __) {
+                                    separatorBuilder: (_, _) {
                                       return SizedBox(
                                         width: 56,
                                         child: Divider(
-                                            thickness: 2,
-                                            color: Tokens
-                                                .colors.darkBackground.s100),
+                                          thickness: 2,
+                                          color:
+                                              Tokens.colors.darkBackground.s100,
+                                        ),
                                       );
                                     },
                                   ),
@@ -167,9 +172,9 @@ class RegistrationStepsView extends StatelessWidget {
                               onPageChanged: (index) {
                                 viewModel.indicatorScrollController
                                     .scrollToIndex(
-                                  index,
-                                  preferPosition: AutoScrollPosition.middle,
-                                );
+                                      index,
+                                      preferPosition: AutoScrollPosition.middle,
+                                    );
                               },
                               itemBuilder: (context, index) {
                                 final step = viewModel.steps[index];

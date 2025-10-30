@@ -38,14 +38,14 @@ class BankDataView extends StatelessWidget {
       value: viewModel,
       child: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return DefaultNewScaffold(
             title: l10n.bankDataTitle,
             body: RefreshIndicator(
               onRefresh: viewModel.loadContent,
               child: AnimatedBuilder(
                 animation: viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Consumer<BankDataViewModelProtocol>(
@@ -60,16 +60,22 @@ class BankDataView extends StatelessWidget {
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 20),
+                                      horizontal: 20,
+                                    ),
                                     child: Text(
                                       'Dados Bancários',
                                       style: AppFonts.golosTextSemiBold(
-                                          20, AppColors.baseGrayTitle),
+                                        20,
+                                        AppColors.baseGrayTitle,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(height: 40),
                                   _buildDataCardWithCopy(
-                                      context, 'Chave Pix', viewModel.pixKey),
+                                    context,
+                                    'Chave Pix',
+                                    viewModel.pixKey,
+                                  ),
                                   const Divider(
                                     height: 40,
                                     thickness: 0.4,
@@ -87,16 +93,21 @@ class BankDataView extends StatelessWidget {
                                     thickness: 0.4,
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
-                                  _buildDataCard('Conta',
-                                      '${viewModel.account}-${viewModel.accountDigit}'),
+                                  _buildDataCard(
+                                    'Conta',
+                                    '${viewModel.account}-${viewModel.accountDigit}',
+                                  ),
                                   const SizedBox(height: 40),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 20),
+                                      horizontal: 20,
+                                    ),
                                     child: Text(
                                       'Limites de transferências',
                                       style: AppFonts.golosTextSemiBold(
-                                          20, AppColors.baseGrayTitle),
+                                        20,
+                                        AppColors.baseGrayTitle,
+                                      ),
                                     ),
                                   ),
                                   const Divider(
@@ -104,33 +115,39 @@ class BankDataView extends StatelessWidget {
                                     thickness: 0.4,
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
-                                  _buildDataCard('Diurno',
-                                      viewModel.thirdPartyOwnershipDayLimit),
+                                  _buildDataCard(
+                                    'Diurno',
+                                    viewModel.thirdPartyOwnershipDayLimit,
+                                  ),
                                   const Divider(
                                     height: 40,
                                     thickness: 0.4,
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
                                   _buildDataCard(
-                                      'Diurno disponível',
-                                      viewModel
-                                          .thirdPartyOwnershipDayLimitAvailable),
-                                  const Divider(
-                                    height: 40,
-                                    thickness: 0.4,
-                                    color: AppColors.baseGrayWithOpactity,
+                                    'Diurno disponível',
+                                    viewModel
+                                        .thirdPartyOwnershipDayLimitAvailable,
                                   ),
-                                  _buildDataCard('Noturno',
-                                      viewModel.thirdPartyOwnershipNightLimit),
                                   const Divider(
                                     height: 40,
                                     thickness: 0.4,
                                     color: AppColors.baseGrayWithOpactity,
                                   ),
                                   _buildDataCard(
-                                      'Noturno disponível',
-                                      viewModel
-                                          .thirdPartyOwnershipNightLimitAvailable),
+                                    'Noturno',
+                                    viewModel.thirdPartyOwnershipNightLimit,
+                                  ),
+                                  const Divider(
+                                    height: 40,
+                                    thickness: 0.4,
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
+                                  _buildDataCard(
+                                    'Noturno disponível',
+                                    viewModel
+                                        .thirdPartyOwnershipNightLimitAvailable,
+                                  ),
                                 ],
                               ),
                             ),
@@ -154,32 +171,29 @@ class BankDataView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: AppFonts.golosTextMedium(14, AppColors.grey01),
-          ),
+          Text(title, style: AppFonts.golosTextMedium(14, AppColors.grey01)),
           const SizedBox(height: 8),
           Text(
             value,
             overflow: TextOverflow.ellipsis,
             style: AppFonts.golosTextRegular(16, AppColors.baseGrayTitle),
-          )
+          ),
         ],
       ),
     );
   }
 
   Widget _buildDataCardWithCopy(
-      BuildContext context, String title, String value) {
+    BuildContext context,
+    String title,
+    String value,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: AppFonts.golosTextMedium(14, AppColors.grey01),
-          ),
+          Text(title, style: AppFonts.golosTextMedium(14, AppColors.grey01)),
           Row(
             children: [
               Expanded(
@@ -194,7 +208,7 @@ class BankDataView extends StatelessWidget {
                 onPressed: () => viewModel.didTapCopyToClipboard(value),
               ),
             ],
-          )
+          ),
         ],
       ),
     );

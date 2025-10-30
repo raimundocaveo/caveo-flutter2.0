@@ -54,7 +54,7 @@ class GetOverdueTaxesUseCase extends GetOverdueTaxesUseCaseProtocol {
 
   @override
   bool enabled() {
-    return remoteConfig.getBoolean(RemoteConfigValues.alert_overdue_taxes.valueKey);
+    return remoteConfig.getBoolean(RemoteConfigValues.alertOverdueTaxes.valueKey);
   }
 
   @override

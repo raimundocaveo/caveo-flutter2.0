@@ -6,7 +6,6 @@ import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/modal.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../use_cases/tax_simulator_use_case.dart';
-import '../use_cases/tax_simulator_without_billing_use_case.dart';
 import './tax_simulator_view_model.dart';
 import 'FAQ/faq_view.dart';
 
@@ -338,18 +337,18 @@ class CustomExpansionTile extends StatefulWidget {
   final String percentage;
 
   const CustomExpansionTile({
-    Key? key,
+    super.key,
     required this.totalTaxes,
     required this.das,
     required this.inss,
     required this.percentage,
-  }) : super(key: key);
+  });
 
   @override
-  _CustomExpansionTileState createState() => _CustomExpansionTileState();
+  CustomExpansionTileState createState() => CustomExpansionTileState();
 }
 
-class _CustomExpansionTileState extends State<CustomExpansionTile> {
+class CustomExpansionTileState extends State<CustomExpansionTile> {
   bool _isExpanded = false;
 
   @override

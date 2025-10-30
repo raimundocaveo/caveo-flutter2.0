@@ -39,7 +39,7 @@ class FaturaClienteFormState extends State<FaturaClienteForm> {
     final fatura =
         _formatInvoice(widget.fatura ?? Invoice(), cliente, enterprise);
 
-    if (!mounted) return;
+    if (!context.mounted) return;
 
     await Navigator.pushNamed(context, AppRoutes.invoice, arguments: fatura);
   }

@@ -50,7 +50,7 @@ class DocumentPicker extends DocumentPickerProtocol {
         final file = File(result.files.single.path ?? '');
         success?.call(file);
       }
-    } catch (error) {
+    } on Exception catch (error) {
       failure?.call(error.toString());
     }
   }

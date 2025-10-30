@@ -23,7 +23,8 @@ abstract class SelectClientViewModelProtocol extends ChangeNotifier {
   void didTapNaturalPerson();
 }
 
-class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends StatelessWidget {
+class SelectClientView<ViewModel extends SelectClientViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const SelectClientView({super.key, required this.viewModel});
@@ -37,15 +38,12 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
       floatingActionButton: FloatingActionButton(
         backgroundColor: Tokens.colors.brand.s700,
         onPressed: viewModel.didTapAddClient,
-        child: const Icon(
-          Icons.add,
-          size: 34,
-        ),
+        child: const Icon(Icons.add, size: 34),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return Padding(
@@ -53,41 +51,40 @@ class SelectClientView<ViewModel extends SelectClientViewModelProtocol> extends 
             child: CustomScrollView(
               slivers: [
                 SliverList(
-                  delegate: SliverChildListDelegate(
-                    [
-                      SizedBox(height: Tokens.spacing.s16),
-                      Row(
-                        children: [
-                          PersonTypeButton(
-                            onTap: viewModel.didTapLegalPerson,
-                            label: l10n.legalPersonLabel,
-                            iconPath: Constants.icBagProfilePath,
-                            groupLabel: viewModel.currentTypePerson,
-                          ),
-                          const SizedBox(width: 16),
-                          PersonTypeButton(
-                            onTap: viewModel.didTapNaturalPerson,
-                            label: l10n.naturalPersonLabel,
-                            iconPath: Constants.icPersonPath,
-                            groupLabel: viewModel.currentTypePerson,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 24),
-                      SearchTextInput(
-                        onChanged: viewModel.filter,
-                        hintText: l10n.searchByNameInputHint,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(0, 30, 0, 12),
-                        child: Text(
-                          viewModel.currentTypePerson,
-                          style: Tokens.typography.paragraph01Regular
-                              .copyWith(color: Tokens.colors.neutralLight.s800),
+                  delegate: SliverChildListDelegate([
+                    SizedBox(height: Tokens.spacing.s16),
+                    Row(
+                      children: [
+                        PersonTypeButton(
+                          onTap: viewModel.didTapLegalPerson,
+                          label: l10n.legalPersonLabel,
+                          iconPath: Constants.icBagProfilePath,
+                          groupLabel: viewModel.currentTypePerson,
+                        ),
+                        const SizedBox(width: 16),
+                        PersonTypeButton(
+                          onTap: viewModel.didTapNaturalPerson,
+                          label: l10n.naturalPersonLabel,
+                          iconPath: Constants.icPersonPath,
+                          groupLabel: viewModel.currentTypePerson,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    SearchTextInput(
+                      onChanged: viewModel.filter,
+                      hintText: l10n.searchByNameInputHint,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(0, 30, 0, 12),
+                      child: Text(
+                        viewModel.currentTypePerson,
+                        style: Tokens.typography.paragraph01Regular.copyWith(
+                          color: Tokens.colors.neutralLight.s800,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ]),
                 ),
                 ClientListView(
                   viewModel: viewModel.personListViewModel,

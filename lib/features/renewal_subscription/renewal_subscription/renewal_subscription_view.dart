@@ -30,20 +30,20 @@ class RenewalSubscriptionView extends StatelessWidget {
       title: l10n.signatureTitle,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) {
             return const LoadingPlaceholder();
           }
 
           return Stack(
             children: [
-              WebView(
-                initialUrl: viewModel.stripeLink,
-                javascriptMode: JavascriptMode.unrestricted,
-                onWebViewCreated: viewModel.updateWebViewController,
-                onPageFinished: (_) => viewModel.changeSecondaryLoading(),
-                onProgress: (_) => viewModel.runJavascript(),
-              ),
+              // WebView(
+              //   initialUrl: viewModel.stripeLink,
+              //   javascriptMode: JavascriptMode.unrestricted,
+              //   onWebViewCreated: viewModel.updateWebViewController,
+              //   onPageFinished: (_) => viewModel.changeSecondaryLoading(),
+              //   onProgress: (_) => viewModel.runJavascript(),
+              // ),
               _secondLoadingPlaceholder(),
             ],
           );

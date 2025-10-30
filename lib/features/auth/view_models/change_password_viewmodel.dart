@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../shared/services/logger/logger.dart';
 import '../../../../shared/use-cases/redirect_page_usecase.dart';
 import '../../../domain/entities/user.entity.dart';
 import '../../../support/utils/session_manager.dart';
@@ -46,15 +47,27 @@ class ChangePasswordViewModel extends ChangeNotifier {
     _changePassword.otpCode = '';
   }
 
-  bool get isValidLessThan8 => !_validation.getExceptions(_changePassword).any((e) => e.code == 'minLength');
-  bool get isValidHaveNumber => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveNumber');
-  bool get isValidHaveSpecialCharacter => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveSpecialCharacter');
-  bool get isValidHaveUppercase => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveUppercase');
-  bool get isValidHaveLowercase => !_validation.getExceptions(_changePassword).any((e) => e.code == 'mustHaveLowercase');
+  bool get isValidLessThan8 => !_validation
+      .getExceptions(_changePassword)
+      .any((e) => e.code == 'minLength');
+  bool get isValidHaveNumber => !_validation
+      .getExceptions(_changePassword)
+      .any((e) => e.code == 'mustHaveNumber');
+  bool get isValidHaveSpecialCharacter => !_validation
+      .getExceptions(_changePassword)
+      .any((e) => e.code == 'mustHaveSpecialCharacter');
+  bool get isValidHaveUppercase => !_validation
+      .getExceptions(_changePassword)
+      .any((e) => e.code == 'mustHaveUppercase');
+  bool get isValidHaveLowercase => !_validation
+      .getExceptions(_changePassword)
+      .any((e) => e.code == 'mustHaveLowercase');
 
   bool get isValidConfirmPassword {
     if (!_hasTypedConfirmPassword) return true;
-    return !_validation.getExceptions(_changePassword).any((e) => e.code == 'confirmPasswordMismatch');
+    return !_validation
+        .getExceptions(_changePassword)
+        .any((e) => e.code == 'confirmPasswordMismatch');
   }
 
   void setNewPassword(String password) {
@@ -102,30 +115,111 @@ class ChangePasswordViewModel extends ChangeNotifier {
     final session = params.session;
     final otpCode = params.otpCode;
 
+    LoggerService.logUserAction(
+      action: 'password_update_attempt',
+      screen: 'change_password_screen',
+      additionalData: {
+        'email': email,
+        'hasSession': session != null && session.isNotEmpty,
+        'hasOtpCode': otpCode != null && otpCode.isNotEmpty,
+        'method': otpCode != null && otpCode.isNotEmpty ? 'otp' : 'session',
+      },
+    );
+
     ResultDart<LoggedUser, Exception>? updatedResult;
 
-    if (email.isEmpty) return Failure(Exception('Erro ao buscar o usuário'));
+    if (email.isEmpty) {
+      LoggerService.error(
+        'Erro ao atualizar senha - email vazio',
+        metadata: const LoggerMetadata(
+          resource: 'ChangePasswordViewModel',
+          additionalData: {
+            'action': 'password_update',
+            'screen': 'change_password_screen',
+          },
+        ),
+      );
+
+      return Failure(Exception('Erro ao atualizar senha - email vazio.'));
+    }
 
     if (otpCode != null && otpCode.isNotEmpty) {
+      LoggerService.debug(
+        'Atualizando senha usando método OTP',
+        metadata: LoggerMetadata(
+          resource: 'ChangePasswordViewModel',
+          additionalData: {
+            'email': email,
+            'method': 'otp',
+            'screen': 'change_password_screen',
+          },
+        ),
+      );
       updatedResult = await _authRepository.updateUserPasswordByAccessToken(
         otpCode: otpCode,
         password: password,
         email: email,
       );
     } else if (session != null && session.isNotEmpty) {
+      LoggerService.debug(
+        'Atualizando senha usando método de sessão',
+        metadata: LoggerMetadata(
+          resource: 'ChangePasswordViewModel',
+          additionalData: {
+            'email': email,
+            'method': 'session',
+            'screen': 'change_password_screen',
+          },
+        ),
+      );
       updatedResult = await _authRepository.updateUserPassword(
         session,
         email,
         password,
       );
     } else {
-      return Failure(Exception('Nenhum método de autenticação fornecido (OTP ou sessão)'));
+      LoggerService.error(
+        'Erro ao atualizar senha - nenhum método de autenticação fornecido',
+        metadata: LoggerMetadata(
+          resource: 'ChangePasswordViewModel',
+          additionalData: {
+            'email': email,
+            'screen': 'change_password_screen',
+            'hasSession': session != null,
+            'hasOtpCode': otpCode != null,
+          },
+        ),
+      );
+      return Failure(Exception(
+          'Erro ao atualizar senha - nenhum método de autenticação fornecido (OTP ou sessão).'));
     }
 
     final updatedResultData = updatedResult.getOrNull();
     if (updatedResult is Failure || updatedResultData == null) {
+      LoggerService.error(
+        'Erro ao atualizar senha',
+        error: updatedResult.exceptionOrNull(),
+        metadata: LoggerMetadata(
+          resource: 'ChangePasswordViewModel',
+          additionalData: {
+            'email': email,
+            'screen': 'change_password_screen',
+            'method': otpCode != null && otpCode.isNotEmpty ? 'otp' : 'session',
+          },
+        ),
+      );
       return Failure(updatedResult.exceptionOrNull() as Exception);
     }
+
+    LoggerService.logUserAction(
+      action: 'password_update_success',
+      screen: 'change_password_screen',
+      userId: updatedResultData.id,
+      additionalData: {
+        'email': email,
+        'method': otpCode != null && otpCode.isNotEmpty ? 'otp' : 'session',
+      },
+    );
 
     final loggedUser = LoggedUser(
       id: updatedResultData.id,
@@ -135,6 +229,18 @@ class ChangePasswordViewModel extends ChangeNotifier {
       avatar: updatedResultData.avatar,
       resetPassword: false,
       refreshToken: updatedResultData.refreshToken,
+    );
+
+    LoggerService.debug(
+      'Redirecionando usuário após atualização de senha',
+      metadata: LoggerMetadata(
+        resource: 'ChangePasswordViewModel',
+        userId: updatedResultData.id,
+        additionalData: {
+          'email': email,
+          'screen': 'change_password_screen',
+        },
+      ),
     );
 
     await _redirectPageUseCase.execute(loggedUser);

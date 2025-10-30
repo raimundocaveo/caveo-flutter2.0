@@ -20,21 +20,11 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
   void initState() {
     super.initState();
     viewModel = Provider.of<HelpButtonViewModel>(context, listen: false);
-    viewModel.helpCommand.addListener(_listenable);
-  }
-
-  void _listenable() {
-    final viewModel = context.read<HelpButtonViewModel>();
-
-    if (viewModel.helpCommand.isFailure) {
-      debugPrint('jkflsjdalkf');
-    }
   }
 
   @override
   void dispose() {
     super.dispose();
-    viewModel.helpCommand.removeListener(_listenable);
   }
 
   @override
@@ -45,13 +35,13 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
 
     return OutlinedButton(
       style: ButtonStyle(
-        padding: MaterialStateProperty.all<EdgeInsetsGeometry>(
+        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
           const EdgeInsets.all(0),
         ),
-        side: MaterialStateProperty.all(BorderSide.none),
+        side: WidgetStateProperty.all(BorderSide.none),
         backgroundColor:
-            const MaterialStatePropertyAll<Color>(Colors.transparent),
-        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+            const WidgetStatePropertyAll<Color>(Colors.transparent),
+        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
           const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(8)),
           ),
@@ -70,7 +60,7 @@ class _OnboardingHelpButtonState extends State<OnboardingHelpButton> {
           ListenableBuilder(
               listenable: viewModel.helpCommand,
               builder: (context, snapshot) {
-                if (viewModel.helpCommand.isRunning) {
+                if (viewModel.helpCommand.value.isRunning) {
                   return SizedBox(
                     height: 16,
                     width: 16,

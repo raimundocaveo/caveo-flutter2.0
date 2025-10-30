@@ -11,13 +11,13 @@ class TermsCheckboxV2 extends StatelessWidget {
   final VoidCallback? onLinkTap; // Callback for opening the modal
 
   const TermsCheckboxV2({
-    Key? key,
+   super.key,
     this.onChange,
     this.checkValue = false,
     required this.title,
     required this.subtitle,
-    this.onLinkTap, // Receive modal function
-  }) : super(key: key);
+    this.onLinkTap, 
+  });
 
   @override
   Widget build(BuildContext context) {

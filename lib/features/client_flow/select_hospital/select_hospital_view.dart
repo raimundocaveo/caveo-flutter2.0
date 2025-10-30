@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
+import '../../../localization/localization.dart';
 import '../../../support/components/default_new_scaffold.dart';
 import '../../../support/components/search_text_input.dart';
 import '../../../support/placeholders/loading_placeholder.dart';
@@ -42,7 +42,7 @@ class SelectHospitalView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: AnimatedBuilder(
           animation: viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             if (viewModel.isLoading) return const LoadingPlaceholder();
 
             return Column(
@@ -61,7 +61,8 @@ class SelectHospitalView extends StatelessWidget {
                 const SizedBox(height: 24),
                 Text(
                   l10n.selectHospitaClientsLabel(
-                      viewModel.clientItemViewModels.length),
+                    viewModel.clientItemViewModels.length,
+                  ),
                   style: AppFonts.golosTextMedium(14, AppColors.lightGrey),
                 ),
                 const SizedBox(height: 16),

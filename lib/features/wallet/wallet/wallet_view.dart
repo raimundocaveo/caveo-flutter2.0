@@ -34,7 +34,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
 
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.of(context).textScaleFactor;
+    final textScaler = MediaQuery.textScalerOf(context);
     return DefaultNewScaffold(
       title: l10n.myFilesTitle,
       floatingActionButton: FloatingActionButton(
@@ -43,10 +43,10 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
         child: const Icon(Icons.add),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      toolbarHeight: textScale > 1.3 ? 250 : 92,
+      toolbarHeight: textScaler.scale(1.0) > 1.3 ? 250 : 92,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) {
             return const LoadingPlaceholder();
           }
@@ -65,7 +65,8 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
                   ).visibility(viewModel.hasStatements),
                 ),
                 _documentListWidget(
-                    viewModels: viewModel.companyDocumentsViewModels),
+                  viewModels: viewModel.companyDocumentsViewModels,
+                ),
                 SliverToBoxAdapter(
                   child: DocumentSection(title: l10n.personalDocumentLabel),
                 ),
@@ -76,7 +77,8 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
                   ).visibility(viewModel.hasPayslip),
                 ),
                 _documentListWidget(
-                    viewModels: viewModel.personalDocumentsViewModels),
+                  viewModels: viewModel.personalDocumentsViewModels,
+                ),
                 const SliverToBoxAdapter(child: SizedBox(height: 90)),
               ],
             ),
@@ -86,8 +88,9 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
     );
   }
 
-  Widget _documentListWidget(
-      {required List<DocumentItemViewModelProtocol> viewModels}) {
+  Widget _documentListWidget({
+    required List<DocumentItemViewModelProtocol> viewModels,
+  }) {
     if (viewModels.isEmpty) {
       return SliverToBoxAdapter(
         child: Center(
@@ -97,7 +100,7 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
               l10n.emptyLabel,
               style: AppFonts.golosTextMedium(
                 16,
-                AppColors.black.withOpacity(0.4),
+                AppColors.black.withAlpha(102),
               ),
             ),
           ),
@@ -106,14 +109,9 @@ class WalletView<ViewModel extends WalletViewModelProtocol>
     }
 
     return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (_, index) {
-          return DocumentItemView(
-            viewModel: viewModels[index],
-          );
-        },
-        childCount: viewModels.length,
-      ),
+      delegate: SliverChildBuilderDelegate((_, index) {
+        return DocumentItemView(viewModel: viewModels[index]);
+      }, childCount: viewModels.length),
     );
   }
 }

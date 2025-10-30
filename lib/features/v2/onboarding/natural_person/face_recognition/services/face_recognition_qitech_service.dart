@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as qi_tech;
-import 'package:qitech_device_scan/qitech_device_scan.dart' as device_scan;
+import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
 
 import 'package:result_dart/result_dart.dart';
 
@@ -10,9 +9,9 @@ import '../../../../../../qitech_keys.dart';
 import 'face_recognition_service.dart';
 
 class FaceRecognitionQiTechService implements FaceRecognitionService {
-  final qi_tech.FlutterKycQitech qiTechPlugin;
+  final FlutterKycQitech qiTechPlugin;
 
-  FaceRecognitionQiTechService() : qiTechPlugin = qi_tech.FlutterKycQitech();
+  FaceRecognitionQiTechService() : qiTechPlugin = FlutterKycQitech();
 
   @override
   AsyncResult<FaceRecognitionServiceOutput> execute({
@@ -20,28 +19,29 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
     required String documentNumber,
   }) async {
     try {
-      final qitechDeviceScanPlugin = device_scan.QitechDeviceScan();
+      final qitechKycPlugin = FlutterKycQitech();
 
-      await qitechDeviceScanPlugin.startDeviceScan(
-        mobileToken: QitechApiKeys.deviceScanKey,
-        environment: QiTechEnvironmentKeys.deviceScanEnvironment,
-        sessionId: sessionId,
-        eventType: 'DEVICE_SCAN',
-        eventId: sessionId,
-        documentNumber: documentNumber,
+      await qitechKycPlugin.startDeviceScan(
+        QitechApiKeys.deviceScanKey,
+        documentNumber,
+        sessionId,
+        sessionId,
+        'DEVICE_SCAN',
+        QiTechEnvironmentKeys.qitechEnvironment,
       );
 
       final brandColor = Tokens.colors.brand.s700;
-      final brandColorString =
-          '#${brandColor.value.toRadixString(16).substring(2)}';
+      final argb = brandColor.toARGB32();
+      final hex = argb.toRadixString(16).padLeft(8, '0').substring(2);
+      final brandColorString = '#$hex';
 
-      final response = await qiTechPlugin.startFaceRecon(
+      final response = await qitechKycPlugin.startFaceRecon(
         QitechApiKeys.faceReconKey,
         sessionId,
         brandColorString,
         '#ffffff',
-        QiTechEnvironmentKeys.faceReconEnvironment,
-        qi_tech.FaceReconAudioConfiguration.disable,
+        QiTechEnvironmentKeys.qitechEnvironment,
+        FaceReconAudioConfiguration.disable,
         true,
         false,
         true,

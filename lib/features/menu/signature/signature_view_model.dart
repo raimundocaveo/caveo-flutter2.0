@@ -57,12 +57,12 @@ class SignatureViewModel extends SignatureProtocol {
 
   @override
   void runJavascript() {
-    _webViewController.runJavascript(Constants.removeStripeHeaderScript);
+    _webViewController.runJavaScript(Constants.removeStripeHeaderScript);
   }
 
   @override
   void changeSecondaryLoading() {
-    _webViewController.runJavascript(Constants.removeStripeHeaderScript).whenComplete(() {
+    _webViewController.runJavaScript(Constants.removeStripeHeaderScript).whenComplete(() {
       _isSecondLoading = false;
       Future.delayed(const Duration(milliseconds: 500), () {
         notifyListeners();

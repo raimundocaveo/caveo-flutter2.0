@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../../../../shared/localization/localization_service.dart';
-import '../../../../../support/extensions/string_formatter.dart';
 import '../../services/onboarding_service.dart';
 import '../models/get_opening_cities_response.dart';
 import '../models/get_opening_step_answers_response.dart';

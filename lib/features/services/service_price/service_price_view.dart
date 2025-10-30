@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../shared/utils/currency _input_formatter.dart';
+import '../../../shared/utils/currency_input_formatter.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
 import '../../../support/utils/localize.dart';
@@ -49,11 +49,11 @@ class ServicePriceView extends StatelessWidget {
               hintText: l10n.servicePriceInputHint,
               hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
               enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+                borderSide: BorderSide(color: AppColors.lightGrey04.withAlpha(128)),
                 borderRadius: BorderRadius.circular(30.0),
               ),
               border: OutlineInputBorder(
-                borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+                borderSide: BorderSide(color: AppColors.blueHight.withAlpha(128)),
                 borderRadius: BorderRadius.circular(30.0),
               ),
             ),

@@ -235,7 +235,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
       return documentNumber.replaceAll(RegExp(r'[^0-9]'), '');
     }
 
-    String? MatrimonialRegime(MarriedStatusType? matrimonialRegime) {
+    String? matrimonialRegime(MarriedStatusType? matrimonialRegime) {
       switch (matrimonialRegime) {
         case MarriedStatusType.partialCommunityOfProperty:
           return 'partialCommunityOfProperty';
@@ -252,7 +252,7 @@ class PersonalResumeViewModel extends ChangeNotifier {
     final request = SaveAnswersRequest(
       currentStep: OpeningStep.userDocumentsCollecting,
       personalInformation: PersonalInformation(
-        matrimonialRegime: MatrimonialRegime(personalResumeModel
+        matrimonialRegime: matrimonialRegime(personalResumeModel
             .personalResumeModelComplementaryData.marriedStatus),
         motherName: personalResumeModel
             .personalResumeModelComplementaryData.montherName!,

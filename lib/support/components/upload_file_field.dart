@@ -51,7 +51,7 @@ class UploadFileField extends StatelessWidget {
           borderRadius: const BorderRadius.all(Radius.circular(18)),
           child: Container(
             height: height ?? 300,
-            decoration: BoxDecoration(color: ApplicationColors.blue.withOpacity(0.1)),
+            decoration: BoxDecoration(color: ApplicationColors.blue.withAlpha(25)),
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -80,11 +80,11 @@ class UploadFileField extends StatelessWidget {
     if (hasSendFile) return child;
 
     return DottedBorder(
-      strokeWidth: 2,
-      dashPattern: const [8, 4],
-      borderType: BorderType.RRect,
-      color: ApplicationColors.blue,
-      radius: const Radius.circular(18),
+      // strokeWidth: 2,
+      // dashPattern: const [8, 4],
+      // borderType: BorderType.RRect,
+      // color: ApplicationColors.blue,
+      // radius: const Radius.circular(18),
       child: child,
     );
   }

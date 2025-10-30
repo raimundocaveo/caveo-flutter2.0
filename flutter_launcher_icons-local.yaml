@@ -1,0 +1,12 @@
+# flutter pub run flutter_launcher_icons:main -f flutter_launcher_icons-local.yaml
+flutter_launcher_icons:
+  image_path: "assets/icon_caveo.png"
+
+  android: "launcher_icon"
+  min_sdk_android: 16
+  adaptive_icon_background: "#FF6B35" # Laranja para local
+
+  ios: true
+  remove_alpha_channel_ios: true
+
+  # Adicionar badge "LOCAL" no ícone (opcional, requer imagem customizada)

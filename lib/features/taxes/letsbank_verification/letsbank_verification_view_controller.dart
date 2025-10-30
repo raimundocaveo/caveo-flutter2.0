@@ -33,9 +33,9 @@ class _LetsbankVerificationViewControllerState extends State<LetsbankVerificatio
   }
 
   void _bind() {
-    //TODO (Marcio) : Implement onTap Buttons
     widget.viewModel.onFailurePatch = (error) {
       showDefaultBottomSheet(
+        context: context,
         message: error,
         iconPath: Constants.icRedClosePath,
         title: _l10n.failureToSendCodeMessage,

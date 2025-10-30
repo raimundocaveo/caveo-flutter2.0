@@ -72,6 +72,7 @@ class _PersonalPayerResumeScreenState extends State<PersonalPayerResumeScreen> {
                   onCallback: () {
                     Navigator.of(context).pop();
                     Future.microtask(() {
+                      if (!context.mounted) return;
                       context
                           .read<PersonalPayerViewModel>()
                           .pagingController

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../design-system/tokens.dart';
 import '../../design-system/ui/button.dart';
+import '../../localization/localization.dart';
 import '../../support/components/default_new_scaffold.dart';
 import '../../support/components/default_text_form_field.dart';
 import '../../support/styles/app_colors.dart';
@@ -57,11 +57,15 @@ class RegisterPersonView extends StatelessWidget {
       title: l10n.registerPersonRegisterTitle,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: WillPopScope(
-          onWillPop: viewModel.didTapCloseForm,
+        child: PopScope(
+          onPopInvokedWithResult: (didPop, result) {
+            if (didPop) {
+              viewModel.didTapCloseForm();
+            }
+          },
           child: AnimatedBuilder(
             animation: viewModel,
-            builder: (_, __) {
+            builder: (_, _) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -97,7 +101,8 @@ class RegisterPersonView extends StatelessWidget {
                           keyboardType: TextInputType.number,
                         ),
                         AddressFormView(
-                            viewModel: viewModel.addressFormViewModel),
+                          viewModel: viewModel.addressFormViewModel,
+                        ),
                         DefaultTextFormField(
                           onChange: viewModel.updateAddressNumber,
                           maxLength: 10,
@@ -144,7 +149,7 @@ class RegisterPersonView extends StatelessWidget {
                         : l10n.registerPersonContinueInputTitle,
                     isLoading: viewModel.isLoading,
                   ),
-                  SizedBox(height: Tokens.spacing.s32)
+                  SizedBox(height: Tokens.spacing.s32),
                 ],
               );
             },

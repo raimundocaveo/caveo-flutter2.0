@@ -5,6 +5,7 @@ import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
 import '../../../../../../design-system/ui/gradient_background/gradient_background.dart';
+import '../../../../../../shared/services/logger/logger.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../../support/placeholders/loading_placeholder.dart';
@@ -34,18 +35,36 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
   @override
   void initState() {
     super.initState();
+
+    LoggerService.info(
+      'Tela de resumo legal da empresa inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'LegalResumeScreenV2',
+        additionalData: {'action': 'screen_init'},
+      ),
+    );
+
     viewModel = Provider.of<LegalResumeViewModel>(context, listen: false);
 
     viewModel.loadCommand.addListener(_listenable);
     viewModel.loadCitiesCommand.addListener(_listenableCities);
     viewModel.saveCommand.addListener(_listenableSave);
     viewModel.loadCommand.execute();
-    EventTrigger.triggerEvent(event: Event.visualizou_revisao_dados_empresa);
+    EventTrigger.triggerEvent(event: Event.visualizouRevisaoDadosEmpresa);
   }
 
   void _listenable() {
-    if (viewModel.loadCommand.isFailure) {
+    if (viewModel.loadCommand.value.isFailure) {
+      LoggerService.error(
+        'Erro ao carregar dados do resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_legal_data'},
+        ),
+      );
+
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao carregar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -55,7 +74,15 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
       );
     }
 
-    if (viewModel.loadCommand.isSuccess) {
+    if (viewModel.loadCommand.value.isSuccess) {
+      LoggerService.info(
+        'Dados do resumo legal carregados com sucesso',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_legal_data'},
+        ),
+      );
+
       viewModel.loadCitiesCommand.execute(
         viewModel.legalPerson.enterpriseOpeningAddress.state,
         viewModel.legalPerson.enterpriseOpeningAddress.city,
@@ -64,16 +91,42 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
   }
 
   void _listenableCities() {
-    if (viewModel.loadCitiesCommand.isFailure) {
+    if (viewModel.loadCitiesCommand.value.isFailure) {
+      LoggerService.error(
+        'Erro ao carregar cidades no resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_cities'},
+        ),
+      );
+
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao carregar as cidades',
+      );
+    } else if (viewModel.loadCitiesCommand.value.isSuccess) {
+      LoggerService.info(
+        'Cidades carregadas com sucesso no resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'load_cities'},
+        ),
       );
     }
   }
 
   void _listenableSave() {
-    if (viewModel.saveCommand.isFailure) {
+    if (viewModel.saveCommand.value.isFailure) {
+      LoggerService.error(
+        'Erro ao salvar dados do resumo legal',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'save_legal_data'},
+        ),
+      );
+
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao salvar os dados',
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
@@ -83,7 +136,18 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
       );
     }
 
-    if (viewModel.saveCommand.isSuccess) {
+    if (viewModel.saveCommand.value.isSuccess) {
+      LoggerService.info(
+        'Dados do resumo legal salvos com sucesso',
+        metadata: const LoggerMetadata(
+          resource: 'LegalResumeScreenV2',
+          additionalData: {'action': 'save_legal_data'},
+          response: {
+            'next_route': SchedulingFactory.schedulingHomeRoute,
+          },
+        ),
+      );
+
       Navigator.pushNamedAndRemoveUntil(
         context,
         SchedulingFactory.schedulingHomeRoute,
@@ -135,7 +199,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
           child: AnimatedBuilder(
             animation: viewModel.loadCommand,
             builder: (context, child) {
-              if (viewModel.loadCommand.isRunning) {
+              if (viewModel.loadCommand.value.isRunning) {
                 return const LoadingPlaceholder();
               }
 
@@ -192,7 +256,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
       bottomNavigationBar: AnimatedBuilder(
         animation: viewModel.loadCommand,
         builder: (context, child) {
-          return viewModel.loadCommand.isRunning
+          return viewModel.loadCommand.value.isRunning
               ? const SizedBox.shrink()
               : _buildBottomBar(viewModel);
         },
@@ -240,10 +304,10 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
 
                 viewModel.saveCommand.execute();
               },
-              isLoading: viewModel.loadCommand.isRunning ||
-                  viewModel.saveCommand.isRunning,
-              isDisabled: viewModel.loadCommand.isRunning ||
-                  viewModel.saveCommand.isRunning ||
+              isLoading: viewModel.loadCommand.value.isRunning ||
+                  viewModel.saveCommand.value.isRunning,
+              isDisabled: viewModel.loadCommand.value.isRunning ||
+                  viewModel.saveCommand.value.isRunning ||
                   hasAcceptedTerms == false,
             );
           },

@@ -39,9 +39,7 @@ class DocumentItemViewModel extends DocumentItemViewModelProtocol {
   }
 
   @override
-  void didTapActions() {
-    // TODO: implementar na próxima sprint
-  }
+  void didTapActions() {}
 
   @override
   void onSelectedPopupMenu(int value) {

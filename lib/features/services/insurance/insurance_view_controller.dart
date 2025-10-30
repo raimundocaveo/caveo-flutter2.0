@@ -47,6 +47,8 @@ class _InsuranceViewControllerState extends State<InsuranceViewController> {
     widget.viewModel.onFailureGetInsurance = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+                  context: context,                        
+
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,

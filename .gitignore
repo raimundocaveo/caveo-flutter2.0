@@ -47,7 +47,7 @@
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_idv
-**/ios/Flutter/
+# **/ios/Flutter/
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
@@ -78,4 +78,17 @@ pubspec.lock
 # FVM Version Cache
 .fvm/
 
-docs
+/ios/build/ios
+
+# Secrets and sensitive files
+secrets-temp/
+.github/.secrets
+*.p12
+*.mobileprovision
+upload-keystore.jks
+play-store-credentials.json
+google-services-*.json
+*-credentials.json
+*.base64
+.env
+.secrets

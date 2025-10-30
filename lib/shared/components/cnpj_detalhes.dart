@@ -96,7 +96,6 @@ class CNPJDetalhes extends StatelessWidget {
   }
 
   Widget _buildSituacao(BuildContext context) {
-    if (info == null) return Container();
 
     final situacaoTexto = info.isAtivo ? 'Ativo' : 'Inativo';
     final situacaoCor = info.isAtivo ? const Color(0xFF12C869) : const Color(0xFFF24750);

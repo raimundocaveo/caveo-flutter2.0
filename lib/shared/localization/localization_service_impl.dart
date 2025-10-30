@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../features/v2/onboarding/data/models/get_opening_cities_response.dart';
@@ -106,7 +105,11 @@ class LocalizationServiceImpl implements LocalizationService {
       isoCode: cityJson['ibgeCode'],
       isSupported: cityJson['isSupported'],
       capitalCity: CapitalCity(name: cityJson['uf'] ?? ''),
-      priorityCity: cityJson['priorityCity'] != null ? PriorityCity(id: cityJson['priorityCity']['id'], name: cityJson['priorityCity']['name']) : null,
+      priorityCity: cityJson['priorityCity'] != null
+          ? PriorityCity(
+              id: cityJson['priorityCity']['id'],
+              name: cityJson['priorityCity']['name'])
+          : null,
     );
 
     final city = OpeningCity(

@@ -1,5 +1,4 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../localization/localization.dart';
 import '../../../models/client.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
@@ -84,18 +83,19 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
 
   @override
   bool get hasInvoice {
-    return _service.status == ServicoStatus.FATURADO.name ||
-        _service.status == ServicoStatus.FATURAMENTO_SOLICITADO.name;
+    return _service.status == ServicoStatus.faturado.name ||
+        _service.status == ServicoStatus.faturamentoSolicitado.name;
   }
 
   @override
   String get statusLabel {
-    if (status == ServicoStatus.PREVISTO.name) return l10n.pending;
-    if (status == ServicoStatus.NAO_PRESTADO.name)
+    if (status == ServicoStatus.previsto.name) return l10n.pending;
+    if (status == ServicoStatus.naoPrestado.name) {
       return l10n.serviceNotRealizedLabel;
-    if (status == ServicoStatus.FATURAMENTO_SOLICITADO.name ||
-        status == ServicoStatus.NAO_FATURADO.name ||
-        status == ServicoStatus.FATURADO.name) {
+    }
+    if (status == ServicoStatus.faturamentoSolicitado.name ||
+        status == ServicoStatus.naoFaturado.name ||
+        status == ServicoStatus.faturado.name) {
       return l10n.serviceRealizedLabel;
     }
     return '';
@@ -188,7 +188,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       service: _service,
       success: () {
         EventTrigger.triggerEvent(
-          event: Event.adicionou_servico,
+          event: Event.adicionouServico,
           parameters: {'tipo_servico': _service.tipo?.description ?? ''},
         );
         onCreationSuccess?.call();
@@ -220,7 +220,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       service: _service,
       success: () {
         EventTrigger.triggerEvent(
-          event: Event.excluiu_servico,
+          event: Event.excluiuServico,
           parameters: {'tipo_servico': _service.tipo?.description ?? ''},
         );
         onDeleteSuccess?.call();
@@ -238,7 +238,7 @@ class ServiceReviewViewModel extends ServiceReviewProtocol {
       service: _service,
       success: () {
         EventTrigger.triggerEvent(
-          event: Event.editou_servico,
+          event: Event.editouServico,
           parameters: {'tipo_servico': _service.tipo?.description ?? ''},
         );
         _editMode = false;

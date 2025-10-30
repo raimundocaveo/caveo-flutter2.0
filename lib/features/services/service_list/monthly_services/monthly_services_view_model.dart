@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../localization/localization.dart';
 import '../../../../models/date_range.dart';
 import '../../../../shared/models/servico_model.dart';
 import '../../../../support/utils/constants.dart';
@@ -83,7 +83,7 @@ class MonthlyServicesViewModel extends MonthlyServicesProtocol {
   @override
   void didTapService(Servico service) {
     EventTrigger.triggerEvent(
-      event: Event.visualizou_servicos,
+      event: Event.visualizouServicos,
       parameters: {'tipo_aba': service.status ?? ''},
     );
     onTapServiceItem?.call(service);

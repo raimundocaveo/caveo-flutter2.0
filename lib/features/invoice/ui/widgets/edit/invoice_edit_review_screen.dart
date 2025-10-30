@@ -9,7 +9,6 @@ import '../../../../../support/extensions/router_page_up_transition_extension.da
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
-import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 import '../../viewmodel/invoice_viewmodel.dart';
@@ -40,10 +39,8 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
       );
 
       Future.microtask(() {
+        if (!context.mounted) return;
         context.read<InvoiceViewModel>().getMostRecentCommand.execute();
-      });
-
-      Future.microtask(() {
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
     }
@@ -67,13 +64,16 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
                 children: [
                   ButtonWidget(
                     text: 'Confirmar alterações',
-                    isLoading: invoiceViewModel.updateInvoiceCommand.isRunning,
-                    isDisabled: invoiceViewModel.updateInvoiceCommand.isRunning,
+                    isLoading:
+                        invoiceViewModel.updateInvoiceCommand.value.isRunning,
+                    isDisabled:
+                        invoiceViewModel.updateInvoiceCommand.value.isRunning,
                     onPressed: () {
                       final validating = invoiceViewModel.invoice.validate();
 
                       if (validating.isError()) {
                         showDefaultBottomSheet(
+                          context: context,
                           title: validating.exceptionOrNull()?.toString() ??
                               'Erro ao validar',
                           iconPath: Constants.icRedClosePath,

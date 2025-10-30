@@ -106,6 +106,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
 
      widget.viewModel.onPaymentsSuccessful = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Pagamentos efetuados com sucessos',
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Os pagamentos foram efetuados com sucesso.',
@@ -116,6 +117,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
 
     widget.viewModel.onPartialPaymentSuccessful = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Pagamento parcial realizado',
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Alguns pagamentos foram efetuados com sucesso. Verifique os restantes.',
@@ -126,6 +128,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
 
     widget.viewModel.onPaymentError = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao realizar os pagamentos',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao realizar os pagamentos. Por favor, tente novamente.',
@@ -137,6 +140,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
 
     widget.viewModel.onGetTaxError = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao buscar o imposto',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao tentar buscar os imposto. Por favor, tente novamente.',
@@ -148,6 +152,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
 
     widget.viewModel.onRecalculateTaxes = () {
      showDefaultBottomSheet(
+      context: context,
        title: l10n.confirmTaxesRecalculationTitle,
         iconPath: Constants.icWarning,
          message: l10n.confirmTaxesRecalculationMessage,
@@ -164,6 +169,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
 
      widget.viewModel.onFailToRecalculate = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao recalcular imposto',
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao recalcular o imposto. Por favor, tente novamente.',

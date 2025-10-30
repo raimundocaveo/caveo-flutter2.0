@@ -21,16 +21,12 @@ import 'screens/tax_overdue_list_view.dart';
 import 'screens/tax_paid_list_view.dart';
 import 'screens/tax_pending_list_view.dart';
 
-enum TaxesListEnum {
-  em_aberto,
-  vencidos,
-  pagos,
-}
+enum TaxesListEnum { emAberto, vencidos, pagos }
 
 extension TaxesListEnumExtension on TaxesListEnum {
   String get label {
     switch (this) {
-      case TaxesListEnum.em_aberto:
+      case TaxesListEnum.emAberto:
         return 'Todos em Aberto';
       case TaxesListEnum.vencidos:
         return 'Vencidos';
@@ -76,10 +72,7 @@ class ListTaxesView extends StatelessWidget {
   final RemoteConfigProviderProtocol remoteConfig =
       RemoteConfigProvider.instance;
 
-  ListTaxesView({
-    super.key,
-    required this.viewModel,
-  });
+  ListTaxesView({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +84,7 @@ class ListTaxesView extends StatelessWidget {
           onRefresh: viewModel.loadData,
           child: AnimatedBuilder(
             animation: viewModel.loadingNotifier,
-            builder: (_, __) {
+            builder: (_, _) {
               if (viewModel.isLoading) return const LoadingPlaceholder();
 
               return Consumer<ListTaxesViewModelProtocol>(
@@ -100,64 +93,64 @@ class ListTaxesView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
-                          padding: EdgeInsets.only(
-                              left: Tokens.spacing.s20,
-                              right: Tokens.spacing.s20,
-                              top: Tokens.spacing.s20),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Total em aberto',
-                                style: Tokens.typography.heading02Bold.copyWith(
-                                  color: Tokens.colors.neutralDark.s500,
+                        padding: EdgeInsets.only(
+                          left: Tokens.spacing.s20,
+                          right: Tokens.spacing.s20,
+                          top: Tokens.spacing.s20,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Total em aberto',
+                              style: Tokens.typography.heading02Bold.copyWith(
+                                color: Tokens.colors.neutralDark.s500,
+                              ),
+                            ),
+                            Text(
+                              viewModel.totalTaxesPending,
+                              style: Tokens.typography.heading01Bold.copyWith(
+                                color: Tokens.colors.neutralDark.s700,
+                                fontSize: 32,
+                              ),
+                            ),
+                            _renderValueInfoText(),
+                            SizedBox(height: Tokens.spacing.s8),
+                            _renderBalanceInfo().visibility(
+                              viewModel.userHasActiveBankingAccount,
+                            ),
+                            const SizedBox(height: 4),
+                            Transform.translate(
+                              offset: const Offset(-11, 0),
+                              child: Visibility(
+                                visible: remoteConfig.getBoolean(
+                                  RemoteConfigValues.automaticPayment.valueKey,
                                 ),
+                                child: const AutomaticPaymentSwitch(),
                               ),
-                              Text(
-                                viewModel.totalTaxesPending,
-                                style: Tokens.typography.heading01Bold.copyWith(
-                                  color: Tokens.colors.neutralDark.s700,
-                                  fontSize: 32,
-                                ),
+                            ),
+                            const SizedBox(height: 4),
+                            _renderTotalPaidText(),
+                            SizedBox(height: Tokens.spacing.s16),
+                            Text(
+                              'Tributos',
+                              style: Tokens.typography.heading02Bold.copyWith(
+                                color: Tokens.colors.neutralDark.s700,
                               ),
-                              _renderValueInfoText(),
-                              SizedBox(height: Tokens.spacing.s8),
-                              _renderBalanceInfo().visibility(
-                                  viewModel.userHasActiveBankingAccount),
-                              const SizedBox(height: 4),
-                              Transform.translate(
-                                offset: const Offset(-11, 0),
-                                child: Visibility(
-                                  visible: remoteConfig.getBoolean(
-                                    RemoteConfigValues
-                                        .automaticPayment.valueKey,
-                                  ),
-                                  child: const AutomaticPaymentSwitch(),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              _renderTotalPaidText(),
-                              SizedBox(height: Tokens.spacing.s16),
-                              Text(
-                                'Tributos',
-                                style: Tokens.typography.heading02Bold.copyWith(
-                                  color: Tokens.colors.neutralDark.s700,
-                                ),
-                              ),
-                              SizedBox(height: Tokens.spacing.s8),
-                              Transform.translate(
-                                offset: const Offset(-8, 0),
-                                child: SegmentedControls(viewModel: viewModel),
-                              ),
-                              SizedBox(height: Tokens.spacing.s16),
-                            ],
-                          )),
+                            ),
+                            SizedBox(height: Tokens.spacing.s8),
+                            Transform.translate(
+                              offset: const Offset(-8, 0),
+                              child: SegmentedControls(viewModel: viewModel),
+                            ),
+                            SizedBox(height: Tokens.spacing.s16),
+                          ],
+                        ),
+                      ),
                       Expanded(
                         child: ListView(
                           physics: const AlwaysScrollableScrollPhysics(),
-                          children: [
-                            _renderContent(viewModel.selectedSegment),
-                          ],
+                          children: [_renderContent(viewModel.selectedSegment)],
                         ),
                       ),
                     ],
@@ -168,30 +161,33 @@ class ListTaxesView extends StatelessWidget {
           ),
         ),
         bottomSheet: Consumer<ListTaxesViewModelProtocol>(
-            builder: (context, viewModel, _) {
-          final isOn = viewModel.isAutomaticPaymentOn;
-          return Container(
-            decoration: BoxDecoration(
-              color: Tokens.colors.neutralLight.s50,
-            ),
-            padding: EdgeInsets.fromLTRB(Tokens.spacing.s20, Tokens.spacing.s16,
-                Tokens.spacing.s20, Tokens.spacing.s24),
-            height: 160,
-            width: double.infinity,
-            child: Column(
-              children: [
-                ButtonWidget(
-                  onPressed: viewModel.payPendingTaxes,
-                  text: isOn ? 'Adiantar pagamentos' : 'Pagar tributos',
-                  isLoading: viewModel.isPayingTaxes || viewModel.isLoading,
-                  isDisabled: viewModel.isPayingTaxes || viewModel.isLoading,
-                ).visibility(viewModel.isPaymentButtonVisible),
-                SizedBox(height: Tokens.spacing.s8),
-                faqButton(context),
-              ],
-            ),
-          );
-        }),
+          builder: (context, viewModel, _) {
+            final isOn = viewModel.isAutomaticPaymentOn;
+            return Container(
+              decoration: BoxDecoration(color: Tokens.colors.neutralLight.s50),
+              padding: EdgeInsets.fromLTRB(
+                Tokens.spacing.s20,
+                Tokens.spacing.s16,
+                Tokens.spacing.s20,
+                Tokens.spacing.s24,
+              ),
+              height: 160,
+              width: double.infinity,
+              child: Column(
+                children: [
+                  ButtonWidget(
+                    onPressed: viewModel.payPendingTaxes,
+                    text: isOn ? 'Adiantar pagamentos' : 'Pagar tributos',
+                    isLoading: viewModel.isPayingTaxes || viewModel.isLoading,
+                    isDisabled: viewModel.isPayingTaxes || viewModel.isLoading,
+                  ).visibility(viewModel.isPaymentButtonVisible),
+                  SizedBox(height: Tokens.spacing.s8),
+                  faqButton(context),
+                ],
+              ),
+            );
+          },
+        ),
         onTap: () {
           Navigator.pop(context);
         },
@@ -211,7 +207,8 @@ class ListTaxesView extends StatelessWidget {
         onPressed: () {
           Navigator.of(context).push(
             MaterialPageRoute(
-                builder: (_) => FaqPage(viewModel: TaxSimulatorViewModel())),
+              builder: (_) => FaqPage(viewModel: TaxSimulatorViewModel()),
+            ),
           );
         },
         child: Row(
@@ -274,29 +271,25 @@ class ListTaxesView extends StatelessWidget {
     );
   }
 
-  StatelessWidget _renderContent(selectedSegment) {
+  StatelessWidget _renderContent(TaxesListEnum selectedSegment) {
     switch (selectedSegment) {
-      case TaxesListEnum.em_aberto:
+      case TaxesListEnum.emAberto:
         return TaxPendingListView(viewModel: viewModel);
       case TaxesListEnum.vencidos:
         return TaxOverdueListView(viewModel: viewModel);
       case TaxesListEnum.pagos:
         return TaxPaidListView(viewModel: viewModel);
-      default:
-        throw Exception('Invalid segment');
     }
   }
 
-  bool actionVisibility(selectedSegment) {
+  bool actionVisibility(TaxesListEnum selectedSegment) {
     switch (selectedSegment) {
-      case TaxesListEnum.em_aberto:
+      case TaxesListEnum.emAberto:
         return viewModel.pendingTaxes.isNotEmpty;
       case TaxesListEnum.vencidos:
         return viewModel.overdueTaxes.isNotEmpty;
       case TaxesListEnum.pagos:
         return viewModel.paidTaxes.isNotEmpty;
-      default:
-        throw Exception('Invalid segment');
     }
   }
 }
@@ -317,16 +310,18 @@ class SegmentedControls extends StatelessWidget {
 
   Map<TaxesListEnum, Widget> _buildSegmentChildren() {
     return TaxesListEnum.values.asMap().map(
-          (index, type) => MapEntry(
-            type,
-            Text(type.label,
-                style: Tokens.typography.paragraph01Medium.copyWith(
-                  color: viewModel.selectedSegment == type
-                      ? Tokens.colors.brand.s700
-                      : Tokens.colors.neutral.s500,
-                )),
+      (index, type) => MapEntry(
+        type,
+        Text(
+          type.label,
+          style: Tokens.typography.paragraph01Medium.copyWith(
+            color: viewModel.selectedSegment == type
+                ? Tokens.colors.brand.s700
+                : Tokens.colors.neutral.s500,
           ),
-        );
+        ),
+      ),
+    );
   }
 
   void _onValueChanged(TaxesListEnum? value) {
@@ -353,15 +348,20 @@ class AutomaticPaymentSwitch extends StatelessWidget {
           child: Switch(
             value: isOn,
             onChanged: (_) => _handleToggle(context),
-            activeColor: isLoading ? Colors.blueGrey.shade200 : Colors.white,
-            activeTrackColor:
-                isLoading ? Colors.blueGrey.shade400 : Tokens.colors.brand.s700,
-            inactiveThumbColor:
-                isLoading ? Colors.blueGrey.shade200 : Tokens.colors.brand.s700,
-            inactiveTrackColor:
-                isLoading ? Colors.blueGrey.shade600 : Colors.white,
-            trackOutlineColor: MaterialStateProperty.resolveWith((states) {
-              if (states.contains(MaterialState.selected)) {
+            activeThumbColor: isLoading
+                ? Colors.blueGrey.shade200
+                : Colors.white,
+            activeTrackColor: isLoading
+                ? Colors.blueGrey.shade400
+                : Tokens.colors.brand.s700,
+            inactiveThumbColor: isLoading
+                ? Colors.blueGrey.shade200
+                : Tokens.colors.brand.s700,
+            inactiveTrackColor: isLoading
+                ? Colors.blueGrey.shade600
+                : Colors.white,
+            trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+              if (states.contains(WidgetState.selected)) {
                 return Colors.transparent;
               }
               return Tokens.colors.brand.s700;
@@ -373,8 +373,8 @@ class AutomaticPaymentSwitch extends StatelessWidget {
           isOn
               ? 'Débito automático ativo'
               : isFirstTime
-                  ? 'Ativar débito automático'
-                  : 'Reativar débito automático',
+              ? 'Ativar débito automático'
+              : 'Reativar débito automático',
           style: Tokens.typography.paragraph01Medium.copyWith(
             color: Tokens.colors.brand.s700,
           ),
@@ -438,7 +438,7 @@ class DeactivateAutomaticPaymentModal {
               SizedBox(height: Tokens.spacing.s12),
               Text(
                 'Você quer desativar o seu débito automático de tributos? ',
-                style: Tokens.typography.heading02Medium
+                style: Tokens.typography.heading02Medium,
               ),
               SizedBox(height: Tokens.spacing.s8),
               Text(
@@ -453,21 +453,22 @@ class DeactivateAutomaticPaymentModal {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ButtonWidget(
-                      text: 'Desativar',
-                      onPressed: () => {
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) =>
-                                    DeactivateAutomaticPaymentPage(vm: vm),
-                              ),
-                            )
-                          }),
+                    text: 'Desativar',
+                    onPressed: () => {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              DeactivateAutomaticPaymentPage(vm: vm),
+                        ),
+                      ),
+                    },
+                  ),
                   SizedBox(height: Tokens.spacing.s12),
                   ButtonWidget(
                     text: 'Manter débito automático',
                     onPressed: () => Navigator.pop(context),
                     isFill: false,
-                  )
+                  ),
                 ],
               ),
             ],

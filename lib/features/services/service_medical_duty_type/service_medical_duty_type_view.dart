@@ -26,7 +26,7 @@ class ServiceDutyTypeView extends StatelessWidget {
       title: 'Agenda de plantões',
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return Padding(
@@ -46,7 +46,8 @@ class ServiceDutyTypeView extends StatelessWidget {
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         child: TypeSelectorItemView(
-                          viewModel: viewModel.typeSelectorItemViewModels[index],
+                          viewModel:
+                              viewModel.typeSelectorItemViewModels[index],
                         ),
                       );
                     },

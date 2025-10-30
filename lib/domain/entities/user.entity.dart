@@ -17,9 +17,9 @@ final class User {
 
 base class NotLoggedUser extends User {
   NotLoggedUser({
-    required String name,
-    required String email,
-  }) : super(name: name, email: email);
+    required super.name,
+    required super.email,
+  });
 }
 
 base class LoggedUser extends User {
@@ -32,14 +32,14 @@ base class LoggedUser extends User {
 
   LoggedUser({
     required this.id,
-    required String name,
-    required String email,
+    required super.name,
+    required super.email,
     required this.token,
     required this.avatar,
     required this.resetPassword,
     required this.refreshToken,
     this.crm = '',
-  }) : super(name: name, email: email);
+  });
 
   factory LoggedUser.fromJson(Map<String, dynamic> json) {
     return LoggedUser(

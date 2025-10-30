@@ -44,11 +44,11 @@ class ServiceObservationView extends StatelessWidget {
               hintText: l10n.patientWriteHereInputHint,
               hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
               enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+                borderSide: BorderSide(color: AppColors.lightGrey04.withAlpha(128)), // 0.5 * 255 = 127.5
                 borderRadius: BorderRadius.circular(8),
               ),
               border: OutlineInputBorder(
-                borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+                borderSide: BorderSide(color: AppColors.blueHight.withAlpha(128)), // 0.5 * 255 = 127.5
                 borderRadius: BorderRadius.circular(8),
               ),
             ),

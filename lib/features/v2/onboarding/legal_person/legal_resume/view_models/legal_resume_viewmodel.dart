@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 
-import '../../../../../../shared/services/address/address-service.dart';
-import '../../../../../../shared/services/virtual-office-contract/virtual-office-contract-service.dart';
+import '../../../../../../shared/services/address/address_service.dart';
+import '../../../../../../shared/services/virtual_office_contract/virtual_office_contract_service.dart';
 import '../../../../../../support/extensions/files_extension.dart';
 import '../../../../../terms/data/enums/terms_kind_enum.dart';
 import '../../../../../terms/repositories/terms_repository.dart';

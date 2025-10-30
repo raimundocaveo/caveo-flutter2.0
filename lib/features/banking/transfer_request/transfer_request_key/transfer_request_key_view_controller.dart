@@ -58,6 +58,7 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
 
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao validar chave PIX',
         iconPath: Constants.icRedClosePath,
         message: description,
@@ -69,6 +70,7 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
 
     widget.viewModel.onRegisterNewPixKey = ({ required num total, required String pixKey, required String documentNumber }) async {
       showDefaultBottomSheet(
+        context: context,
         title: 'Chave PIX destino não cadastrada',
         iconPath: Constants.icRedClosePath,
         message: 'Para realizar uma transferência, é necessário cadastrar a chave PIX destino como uma conta autorizada.',

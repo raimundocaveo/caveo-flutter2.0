@@ -17,7 +17,7 @@ final authProviders = [
   Provider<AuthRepository>(
     create: (context) {
       final dio = Dio();
-      
+
       return AuthRepositoryImpl(
         dio: dio,
         authStorage: context.read<AuthStorage>(),

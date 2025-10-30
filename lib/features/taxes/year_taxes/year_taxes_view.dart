@@ -19,7 +19,8 @@ abstract class YearTaxesViewModelProtocol extends ChangeNotifier {
   void didTapMonth(MonthTaxesSimple month);
 }
 
-class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends StatelessWidget {
+class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const YearTaxesView({super.key, required this.viewModel});
@@ -42,14 +43,14 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
             l10n.tributesEmptyTaxesLabel,
             style: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
             textAlign: TextAlign.center,
-          )
+          ),
         ],
       );
     }
     return ListView.separated(
       itemBuilder: _monthItemBuilder,
       itemCount: viewModel.monthsViewModels.length,
-      separatorBuilder: (_, __) => const Divider(),
+      separatorBuilder: (_, _) => const Divider(),
     );
   }
 
@@ -63,12 +64,10 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
         onRefresh: viewModel.onRefresh,
         child: Stack(
           children: [
-            ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-            ),
+            ListView(physics: const AlwaysScrollableScrollPhysics()),
             AnimatedBuilder(
               animation: viewModel,
-              builder: (_, __) {
+              builder: (_, _) {
                 return Column(
                   children: [
                     const SizedBox(height: 24),
@@ -81,7 +80,10 @@ class YearTaxesView<ViewModel extends YearTaxesViewModelProtocol> extends Statel
                         ),
                         Text(
                           viewModel.year,
-                          style: AppFonts.golosTextRegular(20, AppColors.darkGrey),
+                          style: AppFonts.golosTextRegular(
+                            20,
+                            AppColors.darkGrey,
+                          ),
                         ),
                         IconButton(
                           onPressed: viewModel.didTapForward,

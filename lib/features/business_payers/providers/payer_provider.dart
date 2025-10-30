@@ -2,7 +2,7 @@ import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 
 import '../../../core/domain/entities/user_profile.dart';
-import '../../../shared/services/address/address-service.dart';
+import '../../../shared/services/address/address_service.dart';
 import '../../../shared/services/v2/async_http_client.dart';
 import '../../auth/services/auth_storage.dart';
 import '../../natural_person_payers/data/repository/create_natural_person_payer_repository.dart';

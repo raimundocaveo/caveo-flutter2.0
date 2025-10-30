@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../legal_person/domain/models/legal_person.dart';
@@ -11,11 +9,9 @@ part 'save_answers_request.g.dart';
 @freezed
 class SaveAnswersRequest with _$SaveAnswersRequest {
   const factory SaveAnswersRequest({
-    @JsonKey(name: 'personal-information')
     PersonalInformation? personalInformation,
-    @JsonKey(name: 'enterprise-information')
     EnterpriseInformation? enterpriseInformation,
-    @JsonKey(name: 'face-recognition') FaceRecon? faceRecognition,
+    FaceRecon? faceRecognition,
     required OpeningStep currentStep,
   }) = _SaveAnswersRequest;
 

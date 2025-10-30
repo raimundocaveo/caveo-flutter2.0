@@ -40,7 +40,7 @@ class OverdueTaxesView extends StatelessWidget {
           hasScrollBody: true,
           child: AnimatedBuilder(
             animation: viewModel,
-            builder: (_, __) {
+            builder: (_, _) {
               if (viewModel.isLoading) return const LoadingPlaceholder();
 
               return Padding(
@@ -52,8 +52,10 @@ class OverdueTaxesView extends StatelessWidget {
                   children: [
                     Text(
                       l10n.expiredTaxesLabel,
-                      style:
-                          AppFonts.golosTextRegular(12, AppColors.lightGrey02),
+                      style: AppFonts.golosTextRegular(
+                        12,
+                        AppColors.lightGrey02,
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -66,7 +68,9 @@ class OverdueTaxesView extends StatelessWidget {
                       child: Text(
                         l10n.expiredTaxesLabel,
                         style: AppFonts.golosTextRegular(
-                            12, AppColors.lightGrey02),
+                          12,
+                          AppColors.lightGrey02,
+                        ),
                       ),
                     ),
                     Expanded(
@@ -112,7 +116,7 @@ class OverdueTaxesView extends StatelessWidget {
     );
   }
 
-  Widget _taxItemSeparatorBuilder(context, index) {
+  Widget _taxItemSeparatorBuilder(BuildContext context, int index) {
     return const Divider();
   }
 
@@ -150,14 +154,14 @@ class OverdueTaxesView extends StatelessWidget {
               SizedBox(
                 width: 140,
                 height: 140,
-                child: SvgPicture.asset(
-                  Constants.icAttention3dYellow,
-                ),
+                child: SvgPicture.asset(Constants.icAttention3dYellow),
               ),
               const SizedBox(height: 22),
-              Text(l10n.confirmTaxesRecalculationTitle,
-                  style: AppFonts.golosTextRegular(16, AppColors.black),
-                  textAlign: TextAlign.center),
+              Text(
+                l10n.confirmTaxesRecalculationTitle,
+                style: AppFonts.golosTextRegular(16, AppColors.black),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 22),
               Text(
                 l10n.confirmTaxesRecalculationMessage,

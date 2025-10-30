@@ -7,9 +7,9 @@ class PortraitVideoPlayer extends StatefulWidget {
   final String videoLink;
 
   const PortraitVideoPlayer({
-    Key? key,
+    super.key,
     required this.videoLink,
-  }) : super(key: key);
+  });
 
   @override
   State<PortraitVideoPlayer> createState() => _PortraitVideoPlayerState();
@@ -81,7 +81,7 @@ class _PortraitVideoPlayerState extends State<PortraitVideoPlayer> {
   }
 
   Future<void> _initPlayer() async {
-    _videoPlayerController = VideoPlayerController.network(widget.videoLink);
+    _videoPlayerController = VideoPlayerController.networkUrl(Uri.parse(widget.videoLink));
 
     await _videoPlayerController.initialize().whenComplete(() {
       if (mounted) setState(() => _isLoading = false);

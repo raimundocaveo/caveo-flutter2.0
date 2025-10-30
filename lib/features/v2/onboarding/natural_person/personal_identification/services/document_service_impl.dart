@@ -5,7 +5,6 @@ import '../../../../../../shared/services/v2/async_result_client.dart';
 import '../data/model/process_document_request.dart';
 import '../domain/document_response.dart';
 import 'document_service.dart';
-import 'ocr_service.dart';
 
 class DocumentServiceImpl implements DocumentService {
   final AsyncResultClient _client;

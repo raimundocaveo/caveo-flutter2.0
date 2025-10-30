@@ -132,11 +132,11 @@ class VirtualAddressOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-        onTap: onSelect,
-        borderRadius: BorderRadius.circular(16),
-        splashColor: Colors.green.withOpacity(0.1),
-        highlightColor: Colors.green.withOpacity(0.05),
+  return InkWell(
+    onTap: onSelect,
+    borderRadius: BorderRadius.circular(16),
+    splashColor: Colors.green.withAlpha(25),
+    highlightColor: Colors.green.withAlpha(13),
         child: isSelected
             ? Alert(
                 backgroundColor: Tokens.colors.lightBackground.s500,
@@ -363,8 +363,8 @@ class OtherAddressOption extends StatelessWidget {
     return InkWell(
       onTap: onSelect,
       borderRadius: BorderRadius.circular(16),
-      splashColor: Colors.green.withOpacity(0.1),
-      highlightColor: Colors.green.withOpacity(0.05),
+  splashColor: Colors.green.withAlpha(25),
+  highlightColor: Colors.green.withAlpha(13),
       child: Container(
         decoration: BoxDecoration(
           border: Border(

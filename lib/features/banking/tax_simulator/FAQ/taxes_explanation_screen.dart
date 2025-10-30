@@ -66,7 +66,6 @@ class TaxesExplanationScreenBody extends StatelessWidget {
               SizedBox(height: Tokens.spacing.s8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   SizedBox(
                     width: 16,
@@ -93,7 +92,6 @@ class TaxesExplanationScreenBody extends StatelessWidget {
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   SizedBox(
                     width: 16,

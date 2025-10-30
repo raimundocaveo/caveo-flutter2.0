@@ -39,11 +39,11 @@ class SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _listenableForceUpdate() async {
-    if (viewModel.isForceUpdateCommand.isFailure) {
+    if (viewModel.isForceUpdateCommand.value.isFailure) {
       await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
     }
 
-    if (viewModel.isForceUpdateCommand.isSuccess) {
+    if (viewModel.isForceUpdateCommand.value.isSuccess) {
       await _handleForceUpdate();
     }
   }
@@ -66,7 +66,7 @@ class SplashScreenState extends State<SplashScreen>
     try {
       if (!mounted) return;
 
-      if (viewModel.isAuthenticatedUserCommand.isFailure) {
+      if (viewModel.isAuthenticatedUserCommand.value.isFailure) {
         await handleFallbackPage();
         return;
       }

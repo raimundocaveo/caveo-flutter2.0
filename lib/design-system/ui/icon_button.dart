@@ -15,9 +15,9 @@ class IconButtonWidget extends button_widget.ButtonWidget {
     return IconButton(
       style: ButtonStyle(
         backgroundColor:
-            MaterialStateProperty.all(getButtonStyle().backgroundColor),
-        foregroundColor: MaterialStateProperty.all(getButtonStyle().textColor),
-        shape: MaterialStateProperty.all(
+            WidgetStateProperty.all(getButtonStyle().backgroundColor),
+        foregroundColor: WidgetStateProperty.all(getButtonStyle().textColor),
+        shape: WidgetStateProperty.all(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(999),
             side: getButtonStyle().borderSide,

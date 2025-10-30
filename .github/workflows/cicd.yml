@@ -1,94 +1,340 @@
-# When running locally with nektos/act, use:
-# act --artifact-server-path /tmp/artifacts
-# (Make sure to create the directory first: mkdir -p /tmp/artifacts)
-
-name: CICD - Production
-
+name: CI/CD - Sandbox
 on:
+  push:
+    branches:
+      - CHA/bump-flutter
   workflow_dispatch:
+    inputs:
+      version_type:
+        description: "Version bump type"
+        required: false
+        default: "patch"
+        type: choice
+        options:
+          - "major"
+          - "minor"
+          - "patch"
+      flavor:
+        description: "Build flavor"
+        required: true
+        type: choice
+        options:
+          - "sandbox"
+          - "production"
+          - "staging"
+          - "develop"
+          - "internal"
+      track:
+        description: "Google Play track"
+        required: true
+        type: choice
+        options:
+          - "internal"
+          - "alpha"
+          - "beta"
+          - "production"
+  workflow_call:
+    inputs:
+      version_type:
+        description: "Version bump type"
+        required: true
+        type: string
+      flavor:
+        description: "Build flavor"
+        required: true
+        type: string
+      track:
+        description: "Play Store track"
+        required: true
+        type: string
+      skip_upload:
+        description: "Skip upload to Play Store (build only)"
+        required: false
+        type: boolean
+        default: false
+
+env:
+  FLUTTER_VERSION: "3.35.5"
+  JAVA_VERSION: "17"
+  AWS_REGION: "us-east-1"
+  FLAVOR: ${{ inputs.flavor }}
+  GOOGLE_PLAY_TRACK: ${{ inputs.track }}
+  SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
 jobs:
-  build:
-    name: Build iOS Production Development
-    runs-on: macos-latest
+  # ========================================
+  # JOB 1: CONTINUOUS INTEGRATION (CI)
+  # ========================================
+  cicd:
+    name: 🧪 CICD - Sandbox
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: 3.16.9
-      - run: flutter clean
-      - run: flutter pub get
-      - name: Delete existing temporary keychain if it exists
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🔐 Load secrets based on flavor
+        id: secrets
         run: |
-          KEYCHAIN_PATH="$HOME/Library/Keychains/signing_temp.keychain-db"
-          if [ -f "$KEYCHAIN_PATH" ]; then
-            security delete-keychain "$KEYCHAIN_PATH"
-            echo "Deleted existing temporary keychain."
+          case "${{ env.FLAVOR }}" in
+            "staging")
+              echo "🎯 Using STAGING secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.STG_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=$(echo '${{ secrets.STG_KEYSTORE_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_ALIAS=$(echo '${{ secrets.STG_KEY_ALIAS }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=$(echo '${{ secrets.STG_KEY_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.STG_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
+              ;;
+            "sandbox")
+              echo "🎯 Using SANDBOX secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.SB_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=$(echo '${{ secrets.SB_KEYSTORE_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_ALIAS=$(echo '${{ secrets.SB_KEY_ALIAS }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=$(echo '${{ secrets.SB_KEY_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.SB_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
+              ;;
+            "production")
+              echo "🎯 Using PRODUCTION secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.PROD_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=$(echo '${{ secrets.PROD_KEYSTORE_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_ALIAS=$(echo '${{ secrets.PROD_KEY_ALIAS }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=$(echo '${{ secrets.PROD_KEY_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.PROD_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
+              ;;
+          "develop")
+              echo "🎯 Using DEVELOP secrets"
+              echo "KEYSTORE_BASE64=${{ secrets.DEV_KEYSTORE_BASE64 }}" >> $GITHUB_ENV
+              echo "KEYSTORE_PASSWORD=$(echo '${{ secrets.DEV_KEYSTORE_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_ALIAS=$(echo '${{ secrets.DEV_KEY_ALIAS }}' | xargs)" >> $GITHUB_ENV
+              echo "KEY_PASSWORD=$(echo '${{ secrets.DEV_KEY_PASSWORD }}' | xargs)" >> $GITHUB_ENV
+              echo "PLAY_STORE_CONFIG_JSON=${{ secrets.DEV_PLAY_STORE_CONFIG_JSON }}" >> $GITHUB_ENV
+              ;;  
+            *)
+              echo "❌ Unknown flavor: ${{ env.FLAVOR }}"
+              echo "Available flavors: staging, sandbox, production, develop"
+              exit 1
+              ;;
+          esac
+
+          echo "✅ Secrets loaded from GitHub Secrets"
+
+      - name: Get current version
+        id: current_version
+        run: |
+          CURRENT_VERSION=$(grep "^version:" pubspec.yaml | sed 's/version: //' | sed 's/+.*//' | tr -d ' ')
+          echo "version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
+          echo "Current version: $CURRENT_VERSION"
+
+      - name: Calculate new version
+        id: new_version
+        run: |
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${{ steps.current_version.outputs.version }}"
+
+          if [[ "${{ inputs.version_type }}" == "major" ]]; then
+            MAJOR=$((MAJOR + 1))
+            MINOR=0
+            PATCH=0
+          elif [[ "${{ inputs.version_type }}" == "minor" ]]; then
+            MINOR=$((MINOR + 1))
+            PATCH=0
           else
-            echo "No existing temporary keychain found."
+            PATCH=$((PATCH + 1))
           fi
-      - name: Import code-signing certificates
-        uses: apple-actions/import-codesign-certs@v3
-        with:
-          p12-file-base64: ${{ secrets.APPSTORE_CERTIFICATES_FILE_BASE64 }}
-          p12-password: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
 
-      - name: Build IPA
+          NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "New version: $NEW_VERSION"
+
+      - name: Get package name
+        id: package_name
         run: |
-          flutter build ipa \
-            --release
-          # Debug - list files to ensure IPA path is correct
-          find $(pwd)/build -name "*.ipa"
+          case "${{ inputs.flavor }}" in
+            local)
+              PACKAGE_NAME="br.com.caveo.app.local"
+              ;;
+            develop)
+              PACKAGE_NAME="br.com.caveo.app.develop"
+              ;;
+            sandbox)
+              PACKAGE_NAME="br.com.caveo.app.sandbox"
+              ;;
+            staging)
+              PACKAGE_NAME="br.com.caveo.app.staging"
+              ;;
+            production)
+              PACKAGE_NAME="br.com.caveo.app"
+              ;;
+          esac
+          echo "package_name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
+          echo "Package name: $PACKAGE_NAME"
 
-      - name: Upload IPA
+      - name: Update pubspec.yaml version
+        run: |
+          sed -i "s/^version:.*/version: ${{ steps.new_version.outputs.version }}/" pubspec.yaml
+          cat pubspec.yaml | grep "^version:"
+
+      - name: 🔍 Debug Info
+        run: |
+          echo "🔍 DEBUG INFORMATION:"
+          echo "Environment: ${{ env.FLAVOR }}"
+          echo "Flavor: ${{ env.FLAVOR }}"
+          echo "Working Directory: $(pwd)"
+          echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
+          echo "Conteúdo da raiz:"
+          ls -la
+          [ -f "pubspec.yaml" ] && echo "✅ pubspec.yaml encontrado" || echo "❌ pubspec.yaml não encontrado"
+          [ -d "android" ] && echo "✅ Pasta android encontrada" || echo "❌ Pasta android não encontrada"
+
+      - name: ☕ Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: ${{ env.JAVA_VERSION}}
+          cache: gradle
+
+      - name: 🛠️ Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: "stable"
+          cache: true
+
+      - name: Decode keystore
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 -di > android/keystore/upload-keystore.jks
+
+      - name: Create key.properties
+        run: |
+          cat > android/keystore/key.properties << EOF
+          storePassword=${KEYSTORE_PASSWORD}
+          keyPassword=${KEY_PASSWORD}
+          keyAlias=${KEY_ALIAS}
+          storeFile=keystore/upload-keystore.jks
+          EOF
+
+      - name: Validate keystore
+        run: |
+            echo "Checking keystore file..."
+            ls -lh android/keystore/upload-keystore.jks
+    
+            echo "Testing keystore with keytool..."
+            keytool -list -v -keystore android/keystore/upload-keystore.jks \
+                -storepass "$KEYSTORE_PASSWORD" \
+                -alias "$KEY_ALIAS" || echo "Keystore validation failed"    
+
+      - name: Decode Google Play service account
+        run: |
+          echo "$PLAY_STORE_CONFIG_JSON" > android/play-store-credentials.json
+
+      - name: 🤖 Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 26
+          build-tools: 26.0.0
+
+      - name: 🔧 Generate local.properties
+        run: |
+          LOCAL_PROPERTIES_PATH="android/local.properties"
+          export FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
+          echo "🔍 FLUTTER_SDK: $FLUTTER_SDK"
+          if [ ! -f "$LOCAL_PROPERTIES_PATH" ]; then
+            echo "⚠️ local.properties não encontrado - gerando..."
+            echo "sdk.dir=$ANDROID_SDK_ROOT" > $LOCAL_PROPERTIES_PATH
+            echo "flutter.sdk=$FLUTTER_SDK" >> $LOCAL_PROPERTIES_PATH
+            echo "✅ local.properties gerado"
+          else
+            echo "✅ Atualizando local.properties"
+            sed -i "s|^flutter.sdk=.*|flutter.sdk=$FLUTTER_SDK|" $LOCAL_PROPERTIES_PATH
+          fi
+          cat $LOCAL_PROPERTIES_PATH
+
+      - name: 🔧 Setup Project & Build
+        run: |
+          echo "🎯 Building flavor: ${{ env.FLAVOR }} "
+          echo ""
+          echo "📦 Instalando dependências..."
+          flutter pub get
+
+          echo ""
+          echo "🔧 Aceitando licenças do SDK..."
+          export ANDROID_HOME=$ANDROID_SDK_ROOT
+          yes | sdkmanager --licenses || true
+
+      - name: 🏗️ Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1.0.1
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: Override org.gradle.java.home for CI
+        run: |
+          sed -i "s|^org.gradle.java.home=.*|org.gradle.java.home=$JAVA_HOME|" android/gradle.properties
+
+      - name: 🚀 Shorebird Release
+        uses: shorebirdtech/shorebird-release@v1
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          platform: android
+          args: --flavor=${{ env.FLAVOR }} --target=lib/main.dart --artifact=aab
+
+
+      - name: 🔍 Find generated files
+        run: |
+          echo "=== Searching for ALL AAB files ==="
+          find . -name "*.aab" -type f 2>/dev/null || echo "No AAB files found"
+          echo ""
+          echo "=== Checking expected path ==="
+          ls -lh android/app/build/outputs/bundle/${{ env.FLAVOR }}Release/ 2>/dev/null || echo "Directory does not exist"
+          echo ""
+          echo "=== Checking all bundle outputs ==="
+          ls -lhR android/app/build/outputs/bundle/ 2>/dev/null || echo "No bundle directory"
+          echo ""
+          echo "=== Checking build directory structure ==="
+          ls -lhR android/app/build/outputs/ 2>/dev/null || echo "No outputs directory"
+
+      - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ios-ipa
-          path: build/ios/ipa/*.ipa
-          if-no-files-found: warn
+          name: android-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
+          path: build/app/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
+          retention-days: 30
 
-      - name: Find IPA file
-        id: find-ipa
-        run: |
-          IPA_PATH=$(find $(pwd)/build -name "*.ipa" | head -n 1)
-          if [ -n "$IPA_PATH" ]; then
-            echo "Found IPA at: $IPA_PATH"
-            echo "ipa_path=$IPA_PATH" >> $GITHUB_OUTPUT
-          else
-            echo "No IPA file found!"
-            exit 1
-          fi
-
-      - name: Upload iOS build artifact
-        uses: actions/upload-artifact@v4
+      - name: 🚀 Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
         with:
-          name: ios-release-app
-          path: ${{ steps.find-ipa.outputs.ipa_path }}
-          if-no-files-found: error
+          serviceAccountJsonPlainText: ${{ env.PLAY_STORE_CONFIG_JSON }}
+          packageName: ${{ steps.package_name.outputs.package_name }}
+          releaseFiles: build/app/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
+          track: ${{ env.GOOGLE_PLAY_TRACK }}
+          status: completed
 
-      - name: Install private API key P8
-        env:
-          PRIVATE_API_KEY_BASE64: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-          API_KEY: ${{ secrets.APPSTORE_API_KEY_ID }}
+      - name: Commit version bump
+        if: success()
         run: |
-          mkdir -p ~/private_keys
-          echo -n "$PRIVATE_API_KEY_BASE64" | base64 --decode --output ~/private_keys/AuthKey_$API_KEY.p8
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add pubspec.yaml
+          git commit -m "chore: bump Android version to ${{ steps.new_version.outputs.version }} for ${{ inputs.flavor }}"
+          git push
 
-      - name: Upload to TestFlight with Fastlane
-        env:
-          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-          API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
-          API_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
-          APP_BUNDLE_ID: com.yourcompany.yourapp
+      - name: Clean up secrets
+        if: always()
         run: |
-          mkdir -p ./fastlane
-          echo -n "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > ./fastlane/AuthKey_$API_KEY_ID.p8
+          rm -f android/keystore/upload-keystore.jks
+          rm -f android/keystore/key.properties
+          rm -f android/play-store-credentials.json
 
-          fastlane pilot upload \
-            --ipa ${{ steps.find-ipa.outputs.ipa_path }} \
-            --api_key_path ./fastlane/AuthKey_$API_KEY_ID.p8 \
-            --api_key_id $API_KEY_ID \
-            --issuer_id $API_ISSUER_ID \
-            --app_identifier $APP_BUNDLE_ID \
-            --groups "Developers"
+      - name: Deployment Summary
+        if: success()
+        run: |
+          echo "=========================================="
+          echo "✅ Android Deployment Completed!"
+          echo "=========================================="
+          echo "Flavor:        ${{ inputs.flavor }}"
+          echo "Track:         ${{ inputs.track }}"
+          echo "Version:       ${{ steps.new_version.outputs.version }}"
+          echo "Package:       ${{ steps.package_name.outputs.package_name }}"
+          echo "=========================================="
+          echo "Check Google Play Console for processing status"
+          echo "=========================================="

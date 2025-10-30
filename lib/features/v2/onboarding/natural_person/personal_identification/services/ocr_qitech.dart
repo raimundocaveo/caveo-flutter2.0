@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart' as kyc;
 import 'package:result_dart/result_dart.dart';
 
@@ -53,8 +52,6 @@ class OCRQitechImpl implements OCRService {
         return kyc.CaaSDocumentType.cnh;
       case DocumentType.idCard:
         return kyc.CaaSDocumentType.rg;
-      default:
-        throw Exception('Unsupported document type');
     }
   }
 
@@ -64,9 +61,9 @@ class OCRQitechImpl implements OCRService {
     required String sessionId,
   }) async {
     try {
-      final brandColor = Tokens.colors.brand.s700;
-      final brandColorString =
-          '#${brandColor.value.toRadixString(16).substring(2)}';
+    final brandColor = Tokens.colors.brand.s700;
+    final argb = brandColor.toARGB32();
+    final brandColorString = '#${argb.toRadixString(16).substring(2)}';
 
       final result = await kycPlugin.startOcr(
         QitechApiKeys.ocrKey,

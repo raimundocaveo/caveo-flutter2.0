@@ -29,10 +29,11 @@ class SelectableAnwser extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
-          border:
-              selectBoolean ? Border.all(color: ApplicationColors.blue) : null,
+          border: selectBoolean
+              ? Border.all(color: ApplicationColors.blue)
+              : null,
           color: selectBoolean
-              ? ApplicationColors.blue.withOpacity(0.1)
+              ? ApplicationColors.blue.withAlpha(25) // 0.1 * 255 = 25.5
               : ApplicationColors.lightBlue,
         ),
         child: Row(
@@ -42,18 +43,22 @@ class SelectableAnwser extends StatelessWidget {
               flex: 5,
               child: Text(
                 label,
-                style: AppFonts.golosTextMedium(
-                  14,
-                  AppColors.darkGrey,
-                ),
+                style: AppFonts.golosTextMedium(14, AppColors.darkGrey),
               ),
             ),
             const Spacer(),
-            Radio(
-              value: radioValue,
-              toggleable: true,
-              groupValue: groupValue,
-              onChanged: onChange,
+            SizedBox(
+              width: 48,
+              height: 48,
+              child: Radio<String>(
+                value: radioValue,
+                toggleable: true,
+                // TODO: Migrar para RadioGroup
+                // ignore: deprecated_member_use
+                groupValue: groupValue,
+                // ignore: deprecated_member_use
+                onChanged: onChange,
+              ),
             ),
           ],
         ),

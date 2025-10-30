@@ -40,11 +40,11 @@ class _FaceRecognitionValidationErrorState
         minimum: const EdgeInsets.all(16.0),
         child: PopScope(
           canPop: false,
-          onPopInvoked: (didPop) => {
+          onPopInvokedWithResult: (didPop, result) {
             Navigator.pushReplacementNamed(
               context,
               '/onboarding/personal_document/face_recognition',
-            )
+            );
           },
           child: Container(
             alignment: Alignment.center,

@@ -43,7 +43,7 @@ class ExtractViewModel extends ExtractProtocol {
         _extract = extract;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async {
         onFailureGetExtract?.call(error.description);
       },
     );

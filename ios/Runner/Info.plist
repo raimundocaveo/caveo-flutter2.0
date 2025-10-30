@@ -2,8 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
-		<key></key>
-		<string></string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
 		<key>CFBundleDevelopmentRegion</key>
@@ -25,33 +23,11 @@
 		<key>CFBundleSignature</key>
 		<string>????</string>
 		<key>CFBundleVersion</key>
-		<string>20250408.2368</string>
-		<key>ITSAppUsesNonExemptEncryption</key>
-		<false/>
+		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
-		<key>NSAppTransportSecurity</key>
-		<dict>
-			<key>NSAllowsArbitraryLoads</key>
-			<true/>
-		</dict>
-		<key>NSCameraUsageDescription</key>
-		<string>Para atualizar sua foto de perfil, conceda o acesso a sua câmera.</string>
-		<key>NSFaceIDUsageDescription</key>
-		<string>Por favor, faça a autenticação para ir a tela principal</string>
-		<key>NSMicrophoneUsageDescription</key>
-		<string>Post videos to profile</string>
-		<key>NSPhotoLibraryUsageDescription</key>
-		<string>Para atualizar sua foto de perfil, conceda o acesso a sua galeria de fotos.</string>
-		<key>NSUserNotificationsUsageDescription</key>
-		<string>Precisamos da sua permissão para enviar notificações.</string>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
-		<key>UIBackgroundModes</key>
-		<array>
-			<string>fetch</string>
-			<string>remote-notification</string>
-		</array>
 		<key>UILaunchStoryboardName</key>
 		<string>LaunchScreen</string>
 		<key>UIMainStoryboardFile</key>
@@ -59,16 +35,22 @@
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
 		<key>UISupportedInterfaceOrientations~ipad</key>
 		<array>
-			<string>UIInterfaceOrientationLandscapeLeft</string>
-			<string>UIInterfaceOrientationLandscapeRight</string>
 			<string>UIInterfaceOrientationPortrait</string>
 			<string>UIInterfaceOrientationPortraitUpsideDown</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>UIViewControllerBasedStatusBarAppearance</key>
-		<false/>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Este aplicativo precisa de acesso à localização para fornecer serviços e recursos baseados em localização.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>Este aplicativo precisa de acesso à câmera para atualizar sua foto de perfil.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Este aplicativo precisa de acesso à galeria de fotos para atualizar sua foto de perfil.</string>
 		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>

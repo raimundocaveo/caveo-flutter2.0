@@ -36,17 +36,14 @@ class DocumentSendView extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topRight,
             end: Alignment.bottomRight,
-            colors: [
-              AppColors.blue,
-              AppColors.baseBlue03,
-            ],
+            colors: [AppColors.blue, AppColors.baseBlue03],
           ),
         ),
         child: SafeArea(
           child: AnimatedBuilder(
             animation: viewModel,
-            builder: (_, __) {
-              final textScale = MediaQuery.of(context).textScaleFactor;
+            builder: (_, _) {
+              final textScale = MediaQuery.of(context).textScaler.scale(1.0);
               return Column(
                 children: [
                   const SizedBox(height: 50),
@@ -101,14 +98,17 @@ class DocumentSendView extends StatelessWidget {
                             endColor: ApplicationColors.white,
                             startColor: ApplicationColors.white,
                             innerPadding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 4),
+                              horizontal: 16,
+                              vertical: 4,
+                            ),
                             borderRadius: BorderRadius.circular(32),
                             child: _selectChildWidget(
                               label: viewModel.labelButton,
                               isLoading: viewModel.isLoadingNewForm,
                               textColor: ApplicationColors.baseBlue01,
-                              color:
-                                  ApplicationColors.baseBlue01.withAlpha(100),
+                              color: ApplicationColors.baseBlue01.withAlpha(
+                                100,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 20),
@@ -136,9 +136,7 @@ class DocumentSendView extends StatelessWidget {
     required Color textColor,
   }) {
     if (isLoading) {
-      return FittedBox(
-        child: SpinKitThreeBounce(size: 30, color: color),
-      );
+      return FittedBox(child: SpinKitThreeBounce(size: 30, color: color));
     }
 
     return Text(label, style: AppFonts.golosTextSemiBold(18, textColor));
@@ -170,22 +168,27 @@ class DocumentSendView extends StatelessWidget {
 }
 
 double calculateButtonHeight(
-    BuildContext context, String text, double maxWidth) {
-  final textStyle =
-      AppFonts.golosTextSemiBold(18, ApplicationColors.baseBlue01);
+  BuildContext context,
+  String text,
+  double maxWidth,
+) {
+  final textStyle = AppFonts.golosTextSemiBold(
+    18,
+    ApplicationColors.baseBlue01,
+  );
 
   // 🧐 Ajusta a escala da fonte baseada na acessibilidade do usuário
   final textScaler = MediaQuery.of(context).textScaler;
   final adjustedFontSize = textStyle.fontSize! * textScaler.scale(1.0);
 
   final textSpan = TextSpan(
-      text: text, style: textStyle.copyWith(fontSize: adjustedFontSize));
-  final textPainter = TextPainter(
-    text: textSpan,
-    textDirection: TextDirection.ltr,
-    maxLines: null, // ✅ Permite múltiplas linhas
-  )..layout(
-      maxWidth: maxWidth); // 📏 Define largura máxima para quebra de linha
+    text: text,
+    style: textStyle.copyWith(fontSize: adjustedFontSize),
+  );
+  final textPainter =
+      TextPainter(text: textSpan, textDirection: TextDirection.ltr)..layout(
+        maxWidth: maxWidth,
+      ); // 📏 Define largura máxima para quebra de linha
 
   final textHeight = textPainter.height; // 📐 Altura ajustada do texto
   const paddingVertical = 16.0; // 🎨 Adiciona padding extra

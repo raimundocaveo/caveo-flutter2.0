@@ -22,10 +22,10 @@ class StatementsView extends StatelessWidget {
   const StatementsView({super.key, required this.viewModel});
 
   String formatDate(DateTime date) {
-    return DateFormat('dd MMM yyyy - HH:mm:ss', 'pt_BR')
-        .format(date)
-        .toUpperCase()
-        .replaceAll('.', '');
+    return DateFormat(
+      'dd MMM yyyy - HH:mm:ss',
+      'pt_BR',
+    ).format(date).toUpperCase().replaceAll('.', '');
   }
 
   String formatCpfCnpj(String documentNumber) {
@@ -49,7 +49,7 @@ class StatementsView extends StatelessWidget {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) {
                     return const LoadingPlaceholder();
                   }
@@ -63,7 +63,10 @@ class StatementsView extends StatelessWidget {
                   }
 
                   return ListView(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 24,
+                    ),
                     children: [
                       Text(
                         viewModel.getTitle,
@@ -77,18 +80,19 @@ class StatementsView extends StatelessWidget {
                       const SizedBox(height: 16),
                       _buildSection(
                         title: 'Valor',
-                        content:
-                            transaction.transactionAmount.toDouble().toMoney(),
+                        content: transaction.transactionAmount
+                            .toDouble()
+                            .toMoney(),
                       ),
                       if (transaction is Statement) ...[
                         _buildSection(
                           title: 'Tipo de transferência',
-                          content: transaction.sourceSubtypeTranslationPtBr
+                          content: transaction.sourceSubtypeTranslationPtBr,
                         ),
                         const Divider(
                           color: AppColors.baseGrayWithOpactity,
                           thickness: 0.3,
-                          height: 32
+                          height: 32,
                         ),
                         _buildTransferDetails(
                           title: 'Destino',
@@ -105,7 +109,7 @@ class StatementsView extends StatelessWidget {
                         const Divider(
                           color: AppColors.baseGrayWithOpactity,
                           thickness: 0.3,
-                          height: 32
+                          height: 32,
                         ),
                         _buildTransferDetails(
                           title: 'Origem',
@@ -120,12 +124,14 @@ class StatementsView extends StatelessWidget {
                               transaction.sourceAccount.accountNumber,
                         ),
                         const Divider(
-                            color: AppColors.baseGrayWithOpactity,
-                            thickness: 0.3,
-                            height: 32),
+                          color: AppColors.baseGrayWithOpactity,
+                          thickness: 0.3,
+                          height: 32,
+                        ),
                         _buildSection(
-                            title: 'ID da transação',
-                            content: transaction.transactionKey)
+                          title: 'ID da transação',
+                          content: transaction.transactionKey,
+                        ),
                       ] else if (transaction is PayTaxes) ...[
                         _buildSection(
                           title: 'Beneficiário',
@@ -134,7 +140,8 @@ class StatementsView extends StatelessWidget {
                         _buildSection(
                           title: 'CPF / CNPJ Beneficiário',
                           content: formatCpfCnpj(
-                              transaction.bankSlip.beneficiary.documentNumber),
+                            transaction.bankSlip.beneficiary.documentNumber,
+                          ),
                         ),
                         _buildBarCode(
                           title: 'Linha digitável',
@@ -143,7 +150,7 @@ class StatementsView extends StatelessWidget {
                         const Divider(
                           color: AppColors.baseGrayWithOpactity,
                           thickness: 0.3,
-                          height: 32
+                          height: 32,
                         ),
                         _buildSection(
                           title: 'Pagador',
@@ -152,7 +159,8 @@ class StatementsView extends StatelessWidget {
                         _buildSection(
                           title: 'CPF / CNPJ Pagador',
                           content: formatCpfCnpj(
-                              transaction.bankSlip.payer.documentNumber),
+                            transaction.bankSlip.payer.documentNumber,
+                          ),
                         ),
                       ],
                       const SizedBox(height: 24),
@@ -167,10 +175,7 @@ class StatementsView extends StatelessWidget {
     );
   }
 
-  Widget _buildSection({
-    required String title,
-    required String content,
-  }) {
+  Widget _buildSection({required String title, required String content}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
@@ -192,10 +197,7 @@ class StatementsView extends StatelessWidget {
     );
   }
 
-   Widget _buildBarCode({
-    required String title,
-    required String content,
-  }) {
+  Widget _buildBarCode({required String title, required String content}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Column(
@@ -226,10 +228,7 @@ class StatementsView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: AppFonts.golosTextMedium(16, AppColors.darkGrey),
-        ),
+        Text(title, style: AppFonts.golosTextMedium(16, AppColors.darkGrey)),
         const SizedBox(height: 8),
         _buildSection(title: 'Nome', content: name),
         _buildSection(

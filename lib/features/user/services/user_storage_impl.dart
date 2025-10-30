@@ -16,12 +16,16 @@ class UserStorageImpl implements UserStorage {
   @override
   AsyncResult<Myself> getMySelfData() async {
     try {
-      final result =
-          await _storageService.getSecureValue(key: StorageKeys.myself);
+      final result = await _storageService.getSecureValue(
+        key: StorageKeys.myself,
+      );
+
       if (result == null) {
         return Failure(Exception('User not found'));
       }
+
       final user = Myself.fromJson(jsonDecode(result));
+
       return Success(user);
     } on Exception {
       return Failure(Exception('Error getting user'));
@@ -32,7 +36,10 @@ class UserStorageImpl implements UserStorage {
   AsyncResult<Unit> saveMySelfData(Myself user) async {
     try {
       await _storageService.setSecureValue(
-          key: StorageKeys.myself, value: json.encode(user));
+        key: StorageKeys.myself,
+        value: json.encode(user),
+      );
+
       return const Success(unit);
     } on Exception {
       return Failure(Exception('Error saving user'));

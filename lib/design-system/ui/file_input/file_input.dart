@@ -15,14 +15,14 @@ class FileInput extends StatelessWidget {
   final String? placeholder;
 
   const FileInput({
-    Key? key,
+    super.key,
     required this.isSelected,
     required this.fileName,
     required this.onTap,
     this.onClear,
     this.selectedFile,
     this.placeholder,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

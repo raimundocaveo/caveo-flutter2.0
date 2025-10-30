@@ -72,7 +72,7 @@ class _NaturalPersonPayerDataScreenState
   }
 
   void _handleContinueWithExistingPayer() {
-    if (!viewModel.getPayerByDocumentNumberCommand.isSuccess) {
+    if (!viewModel.getPayerByDocumentNumberCommand.value.isSuccess) {
       return;
     }
 
@@ -108,7 +108,7 @@ class _NaturalPersonPayerDataScreenState
   }
 
   void _listenableCanCreatePayer() {
-    if (viewModel.canCreatePayerCommand.isSuccess) {
+    if (viewModel.canCreatePayerCommand.value.isSuccess) {
       viewModel.updatePersonalData(
         name: _nameController.text,
         taxId: _taxIdController.text,
@@ -119,7 +119,7 @@ class _NaturalPersonPayerDataScreenState
       );
     }
 
-    if (viewModel.canCreatePayerCommand.isFailure) {
+    if (viewModel.canCreatePayerCommand.value.isFailure) {
       showModalBottomSheet(
         context: context,
         isScrollControlled: true,
@@ -145,9 +145,9 @@ class _NaturalPersonPayerDataScreenState
               builder: (context, snapshot) {
                 return ButtonWidget(
                   isLoading:
-                      viewModel.getPayerByDocumentNumberCommand.isRunning,
+                      viewModel.getPayerByDocumentNumberCommand.value.isRunning,
                   isDisabled:
-                      viewModel.getPayerByDocumentNumberCommand.isRunning,
+                      viewModel.getPayerByDocumentNumberCommand.value.isRunning,
                   onPressed: () {
                     viewModel.getPayerByDocumentNumberCommand.execute(
                       _taxIdController.text.replaceAll(RegExp(r'\D'), ''),
@@ -249,8 +249,8 @@ class _NaturalPersonPayerDataScreenState
                 icon: const Icon(
                   Icons.arrow_forward_outlined,
                 ),
-                isLoading: viewModel.canCreatePayerCommand.isRunning,
-                isDisabled: viewModel.canCreatePayerCommand.isRunning,
+                isLoading: viewModel.canCreatePayerCommand.value.isRunning,
+                isDisabled: viewModel.canCreatePayerCommand.value.isRunning,
                 onPressed: () {
                   final isValid = _formKey.currentState?.validate() ?? false;
                   if (!isValid) {

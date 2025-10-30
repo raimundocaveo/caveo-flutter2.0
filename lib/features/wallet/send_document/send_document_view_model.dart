@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/file_request.dart';
 import '../../../support/enums/document_subtype.dart';
 import '../../../support/enums/document_type.dart';
@@ -124,9 +124,13 @@ class SendDocumentViewModel extends SendDocumentProtocol {
   @override
   bool get isDisabledButton {
     final name = _fileName ?? '';
-    final hasSelectType = (_typeDocument.index != 1 && _typeDocument.index != 0);
+    final hasSelectType =
+        (_typeDocument.index != 1 && _typeDocument.index != 0);
 
-    return name.isEmpty || _currentFile == null || _hasSendRequest || hasSelectType;
+    return name.isEmpty ||
+        _currentFile == null ||
+        _hasSendRequest ||
+        hasSelectType;
   }
 
   @override

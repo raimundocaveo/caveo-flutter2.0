@@ -3,8 +3,6 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../support/components/default_scroll_view.dart';
-import '../../../support/styles/app_colors.dart';
-import '../../../support/styles/app_fonts.dart';
 
 class OnboardingContent extends StatelessWidget {
   final String imagePath;
