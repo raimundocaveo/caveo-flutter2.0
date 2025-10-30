@@ -214,6 +214,16 @@ jobs:
           storeFile=keystore/upload-keystore.jks
           EOF
 
+      - name: Validate keystore
+        run: |
+            echo "Checking keystore file..."
+            ls -lh android/keystore/upload-keystore.jks
+    
+            echo "Testing keystore with keytool..."
+            keytool -list -v -keystore android/keystore/upload-keystore.jks \
+                -storepass "$KEYSTORE_PASSWORD" \
+                -alias "$KEY_ALIAS" || echo "Keystore validation failed"    
+
       - name: Decode Google Play service account
         run: |
           echo "$PLAY_STORE_CONFIG_JSON" > android/play-store-credentials.json
