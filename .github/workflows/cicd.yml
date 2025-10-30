@@ -297,7 +297,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-${{ inputs.flavor }}-${{ steps.new_version.outputs.version }}
-          path: android/app/build/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
+          path: build/app/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
           retention-days: 30
 
       - name: 🚀 Upload to Google Play
@@ -305,7 +305,7 @@ jobs:
         with:
           serviceAccountJsonPlainText: ${{ env.PLAY_STORE_CONFIG_JSON }}
           packageName: ${{ steps.package_name.outputs.package_name }}
-          releaseFiles: android/app/build/outputs/bundle/${{ env.FLAVOR }}Release/app-${{ env.FLAVOR }}-release.aab
+          releaseFiles: build/app/outputs/bundle/${{ inputs.flavor }}Release/app-${{ inputs.flavor }}-release.aab
           track: ${{ env.GOOGLE_PLAY_TRACK }}
           status: completed
 
