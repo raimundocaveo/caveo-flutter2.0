@@ -290,7 +290,7 @@ jobs:
         with:
           serviceAccountJsonPlainText: ${{ env.PLAY_STORE_CONFIG_JSON }}
           packageName: ${{ steps.package_name.outputs.package_name }}
-          releaseFiles: app-${{ env.FLAVOR }}-release.aab
+          releaseFiles: android/app/build/outputs/bundle/${{ env.FLAVOR }}Release/app-${{ env.FLAVOR }}-release.aab
           track: ${{ env.GOOGLE_PLAY_TRACK }}
           status: completed
 
