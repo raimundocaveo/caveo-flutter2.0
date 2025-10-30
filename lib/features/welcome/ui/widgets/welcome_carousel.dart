@@ -29,13 +29,7 @@ class WelcomeCarousel extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               child: Text(
                 textList[index],
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                  height: 32 / 24,
-                  letterSpacing: -0.48,
-                ),
+                style: Tokens.typography.display01Bold.copyWith(color: Tokens.colors.neutralLight.s500),
               ),
             ),
           ),

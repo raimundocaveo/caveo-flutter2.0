@@ -43,7 +43,7 @@ class WelcomeBackgroundImage extends StatelessWidget {
             },
             child: ColorFiltered(
               colorFilter: ColorFilter.mode(
-                const Color(0xFF1E3A8A).withOpacity(0.4),
+                Tokens.colors.brand.s700.withOpacity(0.4),
                 BlendMode.overlay,
               ),
               child: CachedNetworkImage(
