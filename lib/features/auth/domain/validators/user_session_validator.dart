@@ -20,9 +20,6 @@ class UserSessionValidator extends LucidValidator<UserSession> {
     ruleFor((session) => session.token, key: 'token')
         .notEmpty(message: 'Token is required');
 
-    ruleFor((session) => session.crm, key: 'crm')
-        .notEmpty(message: 'CRM is required');
-
     ruleFor((session) => session.avatar, key: 'avatar')
         .notEmpty(message: 'Avatar is required');
   }

@@ -29,7 +29,7 @@ if (flutterRoot == null) {
 
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
 if (flutterVersionCode == null) {
-    flutterVersionCode = '261'
+    flutterVersionCode = '262'
 }
 
 def flutterVersionName = localProperties.getProperty('flutter.versionName')
@@ -147,8 +147,9 @@ android {
             shrinkResources false
         }
         release {
-            minifyEnabled false
-            shrinkResources false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
         }
     }

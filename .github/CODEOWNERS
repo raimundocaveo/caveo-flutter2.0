@@ -3,24 +3,5 @@
 
 # Default owners for everything in the repo
 # Unless a later match takes precedence, these users will be requested for review
-* @josefelbez @marciooliveira-caveo
-
-# You can also specify owners for specific directories or file types
-# Examples (uncomment and modify as needed):
-
-# Flutter/Dart code
-# /lib/ @josefelbez @marciooliveira-caveo
-
-# Android specific
-# /android/ @josefelbez @marciooliveira-caveo
-
-# iOS specific
-# /ios/ @josefelbez @marciooliveira-caveo
-
-# CI/CD workflows
-# /.github/workflows/ @josefelbez @marciooliveira-caveo
-
-# Documentation
-# /docs/ @josefelbez @marciooliveira-caveo
-# *.md @josefelbez @marciooliveira-caveo
+* @josefcaveo @marciooliveira-caveo
 
