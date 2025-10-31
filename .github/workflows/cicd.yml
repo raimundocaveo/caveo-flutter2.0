@@ -147,6 +147,22 @@ jobs:
           echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
           echo "New version: $NEW_VERSION"
 
+      - name: Calculate next version code  # ← ADICIONE ESTE STEP
+        id: next_version_code
+        run: |
+          CURRENT_FULL=$(grep "^version:" pubspec.yaml | sed 's/version: //' | tr -d ' ')
+    
+          if [[ $CURRENT_FULL == *"+"* ]]; then
+          CURRENT_BUILD=$(echo "$CURRENT_FULL" | sed 's/.*+//')
+          else
+          CURRENT_BUILD=263
+          fi
+    
+          NEXT_BUILD=$((CURRENT_BUILD + 1))
+          echo "build=$NEXT_BUILD" >> $GITHUB_OUTPUT
+          echo "Next version code: $NEXT_BUILD"
+
+
       - name: Get package name
         id: package_name
         run: |
@@ -172,7 +188,9 @@ jobs:
 
       - name: Update pubspec.yaml version
         run: |
-          sed -i "s/^version:.*/version: ${{ steps.new_version.outputs.version }}/" pubspec.yaml
+          NEW_VERSION="${{ steps.new_version.outputs.version }}+${{ steps.next_version_code.outputs.build }}"
+          sed -i "s/^version:.*/version: $NEW_VERSION/" pubspec.yaml
+          echo "Updated to: $NEW_VERSION"
           cat pubspec.yaml | grep "^version:"
 
       - name: 🔍 Debug Info
