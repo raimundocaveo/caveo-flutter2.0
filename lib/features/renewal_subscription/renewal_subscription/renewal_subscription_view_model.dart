@@ -10,11 +10,21 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
   bool _isLoading = false;
   bool _isSecondLoading = false;
 
-  late WebViewController _webViewController;
+  late final WebViewController _webViewController;
   final GetRenewalLinkUseCaseProtocol getRenewalLinkUseCase;
 
-  RenewalSubscriptionViewModel({required this.getRenewalLinkUseCase});
+  RenewalSubscriptionViewModel({required this.getRenewalLinkUseCase}) {
+    _webViewController = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onProgress: (_) => runJavascript(),
+          onPageFinished: (_) => changeSecondaryLoading(),
+        ),
+      );
+  }
 
+  // MARK: - Getters
   @override
   String get stripeLink => _renewalLink ?? '';
 
@@ -25,22 +35,27 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
   bool get isSecondLoading => _isSecondLoading;
 
   @override
-  void updateWebViewController(WebViewController controller) {
-    _webViewController = controller;
-  }
+  WebViewController get controller => _webViewController;
 
+  // MARK: - Logic
   @override
   void getWebViewLink() {
     _changeLoadingStatus(true);
+
     getRenewalLinkUseCase.execute(
       success: (renewalLink) {
         _renewalLink = renewalLink;
         _isSecondLoading = true;
+
+        // Carrega a URL diretamente no controller
+        _webViewController.loadRequest(Uri.parse(_renewalLink!));
+
         _changeLoadingStatus(false);
         EventTrigger.triggerEvent(event: Event.visualizouRenovacaoAssinatura);
       },
       failure: (error) {
         onFailureGetLink?.call(error.description);
+        _changeLoadingStatus(false);
       },
     );
   }
@@ -49,9 +64,9 @@ class RenewalSubscriptionViewModel extends RenewalSubscriptionProtocol {
   void runJavascript() {
     _webViewController.runJavaScript(Constants.removeStripeHeaderScript);
 
-    _webViewController
-        .currentUrl()
-        .then((link) => _verifyRenewalSuccess(link ?? ''));
+    _webViewController.currentUrl().then((link) {
+      _verifyRenewalSuccess(link ?? '');
+    });
   }
 
   @override
