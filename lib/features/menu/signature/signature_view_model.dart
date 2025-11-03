@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../../support/utils/constants.dart';
@@ -7,36 +6,48 @@ import 'signature_view_controller.dart';
 
 class SignatureViewModel extends SignatureProtocol {
   String? _link;
-  bool? _isLoading;
-  bool? _isSecondLoading;
+  bool _isLoading = false;
+  bool _isSecondLoading = false;
 
-  late WebViewController _webViewController;
+  late final WebViewController _webViewController;
   final GetLinkSignatureUseCaseProtocol getLinkSignatureUseCase;
 
-  SignatureViewModel({required this.getLinkSignatureUseCase});
+  SignatureViewModel({required this.getLinkSignatureUseCase}) {
+    _webViewController = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onProgress: (_) => runJavascript(),
+          onPageFinished: (_) => changeSecondaryLoading(),
+        ),
+      );
+  }
 
+  // MARK: - Getters
   @override
   String get linkStripe => _link ?? '';
 
   @override
-  bool get isLoading => _isLoading ?? false;
+  bool get isLoading => _isLoading;
 
   @override
-  bool get isSecondLoading => _isSecondLoading ?? false;
+  bool get isSecondLoading => _isSecondLoading;
 
   @override
-  void updateWebViewController(WebViewController controller) {
-    _webViewController = controller;
-  }
+  WebViewController get controller => _webViewController;
 
+  // MARK: - Logic
   @override
   void getLinkWebView() {
     _changeLoadingStatus(true);
+
     getLinkSignatureUseCase.execute(
       success: (message) {
         _link = message.link;
+        _webViewController.loadRequest(Uri.parse(_link!));
         _changeLoadingStatus(false);
         _isSecondLoading = true;
+        notifyListeners();
       },
       failure: (error) {
         if (error.statusCode == 422) {
@@ -45,13 +56,13 @@ class SignatureViewModel extends SignatureProtocol {
           onFailure?.call(error.description);
         }
 
-        _changeLoadingStatus(true);
+        _changeLoadingStatus(false);
       },
     );
   }
 
-  void _changeLoadingStatus(bool isLoading) {
-    _isLoading = isLoading;
+  void _changeLoadingStatus(bool value) {
+    _isLoading = value;
     notifyListeners();
   }
 
@@ -62,7 +73,9 @@ class SignatureViewModel extends SignatureProtocol {
 
   @override
   void changeSecondaryLoading() {
-    _webViewController.runJavaScript(Constants.removeStripeHeaderScript).whenComplete(() {
+    _webViewController
+        .runJavaScript(Constants.removeStripeHeaderScript)
+        .whenComplete(() {
       _isSecondLoading = false;
       Future.delayed(const Duration(milliseconds: 500), () {
         notifyListeners();

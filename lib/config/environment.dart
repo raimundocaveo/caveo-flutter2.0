@@ -1,3 +1,5 @@
+import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
+
 /// Enum que representa os ambientes suportados pelo app.
 /// Use para diferenciar configurações de dev, stage e produção.
 // Suporta todos os flavors usados no projeto
@@ -32,6 +34,15 @@ class AppConfig {
 
   /// Chave principal de API (Face Recon)
   final String apiKeyFaceRecon;
+
+  /// Chave principal de API (Device Scan)
+  final String apiKeyDeviceScan;
+
+  /// Chave principal de API (OCR)
+  final String apiKeyOcr;
+
+  /// Chave principal de API (Face Recon Account Authorization)
+  final String apiKeyFaceReconAccountAuthorization;
 
   /// Token do cliente do DataDog
   final String datadogClientToken;
@@ -71,6 +82,9 @@ class AppConfig {
     required this.painelAdminApiBaseURL,
     required this.accountingBaseURL,
     required this.apiKeyFaceRecon,
+    required this.apiKeyDeviceScan,
+    required this.apiKeyOcr,
+    required this.apiKeyFaceReconAccountAuthorization,
     required this.datadogClientToken,
     required this.datadogApplicationId,
     required this.cognitoClientId,
@@ -100,6 +114,9 @@ class AppConfig {
     final painelAdminApiBaseURL = map['BASE_API_PAINEL_ADMIN_API'] ?? '';
     final accountingBaseURL = map['BASE_API_ACCOUNTING'] ?? '';
     final keyFaceRecon = map['API_KEY_FACE_RECON'] ?? '';
+    final keyDeviceScan = map['API_KEY_DEVICE_SCAN'] ?? '';
+    final keyOcr = map['API_KEY_OCR'] ?? '';
+    final keyFaceReconAccountAuthorization = map['API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION'] ?? '';
     final datadogClientToken = map['DD_CLIENT_TOKEN'] ?? '';
     final datadogApplicationId = map['DD_RUM_APPLICATION_ID'] ?? '';
     final cognitoClientId = map['COGNITO_CLIENT_ID'] ?? '';
@@ -136,6 +153,9 @@ class AppConfig {
       painelAdminApiBaseURL: Uri.parse(painelAdminApiBaseURL),
       accountingBaseURL: Uri.parse(accountingBaseURL),
       apiKeyFaceRecon: keyFaceRecon,
+      apiKeyDeviceScan: keyDeviceScan,
+      apiKeyOcr: keyOcr,
+      apiKeyFaceReconAccountAuthorization: keyFaceReconAccountAuthorization,
       datadogClientToken: datadogClientToken,
       datadogApplicationId: datadogApplicationId,
       cognitoClientId: cognitoClientId,
@@ -152,6 +172,22 @@ class AppConfig {
       firebaseIosStorageBucket: firebaseIosStorageBucket,
       firebaseIosBundleId: firebaseIosBundleId,
     );
+  }
+
+  /// Retorna o ambiente KYC Qitech baseado no ambiente atual.
+  /// 
+  /// - Ambientes local, develop e sandbox → sandbox
+  /// - Ambientes staging e production → production
+  CaaSEnvironment get qitechEnvironment {
+    switch (env) {
+      case Environment.local:
+      case Environment.develop:
+      case Environment.sandbox:
+        return CaaSEnvironment.sandbox;
+      case Environment.staging:
+      case Environment.production:
+        return CaaSEnvironment.production;
+    }
   }
 
   /// Valida se os dados de ambiente estão corretos
@@ -205,6 +241,15 @@ class AppConfig {
     if (apiKeyFaceRecon.isEmpty || apiKeyFaceRecon.length < 20) {
       throw StateError('API_KEY_FACE_RECON suspeita (vazia/curta).');
     }
+    if (apiKeyDeviceScan.isEmpty || apiKeyDeviceScan.length < 20) {
+      throw StateError('API_KEY_DEVICE_SCAN suspeita (vazia/curta).');
+    }
+    if (apiKeyOcr.isEmpty || apiKeyOcr.length < 20) {
+      throw StateError('API_KEY_OCR suspeita (vazia/curta).');
+    }
+    if (apiKeyFaceReconAccountAuthorization.isEmpty || apiKeyFaceReconAccountAuthorization.length < 20) {
+      throw StateError('API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION suspeita (vazia/curta).');
+    }
     if (datadogClientToken.isEmpty || datadogClientToken.length < 20) {
       throw StateError('DD_CLIENT_TOKEN inválida: $datadogClientToken');
     }
@@ -238,6 +283,9 @@ class AppConfig {
     );
     const accountingBaseURL = String.fromEnvironment('BASE_API_ACCOUNTING');
     const keyFaceRecon = String.fromEnvironment('API_KEY_FACE_RECON');
+    const keyDeviceScan = String.fromEnvironment('API_KEY_DEVICE_SCAN');
+    const keyOcr = String.fromEnvironment('API_KEY_OCR');
+    const keyFaceReconAccountAuthorization = String.fromEnvironment('API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION');
     const datadogClientToken = String.fromEnvironment('DD_CLIENT_TOKEN');
     const datadogApplicationId = String.fromEnvironment(
       'DD_RUM_APPLICATION_ID',
@@ -291,6 +339,9 @@ class AppConfig {
       painelAdminApiBaseURL: Uri.parse(painelAdminApiBaseURL),
       accountingBaseURL: Uri.parse(accountingBaseURL),
       apiKeyFaceRecon: keyFaceRecon,
+      apiKeyDeviceScan: keyDeviceScan,
+      apiKeyOcr: keyOcr,
+      apiKeyFaceReconAccountAuthorization: keyFaceReconAccountAuthorization,
       datadogClientToken: datadogClientToken,
       datadogApplicationId: datadogApplicationId,
       cognitoClientId: cognitoClientId,

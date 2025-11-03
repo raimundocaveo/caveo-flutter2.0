@@ -55,7 +55,18 @@
 .packages
 .pub-cache/
 .pub/
-/build/
+
+# Ignore everything in the build directory
+/build/**
+
+# But keep the symbols directory (and its contents)
+!build/
+!build/app/
+!build/app/outputs/
+!build/app/outputs/symbols/
+!build/app/outputs/symbols/**
+!build/debug-info/
+!build/debug-info/**
 
 **/flutter_sdk
 # Web related

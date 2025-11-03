@@ -9,8 +9,8 @@ import 'package:uuid/uuid.dart';
 
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../config/config_provider.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
-import '../../../qitech_keys.dart';
 import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/general_extensions.dart';
@@ -159,20 +159,20 @@ class PixKeyRegistrationViewModel extends PixKeyRegistrationProtocol {
       final qitechKycPlugin = FlutterKycQitech();
 
       await qitechKycPlugin.startDeviceScan(
-        QitechApiKeys.deviceScanKey,
+        ConfigProvider.instance.apiKeyDeviceScan,
         user.cpf!,
         sessionId,
         sessionId,
         'DEVICE_SCAN_AUTHORIZED_ACCOUNT_REGISTRATION',
-        QiTechEnvironmentKeys.qitechEnvironment,
+        ConfigProvider.instance.qitechEnvironment,
       );
 
       final rawResponse = await qitechKycPlugin.startFaceRecon(
-        QitechApiKeys.faceReconKeyAccountAuthorization,
+        ConfigProvider.instance.apiKeyFaceReconAccountAuthorization,
         sessionId,
         '#FFFFFF',
         '#0052CC',
-        QiTechEnvironmentKeys.qitechEnvironment,
+        ConfigProvider.instance.qitechEnvironment,
         FaceReconAudioConfiguration.disable,
         true,
         true,

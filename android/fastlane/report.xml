@@ -5,22 +5,32 @@
     
     
       
-      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000282">
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000212">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="1: Switch to android get_play_store_credentials lane" time="0.000117">
+      <testcase classname="fastlane.lanes" name="1: Switch to android get_next_version_code lane" time="8.6e-05">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="2: aws secretsmanager get-secret-value --secret-id sb-caveo-flutter/android/credentials --region us-east-1 --query SecretString --output text" time="12.930504">
+      <testcase classname="fastlane.lanes" name="2: Switch to android get_play_store_credentials lane" time="5.1e-05">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="3: upload_to_play_store" time="83.162926">
+      <testcase classname="fastlane.lanes" name="3: aws secretsmanager get-secret-value --secret-id caveo-flutter/android/credentials --region us-east-1 --query SecretString --output text" time="2.546528">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="4: google_play_track_version_codes" time="5.046312">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="5: fvm flutter build appbundle --release --flavor production -t lib/main.dart --dart-define-from-file\=lib/env/production.json --build-number\=263" time="21.010615">
         
       </testcase>
     

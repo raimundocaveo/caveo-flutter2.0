@@ -29,7 +29,8 @@ abstract class WalletProtocol extends WalletViewModelProtocol {
   void includeNewDocument(WalletDocument document);
 }
 
-class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWidget {
+class WalletViewController<ViewModel extends WalletProtocol>
+    extends StatefulWidget {
   final ViewModel viewModel;
   static const String route = '/wallet';
 
@@ -39,14 +40,41 @@ class WalletViewController<ViewModel extends WalletProtocol> extends StatefulWid
   State<WalletViewController> createState() => _WalletViewControllerState();
 }
 
-class _WalletViewControllerState extends State<WalletViewController> {
+class _WalletViewControllerState extends State<WalletViewController>
+    with WidgetsBindingObserver {
   final l10n = Localize.instance.l10n;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _bind();
     widget.viewModel.getDocuments();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+
+    if (state == AppLifecycleState.resumed) {
+      _closeLoadingDialogIfOpen();
+    }
+  }
+
+  void _closeLoadingDialogIfOpen() {
+    if (!mounted) return;
+
+    final navigator = Navigator.of(context);
+
+    if (navigator.canPop()) {
+      navigator.pop();
+    }
   }
 
   @override
@@ -89,20 +117,37 @@ class _WalletViewControllerState extends State<WalletViewController> {
     };
 
     widget.viewModel.onTapStatements = (documents) {
-      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletStatementLabel, documents: documents);
+      final arguments = WalletDirectoryArguments(
+        pageTitle: l10n.walletStatementLabel,
+        documents: documents,
+      );
 
-      Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
+      Navigator.pushNamed(
+        context,
+        WalletFactory.walletDirectoryRoute,
+        arguments: arguments,
+      );
     };
 
     widget.viewModel.onTapPayslip = (documents) {
-      final arguments = WalletDirectoryArguments(pageTitle: l10n.walletSendDocumentsPayslipLabel, documents: documents);
+      final arguments = WalletDirectoryArguments(
+        pageTitle: l10n.walletSendDocumentsPayslipLabel,
+        documents: documents,
+      );
 
-      Navigator.pushNamed(context, WalletFactory.walletDirectoryRoute, arguments: arguments);
+      Navigator.pushNamed(
+        context,
+        WalletFactory.walletDirectoryRoute,
+        arguments: arguments,
+      );
     };
 
     widget.viewModel.onTapAddDocument = (documentArguments) {
-      Navigator.pushNamed(context, WalletFactory.sendDocumentWalletRoute, arguments: documentArguments)
-          .then((document) {
+      Navigator.pushNamed(
+        context,
+        WalletFactory.sendDocumentWalletRoute,
+        arguments: documentArguments,
+      ).then((document) {
         if (document != null) {
           widget.viewModel.includeNewDocument(document as WalletDocument);
         }
@@ -148,7 +193,9 @@ class _WalletViewControllerState extends State<WalletViewController> {
     };
 
     widget.viewModel.dismissLoadingFile = () {
-      Navigator.pop(context);
+      if (mounted && Navigator.canPop(context)) {
+        Navigator.pop(context);
+      }
     };
   }
 

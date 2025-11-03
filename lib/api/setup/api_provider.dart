@@ -22,9 +22,9 @@ class ApiProvider {
 
     _dio = dio ?? Dio(baseOptions);
 
-    _dio.interceptors.add(ApiLoggingInterceptor(
-      sessionManager: SessionManager.instance,
-    ));
+    _dio.interceptors.add(
+      ApiLoggingInterceptor(sessionManager: SessionManager.instance),
+    );
 
     TokenExpiredDioException(
       _dio,
@@ -72,16 +72,29 @@ class ApiProvider {
     _dio.options.followRedirects = false;
 
     try {
-      final response = await _dio.get(url);
-      success?.call(response.data);
+      // Se a URL for absoluta, criar uma nova instância do Dio sem baseUrl
+      // para evitar concatenação incorreta
+      final uri = Uri.parse(url);
+      final isAbsoluteUrl = uri.hasScheme && uri.hasAuthority;
+
+      if (isAbsoluteUrl) {
+        // Para URLs absolutas, usar um Dio temporário sem baseUrl
+        final tempDio = Dio(
+          BaseOptions(responseType: ResponseType.bytes, followRedirects: false),
+        );
+        final response = await tempDio.get(url);
+        success?.call(response.data);
+      } else {
+        // Para URLs relativas, usar o Dio normal com baseUrl
+        final response = await _dio.get(url);
+        success?.call(response.data);
+      }
     } on DioException catch (error) {
       failure?.call(error);
     }
   }
 
-  Future<dynamic> requestAsync({
-    required Endpoint endpoint,
-  }) async {
+  Future<dynamic> requestAsync({required Endpoint endpoint}) async {
     _dio.options.method = endpoint.method.name;
     _dio.options.headers = await ApiHost.sessionHeaders;
     _dio.options.queryParameters = endpoint.queryParameters ?? {};

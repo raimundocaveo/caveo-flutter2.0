@@ -11,9 +11,11 @@ abstract class RenewalSubscriptionViewModelProtocol with ChangeNotifier {
   String get stripeLink;
   bool get isSecondLoading;
 
+  WebViewController get controller;
+
   void runJavascript();
   void changeSecondaryLoading();
-  void updateWebViewController(WebViewController controller);
+  void getWebViewLink();
 }
 
 class RenewalSubscriptionView extends StatelessWidget {
@@ -37,13 +39,7 @@ class RenewalSubscriptionView extends StatelessWidget {
 
           return Stack(
             children: [
-              // WebView(
-              //   initialUrl: viewModel.stripeLink,
-              //   javascriptMode: JavascriptMode.unrestricted,
-              //   onWebViewCreated: viewModel.updateWebViewController,
-              //   onPageFinished: (_) => viewModel.changeSecondaryLoading(),
-              //   onProgress: (_) => viewModel.runJavascript(),
-              // ),
+              WebViewWidget(controller: viewModel.controller),
               _secondLoadingPlaceholder(),
             ],
           );
@@ -54,7 +50,6 @@ class RenewalSubscriptionView extends StatelessWidget {
 
   Widget _secondLoadingPlaceholder() {
     if (!viewModel.isSecondLoading) return const SizedBox.shrink();
-
     return Container(color: AppColors.white, child: const LoadingPlaceholder());
   }
 }

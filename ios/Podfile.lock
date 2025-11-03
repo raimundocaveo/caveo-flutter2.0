@@ -310,10 +310,6 @@ PODS:
   - sqflite_darwin (0.0.4):
     - Flutter
     - FlutterMacOS
-  - Survicate (6.4.2)
-  - survicate_sdk (6.4.2):
-    - Flutter
-    - Survicate (= 6.4.2)
   - SwiftyGif (5.4.5)
   - url_launcher_ios (0.0.1):
     - Flutter
@@ -364,7 +360,6 @@ DEPENDENCIES:
   - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
   - sqflite_darwin (from `.symlinks/plugins/sqflite_darwin/darwin`)
-  - survicate_sdk (from `.symlinks/plugins/survicate_sdk/ios`)
   - url_launcher_ios (from `.symlinks/plugins/url_launcher_ios/ios`)
   - video_player_avfoundation (from `.symlinks/plugins/video_player_avfoundation/darwin`)
   - wakelock_plus (from `.symlinks/plugins/wakelock_plus/ios`)
@@ -416,7 +411,6 @@ SPEC REPOS:
     - PromisesSwift
     - Protobuf
     - SDWebImage
-    - Survicate
     - SwiftyGif
 
 EXTERNAL SOURCES:
@@ -466,8 +460,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
   sqflite_darwin:
     :path: ".symlinks/plugins/sqflite_darwin/darwin"
-  survicate_sdk:
-    :path: ".symlinks/plugins/survicate_sdk/ios"
   url_launcher_ios:
     :path: ".symlinks/plugins/url_launcher_ios/ios"
   video_player_avfoundation:
@@ -541,8 +533,6 @@ SPEC CHECKSUMS:
   Protobuf: c499fb5777342ab1a918d7d25f591bb0820a6e52
   SDWebImage: 16309af6d214ba3f77a7c6f6fdda888cb313a50a
   sqflite_darwin: 20b2a3a3b70e43edae938624ce550a3cbf66a3d0
-  Survicate: 11d54f2132c5579c6e169f8cb4d1408ea3748b06
-  survicate_sdk: 2b3249ed31e15cb5fc6c20dbb15034977d988bab
   SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
   url_launcher_ios: 7a95fa5b60cc718a708b8f2966718e93db0cef1b
   video_player_avfoundation: dd410b52df6d2466a42d28550e33e4146928280a
@@ -552,6 +542,6 @@ SPEC CHECKSUMS:
   ZaigIosFaceRecon: 6eb0574fe1339902343b6538c06db5f7b1a57e4c
   ZaigIosOCR: bb633e6c0427c2e0b6d08b38122ccc3919bea377
 
-PODFILE CHECKSUM: dec10930e9524aeb55b0d4206ee3d841f09029a2
+PODFILE CHECKSUM: ba1bec1f09dda67f0466a249e272e5b693838ef5
 
 COCOAPODS: 1.16.2

@@ -10,11 +10,7 @@ typedef Failure = void Function();
 typedef Success = void Function(dynamic file);
 
 abstract class RemoteFileProtocol {
-  void download({
-    required String url,
-    Success? success,
-    Failure? failure,
-  });
+  void download({required String url, Success? success, Failure? failure});
   void openFile({
     required String fileName,
     required dynamic fileContent,
@@ -27,7 +23,9 @@ class RemoteFile extends RemoteFileProtocol {
   @override
   void download({required String url, Success? success, Failure? failure}) {
     final DocumentsRoutesProtocol routes = DocumentsRoutes();
-    final DownloadFileUseCaseProtocol downloadFileUseCase = DownloadFileUseCase(routes: routes);
+    final DownloadFileUseCaseProtocol downloadFileUseCase = DownloadFileUseCase(
+      routes: routes,
+    );
 
     downloadFileUseCase.execute(
       url: url,
@@ -55,7 +53,15 @@ class RemoteFile extends RemoteFileProtocol {
       final randomAccessfile = file.openSync(mode: FileMode.write);
       randomAccessfile.writeFromSync(fileContent);
       await randomAccessfile.close();
-      await OpenFilex.open(file.path);
+      final result = await OpenFilex.open(file.path);
+
+      // Verificar se o arquivo foi aberto com sucesso
+      if (result.type == ResultType.done ||
+          result.type == ResultType.noAppToOpen) {
+        success?.call(fileContent);
+      } else {
+        failure?.call();
+      }
     } on Exception {
       failure?.call();
     }

@@ -1,6 +1,6 @@
 name: caveo
 publish_to: "none"
-version: 3.3.5+243
+version: 4.4.15+269
 description: Caveo App
 
 environment:
@@ -114,6 +114,7 @@ flutter:
     - assets/images/png/
     - assets/images/svg/
     - assets/animations/
+    - shorebird.yaml
   fonts:
     - family: CaveoIcons
       fonts:

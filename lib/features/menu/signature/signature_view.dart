@@ -10,9 +10,10 @@ abstract class SignatureViewModelProtocol extends ChangeNotifier {
   String get linkStripe;
   bool get isSecondLoading;
 
+  WebViewController get controller;
+
   void runJavascript();
   void changeSecondaryLoading();
-  void updateWebViewController(WebViewController controller);
 }
 
 class SignatureView<ViewModel extends SignatureViewModelProtocol>
@@ -22,8 +23,7 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol>
   const SignatureView({super.key, required this.viewModel});
 
   Widget get _secondLoadingPlaceholder {
-    if (!viewModel.isSecondLoading) return Container();
-
+    if (!viewModel.isSecondLoading) return const SizedBox.shrink();
     return Container(color: Colors.white, child: const LoadingPlaceholder());
   }
 
@@ -42,13 +42,7 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol>
 
           return Stack(
             children: [
-              // WebView(
-              //   initialUrl: viewModel.linkStripe,
-              //   javascriptMode: JavascriptMode.unrestricted,
-              //   onWebViewCreated: viewModel.updateWebViewController,
-              //   onPageFinished: (_) => viewModel.changeSecondaryLoading(),
-              //   onProgress: (_) => viewModel.runJavascript(),
-              // ),
+              WebViewWidget(controller: viewModel.controller),
               _secondLoadingPlaceholder,
             ],
           );
@@ -57,5 +51,3 @@ class SignatureView<ViewModel extends SignatureViewModelProtocol>
     );
   }
 }
-
-class JavascriptMode {}

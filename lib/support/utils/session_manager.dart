@@ -75,25 +75,84 @@ class SessionManager extends SessionManagerProtocol {
 
   @override
   Future<void> deleteSessionWithoutRedirect() async {
-    final map = _user?.toMap();
+    try {
+      // Get all stored keys to ensure complete cleanup
+      final allKeys = await _secureStorage.readAll();
+      
+      // List of all possible session keys to delete
+      final sessionKeys = [
+        'token',
+        'refreshToken',
+        'id',
+        'userId',
+        'name',
+        'email',
+        'crm',
+        'avatar',
+        'resetPassword',
+      ];
+      
+      // Delete all known session keys
+      for (final key in sessionKeys) {
+        if (allKeys.containsKey(key)) {
+          await _secureStorage.delete(key: key);
+        }
+      }
+      
+      // Also delete any keys that exist in storage (catch-all)
+      for (final key in allKeys.keys) {
+        if (sessionKeys.contains(key) || 
+            key.contains('user') || 
+            key.contains('token') ||
+            key.contains('session')) {
+          await _secureStorage.delete(key: key);
+        }
+      }
 
-    if (map == null) return;
+      RumUserService.instance.clearUser();
 
-    for (final entry in map.entries) {
-      await _secureStorage.delete(key: entry.key);
+      _user = null;
+      
+      LoggerService.debug(
+        'Sessão deletada completamente',
+        metadata: const LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'delete_session'},
+        ),
+      );
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao deletar sessão',
+        error: e,
+        metadata: const LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'delete_session'},
+        ),
+      );
+      // Force clear even if deletion fails
+      _user = null;
+      RumUserService.instance.clearUser();
     }
-
-    RumUserService.instance.clearUser();
-
-    _user = null;
   }
 
   @override
   Future<void> removeSession() async {
+    // Ensure complete cleanup before redirecting
     await deleteSessionWithoutRedirect();
 
-    // Ensure the session is completely cleared before redirecting
+    // Double-check: Clear user reference
     _user = null;
+    
+    // Ensure RUM user is cleared
+    RumUserService.instance.clearUser();
+
+    LoggerService.debug(
+      'Sessão removida e redirecionando para autenticação',
+      metadata: const LoggerMetadata(
+        resource: 'SessionManager',
+        additionalData: {'action': 'remove_session'},
+      ),
+    );
 
     MobileRouter.redirectToAuthentication();
   }

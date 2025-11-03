@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>219733502148-l8hbp1f01aeh3ovs9e1fn5lvpb4qh7n4.apps.googleusercontent.com</string>
+	<string>1049058299183-bo7tq365hb5jccv4rd0jn7ib5ivcrjep.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.219733502148-l8hbp1f01aeh3ovs9e1fn5lvpb4qh7n4</string>
+	<string>com.googleusercontent.apps.1049058299183-bo7tq365hb5jccv4rd0jn7ib5ivcrjep</string>
 	<key>API_KEY</key>
-	<string>AIzaSyC2OSRdS0E_Th0ouqxwUJNzx8zQ9cXYR0c</string>
+	<string>AIzaSyCzSIjTeKDZPiBLUkIk1NIyJlC0UCxvhqw</string>
 	<key>GCM_SENDER_ID</key>
-	<string>219733502148</string>
+	<string>1049058299183</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>br.com.caveo.caveoapp.sandbox</string>
+	<string>br.com.caveo.caveoapp</string>
 	<key>PROJECT_ID</key>
-	<string>caveo-app-development</string>
+	<string>caveo-app-notification</string>
 	<key>STORAGE_BUCKET</key>
-	<string>caveo-app-development.firebasestorage.app</string>
+	<string>caveo-app-notification.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:219733502148:ios:3701ddbca9620f69608191</string>
+	<string>1:1049058299183:ios:a0c46a089f336caf8e25da</string>
 </dict>
 </plist>
