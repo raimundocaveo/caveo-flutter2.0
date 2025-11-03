@@ -110,11 +110,13 @@ class _HomeViewControllerState extends State<HomeViewController>
     WidgetsBinding.instance.addObserver(this);
     _initializeFirebaseMessaging();
     _bind();
-    widget.viewModel.loadInitialContent();
-
-    // ✅ Verifica e exibe pesquisa NPS após carregamento inicial
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkAndShowNpsSurvey();
+    
+    // ✅ Carrega conteúdo E verifica NPS logo depois
+    widget.viewModel.loadInitialContent().then((_) {
+      // Aguarda um frame adicional para garantir que UI está pronta
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _checkAndShowNpsSurvey();
+      });
     });
   }
 
