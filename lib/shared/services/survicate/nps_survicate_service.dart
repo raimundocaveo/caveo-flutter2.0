@@ -141,15 +141,42 @@ class NpsSurvicateService {
   /// }
   /// ```
   Future<void> checkAndShowSurvey({int? userId}) async {
+    // 🔍 LOG: Início da verificação
+    LoggerService.info(
+      '🔍 [SURVICATE] Iniciando checkAndShowSurvey',
+      metadata: LoggerMetadata(
+        resource: 'NpsSurveyService',
+        userId: (userId ?? _currentUserId)?.toString(),
+        additionalData: {
+          'action': 'check_and_show_survey_start',
+          'userId': userId ?? _currentUserId,
+        },
+      ),
+    );
+
     final shouldShow = await shouldShowSurvey(userId: userId);
+
+    // 🔍 LOG: Resposta da verificação
+    LoggerService.info(
+      '📊 [SURVICATE] Resultado do shouldShowSurvey: $shouldShow',
+      metadata: LoggerMetadata(
+        resource: 'NpsSurveyService',
+        userId: (userId ?? _currentUserId)?.toString(),
+        additionalData: {
+          'action': 'should_show_result',
+          'shouldShow': shouldShow,
+          'currentSurvey': _currentSurvey?.toJson(),
+        },
+      ),
+    );
 
     if (!shouldShow) {
       LoggerService.info(
-        'Nenhuma pesquisa NPS pendente para exibir',
+        '❌ [SURVICATE] Nenhuma pesquisa NPS pendente para exibir',
         metadata: LoggerMetadata(
           resource: 'NpsSurveyService',
           userId: (userId ?? _currentUserId)?.toString(),
-          additionalData: {'action': 'check_and_show_survey'},
+          additionalData: {'action': 'check_and_show_survey_no_pending'},
         ),
       );
       return;
@@ -157,29 +184,45 @@ class NpsSurvicateService {
 
     if (_currentSurvey == null || _currentSurvey!.event == null) {
       LoggerService.warn(
-        'Pesquisa NPS sem evento configurado',
+        '⚠️ [SURVICATE] Pesquisa NPS sem evento configurado',
         metadata: LoggerMetadata(
           resource: 'NpsSurveyService',
           userId: (userId ?? _currentUserId)?.toString(),
           additionalData: {
-            'action': 'check_and_show_survey',
+            'action': 'check_and_show_survey_no_event',
             'surveyId': _currentSurvey?.id,
+            'currentSurvey': _currentSurvey?.toJson(),
           },
         ),
       );
       return;
     }
 
-    // Dispara o evento do Survicate
-    SurvicateService.invokeEvent(_currentSurvey!.event!);
-
+    // 🔍 LOG: Evento que será disparado
     LoggerService.info(
-      'Pesquisa NPS exibida via Survicate',
+      '🎯 [SURVICATE] Disparando evento do Survicate',
       metadata: LoggerMetadata(
         resource: 'NpsSurveyService',
         userId: (userId ?? _currentUserId)?.toString(),
         additionalData: {
-          'action': 'check_and_show_survey',
+          'action': 'invoke_survicate_event',
+          'surveyId': _currentSurvey!.id,
+          'event': _currentSurvey!.event,
+          'eventType': _currentSurvey!.event.runtimeType.toString(),
+        },
+      ),
+    );
+
+    // Dispara o evento do Survicate
+    SurvicateService.invokeEvent(_currentSurvey!.event!);
+
+    LoggerService.info(
+      '✅ [SURVICATE] Evento disparado com sucesso: ${_currentSurvey!.event}',
+      metadata: LoggerMetadata(
+        resource: 'NpsSurveyService',
+        userId: (userId ?? _currentUserId)?.toString(),
+        additionalData: {
+          'action': 'event_invoked',
           'surveyId': _currentSurvey!.id,
           'event': _currentSurvey!.event,
         },

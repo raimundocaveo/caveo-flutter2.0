@@ -16,31 +16,50 @@ class NpsSurvicateRepositoryImpl implements NpsSurveyRepository {
   @override
   AsyncResult<NpsSurvicateModel> getCurrentSurvey(int userId) {
     LoggerService.info(
-      'Buscando pesquisa NPS para o usuário $userId',
+      '🔍 [BACKEND] Buscando pesquisa NPS para o usuário $userId',
       metadata: LoggerMetadata(
         resource: 'NpsSurveyRepository',
         userId: userId.toString(),
-        additionalData: {'action': 'get_current_survey'},
+        additionalData: {'action': 'get_current_survey_start'},
       ),
     );
 
     return _client
         .get(NpsRoutes.getCurrentNpsSurvey(userId))
         .map((response) {
-          final survey = NpsSurvicateModel.fromJson(
-            response.data as Map<String, dynamic>,
-          );
-
+          // 🔍 LOG: Resposta raw do backend
           LoggerService.info(
-            'Pesquisa NPS obtida com sucesso',
+            '📦 [BACKEND] Resposta raw recebida',
             metadata: LoggerMetadata(
               resource: 'NpsSurveyRepository',
               userId: userId.toString(),
               additionalData: {
-                'action': 'get_current_survey',
+                'action': 'backend_response_raw',
+                'responseData': response.data,
+                'responseType': response.data.runtimeType.toString(),
+              },
+            ),
+          );
+
+          final survey = NpsSurvicateModel.fromJson(
+            response.data as Map<String, dynamic>,
+          );
+
+          // 🔍 LOG: Objeto parseado
+          LoggerService.info(
+            '✅ [BACKEND] Pesquisa NPS obtida e parseada com sucesso',
+            metadata: LoggerMetadata(
+              resource: 'NpsSurveyRepository',
+              userId: userId.toString(),
+              additionalData: {
+                'action': 'get_current_survey_success',
                 'surveyId': survey.id,
+                'event': survey.event,
                 'shouldShow': survey.shouldShowSurvey,
                 'isEmpty': survey.isEmpty,
+                'hasViewed': survey.hasViewed,
+                'hasAnswered': survey.hasAnswered,
+                'surveyJson': survey.toJson(),
               },
             ),
           );
@@ -49,12 +68,12 @@ class NpsSurvicateRepositoryImpl implements NpsSurveyRepository {
         })
         .mapError((error) {
           LoggerService.error(
-            'Erro ao buscar pesquisa NPS: $error',
+            '❌ [BACKEND] Erro ao buscar pesquisa NPS: $error',
             error: error,
             metadata: LoggerMetadata(
               resource: 'NpsSurveyRepository',
               userId: userId.toString(),
-              additionalData: {'action': 'get_current_survey'},
+              additionalData: {'action': 'get_current_survey_error'},
             ),
           );
 
