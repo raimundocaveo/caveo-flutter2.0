@@ -1,8 +1,6 @@
-name: CI/CD - Sandbox
+name: CI/CD - Android
 on:
   push:
-    branches:
-      - CHA/bump-flutter
   workflow_dispatch:
     inputs:
       version_type:
