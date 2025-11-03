@@ -294,16 +294,59 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Map<String, dynamic>? queryParameters,
   }) async {
     try {
-      final response = await dio.get<dynamic>(
+      // ✅ CORREÇÃO: Usa ResponseType.plain para evitar parse automático problemático
+      // Parse manual permite tratar List, Map e String de forma adequada
+      final response = await dio.get<String>(
         resource,
         queryParameters: queryParameters,
         options: Options(
           headers: headers != null ? {...headers} : null,
           contentType: 'application/json',
-          responseType: ResponseType.json,
+          responseType: ResponseType.plain,  // ✅ Plain evita parse automático
           validateStatus: (status) => status != null && status < 500,
         ),
       );
+
+      // ✅ Parse manual da resposta para suportar List e Map
+      if (response.statusCode != null && response.statusCode! < 400) {
+        final rawData = response.data?.trim() ?? '';
+        
+        dynamic parsedData;
+        
+        if (rawData.isEmpty) {
+          parsedData = null;
+        } else {
+          try {
+            parsedData = jsonDecode(rawData);
+          } on FormatException catch (e) {
+            LoggerService.warn(
+              'Resposta não é JSON válido, retornando como string',
+              metadata: LoggerMetadata(
+                resource: 'BaseAsyncResultDioClient',
+                additionalData: {
+                  'endpoint': resource,
+                  'error': e.toString(),
+                },
+              ),
+            );
+            parsedData = rawData;
+          }
+        }
+
+        // Cria response com data parseado corretamente
+        final parsedResponse = Response<dynamic>(
+          data: parsedData,
+          headers: response.headers,
+          requestOptions: response.requestOptions,
+          statusCode: response.statusCode,
+          statusMessage: response.statusMessage,
+          isRedirect: response.isRedirect,
+          redirects: response.redirects,
+          extra: response.extra,
+        );
+
+        return Success(parsedResponse);
+      }
 
       return Success(response);
     } on DioException catch (e) {
