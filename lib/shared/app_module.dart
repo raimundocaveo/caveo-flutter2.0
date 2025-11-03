@@ -26,6 +26,8 @@ import 'caveo_app.dart';
 import 'models/myself_model.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
+import 'repositories/nps_survicate_repository.dart';
+import 'repositories/nps_survicate_repository_impl.dart';
 import 'services/address/address_service.dart';
 import 'services/address/address_service_impl.dart';
 import 'services/auth_service.dart';
@@ -36,6 +38,7 @@ import 'services/event_analytics/mixpanel_event_analytics.dart';
 import 'services/ferramenta_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
+import 'services/survicate/nps_survicate_service.dart';
 import 'services/v2/async_http_client.dart';
 import 'services/virtual_office_contract/virtual_office_contract_service.dart';
 import 'services/virtual_office_contract/virtual_office_contract_service_impl.dart';
@@ -66,6 +69,19 @@ class AppModule extends StatelessWidget {
           create: (context) => UserRepositoryImpl(
             AsyncHttpClient(authStorage: context.read<AuthStorage>()),
           ),
+        ),
+        // ✅ Repositório e Service NPS/Survicate
+        Provider<NpsSurveyRepository>(
+          create: (context) => NpsSurvicateRepositoryImpl(
+            client: AsyncHttpClient(authStorage: context.read<AuthStorage>()),
+          ),
+        ),
+        Provider<NpsSurvicateService>(
+          create: (context) {
+            final repository = context.read<NpsSurveyRepository>();
+            NpsSurvicateService.initialize(repository);
+            return NpsSurvicateService.instance;
+          },
         ),
         ...TermsProviders().execute(),
         Provider<RedirectPageUseCase>(
