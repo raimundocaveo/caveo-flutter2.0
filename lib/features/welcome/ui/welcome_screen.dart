@@ -32,8 +32,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   void initState() {
     super.initState();
 
-    // Notifica o Survicate que o usuário entrou na tela de boas-vindas
-    SurvicateService.enterScreen('WelcomeScreen');
+    // ✅ REMOVIDO: SurvicateService.enterScreen('WelcomeScreen')
+    // Agora é rastreado automaticamente pelo SurvicateRouteObserver
 
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 500),
@@ -68,8 +68,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           .removeListener(_imageStreamListener!);
     }
 
-    // Notifica o Survicate que o usuário saiu da tela de boas-vindas
-    SurvicateService.leaveScreen('WelcomeScreen');
+    // ✅ REMOVIDO: SurvicateService.leaveScreen('WelcomeScreen')
+    // Agora é rastreado automaticamente pelo SurvicateRouteObserver
 
     super.dispose();
   }

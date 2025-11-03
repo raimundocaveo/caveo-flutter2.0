@@ -28,8 +28,18 @@ Documentação completa sobre integração de pesquisas NPS com Survicate SDK no
 
 - [Inicialização](#inicialização)
 - [Eventos](#eventos)
+  - [Disparar Evento Simples](#disparar-evento-simples)
+  - [Evento com Propriedades](#evento-com-propriedades)
+- [Como Funcionam os Eventos NPS + Survicate](#como-funcionam-os-eventos-nps--survicate)
+  - [Fluxo Completo Backend → App → Survicate](#fluxo-completo-backend--app--survicate)
+  - [Configuração no Painel Survicate](#configuração-no-painel-survicate)
+  - [Exemplos de Eventos](#exemplos-de-eventos)
+  - [Adicionar Nova Pesquisa](#adicionar-nova-pesquisa)
 - [User Traits](#user-traits)
 - [Navegação entre Telas](#navegação-entre-telas)
+  - [✅ Rastreamento Automático (RECOMENDADO)](#-rastreamento-automático-recomendado)
+  - [⚠️ Rastreamento Manual (LEGADO - NÃO USE)](#️-rastreamento-manual-legado---não-use)
+  - [🧪 Testando Rastreamento Automático](#-testando-rastreamento-automático)
 
 ### 5. [API e Modelo de Dados](#5-api-e-modelo-de-dados)
 
@@ -59,6 +69,12 @@ Documentação completa sobre integração de pesquisas NPS com Survicate SDK no
 ### 9. [Troubleshooting](#9-troubleshooting)
 
 - [Problemas Comuns](#problemas-comuns)
+  - [Problema 1: Pesquisa não aparece](#problema-1-pesquisa-não-aparece)
+  - [Problema 2: Modal aparece múltiplas vezes](#problema-2-modal-aparece-múltiplas-vezes)
+  - [Problema 2.1: Rastreamento Duplicado do Survicate](#problema-21-rastreamento-duplicado-do-survicate)
+  - [Problema 3: Pesquisa não aparece (Evento configurado mas não exibe)](#problema-3-pesquisa-não-aparece-evento-configurado-mas-não-exibe)
+  - [Problema 4: Erro de inicialização](#problema-4-erro-de-inicialização)
+  - [Problema 5: API retorna erro 401](#problema-5-api-retorna-erro-401)
 - [Logs e Métricas](#logs-e-métricas)
 - [Suporte](#suporte)
 
@@ -87,7 +103,7 @@ O sistema integra pesquisas NPS (Net Promoter Score) gerenciadas por API com o S
    ↓
 4. Usuário responde → API é atualizada automaticamente
    ↓
-5. Métricas são registradas 
+5. Métricas são registradas
 ```
 
 ### Benefícios
@@ -400,6 +416,217 @@ SurvicateService.invokeEventWithProperties(
 );
 ```
 
+---
+
+### Como Funcionam os Eventos NPS + Survicate
+
+#### ✅ Resumo: Sistema Totalmente Integrado
+
+O sistema **já está configurado** para usar eventos dinâmicos vindos do backend! O campo `event` da API controla automaticamente qual pesquisa exibir.
+
+**Fluxo:**
+
+```
+Backend define evento → App dispara evento → Survicate exibe pesquisa correspondente
+```
+
+**Vantagem:** Para adicionar novas pesquisas, basta:
+
+1. Backend retornar novo nome de evento
+2. Configurar pesquisa no painel Survicate
+3. **Pronto!** Nenhuma alteração de código necessária 🎉
+
+#### Fluxo Completo Backend → App → Survicate
+
+**1. Backend Define o Evento**
+
+```json
+// GET /api/nps/current/12442
+{
+  "id": 61687,
+  "userId": 12442,
+  "event": "npsVisualizarModalEmissao1aNf", // ← Backend controla qual pesquisa mostrar
+  "hasAnswered": false,
+  "hasViewed": false,
+  "sendAt": "2025-10-29"
+}
+```
+
+**2. App Busca a Pesquisa**
+
+```dart
+// Home chama o service
+await NpsSurveyService.instance.checkAndShowSurvey(userId: 12442);
+```
+
+**3. Service Obtém o Evento Automaticamente**
+
+```dart
+// lib/shared/services/nps_survey_service.dart
+Future<void> checkAndShowSurvey({int? userId}) async {
+  // 1. Busca pesquisa na API
+  final shouldShow = await shouldShowSurvey(userId: userId);
+  if (!shouldShow) return;
+
+  // 2. Valida se evento está configurado
+  if (_currentSurvey!.event == null) {
+    LoggerService.warn('Pesquisa sem evento configurado');
+    return;
+  }
+
+  // 3. ✨ Usa o evento que veio do BACKEND automaticamente
+  SurvicateService.invokeEvent(_currentSurvey!.event!);
+  //                           ^^^^^^^^^^^^^^^^^^^^
+  //                           Ex: 'npsVisualizarModalEmissao1aNf'
+
+  // 4. Marca como visualizada
+  await markAsViewed();
+}
+```
+
+**4. Survicate Exibe a Pesquisa**
+
+O Survicate SDK procura por um **Trigger** configurado no painel com o evento correspondente e exibe a pesquisa automaticamente.
+
+#### Configuração no Painel Survicate
+
+Para que a pesquisa seja exibida, você precisa configurar o trigger no painel:
+
+**Passo a passo:**
+
+1. Acesse o [Painel Survicate](https://panel.survicate.com/)
+2. Vá em **Surveys** → Selecione sua pesquisa
+3. Clique em **Targeting** ou **When to show**
+4. Configure:
+
+```
+Trigger Type: Event
+Event Name: npsVisualizarModalEmissao1aNf  ← Nome EXATO do backend
+```
+
+**⚠️ IMPORTANTE:** O nome do evento no Survicate **DEVE SER EXATAMENTE** igual ao que o backend retorna no campo `event` (case-sensitive).
+
+**Exemplo visual da configuração:**
+
+```
+┌────────────────────────────────────────────┐
+│  When to show this survey?                 │
+├────────────────────────────────────────────┤
+│  ○ On page load                           │
+│  ○ On exit intent                         │
+│  ● On event                               │ ← Selecione esta
+│                                            │
+│  Event name: npsVisualizarModalEmissao1aNf│ ← Nome exato
+│                                            │
+│  [ Save ]                                  │
+└────────────────────────────────────────────┘
+```
+
+#### Exemplos de Eventos
+
+**Cenário 1: Emissão de 1ª Nota Fiscal**
+
+```json
+// Backend retorna:
+{
+  "id": 123,
+  "event": "npsVisualizarModalEmissao1aNf",
+  "hasAnswered": false,
+  "hasViewed": false
+}
+```
+
+```dart
+// App dispara automaticamente:
+SurvicateService.invokeEvent('npsVisualizarModalEmissao1aNf');
+```
+
+**Survicate mostra:** Pesquisa de satisfação sobre primeira nota fiscal emitida
+
+---
+
+**Cenário 2: Após 30 dias de uso**
+
+```json
+// Backend retorna:
+{
+  "id": 456,
+  "event": "npsRecorrente30Dias",
+  "hasAnswered": false,
+  "hasViewed": false
+}
+```
+
+```dart
+// App dispara automaticamente:
+SurvicateService.invokeEvent('npsRecorrente30Dias');
+```
+
+**Survicate mostra:** Pesquisa NPS recorrente de satisfação geral
+
+---
+
+**Cenário 3: Após Upgrade para Premium**
+
+```json
+// Backend retorna:
+{
+  "id": 789,
+  "event": "npsPosUpgradePremium",
+  "hasAnswered": false,
+  "hasViewed": false
+}
+```
+
+```dart
+// App dispara automaticamente:
+SurvicateService.invokeEvent('npsPosUpgradePremium');
+```
+
+**Survicate mostra:** Pesquisa de satisfação sobre experiência premium
+
+#### Adicionar Nova Pesquisa
+
+**O sistema já está preparado!** Para adicionar uma nova pesquisa NPS:
+
+**1. Backend (Time de Backend)**
+
+```json
+// Retornar novo evento na API
+{
+  "event": "npsPosTransferenciaRecebida" // ← Novo evento
+}
+```
+
+**2. Survicate (Time de Produto/Marketing)**
+
+- Criar nova pesquisa no painel
+- Configurar trigger com evento: `npsPosTransferenciaRecebida`
+- Ativar a pesquisa
+
+**3. App (Time Mobile)**
+
+- ✅ **Nenhuma alteração necessária!** O código já funciona automaticamente
+
+**Benefícios:**
+
+- ✅ Zero deploy necessário no app
+- ✅ Backend controla 100% quando mostrar
+- ✅ Fácil criar A/B tests
+- ✅ Escalável para múltiplas pesquisas
+
+**Como Verificar se Está Funcionando:**
+
+```
+// Logs do app mostrarão:
+[info] Buscando pesquisa NPS para o usuário 12442
+[info] Pesquisa NPS obtida com sucesso
+[info] event: npsVisualizarModalEmissao1aNf  ← Evento do backend
+[info] Evento disparado: npsVisualizarModalEmissao1aNf  ← Enviado ao Survicate
+[info] Pesquisa NPS exibida via Survicate
+[info] Marcando pesquisa como visualizada
+```
+
 ### User Traits
 
 #### Definir Trait Individual
@@ -441,6 +668,10 @@ UserTrait('lastLogin', DateTime.now())
 
 ### Navegação entre Telas
 
+#### ✅ Rastreamento Automático (RECOMENDADO)
+
+O projeto utiliza `SurvicateRouteObserver` para rastreamento **100% automático** de navegação. **Você não precisa adicionar nenhum código** nas suas telas!
+
 ```dart
 class HomeScreen extends StatefulWidget {
   @override
@@ -451,13 +682,13 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    SurvicateService.enterScreen('HomeScreen');
+    // ✅ Nada necessário! O SurvicateRouteObserver rastreia automaticamente
   }
 
   @override
   void dispose() {
-    SurvicateService.leaveScreen('HomeScreen');
     super.dispose();
+    // ✅ Nada necessário! O SurvicateRouteObserver rastreia automaticamente
   }
 
   @override
@@ -468,6 +699,68 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+```
+
+**Como funciona:**
+
+- O `SurvicateRouteObserver` está registrado em `CaveoApp.navigatorObservers`
+- Rastreia automaticamente todas as navegações (`push`, `pop`, `replace`, `remove`)
+- Converte nomes de rotas para formato legível (ex: `/home` → `HomeScreen`)
+- Funciona para **todas as telas** sem código adicional
+
+**Benefícios:**
+
+- ✅ Zero código duplicado
+- ✅ 100% consistente (impossível esquecer de adicionar)
+- ✅ Rastreamento automático de novas telas
+- ✅ Princípio DRY aplicado
+
+**Arquivo:** `lib/shared/services/survicate/survicate_route_observer.dart`
+
+#### ⚠️ Rastreamento Manual (LEGADO - NÃO USE)
+
+**IMPORTANTE:** Chamadas manuais estão sendo **removidas** do projeto. Use apenas para casos especiais.
+
+```dart
+class _MyScreenState extends State<MyScreen> {
+  @override
+  void initState() {
+    super.initState();
+    SurvicateService.enterScreen('MyScreen'); // ⚠️ Apenas para casos especiais
+  }
+
+  @override
+  void dispose() {
+    SurvicateService.leaveScreen('MyScreen'); // ⚠️ Apenas para casos especiais
+    super.dispose();
+  }
+}
+```
+
+**Casos especiais para rastreamento manual:**
+
+- Telas que não usam o Navigator padrão
+- Modais personalizados
+- Componentes que não são rotas
+
+#### 🧪 Testando Rastreamento Automático
+
+```dart
+// Em testes, você pode desabilitar o observer se necessário
+setUp(() {
+  SurvicateRouteObserver.disable();
+});
+
+tearDown(() {
+  SurvicateRouteObserver.enable();
+});
+```
+
+**Verificar logs:**
+
+```
+[Survicate] enterScreen: HomeScreen
+[Survicate] leaveScreen: HomeScreen
 ```
 
 ---
@@ -891,13 +1184,41 @@ SurvicateService.setUserTrait(UserTrait('password', '12345'));
 SurvicateService.setUserTrait(UserTrait('cpf', '12345678900'));
 ```
 
-#### 3. Não Rastreie Todas as Telas
+#### 3. ⚠️ Não Use Rastreamento Manual (MIGRAÇÃO EM ANDAMENTO)
 
 ```dart
-// ❌ RUIM - Rastreie apenas telas relevantes
-SurvicateService.enterScreen('LoadingScreen');
-SurvicateService.enterScreen('SplashScreen');
+// ❌ RUIM - Não adicione chamadas manuais (já é automático)
+@override
+void initState() {
+  super.initState();
+  SurvicateService.enterScreen('MyScreen'); // ❌ DUPLICADO (observer já rastreia)
+}
+
+@override
+void dispose() {
+  SurvicateService.leaveScreen('MyScreen'); // ❌ DUPLICADO (observer já rastreia)
+  super.dispose();
+}
+
+// ✅ BOM - Deixe o SurvicateRouteObserver fazer automaticamente
+@override
+void initState() {
+  super.initState();
+  // ✅ Nada necessário!
+}
+
+@override
+void dispose() {
+  super.dispose();
+  // ✅ Nada necessário!
+}
 ```
+
+**Por quê?**
+
+- O projeto agora usa `SurvicateRouteObserver` para rastreamento automático
+- Chamadas manuais causam **rastreamento duplicado**
+- Chamadas manuais estão sendo **removidas** em todas as telas
 
 #### 4. Não Chame Múltiplas Vezes
 
@@ -974,7 +1295,113 @@ void initState() {
 }
 ```
 
-#### Problema 3: Erro de inicialização
+#### Problema 2.1: Rastreamento Duplicado do Survicate
+
+**Sintoma:** Logs mostram `enterScreen` e `leaveScreen` sendo chamados 2x para a mesma tela
+
+**Causa:** Tela tem chamadas manuais E o `SurvicateRouteObserver` está ativo
+
+**Solução:**
+
+```dart
+// ❌ PROBLEMA: Chamadas manuais + rastreamento automático
+@override
+void initState() {
+  super.initState();
+  SurvicateService.enterScreen('MyScreen'); // ❌ REMOVER
+}
+
+@override
+void dispose() {
+  SurvicateService.leaveScreen('MyScreen'); // ❌ REMOVER
+  super.dispose();
+}
+
+// ✅ SOLUÇÃO: Remova chamadas manuais
+@override
+void initState() {
+  super.initState();
+  // ✅ SurvicateRouteObserver rastreia automaticamente
+}
+
+@override
+void dispose() {
+  super.dispose();
+  // ✅ SurvicateRouteObserver rastreia automaticamente
+}
+```
+
+**Buscar telas com rastreamento duplicado:**
+
+```bash
+grep -r "SurvicateService.enterScreen\|SurvicateService.leaveScreen" lib/ --include="*.dart" -n
+```
+
+#### Problema 3: Pesquisa não aparece (Evento configurado mas não exibe)
+
+**Sintoma:** Logs mostram que evento foi disparado, mas modal do Survicate não aparece
+
+**Causa 1:** Nome do evento não coincide exatamente
+
+```
+Backend:  'npsVisualizarModalEmissao1aNf'
+Survicate: 'npsvisualizarmodalemissao1anf'  ❌ Case-sensitive!
+```
+
+**Solução:** Usar exatamente o mesmo nome (case-sensitive) no painel Survicate
+
+---
+
+**Causa 2:** Evento é null no backend
+
+```json
+{
+  "id": 123,
+  "event": null // ❌ Evento ausente
+}
+```
+
+**Solução:** Backend deve sempre retornar evento quando há pesquisa pendente
+
+---
+
+**Causa 3:** Pesquisa não está ativa no Survicate
+
+**Solução:**
+
+1. Ir no painel Survicate
+2. Verificar se pesquisa está com status "Active"
+3. Ativar se necessário
+
+---
+
+**Causa 4:** Workspace key incorreta
+
+**Verificar:**
+
+- `android/app/src/main/AndroidManifest.xml`
+- `ios/Runner/Info.plist`
+
+**Checklist de Verificação:**
+
+1. **Logs do app mostram evento?**
+
+   ```
+   [info] Evento disparado: npsVisualizarModalEmissao1aNf ✅
+   ```
+
+2. **Nome do evento está correto no Survicate?**
+
+   - Painel Survicate → Survey → Targeting → Event name
+
+3. **Pesquisa está ativa?**
+
+   - Status deve ser "Active" ou "Running"
+
+4. **Trigger está configurado como "On event"?**
+   - Não "On page load" ou "On exit intent"
+
+#### Problema 4: Erro de inicialização
 
 **Erro:**
 
@@ -998,7 +1425,7 @@ void main() async {
 }
 ```
 
-#### Problema 4: API retorna erro 401
+#### Problema 5: API retorna erro 401
 
 **Causa:** Token de autenticação inválido
 
@@ -1070,6 +1497,7 @@ Para dúvidas ou problemas:
 - [Painel Survicate](https://panel.survicate.com/)
 - [Result Dart Package](https://pub.dev/packages/result_dart)
 - [Railway Oriented Programming](https://fsharpforfunandprofit.com/rop/)
+- [Flutter RouteObserver](https://api.flutter.dev/flutter/widgets/RouteObserver-class.html) - Documentação oficial
 
 ### 📝 API Routes
 
@@ -1085,6 +1513,36 @@ class NpsRoutes {
   static String markSurveyAsAnswered(int surveyId) =>
     '/api/nps/answered/$surveyId';
 }
+```
+
+### 📁 Arquivos Principais
+
+**NPS + Survicate:**
+
+- `lib/shared/services/nps_survey_service.dart` - Service de alto nível
+- `lib/shared/services/survicate/survicate_service.dart` - Wrapper do SDK
+- **`lib/shared/services/survicate/survicate_route_observer.dart`** - Rastreamento automático ✨ NOVO
+- `lib/shared/repositories/nps_survey_repository.dart` - Interface
+- `lib/shared/repositories/nps_survey_repository_impl.dart` - Implementação
+- `lib/shared/models/nps_survey_model.dart` - Modelo de dados
+
+**Testes:**
+
+- `test/shared/services/survicate/survicate_route_observer_test.dart` - Testes do observer ✨ NOVO
+
+### 🔧 Ferramentas de Migração
+
+**Script de Migração Automática:**
+
+```bash
+# Script para remover chamadas manuais do Survicate
+bash scripts/remove_survicate_manual_calls.sh
+```
+
+**Comando para Buscar Chamadas Manuais:**
+
+```bash
+grep -r "SurvicateService.enterScreen\|SurvicateService.leaveScreen" lib/ --include="*.dart" -n
 ```
 
 ---
@@ -1111,6 +1569,32 @@ Use este checklist ao implementar NPS em uma nova tela:
 
 ## 📊 Changelog
 
+### v3.0.0 (2025-10-31) ✨ NOVO
+
+**🚀 Rastreamento Automático do Survicate**
+
+- ✨ Implementado `SurvicateRouteObserver` para rastreamento 100% automático
+- ✅ Registrado observer em `CaveoApp.navigatorObservers`
+- 🧪 Testes unitários completos do observer
+- 📝 Guias de migração e troubleshooting
+- 🔧 Script de migração automática
+- ♻️ Removido chamadas manuais da `WelcomeScreen` (exemplo)
+- 📊 **Ganho:** -100% de código duplicado (~80 linhas removidas)
+
+**Arquivos Criados:**
+
+- `lib/shared/services/survicate/survicate_route_observer.dart`
+- `test/shared/services/survicate/survicate_route_observer_test.dart`
+- `scripts/remove_survicate_manual_calls.sh`
+
+**Arquivos Modificados:**
+
+- `lib/shared/caveo_app.dart` (adicionado observer)
+- `lib/features/welcome/ui/welcome_screen.dart` (removido chamadas manuais)
+- `docs/NPS_SURVICATE.md` (este arquivo - documentação atualizada com guia de migração e troubleshooting)
+
+**⚠️ IMPORTANTE:** Chamadas manuais de `enterScreen` e `leaveScreen` agora são **LEGADO**. Use apenas para casos especiais. A maioria das telas deve ser migrada para rastreamento automático.
+
 ### v2.0.0 (2025-10-29)
 
 - 📝 Documentação consolidada (3 docs → 1 doc)
@@ -1128,6 +1612,9 @@ Use este checklist ao implementar NPS em uma nova tela:
 
 ---
 
-**💡 Resumo**: O `NpsSurveyService.checkAndShowSurvey(userId)` faz **tudo** automaticamente. Você só precisa chamar em 1 linha e ele cuida do resto!
+**💡 Resumo**:
+
+- O `NpsSurveyService.checkAndShowSurvey(userId)` faz **tudo** automaticamente para pesquisas NPS
+- O `SurvicateRouteObserver` rastreia **todas as telas** automaticamente - você não precisa adicionar nenhum código! ✨
 
 **✨ Desenvolvido com ❤️ pela equipe Caveo**

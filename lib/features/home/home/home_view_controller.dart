@@ -9,6 +9,7 @@ import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/logger/logger.dart';
 import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../shared/services/storage_service.dart';
+import '../../../shared/services/survicate/nps_survicate_service.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
@@ -27,6 +28,7 @@ import '../../renewal_subscription/renewal_subscription_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
 import '../../services/di/service_factory.dart';
 import 'home_view.dart';
+import 'home_view_model.dart';
 
 abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function()? onTapMenu;
@@ -49,7 +51,7 @@ abstract class HomeProtocol extends HomeViewModelProtocol {
   void Function(String description)? showErrorMessage;
   void Function()? onOverdueTaxesExpiring;
   Future<void> Function(void Function()? onCompleted, void Function()? onFalse)?
-      verifyIfUserHasSeenActiveAccount;
+  verifyIfUserHasSeenActiveAccount;
   void Function()? onNavigateToBankingAccountOnboarding;
 
   void Function()? showStatusCompany;
@@ -109,6 +111,11 @@ class _HomeViewControllerState extends State<HomeViewController>
     _initializeFirebaseMessaging();
     _bind();
     widget.viewModel.loadInitialContent();
+
+    // ✅ Verifica e exibe pesquisa NPS após carregamento inicial
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkAndShowNpsSurvey();
+    });
   }
 
   @override
@@ -273,13 +280,18 @@ class _HomeViewControllerState extends State<HomeViewController>
     widget.viewModel.onHomeError = () {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushNamedAndRemoveUntil(
-            context, 'home/error', (route) => false);
+          context,
+          'home/error',
+          (route) => false,
+        );
       });
     };
 
     widget.viewModel.onTapTransfers = () async {
       await Navigator.pushNamed(
-          context, BankingFactory.transferRequestAmountRoute);
+        context,
+        BankingFactory.transferRequestAmountRoute,
+      );
     };
 
     widget.viewModel.onTapBankAccountOpening = () {
@@ -288,18 +300,19 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.verifyIfUserHasSeenActiveAccount =
         (void Function()? onCompleted, void Function()? onFalse) async {
-      final storage = context.read<StorageService>();
+          final storage = context.read<StorageService>();
 
-      final verification = await storage.getSecureValue(
-          key: Constants.activeBankingAccountStorage);
+          final verification = await storage.getSecureValue(
+            key: Constants.activeBankingAccountStorage,
+          );
 
-      if (verification == 'true' && verification != null) {
-        onCompleted?.call();
-        return;
-      }
+          if (verification == 'true' && verification != null) {
+            onCompleted?.call();
+            return;
+          }
 
-      onFalse?.call();
-    };
+          onFalse?.call();
+        };
 
     widget.viewModel.onNavigateToBankingAccountOnboarding = () {
       Navigator.pushNamed(context, BankingFactory.onboardingBankingRoute);
@@ -326,20 +339,26 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
       await Navigator.pushNamedAndRemoveUntil(
-          context, AppRoutes.terms, (route) => false);
+        context,
+        AppRoutes.terms,
+        (route) => false,
+      );
     };
 
     widget.viewModel.showDocumentCollector = (profile) {
       Navigator.pushNamedAndRemoveUntil(
-          context, '/onboarding', (route) => false,
-          arguments: profile);
+        context,
+        '/onboarding',
+        (route) => false,
+        arguments: profile,
+      );
     };
 
     widget.viewModel.showStatusCompany = () {
       Navigator.pushReplacementNamed(
-              context, RegistrationStepsViewController.route)
-          .then((_) {
-      });
+        context,
+        RegistrationStepsViewController.route,
+      ).then((_) {});
     };
 
     widget.viewModel.goToSheduling = () {
@@ -361,32 +380,34 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.onDigitalCertificateExpiring = () {
       showDefaultBottomSheet(
-          context: context,
-          iconPath: Constants.icCalendar3d,
-          title: l10n.alertAttentionTitle,
-          message: l10n.homeViewDigitalCertificateMessage,
-          confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
-          buttonFontSize: 16,
-          titleFontSize: 20,
-          onTapConfirmButton: _onTapIssueDigitalCertificate,
-          height: 425,
-          actionSpacingTop: 8,
-          actionSpacingBottom: 16);
+        context: context,
+        iconPath: Constants.icCalendar3d,
+        title: l10n.alertAttentionTitle,
+        message: l10n.homeViewDigitalCertificateMessage,
+        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        onTapConfirmButton: _onTapIssueDigitalCertificate,
+        height: 425,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16,
+      );
     };
 
     widget.viewModel.onDigitalCertificateExpired = () {
       showDefaultBottomSheet(
-          context: context,
-          iconPath: Constants.icAttention,
-          title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
-          message: l10n.homeViewDigitalCertificateExpiredMessage,
-          confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
-          buttonFontSize: 16,
-          titleFontSize: 20,
-          onTapConfirmButton: _onTapIssueDigitalCertificate,
-          height: 425,
-          actionSpacingTop: 8,
-          actionSpacingBottom: 16);
+        context: context,
+        iconPath: Constants.icAttention,
+        title: l10n.homeViewDigitalCertificateExpiredAlertTitle,
+        message: l10n.homeViewDigitalCertificateExpiredMessage,
+        confirmButtonLabel: l10n.homeViewDigitalCertificateConfirm,
+        buttonFontSize: 16,
+        titleFontSize: 20,
+        onTapConfirmButton: _onTapIssueDigitalCertificate,
+        height: 425,
+        actionSpacingTop: 8,
+        actionSpacingBottom: 16,
+      );
     };
 
     widget.viewModel.onTapStatements = () {
@@ -395,13 +416,14 @@ class _HomeViewControllerState extends State<HomeViewController>
 
     widget.viewModel.showErrorMessage = (String description) {
       showDefaultBottomSheet(
-          context: context,
-          title: 'Erro',
-          iconPath: Constants.icRedClosePath,
-          message: description,
-          cancelButtonLabel: 'Fechar',
-          onTapCancelButton: Navigator.of(context).pop,
-          height: 370);
+        context: context,
+        title: 'Erro',
+        iconPath: Constants.icRedClosePath,
+        message: description,
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 370,
+      );
     };
 
     widget.viewModel.onTapNotifications = () {
@@ -416,7 +438,8 @@ class _HomeViewControllerState extends State<HomeViewController>
     final canLaunchWhatsapp = await canLaunchUrl(Uri.parse(whatsappUrl));
 
     await EventTrigger.triggerEvent(
-        event: Event.clicouEmEmitirCertificadoDigital);
+      event: Event.clicouEmEmitirCertificadoDigital,
+    );
 
     if (!mounted) {
       return;
@@ -450,13 +473,16 @@ class _HomeViewControllerState extends State<HomeViewController>
         return;
       }
 
-      await Provider.of<PushNotification>(context, listen: false)
-          .saveToken(context);
+      await Provider.of<PushNotification>(
+        context,
+        listen: false,
+      ).saveToken(context);
     } on DioException catch (error, stackTrace) {
       final request = error.requestOptions;
       final response = error.response;
       debugPrint(
-          'DioException - Request: ${request.method} ${request.path} - Response: ${response?.statusCode} ${response?.data}');
+        'DioException - Request: ${request.method} ${request.path} - Response: ${response?.statusCode} ${response?.data}',
+      );
       debugPrintStack(stackTrace: stackTrace);
 
       LoggerService.error(
@@ -479,6 +505,96 @@ class _HomeViewControllerState extends State<HomeViewController>
             'stack_trace': stackTrace.toString(),
           },
         ),
+      );
+    }
+  }
+
+  /// Verifica e exibe pesquisa NPS automaticamente via Survicate
+  ///
+  /// Este método é chamado após o carregamento inicial da Home.
+  /// Consulta a API para verificar se há uma pesquisa NPS pendente
+  /// e dispara o modal do Survicate automaticamente.
+  ///
+  /// Falhas são tratadas silenciosamente para não impactar a UX.
+  Future<void> _checkAndShowNpsSurvey() async {
+    try {
+      // Obtém userId do UserProfile (injetado via Provider)
+      final userId = (widget.viewModel as HomeViewModel).userProfile.userId;
+
+      if (userId.isEmpty) {
+        LoggerService.warn(
+          'UserId não disponível para verificação de pesquisa NPS',
+          metadata: const LoggerMetadata(
+            resource: 'HomeViewController',
+            additionalData: {'action': 'check_nps_survey'},
+          ),
+        );
+        return;
+      }
+
+      // Converte userId para int
+      final userIdInt = int.tryParse(userId);
+      if (userIdInt == null) {
+        LoggerService.warn(
+          'UserId inválido para conversão',
+          metadata: LoggerMetadata(
+            resource: 'HomeViewController',
+            userId: userId,
+            additionalData: {'action': 'check_nps_survey'},
+          ),
+        );
+        return;
+      }
+
+      LoggerService.debug(
+        'Iniciando verificação de pesquisa NPS',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          userId: userId,
+          additionalData: {'action': 'check_nps_survey_start'},
+        ),
+      );
+
+      // Track NPS check start
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'nps_survey',
+        action: 'check_started',
+        additionalData: {'screen': 'home_screen', 'user_id': userId},
+      );
+
+      // 🎯 Verifica e exibe modal automaticamente
+      await NpsSurvicateService.instance.checkAndShowSurvey(userId: userIdInt);
+
+      LoggerService.info(
+        'Verificação de pesquisa NPS concluída com sucesso',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          userId: userId,
+          additionalData: {'action': 'check_nps_survey_completed'},
+        ),
+      );
+
+      // Track NPS check success
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'nps_survey',
+        action: 'check_completed',
+        additionalData: {'screen': 'home_screen', 'user_id': userId},
+      );
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao verificar pesquisa NPS',
+        error: e,
+        metadata: const LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {'action': 'check_nps_survey_error'},
+        ),
+      );
+
+      // Track NPS check error
+      RUMMetricsService.trackFeatureUsage(
+        feature: 'nps_survey',
+        action: 'check_failed',
+        additionalData: {'screen': 'home_screen', 'error': e.toString()},
       );
     }
   }

@@ -13,6 +13,7 @@ import '../support/utils/app_router_observer.dart';
 import '../support/utils/localize.dart';
 import '../support/utils/mobile_router.dart';
 import '../support/utils/terms_guarded_route_wrapper.dart';
+import 'services/survicate/survicate_route_observer.dart';
 import 'services/v2/async_http_client.dart';
 
 final RouteObserver<ModalRoute<dynamic>> routeObserver =
@@ -82,6 +83,7 @@ class _CaveoAppState extends State<CaveoApp> with WidgetsBindingObserver {
       navigatorObservers: [
         if (appRouteObserver != null) appRouteObserver!,
         routeObserver,
+        SurvicateRouteObserver.instance, // ✅ Rastreamento automático de telas
       ],
     );
   }
