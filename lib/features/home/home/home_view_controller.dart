@@ -548,16 +548,41 @@ class _HomeViewControllerState extends State<HomeViewController>
   ///
   /// Falhas são tratadas silenciosamente para não impactar a UX.
   Future<void> _checkAndShowNpsSurvey() async {
+    // 🔍 LOG INICIAL - Verifica se método foi chamado
+    LoggerService.info(
+      '🚀 [NPS] _checkAndShowNpsSurvey INICIADO',
+      metadata: const LoggerMetadata(
+        resource: 'HomeViewController',
+        additionalData: {'action': 'nps_check_method_called'},
+      ),
+    );
+
     try {
       // Obtém userId do UserProfile (injetado via Provider)
+      LoggerService.info(
+        '📋 [NPS] Tentando obter userId do UserProfile',
+        metadata: const LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {'action': 'nps_get_user_id'},
+        ),
+      );
+
       final userId = (widget.viewModel as HomeViewModel).userProfile.userId;
+
+      LoggerService.info(
+        '✅ [NPS] UserId obtido: $userId',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {'action': 'nps_user_id_obtained', 'userId': userId},
+        ),
+      );
 
       if (userId.isEmpty) {
         LoggerService.warn(
-          'UserId não disponível para verificação de pesquisa NPS',
+          '⚠️ [NPS] UserId está VAZIO',
           metadata: const LoggerMetadata(
             resource: 'HomeViewController',
-            additionalData: {'action': 'check_nps_survey'},
+            additionalData: {'action': 'check_nps_survey_empty_user_id'},
           ),
         );
         return;
@@ -567,22 +592,22 @@ class _HomeViewControllerState extends State<HomeViewController>
       final userIdInt = int.tryParse(userId);
       if (userIdInt == null) {
         LoggerService.warn(
-          'UserId inválido para conversão',
+          '⚠️ [NPS] UserId inválido para conversão: $userId',
           metadata: LoggerMetadata(
             resource: 'HomeViewController',
             userId: userId,
-            additionalData: {'action': 'check_nps_survey'},
+            additionalData: {'action': 'check_nps_survey_invalid_user_id'},
           ),
         );
         return;
       }
 
-      LoggerService.debug(
-        'Iniciando verificação de pesquisa NPS',
+      LoggerService.info(
+        '🔍 [NPS] Iniciando verificação de pesquisa NPS para userId: $userIdInt',
         metadata: LoggerMetadata(
           resource: 'HomeViewController',
           userId: userId,
-          additionalData: {'action': 'check_nps_survey_start'},
+          additionalData: {'action': 'check_nps_survey_start', 'userIdInt': userIdInt},
         ),
       );
 
@@ -597,7 +622,7 @@ class _HomeViewControllerState extends State<HomeViewController>
       await NpsSurvicateService.instance.checkAndShowSurvey(userId: userIdInt);
 
       LoggerService.info(
-        'Verificação de pesquisa NPS concluída com sucesso',
+        '✅ [NPS] Verificação de pesquisa NPS concluída com sucesso',
         metadata: LoggerMetadata(
           resource: 'HomeViewController',
           userId: userId,
@@ -613,11 +638,11 @@ class _HomeViewControllerState extends State<HomeViewController>
       );
     } on Exception catch (e) {
       LoggerService.error(
-        'Erro ao verificar pesquisa NPS',
+        '❌ [NPS] Erro ao verificar pesquisa NPS',
         error: e,
-        metadata: const LoggerMetadata(
+        metadata: LoggerMetadata(
           resource: 'HomeViewController',
-          additionalData: {'action': 'check_nps_survey_error'},
+          additionalData: {'action': 'check_nps_survey_error', 'error': e.toString()},
         ),
       );
 
