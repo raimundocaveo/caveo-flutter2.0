@@ -40,7 +40,20 @@ class TermsServiceImpl implements TermsService {
         return Failure(AsyncResultException('Erro ao buscar termos'));
       }
 
-      final terms = GetTermsResponse.fromJson(response.data);
+      // Handle empty array response
+      final responseData = response.data;
+      final List<dynamic> termsList;
+      
+      if (responseData is List) {
+        termsList = responseData;
+      } else if (responseData is Map) {
+        // If it's a Map, try to extract a list or wrap as empty
+        return Failure(AsyncResultException('Formato de resposta inesperado'));
+      } else {
+        termsList = [];
+      }
+
+      final terms = GetTermsResponse.fromJson(termsList);
 
       return Success(terms);
     } on DioException catch (e, stackTrace) {

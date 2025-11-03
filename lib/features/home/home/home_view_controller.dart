@@ -464,6 +464,14 @@ class _HomeViewControllerState extends State<HomeViewController>
     } on DioException catch (error, stackTrace) {
       final request = error.requestOptions;
       final response = error.response;
+      final errorMessage = error.response?.data?.toString() ?? error.message ?? '';
+      
+      // Don't log APNS token errors as they're handled gracefully with retries
+      if (errorMessage.contains('apns-token-not-set') ||
+          errorMessage.contains('APNS token has not been received')) {
+        return;
+      }
+      
       debugPrint(
           'DioException - Request: ${request.method} ${request.path} - Response: ${response?.statusCode} ${response?.data}');
       debugPrintStack(stackTrace: stackTrace);
@@ -485,6 +493,29 @@ class _HomeViewControllerState extends State<HomeViewController>
           response: {
             'error_message': error.response?.data?['message'],
             'status_code': error.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (error, stackTrace) {
+      final errorMessage = error.toString();
+      
+      // Don't log APNS token errors as they're handled gracefully with retries
+      if (errorMessage.contains('apns-token-not-set') ||
+          errorMessage.contains('APNS token has not been received')) {
+        return;
+      }
+      
+      LoggerService.error(
+        'Erro ao inicializar Firebase Messaging',
+        error: error,
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          additionalData: {
+            'action': 'initialize_firebase_messaging',
+          },
+          response: {
+            'error_message': errorMessage,
             'stack_trace': stackTrace.toString(),
           },
         ),

@@ -47,7 +47,14 @@ class OnboardingViewModel extends ChangeNotifier {
     );
 
     try {
+      // Ensure SessionManager is cleaned up
+      await _sessionManager.deleteSessionWithoutRedirect();
+      
+      // Delete user from AuthStorage
       await authStorage.deleteUser();
+      
+      // Clear tokens explicitly
+      await authStorage.saveToken(token: null, refreshToken: null);
 
       LoggerService.info(
         'Logout do onboarding realizado com sucesso',
@@ -71,6 +78,9 @@ class OnboardingViewModel extends ChangeNotifier {
         ),
       );
 
+      // Force clear even on error
+      await _sessionManager.deleteSessionWithoutRedirect();
+      
       return Failure(Exception('Logout failed'));
     }
   }

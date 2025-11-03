@@ -1,13 +1,16 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../features/auth/services/auth_provider_cognito.dart';
 import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
 import '../../../support/utils/mobile_router.dart';
 import '../../../support/utils/session_manager.dart';
 import '../logger/api_logging_interceptor.dart';
+import '../logger/logger_service.dart';
 import 'async_result_client.dart';
 
 class TokenExpiredDioException {
@@ -22,15 +25,14 @@ class TokenExpiredDioException {
 
   TokenExpiredDioException(this.dio, this.authStorage) {
     dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: _onRequest,
-        onError: _onError,
-      ),
+      InterceptorsWrapper(onRequest: _onRequest, onError: _onError),
     );
   }
 
   Future<void> _onRequest(
-      RequestOptions options, RequestInterceptorHandler handler) async {
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     if (_isLoggingOut) {
       return _cancelRequest(options, handler, 'Usuário está deslogando.');
     }
@@ -47,37 +49,65 @@ class TokenExpiredDioException {
       }
     }
 
-    final token = (await authStorage.getTokens()).getOrNull()?.token;
-    if (token != null) {
+    final tokensResult = await authStorage.getTokens();
+
+    final token = tokensResult.getOrNull()?.token;
+
+    if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';
+    } else {
+      LoggerService.error(
+        'TokenExpiredDioException: token = $token',
+        metadata: LoggerMetadata(
+          resource: 'TokenExpiredDioException',
+          additionalData: {
+            'token': token,
+            'uri': options.uri.toString(),
+            'tokensResult.isError': tokensResult.isError(),
+          },
+        ),
+      );
     }
 
     handler.next(options);
   }
 
   Future<void> _onError(
-      DioException error, ErrorInterceptorHandler handler) async {
+    DioException error,
+    ErrorInterceptorHandler handler,
+  ) async {
     if (error.response?.statusCode != 401 || _isLoggingOut) {
       return handler.next(error);
     }
 
     AsyncResult<Unit> refreshResult;
+
     try {
       refreshResult = _handleRefreshOrLogout();
     } on Exception catch (_) {
       return _cancelRequest(
-          error.requestOptions, handler, 'Falha no refresh/logout.');
+        error.requestOptions,
+        handler,
+        'Falha no refresh/logout.',
+      );
     }
 
     if (await refreshResult.isError()) {
       return _cancelRequest(
-          error.requestOptions, handler, 'Token inválido após refresh.');
+        error.requestOptions,
+        handler,
+        'Token inválido após refresh.',
+      );
     }
 
     final token = (await authStorage.getTokens()).getOrNull()?.token;
+
     if (token == null) {
       return _cancelRequest(
-          error.requestOptions, handler, 'Token ausente após refresh.');
+        error.requestOptions,
+        handler,
+        'Token ausente após refresh.',
+      );
     }
 
     final cloned = await _retryRequest(error.requestOptions, token);
@@ -96,6 +126,7 @@ class TokenExpiredDioException {
     final result = await _tryRefreshToken();
 
     _isRefreshing = false;
+
     if (!_refreshCompleter!.isCompleted) {
       _refreshCompleter!.complete();
     }
@@ -110,7 +141,35 @@ class TokenExpiredDioException {
     _isLoggingOut = true;
     _logoutCompleter ??= Completer<void>();
 
-    await authStorage.deleteUser();
+    
+    try {
+      await SessionManager.instance.deleteSessionWithoutRedirect();
+
+      await authStorage.deleteUser();
+      
+      await authStorage.saveToken(token: null, refreshToken: null);
+      
+      LoggerService.debug(
+        'Sessão limpa após falha no refresh do token',
+        metadata: const LoggerMetadata(
+          resource: 'TokenExpiredDioException',
+          additionalData: {'action': 'logout_after_token_refresh_failed'},
+        ),
+      );
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao limpar sessão após falha no refresh',
+        error: e,
+        metadata: const LoggerMetadata(
+          resource: 'TokenExpiredDioException',
+          additionalData: {'action': 'logout_after_token_refresh_failed'},
+        ),
+      );
+
+      
+      await SessionManager.instance.deleteSessionWithoutRedirect();
+    }
+    
     MobileRouter.redirectToAuthentication();
 
     if (!_logoutCompleter!.isCompleted) {
@@ -123,10 +182,7 @@ class TokenExpiredDioException {
   Future<Response<dynamic>> _retryRequest(RequestOptions opts, String token) {
     final options = Options(
       method: opts.method,
-      headers: {
-        ...opts.headers,
-        'Authorization': 'Bearer $token',
-      },
+      headers: {...opts.headers, 'Authorization': 'Bearer $token'},
     );
 
     return dio.request(
@@ -145,11 +201,21 @@ class TokenExpiredDioException {
       return Failure(Exception('Refresh token ausente'));
     }
 
-    final result = await AuthProviderCognito(dio: Dio())
-        .refreshToken(refreshToken: refreshToken);
+    final result = await AuthProviderCognito(
+      dio: Dio(),
+    ).refreshToken(refreshToken: refreshToken);
+
     final data = result.getOrNull();
 
     if (result.isError() || data == null) {
+      LoggerService.error(
+        'Falha ao renovar token',
+        metadata: LoggerMetadata(
+          resource: 'TokenExpiredDioException',
+          additionalData: {'refreshToken': refreshToken},
+        ),
+      );
+
       return Failure(Exception('Falha ao renovar token'));
     }
 
@@ -185,16 +251,39 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
   final AuthStorage authStorage;
 
   BaseAsyncResultDioClient(BaseOptions options, this.authStorage)
-      : dio = Dio(options) {
+    : dio = Dio(options) {
     dio.options = options;
 
-    dio.interceptors.add(ApiLoggingInterceptor(
-      sessionManager: SessionManager.instance,
-    ));
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onResponse: (response, handler) {
+          handler.next(response);
+        },
+        onError: (error, handler) {
+          if (error.type == DioExceptionType.unknown &&
+              error.error?.toString().contains('is not a subtype of type') ==
+                  true) {
+            LoggerService.error(
+              'Erro ao processar resposta do servidor: ${error.error}',
+              metadata: LoggerMetadata(
+                resource: 'BaseAsyncResultDioClient',
+                additionalData: {
+                  'error': error.toString(),
+                  'error.type': error.type.toString(),
+                  'error.error': error.error?.toString(),
+                },
+              ),
+            );
+          }
+          handler.next(error);
+        },
+      ),
+    );
 
-    TokenExpiredDioException(
-      dio,
-      authStorage,
+    TokenExpiredDioException(dio, authStorage);
+
+    dio.interceptors.add(
+      ApiLoggingInterceptor(sessionManager: SessionManager.instance),
     );
   }
 
@@ -205,28 +294,148 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
     Map<String, dynamic>? queryParameters,
   }) async {
     try {
-      final response = await dio.get(
+      final response = await dio.get<dynamic>(
         resource,
         queryParameters: queryParameters,
         options: Options(
-          headers: headers,
+          headers: headers != null ? {...headers} : null,
+          contentType: 'application/json',
+          responseType: ResponseType.json,
+          validateStatus: (status) => status != null && status < 500,
         ),
       );
 
       return Success(response);
     } on DioException catch (e) {
       final errorResponse = e.response;
-      final errorData = errorResponse?.data['error'];
-      final errorDataMessage = errorData?['message'];
-      final errorMessage = errorResponse?.data['message'];
+
+      if (errorResponse != null && errorResponse.statusCode != null) {
+        final errorData = errorResponse.data;
+
+        String? errorMessage;
+
+        if (errorData is Map) {
+          errorMessage =
+              errorData['message'] ??
+              errorData['error']?['message'] ??
+              errorData['error'];
+        } else if (errorData is String) {
+          errorMessage = errorData;
+        } else if (errorData is List) {
+          errorMessage = 'Erro ao processar resposta do servidor';
+        }
+
+        return Failure(
+          AsyncResultException(
+            errorMessage ?? 'Erro ${errorResponse.statusCode}',
+          ),
+        );
+      }
+
+      if (e.error != null &&
+          e.error.toString().contains('is not a subtype of type')) {
+        try {
+          final tokensResult = await authStorage.getTokens();
+          final token = tokensResult.getOrNull()?.token;
+
+          final requestHeaders = <String, dynamic>{
+            ...dio.options.headers,
+            if (headers != null) ...headers,
+            if (token != null && token.isNotEmpty)
+              'Authorization': 'Bearer $token',
+          };
+
+          final recoveryDio = Dio(
+            BaseOptions(
+              baseUrl: dio.options.baseUrl,
+              headers: requestHeaders,
+              contentType: 'application/json',
+              responseType: ResponseType.plain,
+              validateStatus: (status) => status != null && status < 500,
+              followRedirects: true,
+            ),
+          );
+
+          recoveryDio.interceptors.clear();
+
+          final rawResponse = await recoveryDio.get<String>(
+            resource,
+            queryParameters: queryParameters,
+            options: Options(
+              responseType: ResponseType.plain,
+              validateStatus: (status) => status != null && status < 500,
+            ),
+          );
+
+          if (rawResponse.statusCode != null && rawResponse.statusCode! < 400) {
+            final jsonData = jsonDecode(rawResponse.data ?? '');
+
+            final fixedResponse = Response<dynamic>(
+              data: jsonData,
+              headers: rawResponse.headers,
+              requestOptions: RequestOptions(
+                path: resource,
+                method: 'GET',
+                baseUrl: dio.options.baseUrl,
+                queryParameters: queryParameters,
+                headers: {
+                  ...dio.options.headers,
+                  if (headers != null) ...headers,
+                },
+              ),
+              statusCode: rawResponse.statusCode,
+              statusMessage: rawResponse.statusMessage,
+              isRedirect: rawResponse.isRedirect,
+              redirects: rawResponse.redirects,
+              extra: rawResponse.extra,
+            );
+
+            return Success(fixedResponse);
+          }
+        } on DioException catch (recoveryError, stacktrace) {
+          LoggerService.error(
+            'Erro ao processar resposta do servidor: ${recoveryError.error}',
+            metadata: LoggerMetadata(
+              resource: 'BaseAsyncResultDioClient',
+              additionalData: {
+                'error': recoveryError.toString(),
+                'stacktrace': stacktrace.toString(),
+              },
+            ),
+          );
+        } on Exception catch (recoveryError, stacktrace) {
+          LoggerService.error(
+            'Erro ao processar resposta do servidor: ${recoveryError.toString()}',
+            metadata: LoggerMetadata(
+              resource: 'BaseAsyncResultDioClient',
+              additionalData: {
+                'error': recoveryError.toString(),
+                'stacktrace': stacktrace.toString(),
+              },
+            ),
+          );
+        }
+      }
 
       return Failure(
         AsyncResultException(
-          errorMessage ?? errorDataMessage ?? 'Ocorreu um erro inesperado',
+          e.message ??
+              e.error?.toString() ??
+              'Erro de rede ao realizar requisição',
         ),
       );
-    } on Exception catch (_) {
-      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao processar resposta do servidor: ${e.toString()}',
+        metadata: LoggerMetadata(
+          resource: 'BaseAsyncResultDioClient',
+          additionalData: {
+            'error': e.toString(),
+            'stacktrace': stackTrace.toString(),
+          },
+        ),
+      );
+      return Failure(AsyncResultException('Erro inesperado: $e'));
     }
   }
 

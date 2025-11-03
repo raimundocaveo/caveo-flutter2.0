@@ -162,20 +162,7 @@ flutter {
 }
 
 configurations.all {
-    resolutionStrategy {
-        // Pin Datadog to modular SDK v2.11.0 and avoid conflicts
-        force 'com.datadoghq:dd-sdk-android-core:2.11.0'
-        force 'com.datadoghq:dd-sdk-android-rum:2.11.0'
-        force 'com.datadoghq:dd-sdk-android-logs:2.11.0'
-        force 'com.datadoghq:dd-sdk-android-trace:2.11.0'
-        // Align any Datadog module to the same version
-        eachDependency { details ->
-            if (details.requested.group == 'com.datadoghq') {
-                details.useVersion '2.11.0'
-                details.because 'Resolve Datadog version conflicts'
-            }
-        }
-    }
+    resolutionStrategy {}
     // Exclude the legacy monolithic artifact
     exclude group: 'com.datadoghq', module: 'dd-sdk-android'
 }

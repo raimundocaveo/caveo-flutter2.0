@@ -4,8 +4,8 @@ import 'package:flutter_kyc_qitech/flutter_kyc_qitech.dart';
 
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../../../config/config_provider.dart';
 import '../../../../../../design-system/tokens.dart';
-import '../../../../../../qitech_keys.dart';
 import 'face_recognition_service.dart';
 
 class FaceRecognitionQiTechService implements FaceRecognitionService {
@@ -22,12 +22,12 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
       final qitechKycPlugin = FlutterKycQitech();
 
       await qitechKycPlugin.startDeviceScan(
-        QitechApiKeys.deviceScanKey,
+        ConfigProvider.instance.apiKeyDeviceScan,
         documentNumber,
         sessionId,
         sessionId,
         'DEVICE_SCAN',
-        QiTechEnvironmentKeys.qitechEnvironment,
+        ConfigProvider.instance.qitechEnvironment,
       );
 
       final brandColor = Tokens.colors.brand.s700;
@@ -36,11 +36,11 @@ class FaceRecognitionQiTechService implements FaceRecognitionService {
       final brandColorString = '#$hex';
 
       final response = await qitechKycPlugin.startFaceRecon(
-        QitechApiKeys.faceReconKey,
+        ConfigProvider.instance.apiKeyFaceRecon,
         sessionId,
         brandColorString,
         '#ffffff',
-        QiTechEnvironmentKeys.qitechEnvironment,
+        ConfigProvider.instance.qitechEnvironment,
         FaceReconAudioConfiguration.disable,
         true,
         false,

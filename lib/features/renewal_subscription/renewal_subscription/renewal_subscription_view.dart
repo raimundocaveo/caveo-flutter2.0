@@ -32,7 +32,7 @@ class RenewalSubscriptionView extends StatelessWidget {
       title: l10n.signatureTitle,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) {
             return const LoadingPlaceholder();
           }

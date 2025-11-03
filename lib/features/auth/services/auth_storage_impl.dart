@@ -140,14 +140,28 @@ class AuthStorageImpl implements AuthStorage {
   @override
   AsyncResult<Unit> deleteUser() async {
     try {
-      await _storageService.deleteSecureValue(key: 'token');
-      await _storageService.deleteSecureValue(key: 'refreshToken');
-      await _storageService.deleteSecureValue(key: 'id');
-      await _storageService.deleteSecureValue(key: 'name');
-      await _storageService.deleteSecureValue(key: 'email');
-      await _storageService.deleteSecureValue(key: 'crm');
-      await _storageService.deleteSecureValue(key: 'avatar');
-      await _storageService.deleteSecureValue(key: 'resetPassword');
+      // List of all possible user keys to delete
+      final userKeys = [
+        'token',
+        'refreshToken',
+        'id',
+        'userId', // Ensure userId is also deleted
+        'name',
+        'email',
+        'crm',
+        'avatar',
+        'resetPassword',
+      ];
+      
+      // Delete all user-related keys
+      for (final key in userKeys) {
+        try {
+          await _storageService.deleteSecureValue(key: key);
+        } on Exception {
+          // Continue deleting other keys even if one fails
+          continue;
+        }
+      }
 
       LoggerService.info(
         'Usuário deletado com sucesso do armazenamento',

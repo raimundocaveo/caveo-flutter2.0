@@ -103,6 +103,11 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
       showDefaultBottomSheet(
         context: context,
         title: 'Erro ao carregar as cidades',
+        iconPath: Constants.icRedClosePath,
+        message: 'Por favor, tente novamente mais tarde.',
+        onTapCancelButton: () {
+          Navigator.pop(context);
+        },
       );
     } else if (viewModel.loadCitiesCommand.value.isSuccess) {
       LoggerService.info(
@@ -142,9 +147,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
         metadata: const LoggerMetadata(
           resource: 'LegalResumeScreenV2',
           additionalData: {'action': 'save_legal_data'},
-          response: {
-            'next_route': SchedulingFactory.schedulingHomeRoute,
-          },
+          response: {'next_route': SchedulingFactory.schedulingHomeRoute},
         ),
       );
 
@@ -183,17 +186,16 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: OnboardingHelpButton(
-                textColor: Tokens.colors.lightBackground.s500,
-                iconColor: Tokens.colors.lightBackground.s500),
-          )
+              textColor: Tokens.colors.lightBackground.s500,
+              iconColor: Tokens.colors.lightBackground.s500,
+            ),
+          ),
         ],
       ),
       extendBodyBehindAppBar: true,
       extendBody: true,
       body: SafeArea(
-        minimum: EdgeInsets.only(
-          bottom: Tokens.spacing.s24,
-        ),
+        minimum: EdgeInsets.only(bottom: Tokens.spacing.s24),
         child: RefreshIndicator(
           onRefresh: viewModel.loadCommand.execute,
           child: AnimatedBuilder(
@@ -203,38 +205,34 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                 return const LoadingPlaceholder();
               }
 
-              return ListView(children: [
-                Flex(
+              return ListView(
+                children: [
+                  Flex(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     direction: Axis.vertical,
                     children: [
                       Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: Tokens.spacing.s16,
-                          ),
-                          child: GradientBackground(
-                            child: Column(
-                              children: [
-                                const LegalResumeTitle(),
-                                SizedBox(
-                                  height: Tokens.spacing.s24,
-                                ),
-                              ],
-                            ),
-                          )),
-                      Container(
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Tokens.spacing.s16,
                         ),
+                        child: GradientBackground(
+                          child: Column(
+                            children: [
+                              const LegalResumeTitle(),
+                              SizedBox(height: Tokens.spacing.s24),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        decoration: const BoxDecoration(color: Colors.white),
                         child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 16.0),
-                            child: Column(children: [
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: Column(
+                            children: [
                               const EnterpriseOpeningAddress(),
                               const EnterpriseData(),
-                              SizedBox(
-                                height: Tokens.spacing.s24,
-                              ),
+                              SizedBox(height: Tokens.spacing.s24),
                               CheckboxWidget(
                                 isChecked: hasAcceptedTerms,
                                 text:
@@ -245,10 +243,14 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                                   });
                                 },
                               ),
-                            ])),
-                      )
-                    ]),
-              ]);
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              );
             },
           ),
         ),
@@ -277,20 +279,18 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
           bottom: Tokens.spacing.s24,
         ),
         child: ListenableBuilder(
-          listenable: Listenable.merge(
-            [
-              viewModel.loadCommand,
-              viewModel.saveCommand,
-            ],
-          ),
+          listenable: Listenable.merge([
+            viewModel.loadCommand,
+            viewModel.saveCommand,
+          ]),
           builder: (context, child) {
             return ButtonWidget(
               text: 'Confirmar dados e enviar',
               onPressed: () {
                 final hasPendingVirtualContract =
                     !viewModel.legalPerson.hasAcceptedVirtualAddressCaveo &&
-                        viewModel.enterpriseAddressType ==
-                            EnterpriseAddressType.virtualCaveo;
+                    viewModel.enterpriseAddressType ==
+                        EnterpriseAddressType.virtualCaveo;
 
                 if (hasPendingVirtualContract) {
                   Navigator.of(context).push(
@@ -304,9 +304,11 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
 
                 viewModel.saveCommand.execute();
               },
-              isLoading: viewModel.loadCommand.value.isRunning ||
+              isLoading:
+                  viewModel.loadCommand.value.isRunning ||
                   viewModel.saveCommand.value.isRunning,
-              isDisabled: viewModel.loadCommand.value.isRunning ||
+              isDisabled:
+                  viewModel.loadCommand.value.isRunning ||
                   viewModel.saveCommand.value.isRunning ||
                   hasAcceptedTerms == false,
             );

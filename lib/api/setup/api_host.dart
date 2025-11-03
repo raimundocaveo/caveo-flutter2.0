@@ -1,4 +1,6 @@
 import '../../config/config_provider.dart';
+import '../../features/auth/services/auth_storage_impl.dart';
+import '../../shared/services/storage_service.dart';
 import '../../support/utils/session_manager.dart';
 
 class ApiHost {
@@ -27,8 +29,16 @@ class ApiHost {
   }
 
   static Future<Map<String, dynamic>> get sessionHeaders async {
-    final token =
-        await SessionManager.instance.secureStorage.read(key: 'token');
+    final tokensResult = await AuthStorageImpl(
+      StorageService(SessionManager.instance.secureStorage),
+      SessionManager.instance,
+    ).getTokens();
+    
+    final token = tokensResult.getOrNull()?.token;
+
+    if (tokensResult.isError() || token == null) {
+      return <String, dynamic>{};
+    }
 
     final accessToken = 'Bearer $token';
 

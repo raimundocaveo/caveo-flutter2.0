@@ -41,7 +41,10 @@ void main() {
       final config = AppConfig.fromMap(map);
       expect(config.env, Environment.develop);
       expect(config.baseUrl.toString(), 'https://api.develop.example.com');
-      expect(config.baseAdminUrl.toString(), 'https://admin.develop.example.com');
+      expect(
+        config.baseAdminUrl.toString(),
+        'https://admin.develop.example.com',
+      );
       expect(config.apiKeyFaceRecon, 'DEVELOP_xxxxxxxxxxxxxxxxxxxxx');
     });
 
@@ -55,7 +58,10 @@ void main() {
       final config = AppConfig.fromMap(map);
       expect(config.env, Environment.sandbox);
       expect(config.baseUrl.toString(), 'https://api.sandbox.example.com');
-      expect(config.baseAdminUrl.toString(), 'https://admin.sandbox.example.com');
+      expect(
+        config.baseAdminUrl.toString(),
+        'https://admin.sandbox.example.com',
+      );
       expect(config.apiKeyFaceRecon, 'SANDBOX_xxxxxxxxxxxxxxxxxxxxx');
     });
 
@@ -69,17 +75,20 @@ void main() {
       final config = AppConfig.fromMap(map);
       expect(config.env, Environment.staging);
       expect(config.baseUrl.toString(), 'https://api.staging.example.com');
-      expect(config.baseAdminUrl.toString(), 'https://admin.staging.example.com');
+      expect(
+        config.baseAdminUrl.toString(),
+        'https://admin.staging.example.com',
+      );
       expect(config.apiKeyFaceRecon, 'STAGING_xxxxxxxxxxxxxxxxxxxxx');
     });
 
     test('usa defaults seguros se campos ausentes', () {
-  final map = <String, dynamic>{};
-  final config = AppConfig.fromMap(map);
-  expect(config.env, Environment.develop);
-  expect(config.baseUrl.toString(), '');
-  expect(config.baseAdminUrl.toString(), '');
-  expect(config.apiKeyFaceRecon, '');
+      final map = <String, dynamic>{};
+      final config = AppConfig.fromMap(map);
+      expect(config.env, Environment.develop);
+      expect(config.baseUrl.toString(), '');
+      expect(config.baseAdminUrl.toString(), '');
+      expect(config.apiKeyFaceRecon, '');
     });
 
     test('valida configuração válida não lança exceção', () {
@@ -87,7 +96,25 @@ void main() {
         'ENV': 'production',
         'BASE_URL': 'https://api.production.example.com',
         'BASE_ADMIN_URL': 'https://admin.caveo.com.br',
+        'BASE_API_BANKING_ACCOUNTS':
+            'https://api.production.example.com/caveo-banking-accounts',
+        'BASE_API_BANKING_TRANSFERS':
+            'https://api.production.example.com/caveo-banking-transactions',
+        'BASE_API_COMMUNICATION_SERVICE':
+            'https://api.production.example.com/communication-service',
+        'BASE_API_PAINEL_ADMIN_API':
+            'https://api.production.example.com/painel-admin-api/api',
+        'BASE_API_ACCOUNTING':
+            'https://api.production.example.com/caveo-accounting',
         'API_KEY_FACE_RECON': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION':
+            'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_OCR': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_DEVICE_SCAN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'COGNITO_CLIENT_ID': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'IP_INFO_TOKEN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'DD_CLIENT_TOKEN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'DD_RUM_APPLICATION_ID': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
       };
       final config = AppConfig.fromMap(map);
       expect(() => config.validate(), returnsNormally);
@@ -98,7 +125,25 @@ void main() {
         'ENV': 'invalid',
         'BASE_URL': 'https://api.production.example.com',
         'BASE_ADMIN_URL': 'https://admin.caveo.com.br',
+        'BASE_API_BANKING_ACCOUNTS':
+            'https://api.production.example.com/caveo-banking-accounts',
+        'BASE_API_BANKING_TRANSFERS':
+            'https://api.production.example.com/caveo-banking-transactions',
+        'BASE_API_COMMUNICATION_SERVICE':
+            'https://api.production.example.com/communication-service',
+        'BASE_API_PAINEL_ADMIN_API':
+            'https://api.production.example.com/painel-admin-api/api',
+        'BASE_API_ACCOUNTING':
+            'https://api.production.example.com/caveo-accounting',
         'API_KEY_FACE_RECON': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_FACE_RECON_ACCOUNT_AUTHORIZATION':
+            'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_OCR': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'API_KEY_DEVICE_SCAN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'COGNITO_CLIENT_ID': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'IP_INFO_TOKEN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'DD_CLIENT_TOKEN': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
+        'DD_RUM_APPLICATION_ID': 'PRODUCTION_xxxxxxxxxxxxxxxxxxxxx',
       };
       final config = AppConfig.fromMap(map);
       expect(config.env, Environment.develop);

@@ -269,13 +269,16 @@ class WalletViewModel extends WalletProtocol
     remoteFile.download(
       url: _currentDocument.link,
       success: (file) {
-        _openFile(file: file);
         _hasTemporaryLink = false;
-        dismissLoadingFile?.call();
+        _openFile(file: file);
       },
       failure: () {
         if (!_hasTemporaryLink) {
           _getTemporaryLink();
+        } else {
+          // Se já tentou obter link temporário e ainda falhou, mostrar erro
+          dismissLoadingFile?.call();
+          onFailureOpenDocument?.call();
         }
       },
     );
@@ -285,7 +288,15 @@ class WalletViewModel extends WalletProtocol
     remoteFile.openFile(
       fileContent: file,
       fileName: _currentDocument.link,
-      failure: () => onFailureOpenDocument?.call(),
+      success: (_) {
+        // Remover loading apenas quando o arquivo for aberto com sucesso
+        dismissLoadingFile?.call();
+      },
+      failure: () {
+        // Remover loading mesmo em caso de falha ao abrir
+        dismissLoadingFile?.call();
+        onFailureOpenDocument?.call();
+      },
     );
   }
 
