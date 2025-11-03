@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../localization/localization.dart';
 import '../../models/client.dart';
 import '../../models/zip_code.dart';
 import '../../support/extensions/string_validations.dart';

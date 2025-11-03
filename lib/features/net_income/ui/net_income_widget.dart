@@ -5,7 +5,6 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
-import '../../../support/extensions/date_time_formatter.dart';
 import 'net_income_row_widget.dart';
 import 'net_income_viewmodel.dart';
 
@@ -25,7 +24,7 @@ class _NetIncomeWidgetState extends State<NetIncomeWidget> {
         animation: vm.simulateCommand,
         builder: (context, snapshot) {
           return Skeletonizer(
-            enabled: vm.simulateCommand.isRunning,
+            enabled: vm.simulateCommand.value.isRunning,
             child: Alert(
               type: AlertType.success,
               body: Column(
@@ -47,8 +46,8 @@ class _NetIncomeWidgetState extends State<NetIncomeWidget> {
                   NetIncomeRowWidget(
                     icon: Icons.drive_folder_upload,
                     label: 'Valor da nota',
-                    value: vm.simulateCommand.isSuccess ||
-                            vm.simulateCommand.isFailure
+                    value: vm.simulateCommand.value.isSuccess ||
+                            vm.simulateCommand.value.isFailure
                         ? vm.result?.value.toMoney() ?? 'R\$ 0,00'
                         : '-',
                   ),

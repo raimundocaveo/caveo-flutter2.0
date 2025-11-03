@@ -28,7 +28,8 @@ abstract class EditClientViewModelProtocol extends ChangeNotifier {
   void updateDescriptionField(String? description);
 }
 
-class EditClientView<ViewModel extends EditClientViewModelProtocol> extends StatelessWidget {
+class EditClientView<ViewModel extends EditClientViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const EditClientView({super.key, required this.viewModel});
@@ -42,7 +43,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
       title: l10n.clientFlowEditClientInputTitle,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return DefaultScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: ClientInfoView(
@@ -67,7 +68,7 @@ class EditClientView<ViewModel extends EditClientViewModelProtocol> extends Stat
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return ButtonWidget(
             text: l10n.saveChanges,
             isLoading: viewModel.isLoading,

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../models/statements.dart';
 import '../use_cases/get_statements_use_case.dart';
 import 'statements_view_controller.dart';
@@ -73,7 +74,33 @@ class StatementsViewModel extends StatementsProtocol {
       final taxes = await getStatementsUseCase.execute();
       _statements = taxes;
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace); 
+      LoggerService.error(
+        'Erro ao carregar extratos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'StatementsViewModel',
+          additionalData: {'action': 'fetch_statements'},
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao carregar extratos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar extratos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'StatementsViewModel',
+          additionalData: {'action': 'fetch_statements'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 }

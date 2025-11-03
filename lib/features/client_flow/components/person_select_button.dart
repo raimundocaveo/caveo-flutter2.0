@@ -25,7 +25,7 @@ class PersonTypeButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: label != groupLabel
               ? Tokens.colors.lightBackground.s100
-              : Tokens.colors.brand.s700.withOpacity(0.1),
+              : Tokens.colors.brand.s700.withAlpha(25), // 0.1 * 255 = 25.5
           border: Border.all(color: _selectColor()),
           borderRadius:
               BorderRadius.all(Radius.circular(Tokens.borderRadius.r12)),

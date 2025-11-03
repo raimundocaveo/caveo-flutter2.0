@@ -37,7 +37,7 @@ class RoundedTextInput extends StatelessWidget {
         labelStyle: textStyleGrey,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide(color: ApplicationColors.grey.withOpacity(0.1), width: 1.5),
+          borderSide: BorderSide(color: ApplicationColors.grey.withAlpha(25), width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),

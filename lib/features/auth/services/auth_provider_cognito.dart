@@ -1,10 +1,9 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:result_dart/result_dart.dart';
 
-import '../../../../.env.dart' as env;
+import '../../../config/config_provider.dart';
 import 'auth_provider.dart';
 
 final class _CognitoHeaders {
@@ -112,9 +111,7 @@ final class AuthProviderCognito implements AuthProvider {
   final Dio dio;
   final String _url = 'https://cognito-idp.us-east-1.amazonaws.com';
 
-  final String _clientId = kDebugMode
-      ? env.COGNITO_CLIENT_ID_STAGING
-      : env.COGNITO_CLIENT_ID_PRODUCTION;
+  final String _clientId = ConfigProvider.instance.cognitoClientId;
 
   AuthProviderCognito({
     required this.dio,
@@ -144,7 +141,7 @@ final class AuthProviderCognito implements AuthProvider {
           headers: _CognitoHeaders.headersRespondToAuthChallenge,
         ),
       );
-      
+
       final jsonResponse = jsonDecode(response.data);
 
       final cognitoResponse = CognitoResponse.fromJson(jsonResponse);
@@ -178,7 +175,6 @@ final class AuthProviderCognito implements AuthProvider {
         'REFRESH_TOKEN': refreshToken,
       },
     };
-
     try {
       final response = await dio.post(
         _url,
@@ -233,7 +229,6 @@ final class AuthProviderCognito implements AuthProvider {
       final jsonResponse = jsonDecode(response.data);
 
       if (jsonResponse['ChallengeName'] != null) {
-
         return Failure(
           ChangePasswordException(
             'Change password required',
@@ -245,7 +240,6 @@ final class AuthProviderCognito implements AuthProvider {
       final responseData = CognitoResponse.fromJson(jsonResponse);
 
       final authResult = responseData.cognitoauthenticationResult;
-    
 
       final authProviderDTO = AuthProviderResponse(
         accessToken: authResult?.accessToken,
@@ -264,7 +258,7 @@ final class AuthProviderCognito implements AuthProvider {
             PasswordResetRequiredException('E-mail ou senha inválidos'),
           );
         }
-      } on Exception catch (e) {
+      } on Exception {
         return Failure(Exception('Erro ao iniciar autenticação'));
       }
 
@@ -307,8 +301,6 @@ final class AuthProviderCognito implements AuthProvider {
       'ConfirmationCode': otpCode,
       'Password': newPassword,
     };
-
-
 
     try {
       await dio.post(
@@ -357,7 +349,7 @@ final class AuthProviderCognito implements AuthProvider {
       } on Exception catch (_) {
         return Failure(Exception('Erro ao confirmar senha'));
       }
-      
+
       return Failure(e);
     } on Exception catch (e) {
       return Failure(e);
@@ -384,7 +376,6 @@ final class AuthProviderCognito implements AuthProvider {
 
       return const Success(unit);
     } on DioException catch (error) {
-
       try {
         final response = jsonDecode(error.response?.data);
 
@@ -397,7 +388,8 @@ final class AuthProviderCognito implements AuthProvider {
         }
 
         if (response['__type'] == 'LimitExceededException') {
-          return Failure(LimitExceededException('Limite de tentativas excedido'));
+          return Failure(
+              LimitExceededException('Limite de tentativas excedido'));
         }
       } on Exception catch (_) {
         return Failure(Exception('Erro ao enviar código de recuperação'));

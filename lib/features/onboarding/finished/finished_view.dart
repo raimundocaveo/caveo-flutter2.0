@@ -23,7 +23,7 @@ class FinishedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    final textScale = MediaQuery.of(context).textScaleFactor;
+    final textScale = MediaQuery.of(context).textScaler.scale(1.0);
 
     return Scaffold(
       body: Container(

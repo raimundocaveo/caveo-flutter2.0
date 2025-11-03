@@ -1,26 +1,20 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
-
-import '../../.env.dart' as env;
 import '../../api/setup/api_host.dart';
 import '../../api/setup/api_provider.dart';
 import '../../api/setup/endpoint.dart';
+import '../../config/config_provider.dart';
+import '../../core/domain/entities/logger_metadata.dart';
 import '../../support/utils/constants.dart';
 import '../../support/utils/session_manager.dart';
 import '../models/myself_model.dart';
 import '../repositories/apiclient.dart';
 import '../repositories/request.dart';
+import 'logger/logger_service.dart';
 import 'storage_service.dart';
 
-enum AuthenticationStatus {
-  connected,
-  never_connected,
-  not_authorized,
-  neverConnected,
-  notAuthorized,
-  unknown
-}
+enum AuthenticationStatus { connected, neverConnected, notAuthorized, unknown }
 
 abstract class AuthServiceProtocol {
   Future<String> whatsAppNumber();
@@ -79,7 +73,20 @@ class AuthService extends AuthServiceProtocol {
           Request(resource: 'auth/verify-email', body: {'email': email});
       final Response response = await client!.post(request);
       return response.statusCode == 200;
-    } catch (e) {
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao verificar email',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'AuthService',
+          additionalData: {'action': 'verify_email'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
       return false;
     }
   }
@@ -144,7 +151,8 @@ class AuthService extends AuthServiceProtocol {
           Request(resource: 'auth/password-reset', body: {'email': email});
       final Response response = await client!.post(request);
       return response.statusCode == 200;
-    } catch (e) {
+    } on Exception catch (e) {
+      debugPrint('DioException: $e');
       return false;
     }
   }
@@ -195,13 +203,25 @@ class AuthService extends AuthServiceProtocol {
 
     try {
       final dio = Dio();
-      const token = env.IP_INFO_TOKEN;
+      final token = ConfigProvider.instance.ipInfoToken;
       dio.options.headers['Authorization'] = 'Bearer $token';
       final response = await dio.get('https://ipinfo.io/json');
       ipAddress = response.data['ip'];
-    } on DioException catch (e) {
-      final message = e.response?.data['message'] ?? 'Erro ao obter o IP';
-      await Sentry.captureMessage(message);
+    } on DioException catch (e, stackTrace) {
+      final message = e.response?.data?['message'];
+      LoggerService.error(
+        'Erro ao obter o IP',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'AuthService',
+          additionalData: {'action': 'save_accepted_terms_of_service_banking'},
+          response: {
+            'error_message': message ?? 'Erro ao obter o IP',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
 
     if (ipAddress.isEmpty) {

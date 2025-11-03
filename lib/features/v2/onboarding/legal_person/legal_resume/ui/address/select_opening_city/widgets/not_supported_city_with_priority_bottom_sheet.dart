@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../../design-system/ui/bottom_sheet.dart';
@@ -62,7 +62,8 @@ class _NotSupportedCityWithPriorityBottomSheetState
               ),
               children: [
                 TextSpan(
-                  text: 'mas sua empresa pode ser aberta em ${widget.priorityCity.name}.\n',
+                  text:
+                      'mas sua empresa pode ser aberta em ${widget.priorityCity.name}.\n',
                   style: Tokens.typography.paragraph01Regular.copyWith(
                     color: Tokens.colors.success.s700,
                   ),
@@ -81,16 +82,17 @@ class _NotSupportedCityWithPriorityBottomSheetState
             text: 'Abrir em ${widget.priorityCity.name}',
             onPressed: () {
               legalResumeViewModel.updateEnterpriseOpeningAddress(
-                  legalResumeViewModel.legalPerson.enterpriseOpeningAddress.copyWith(
-                    city: widget.priorityCity.name,
-                    state: widget.state.uf,
-                  ),
-                );
-                Navigator.of(context).popUntil(
-                  (route) =>
-                      route.settings.name ==
-                      '/onboarding/legal_person/legal_resume',
-                );
+                legalResumeViewModel.legalPerson.enterpriseOpeningAddress
+                    .copyWith(
+                  city: widget.priorityCity.name,
+                  state: widget.state.uf,
+                ),
+              );
+              Navigator.of(context).popUntil(
+                (route) =>
+                    route.settings.name ==
+                    '/onboarding/legal_person/legal_resume',
+              );
             },
           ),
           SizedBox(height: Tokens.spacing.s16),
@@ -145,8 +147,7 @@ class _NotSupportedCityWithPriorityBottomSheetState
         children: List.generate(advantages.length, (index) {
           return Padding(
             padding: EdgeInsets.only(
-              bottom:
-                  index == advantages.length - 1 ? 0 : Tokens.spacing.s12,
+              bottom: index == advantages.length - 1 ? 0 : Tokens.spacing.s12,
             ),
             child: Row(
               children: [

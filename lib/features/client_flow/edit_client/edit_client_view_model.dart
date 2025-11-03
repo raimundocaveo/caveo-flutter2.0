@@ -1,5 +1,4 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../localization/localization.dart';
 import '../../../models/client.dart';
 import '../../../support/extensions/string_validations.dart';
 import '../../../support/utils/constants.dart';
@@ -26,7 +25,10 @@ class EditClientViewModel extends EditClientProtocol {
   final Localization l10n;
   final UpdateClientUseCaseProtocol updateClienteUseCase;
 
-  EditClientViewModel({required this.l10n, required this.client, required this.updateClienteUseCase})
+  EditClientViewModel(
+      {required this.l10n,
+      required this.client,
+      required this.updateClienteUseCase})
       : _name = client.name,
         _email = client.financialEmail,
         _secondaryEmail = client.extraEmails?.firstOrNull ?? '',

@@ -50,7 +50,7 @@ class UserResume extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: AppFonts.golosTextSemiBold(
                   12,
-                  AppColors.lightBlue.withOpacity(0.6),
+                  AppColors.lightBlue.withAlpha(153), // 0.6 * 255 = 153
                 ),
               ).placeholder(isLoading: isLoading, height: 20)
             ],

@@ -8,7 +8,7 @@ import '../repositories/query_parameters.dart';
 import '../repositories/request.dart';
 
 abstract class HttpEntityResponseBase<T extends Model> {
-  Response originalReponse;
+  late Response originalReponse;
 
   HttpEntityResponseBase({required this.originalReponse});
 
@@ -24,20 +24,15 @@ abstract class HttpEntityResponseBase<T extends Model> {
 
 class HttpEntityResponse<T extends Model> extends HttpEntityResponseBase {
   T entity;
-  @override
-  Response originalReponse;
 
-  HttpEntityResponse({required this.originalReponse, required this.entity}) : super(originalReponse: originalReponse);
+  HttpEntityResponse({required super.originalReponse, required this.entity});
 }
 
 class HttpEntityListResponse<T extends Model> extends HttpEntityResponseBase {
-  List<T> entities;
+  late List<T> entities;
 
-  @override
-  Response originalReponse;
 
-  HttpEntityListResponse({required this.originalReponse, required this.entities})
-      : super(originalReponse: originalReponse);
+  HttpEntityListResponse({required super.originalReponse, required this.entities});
 }
 
 abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
@@ -49,7 +44,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   T fromJson(Map<String, dynamic> json);
 
-  var state = <T>[];
+  List<T> state = <T>[];
 
   dynamic tokens() async {
     final token = SessionManager.instance.user?.token;
@@ -70,7 +65,7 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
 
   void printWrapped(String text) {
     final pattern = RegExp('.{1,501}');
-    pattern.allMatches(text).forEach((match) => print(match.group(0)));
+    pattern.allMatches(text).forEach((match) => debugPrint(match.group(0)));
   }
 
   Future<Request> prepareRequest(
@@ -126,14 +121,14 @@ abstract class HttpEntityService<T extends Model> extends ChangeNotifier {
     return fromJson(response.data);
   }
 
-  void commitAdd(data) {
+  void commitAdd(dynamic data) {
     T entity = data;
     if ((data is T) == false) entity = fromJson(data);
     state.insert(0, entity);
     notifyListeners();
   }
 
-  void commitUpdate(data) {
+  void commitUpdate(dynamic data) {
     T entity;
     if ((data is T) == false) {
       entity = fromJson(data);

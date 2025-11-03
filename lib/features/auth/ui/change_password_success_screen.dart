@@ -53,7 +53,8 @@ class _ChangePasswordSuccessScreenState
       viewModel.resetCommand();
       viewModel.updatePasswordCommand.addListener(_listenable);
 
-      if (widget.temporaryPassword != null && widget.temporaryPassword!.isNotEmpty) {
+      if (widget.temporaryPassword != null &&
+          widget.temporaryPassword!.isNotEmpty) {
         viewModel.setOTPCode(widget.temporaryPassword);
       }
     });
@@ -62,7 +63,7 @@ class _ChangePasswordSuccessScreenState
   void _listenable() {
     final viewModel = context.read<ChangePasswordViewModel>();
 
-    if (viewModel.updatePasswordCommand.isFailure) {
+    if (viewModel.updatePasswordCommand.value.isFailure) {
       final response = viewModel.updatePasswordCommand.value as FailureCommand;
       final error = response.error;
 
@@ -82,9 +83,10 @@ class _ChangePasswordSuccessScreenState
       }
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
+        if (!context.mounted) return;
 
         showDefaultBottomSheet(
+          context: context,
           title: 'Erro ao atualizar a senha',
           iconPath: Constants.icRedClosePath,
           message:
@@ -120,7 +122,7 @@ class _ChangePasswordSuccessScreenState
           icon: const Icon(Icons.close),
           onPressed: () async {
             await viewModel.logout();
-            if (!mounted) return;
+            if (!context.mounted) return;
             await Navigator.pushNamedAndRemoveUntil(
               context,
               '/login',
@@ -144,9 +146,10 @@ class _ChangePasswordSuccessScreenState
                   const ChangePasswordDescription(),
                   PasswordSteps(viewModel: viewModel),
                   const SizedBox(height: 16),
-                  if (widget.isNewPasswordRequired != true && 
-                      widget.otp == true && 
-                      (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty))
+                  if (widget.isNewPasswordRequired != true &&
+                      widget.otp == true &&
+                      (widget.temporaryPassword == null ||
+                          widget.temporaryPassword!.isEmpty))
                     OutlineTextInput(
                       hintText: 'Código de verificação',
                       onChanged: (value) {
@@ -168,9 +171,8 @@ class _ChangePasswordSuccessScreenState
                       obscureText: _isObscuredOld,
                       maxLines: 1,
                     ).visibility(true),
-                  
-                  if (widget.isNewPasswordRequired != true && 
-                      widget.otp == false && 
+                  if (widget.isNewPasswordRequired != true &&
+                      widget.otp == false &&
                       widget.isForgotPasswordLegacy == true)
                     OutlineTextInput(
                       hintText: 'Senha temporária',
@@ -199,13 +201,13 @@ class _ChangePasswordSuccessScreenState
                       obscureText: _isObscuredOld,
                       maxLines: 1,
                     ).visibility(true),
-                  
-                  if ((widget.isNewPasswordRequired != true && 
-                       widget.otp == true && 
-                       (widget.temporaryPassword == null || widget.temporaryPassword!.isEmpty)) ||
-                      (widget.isNewPasswordRequired != true && 
-                       widget.otp == false && 
-                       widget.isForgotPasswordLegacy == true))
+                  if ((widget.isNewPasswordRequired != true &&
+                          widget.otp == true &&
+                          (widget.temporaryPassword == null ||
+                              widget.temporaryPassword!.isEmpty)) ||
+                      (widget.isNewPasswordRequired != true &&
+                          widget.otp == false &&
+                          widget.isForgotPasswordLegacy == true))
                     const SizedBox(height: 16),
                   OutlineTextInput(
                     hintText: 'Nova senha',
@@ -261,27 +263,33 @@ class _ChangePasswordSuccessScreenState
                         return ButtonWidget(
                           isDisabled: isFormKeyValid == false ||
                               isFormValid == false ||
-                              viewModel.updatePasswordCommand.isRunning,
-                          isLoading: viewModel.updatePasswordCommand.isRunning,
+                              viewModel.updatePasswordCommand.value.isRunning,
+                          isLoading:
+                              viewModel.updatePasswordCommand.value.isRunning,
                           onPressed: () async {
                             final remoteConfig = RemoteConfigProvider.instance;
-                            final useCognitoAuth = remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
-                          
+                            final useCognitoAuth = remoteConfig.getBoolean(
+                                RemoteConfigValues.useCognitoAuth.valueKey);
+
                             var sessionParam = widget.session;
-                            
-                            var otpParam = viewModel.changePasswordModel.otpCode?.isNotEmpty == true
+
+                            var otpParam = viewModel.changePasswordModel.otpCode
+                                        ?.isNotEmpty ==
+                                    true
                                 ? viewModel.changePasswordModel.otpCode
                                 : null;
-                            
+
                             if (!useCognitoAuth) {
-                              sessionParam = widget.temporaryPassword ?? viewModel.changePasswordModel.otpCode;
-                              otpParam = null; 
+                              sessionParam = widget.temporaryPassword ??
+                                  viewModel.changePasswordModel.otpCode;
+                              otpParam = null;
                             }
-                            
+
                             await viewModel.updatePasswordCommand.execute(
                               UpdatePasswordParams(
                                 email: widget.email ?? '',
-                                password: viewModel.changePasswordModel.newPassword!,
+                                password:
+                                    viewModel.changePasswordModel.newPassword!,
                                 session: sessionParam,
                                 otpCode: otpParam,
                               ),

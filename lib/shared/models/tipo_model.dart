@@ -2,18 +2,23 @@ import '../../support/utils/constants.dart';
 import 'model.dart';
 
 class Tipo extends BaseType {
+  String? _id;
   @override
-  String? id;
+  String? get id => _id;
+  @override
+  set id(String? value) => _id = value;
 
   String? personKind;
   bool? isActive;
 
   Tipo({
-    this.id,
+  String? id,
     super.description,
     this.personKind,
     this.isActive,
-  });
+  }) {
+    this.id = id;
+  }
 
   static List<Tipo> fromMaps(List<dynamic> typeServiceList) {
     return typeServiceList.map((invoice) {

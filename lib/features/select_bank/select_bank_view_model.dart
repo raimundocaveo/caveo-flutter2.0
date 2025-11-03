@@ -6,7 +6,8 @@ import 'bank_item/bank_item_view_model.dart';
 import 'select_bank_view_controller.dart';
 import 'use_cases/get_banks_use_case.dart';
 
-class SelectBankViewModel extends SelectBankProtocol implements BankItemViewModelDelegate {
+class SelectBankViewModel extends SelectBankProtocol
+    implements BankItemViewModelDelegate {
   bool _isLoading = false;
   String _bankName = '';
   final _agenciesBanks = List<AgencyBank>.empty(growable: true);

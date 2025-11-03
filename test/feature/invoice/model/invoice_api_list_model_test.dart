@@ -5,11 +5,7 @@ void main() {
   group('InvoiceApiListModel', () {
     test('should parse JSON correctly', () {
       final json = {
-        'metadata': {
-          'totalData': 2,
-          'totalPages': 1,
-          'currentPage': 1,
-        },
+        'metadata': {'totalData': 2, 'totalPages': 1, 'currentPage': 1},
         'data': [
           {
             'id': 123,
@@ -35,7 +31,7 @@ void main() {
               'documentNumber': '987654321',
             },
           },
-        ]
+        ],
       };
 
       final invoiceList = InvoiceApiListModel.fromJson(json);
@@ -47,12 +43,8 @@ void main() {
 
     test('should handle empty JSON list', () {
       final json = {
-        'metadata': {
-          'totalData': 0,
-          'totalPages': 0,
-          'currentPage': 1,
-        },
-        'data': []
+        'metadata': {'totalData': 0, 'totalPages': 0, 'currentPage': 1},
+        'data': [],
       };
 
       final invoiceList = InvoiceApiListModel.fromJson(json);
@@ -76,12 +68,12 @@ void main() {
             'description': 'Test Invoice',
             // Missing status, issueAt, and total
           },
-        ]
+        ],
       };
 
       expect(
         () => InvoiceApiListModel.fromJson(json),
-        throwsA(isA<TypeError>()),
+        throwsA(isA<Exception>()),
       );
     });
   });

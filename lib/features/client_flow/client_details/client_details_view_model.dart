@@ -1,5 +1,4 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../localization/localization.dart';
 import '../../../models/client.dart';
 import '../components/client_info/client_info_view.dart';
 import '../components/client_info/client_info_view_model.dart';
@@ -20,7 +19,8 @@ class ClientDetailsViewModel extends ClientDetailsProtocol {
   final Client client;
 
   @override
-  ClientInfoViewModelProtocol get clientInfoViewModel => ClientInfoViewModel(client: client, l10n: l10n);
+  ClientInfoViewModelProtocol get clientInfoViewModel =>
+      ClientInfoViewModel(client: client, l10n: l10n);
 
   @override
   void didTapDeleteClient() {

@@ -35,7 +35,7 @@ class AddressFormView extends StatelessWidget {
     return SingleChildScrollView(
       child: ListenableBuilder(
         listenable: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

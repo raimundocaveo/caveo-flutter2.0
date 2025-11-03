@@ -13,21 +13,23 @@ import 'notification_details_view_model.dart';
 class NotificationDetailsView extends StatefulWidget {
   final String notificationId;
 
-  const NotificationDetailsView({
-    super.key,
-    required this.notificationId,
-  });
+  const NotificationDetailsView({super.key, required this.notificationId});
 
   @override
-  State<NotificationDetailsView> createState() => _NotificationDetailsViewState();
+  State<NotificationDetailsView> createState() =>
+      _NotificationDetailsViewState();
 }
 
 class _NotificationDetailsViewState extends State<NotificationDetailsView> {
   static final NotificationRoutes notificationRoutes = NotificationRoutes();
 
   final viewModel = NotificationDetailsViewModel(
-    getNotificationByIdUseCase: GetNotificationByIdUseCase(routes: notificationRoutes),
-    readNotificationByIdUseCase: ReadNotificationByIdUseCase(routes: notificationRoutes),
+    getNotificationByIdUseCase: GetNotificationByIdUseCase(
+      routes: notificationRoutes,
+    ),
+    readNotificationByIdUseCase: ReadNotificationByIdUseCase(
+      routes: notificationRoutes,
+    ),
   );
 
   @override
@@ -61,7 +63,7 @@ class _NotificationDetailsViewState extends State<NotificationDetailsView> {
               },
               child: AnimatedBuilder(
                 animation: viewModel.loadingNotifier,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Padding(
@@ -72,8 +74,12 @@ class _NotificationDetailsViewState extends State<NotificationDetailsView> {
                           child: ListView(
                             children: [
                               NotificationBubble(
-                                title: notification?.notificationData.title ?? 'No Title',
-                                message: notification?.notificationData.body ?? 'No Message',
+                                title:
+                                    notification?.notificationData.title ??
+                                    'No Title',
+                                message:
+                                    notification?.notificationData.body ??
+                                    'No Message',
                               ),
                             ],
                           ),
@@ -86,10 +92,11 @@ class _NotificationDetailsViewState extends State<NotificationDetailsView> {
                                 SizedBox(
                                   width: double.infinity,
                                   child: RoundedButton(
-                                    onPressed: () => Navigator.of(context).pop(),
+                                    onPressed: () =>
+                                        Navigator.of(context).pop(),
                                     label: 'Voltar',
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           ),

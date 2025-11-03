@@ -186,7 +186,7 @@ class Separator extends StatelessWidget {
   }
 }
 
-Row ruleRow(number, title, description) {
+Row ruleRow(String number, String title, String description) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -212,7 +212,7 @@ Row ruleRow(number, title, description) {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '$title',
+              title,
               style: Tokens.typography.paragraph01Medium.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -221,7 +221,7 @@ Row ruleRow(number, title, description) {
             ),
             SizedBox(height: Tokens.spacing.s4),
             Text(
-              '$description',
+              description,
               style: Tokens.typography.paragraph01Regular,
               softWrap: true,
               overflow: TextOverflow.visible,

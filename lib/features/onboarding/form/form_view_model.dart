@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/zip_code_query_model.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/enums/brazilian_states.dart';
@@ -47,7 +47,7 @@ class FormViewModel extends FormProtocol
 
   bool _isDisabledButton = true;
   bool _isLoadingUploadFile = false;
-  bool _isLoadingButton = false;
+  final bool _isLoadingButton = false;
   bool _signTerm = false;
 
   bool _sendFile = false;
@@ -186,7 +186,7 @@ class FormViewModel extends FormProtocol
 
   @override
   void formSetup() {
-    EventTrigger.triggerEvent(event: Event.iniciou_coleta_documentos);
+    EventTrigger.triggerEvent(event: Event.iniciouColetaDocumentos);
 
     final question = data.formHeader.currentQuestion;
     _lastId = _firstStepForm.id;
@@ -202,9 +202,7 @@ class FormViewModel extends FormProtocol
   @override
   void didTapNextFormStep() {
     _groupValue = '';
-    //TODO : Funcionalidade por hora desativada
-    //_zipCodeValidate();
-
+   
     if (_isDisabledButton) return;
 
     _formVerifications();
@@ -390,34 +388,6 @@ class FormViewModel extends FormProtocol
     );
   }
 
-  void _getAddress() {
-    _changeLoadingButton(true);
-
-    return zipCodeQuery.getAddress(
-      zipCode: _anwser?.response ?? '',
-      success: (address) {
-        _address = address;
-        _formVerifications();
-        _changeLoadingButton(false);
-      },
-      failure: (error) {
-        _address = null;
-        _formVerifications();
-        _changeLoadingButton(false);
-      },
-    );
-  }
-
-  void _zipCodeValidate() {
-    if (!isZipCodeField) return;
-
-    final zipCode = _anwser?.response ?? '';
-    _erroTextInput = zipCode.zipCodeValidation();
-    notifyListeners();
-
-    if (_erroTextInput != null) return;
-    _getAddress();
-  }
 
   void _stateFieldFilling() {
     if (_currentStep.kind != _dropdownType) return;
@@ -562,11 +532,6 @@ class FormViewModel extends FormProtocol
   void _verifyImageHelper() {
     if (_currentStep.kind != Constants.imageHelperType) return;
     _isDisabledButton = false;
-  }
-
-  void _changeLoadingButton(bool isLoading) {
-    _isLoadingButton = isLoading;
-    notifyListeners();
   }
 
   void _initializeProgressCount() {

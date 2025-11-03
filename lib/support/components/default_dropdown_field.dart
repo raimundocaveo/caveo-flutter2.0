@@ -32,11 +32,11 @@ class DefaultDropdownField extends StatelessWidget {
           const SizedBox(height: 20),
           Text(
             label,
-            style: AppFonts.golosTextMedium(14, AppColors.greyHight.withOpacity(0.9)),
+            style: AppFonts.golosTextMedium(14, AppColors.greyHight.withAlpha(230)),
           ),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
-            value: initialValue,
+            initialValue: initialValue,
             style: AppFonts.golosTextRegular(14, AppColors.darkGrey),
             decoration: InputDecoration(
               enabledBorder: OutlineInputBorder(

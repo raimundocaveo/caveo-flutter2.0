@@ -32,7 +32,7 @@ class CheckboxWidget extends StatefulWidget {
 class _CheckboxWidgetState extends State<CheckboxWidget> {
   Color _getBorderColor() {
     if (widget.disabled) {
-      return Tokens.colors.neutral.s200.withOpacity(0.3);
+      return Tokens.colors.neutral.s200.withAlpha((0.3 * 255).toInt());
     }
 
     return widget.isChecked
@@ -70,9 +70,9 @@ class _CheckboxWidgetState extends State<CheckboxWidget> {
       child: AbsorbPointer(
         absorbing: widget.disabled,
         child: InkWell(
-          highlightColor: widget.disabled
-              ? Colors.transparent
-              : Tokens.colors.neutral.s200.withOpacity(0.3),
+      highlightColor: widget.disabled
+        ? Colors.transparent
+        : Tokens.colors.neutral.s200.withAlpha((0.3 * 255).toInt()),
           borderRadius: BorderRadius.circular(16),
           onTap: () {
             if (widget.disabled) return;

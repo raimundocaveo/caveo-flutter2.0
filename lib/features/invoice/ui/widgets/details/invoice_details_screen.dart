@@ -46,10 +46,10 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
 
     viewModel.cancelInvoiceCommand.addListener(_listenerCancel);
     viewModel.getInvoiceCommand.addListener(_listener);
-    WidgetsBinding.instance.addPostFrameCallback(runGetDetails);
+    WidgetsBinding.instance.addPostFrameCallback((_) => runGetDetails());
   }
 
-  void runGetDetails(_) {
+  void runGetDetails() {
     final params =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
 
@@ -78,24 +78,24 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   }
 
   void _listenerCancel() {
-    if (viewModel.cancelInvoiceCommand.isFailure) {
+    if (viewModel.cancelInvoiceCommand.value.isFailure) {
       return navigateToErrorScreen();
     }
 
-    if (viewModel.cancelInvoiceCommand.isSuccess) {
-      if (!mounted) return;
+    if (viewModel.cancelInvoiceCommand.value.isSuccess) {
       Future.microtask(() {
+        if (!mounted) return;
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
 
       Navigator.of(context).pop();
 
-      return runGetDetails(invoiceId!);
+      return runGetDetails();
     }
   }
 
   void _listener() {
-    if (viewModel.getInvoiceCommand.isFailure) {
+    if (viewModel.getInvoiceCommand.value.isFailure) {
       return navigateToErrorScreen();
     }
   }
@@ -115,7 +115,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
       body: RefreshIndicator(
         backgroundColor: Tokens.colors.lightBackground.s50,
         onRefresh: () async {
-          runGetDetails(invoiceId);
+          runGetDetails();
         },
         child: SingleChildScrollView(
           padding: EdgeInsets.only(
@@ -147,7 +147,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                 animation: viewModel.getInvoiceCommand,
                 builder: (context, snapshot) {
                   return Skeletonizer(
-                    enabled: viewModel.getInvoiceCommand.isRunning,
+                    enabled: viewModel.getInvoiceCommand.value.isRunning,
                     child: HeaderBackgroundWidget(
                       alignment: Alignment.topCenter,
                       children: [
@@ -191,7 +191,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                     animation: viewModel.getInvoiceCommand,
                     builder: (context, snapshot) {
                       return Skeletonizer(
-                        enabled: viewModel.getInvoiceCommand.isRunning,
+                        enabled: viewModel.getInvoiceCommand.value.isRunning,
                         child: Column(
                           children: [
                             const AboutInvoiceWidget(),
@@ -257,7 +257,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.07),
+              color: Colors.black.withValues(alpha: 0.07),
               blurRadius: 15,
             ),
           ],
@@ -269,7 +269,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
           ]),
           builder: (context, snapshot) {
             return Skeletonizer(
-              enabled: viewModel.getInvoiceCommand.isRunning,
+              enabled: viewModel.getInvoiceCommand.value.isRunning,
               child: SafeArea(
                 minimum: EdgeInsets.all(Tokens.spacing.s20),
                 child: Column(
@@ -337,7 +337,8 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                     Visibility(
                       visible: viewModel.canCancelInvoice,
                       child: ButtonWidget(
-                        isLoading: viewModel.cancelInvoiceCommand.isRunning,
+                        isLoading:
+                            viewModel.cancelInvoiceCommand.value.isRunning,
                         variant: ButtonVariant.secondary,
                         text: viewModel.getCancelButtonLabel(),
                         onPressed: () {
@@ -380,11 +381,15 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                                         return ButtonWidget(
                                           variant: ButtonVariant.error,
                                           isDisabled: viewModel
-                                              .cancelInvoiceCommand.isRunning,
+                                              .cancelInvoiceCommand
+                                              .value
+                                              .isRunning,
                                           text:
                                               viewModel.getCancelButtonLabel(),
                                           isLoading: viewModel
-                                              .cancelInvoiceCommand.isRunning,
+                                              .cancelInvoiceCommand
+                                              .value
+                                              .isRunning,
                                           onPressed: () {
                                             try {
                                               viewModel.cancelInvoiceCommand

@@ -25,7 +25,7 @@ class BankItemView extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.black.withOpacity(0.122)),
+        border: Border.all(color: AppColors.black.withAlpha(31)), // 0.122 * 255 = 31
       ),
       child: InkWell(
         onTap: viewModel.didTapBank,
@@ -37,7 +37,7 @@ class BankItemView extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.lightBlue.withOpacity(0.4),
+                  color: AppColors.lightBlue.withAlpha(102), // 0.4 * 255 = 102
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const SvgViewer(
@@ -69,7 +69,7 @@ class BankItemView extends StatelessWidget {
               Icon(
                 Icons.chevron_right,
                 size: 24,
-                color: AppColors.black.withOpacity(0.259),
+                color: AppColors.black.withAlpha(66), // 0.259 * 255 = 66
               ),
             ],
           ),

@@ -10,11 +10,11 @@ class SplashAnimationWidget extends StatefulWidget {
   final Color loadingColor;
 
   const SplashAnimationWidget({
-    Key? key,
+   super.key,
     this.backgroundOnBottom = const Color(0xFF003D9D),
     this.backgroundOnTop = const Color(0xFF001A70),
     this.loadingColor = Colors.white,
-  }) : super(key: key);
+  });
 
   @override
   SplashAnimationWidgetState createState() => SplashAnimationWidgetState();

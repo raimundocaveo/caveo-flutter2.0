@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../support/utils/constants.dart';
 import '../use_cases/get_current_form_use_case.dart';
@@ -78,7 +78,6 @@ class DocumentSendViewModel extends DocumentSendProtocol {
         }
       },
       failure: (error) {
-        //TODO Impletar caso de falha do getForm()
       },
     );
   }

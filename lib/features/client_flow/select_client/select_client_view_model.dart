@@ -1,6 +1,7 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../core/domain/entities/logger_metadata.dart';
+import '../../../localization/localization.dart';
 import '../../../models/client.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../support/enums/nav_client_flow.dart';
 import '../../../support/extensions/string_formatter.dart';
 import '../../../support/utils/event_trigger.dart';
@@ -94,13 +95,24 @@ class SelectClientViewModel extends SelectClientProtocol {
     _changeLoadingStatus(true);
     getAllClientUseCase.execute(
       success: (clients) {
-        EventTrigger.triggerEvent(event: Event.visualizou_clientes);
+        EventTrigger.triggerEvent(event: Event.visualizouClientes);
         _legalPerson = clients.legalPerson;
         _naturalPerson = clients.naturalPerson;
         _currentTypePerson = l10n.legalPersonLabel;
         _changeLoadingStatus(false);
       },
-      failure: (error) {
+      failure: (error) async {
+        LoggerService.error(
+          'Erro ao buscar clientes',
+          error: error,
+          metadata: LoggerMetadata(
+            resource: 'SelectClientViewModel',
+            additionalData: {
+              'action': 'get_all_clients',
+            },
+          ),
+        );
+
         onFailureGetAllClients?.call(error.description);
       },
     );

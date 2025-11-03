@@ -1,11 +1,15 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
+
+import '../../../../core/domain/entities/logger_metadata.dart';
 import '../../../../domain/entities/user.entity.dart';
+import '../../../../shared/services/logger/logger_service.dart';
 import '../../../../shared/services/v2/async_result_client.dart';
 import '../../../../support/remote_config/remote_config_provider.dart';
 import '../../../../support/remote_config/remote_config_values.dart';
 import '../../../../support/utils/mobile_router.dart';
+import '../../../../support/utils/session_manager.dart';
 import '../../domain/dtos/credentials.dart';
 import '../../services/auth_provider.dart';
 import '../../services/auth_provider_cognito.dart';
@@ -27,10 +31,10 @@ class AuthRepositoryImpl implements AuthRepository {
     required AuthStorage authStorage,
     required AsyncResultClient painelAdminclient,
     required AsyncResultClient apiClient,
-  })  : _dio = dio,
-        _painelAdminclient = painelAdminclient,
-        _apiClient = apiClient,
-        _authStorage = authStorage;
+  }) : _dio = dio,
+       _painelAdminclient = painelAdminclient,
+       _apiClient = apiClient,
+       _authStorage = authStorage;
 
   @override
   AsyncResult<LoggedUser> getUser() {
@@ -38,19 +42,22 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   bool _isChangePasswordError(
-      ResultDart<AuthProviderResponse, Exception> response) {
+    ResultDart<AuthProviderResponse, Exception> response,
+  ) {
     return response.isError() &&
         response.exceptionOrNull() is ChangePasswordException;
   }
 
   bool _isInvalidCredentialsError(
-      ResultDart<AuthProviderResponse, Exception> response) {
+    ResultDart<AuthProviderResponse, Exception> response,
+  ) {
     return response.isError() &&
         response.exceptionOrNull() is InvalidCredentialsException;
   }
 
   bool _isPasswordResetRequiredError(
-      ResultDart<AuthProviderResponse, Exception> response) {
+    ResultDart<AuthProviderResponse, Exception> response,
+  ) {
     return response.isError() &&
         response.exceptionOrNull() is PasswordResetRequiredException;
   }
@@ -70,20 +77,19 @@ class AuthRepositoryImpl implements AuthRepository {
         response.exceptionOrNull() is LimitExceededException;
   }
 
-  void redirectToChangePassword(
-    String email,
-    String? session,
-  ) {
-    MobileRouter.pushNamed('/change-password', arguments: {
-      'email': email,
-      'session': session,
-    });
+  void redirectToChangePassword(String email, String? session) {
+    MobileRouter.pushNamed(
+      '/change-password',
+      arguments: {'email': email, 'session': session},
+    );
   }
 
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
     try {
       final remoteConfig = RemoteConfigProvider.instance;
-      final useCognitoAuth = remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+      final useCognitoAuth = remoteConfig.getBoolean(
+        RemoteConfigValues.useCognitoAuth.valueKey,
+      );
 
       AuthProvider provider;
 
@@ -99,44 +105,98 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       if (_isChangePasswordError(response)) {
+        LoggerService.error(
+          'Troca de senha necessária',
+          error: response.exceptionOrNull(),
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {
+              'email': credentials.email,
+              'isNewPasswordRequired': true,
+            },
+          ),
+        );
+
         final exception = response.exceptionOrNull() as ChangePasswordException;
 
         if (!useCognitoAuth) {
-          MobileRouter.pushNamed('/change-password/success', arguments: {
-            'email': credentials.email,
-            'temporaryPassword': credentials.password,
-            'otp': false,
-          });
+          LoggerService.debug(
+            'Redirecionando para a tela de sucesso de troca de senha',
+            metadata: LoggerMetadata(
+              resource: 'AUTH_REPOSITORY_IMPL',
+              additionalData: {
+                'email': credentials.email,
+                'isNewPasswordRequired': true,
+                'provider': provider.runtimeType.toString(),
+              },
+            ),
+          );
+
+          MobileRouter.pushNamed(
+            '/change-password/success',
+            arguments: {
+              'email': credentials.email,
+              'temporaryPassword': credentials.password,
+              'otp': false,
+            },
+          );
         } else {
-          MobileRouter.pushNamed('/change-password', arguments: {
-            'email': credentials.email,
-            'session': exception.session,
-            'isNewPasswordRequired': true,
-          });
+          MobileRouter.pushNamed(
+            '/change-password',
+            arguments: {
+              'email': credentials.email,
+              'session': exception.session,
+              'isNewPasswordRequired': true,
+            },
+          );
         }
 
         return Failure(response.exceptionOrNull()!);
       }
 
       if (_isInvalidCredentialsError(response)) {
+        LoggerService.error(
+          'Credenciais inválidas',
+          error: response.exceptionOrNull(),
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {'email': credentials.email},
+          ),
+        );
+
         return Failure(response.exceptionOrNull()!);
       }
 
       if (_isPasswordResetRequiredError(response)) {
+        LoggerService.error(
+          'Reset de senha necessário',
+          error: response.exceptionOrNull(),
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {'email': credentials.email},
+          ),
+        );
+
         final responseForgotPassowrd = await provider.forgotPassword(
           email: credentials.email,
         );
 
         if (responseForgotPassowrd.isError()) {
+          LoggerService.error(
+            'Erro ao solicitar reset de senha',
+            error: responseForgotPassowrd.exceptionOrNull(),
+            metadata: LoggerMetadata(
+              resource: 'AUTH_REPOSITORY_IMPL',
+              additionalData: {'email': credentials.email},
+            ),
+          );
+
           return Failure(responseForgotPassowrd.exceptionOrNull()!);
         }
 
         MobileRouter.pushNamed(
           '/change-password',
-          arguments: {
-            'email': credentials.email,
-            'otp': true,
-          },
+          arguments: {'email': credentials.email, 'otp': true},
         );
 
         return Failure(response.exceptionOrNull()!);
@@ -145,21 +205,90 @@ class AuthRepositoryImpl implements AuthRepository {
       final accessToken = response.getOrNull()?.accessToken;
       final refreshToken = response.getOrNull()?.refreshToken;
 
-      await _authStorage.saveToken(
+      if (accessToken == null || refreshToken == null) {
+        LoggerService.error(
+          'Autenticação falhou - tokens ausentes',
+          error: response.exceptionOrNull(),
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {
+              'email': credentials.email,
+              'hasAccessToken': accessToken != null,
+              'hasRefreshToken': refreshToken != null,
+            },
+          ),
+        );
+
+        return Failure(Exception('Authentication failed - tokens ausentes'));
+      }
+
+      final saveTokenResult = await _authStorage.saveToken(
         refreshToken: refreshToken,
         token: accessToken,
       );
 
-      if (accessToken == null || refreshToken == null) {
-        return Failure(Exception('Authentication failed'));
+      if (saveTokenResult.isError()) {
+        LoggerService.error(
+          'Erro ao salvar tokens',
+          error: saveTokenResult.exceptionOrNull(),
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {'email': credentials.email},
+          ),
+        );
+
+        return Failure(Exception('Erro ao salvar tokens'));
       }
 
       final myselfResponse = await _apiClient.get('/v3/auth/myself');
-      
-      final myselfData = myselfResponse.getOrNull()?.data;
 
-      if (myselfData == null) {
-        return Failure(Exception('Invalid user data format'));
+      if (myselfResponse.isError()) {
+        LoggerService.error(
+          'Erro ao obter dados do usuário após login',
+          error: myselfResponse.exceptionOrNull(),
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {'email': credentials.email},
+          ),
+        );
+
+        return Failure(
+          myselfResponse.exceptionOrNull() ?? Exception('Erro ao obter dados do usuário'),
+        );
+      }
+
+      final responseData = myselfResponse.getOrNull();
+      
+      if (responseData == null) {
+        LoggerService.error(
+          'Resposta vazia ao obter dados do usuário',
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {'email': credentials.email},
+          ),
+        );
+
+        return Failure(Exception('Resposta vazia ao obter dados do usuário'));
+      }
+
+      final myselfData = responseData.data;
+
+      // Ensure myselfData is a Map, not a List or other type
+      if (myselfData == null || myselfData is! Map<String, dynamic>) {
+        LoggerService.error(
+          'Formato de dados do usuário inválido',
+          error: myselfResponse.exceptionOrNull(),
+          metadata: LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {
+              'email': credentials.email,
+              'data_type': myselfData?.runtimeType.toString(),
+              'data': myselfData?.toString(),
+            },
+          ),
+        );
+
+        return Failure(Exception('Formato de dados do usuário inválido'));
       }
 
       final authDTO = AuthResponse(
@@ -181,10 +310,13 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   AsyncResult<ResetPasswordResponse> recoveryPasswordRequest(
-      String email) async {
+    String email,
+  ) async {
     final remoteConfig = RemoteConfigProvider.instance;
-    final useCognitoAuth =
-        remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+
+    final useCognitoAuth = remoteConfig.getBoolean(
+      RemoteConfigValues.useCognitoAuth.valueKey,
+    );
 
     if (useCognitoAuth) {
       final provider = AuthProviderCognito(dio: Dio());
@@ -195,10 +327,10 @@ class AuthRepositoryImpl implements AuthRepository {
       }
 
       if (_isUserNotFoundError(response)) {
-        final responsePainelAdmin =
-            await _painelAdminclient.post('/v3/user/reset-password', body: {
-          'email': email,
-        });
+        final responsePainelAdmin = await _painelAdminclient.post(
+          '/v3/user/reset-password',
+          body: {'email': email},
+        );
 
         if (responsePainelAdmin.isError()) {
           return Failure(responsePainelAdmin.exceptionOrNull()!);
@@ -214,10 +346,10 @@ class AuthRepositoryImpl implements AuthRepository {
       return const Success(ResetPasswordResponse.confirmForgotPassword);
     } else {
       try {
-        final responsePainelAdmin =
-            await _painelAdminclient.post('/v3/user/reset-password', body: {
-          'email': email,
-        });
+        final responsePainelAdmin = await _painelAdminclient.post(
+          '/v3/user/reset-password',
+          body: {'email': email},
+        );
 
         if (responsePainelAdmin.isError()) {
           return Failure(responsePainelAdmin.exceptionOrNull()!);
@@ -266,26 +398,61 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   AsyncResult<Unit> logout() async {
-    final deletedUser = await _authStorage.deleteUser();
+    try {
+      // Ensure SessionManager is also cleaned up
+      await SessionManager.instance.deleteSessionWithoutRedirect();
+      
+      // Delete user from AuthStorage
+      final deletedUser = await _authStorage.deleteUser();
 
-    if (deletedUser is Success) {
+      if (deletedUser.isError()) {
+        LoggerService.error(
+          'Erro ao deletar usuário durante logout',
+          error: deletedUser.exceptionOrNull(),
+          metadata: const LoggerMetadata(
+            resource: 'AUTH_REPOSITORY_IMPL',
+            additionalData: {'action': 'logout'},
+          ),
+        );
+      }
+
+      // Clear the stream controller
       _streamController.add(NotLoggedUser(name: '', email: ''));
 
+      // Ensure tokens are also deleted from AuthStorage
+      final tokensResult = await _authStorage.getTokens();
+
+      if (tokensResult.isSuccess() && tokensResult.getOrNull()?.token != null) {
+        // If tokens still exist, delete them
+        await _authStorage.saveToken(token: null, refreshToken: null);
+      }
+
+      LoggerService.info(
+        'Logout realizado com sucesso',
+        metadata: const LoggerMetadata(
+          resource: 'AUTH_REPOSITORY_IMPL',
+          additionalData: {'action': 'logout'},
+        ),
+      );
+
       return const Success(unit);
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro durante logout',
+        error: e,
+        metadata: const LoggerMetadata(
+          resource: 'AUTH_REPOSITORY_IMPL',
+          additionalData: {'action': 'logout'},
+        ),
+      );
+      
+      // Force clear even if there's an error
+      await SessionManager.instance.deleteSessionWithoutRedirect();
+      
+      _streamController.add(NotLoggedUser(name: '', email: ''));
+      
+      return Failure(Exception('Error during logout: $e'));
     }
-
-    return Failure(Exception('Error deleting user'));
-  }
-
-  AsyncResult<Unit> _recoveryPassword(String email) async {
-    final provider = AuthProviderCognito(dio: Dio());
-    final response = await provider.forgotPassword(email: email);
-
-    if (response.isError()) {
-      return Failure(response.exceptionOrNull()!);
-    }
-
-    return const Success(unit);
   }
 
   @override
@@ -295,8 +462,9 @@ class AuthRepositoryImpl implements AuthRepository {
     String password,
   ) async {
     final remoteConfig = RemoteConfigProvider.instance;
-    final useCognitoAuth =
-        remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+    final useCognitoAuth = remoteConfig.getBoolean(
+      RemoteConfigValues.useCognitoAuth.valueKey,
+    );
 
     if (useCognitoAuth) {
       final provider = AuthProviderCognito(dio: _dio);
@@ -323,10 +491,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       final loginResponse = await login(
-        Credentials(
-          email: email,
-          password: password,
-        ),
+        Credentials(email: email, password: password),
       );
 
       final loginData = loginResponse.getOrNull();
@@ -338,23 +503,30 @@ class AuthRepositoryImpl implements AuthRepository {
       return Success(loginData);
     } else {
       try {
-        final response = await _painelAdminclient
-            .post('/v3/user/update-temporary-password', body: {
-          'email': email,
-          'temporaryPassword': session,
-          'newPassword': password,
-        });
+        final response = await _painelAdminclient.post(
+          '/v3/user/update-temporary-password',
+          body: {
+            'email': email,
+            'temporaryPassword': session,
+            'newPassword': password,
+          },
+        );
 
         if (response.isError()) {
           final error = response.exceptionOrNull();
 
           if (error.toString().contains('Senha temporária inválida')) {
-            return Failure(Exception(
-                'Senha temporária inválida. Verifique se a senha está correta.'),
+            return Failure(
+              Exception(
+                'Senha temporária inválida. Verifique se a senha está correta.',
+              ),
             );
           } else if (error.toString().contains('Senha temporária expirada')) {
-            return Failure(Exception(
-                'Senha temporária expirada. Solicite uma nova senha temporária.'));
+            return Failure(
+              Exception(
+                'Senha temporária expirada. Solicite uma nova senha temporária.',
+              ),
+            );
           } else if (error.toString().contains('Usuário não encontrado')) {
             return Failure(Exception('Usuário não encontrado.'));
           }
@@ -363,10 +535,7 @@ class AuthRepositoryImpl implements AuthRepository {
         }
 
         final loginResponse = await login(
-          Credentials(
-            email: email,
-            password: password,
-          ),
+          Credentials(email: email, password: password),
         );
 
         final loginData = loginResponse.getOrNull();
@@ -401,8 +570,9 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
   }) async {
     final remoteConfig = RemoteConfigProvider.instance;
-    final useCognitoAuth =
-        remoteConfig.getBoolean(RemoteConfigValues.useCognitoAuth.valueKey);
+    final useCognitoAuth = remoteConfig.getBoolean(
+      RemoteConfigValues.useCognitoAuth.valueKey,
+    );
 
     if (useCognitoAuth) {
       final provider = AuthProviderCognito(dio: _dio);
@@ -429,10 +599,7 @@ class AuthRepositoryImpl implements AuthRepository {
       );
 
       final loginResponse = await login(
-        Credentials(
-          email: email,
-          password: password,
-        ),
+        Credentials(email: email, password: password),
       );
 
       final loginData = loginResponse.getOrNull();
@@ -444,22 +611,30 @@ class AuthRepositoryImpl implements AuthRepository {
       return Success(loginData);
     } else {
       try {
-        final response = await _painelAdminclient
-            .post('/v3/user/update-temporary-password', body: {
-          'email': email,
-          'temporaryPassword': otpCode,
-          'newPassword': password,
-        });
+        final response = await _painelAdminclient.post(
+          '/v3/user/update-temporary-password',
+          body: {
+            'email': email,
+            'temporaryPassword': otpCode,
+            'newPassword': password,
+          },
+        );
 
         if (response.isError()) {
           final error = response.exceptionOrNull();
 
           if (error.toString().contains('Senha temporária inválida')) {
-            return Failure(Exception(
-                'Senha temporária inválida. Verifique se a senha está correta.'));
+            return Failure(
+              Exception(
+                'Senha temporária inválida. Verifique se a senha está correta.',
+              ),
+            );
           } else if (error.toString().contains('Senha temporária expirada')) {
-            return Failure(Exception(
-                'Senha temporária expirada. Solicite uma nova senha temporária.'));
+            return Failure(
+              Exception(
+                'Senha temporária expirada. Solicite uma nova senha temporária.',
+              ),
+            );
           } else if (error.toString().contains('Usuário não encontrado')) {
             return Failure(Exception('Usuário não encontrado.'));
           }
@@ -468,10 +643,7 @@ class AuthRepositoryImpl implements AuthRepository {
         }
 
         final loginResponse = await login(
-          Credentials(
-            email: email,
-            password: password,
-          ),
+          Credentials(email: email, password: password),
         );
 
         final loginData = loginResponse.getOrNull();

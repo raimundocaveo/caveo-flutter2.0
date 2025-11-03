@@ -1,6 +1,6 @@
 class CNPJ {
   // Formatar número de CNPJ
-  static String? format(String cnpj) {
+  static String? format(String? cnpj) {
     if (cnpj == null) return null;
 
     // Obter somente os números do CNPJ
@@ -14,7 +14,7 @@ class CNPJ {
   }
 
   // Validar número de CNPJ
-  static bool isValid(String cnpj) {
+  static bool isValid(String? cnpj) {
     if (cnpj == null) return false;
 
     // Obter somente os números do CNPJ
@@ -27,7 +27,7 @@ class CNPJ {
     if (RegExp(r'^(\d)\1*$').hasMatch(numeros)) return false;
 
     // Dividir dígitos
-    var digitos = numeros.split('').map((String d) => int.parse(d)).toList();
+    final digitos = numeros.split('').map((String d) => int.parse(d)).toList();
 
     // Calcular o primeiro dígito verificador
     var calcDv1 = 0;

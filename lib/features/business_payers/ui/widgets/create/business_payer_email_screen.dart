@@ -56,7 +56,7 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
             return ButtonWidget(
               text: 'Finalizar cadastro',
               isDisabled: !vm.email.isEmail,
-              isLoading: vm.createPayerCommand.isRunning,
+              isLoading: vm.createPayerCommand.value.isRunning,
               onPressed: () {
                 vm.createPayerCommand.execute(
                   timeout: const Duration(seconds: 10),
@@ -69,6 +69,7 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
                       onCallback: () {
                         Navigator.of(context).pop();
                         Future.microtask(() {
+                          if (!context.mounted) return;
                           context
                               .read<BusinessPayerViewModel>()
                               .pagingController

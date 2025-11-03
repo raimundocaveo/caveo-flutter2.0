@@ -3,12 +3,11 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
-import '../../features/auth/services/auth_storage.dart';
 import '../../features/auth/services/auth_storage_impl.dart';
+import '../../shared/services/logger/api_logging_interceptor.dart';
 import '../../shared/services/storage_service.dart';
 import '../../shared/services/v2/base_async_result_http_client.dart';
 import '../../support/utils/session_manager.dart';
-import '../interceptors/token_interceptor.dart';
 import 'api_host.dart';
 import 'endpoint.dart';
 
@@ -22,6 +21,10 @@ class ApiProvider {
     final baseOptions = BaseOptions(baseUrl: ApiHost.baseURL);
 
     _dio = dio ?? Dio(baseOptions);
+
+    _dio.interceptors.add(
+      ApiLoggingInterceptor(sessionManager: SessionManager.instance),
+    );
 
     TokenExpiredDioException(
       _dio,
@@ -69,16 +72,29 @@ class ApiProvider {
     _dio.options.followRedirects = false;
 
     try {
-      final response = await _dio.get(url);
-      success?.call(response.data);
+      // Se a URL for absoluta, criar uma nova instância do Dio sem baseUrl
+      // para evitar concatenação incorreta
+      final uri = Uri.parse(url);
+      final isAbsoluteUrl = uri.hasScheme && uri.hasAuthority;
+
+      if (isAbsoluteUrl) {
+        // Para URLs absolutas, usar um Dio temporário sem baseUrl
+        final tempDio = Dio(
+          BaseOptions(responseType: ResponseType.bytes, followRedirects: false),
+        );
+        final response = await tempDio.get(url);
+        success?.call(response.data);
+      } else {
+        // Para URLs relativas, usar o Dio normal com baseUrl
+        final response = await _dio.get(url);
+        success?.call(response.data);
+      }
     } on DioException catch (error) {
       failure?.call(error);
     }
   }
 
-  Future<dynamic> requestAsync({
-    required Endpoint endpoint,
-  }) async {
+  Future<dynamic> requestAsync({required Endpoint endpoint}) async {
     _dio.options.method = endpoint.method.name;
     _dio.options.headers = await ApiHost.sessionHeaders;
     _dio.options.queryParameters = endpoint.queryParameters ?? {};

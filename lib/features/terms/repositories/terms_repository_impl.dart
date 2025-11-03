@@ -46,14 +46,15 @@ class TermsRepositoryImpl implements TermsRepository {
     if (location == null) {
       return Failure(Exception('Erro ao buscar geolocalização'));
     }
-    
+
     final locationString = location.loc;
 
     final latitude = locationString.split(',')[0];
-    
+
     final longitude = locationString.split(',')[1];
-    
-    final response = await _termsService.acceptTerms(termIds, double.parse(latitude), double.parse(longitude));
+
+    final response = await _termsService.acceptTerms(
+        termIds, double.parse(latitude), double.parse(longitude));
 
     if (response.isError()) {
       return Failure(Exception('Erro ao aceitar termos'));

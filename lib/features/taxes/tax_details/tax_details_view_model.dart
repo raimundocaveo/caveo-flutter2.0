@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/tax.dart';
 import '../../../shared/utils/clipboard_utils.dart';
 import '../../../shared/utils/launch_url.dart';
@@ -91,7 +91,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
   @override
   void didTapCopyBillCode() {
     ClipboardUtils.copy(_tax.billCode);
-    EventTrigger.triggerEvent(event: Event.copiar_codigo);
+    EventTrigger.triggerEvent(event: Event.copiarCodigo);
     onTapCopyBillCode?.call();
   }
 
@@ -102,7 +102,7 @@ class TaxDetailsViewModel extends TaxDetailsProtocol {
 
   @override
   void didTapGenerateBillTicket() {
-    EventTrigger.triggerEvent(event: Event.gerou_boleto);
+    EventTrigger.triggerEvent(event: Event.gerouBoleto);
     LaunchUrl.launchInBrowser(_tax.file);
   }
 

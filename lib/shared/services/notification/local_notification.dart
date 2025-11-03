@@ -9,7 +9,7 @@ import '../../utils/launch_url.dart';
 class LocalNotification {
   late FlutterLocalNotificationsPlugin localNotificationsPlugin;
   late AndroidNotificationDetails androidDetails;
-  late IOSNotificationDetails iosDetails;
+  late DarwinNotificationDetails iosDetails;
 
   //INIT
   LocalNotification() {
@@ -47,7 +47,7 @@ class LocalNotification {
   }
 
   void _setupIOSDetails() {
-    iosDetails = const IOSNotificationDetails(
+    iosDetails = const DarwinNotificationDetails(
       badgeNumber: 1,
       subtitle: 'Caveo',
       presentAlert: true,
@@ -59,19 +59,21 @@ class LocalNotification {
 
   Future<void> _initializeNotifications() async {
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const ios = IOSInitializationSettings();
-
+    // Ajuste: use iosDetails já configurado
     await localNotificationsPlugin.initialize(
       const InitializationSettings(
         android: android,
-        iOS: ios,
+        iOS: DarwinInitializationSettings(),
       ),
-      onSelectNotification: _onSelectNotification,
+      onDidReceiveNotificationResponse: (response) {
+        _onSelectNotification(response.payload);
+      },
     );
   }
 
   void _onSelectNotification(String? payload) {
-    final Map<String, dynamic> data = jsonDecode(payload ?? '');
+    if (payload == null || payload.isEmpty) return;
+    final Map<String, dynamic> data = jsonDecode(payload);
     final String linkExternal = data['link'] ?? '';
 
     if (linkExternal.isNotEmpty) {
@@ -79,7 +81,10 @@ class LocalNotification {
     }
 
     if (data['route'] != null && data['route'].isNotEmpty) {
-      MobileRouter.navigatorKey.currentState?.pushNamed(data['route'], arguments: data['body']);
+      MobileRouter.navigatorKey.currentState?.pushNamed(
+        data['route'],
+        arguments: data['body'],
+      );
     }
   }
 }

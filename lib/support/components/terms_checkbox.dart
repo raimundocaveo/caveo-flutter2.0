@@ -12,13 +12,13 @@ class TermsCheckbox extends StatelessWidget {
   final String link;
 
   const TermsCheckbox({
-    Key? key,
+    super.key,
     this.onChange,
     this.checkValue = false,
     required this.title,
     required this.subtitle,
     required this.link,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

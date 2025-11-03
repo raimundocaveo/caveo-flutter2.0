@@ -19,23 +19,30 @@ final class OnboardingBankingRedirectHandler extends AbstractRedirectHandler
   @override
   Future<void> handle(Myself? data) async {
     try {
-      final bankAccountStatus =
-          await GetBankAccountStatusUseCase(routes: BankingRoutes())
-              .getBankAccountStatus();
+      final bankAccountStatus = await GetBankAccountStatusUseCase(
+        routes: BankingRoutes(),
+      ).getBankAccountStatus();
 
       final remoteConfig = RemoteConfigProvider.instance;
 
-      final isFeatureEnabled = remoteConfig
-          .getBoolean(RemoteConfigValues.welcome_screen_banking.valueKey);
+      final isFeatureEnabled = remoteConfig.getBoolean(
+        RemoteConfigValues.welcomeScreenBanking.valueKey,
+      );
 
       if (!_isPendingVerification(bankAccountStatus) || !isFeatureEnabled) {
-        await MobileRouter.navigatorKey.currentState
-            ?.pushReplacementNamed('/home');
+        await MobileRouter.navigatorKey.currentState?.pushReplacementNamed(
+          '/home',
+        );
+
+        return;
       }
 
       if (_isPendingVerification(bankAccountStatus)) {
-        await MobileRouter.navigatorKey.currentState
-            ?.pushReplacementNamed(BankingFactory.onboardingBankingRoute);
+        await MobileRouter.navigatorKey.currentState?.pushReplacementNamed(
+          BankingFactory.onboardingBankingRoute,
+        );
+
+        return;
       }
 
       await super.handle(data);

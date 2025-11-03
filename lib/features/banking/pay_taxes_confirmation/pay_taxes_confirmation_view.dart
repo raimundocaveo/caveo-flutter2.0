@@ -34,7 +34,7 @@ class PayTaxesConfirmationView extends StatelessWidget {
             builder: (_, constraints) {
               return AnimatedBuilder(
                 animation: viewModel,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Consumer<PayTaxesConfirmationViewModelProtocol>(
@@ -42,36 +42,45 @@ class PayTaxesConfirmationView extends StatelessWidget {
                       return Stack(
                         children: [
                           ListView(
-                            padding:
-                                const EdgeInsets.only(bottom: 80.0, top: 22.0),
+                            padding: const EdgeInsets.only(
+                              bottom: 80.0,
+                              top: 22.0,
+                            ),
                             children: [
                               Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 22.0),
+                                  horizontal: 22.0,
+                                ),
                                 child: Text(
                                   viewModel.isMultiple
                                       ? 'Parabéns, todos seus impostos foram pagos com sucesso 🎉'
                                       : 'Parabéns, seu pagamento foi realizado com sucesso 🎉',
                                   style: AppFonts.golosTextMedium(
-                                      18, AppColors.baseGrey),
+                                    18,
+                                    AppColors.baseGrey,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 20.0),
                               Container(
                                 padding: const EdgeInsets.all(16.0),
                                 margin: const EdgeInsets.symmetric(
-                                    horizontal: 22.0, vertical: 8.0),
+                                  horizontal: 22.0,
+                                  vertical: 8.0,
+                                ),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(8.0),
                                   border: Border.all(
-                                      color: AppColors.baseGrayWithOpactity),
+                                    color: AppColors.baseGrayWithOpactity,
+                                  ),
                                 ),
                                 child: Row(
                                   children: [
                                     const SvgIcon(
-                                      icon:
-                                          SvgIconData(Constants.icMoneyBagPath),
+                                      icon: SvgIconData(
+                                        Constants.icMoneyBagPath,
+                                      ),
                                       size: 40.0,
                                       color: AppColors.baseGrayWithOpactity,
                                     ),
@@ -80,7 +89,9 @@ class PayTaxesConfirmationView extends StatelessWidget {
                                       child: RichText(
                                         text: TextSpan(
                                           style: AppFonts.golosTextRegular(
-                                              14, AppColors.baseGrey),
+                                            14,
+                                            AppColors.baseGrey,
+                                          ),
                                           children: [
                                             const TextSpan(
                                               text: 'Você pagou um total de ',
@@ -88,7 +99,9 @@ class PayTaxesConfirmationView extends StatelessWidget {
                                             TextSpan(
                                               text: viewModel.totalPaid,
                                               style: AppFonts.golosTextMedium(
-                                                  14, AppColors.greyHight),
+                                                14,
+                                                AppColors.greyHight,
+                                              ),
                                             ),
                                             const TextSpan(
                                               text: ' em impostos neste mês!',
@@ -104,11 +117,14 @@ class PayTaxesConfirmationView extends StatelessWidget {
                               const SizedBox(height: 20.0),
                               Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 22.0),
+                                  horizontal: 22.0,
+                                ),
                                 child: Text(
                                   'Vamos te avisar quando novos pagamento estiverem disponíveis 😀',
                                   style: AppFonts.golosTextMedium(
-                                      18, AppColors.baseGrey),
+                                    18,
+                                    AppColors.baseGrey,
+                                  ),
                                 ),
                               ),
                             ],

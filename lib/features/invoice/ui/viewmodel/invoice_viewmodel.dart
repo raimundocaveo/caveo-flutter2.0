@@ -17,7 +17,7 @@ enum CertificateStatus {
   expiringSoon,
   expired,
   notFound,
-  invalidDeadline
+  invalidDeadline,
 }
 
 class InvoiceViewModel extends ChangeNotifier {
@@ -57,8 +57,7 @@ class InvoiceViewModel extends ChangeNotifier {
 
   InvoiceListItem? get mostRecentInvoice => _mostRecentInvoice;
 
-  final PagingController<int, InvoiceListItem> pagingController =
-      PagingController(firstPageKey: 1);
+  late final PagingController<int, InvoiceListItem> pagingController;
 
   InvoiceViewModel({
     required GetMostRecentIssueInvoiceRepository mostRecentIssueInvoiceUseCase,
@@ -66,17 +65,14 @@ class InvoiceViewModel extends ChangeNotifier {
     required CreateInvoiceRepository createInvoiceRepository,
     required UserProfile userProfile,
     required GetAllowedCitiesRepository getAllowedCitiesRepository,
-  })  : _getInvoiceListUseCase = getInvoiceListUseCase,
-        _mostRecentIssueInvoiceRepository = mostRecentIssueInvoiceUseCase,
-        _getAllowedCitiesRepository = getAllowedCitiesRepository,
-        _userProfile = userProfile {
-    pagingController.addPageRequestListener(
-      (pageKey) async {
-        await _getInvoiceList(
-          pageKey,
-          selectedDate,
-        );
-      },
+  }) : _getInvoiceListUseCase = getInvoiceListUseCase,
+       _mostRecentIssueInvoiceRepository = mostRecentIssueInvoiceUseCase,
+       _getAllowedCitiesRepository = getAllowedCitiesRepository,
+       _userProfile = userProfile {
+    pagingController = PagingController<int, InvoiceListItem>(
+      getNextPageKey: (state) =>
+          state.lastPageIsEmpty ? null : state.nextIntPageKey,
+      fetchPage: (pageKey) => _fetchPage(pageKey),
     );
   }
 
@@ -204,34 +200,26 @@ class InvoiceViewModel extends ChangeNotifier {
     }
   }
 
-  AsyncResult<Unit> _getInvoiceList(int page, DateTime date) async {
+  Future<List<InvoiceListItem>> _fetchPage(int pageKey) async {
     final documentNumber = _userProfile.enterprises.first.documentNumber;
     if (documentNumber == null) {
-      return Failure(Exception('CNPJ não encontrado'));
+      throw Exception('CNPJ não encontrado');
     }
     final response = await _getInvoiceListUseCase.execute(
-      page: page,
+      page: pageKey,
       pageSize: 20,
       documentNumber: documentNumber,
-      date: date,
+      date: selectedDate,
     );
 
     return response.fold(
       (invoices) {
-        final isLastPage = invoices.length < 20;
-        if (isLastPage) {
-          pagingController.appendLastPage(invoices);
-        } else {
-          final nextPageKey = page + 1;
-          pagingController.appendPage(invoices, nextPageKey);
-        }
-
         notifyListeners();
-        return const Success(unit);
+        return invoices;
       },
       (error) {
         notifyListeners();
-        return Failure(error);
+        throw error;
       },
     );
   }
@@ -266,8 +254,9 @@ class InvoiceViewModel extends ChangeNotifier {
     if (documentNumber == null) {
       return Failure(Exception('CNPJ não encontrado'));
     }
-    final response =
-        await _mostRecentIssueInvoiceRepository.execute(documentNumber);
+    final response = await _mostRecentIssueInvoiceRepository.execute(
+      documentNumber,
+    );
 
     return response.fold(
       (invoice) {

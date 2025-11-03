@@ -5,7 +5,8 @@ import '../components/type_selector/type_selector_item_view_model.dart';
 import '../use_cases/get_type_service_use_case.dart';
 import 'service_type_view_controller.dart';
 
-class ServiceTypeViewModel extends ServiceTypeProtocol implements TypeSelectorItemViewModelDelegate<Tipo> {
+class ServiceTypeViewModel extends ServiceTypeProtocol
+    implements TypeSelectorItemViewModelDelegate<Tipo> {
   bool _isLoading = false;
   final _typeServiceList = List<Tipo>.empty(growable: true);
 

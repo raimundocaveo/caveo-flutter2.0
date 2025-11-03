@@ -31,7 +31,7 @@ extension InvoiceDetailApiModelMapper on InvoiceDetailApiModel {
         city: cityInfo.name,
         uf: cityInfo.uf,
       ),
-      sendCommunicationAttempt: sendCommunicationAttempt ?? 0,
+      sendCommunicationAttempt: sendCommunicationAttempt,
       pdfFileUrl: pdfFile,
       xmlFileUrl: xmlFile,
       ranfsFileUrl: ranfsFile,

@@ -20,7 +20,7 @@ class ConnectionStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    final textScale = MediaQuery.textScaleFactorOf(context);
+    final textScale = MediaQuery.textScalerOf(context).scale(1.0);
 
     return Scaffold(
       body: DefaultScrollView(

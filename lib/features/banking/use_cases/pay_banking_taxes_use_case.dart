@@ -54,9 +54,9 @@ class PayBankingTax {
 
 abstract class PayBankingTaxesUseCaseProtocol {
   Future<PayBankingTax> execute({
-    required taxId,
-    required paymentAmount,
-    required approverDocumentNumber,
+    required int taxId,
+    required num paymentAmount,
+    required String approverDocumentNumber,
   });
   Future<List<MultiplePaymentsResponse>> executeMultiple({
     required List<int> taxIds,
@@ -70,9 +70,9 @@ class PayBankingTaxesUseCase extends PayBankingTaxesUseCaseProtocol {
 
   @override
   Future<PayBankingTax> execute({
-    required taxId,
-    required paymentAmount,
-    required approverDocumentNumber,
+    required int taxId,
+    required num paymentAmount,
+    required String approverDocumentNumber,
   }) async {
     final response = await routes.payTaxes(
       taxId: taxId,

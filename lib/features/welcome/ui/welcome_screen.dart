@@ -24,31 +24,45 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
   late final AnimationController _animationController;
   late final Animation<double> _animation;
-  late final AssetImage _image;
   bool _isImageLoaded = false;
+  ImageStreamListener? _imageStreamListener;
 
   @override
   void initState() {
     super.initState();
 
     _animationController = AnimationController(
-        duration: const Duration(milliseconds: 500), vsync: this);
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
 
-    _animation =
-        CurvedAnimation(parent: _animationController, curve: Curves.easeIn);
+    _animation = CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeIn,
+    );
 
-    _image = const AssetImage('assets/images/png/welcome_screen_1.png');
-    _image.resolve(const ImageConfiguration()).addListener(
-      ImageStreamListener((_, __) {
+    const image = AssetImage('assets/images/png/welcome_screen_1.png');
+    _imageStreamListener = ImageStreamListener((_, _) {
+      if (mounted) {
         setState(() => _isImageLoaded = true);
         _animationController.forward();
-      }),
-    );
+      }
+    });
+    image
+        .resolve(const ImageConfiguration())
+        .addListener(_imageStreamListener!);
   }
 
   @override
   void dispose() {
     _animationController.dispose();
+
+    if (_imageStreamListener != null) {
+      const image = AssetImage('assets/images/png/welcome_screen_1.png');
+      image
+          .resolve(const ImageConfiguration())
+          .removeListener(_imageStreamListener!);
+    }
 
     super.dispose();
   }
@@ -69,49 +83,56 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                       fit: BoxFit.cover,
                     ),
                   )
-                : const SizedBox.shrink(), // ou um loader/placeholder
+                : const SizedBox.shrink(),
           ),
           Align(
             alignment: Alignment.topCenter,
             child: SafeArea(
               maintainBottomViewPadding: true,
               minimum: const EdgeInsets.only(
-                  top: 16, left: 16, right: 16, bottom: 48),
+                top: 16,
+                left: 16,
+                right: 16,
+                bottom: 48,
+              ),
               child: Column(
                 children: [
                   Expanded(
                     child: CarouselSlider.builder(
-                        carouselController: _controller,
-                        itemCount: 3,
-                        itemBuilder: (ctx, index, realIdx) {
-                          return SizedBox.expand(
-                            child: Container(
-                              padding: const EdgeInsets.only(bottom: 24),
-                              child: Align(
-                                alignment: Alignment.bottomCenter,
-                                child: Text(
-                                  textList[index],
-                                  style: const TextStyle(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.white,
-                                      height: 32 / 24,
-                                      letterSpacing: -0.48),
+                      carouselController: _controller,
+                      itemCount: 3,
+                      itemBuilder: (ctx, index, realIdx) {
+                        return SizedBox.expand(
+                          child: Container(
+                            padding: const EdgeInsets.only(bottom: 24),
+                            child: Align(
+                              alignment: Alignment.bottomCenter,
+                              child: Text(
+                                textList[index],
+                                style: const TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                  height: 32 / 24,
+                                  letterSpacing: -0.48,
                                 ),
                               ),
                             ),
-                          );
+                          ),
+                        );
+                      },
+                      options: CarouselOptions(
+                        padEnds: false,
+                        onPageChanged: (index, reason) {
+                          setState(() {
+                            _current = index;
+                          });
                         },
-                        options: CarouselOptions(
-                            padEnds: false,
-                            onPageChanged: (index, reason) {
-                              setState(() {
-                                _current = index;
-                              });
-                            },
-                            disableCenter: true,
-                            autoPlay: true,
-                            viewportFraction: 1)),
+                        disableCenter: true,
+                        autoPlay: true,
+                        viewportFraction: 1,
+                      ),
+                    ),
                   ),
                   LayoutBuilder(
                     builder: (context, constraints) {
@@ -128,11 +149,12 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                               width: itemWidth,
                               height: 2.0,
                               decoration: BoxDecoration(
-                                color: (Theme.of(context).brightness ==
-                                            Brightness.dark
-                                        ? Colors.white
-                                        : Colors.white)
-                                    .withOpacity(isActive ? 0.9 : 0.3),
+                                color:
+                                    (Theme.of(context).brightness ==
+                                                Brightness.dark
+                                            ? Colors.white
+                                            : Colors.white)
+                                        .withAlpha(isActive ? 230 : 77),
                                 borderRadius: BorderRadius.circular(2),
                               ),
                             ),
@@ -144,10 +166,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   const SizedBox(height: 16),
                   ButtonWidget(
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
-                        '/login',
-                      );
+                      Navigator.pushNamed(context, '/login');
                     },
                     text: 'Começar',
                   ),

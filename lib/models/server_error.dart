@@ -34,7 +34,7 @@ class ServerError {
   }
 }
 
-extension DioErrorExtension on DioError {
+extension DioErrorExtension on DioException {
   ServerError asServerError() {
     try {
       final serverError = ServerError.fromMap({
@@ -66,13 +66,13 @@ extension ErrorExtension on Error {
   }
 
   ServerError mapToServerError() {
-    final error = this as DioError;
+    final error = this as DioException;
 
-    if (error.type == DioErrorType.connectionTimeout) {
+    if (error.type == DioExceptionType.connectionTimeout) {
       return ServerError(error: Localize.instance.l10n.timeoutError);
     }
 
-    if (error.type == DioErrorType.badResponse) {
+    if (error.type == DioExceptionType.badResponse) {
       if (error.response?.statusCode == 401) {
         return ServerError(error: Localize.instance.l10n.multipleAccountsLoggedError);
       }

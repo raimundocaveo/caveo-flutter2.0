@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
+import '../../../localization/localization.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/tipo_icon_map.dart';
 import '../../../support/components/default_new_scaffold.dart';
@@ -51,7 +51,7 @@ class ServiceReviewView extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: viewModel,
-      builder: (_, __) {
+      builder: (_, _) {
         return DefaultNewScaffold(
           autoResize: true,
           title: 'Agenda de plantões',
@@ -141,7 +141,7 @@ class ServiceReviewView extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   _statusWidget,
-                  const SizedBox(height: 160)
+                  const SizedBox(height: 160),
                 ],
               ),
             ),
@@ -164,7 +164,7 @@ class ServiceReviewView extends StatelessWidget {
   }
 
   Color get _statusColor {
-    if (viewModel.status == ServicoStatus.NAO_PRESTADO.name) {
+    if (viewModel.status == ServicoStatus.naoPrestado.name) {
       return Tokens.colors.error.s500;
     }
     return Tokens.colors.brand.s700;
@@ -203,7 +203,7 @@ class ServiceReviewView extends StatelessWidget {
   }
 
   Widget get _statusButtons {
-    if (viewModel.status != ServicoStatus.PREVISTO.name) {
+    if (viewModel.status != ServicoStatus.previsto.name) {
       return const SizedBox.shrink();
     }
 
@@ -215,7 +215,7 @@ class ServiceReviewView extends StatelessWidget {
             text: l10n.serviceNotRealizedInputTitle,
             variant: ButtonVariant.error,
             onPressed: () {
-              viewModel.didTapChangeStatus(ServicoStatus.NAO_PRESTADO);
+              viewModel.didTapChangeStatus(ServicoStatus.naoPrestado);
             },
           ),
         ),
@@ -224,7 +224,7 @@ class ServiceReviewView extends StatelessWidget {
           child: ButtonWidget(
             text: l10n.serviceRealizedInputTitle,
             onPressed: () {
-              viewModel.didTapChangeStatus(ServicoStatus.NAO_FATURADO);
+              viewModel.didTapChangeStatus(ServicoStatus.naoFaturado);
             },
           ),
         ),

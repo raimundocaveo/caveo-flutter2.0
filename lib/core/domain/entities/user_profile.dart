@@ -5,6 +5,7 @@ import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
 
 class UserProfile extends ChangeNotifier {
+  String id;
   String userId;
   String name;
   String cpf;
@@ -26,6 +27,7 @@ class UserProfile extends ChangeNotifier {
   bool isFromSaoPaulo;
 
   UserProfile({
+    required this.id,
     required this.userId,
     required this.name,
     required this.cpf,
@@ -53,6 +55,7 @@ class UserProfile extends ChangeNotifier {
       throw ArgumentError('User ID cannot be null or empty');
     }
 
+    this.id = id;
     userId = id;
     name = model.name ?? '-';
     cpf = model.cpf ?? '-';

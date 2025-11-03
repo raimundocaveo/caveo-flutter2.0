@@ -50,6 +50,7 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
     widget.viewModel.onFailureDeleteClient = (error) {
       if (mounted) {
         showDefaultBottomSheet(
+          context: context,
           title: l10n.alertTryAgainLaterTitle,
           iconPath: Constants.icRedClosePath,
           message: error,
@@ -69,6 +70,7 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
 
     widget.viewModel.onTapDeleteClient = () {
       showDefaultBottomSheet(
+        context: context,
         hasDeleteButton: true,
         iconPath: Constants.icDeleteCustomerPath,
         title: l10n.clientToRemoveMessage,

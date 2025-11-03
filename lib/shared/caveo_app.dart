@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 import 'package:provider/provider.dart';
 
 import '../features/auth/services/auth_storage.dart';
@@ -8,6 +7,7 @@ import '../features/splash/ui/splash_screen.dart';
 import '../features/terms/repositories/terms_repository_impl.dart';
 import '../features/terms/services/terms_service_impl.dart';
 import '../features/terms/terms_viewmodel.dart';
+import '../localization/localization.dart';
 import '../support/styles/application_themes.dart';
 import '../support/utils/app_router_observer.dart';
 import '../support/utils/localize.dart';

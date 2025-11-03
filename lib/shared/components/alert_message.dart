@@ -51,7 +51,7 @@ class AlertMessage extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(7),
-        splashColor: containerBackground.withOpacity(0.2),
+  splashColor: containerBackground.withAlpha(51),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -84,11 +84,11 @@ class AlertMessage extends StatelessWidget {
                 child: InkWell(
                   onTap: onTap,
                   borderRadius: BorderRadius.circular(30),
-                  splashColor: iconColor.withOpacity(0.2),
+                  splashColor: iconColor.withAlpha(51),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: iconColor.withOpacity(0.2),
+                      color: iconColor.withAlpha(51),
                     ),
                     padding: const EdgeInsets.all(12),
                     child: Icon(

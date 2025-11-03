@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../design-system/tokens.dart';
-import '../../../../../support/styles/app_colors.dart';
-import '../../../../../support/styles/app_fonts.dart';
+
 
 class RegistrationStatusChip extends StatelessWidget {
   const RegistrationStatusChip({

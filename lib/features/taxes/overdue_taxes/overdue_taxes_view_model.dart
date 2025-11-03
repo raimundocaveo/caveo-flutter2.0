@@ -1,5 +1,4 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../localization/localization.dart';
 import '../../../support/extensions/double_formatter.dart';
 import '../components/overdue_tax_item/overdue_tax_item_view.dart';
 import '../components/overdue_tax_item/overdue_tax_item_view_model.dart';

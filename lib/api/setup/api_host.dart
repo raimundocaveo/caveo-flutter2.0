@@ -1,60 +1,44 @@
-import 'package:flutter/foundation.dart';
-
-import '../../.env.dart' as env;
+import '../../config/config_provider.dart';
+import '../../features/auth/services/auth_storage_impl.dart';
+import '../../shared/services/storage_service.dart';
 import '../../support/utils/session_manager.dart';
 
 class ApiHost {
   static String get baseURL {
-    if (kDebugMode) {
-      return '${env.BASE_API_URL_STAGING}/api';
-    }
-
-    return '${env.BASE_API_URL_PRODUCTION}/api';
+    return '${ConfigProvider.instance.baseUrl}/api';
   }
 
   static String get bankingAccountsBaseURL {
-    if (kDebugMode) {
-      return env.BASE_API_BANKING_ACCOUNTS_STAGING;
-    }
-
-    return env.BASE_API_BANKING_ACCOUNTS_PRODUCTION;
+    return ConfigProvider.instance.bankingAccountsBaseURL.toString();
   }
 
   static String get bankingTransfesBaseURL {
-    if (kDebugMode) {
-      return env.BASE_API_BANKING_TRANSFERS_STAGING;
-    }
-
-    return env.BASE_API_BANKING_TRANSFERS_PRODUCTION;
+    return ConfigProvider.instance.bankingTransactionsBaseURL.toString();
   }
 
   static String get accountingBaseURL {
-    if (kDebugMode) {
-      return env.BASE_API_ACCOUNTING_STAGING;
-    }
-
-    return env.BASE_API_ACCOUNTING_PRODUCTION;
+    return ConfigProvider.instance.accountingBaseURL.toString();
   }
 
   static String get communicationServiceBaseUrl {
-    if (kDebugMode) {
-      return env.BASE_API_COMMUNICATION_SERVICE_STAGING;
-    }
-
-    return env.BASE_API_COMMUNICATION_SERVICE_PRODUCTION;
+    return ConfigProvider.instance.communicationServiceBaseURL.toString();
   }
 
   static String get painelAdminApiBaseUrl {
-    if (kDebugMode) {
-      return env.BASE_API_PAINEL_ADMIN_API_STAGING;
-    }
-
-    return env.BASE_API_PAINEL_ADMIN_API_PRODUCTION;
+    return ConfigProvider.instance.painelAdminApiBaseURL.toString();
   }
 
   static Future<Map<String, dynamic>> get sessionHeaders async {
-    final token =
-        await SessionManager.instance.secureStorage.read(key: 'token');
+    final tokensResult = await AuthStorageImpl(
+      StorageService(SessionManager.instance.secureStorage),
+      SessionManager.instance,
+    ).getTokens();
+    
+    final token = tokensResult.getOrNull()?.token;
+
+    if (tokensResult.isError() || token == null) {
+      return <String, dynamic>{};
+    }
 
     final accessToken = 'Bearer $token';
 

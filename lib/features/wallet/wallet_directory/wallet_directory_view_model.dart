@@ -7,7 +7,8 @@ import '../use_cases/delete_document_use_case.dart';
 import '../use_cases/get_link_temporary_use_case.dart';
 import 'wallet_directory_view_controller.dart';
 
-class WalletDirectoryViewModel extends WalletDirectoryProtocol implements DocumentItemViewModelDelegate {
+class WalletDirectoryViewModel extends WalletDirectoryProtocol
+    implements DocumentItemViewModelDelegate {
   late WalletDocument _currentDocument;
   bool _hasTemporaryLink = false;
 
@@ -40,9 +41,7 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
   }
 
   @override
-  void didTapShareDocument({required String link}) {
-    // TODO: implement didTapShareDocument
-  }
+  void didTapShareDocument({required String link}) {}
 
   @override
   List<DocumentItemViewModelProtocol> get documentsItemViewModels {
@@ -62,13 +61,16 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
     remoteFile.download(
       url: _currentDocument.link,
       success: (file) {
-        _openFile(file: file);
         _hasTemporaryLink = false;
-        dismissLoadingFile?.call();
+        _openFile(file: file);
       },
       failure: () {
         if (!_hasTemporaryLink) {
           _getTemporaryLink();
+        } else {
+          // Se já tentou obter link temporário e ainda falhou, mostrar erro
+          dismissLoadingFile?.call();
+          onFailureOpenDocument?.call();
         }
       },
     );
@@ -78,7 +80,15 @@ class WalletDirectoryViewModel extends WalletDirectoryProtocol implements Docume
     remoteFile.openFile(
       fileContent: file,
       fileName: _currentDocument.link,
-      failure: () => onFailureOpenDocument?.call(),
+      success: (_) {
+        // Remover loading apenas quando o arquivo for aberto com sucesso
+        dismissLoadingFile?.call();
+      },
+      failure: () {
+        // Remover loading mesmo em caso de falha ao abrir
+        dismissLoadingFile?.call();
+        onFailureOpenDocument?.call();
+      },
     );
   }
 

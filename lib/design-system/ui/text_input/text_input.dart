@@ -41,7 +41,7 @@ abstract class TextInputWidget extends StatefulWidget {
   InputBorder getDefaultBorder();
 
   const TextInputWidget({
-    Key? key,
+    super.key,
     this.label,
     this.helperText,
     this.leftIcon,
@@ -73,7 +73,7 @@ abstract class TextInputWidget extends StatefulWidget {
     this.maxLength,
     this.minLines,
     this.focusNode,
-  }) : super(key: key);
+  });
 
   @override
   State<TextInputWidget> createState() => _TextInputWidgetState();
@@ -115,7 +115,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
 
     if (icon == null) return null;
 
-    final inner = widget.onTapIcon != null
+    final Widget inner = widget.onTapIcon != null
         ? IconButton(
             visualDensity: VisualDensity.compact,
             iconSize: 24,
@@ -165,9 +165,6 @@ class _TextInputWidgetState extends State<TextInputWidget> {
       children: [
         TextFormField(
           autocorrect: widget.autocorrect,
-          minLines: widget.minLines,
-          maxLines: widget.maxLines,
-          maxLength: widget.maxLength,
           readOnly: widget.readonly,
           inputFormatters: widget.inputFormatters,
           onTap: widget.onTap,
@@ -187,7 +184,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
             contentPadding: widget.contentPadding ??
                 EdgeInsets.symmetric(vertical: Tokens.spacing.s16),
             hintStyle: Tokens.typography.heading02Regular.copyWith(
-              color: Tokens.colors.neutral.s900.withOpacity(0.3),
+              color: Tokens.colors.neutral.s900.withAlpha((0.3 * 255).toInt()),
             ),
             errorStyle: Tokens.typography.paragraph02Regular.copyWith(
               color: Tokens.colors.error.s500,

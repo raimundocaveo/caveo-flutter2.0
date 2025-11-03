@@ -10,12 +10,12 @@ class TransferRequestBalanceCard extends StatelessWidget {
   final VoidCallback onButtonPressed;
 
   const TransferRequestBalanceCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.balance,
     required this.description,
     required this.onButtonPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

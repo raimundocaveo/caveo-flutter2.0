@@ -19,7 +19,7 @@ class TermsBottomBar extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.07),
+            color: Colors.black.withAlpha(18),
             blurRadius: 15,
             offset: const Offset(0, -1),
           ),
@@ -45,9 +45,9 @@ class TermsBottomBar extends StatelessWidget {
               builder: (context, child) {
                 return ButtonWidget(
                   text: 'Aceitar e continuar',
-                  isDisabled: viewModel.loadCommand.isRunning ||
-                      viewModel.acceptTermsCommand.isRunning,
-                  isLoading: viewModel.acceptTermsCommand.isRunning,
+                  isDisabled: viewModel.loadCommand.value.isRunning ||
+                      viewModel.acceptTermsCommand.value.isRunning,
+                  isLoading: viewModel.acceptTermsCommand.value.isRunning,
                   onPressed: () => viewModel.acceptTermsCommand.execute(
                     viewModel.terms.map((term) => term.id).toList(),
                   ),

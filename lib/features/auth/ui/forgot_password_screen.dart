@@ -17,15 +17,15 @@ import 'bottomsheets/limit_exceeded_bottomsheet.dart';
 class ForgotPasswordScreen extends StatefulWidget {
   final String? email;
   const ForgotPasswordScreen({
-    Key? key,
+    super.key,
     required this.email,
-  }) : super(key: key);
+  });
 
   @override
-  State<ForgotPasswordScreen> createState() => _ForgotPasswordState();
+  State<ForgotPasswordScreen> createState() => ForgotPasswordScreenState();
 }
 
-class _ForgotPasswordState extends State<ForgotPasswordScreen> {
+class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   late TextEditingController _controller;
   final FocusNode focusNode = FocusNode();
   final FocusScopeNode _focusScopeNode = FocusScopeNode();
@@ -51,7 +51,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
     final viewModel =
         Provider.of<ForgotPasswordViewModel>(context, listen: false);
 
-    if (viewModel.forgotPasswordCommand.isSuccess) {
+    if (viewModel.forgotPasswordCommand.value.isSuccess) {
       final response = viewModel.resetPasswordResponse;
 
       WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -81,7 +81,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
           );
           return;
         }
-        
+
         await Navigator.pushReplacementNamed(
           context,
           '/reset-password/success',
@@ -92,7 +92,7 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
       });
     }
 
-    if (viewModel.forgotPasswordCommand.isFailure) {
+    if (viewModel.forgotPasswordCommand.value.isFailure) {
       final response = viewModel.forgotPasswordCommand.value as FailureCommand;
 
       if (response.error is NotAuthorizedException) {
@@ -154,11 +154,12 @@ class _ForgotPasswordState extends State<ForgotPasswordScreen> {
           builder: (context, snapshot) {
             return ButtonWidget(
               isDisabled: viewModel.email.isEmail == false ||
-                  viewModel.forgotPasswordCommand.isRunning,
-              isLoading: viewModel.forgotPasswordCommand.isRunning,
+                  viewModel.forgotPasswordCommand.value.isRunning,
+              isLoading: viewModel.forgotPasswordCommand.value.isRunning,
               variant: ButtonVariant.success,
-              onPressed: () =>
-                  viewModel.forgotPasswordCommand.execute(viewModel.email),
+              onPressed: () {
+                viewModel.forgotPasswordCommand.execute(viewModel.email);
+              },
               text: 'Enviar instruções',
             );
           }),
@@ -176,6 +177,7 @@ class InstructionModalTrigger extends StatelessWidget {
         if (!viewModel.isShowSuccessModal) return const SizedBox.shrink();
 
         Future.microtask(() {
+          if (!context.mounted) return;
           showInstructionModal(context);
           viewModel.closeModal();
         });
@@ -238,7 +240,6 @@ class InstructionModalContent extends StatelessWidget {
     return DraggableScrollableSheet(
       initialChildSize: 1.0,
       minChildSize: 0.5,
-      expand: true,
       builder: (context, scrollController) {
         return Scaffold(
           appBar: AppBar(
@@ -289,7 +290,7 @@ class InstructionModalContent extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: ElevatedButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text("Fechar"),
+                      child: const Text('Fechar'),
                     ),
                   ),
                 ],

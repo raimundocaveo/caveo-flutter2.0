@@ -16,11 +16,11 @@ import '../servico_cliente_form.dart';
 import 'calendar_controller.dart';
 
 class BuilderCalendar extends StatefulWidget {
-  CalendarController controller = CalendarController();
+  final CalendarController controller;
   final LinkedHashMap data;
   final Servico? servico;
 
-  BuilderCalendar({
+  const BuilderCalendar({
     super.key,
     this.servico,
     required this.controller,

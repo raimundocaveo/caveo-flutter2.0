@@ -8,12 +8,12 @@ import 'subtipo_model.dart';
 import 'tipo_model.dart';
 
 enum ServicoStatus {
-  TODOS,
-  FATURADO,
-  NAO_FATURADO,
-  PREVISTO,
-  FATURAMENTO_SOLICITADO,
-  NAO_PRESTADO;
+  todos,
+  faturado,
+  naoFaturado,
+  previsto,
+  faturamentoSolicitado,
+  naoPrestado, ;
 }
 
 class Servico extends Model {

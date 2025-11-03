@@ -26,8 +26,8 @@ import 'caveo_app.dart';
 import 'models/myself_model.dart';
 import 'providers/home_app_provider.dart';
 import 'repositories/apiclient.dart';
-import 'services/address/address-service-impl.dart';
-import 'services/address/address-service.dart';
+import 'services/address/address_service.dart';
+import 'services/address/address_service_impl.dart';
 import 'services/auth_service.dart';
 import 'services/cliente_service.dart';
 import 'services/empresa_service.dart';
@@ -37,8 +37,8 @@ import 'services/ferramenta_service.dart';
 import 'services/servico_service.dart';
 import 'services/storage_service.dart';
 import 'services/v2/async_http_client.dart';
-import 'services/virtual-office-contract/virtual-office-contract-service-impl.dart';
-import 'services/virtual-office-contract/virtual-office-contract-service.dart';
+import 'services/virtual_office_contract/virtual_office_contract_service.dart';
+import 'services/virtual_office_contract/virtual_office_contract_service_impl.dart';
 import 'use-cases/redirect_page_usecase.dart';
 
 class AppModule extends StatelessWidget {
@@ -92,6 +92,7 @@ class AppModule extends StatelessWidget {
         }),
         ChangeNotifierProvider<UserProfile>(
           create: (context) => UserProfile(
+            id: 'usuario-nao-logado',
             acceptedTermsOfUse: false,
             hasSubscription: false,
             hasScheduling: false,

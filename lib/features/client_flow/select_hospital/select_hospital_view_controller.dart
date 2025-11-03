@@ -43,6 +43,7 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

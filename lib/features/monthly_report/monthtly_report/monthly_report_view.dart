@@ -35,7 +35,8 @@ abstract class MonthlyReportViewModelProtocol extends ChangeNotifier {
   String amountItemListView(int index);
 }
 
-class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extends StatelessWidget {
+class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const MonthlyReportView({super.key, required this.viewModel});
@@ -48,10 +49,12 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
       title: l10n.monthlyReportTitle,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return ListView(
             padding: EdgeInsets.symmetric(
-                horizontal: Tokens.spacing.s20, vertical: Tokens.spacing.s8),
+              horizontal: Tokens.spacing.s20,
+              vertical: Tokens.spacing.s8,
+            ),
             children: [
               Align(
                 child: MonthSelector(
@@ -132,7 +135,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     iconPath: Constants.icExpensesPath,
                     colorValue: Tokens.colors.error.s500,
                     tooltipMessage: l10n.monthlyReportTaxMessage,
-                  )
+                  ),
                 ],
               ),
               const SizedBox(height: 40),
@@ -149,7 +152,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                 padding: EdgeInsets.zero,
                 itemCount: viewModel.listViewLength,
                 physics: const NeverScrollableScrollPhysics(),
-                separatorBuilder: (_, __) {
+                separatorBuilder: (_, _) {
                   return const Divider();
                 },
                 itemBuilder: (_, index) {
@@ -160,10 +163,7 @@ class MonthlyReportView<ViewModel extends MonthlyReportViewModelProtocol> extend
                     value: viewModel.amountItemListView(index),
                   );
                 },
-              ).placeholder(
-                isLoading: viewModel.isLoading,
-                height: 200,
-              ),
+              ).placeholder(isLoading: viewModel.isLoading, height: 200),
               const SizedBox(height: 20),
             ],
           );

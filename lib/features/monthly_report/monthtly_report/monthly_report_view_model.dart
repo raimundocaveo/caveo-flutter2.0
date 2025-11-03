@@ -1,8 +1,7 @@
 import 'dart:ui';
 
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
 import '../../../design-system/tokens.dart';
+import '../../../localization/localization.dart';
 import '../../../support/enums/state_report.dart';
 import '../../../support/extensions/date_time_formatter.dart';
 import '../../../support/extensions/double_formatter.dart';
@@ -23,7 +22,8 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   final MonthlyReportUseCaseProtocol monthlyReportUseCase;
 
   /// Init
-  MonthlyReportViewModel({required this.l10n, required this.monthlyReportUseCase});
+  MonthlyReportViewModel(
+      {required this.l10n, required this.monthlyReportUseCase});
 
   /// MonthlyReportViewModelProtocol - Getters
   @override
@@ -33,7 +33,10 @@ class MonthlyReportViewModel extends MonthlyReportProtocol {
   String get year => _monthlyReport.year;
 
   @override
-  String get month => DateTime(currentDate.year, int.parse(_monthlyReport.month)).monthName().capitalized();
+  String get month =>
+      DateTime(currentDate.year, int.parse(_monthlyReport.month))
+          .monthName()
+          .capitalized();
 
   @override
   String get dividends => _monthlyReport.dividends.toMoney();

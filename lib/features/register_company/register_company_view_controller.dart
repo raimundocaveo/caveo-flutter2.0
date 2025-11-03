@@ -42,9 +42,6 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
 
   void _bind() {
     widget.viewModel.onTapBackButton = () {
-      // final predicate = ModalRoute.withName(SelectClientViewController.route);
-      // Navigator.popUntil(context, predicate);
-      //TODO:Deixar dessa forma até a remoção do fluxo legado por completo, pois no legado não há rotas nomeadas
       Navigator.of(context)
         ..pop()
         ..pop()
@@ -61,6 +58,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
 
     widget.viewModel.onCloseForm = () {
       showDefaultBottomSheet(
+        context: context,                        
         height: 260,
         title: l10n.registerPersonAlertLeftRegisterLabel,
         message: l10n.registerPersonAlertLeftRegisterWithoutSaveLabel,
@@ -72,6 +70,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
 
     widget.viewModel.onFailureSaveClient = (error) {
       showDefaultBottomSheet(
+        context: context,                        
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -82,6 +81,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
 
     widget.viewModel.onFailureGetCompanyData = (error) {
       showDefaultBottomSheet(
+        context: context,                        
         title: l10n.alertOpsTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

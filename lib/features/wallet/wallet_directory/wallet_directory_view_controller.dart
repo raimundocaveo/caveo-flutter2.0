@@ -6,7 +6,8 @@ import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import 'wallet_directory_view.dart';
 
-abstract class WalletDirectoryProtocol extends WalletDirectoryViewModelProtocol {
+abstract class WalletDirectoryProtocol
+    extends WalletDirectoryViewModelProtocol {
   void Function()? showLoadingFile;
   void Function()? dismissLoadingFile;
   void Function()? onTapDeleteDocument;
@@ -23,16 +24,45 @@ class WalletDirectoryViewController extends StatefulWidget {
   const WalletDirectoryViewController({super.key, required this.viewModel});
 
   @override
-  State<WalletDirectoryViewController> createState() => _WalletDirectoryViewControllerState();
+  State<WalletDirectoryViewController> createState() =>
+      _WalletDirectoryViewControllerState();
 }
 
-class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewController> {
+class _WalletDirectoryViewControllerState
+    extends State<WalletDirectoryViewController>
+    with WidgetsBindingObserver {
   final l10n = Localize.instance.l10n;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _bind();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+
+    if (state == AppLifecycleState.resumed) {
+      _closeLoadingDialogIfOpen();
+    }
+  }
+
+  void _closeLoadingDialogIfOpen() {
+    if (!mounted) return;
+
+    final navigator = Navigator.of(context);
+
+    if (navigator.canPop()) {
+      navigator.pop();
+    }
   }
 
   @override
@@ -46,11 +76,14 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
     };
 
     widget.viewModel.dismissLoadingFile = () {
-      Navigator.pop(context);
+      if (mounted && Navigator.canPop(context)) {
+        Navigator.pop(context);
+      }
     };
 
     widget.viewModel.onFailureOpenDocument = () {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertOpsTitle,
         iconPath: Constants.icRedClosePath,
         message: l10n.alertTryAgainLaterTitle,
@@ -61,6 +94,7 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
 
     widget.viewModel.onFailureGetTemporaryLink = (error) {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -71,6 +105,7 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
 
     widget.viewModel.onFailureDeleteDocument = (error) {
       showDefaultBottomSheet(
+        context: context,
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,
@@ -83,6 +118,7 @@ class _WalletDirectoryViewControllerState extends State<WalletDirectoryViewContr
       final l10n = Localize.instance.l10n;
 
       showDefaultBottomSheet(
+        context: context,
         hasDeleteButton: true,
         title: l10n.deleteFileLabel,
         message: l10n.deleteFileMessage,

@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../api/routes/profile_routes.dart';
+import '../../../../core/domain/entities/logger_metadata.dart';
+import '../../../../shared/services/logger/logger_service.dart';
 import '../../../../support/extensions/date_time_formatter.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/extensions/general_extensions.dart';
@@ -18,7 +18,6 @@ import '../../use_cases/get_pix_key_info_use_case.dart';
 import '../../use_cases/get_pix_key_use_case.dart';
 import '../../use_cases/get_transactions_limits_use_case.dart';
 import '../../use_cases/get_user_profile_use_case.dart';
-import '../../use_cases/tax_simulator_use_case.dart';
 import '../../use_cases/tax_simulator_without_billing_use_case.dart';
 import '../../use_cases/transfer_pix_use_case.dart';
 import 'transfer_request_confirmation_view_controller.dart';
@@ -125,7 +124,33 @@ class TransferRequestConfirmationViewModel
       _bankName = response?.financialInstitution ?? '';
       _ownerName = response?.ownerName ?? '';
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar informações da transferência',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'fetch_pix_info'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar informações da transferência',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao carregar informações da transferência',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'fetch_pix_info'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 
@@ -189,8 +214,36 @@ class TransferRequestConfirmationViewModel
 
       await createOutgoingPixUseCase.execute(pixKey);
     } on DioException catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao realizar transferência PIX',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'transfer_pix'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao realizar transferência PIX',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       showErrorMessage?.call('Erro ao realizar transferência PIX');
-      await Sentry.captureException(e, stackTrace: stackTrace);
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao realizar transferência PIX',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'transfer_pix'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+
+      showErrorMessage?.call('Erro ao realizar transferência PIX');
     }
   }
 
@@ -208,18 +261,36 @@ class TransferRequestConfirmationViewModel
           await createOutgoingPixUseCase.execute(pixKey);
         }
       } on DioException catch (e, stackTrace) {
-        await Sentry.captureException(e, stackTrace: stackTrace);
+        LoggerService.error(
+          'Erro ao confirmar transferência PIX',
+          error: e,
+          metadata: LoggerMetadata(
+            resource: 'TransferRequestConfirmationViewModel',
+            additionalData: {'action': 'confirm_2fa_transfer'},
+            response: {
+              'error_message': e.response?.data?['message'] ??
+                  'Erro ao confirmar transferência PIX',
+              'status_code': e.response?.statusCode,
+              'stack_trace': stackTrace.toString(),
+            },
+          ),
+        );
       }
-    } on Exception catch (e) {
-      final error = e as DioException;
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao confirmar transferência PIX',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'confirm_2fa_transfer'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
 
-      final errorResponse = error.response?.data;
-
-      final message = errorResponse != null
-          ? errorResponse['message']
-          : 'Erro ao confirmar transferência PIX';
-
-      throw Exception(message);
+      throw Exception('Erro ao confirmar transferência PIX');
     }
   }
 
@@ -227,7 +298,20 @@ class TransferRequestConfirmationViewModel
     try {
       return await getTransactionsLimitsUseCase.execute();
     } on DioException catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao carregar limites de transações',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'get_transactions_limits'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao carregar limites de transações',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       return TransactionsLimits(
         dailyAmountLimit: 0,
         dailyAmountPercentage: 0,
@@ -273,36 +357,100 @@ class TransferRequestConfirmationViewModel
     try {
       balance = await getBankAccountStatusUseCase.getAccountBalance();
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar saldo da conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'get_bank_account_status'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting account balance',
-          stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar saldo da conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'get_bank_account_status'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar saldo da conta bancária',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
 
     try {
       totalBilling = await getMonthlyBillingUseCase.execute(
           enterpriseId: enterpriseId, date: formattedDate);
     } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar faturamento mensal',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'get_monthly_billing'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     } on DioException catch (e, stackTrace) {
-      final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(
-          errorMessage ?? 'Error getting monthly billing',
-          stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar faturamento mensal',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'get_monthly_billing'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao buscar faturamento mensal',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
 
     try {
       final enterpriseDocumentNumber = await getEnterpriseDocumentNumber();
       taxes = await taxSimulatorUseCase.execute(
           value: totalBilling, documentNumber: enterpriseDocumentNumber);
-    } on Error catch (e, stackTrace) {
-      await Sentry.captureException(e, stackTrace: stackTrace);
     } on DioException catch (e, stackTrace) {
-      final errorMessage = e.response?.data['message'];
-      await Sentry.captureException(errorMessage ?? 'Error getting taxes',
-          stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao buscar impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'get_taxes'},
+          response: {
+            'error_message':
+                e.response?.data?['message'] ?? 'Erro ao buscar impostos',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro ao buscar impostos',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'TransferRequestConfirmationViewModel',
+          additionalData: {'action': 'get_taxes'},
+          response: {
+            'error_message': e.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
 
     final transfMax =

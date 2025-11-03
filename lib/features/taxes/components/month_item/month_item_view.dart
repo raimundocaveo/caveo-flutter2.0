@@ -17,9 +17,9 @@ abstract class MonthItemViewModelProtocol {
 class MonthItemView<ViewModel extends MonthItemViewModelProtocol> extends StatelessWidget {
   final ViewModel viewModel;
   final void Function(MonthTaxesSimple month) onPressed;
-  double? padding;
+  final double? padding;
 
-  MonthItemView({
+  const MonthItemView({
     super.key,
     this.padding,
     required this.viewModel,

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
 import '../../../../core/domain/entities/user_profile.dart';
-import '../../../../shared/services/address/address-service.dart';
-import '../../../invoice/model/invoice_api_model.dart';
+import '../../../../shared/services/address/address_service.dart';
 import '../../../payer/ui/data/get_payer_by_document_number_repository.dart';
 import '../../../payer/ui/data/models/payer_api_model.dart';
 import '../../../payer/ui/data/repository/check_payer_exist_repository.dart';
@@ -117,7 +116,7 @@ class CreateNaturalPersonPayerViewModel extends ChangeNotifier {
 
     final addressNumber = person.address.number;
 
-    if (addressNumber == null) {
+    if (addressNumber.isEmpty) {
       return Failure(Exception('Número do endereço é obrigatório'));
     }
 

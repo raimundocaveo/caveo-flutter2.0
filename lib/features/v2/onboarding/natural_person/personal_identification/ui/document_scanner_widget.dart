@@ -57,7 +57,7 @@ class _DocumentScannerWidgetState extends State<DocumentScannerWidget>
                     gradient: LinearGradient(
                       colors: [
                         Colors.transparent,
-                        Colors.blue.withOpacity(0.4),
+                        Colors.blue.withAlpha(102),
                         Colors.transparent,
                       ],
                       begin: Alignment.topCenter,

@@ -12,7 +12,7 @@ import 'account_details_view_model.dart';
 import 'components/account_details_list_item.dart';
 
 class AccountDetailsView extends StatefulWidget {
-  const AccountDetailsView({ super.key });
+  const AccountDetailsView({super.key});
 
   @override
   State<AccountDetailsView> createState() => _AccountDetailsViewState();
@@ -34,7 +34,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
   Future<void> setStorageActiveBankingAccount() async {
     final storage = Provider.of<StorageService>(context, listen: false);
-    await storage.setSecureValue(key: Constants.activeBankingAccountStorage, value: 'true');
+    await storage.setSecureValue(
+      key: Constants.activeBankingAccountStorage,
+      value: 'true',
+    );
   }
 
   Future<void> _bind() async {
@@ -54,7 +57,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
               onRefresh: viewModel.loadContent,
               child: AnimatedBuilder(
                 animation: viewModel.loadingNotifier,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return Column(
@@ -65,7 +68,10 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                           children: [
                             Text(
                               'Aqui estão os detalhes da sua nova conta!',
-                              style: AppFonts.golosTextMedium(20, AppColors.baseGrey),
+                              style: AppFonts.golosTextMedium(
+                                20,
+                                AppColors.baseGrey,
+                              ),
                             ),
 
                             const SizedBox(height: 20),
@@ -74,14 +80,19 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                               'Esses são os dados para receber pelos seus '
                               'plantões. Não esqueça de atualizar sua chave '
                               'PIX e os dados das contas nos seus serviços',
-                              style: AppFonts.golosTextRegular(14, AppColors.baseGrey),
+                              style: AppFonts.golosTextRegular(
+                                14,
+                                AppColors.baseGrey,
+                              ),
                             ),
 
                             const SizedBox(height: 24),
 
                             AccountDetailsListItem(
                               title: 'Chave Pix',
-                              description: viewModel.bankInfo?.accountPixKey ?? 'Chave Pix não encontrada',
+                              description:
+                                  viewModel.bankInfo?.accountPixKey ??
+                                  'Chave Pix não encontrada',
                               icon: Constants.icCopyPix,
                               borderColor: AppColors.blueHight,
                               iconStyle: const TextStyle(fontSize: 24),
@@ -92,7 +103,9 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                             AccountDetailsListItem(
                               title: 'Número da Conta',
-                              description: viewModel.bankInfo?.accountNumber ?? '000000000',
+                              description:
+                                  viewModel.bankInfo?.accountNumber ??
+                                  '000000000',
                               borderColor: AppColors.blueHight,
                             ),
 
@@ -100,7 +113,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                             AccountDetailsListItem(
                               title: 'Agência',
-                              description: viewModel.bankInfo?.accountBranch ?? '0000',
+                              description:
+                                  viewModel.bankInfo?.accountBranch ?? '0000',
                               borderColor: AppColors.blueHight,
                             ),
 
@@ -108,7 +122,8 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
 
                             AccountDetailsListItem(
                               title: 'Nome do Banco',
-                              description: viewModel.bankName ?? 'Banco não encontrado',
+                              description:
+                                  viewModel.bankName ?? 'Banco não encontrado',
                               borderColor: AppColors.blueHight,
                             ),
                           ],
@@ -123,7 +138,7 @@ class _AccountDetailsViewState extends State<AccountDetailsView> {
                       ),
                     ],
                   );
-                }
+                },
               ),
             ),
           );

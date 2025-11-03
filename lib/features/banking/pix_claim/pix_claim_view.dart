@@ -9,7 +9,7 @@ import 'screens/pix_claim_not_initialized.dart';
 import 'screens/pix_claim_pending.dart';
 
 class PixClaimView extends StatefulWidget {
-  const PixClaimView({ super.key });
+  const PixClaimView({super.key});
 
   @override
   State<PixClaimView> createState() => _PixClaimViewState();
@@ -45,7 +45,7 @@ class _PixClaimViewState extends State<PixClaimView> {
               onRefresh: viewModel.loadContent,
               child: AnimatedBuilder(
                 animation: viewModel.loadingNotifier,
-                builder: (_, __) {
+                builder: (_, _) {
                   if (viewModel.isLoading) return const LoadingPlaceholder();
 
                   return _renderContent();
@@ -63,7 +63,10 @@ class _PixClaimViewState extends State<PixClaimView> {
       case PixClaimStatusEnum.pending_confirmation:
         return PixClaimPending(viewModel: viewModel);
       default:
-        return PixClaimNotInitialized(viewModel: viewModel, mainScreenContext: context);
+        return PixClaimNotInitialized(
+          viewModel: viewModel,
+          mainScreenContext: context,
+        );
     }
   }
 }

@@ -1,7 +1,9 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:sentry/sentry.dart';
 
+import '../../core/domain/entities/logger_metadata.dart';
 import '../../models/user_session.dart';
+import '../../shared/services/logger/logger_service.dart';
+import '../../shared/services/rum/rum_user_service.dart';
 import 'mobile_router.dart';
 
 abstract class SessionManagerProtocol {
@@ -44,28 +46,113 @@ class SessionManager extends SessionManagerProtocol {
         'token': map['token'],
         'crm': map['crm'],
         'avatar': map['avatar'],
-        'userId': map['id'],
+        'userId': map['userId'] ?? map['id'],
+        'id': map['userId'] ?? map['id'],
         'resetPassword': map['resetPassword'] == 'true',
       });
+
+      if (_user != null) {
+        RumUserService.instance.identifyUser(_user!);
+      }
     } on Exception catch (exception, stackTrace) {
-      await Sentry.captureException(exception, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar sessão',
+        error: exception,
+        metadata: LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'verify_session'},
+          response: {
+            'error_message': exception.toString(),
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
       await _secureStorage.deleteAll();
       _user = null;
+      RumUserService.instance.clearUser();
     }
   }
 
   @override
   Future<void> deleteSessionWithoutRedirect() async {
-    _user?.toMap().forEach((key, value) async {
-      await _secureStorage.delete(key: key);
-    });
+    try {
+      // Get all stored keys to ensure complete cleanup
+      final allKeys = await _secureStorage.readAll();
+      
+      // List of all possible session keys to delete
+      final sessionKeys = [
+        'token',
+        'refreshToken',
+        'id',
+        'userId',
+        'name',
+        'email',
+        'crm',
+        'avatar',
+        'resetPassword',
+      ];
+      
+      // Delete all known session keys
+      for (final key in sessionKeys) {
+        if (allKeys.containsKey(key)) {
+          await _secureStorage.delete(key: key);
+        }
+      }
+      
+      // Also delete any keys that exist in storage (catch-all)
+      for (final key in allKeys.keys) {
+        if (sessionKeys.contains(key) || 
+            key.contains('user') || 
+            key.contains('token') ||
+            key.contains('session')) {
+          await _secureStorage.delete(key: key);
+        }
+      }
 
-    _user = null;
+      RumUserService.instance.clearUser();
+
+      _user = null;
+      
+      LoggerService.debug(
+        'Sessão deletada completamente',
+        metadata: const LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'delete_session'},
+        ),
+      );
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao deletar sessão',
+        error: e,
+        metadata: const LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'delete_session'},
+        ),
+      );
+      // Force clear even if deletion fails
+      _user = null;
+      RumUserService.instance.clearUser();
+    }
   }
 
   @override
   Future<void> removeSession() async {
+    // Ensure complete cleanup before redirecting
     await deleteSessionWithoutRedirect();
+
+    // Double-check: Clear user reference
+    _user = null;
+    
+    // Ensure RUM user is cleared
+    RumUserService.instance.clearUser();
+
+    LoggerService.debug(
+      'Sessão removida e redirecionando para autenticação',
+      metadata: const LoggerMetadata(
+        resource: 'SessionManager',
+        additionalData: {'action': 'remove_session'},
+      ),
+    );
 
     MobileRouter.redirectToAuthentication();
   }
@@ -74,8 +161,14 @@ class SessionManager extends SessionManagerProtocol {
   Future<void> saveSession(UserSession user) async {
     _user = user;
 
-    user.toMap().forEach((key, value) async {
-      await _secureStorage.write(key: key, value: value.toString());
-    });
+    if (_user == null) return;
+
+    final map = user.toMap();
+
+    for (final entry in map.entries) {
+      await _secureStorage.write(key: entry.key, value: entry.value.toString());
+    }
+
+    RumUserService.instance.identifyUser(user);
   }
 }

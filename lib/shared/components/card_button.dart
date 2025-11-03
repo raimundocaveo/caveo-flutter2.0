@@ -104,7 +104,7 @@ class CardButton extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.lightBlue.withOpacity(0.4),
+                  color: AppColors.lightBlue.withAlpha(102),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(child: _icon),

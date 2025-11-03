@@ -1,5 +1,4 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../localization/localization.dart';
 import '../../../models/date_range.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/utils/date_format_utils.dart';
@@ -30,10 +29,12 @@ class ServiceListViewModel extends ServiceListProtocol {
   bool get isLoading => _isLoading;
 
   @override
-  String get recentServiceSubtitle => _mostRecentService?.cliente?.commercialName ?? '';
+  String get recentServiceSubtitle =>
+      _mostRecentService?.cliente?.commercialName ?? '';
 
   @override
-  String get recentServiceTitle => DateFormatUtils.yMMMMd(_mostRecentService?.data ?? '') ?? '';
+  String get recentServiceTitle =>
+      DateFormatUtils.yMMMMd(_mostRecentService?.data ?? '') ?? '';
 
   @override
   List<ServiceTypeItemViewModel> get serviceViewModels {
@@ -48,7 +49,7 @@ class ServiceListViewModel extends ServiceListProtocol {
   void loadContent() {
     _getRecentServices();
     _getServices();
-    EventTrigger.triggerEvent(event: Event.visualizou_servicos_listagem);
+    EventTrigger.triggerEvent(event: Event.visualizouServicosListagem);
   }
 
   @override
@@ -88,6 +89,7 @@ class ServiceListViewModel extends ServiceListProtocol {
       _monthlyService = services;
       _setIsLoading(false);
     }, failure: (error) {
+      onFailureGetMonthlyServices?.call(error.description);
       _setIsLoading(false);
     });
   }

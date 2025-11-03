@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../localization/localization.dart';
 import '../../../../models/date_range.dart';
 import '../../../../shared/utils/datetime_util.dart';
 import '../../../../support/extensions/date_time_formatter.dart';

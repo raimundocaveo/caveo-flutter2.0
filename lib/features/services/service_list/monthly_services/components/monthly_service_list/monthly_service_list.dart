@@ -16,7 +16,11 @@ abstract class MonthlyServiceListViewModelProtocol with ChangeNotifier {
 class MonthlyServiceList extends StatelessWidget {
   final MonthlyServiceListViewModelProtocol viewModel;
   final MonthlyServiceItemDelegate delegate;
-  const MonthlyServiceList({super.key, required this.viewModel, required this.delegate});
+  const MonthlyServiceList({
+    super.key,
+    required this.viewModel,
+    required this.delegate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +48,7 @@ class MonthlyServiceList extends StatelessWidget {
           ),
           AnimatedBuilder(
             animation: viewModel,
-            builder: ((_, __) {
+            builder: ((_, _) {
               if (viewModel.displayedServices.isEmpty) {
                 return SliverFillRemaining(
                   child: TextPlaceholder(title: l10n.emptyServiceListLabel),
@@ -52,18 +56,15 @@ class MonthlyServiceList extends StatelessWidget {
               }
 
               return SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (_, index) {
-                    return Container(
-                      margin: const EdgeInsets.symmetric(vertical: 20),
-                      child: MonthlyServiceItem(
-                        service: viewModel.displayedServices[index],
-                        delegate: delegate,
-                      ),
-                    );
-                  },
-                  childCount: viewModel.displayedServices.length,
-                ),
+                delegate: SliverChildBuilderDelegate((_, index) {
+                  return Container(
+                    margin: const EdgeInsets.symmetric(vertical: 20),
+                    child: MonthlyServiceItem(
+                      service: viewModel.displayedServices[index],
+                      delegate: delegate,
+                    ),
+                  );
+                }, childCount: viewModel.displayedServices.length),
               );
             }),
           ),

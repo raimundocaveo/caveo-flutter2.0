@@ -35,8 +35,8 @@ class OutlinedFilterButton extends StatelessWidget {
   }
 
   Color _selectColor() {
-    if (selectGroup == label) return ApplicationColors.green;
+  if (selectGroup == label) return ApplicationColors.green;
 
-    return ApplicationColors.grey.withOpacity(0.5);
+  return ApplicationColors.grey.withAlpha(128);
   }
 }

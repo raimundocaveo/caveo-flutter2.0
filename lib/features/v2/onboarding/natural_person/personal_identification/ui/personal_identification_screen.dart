@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
+import '../../../../../../shared/services/logger/logger.dart';
 import '../../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../../../../../../support/utils/event_trigger.dart';
@@ -25,29 +26,69 @@ class _PersonalIdentificationScreenState
   @override
   void initState() {
     super.initState();
-    viewModel =
-        Provider.of<PersonalIdentificationViewModel>(context, listen: false);
+
+    LoggerService.info(
+      'Tela de identificação pessoal inicializada',
+      metadata: const LoggerMetadata(
+        resource: 'PersonalIdentificationScreenV2',
+        additionalData: {'action': 'screen_init'},
+      ),
+    );
+
+    viewModel = Provider.of<PersonalIdentificationViewModel>(
+      context,
+      listen: false,
+    );
 
     viewModel.selectFileCommand.addListener(_listenable);
     viewModel.kycCommand.addListener(_listenableOCR);
   }
 
   void _listenable() {
-    if (viewModel.selectFileCommand.isSuccess) {
-      Navigator.of(context)
-          .pushNamed('/onboarding/personal_document/validating');
+    if (viewModel.selectFileCommand.value.isSuccess) {
+      Navigator.of(
+        context,
+      ).pushNamed('/onboarding/personal_document/validating');
+    }
+
+    if (viewModel.selectFileCommand.value.isFailure) {
+      LoggerService.error(
+        'Erro ao selecionar arquivo na identificação pessoal',
+        metadata: const LoggerMetadata(
+          resource: 'PersonalIdentificationScreenV2',
+          additionalData: {'action': 'select_file'},
+        ),
+      );
     }
   }
 
   void _listenableOCR() {
-    if (viewModel.kycCommand.isSuccess) {
-      Navigator.of(context)
-          .pushNamed('/onboarding/personal_document/validating/success');
+    if (viewModel.kycCommand.value.isSuccess) {
+      LoggerService.info(
+        'Validação de documento KYC realizada com sucesso',
+        metadata: const LoggerMetadata(
+          resource: 'PersonalIdentificationScreenV2',
+          additionalData: {'action': 'kyc_validation'},
+        ),
+      );
+
+      Navigator.of(
+        context,
+      ).pushNamed('/onboarding/personal_document/validating/success');
     }
 
-    if (viewModel.kycCommand.isFailure) {
-      EventTrigger.triggerEvent(event: Event.visualizou_modal_documento_erro);
+    if (viewModel.kycCommand.value.isFailure) {
+      LoggerService.error(
+        'Erro na validação de documento KYC',
+        metadata: const LoggerMetadata(
+          resource: 'PersonalIdentificationScreenV2',
+          additionalData: {'action': 'kyc_validation'},
+        ),
+      );
+
+      EventTrigger.triggerEvent(event: Event.visualizouModalDocumentoErro);
       showDefaultBottomSheet(
+        context: context,
         title: 'Falha ao validar o documento',
         iconPath: Constants.icRedClosePath,
         message: 'Houve um erro ao validar o documento. Tente novamente.',
@@ -83,10 +124,7 @@ class _PersonalIdentificationScreenState
         ),
       ),
       body: const Column(
-        children: [
-          PersonalDocumentVerificationWidget(),
-          SizedBox(height: 24),
-        ],
+        children: [PersonalDocumentVerificationWidget(), SizedBox(height: 24)],
       ),
       bottomNavigation: const _BottomNavigation(),
     );
@@ -107,27 +145,28 @@ class _BottomNavigation extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: ListenableBuilder(
-                listenable: viewModel.kycCommand,
-                builder: (context, snapshot) {
-                  return ButtonWidget(
-                    isLoading: viewModel.kycCommand.isRunning,
-                    onPressed: () {
-                      viewModel.kycCommand.execute();
-                    },
-                    text: 'Tirar foto do documento',
-                  );
-                }),
+              listenable: viewModel.kycCommand,
+              builder: (context, snapshot) {
+                return ButtonWidget(
+                  isLoading: viewModel.kycCommand.value.isRunning,
+                  onPressed: () {
+                    viewModel.kycCommand.execute();
+                  },
+                  text: 'Tirar foto do documento',
+                );
+              },
+            ),
           ),
           const SizedBox(height: 8),
           viewModel.isIdCard
               ? const SizedBox.shrink()
               : ListenableBuilder(
                   listenable: viewModel.selectFileCommand,
-                  builder: (_, __) {
+                  builder: (_, _) {
                     return SizedBox(
                       width: double.infinity,
                       child: ButtonWidget(
-                        isLoading: viewModel.selectFileCommand.isRunning,
+                        isLoading: viewModel.selectFileCommand.value.isRunning,
                         isFill: false,
                         onPressed: () {
                           showModalBottomSheet(
@@ -142,7 +181,7 @@ class _BottomNavigation extends StatelessWidget {
                       ),
                     );
                   },
-                )
+                ),
         ],
       ),
     );

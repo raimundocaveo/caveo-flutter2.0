@@ -43,10 +43,10 @@ class ApplicationThemes {
       elevation: 5,
       shape: CircleBorder(),
     ),
-    colorScheme: ColorScheme.fromSwatch()
-        .copyWith(background: ApplicationColors.white)
-        .copyWith(error: ApplicationColors.lightRed),
-    tabBarTheme: TabBarTheme(
+  colorScheme: ColorScheme.fromSwatch()
+    .copyWith(surface: ApplicationColors.white)
+    .copyWith(error: ApplicationColors.lightRed),
+    tabBarTheme: TabBarThemeData(
       labelColor: AppColors.blue01,
       labelPadding: const EdgeInsets.symmetric(horizontal: 20),
       indicatorColor: AppColors.baseBlue01,

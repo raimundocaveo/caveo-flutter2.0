@@ -38,7 +38,7 @@ class DefaultTextFormField extends StatelessWidget {
         _headerWidget,
         Text(
           hintText,
-          style: AppFonts.golosTextMedium(14, AppColors.greyHight.withOpacity(0.9)),
+          style: AppFonts.golosTextMedium(14, AppColors.greyHight.withAlpha(230)),
         ),
         const SizedBox(height: 8),
         TextFormField(

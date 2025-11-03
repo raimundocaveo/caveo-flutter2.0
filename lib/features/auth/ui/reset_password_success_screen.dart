@@ -5,21 +5,21 @@ import '../../../design-system/ui/button.dart';
 
 class ResetPasswordSuccessScreen extends StatefulWidget {
   final String? email;
-  const ResetPasswordSuccessScreen({Key? key, required this.email})
-      : super(key: key);
+
+  const ResetPasswordSuccessScreen({super.key, required this.email});
 
   @override
-  _ResetPasswordSuccessScreenState createState() =>
-      _ResetPasswordSuccessScreenState();
+  ResetPasswordSuccessScreenState createState() =>
+      ResetPasswordSuccessScreenState();
 }
 
-class _ResetPasswordSuccessScreenState
+class ResetPasswordSuccessScreenState
     extends State<ResetPasswordSuccessScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Navigator.popUntil(
             context,

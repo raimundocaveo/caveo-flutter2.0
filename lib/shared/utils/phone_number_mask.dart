@@ -15,8 +15,9 @@ class PhoneNumberMaskTextInputFormatter extends MaskTextInputFormatter {
     TextEditingValue newValue,
   ) {
     final mask = getMask();
-    if (!oldValue.text.isNotEmpty)
+    if (!oldValue.text.isNotEmpty) {
       return super.formatEditUpdate(oldValue, newValue);
+    }
 
     final numbers = newValue.text.replaceAll(RegExp('[^0-9]'), '');
 

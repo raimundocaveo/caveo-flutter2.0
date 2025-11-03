@@ -1,5 +1,5 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../../localization/localization.dart';
 import '../../../../models/tax.dart';
 import '../../../../support/utils/constants.dart';
 import '../../models/expansion_item.dart';

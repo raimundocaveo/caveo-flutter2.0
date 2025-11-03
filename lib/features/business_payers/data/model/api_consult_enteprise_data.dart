@@ -53,10 +53,11 @@ class ApiConsultEnterpriseListActivity {
   ApiConsultEnterpriseListActivity({required this.activities});
 
   factory ApiConsultEnterpriseListActivity.fromJson(List<dynamic> json) {
-    List<ApiConsultEnterpriseActivity> activities = json
+    final activities = json
         .map((activity) => ApiConsultEnterpriseActivity.fromJson(
             activity as Map<String, dynamic>))
         .toList();
+
     return ApiConsultEnterpriseListActivity(activities: activities);
   }
 }

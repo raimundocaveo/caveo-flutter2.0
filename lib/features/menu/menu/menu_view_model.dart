@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/services/logger/logger_service.dart';
 import '../../../support/utils/session_manager.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
 import '../../profile/uses_cases/profile_use_case.dart';
@@ -64,7 +64,6 @@ class MenuViewModel extends MenuProtocol {
     profileUserCase.execute(
       success: (profile) {
         _profile = profile;
-        // _switchValue = _company?.isProducing ?? true;
         _setIsLoading(isLoading: false);
       },
       failure: (error) {
@@ -147,8 +146,9 @@ class MenuViewModel extends MenuProtocol {
 
   //Private Methods
   Empresa? get _company {
-    if (_profile.enterprises?.isNotEmpty ?? false)
+    if (_profile.enterprises?.isNotEmpty ?? false) {
       return _profile.enterprises?.first;
+    }
   }
 
   void _setIsLoading({required bool isLoading}) {
@@ -165,18 +165,20 @@ class MenuViewModel extends MenuProtocol {
           accountStatusResponse == BankAccountStatusEnum.active;
       notifyListeners();
     } on DioException catch (e, stackTrace) {
-      final responseData = e.response?.data;
-
-      String? errorMessage;
-
-      if (responseData is Map<String, dynamic> &&
-          responseData.containsKey('message')) {
-        errorMessage = responseData['message'];
-      } else {
-        errorMessage = 'Unknown error occurred';
-      }
-
-      await Sentry.captureException(errorMessage, stackTrace: stackTrace);
+      LoggerService.error(
+        'Erro ao verificar se o usuário tem conta bancária',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'MenuViewModel',
+          additionalData: {'action': 'verify_if_user_has_banking_account'},
+          response: {
+            'error_message': e.response?.data?['message'] ??
+                'Erro ao verificar se o usuário tem conta bancária',
+            'status_code': e.response?.statusCode,
+            'stack_trace': stackTrace.toString(),
+          },
+        ),
+      );
     }
   }
 }

@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../design-system/tokens.dart';
 import '../../design-system/ui/button.dart';
-import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
-import '../styles/app_fonts.dart';
 import '../utils/localize.dart';
 
 class DefaultDialog extends StatelessWidget {

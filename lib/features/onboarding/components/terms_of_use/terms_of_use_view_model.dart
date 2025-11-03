@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../.env.dart' as env;
+import '../../../../config/config_provider.dart';
 import '../../../../shared/utils/launch_url.dart';
 import '../../models/step_form.dart';
 import '../../use_cases/sign_document_use_case.dart';
@@ -90,10 +90,8 @@ class TermsOfUseViewModel extends TermsOfUseViewModelProtocol {
 
   @override
   void didTapConditions() {
-    final conditionsUrl = kDebugMode
-        ? '${env.BASE_API_URL_STAGING}${stepForm.link}'
-        : '${env.BASE_API_URL_PRODUCTION}${stepForm.link}';
-
+    final conditionsUrl =
+        '${ConfigProvider.instance.baseAdminUrl}${stepForm.link}';
     LaunchUrl.launchInBrowser(conditionsUrl);
   }
 

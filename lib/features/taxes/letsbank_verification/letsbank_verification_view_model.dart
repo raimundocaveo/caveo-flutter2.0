@@ -1,5 +1,4 @@
-import 'package:flutter_gen/gen_l10n/localization.dart';
-
+import '../../../localization/localization.dart';
 import '../use_cases/send_sms_code_use_case.dart';
 import 'letsbank_verification_view_controller.dart';
 
@@ -41,9 +40,7 @@ class LetsbankVerificationViewModel extends LetsbankVerificationProtocol {
   }
 
   @override
-  void finishedCounterdown() {
-    //TODO : Add finishedCounterdown action
-  }
+  void finishedCounterdown() {}
 
   @override
   void updateCode(String code) {

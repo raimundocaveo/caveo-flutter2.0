@@ -16,6 +16,7 @@ final class EnterpriseOpeningRedirectHandler extends AbstractRedirectHandler
     if (data.cadastralStatus != regularizedEnterprise) {
       await MobileRouter.navigatorKey.currentState?.pushNamedAndRemoveUntil(
           RegistrationStepsViewController.route, (route) => false);
+      return; // Don't call super.handle() after redirecting
     }
 
     return super.handle(data);

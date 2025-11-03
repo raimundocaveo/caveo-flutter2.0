@@ -40,7 +40,8 @@ abstract class FormViewModelProtocol with ChangeNotifier {
   void setActiveButton();
 }
 
-class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget {
+class FormView<ViewModel extends FormViewModelProtocol>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const FormView({super.key, required this.viewModel});
@@ -49,7 +50,7 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: viewModel,
-      builder: (_, __) {
+      builder: (_, _) {
         return AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
           child: _bodyWidget(context),
@@ -105,7 +106,10 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
                     children: [
                       Text(
                         viewModel.title,
-                        style: AppFonts.golosTextSemiBold(18, AppColors.darkGrey),
+                        style: AppFonts.golosTextSemiBold(
+                          18,
+                          AppColors.darkGrey,
+                        ),
                       ),
                       const SizedBox(height: 20),
                       _descriptionFieldWidget(),
@@ -126,7 +130,10 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
           Align(
             alignment: Alignment.bottomCenter,
             child: CustomPaint(
-              size: Size(_getWidthScreen(context), _getOneQuarterHeight(context)),
+              size: Size(
+                _getWidthScreen(context),
+                _getOneQuarterHeight(context),
+              ),
               painter: CustomPainterProgressIndicator(
                 progressPercentage: viewModel.progressFormValue,
               ),
@@ -136,7 +143,10 @@ class FormView<ViewModel extends FormViewModelProtocol> extends StatelessWidget 
             alignment: Alignment.bottomCenter,
             child: CustomPaint(
               painter: CustomPainterSemiCircle(),
-              size: Size(_getWidthScreen(context), _getOneQuarterHeight(context)),
+              size: Size(
+                _getWidthScreen(context),
+                _getOneQuarterHeight(context),
+              ),
             ),
           ),
           Positioned(

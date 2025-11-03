@@ -13,7 +13,6 @@ class DocumentImageViewer extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         showDialog(
-          barrierDismissible: true,
           context: context,
           builder: (context) => Dialog(
             backgroundColor: Colors.transparent,

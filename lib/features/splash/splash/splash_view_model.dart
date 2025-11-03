@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 
@@ -9,6 +8,7 @@ import '../../../shared/services/storage_service.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/force_update.dart';
 import '../../../support/utils/session_manager.dart';
+import '../../permissions/ui/viewmodel/permissions_viewmodel.dart';
 import '../../terms/repositories/terms_repository.dart';
 import 'splash_view_controller.dart';
 
@@ -16,10 +16,12 @@ class SplashViewModel extends SplashProtocol {
   final SessionManagerProtocol sessionManager;
 
   late final TermsRepository termsRepository;
+  late final PermissionsViewModel permissionsViewModel;
 
   SplashViewModel({
     required this.sessionManager,
     required this.termsRepository,
+    required this.permissionsViewModel,
   });
 
   @override

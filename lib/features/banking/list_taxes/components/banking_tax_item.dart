@@ -3,6 +3,7 @@ import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 import 'package:intl/intl.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/double_formatter.dart';
+import '../../../../support/extensions/general_extensions.dart';
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
@@ -22,22 +23,23 @@ class BankingTaxItem extends StatefulWidget {
   });
 
   @override
-  _BankingTaxItemState createState() => _BankingTaxItemState();
+  BankingTaxItemState createState() => BankingTaxItemState();
 }
 
-class _BankingTaxItemState extends State<BankingTaxItem> {
+class BankingTaxItemState extends State<BankingTaxItem> {
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: () {
-          if (widget.tax?.id != null) {
+          if (widget.tax.id.isNotNull()) {
             widget.onPressed?.call(widget.tax.id);
             return;
           }
 
           showDefaultBottomSheet(
+            context: context,
             title: 'Erro ao buscar detalhes do imposto',
             iconPath: Constants.icRedClosePath,
             message:
@@ -47,15 +49,14 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
             height: 350,
           );
         },
-        splashColor: _renderStatusColor().withOpacity(0.1),
-        highlightColor: _renderStatusColor().withOpacity(0.05),
+        splashColor: _renderStatusColor().withValues(alpha: (0.1 * 255)),
+        highlightColor: _renderStatusColor().withValues(alpha: (0.05 * 255)),
         borderRadius: BorderRadius.circular(4),
         child: Container(
         decoration: const BoxDecoration(
           border: Border(
             bottom: BorderSide(
               color: AppColors.baseDivider,
-              width: 1,
             ),
           ),
         ),
@@ -71,7 +72,7 @@ class _BankingTaxItemState extends State<BankingTaxItem> {
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: AppColors.baseDivider,
-                    width: 1,
+                   
                   ),
                 ),
                 child: Center(
@@ -154,25 +155,22 @@ String _renderDescriptionText() {
   }
 
   Widget _renderRight() {
-    return Padding(
-      padding: const EdgeInsets.only(right: 0),
-      child: Row(
-        children: [
-          Text(
-            widget.tax.value.toDouble().toMoney(),
-            style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
+    return Row(
+      children: [
+        Text(
+          widget.tax.value.toDouble().toMoney(),
+          style: AppFonts.golosTextRegular(14, AppColors.baseGrayTitle),
+        ),
+        const SizedBox(width: 4),
+        const Padding(
+          padding: EdgeInsets.only(left: 12),
+          child: SvgIcon(
+            icon: SvgIconData(Constants.icAngleRight),
+            size: 12,
+            color: AppColors.baseGrayWithOpactity,
           ),
-          const SizedBox(width: 4),
-          const Padding(
-            padding: EdgeInsets.only(left: 12),
-            child: SvgIcon(
-              icon: SvgIconData(Constants.icAngleRight),
-              size: 12,
-              color: AppColors.baseGrayWithOpactity,
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

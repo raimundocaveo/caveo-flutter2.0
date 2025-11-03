@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/localization.dart';
 
+import '../../../localization/localization.dart';
 import '../../../models/tax.dart';
 import '../../../shared/components/dots_separator.dart';
 import '../../../shared/components/rounded_button.dart';
@@ -51,16 +51,14 @@ class TaxDetailsView extends StatelessWidget {
       title: viewModel.l10n.ticketCode,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
 
           return Column(
             children: [
               Expanded(
                 flex: 2,
-                child: SingleChildScrollView(
-                  child: _buildInformations(),
-                ),
+                child: SingleChildScrollView(child: _buildInformations()),
               ),
               Expanded(
                 child: Column(
@@ -102,7 +100,7 @@ class TaxDetailsView extends StatelessWidget {
               Text(
                 viewModel.price,
                 style: AppFonts.golosTextRegular(16, AppColors.blue01),
-              )
+              ),
             ],
           ),
         ),
@@ -119,16 +117,22 @@ class TaxDetailsView extends StatelessWidget {
               ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: viewModel.statusColor,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   viewModel.statusName,
-                  style: AppFonts.golosTextMedium(14, viewModel.statusNameColor),
+                  style: AppFonts.golosTextMedium(
+                    14,
+                    viewModel.statusNameColor,
+                  ),
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -147,7 +151,7 @@ class TaxDetailsView extends StatelessWidget {
               Text(
                 viewModel.issuer,
                 style: AppFonts.golosTextRegular(16, AppColors.grey),
-              )
+              ),
             ],
           ),
         ),
@@ -171,7 +175,7 @@ class TaxDetailsView extends StatelessWidget {
           ),
         ),
         const Divider(),
-        _billCode()
+        _billCode(),
       ],
     );
   }
@@ -221,7 +225,7 @@ class TaxDetailsView extends StatelessWidget {
             viewModel.l10n.taxDownloadLabel,
             style: AppFonts.golosTextMedium(16, AppColors.green),
           ),
-        )
+        ),
       ],
     ).visibility(viewModel.isPending);
   }
@@ -246,7 +250,7 @@ class TaxDetailsView extends StatelessWidget {
             isEnabled: isCopyEnable,
             billCode: viewModel.billCode,
             didTapCopyBillCode: viewModel.didTapCopyBillCode,
-          )
+          ),
         ],
       ),
     );
@@ -263,11 +267,12 @@ class TaxDetailsView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: RoundedButton(
-      label: 'Recalcular Boleto',
-      onPressed: () => viewModel.recalculateTaxes(viewModel.tax.id),
-      flatBorderColor: AppColors.green,
-      flatTextColor: AppColors.white,
-      loading: viewModel.isRecalculating
-    ).visibility(viewModel.isExpired));
+        label: 'Recalcular Boleto',
+        onPressed: () => viewModel.recalculateTaxes(viewModel.tax.id),
+        flatBorderColor: AppColors.green,
+        flatTextColor: AppColors.white,
+        loading: viewModel.isRecalculating,
+      ).visibility(viewModel.isExpired),
+    );
   }
 }

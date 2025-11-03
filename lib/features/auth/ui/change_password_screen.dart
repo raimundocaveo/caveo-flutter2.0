@@ -10,24 +10,28 @@ class ChangePasswordScreen extends StatefulWidget {
   final String? temporaryPassword;
   final bool? isNewPasswordRequired;
   const ChangePasswordScreen(
-      {Key? key, required this.email, required this.session, required this.otp, this.temporaryPassword, this.isNewPasswordRequired = false})
-      : super(key: key);
+      {super.key,
+      required this.email,
+      required this.session,
+      required this.otp,
+      this.temporaryPassword,
+      this.isNewPasswordRequired = false});
 
   @override
-  _ChangePasswordScreenState createState() => _ChangePasswordScreenState();
+  ChangePasswordScreenState createState() => ChangePasswordScreenState();
 }
 
-class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
+class ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   void initState() {
-    super.initState();  
+    super.initState();
     if (widget.isNewPasswordRequired == true) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacementNamed(
           context,
           '/change-password/success',
           arguments: {
-            'otp': false, 
+            'otp': false,
             'email': widget.email,
             'session': widget.session,
             'temporaryPassword': widget.temporaryPassword,
@@ -40,11 +44,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    
     if (widget.isNewPasswordRequired == true) {
       return PopScope(
         canPop: false,
-        onPopInvoked: (didPop) {
+        onPopInvokedWithResult: (didPop, result) {
           if (didPop) {
             Navigator.popUntil(
               context,
@@ -69,7 +72,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           Navigator.popUntil(
             context,
@@ -108,7 +111,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             'email': widget.email,
                             'session': widget.session,
                             'temporaryPassword': widget.temporaryPassword,
-                            'isNewPasswordRequired': widget.isNewPasswordRequired,
+                            'isNewPasswordRequired':
+                                widget.isNewPasswordRequired,
                           },
                         ),
                       ),

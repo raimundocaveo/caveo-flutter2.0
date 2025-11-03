@@ -1,6 +1,6 @@
 import 'package:result_dart/result_dart.dart';
 
-import '../../../../.env.dart' as env;
+import '../../../../config/config_provider.dart';
 import '../../../../shared/services/v2/async_http_client.dart';
 import '../../domain/entity/location.dart';
 import '../../domain/services/get_geolocation_service.dart';
@@ -26,8 +26,9 @@ class GeolocatorServiceImpl implements GetGeolocationService {
   }
 
   AsyncResult<Location> getIpInfo() async {
-    final response = await _httpClient.get('https://ipinfo.io/json?token=${env.IP_INFO_TOKEN}');
-    
+    final response = await _httpClient.get(
+        'https://ipinfo.io/json?token=${ConfigProvider.instance.ipInfoToken}');
+
     if (response.isError()) {
       return Failure(Exception('Erro ao buscar geolocalização'));
     }

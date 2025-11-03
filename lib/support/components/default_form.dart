@@ -46,11 +46,11 @@ class DefaultForm extends StatelessWidget {
             hintStyle: AppFonts.golosTextRegular(14, AppColors.lightGrey04),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: BorderSide(color: AppColors.lightGrey04.withOpacity(0.5)),
+              borderSide: BorderSide(color: AppColors.lightGrey04.withAlpha(128)),
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30),
-              borderSide: BorderSide(color: AppColors.blueHight.withOpacity(0.5)),
+              borderSide: BorderSide(color: AppColors.blueHight.withAlpha(128)),
             ),
           ),
         ),

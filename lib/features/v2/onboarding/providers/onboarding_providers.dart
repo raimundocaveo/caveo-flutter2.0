@@ -29,7 +29,8 @@ class OnboardingProviders {
         create: (context) => HelpButtonViewModel(),
       ),
       Provider<AsyncHttpClient>(
-        create: (context) => AsyncHttpClient(authStorage: context.read<AuthStorage>()),
+        create: (context) =>
+            AsyncHttpClient(authStorage: context.read<AuthStorage>()),
       ),
       Provider<AsyncHttpClientPainelAdmin>(
         create: (context) => AsyncHttpClientPainelAdmin(

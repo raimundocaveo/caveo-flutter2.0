@@ -78,7 +78,7 @@ class _EditComplementaryDataLocalScreenState
                 ListenableBuilder(
                   listenable: viewModel.citiesCommand,
                   builder: (context, child) {
-                    if (viewModel.citiesCommand.isRunning) {
+                    if (viewModel.citiesCommand.value.isRunning) {
                       return const Center(child: CircularProgressIndicator());
                     }
 

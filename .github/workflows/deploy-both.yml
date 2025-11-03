@@ -1,0 +1,113 @@
+name: Deploy Both Platforms
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_type:
+        description: 'Version bump type'
+        required: true
+        type: choice
+        options:
+          - minor
+          - major
+          - patch
+      flavor:
+        description: 'Build flavor'
+        required: true
+        type: choice
+        options:
+          - local
+          - develop
+          - sandbox
+          - staging
+          - production
+      platform:
+        description: 'Platform to deploy'
+        required: true
+        type: choice
+        options:
+          - both
+          - ios-only
+          - android-only
+      android_track:
+        description: 'Android Play Store track (required if deploying Android)'
+        required: false
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+        default: 'internal'
+      skip_upload:
+        description: 'Skip upload (build only)'
+        required: false
+        type: boolean
+        default: false
+
+env:
+  FLUTTER_VERSION: '3.24.0'
+  AWS_REGION: 'us-east-1'
+
+jobs:
+  deploy-ios:
+    name: Deploy iOS
+    if: inputs.platform == 'both' || inputs.platform == 'ios-only'
+    uses: ./.github/workflows/deploy-ios.yml
+    with:
+      version_type: ${{ inputs.version_type }}
+      flavor: ${{ inputs.flavor }}
+      skip_upload: ${{ inputs.skip_upload }}
+    secrets: inherit
+
+  deploy-android:
+    name: Deploy Android
+    if: inputs.platform == 'both' || inputs.platform == 'android-only'
+    uses: ./.github/workflows/deploy-android.yml
+    with:
+      version_type: ${{ inputs.version_type }}
+      flavor: ${{ inputs.flavor }}
+      track: ${{ inputs.android_track }}
+      skip_upload: ${{ inputs.skip_upload }}
+    secrets: inherit
+
+  summary:
+    name: Deployment Summary
+    needs: [deploy-ios, deploy-android]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check deployment results
+        run: |
+          echo "=========================================="
+          echo "🚀 Deployment Summary"
+          echo "=========================================="
+          echo "Platform:      ${{ inputs.platform }}"
+          echo "Flavor:        ${{ inputs.flavor }}"
+          echo "Version Type:  ${{ inputs.version_type }}"
+          echo ""
+          
+          if [[ "${{ inputs.platform }}" == "both" ]] || [[ "${{ inputs.platform }}" == "ios-only" ]]; then
+            if [[ "${{ needs.deploy-ios.result }}" == "success" ]]; then
+              echo "✅ iOS deployment successful"
+            else
+              echo "❌ iOS deployment failed"
+            fi
+          fi
+          
+          if [[ "${{ inputs.platform }}" == "both" ]] || [[ "${{ inputs.platform }}" == "android-only" ]]; then
+            if [[ "${{ needs.deploy-android.result }}" == "success" ]]; then
+              echo "✅ Android deployment successful"
+            else
+              echo "❌ Android deployment failed"
+            fi
+          fi
+          
+          echo "=========================================="
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "⚠️ One or more deployments failed. Check the logs above."
+          exit 1
+

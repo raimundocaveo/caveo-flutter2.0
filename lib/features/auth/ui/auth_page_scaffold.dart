@@ -8,13 +8,13 @@ class AuthPageScaffold extends StatelessWidget {
   final void Function()? onBack;
 
   const AuthPageScaffold({
-    Key? key,
+    super.key,
     required this.body,
     this.footer,
     this.floatingActionButton,
     this.resizeToAvoidBottomInset = false,
     this.onBack,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

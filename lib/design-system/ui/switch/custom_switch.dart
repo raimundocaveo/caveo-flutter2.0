@@ -12,12 +12,12 @@ class CustomSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Switch(
       value: value,
-      activeColor: Tokens.colors.lightBackground.s50,
+      activeThumbColor: Tokens.colors.lightBackground.s50,
       activeTrackColor: Tokens.colors.brandGreen.s500,
       inactiveThumbColor: Tokens.colors.darkBackground.s500,
       inactiveTrackColor: Tokens.colors.lightBackground.s500,
-      trackOutlineColor: MaterialStateProperty.resolveWith((states) {
-        if (states.contains(MaterialState.selected)) {
+      trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
           return Tokens.colors.brandGreen.s500;
         }
         return Tokens.colors.darkBackground.s500;

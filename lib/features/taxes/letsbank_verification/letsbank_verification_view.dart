@@ -22,7 +22,10 @@ abstract class LetsbankVerificationViewModelProtocol with ChangeNotifier {
   void updateCode(String code);
 }
 
-class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelProtocol> extends StatelessWidget {
+class LetsbankVerificationView<
+  ViewModel extends LetsbankVerificationViewModelProtocol
+>
+    extends StatelessWidget {
   final ViewModel viewModel;
 
   const LetsbankVerificationView({super.key, required this.viewModel});
@@ -35,7 +38,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
       title: l10n.taxes,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const TextAnimationPlaceholder();
 
           return Padding(
@@ -53,10 +56,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                   Text(
                     l10n.taxVerificationSmsMessage,
                     textAlign: TextAlign.left,
-                    style: AppFonts.golosTextSemiBold(
-                      16,
-                      AppColors.darkGrey,
-                    ),
+                    style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey),
                   ),
                   const SizedBox(height: 40),
                   Padding(
@@ -78,10 +78,7 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                         borderRadius: BorderRadius.circular(40),
                       ),
                     ),
-                    style: AppFonts.golosTextRegular(
-                      18,
-                      AppColors.lightGrey02,
-                    ),
+                    style: AppFonts.golosTextRegular(18, AppColors.lightGrey02),
                   ),
                   const SizedBox(height: 24),
                   Text.rich(
@@ -97,7 +94,9 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                           ),
                         ),
                         WidgetSpan(
-                          child: Counterdown(onFinishedTimer: viewModel.finishedCounterdown),
+                          child: Counterdown(
+                            onFinishedTimer: viewModel.finishedCounterdown,
+                          ),
                         ),
                         WidgetSpan(
                           child: Text(
@@ -115,7 +114,6 @@ class LetsbankVerificationView<ViewModel extends LetsbankVerificationViewModelPr
                   const Spacer(),
                   SafeArea(
                     child: RoundedButton(
-                      flat: true,
                       flatColor: AppColors.green,
                       label: l10n.taxConfirmPaymentLabel,
                       onPressed: viewModel.didTapConfirm,

@@ -55,14 +55,14 @@ class _NpsViewState extends State<NpsView> {
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
 
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
         widget.viewModel.didTapBack();
-        return false;
       },
       child: ListenableBuilder(
         listenable: widget.viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           return Scaffold(
             backgroundColor: AppColors.lightGrey03,
             appBar: AppBar(
@@ -111,7 +111,9 @@ class _NpsViewState extends State<NpsView> {
                           height: 304,
                           color: AppColors.white,
                           padding: const EdgeInsets.all(16),
-                          child: const SvgViewer(assetPath: Constants.imgEvaluatePath),
+                          child: const SvgViewer(
+                            assetPath: Constants.imgEvaluatePath,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 32),
@@ -122,7 +124,10 @@ class _NpsViewState extends State<NpsView> {
                           children: [
                             Text(
                               l10n.npsNpsDescriptionLabel,
-                              style: AppFonts.golosTextRegular(15, AppColors.grey),
+                              style: AppFonts.golosTextRegular(
+                                15,
+                                AppColors.grey,
+                              ),
                             ),
                             const SizedBox(height: 16),
                             Slider(
@@ -134,19 +139,31 @@ class _NpsViewState extends State<NpsView> {
                               onChanged: widget.viewModel.onNpsChanged,
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: List.generate(11, (index) => Text('$index')),
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: List.generate(
+                                  11,
+                                  (index) => Text('$index'),
+                                ),
                               ),
                             ),
                             Visibility(
                               visible: widget.viewModel.npsErrorText.isNotEmpty,
                               child: Padding(
-                                padding: const EdgeInsets.only(top: 16, left: 16),
+                                padding: const EdgeInsets.only(
+                                  top: 16,
+                                  left: 16,
+                                ),
                                 child: Text(
                                   widget.viewModel.npsErrorText,
-                                  style: AppFonts.golosTextRegular(15, AppColors.red),
+                                  style: AppFonts.golosTextRegular(
+                                    15,
+                                    AppColors.red,
+                                  ),
                                 ),
                               ),
                             ),
@@ -155,7 +172,10 @@ class _NpsViewState extends State<NpsView> {
                             const SizedBox(height: 16),
                             Text(
                               l10n.npsCommentDescriptionLabel,
-                              style: AppFonts.golosTextRegular(15, AppColors.grey),
+                              style: AppFonts.golosTextRegular(
+                                15,
+                                AppColors.grey,
+                              ),
                             ),
                             const SizedBox(height: 16),
                             TextFormField(
@@ -163,18 +183,27 @@ class _NpsViewState extends State<NpsView> {
                               onChanged: widget.viewModel.onCommentChanged,
                               decoration: InputDecoration(
                                 hintText: l10n.npsCommentInputHint,
-                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 16,
+                                  horizontal: 20,
+                                ),
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(color: AppColors.grey),
+                                  borderSide: const BorderSide(
+                                    color: AppColors.grey,
+                                  ),
                                 ),
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(color: AppColors.lightGrey),
+                                  borderSide: const BorderSide(
+                                    color: AppColors.lightGrey,
+                                  ),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(color: AppColors.blueHight),
+                                  borderSide: const BorderSide(
+                                    color: AppColors.blueHight,
+                                  ),
                                 ),
                               ),
                             ),
@@ -183,12 +212,14 @@ class _NpsViewState extends State<NpsView> {
                               label: l10n.npsSendInputLabel,
                               onPressed: widget.viewModel.didTapSend,
                               isLoading: widget.viewModel.isLoading,
-                              backgroundColor: widget.viewModel.hasNotAnswered ? AppColors.grey03 : AppColors.blue,
+                              backgroundColor: widget.viewModel.hasNotAnswered
+                                  ? AppColors.grey03
+                                  : AppColors.blue,
                             ),
                             const SizedBox(height: 24),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -205,6 +236,7 @@ class _NpsViewState extends State<NpsView> {
 
     widget.viewModel.onFailure = (error) {
       showDefaultBottomSheet(
+        context: context,
         height: 440,
         message: error,
         title: l10n.alertTryAgainLaterTitle,
@@ -216,6 +248,7 @@ class _NpsViewState extends State<NpsView> {
 
     widget.viewModel.onSuccess = () {
       showDefaultBottomSheet(
+        context: context,
         height: 328,
         title: l10n.alertNpsSuccessTitleLabel,
         iconPath: Constants.icSuccessInvoicingPath,
@@ -233,6 +266,7 @@ class _NpsViewState extends State<NpsView> {
     final l10n = Localize.instance.l10n;
 
     showDefaultBottomSheet(
+      context: context,
       height: 480,
       svgHeight: 216,
       hasDeleteButton: true,

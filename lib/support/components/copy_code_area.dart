@@ -27,15 +27,15 @@ class CopyBarcodeArea extends StatelessWidget {
     return InkWell(
       onTap: isEnabled ? didTapCopyBillCode : null,
       child: DottedBorder(
-        color: isEnabled ? AppColors.baseBlue01 : AppColors.transparent,
-        dashPattern: const [8, 4],
-        borderType: BorderType.RRect,
-        radius: const Radius.circular(8),
+        // color: isEnabled ? AppColors.baseBlue01 : AppColors.transparent,
+        // dashPattern: const [8, 4],
+        // borderType: BorderType.RRect,
+        // radius: const Radius.circular(8),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: Container(
             decoration: BoxDecoration(
-              color: isEnabled ? AppColors.blue01.withOpacity(0.051) : AppColors.whiteGrey12,
+              color: isEnabled ? AppColors.blue01.withAlpha(13) : AppColors.whiteGrey12,
             ),
             child: Padding(
               padding: const EdgeInsets.all(16),

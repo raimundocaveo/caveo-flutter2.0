@@ -36,7 +36,7 @@ class ExtractView extends StatelessWidget {
       title: l10n.extractsTitle,
       body: AnimatedBuilder(
         animation: viewModel,
-        builder: (_, __) {
+        builder: (_, _) {
           if (viewModel.isLoading) return const LoadingPlaceholder();
           return Column(
             children: [
@@ -55,7 +55,7 @@ class ExtractView extends StatelessWidget {
                   style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
                 ),
               ),
-              Expanded(child: _buildList())
+              Expanded(child: _buildList()),
             ],
           );
         },
@@ -78,23 +78,20 @@ class ExtractView extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverList(
-          delegate: SliverChildBuilderDelegate(
-            (context, index) {
-              final item = viewModel.transactions[index];
-              return Column(
-                children: [
-                  ExtractItem(
-                    date: item.date.formatDateString(),
-                    type: item.type,
-                    title: item.title,
-                    value: item.value.toMoney(),
-                  ),
-                  const Divider(),
-                ],
-              );
-            },
-            childCount: viewModel.transactions.length,
-          ),
+          delegate: SliverChildBuilderDelegate((context, index) {
+            final item = viewModel.transactions[index];
+            return Column(
+              children: [
+                ExtractItem(
+                  date: item.date.formatDateString(),
+                  type: item.type,
+                  title: item.title,
+                  value: item.value.toMoney(),
+                ),
+                const Divider(),
+              ],
+            );
+          }, childCount: viewModel.transactions.length),
         ),
       ],
     );

@@ -46,20 +46,19 @@ final List<HomeItems> items = [
         'Acesse sua plataforma de conteúdo exclusiva para clientes Caveo.',
     imageUrl: Constants.icCaveoCommunity,
     link: 'https://caveo.themembers.com.br',
-  )
+  ),
 ];
 
 class _HomeMainContentState extends State<HomeMainContent> {
   @override
   Widget build(BuildContext context) {
     final pixLabel = widget.vm.hasPixKey ? 'Fazer Pix' : 'Cadastrar Pix';
-    final statementLabel =
-        widget.vm.userHasBankingAccount ? 'Ver extrato' : 'Abrir conta PJ';
+    final statementLabel = widget.vm.userHasBankingAccount
+        ? 'Ver extrato'
+        : 'Abrir conta PJ';
 
     return Container(
-      decoration: BoxDecoration(
-        color: Tokens.colors.neutral.s50,
-      ),
+      decoration: BoxDecoration(color: Tokens.colors.neutral.s50),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -90,16 +89,14 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 onPressed: widget.vm.didTapServices,
               ),
               HomeActionData(
-                  label: 'Ver relatórios',
-                  iconAssetPath: Constants.reportsIcon,
-                  onPressed: widget.vm.didTapMonthlyReport,
-                  isVisible: !widget.vm.userHasActiveBankingAccount),
+                label: 'Ver relatórios',
+                iconAssetPath: Constants.reportsIcon,
+                onPressed: widget.vm.didTapMonthlyReport,
+                isVisible: !widget.vm.userHasActiveBankingAccount,
+              ),
             ],
           ),
-          Divider(
-            color: Tokens.colors.neutral.s200,
-            thickness: 1,
-          ),
+          Divider(color: Tokens.colors.neutral.s200, thickness: 1),
           Visibility(
             visible: widget.vm.userHasActiveBankingAccount,
             child: HomeActionSection(
@@ -127,7 +124,8 @@ class _HomeMainContentState extends State<HomeMainContent> {
                       icon: Constants.simulatorIcon,
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
-                            builder: (_) => const TaxSimulatorPage()),
+                          builder: (_) => const TaxSimulatorPage(),
+                        ),
                       ),
                     ),
                   _ExpandedButton(
@@ -172,35 +170,28 @@ class _HomeMainContentState extends State<HomeMainContent> {
                   ),
                 ),
                 Visibility(
-                  visible: !widget.vm.userHasActiveBankingAccount && widget.vm.userHasBankingAccount,
+                  visible:
+                      !widget.vm.userHasActiveBankingAccount &&
+                      widget.vm.userHasBankingAccount,
                   child: _ExpandedButton(
                     title: 'Pix',
                     icon: Constants.pixIcon,
                     onTap: widget.vm.didTapTransfers,
                   ),
                 ),
-              ].separated(
-                SizedBox(height: Tokens.spacing.s12),
-              ),
+              ].separated(SizedBox(height: Tokens.spacing.s12)),
             ),
           ).visibility(!widget.vm.userHasActiveBankingAccount),
-          Divider(
-            color: Tokens.colors.neutral.s200,
-            thickness: 1,
-          ),
+          Divider(color: Tokens.colors.neutral.s200, thickness: 1),
           Visibility(
             visible: RemoteConfigProvider.instance.getBoolean(
               RemoteConfigValues.descubraMais.valueKey,
             ),
             child: HomeActionSection(
-              padding: EdgeInsets.only(
-                bottom: Tokens.spacing.s20,
-              ),
+              padding: EdgeInsets.only(bottom: Tokens.spacing.s20),
               title: 'Descubra mais',
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxHeight: 146,
-                ),
+                constraints: const BoxConstraints(maxHeight: 146),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: EdgeInsets.only(
@@ -210,7 +201,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                   ),
                   physics: const ClampingScrollPhysics(),
                   itemCount: items.length,
-                  separatorBuilder: (_, __) =>
+                  separatorBuilder: (_, _) =>
                       SizedBox(width: Tokens.spacing.s12),
                   itemBuilder: (_, index) => SizedBox(
                     width: 330,
@@ -219,9 +210,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                       subtitle: items[index].subtitle,
                       imageUrl: items[index].imageUrl,
                       onTap: () => {
-                        widget.vm.didTapDiscoverMore(
-                          items[index].link,
-                        )
+                        widget.vm.didTapDiscoverMore(items[index].link),
                       },
                     ),
                   ),

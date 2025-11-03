@@ -1,7 +1,10 @@
 import 'package:result_dart/result_dart.dart';
+
 import '../../../domain/entities/user.entity.dart';
+import '../../../shared/services/logger/logger.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/utils/session_manager.dart';
+import '../domain/validators/user_session_validator.dart';
 import 'auth_storage.dart';
 
 class AuthStorageImpl implements AuthStorage {
@@ -17,16 +20,34 @@ class AuthStorageImpl implements AuthStorage {
       final result = _sessionManager.user;
 
       if (result == null) {
-        return Failure(Exception('User not found'));
+        return Failure(Exception('Usuário não encontrado'));
       }
 
-      if (result.userId == null ||
-          result.name == null ||
-          result.email == null ||
-          result.token == null ||
-          result.crm == null ||
-          result.avatar == null) {
-        return Failure(Exception('Incomplete user data'));
+      final validator = UserSessionValidator();
+
+      final validationResult = validator.validate(result);
+
+      if (!validationResult.isValid) {
+        final validationErrors = validationResult.exceptions
+            .map((e) => '${e.key}: ${e.message}')
+            .toList();
+
+        LoggerService.error(
+          'Dados incompletos do usuário no armazenamento',
+          metadata: LoggerMetadata(
+            resource: 'AuthStorageImpl',
+            additionalData: {'action': 'get_user'},
+            response: {
+              'validation_errors': validationErrors,
+            },
+          ),
+        );
+
+        return Failure(
+          Exception(
+            'Dados incompletos do usuário: ${validationErrors.join(', ')}',
+          ),
+        );
       }
 
       final user = LoggedUser(
@@ -40,9 +61,33 @@ class AuthStorageImpl implements AuthStorage {
         refreshToken: result.refreshToken,
       );
 
+      LoggerService.info(
+        'Usuário recuperado com sucesso do armazenamento',
+        metadata: LoggerMetadata(
+          resource: 'AuthStorageImpl',
+          userId: user.id,
+          additionalData: {'action': 'get_user'},
+          response: {
+            'email': user.email,
+            'userName': user.name,
+          },
+        ),
+      );
+
       return Success(user);
-    } on Exception {
-      return Failure(Exception('Error getting user'));
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao obter usuário do armazenamento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'AuthStorageImpl',
+          additionalData: {'action': 'get_user'},
+          response: {
+            'error': e.toString(),
+          },
+        ),
+      );
+      return Failure(Exception('Erro ao obter usuário'));
     }
   }
 
@@ -56,37 +101,87 @@ class AuthStorageImpl implements AuthStorage {
             key: entry.key, value: entry.value.toString());
       }
 
-      // await _sessionManager.saveSession(UserSession.fromMap({
-      //   'crm': userMap['crm'],
-      //   'name': userMap['name'],
-      //   'avatar': userMap['avatar'],
-      //   'email': userMap['email'],
-      //   'token': userMap['token'],
-      //   'refreshToken': userMap['refreshToken'],
-      //   'id': userMap['id'].toString(),
-      //   'resetPassword': userMap['resetPassword']
-      // }));
+      LoggerService.info(
+        'Usuário salvo com sucesso no armazenamento',
+        metadata: LoggerMetadata(
+          resource: 'AuthStorageImpl',
+          userId: user.id,
+          request: {
+            'email': user.email,
+            'userName': user.name,
+          },
+          additionalData: {
+            'action': 'save_user',
+          },
+        ),
+      );
 
       return Success(user);
-    } on Exception {
-      return Failure(Exception('Error saving user'));
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao salvar usuário no armazenamento',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'AuthStorageImpl',
+          userId: user.id,
+          request: {
+            'email': user.email,
+            'userName': user.name,
+          },
+          additionalData: {
+            'action': 'save_user',
+          },
+        ),
+      );
+      return Failure(Exception('Erro ao salvar usuário'));
     }
   }
 
   @override
   AsyncResult<Unit> deleteUser() async {
     try {
-      await _storageService.deleteSecureValue(key: 'token');
-      await _storageService.deleteSecureValue(key: 'refreshToken');
-      await _storageService.deleteSecureValue(key: 'id');
-      await _storageService.deleteSecureValue(key: 'name');
-      await _storageService.deleteSecureValue(key: 'email');
-      await _storageService.deleteSecureValue(key: 'crm');
-      await _storageService.deleteSecureValue(key: 'avatar');
-      await _storageService.deleteSecureValue(key: 'resetPassword');
+      // List of all possible user keys to delete
+      final userKeys = [
+        'token',
+        'refreshToken',
+        'id',
+        'userId', // Ensure userId is also deleted
+        'name',
+        'email',
+        'crm',
+        'avatar',
+        'resetPassword',
+      ];
+      
+      // Delete all user-related keys
+      for (final key in userKeys) {
+        try {
+          await _storageService.deleteSecureValue(key: key);
+        } on Exception {
+          // Continue deleting other keys even if one fails
+          continue;
+        }
+      }
+
+      LoggerService.info(
+        'Usuário deletado com sucesso do armazenamento',
+        metadata: const LoggerMetadata(
+          resource: 'AuthStorageImpl',
+          additionalData: {'action': 'delete_user'},
+        ),
+      );
+
       return const Success(unit);
-    } on Exception {
-      return Failure(Exception('Error deleting user'));
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao deletar usuário do armazenamento',
+        error: e,
+        metadata: const LoggerMetadata(
+          resource: 'AuthStorageImpl',
+          request: {'action': 'delete_user'},
+        ),
+      );
+      return Failure(Exception('Erro ao deletar usuário'));
     }
   }
 
@@ -103,7 +198,7 @@ class AuthStorageImpl implements AuthStorage {
       );
       return const Success(unit);
     } on Exception {
-      return Failure(Exception('Error saving token'));
+      return Failure(Exception('Erro ao salvar token'));
     }
   }
 
@@ -121,7 +216,7 @@ class AuthStorageImpl implements AuthStorage {
         ),
       );
     } on Exception {
-      return Failure(Exception('Error getting tokens'));
+      return Failure(Exception('Erro ao obter tokens'));
     }
   }
 }

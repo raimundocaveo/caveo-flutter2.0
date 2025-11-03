@@ -58,72 +58,72 @@ class MenuView<ViewModel extends MenuViewModelProtocol>
         child: SafeArea(
           child: AnimatedBuilder(
             animation: viewModel,
-            builder: (_, __) {
+            builder: (_, _) {
               if (viewModel.isLoading) {
                 return LoadingPlaceholder(
                   color: Tokens.colors.neutralLight.s50,
                 );
               }
-              return ListView(children: [
-                UserProfileWidget(
-                  photoUrl: viewModel.userPhotoUrl,
-                  userName: viewModel.userName,
-                  crmNumber: viewModel.crmNumber,
-                  cnpjNumber: viewModel.cnpjNumber,
-                ),
-                SizedBox(
-                  height: Tokens.spacing.s32,
-                ),
-                Column(
-                  children: [
-                    MenuItem(
-                      label: l10n.menuMyAccountLabel,
-                      iconPath: Constants.icPersonPath,
-                      onTap: viewModel.didTapMyData,
-                    ),
-                    // MenuItem(
-                    //   label: l10n.menuClientsLabel,
-                    //   iconPath: Constants.icHospitalPath,
-                    //   onTap: viewModel.didTapCustomers,
-                    // ),
-                    MenuItem(
-                      label: l10n.signatureTitle,
-                      iconPath: Constants.icDocumentMoneyPath,
-                      onTap: viewModel.didTapSign,
-                    ).visibility(Platform.isAndroid),
-                    MenuItem(
-                      label: l10n.menuDocumentCollectionLabel,
-                      iconPath: Constants.icDocumentEditionPath,
-                      onTap: viewModel.didTapSendDocuments,
-                    ).visibility(viewModel.dontHaveDocumentsCollected),
-                    MenuItem(
-                      label: l10n.menuCadastralStatusLabel,
-                      iconPath: Constants.icBuildingPath,
-                      onTap: viewModel.didTapCompanyRegistration,
-                    ).visibility(viewModel.isCompanyOpening),
-                    MenuItem(
-                      label: l10n.menuDataBankLabel,
-                      iconPath: Constants.icBankMoneyPath,
-                      onTap: viewModel.didTapBank,
-                    ).visibility(viewModel.userHasActiveBankingAccount),
-                    MenuItem(
-                      label: l10n.menuMyFilesLabel,
-                      iconPath: Constants.icDocumentsStackPath,
-                      onTap: viewModel.didTapMyWallet,
-                    ),
-                    MenuItem(
-                      label: l10n.menuHelpMeLabel,
-                      iconPath: Constants.icCircleInterrogationPath,
-                      onTap: viewModel.didTapHelpMe,
-                    ),
-                    MenuItem(
-                      label: l10n.logoutLabel,
-                      iconPath: Constants.icLogoutPath,
-                      onTap: viewModel.didTapSignOut,
-                    ),
-                  ],
-                ),
-              ]);
+              return ListView(
+                children: [
+                  UserProfileWidget(
+                    photoUrl: viewModel.userPhotoUrl,
+                    userName: viewModel.userName,
+                    crmNumber: viewModel.crmNumber,
+                    cnpjNumber: viewModel.cnpjNumber,
+                  ),
+                  SizedBox(height: Tokens.spacing.s32),
+                  Column(
+                    children: [
+                      MenuItem(
+                        label: l10n.menuMyAccountLabel,
+                        iconPath: Constants.icPersonPath,
+                        onTap: viewModel.didTapMyData,
+                      ),
+                      // MenuItem(
+                      //   label: l10n.menuClientsLabel,
+                      //   iconPath: Constants.icHospitalPath,
+                      //   onTap: viewModel.didTapCustomers,
+                      // ),
+                      MenuItem(
+                        label: l10n.signatureTitle,
+                        iconPath: Constants.icDocumentMoneyPath,
+                        onTap: viewModel.didTapSign,
+                      ).visibility(Platform.isAndroid),
+                      MenuItem(
+                        label: l10n.menuDocumentCollectionLabel,
+                        iconPath: Constants.icDocumentEditionPath,
+                        onTap: viewModel.didTapSendDocuments,
+                      ).visibility(viewModel.dontHaveDocumentsCollected),
+                      MenuItem(
+                        label: l10n.menuCadastralStatusLabel,
+                        iconPath: Constants.icBuildingPath,
+                        onTap: viewModel.didTapCompanyRegistration,
+                      ).visibility(viewModel.isCompanyOpening),
+                      MenuItem(
+                        label: l10n.menuDataBankLabel,
+                        iconPath: Constants.icBankMoneyPath,
+                        onTap: viewModel.didTapBank,
+                      ).visibility(viewModel.userHasActiveBankingAccount),
+                      MenuItem(
+                        label: l10n.menuMyFilesLabel,
+                        iconPath: Constants.icDocumentsStackPath,
+                        onTap: viewModel.didTapMyWallet,
+                      ),
+                      MenuItem(
+                        label: l10n.menuHelpMeLabel,
+                        iconPath: Constants.icCircleInterrogationPath,
+                        onTap: viewModel.didTapHelpMe,
+                      ),
+                      MenuItem(
+                        label: l10n.logoutLabel,
+                        iconPath: Constants.icLogoutPath,
+                        onTap: viewModel.didTapSignOut,
+                      ),
+                    ],
+                  ),
+                ],
+              );
             },
           ),
         ),

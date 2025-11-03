@@ -81,6 +81,7 @@ class _TransferRequestAmountViewControllerState
 
     widget.viewModel.showBalanceError = () {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao realizar transferência',
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',
@@ -92,6 +93,7 @@ class _TransferRequestAmountViewControllerState
 
     widget.viewModel.showErrorMessage = (String errorMessage) {
       showDefaultBottomSheet(
+        context: context,
         title: 'Erro ao efetuar transferência',
         iconPath: Constants.icRedClosePath,
         message: errorMessage,

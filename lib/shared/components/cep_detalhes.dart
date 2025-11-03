@@ -5,12 +5,12 @@ import '../icons/caveo_icons_icons.dart';
 import '../models/cep_info_model.dart';
 
 class CEPDetalhes extends StatelessWidget {
-  final iconColor = const Color(0xFF77869E);
-  final iconSize = 20.0;
-  final textColor = const Color(0xFF707070);
-  late CEPInfo cepInfo;
+  final Color iconColor = const Color(0xFF77869E);
+  final double iconSize = 20.0;
+  final Color textColor = const Color(0xFF707070);
+  final CEPInfo cepInfo;
 
-  CEPDetalhes({super.key, required this.cepInfo});
+  const CEPDetalhes({super.key, required this.cepInfo});
 
   CEPInfo get info {
     return cepInfo;

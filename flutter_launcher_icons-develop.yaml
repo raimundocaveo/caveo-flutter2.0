@@ -1,0 +1,10 @@
+# flutter pub run flutter_launcher_icons:main -f flutter_launcher_icons-develop.yaml
+flutter_launcher_icons:
+  image_path: "assets/icon_caveo.png"
+
+  android: "launcher_icon"
+  min_sdk_android: 16
+  adaptive_icon_background: "#4ECDC4" # Turquesa para develop
+
+  ios: true
+  remove_alpha_channel_ios: true

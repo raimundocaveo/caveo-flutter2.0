@@ -6,7 +6,8 @@ import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
 import 'renewal_subscription_view.dart';
 
-abstract class RenewalSubscriptionProtocol extends RenewalSubscriptionViewModelProtocol {
+abstract class RenewalSubscriptionProtocol
+    extends RenewalSubscriptionViewModelProtocol {
   void getWebViewLink();
   void Function(String error)? onFailureGetLink;
   void Function()? onSuccessRenewalSubscription;
@@ -15,13 +16,18 @@ abstract class RenewalSubscriptionProtocol extends RenewalSubscriptionViewModelP
 class RenewalSubscriptionViewModelController extends StatefulWidget {
   final RenewalSubscriptionProtocol viewModel;
 
-  const RenewalSubscriptionViewModelController({super.key, required this.viewModel});
+  const RenewalSubscriptionViewModelController({
+    super.key,
+    required this.viewModel,
+  });
 
   @override
-  State<RenewalSubscriptionViewModelController> createState() => _RenewalSubscriptionViewModelControllerState();
+  State<RenewalSubscriptionViewModelController> createState() =>
+      _RenewalSubscriptionViewModelControllerState();
 }
 
-class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscriptionViewModelController> {
+class _RenewalSubscriptionViewModelControllerState
+    extends State<RenewalSubscriptionViewModelController> {
   @override
   void initState() {
     super.initState();
@@ -36,7 +42,11 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
 
   void _bind() {
     widget.viewModel.onSuccessRenewalSubscription = () {
-      Navigator.pushNamedAndRemoveUntil(context, HomeFactory.route, ModalRoute.withName('/'));
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        HomeFactory.route,
+        ModalRoute.withName('/'),
+      );
     };
 
     widget.viewModel.onFailureGetLink = (error) {
@@ -44,6 +54,8 @@ class _RenewalSubscriptionViewModelControllerState extends State<RenewalSubscrip
 
       Navigator.pop(context);
       showDefaultBottomSheet(
+        context: context,
+
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         message: error,

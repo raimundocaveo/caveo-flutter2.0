@@ -27,7 +27,7 @@ class InsuranceView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
         child: AnimatedBuilder(
           animation: viewModel,
-          builder: (_, __) {
+          builder: (_, _) {
             if (viewModel.isLoading) return const LoadingPlaceholder();
 
             return CustomScrollView(
@@ -39,7 +39,10 @@ class InsuranceView extends StatelessWidget {
                   delegate: SliverChildListDelegate([
                     Text(
                       l10n.insuranceSelectInsuranceLabel,
-                      style: AppFonts.golosTextSemiBold(16, AppColors.darkGrey04),
+                      style: AppFonts.golosTextSemiBold(
+                        16,
+                        AppColors.darkGrey04,
+                      ),
                     ),
                     const SizedBox(height: 36),
                   ]),
@@ -48,11 +51,13 @@ class InsuranceView extends StatelessWidget {
                   itemBuilder: (_, index) {
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: TypeSelectorItemView(viewModel: viewModel.typeSelectorItemViewModels[index]),
+                      child: TypeSelectorItemView(
+                        viewModel: viewModel.typeSelectorItemViewModels[index],
+                      ),
                     );
                   },
                   itemCount: viewModel.typeSelectorItemViewModels.length,
-                )
+                ),
               ],
             );
           },

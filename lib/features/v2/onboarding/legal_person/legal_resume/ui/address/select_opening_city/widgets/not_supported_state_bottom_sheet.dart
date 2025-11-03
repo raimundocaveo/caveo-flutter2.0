@@ -62,7 +62,7 @@ class _NotSupportedStateBottomSheetState
               listenable: viewModel.helpCommand,
               builder: (context, child) {
                 return ButtonWidget(
-                  isLoading: viewModel.helpCommand.isRunning,
+                  isLoading: viewModel.helpCommand.value.isRunning,
                   text: 'Falar com a gente',
                   onPressed: () => viewModel.helpCommand.execute(),
                   icon: const Icon(Icons.open_in_new),

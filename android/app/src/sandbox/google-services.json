@@ -1,0 +1,118 @@
+{
+  "project_info": {
+    "project_number": "219733502148",
+    "project_id": "caveo-app-development",
+    "storage_bucket": "caveo-app-development.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219733502148:android:bf1f2f6fcdc4aaf1608191",
+        "android_client_info": {
+          "package_name": "br.com.caveo.app.develop"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219733502148-jikr5hhst2g935afk0dg1cmhvnuji6pf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsZ0ohE68Ok5TbGM3uPHfQpUCsd_3mbMo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "219733502148-jikr5hhst2g935afk0dg1cmhvnuji6pf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "219733502148-tnrud4o5bfg377a5es97rk5j1put1hhl.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "br.com.caveo.caveoapp"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219733502148:android:e86d9f17b1d7abd0608191",
+        "android_client_info": {
+          "package_name": "br.com.caveo.app.local"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219733502148-jikr5hhst2g935afk0dg1cmhvnuji6pf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsZ0ohE68Ok5TbGM3uPHfQpUCsd_3mbMo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "219733502148-jikr5hhst2g935afk0dg1cmhvnuji6pf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "219733502148-tnrud4o5bfg377a5es97rk5j1put1hhl.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "br.com.caveo.caveoapp"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:219733502148:android:6e98eac3808d5514608191",
+        "android_client_info": {
+          "package_name": "br.com.caveo.app.sandbox"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "219733502148-jikr5hhst2g935afk0dg1cmhvnuji6pf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsZ0ohE68Ok5TbGM3uPHfQpUCsd_3mbMo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "219733502148-jikr5hhst2g935afk0dg1cmhvnuji6pf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "219733502148-tnrud4o5bfg377a5es97rk5j1put1hhl.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "br.com.caveo.caveoapp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

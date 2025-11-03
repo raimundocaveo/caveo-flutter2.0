@@ -15,6 +15,15 @@ class GetUnsignedTermsUseCase extends GetUnsignedTermsUseCaseProtocol {
   @override
   Future<List<Term>> execute() async {
     final response = await routes.getUnsignedTerms();
-    return Term.fromJsonList(response);
+    
+    // Handle empty array or ensure response is a List
+    if (response is List) {
+      return Term.fromJsonList(response);
+    } else if (response == null) {
+      return [];
+    } else {
+      // If response is not a List, return empty list as fallback
+      return [];
+    }
   }
 }

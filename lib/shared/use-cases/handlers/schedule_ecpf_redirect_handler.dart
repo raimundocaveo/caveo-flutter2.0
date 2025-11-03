@@ -13,7 +13,11 @@ final class ScheduleECPFRedirectHandler extends AbstractRedirectHandler
 
     if (data.hasScheduling != true) {
       await MobileRouter.navigatorKey.currentState?.pushNamedAndRemoveUntil(
-          SchedulingFactory.schedulingHomeRoute, (route) => false);
+        SchedulingFactory.schedulingHomeRoute,
+        (route) => false,
+      );
+
+      return;
     }
 
     return super.handle(data);

@@ -27,7 +27,7 @@ extension StateBottomSheetExtension on State {
       required String title,
       void Function()? onTapConfirmButton,
       void Function()? onTapCancelButton,
-      void Function()? onComplete}) {
+      void Function()? onComplete, required BuildContext context}) {
     showModalBottomSheet(
       isDismissible: isDismissible,
       context: context,
@@ -68,7 +68,6 @@ extension StateBottomSheetExtension on State {
     showModalBottomSheet(
       context: context,
       enableDrag: false,
-      isDismissible: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16),
@@ -129,7 +128,6 @@ extension StateBottomSheetExtension on State {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      enableDrag: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16),

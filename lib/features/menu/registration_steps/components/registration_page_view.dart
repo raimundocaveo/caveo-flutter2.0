@@ -4,7 +4,6 @@ import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../support/components/image_viewer.dart';
 import '../../../../support/styles/app_colors.dart';
-import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
 import '../../../../support/utils/localize.dart';
 import '../models/step_registration.dart';
@@ -50,7 +49,6 @@ class _RegistrationPageViewState extends State<RegistrationPageView> {
   @override
   Widget build(BuildContext context) {
     final l10n = Localize.instance.l10n;
-    final textScale = MediaQuery.of(context).textScaleFactor;
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),

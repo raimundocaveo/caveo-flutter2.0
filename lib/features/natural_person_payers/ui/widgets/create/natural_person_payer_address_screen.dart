@@ -5,7 +5,7 @@ import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/text_input/outline_text_input.dart';
-import '../../../../../shared/services/address/address-service.dart';
+import '../../../../../shared/services/address/address_service.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/utils/app_routes.dart';
@@ -58,8 +58,7 @@ class _NaturalPersonPayerAddressScreenState
 
         _zipCodeController.text = address.zipCode;
         _streetController.text = address.street;
-        _numberController.text =
-            address.number != null ? address.number.toString() : '';
+        _numberController.text = address.number;
         _complementController.text = address.complement ?? '';
         _neighborhoodController.text = address.neighborhood;
         _cityController.text = address.city;
@@ -69,24 +68,26 @@ class _NaturalPersonPayerAddressScreenState
   }
 
   void _createPersonalPayerListener() {
-    if (viewModel.confirmDataCommand.isSuccess) {
+    if (viewModel.confirmDataCommand.value.isSuccess) {
       Navigator.of(context).pushNamed(AppRoutes.naturalPersonPayerResume);
     }
 
-    if (viewModel.confirmDataCommand.isFailure) {
+    if (viewModel.confirmDataCommand.value.isFailure) {
       final error = viewModel.confirmDataCommand.value as FailureCommand;
       return showDefaultBottomSheet(
-          title: 'Erro ao criar pagador',
-          iconPath: Constants.icRedClosePath,
-          message: error.error.toString(),
-          cancelButtonLabel: 'Fechar',
-          onTapCancelButton: Navigator.of(context).pop,
-          height: 350);
+        context: context,
+        title: 'Erro ao criar pagador',
+        iconPath: Constants.icRedClosePath,
+        message: error.error.toString(),
+        cancelButtonLabel: 'Fechar',
+        onTapCancelButton: Navigator.of(context).pop,
+        height: 350,
+      );
     }
   }
 
   void _listenable() {
-    if (viewModel.updateZipCodeCommand.isSuccess) {
+    if (viewModel.updateZipCodeCommand.value.isSuccess) {
       final address = viewModel.updateZipCodeCommand.value
           as SuccessCommand<AddressServiceResponse>;
 
@@ -219,7 +220,7 @@ class _NaturalPersonPayerAddressScreenState
                       keyboardType: TextInputType.number,
                       controller: _zipCodeController,
                       inputFormatters: [cepFormatter],
-                      loading: viewModel.updateZipCodeCommand.isRunning,
+                      loading: viewModel.updateZipCodeCommand.value.isRunning,
                       validator: (value) => _validateUpdatedZipCode(
                         viewModel.formEntityRaw,
                         value,
@@ -322,8 +323,8 @@ class _NaturalPersonPayerAddressScreenState
           builder: (context, snapshot) {
             return ButtonWidget(
               text: 'Confirmar',
-              isLoading: viewModel.updateZipCodeCommand.isRunning,
-              isDisabled: viewModel.updateZipCodeCommand.isRunning,
+              isLoading: viewModel.updateZipCodeCommand.value.isRunning,
+              isDisabled: viewModel.updateZipCodeCommand.value.isRunning,
               onPressed: () {
                 final formIsValid = _formKey.currentState?.validate() ?? false;
 
