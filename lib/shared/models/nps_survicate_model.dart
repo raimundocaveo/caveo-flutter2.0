@@ -48,7 +48,8 @@ class NpsSurvicateModel {
     return NpsSurvicateModel(
       id: json['id'] as int?,
       userId: json['userId'] as int?,
-      event: json['event'] as String?,
+      // ✅ Backend pode enviar 'event' ou 'type' - aceita ambos
+      event: (json['event'] ?? json['type']) as String?,
       sendAt: json['sendAt'] as String?,
       value: json['value'] as int?,
       comment: json['comment'] as String?,
@@ -58,8 +59,9 @@ class NpsSurvicateModel {
       updatedAt: json['updatedAt'] != null
           ? DateTime.parse(json['updatedAt'] as String)
           : null,
+      // ✅ Backend envia 'show' ao invés de 'hasViewed' - inverte a lógica
       hasAnswered: json['hasAnswered'] as bool? ?? false,
-      hasViewed: json['hasViewed'] as bool? ?? false,
+      hasViewed: json['hasViewed'] as bool? ?? !(json['show'] as bool? ?? false),
     );
   }
 
