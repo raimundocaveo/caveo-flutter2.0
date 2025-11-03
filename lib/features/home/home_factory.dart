@@ -87,7 +87,9 @@ class HomeFactory {
           type: HttpClientType.accountingService,
           authStorage: AuthStorageImpl(
             StorageService(
-              const FlutterSecureStorage(),
+              const FlutterSecureStorage(
+                aOptions: AndroidOptions(resetOnError: true),
+              ),
             ),
             SessionManager.instance,
           ),

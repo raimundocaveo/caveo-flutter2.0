@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../core/domain/entities/logger_metadata.dart';
@@ -20,7 +23,9 @@ abstract class SessionManagerProtocol {
 class SessionManager extends SessionManagerProtocol {
   UserSession? _user;
   static final SessionManagerProtocol instance = SessionManager._();
-  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage(
+    aOptions: AndroidOptions(resetOnError: true),
+  );
 
   SessionManager._();
 
@@ -67,9 +72,36 @@ class SessionManager extends SessionManagerProtocol {
           },
         ),
       );
-      await _secureStorage.deleteAll();
+      try {
+        await _secureStorage.deleteAll();
+      } on PlatformException catch (e) {
+        if (e.message?.contains('bad base-64') ?? false) {
+          if (Platform.isAndroid) {
+            await _forceResetSecureStorage();
+          }
+        } else {
+          rethrow;
+        }
+      }
       _user = null;
       RumUserService.instance.clearUser();
+    }
+  }
+
+  Future<void> _forceResetSecureStorage() async {
+    try {
+      await _secureStorage.deleteAll(
+        aOptions: AndroidOptions(resetOnError: true),
+      );
+    } on Exception catch (e) {
+      LoggerService.error(
+        'Erro ao resetar secure storage',
+        error: e,
+        metadata: const LoggerMetadata(
+          resource: 'SessionManager',
+          additionalData: {'action': 'force_reset_secure_storage'},
+        ),
+      );
     }
   }
 

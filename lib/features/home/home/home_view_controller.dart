@@ -485,7 +485,6 @@ class _HomeViewControllerState extends State<HomeViewController>
             'action': 'save_push_token',
             'request_url': request.uri.toString(),
             'request_method': request.method,
-            'request_headers': request.headers,
             'request_data': request.data,
             'response_data': response?.data,
             'stack_trace': stackTrace.toString(),
