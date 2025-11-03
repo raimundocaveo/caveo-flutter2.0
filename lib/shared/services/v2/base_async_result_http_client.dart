@@ -368,7 +368,47 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
           );
 
           if (rawResponse.statusCode != null && rawResponse.statusCode! < 400) {
-            final jsonData = jsonDecode(rawResponse.data ?? '');
+            // ✅ Valida se a resposta não está vazia antes de fazer parse
+            final rawData = rawResponse.data?.trim() ?? '';
+            
+            dynamic jsonData;
+            
+            if (rawData.isEmpty) {
+              // API retornou string vazia - tratar como null
+              LoggerService.warn(
+                'API retornou resposta vazia para $resource',
+                metadata: LoggerMetadata(
+                  resource: 'BaseAsyncResultDioClient',
+                  additionalData: {
+                    'endpoint': resource,
+                    'status_code': rawResponse.statusCode,
+                    'action': 'empty_response_handled',
+                  },
+                ),
+              );
+              jsonData = null;
+            } else {
+              // Tenta fazer parse do JSON
+              try {
+                jsonData = jsonDecode(rawData);
+              } on FormatException catch (e) {
+                LoggerService.error(
+                  'Erro ao fazer parse do JSON: ${e.message}',
+                  metadata: LoggerMetadata(
+                    resource: 'BaseAsyncResultDioClient',
+                    additionalData: {
+                      'endpoint': resource,
+                      'raw_data_preview': rawData.length > 100 
+                          ? '${rawData.substring(0, 100)}...' 
+                          : rawData,
+                      'error': e.toString(),
+                    },
+                  ),
+                );
+                // Retorna string original se não conseguir fazer parse
+                jsonData = rawData;
+              }
+            }
 
             final fixedResponse = Response<dynamic>(
               data: jsonData,

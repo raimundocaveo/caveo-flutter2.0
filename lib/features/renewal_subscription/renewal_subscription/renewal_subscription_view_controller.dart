@@ -6,10 +6,17 @@ import '../../../support/utils/localize.dart';
 import '../../home/home_factory.dart';
 import 'renewal_subscription_view.dart';
 
+/// Protocol que estende a camada de apresentação com lógica de navegação
+///
+/// Separa responsabilidades:
+/// - [RenewalSubscriptionViewModelProtocol]: Lógica de apresentação (UI state)
+/// - [RenewalSubscriptionProtocol]: Lógica de controle (navegação, callbacks)
 abstract class RenewalSubscriptionProtocol
     extends RenewalSubscriptionViewModelProtocol {
-  void getWebViewLink();
+  /// Callback executado quando falha ao obter link do Stripe
   void Function(String error)? onFailureGetLink;
+
+  /// Callback executado quando renovação é concluída com sucesso
   void Function()? onSuccessRenewalSubscription;
 }
 
