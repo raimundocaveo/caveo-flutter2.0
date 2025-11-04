@@ -54,8 +54,9 @@ class UserRepositoryImpl implements UserRepository {
 
       // Valida se data.data é um Map antes de tentar fazer o parsing
       if (data.data is! Map<String, dynamic>) {
-        final errorMessage = data.data?.toString() ?? 'Resposta inválida do servidor';
-        
+        final errorMessage =
+            data.data?.toString() ?? 'Resposta inválida do servidor';
+
         LoggerService.error(
           'Resposta do servidor em formato inválido',
           metadata: LoggerMetadata(
