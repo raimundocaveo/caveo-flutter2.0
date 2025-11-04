@@ -52,6 +52,26 @@ class UserRepositoryImpl implements UserRepository {
         return Failure(Exception('Resposta vazia'));
       }
 
+      // Valida se data.data é um Map antes de tentar fazer o parsing
+      if (data.data is! Map<String, dynamic>) {
+        final errorMessage = data.data?.toString() ?? 'Resposta inválida do servidor';
+        
+        LoggerService.error(
+          'Resposta do servidor em formato inválido',
+          metadata: LoggerMetadata(
+            resource: 'UserRepositoryImpl',
+            additionalData: {
+              'error_type': 'invalid_response_format',
+              'error_message': errorMessage,
+              'response_type': data.data?.runtimeType.toString(),
+              'status_code': data.statusCode,
+            },
+          ),
+        );
+
+        return Failure(Exception(errorMessage));
+      }
+
       return Success(Myself.fromJson(data.data));
     } on DioException catch (e) {
       LoggerService.error(
