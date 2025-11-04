@@ -6,10 +6,13 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:survicate_sdk/user_trait.dart';
 
+import '../../../../core/domain/entities/user_profile.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/tray/tray_widget.dart';
+import '../../../../shared/services/survicate/survicate_service.dart';
 import '../../../../support/components/default_new_scaffold.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../../support/utils/app_routes.dart';
@@ -67,6 +70,10 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
   @override
   void initState() {
     super.initState();
+    
+    // Registra a tela no Survicate com nome explícito
+    SurvicateService.enterScreen('InvoiceScreen');
+    
     viewModel = Provider.of<InvoiceViewModel>(context, listen: false);
     viewModel.getAllowedCitiesCommand.execute(
       timeout: const Duration(seconds: 5),
@@ -74,6 +81,12 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       viewModel.getMostRecentCommand.execute(
         timeout: const Duration(seconds: 5),
+      );
+      
+      // Identifica o usuário no Survicate
+      final userProfile = context.read<UserProfile>();
+      SurvicateService.setUserTrait(
+        UserTrait.string('userId', userProfile.userId),
       );
     });
   }

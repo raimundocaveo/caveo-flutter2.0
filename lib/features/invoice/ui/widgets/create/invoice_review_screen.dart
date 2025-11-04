@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
+import 'package:survicate_sdk/user_trait.dart';
+import '../../../../../core/domain/entities/user_profile.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
+import '../../../../../shared/services/survicate/survicate_service.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
 import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
@@ -23,6 +26,14 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
   @override
   void initState() {
     super.initState();
+
+    // Identifica o usuário no Survicate para rastreamento de eventos
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final userProfile = context.read<UserProfile>();
+      SurvicateService.setUserTrait(
+        UserTrait.string('userId', userProfile.userId),
+      );
+    });
   }
 
   @override
@@ -30,31 +41,44 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
     void handleEmissionSuccess(BuildContext context) {
-      final output = invoiceViewModel.createInvoiceCommand.value
-          as SuccessCommand<CreateInvoiceRepositoryOutput>?;
+      final output =
+          invoiceViewModel.createInvoiceCommand.value
+              as SuccessCommand<CreateInvoiceRepositoryOutput>?;
 
       final id = output?.value.invoiceId;
 
       if (id == null) {
-        Navigator.of(context).popUntil(
-          (route) => route.settings.name == AppRoutes.invoice,
-        );
+        Navigator.of(
+          context,
+        ).popUntil((route) => route.settings.name == AppRoutes.invoice);
+        return;
       }
 
-      Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.invoiceDetail,
-        ModalRoute.withName(AppRoutes.invoice),
-        arguments: {
-          'id': id.toString(),
-          'emitSuccess': true,
-        },
-      );
-
+      // Atualiza a lista de notas
       Future.microtask(() {
         if (!context.mounted) return;
         context.read<InvoiceViewModel>().getMostRecentCommand.execute();
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
+
+      // Navega para tela de detalhes e depois volta para lista
+      Navigator.of(context)
+          .pushNamedAndRemoveUntil(
+            AppRoutes.invoiceDetail,
+            ModalRoute.withName(AppRoutes.invoice),
+            arguments: {'id': id.toString(), 'emitSuccess': true},
+          )
+          .then((_) {
+            // Quando voltar da tela de detalhes, dispara o Survicate
+            if (context.mounted) {
+              // Aguarda um frame para garantir que a tela está renderizada
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                SurvicateService.invokeEvent(
+                  'caveoNotasFiscaisClicarConcluirEmissaoNotaFiscal',
+                );
+              });
+            }
+          });
     }
 
     return InvoiceFormWidget(
@@ -80,7 +104,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                         invoiceViewModel.createInvoiceCommand.value.isRunning,
                     isDisabled:
                         invoiceViewModel.createInvoiceCommand.value.isRunning,
-                    onPressed: () {
+                    onPressed: () async {
                       final validating = invoiceViewModel.invoice.validate();
 
                       if (validating.isError()) {
@@ -94,10 +118,14 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                         );
                         return;
                       }
-                      invoiceViewModel.createInvoiceCommand.execute(
+
+                      await invoiceViewModel.createInvoiceCommand.execute(
                         timeout: const Duration(seconds: 10),
                       );
-                      Navigator.of(context).push(
+
+                      if (!context.mounted) return;
+
+                      await Navigator.of(context).push(
                         context.createPageUpTransition(
                           AnimatedBuilder(
                             animation: invoiceViewModel.createInvoiceCommand,
@@ -129,9 +157,10 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                     text: 'Emitir em outro momento',
                     onPressed: () {
                       Navigator.of(context).popUntil(
-                          (route) => route.settings.name == AppRoutes.invoice);
+                        (route) => route.settings.name == AppRoutes.invoice,
+                      );
                     },
-                  )
+                  ),
                 ],
               ),
             );
@@ -176,7 +205,9 @@ class InvoiceReviewItemWidget extends StatelessWidget {
       onTap: onTapChange,
       child: Padding(
         padding: EdgeInsets.symmetric(
-            vertical: Tokens.spacing.s16, horizontal: Tokens.spacing.s20),
+          vertical: Tokens.spacing.s16,
+          horizontal: Tokens.spacing.s20,
+        ),
         child: Row(
           children: [
             Icon(

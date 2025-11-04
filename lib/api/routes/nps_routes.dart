@@ -13,19 +13,21 @@ class NpsRoutes {
 
   /// Marca a pesquisa como visualizada
   ///
-  /// PUT /nps/viewed/{surveyId}
+  /// PATCH /nps/{surveyId}
   ///
-  /// Atualiza o campo hasViewed para true
+  /// Body: { "hasViewed": true }
+  /// Atualiza apenas o campo hasViewed para true
   static String markSurveyAsViewed(int surveyId) {
-    return '/nps/viewed/$surveyId';
+    return '/nps/$surveyId';
   }
 
   /// Marca a pesquisa como respondida
   ///
-  /// PUT /nps/answered/{surveyId}
+  /// PATCH /nps/{surveyId}
   ///
-  /// Atualiza o campo hasAnswered para true
+  /// Body: { "hasAnswered": true }
+  /// Atualiza apenas o campo hasAnswered para true
   static String markSurveyAsAnswered(int surveyId) {
-    return '/nps/answered/$surveyId';
+    return '/nps/$surveyId';
   }
 }

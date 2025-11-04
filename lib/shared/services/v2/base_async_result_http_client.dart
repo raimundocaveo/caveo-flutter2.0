@@ -583,6 +583,62 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
   }
 
   @override
+  AsyncResult<Response> patch(
+    String resource, {
+    Map<String, String>? headers,
+    Object? body,
+  }) async {
+    try {
+      final response = await dio.patch(
+        resource,
+        data: body,
+        options: Options(headers: headers),
+      );
+
+      return Success(response);
+    } on DioException catch (e) {
+      final errorResponse = e.response;
+      final errorData = errorResponse?.data['error'];
+      final errorDataMessage = errorData?['message'];
+      final errorMessage = errorResponse?.data['message'];
+
+      // Log detalhado do erro
+      LoggerService.error(
+        'Erro PATCH: ${e.message}',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'BaseAsyncResultDioClient',
+          additionalData: {
+            'endpoint': resource,
+            'status_code': errorResponse?.statusCode,
+            'response_data': errorResponse?.data,
+            'error_type': e.type.toString(),
+          },
+        ),
+      );
+
+      return Failure(
+        AsyncResultException(
+          errorMessage ?? errorDataMessage ?? 'Ocorreu um erro inesperado',
+        ),
+      );
+    } on Exception catch (e, stackTrace) {
+      LoggerService.error(
+        'Erro inesperado PATCH: ${e.toString()}',
+        error: e,
+        metadata: LoggerMetadata(
+          resource: 'BaseAsyncResultDioClient',
+          additionalData: {
+            'endpoint': resource,
+            'stackTrace': stackTrace.toString(),
+          },
+        ),
+      );
+      return Failure(AsyncResultException('Ocorreu um erro inesperado'));
+    }
+  }
+
+  @override
   AsyncResult<Response> delete(
     String resource, {
     Map<String, String>? headers,

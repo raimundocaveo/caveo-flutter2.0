@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../shared/caveo_app.dart';
+import '../../../shared/services/survicate/survicate_service.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../banking_factory.dart';
@@ -31,6 +32,10 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
   @override
   void initState() {
     super.initState();
+    
+    // Registra a tela no Survicate
+    SurvicateService.enterScreen('PayTaxesScreen');
+    
     WidgetsBinding.instance.addObserver(this);
     _bind();
   }
@@ -83,7 +88,17 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Os pagamentos foram efetuados com sucesso.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        isDismissible: false, // Impede fechar clicando fora ou arrastando
+        onTapCancelButton: () {
+          Navigator.of(context).pop();
+          
+          // Dispara evento do Survicate após fechar o modal de sucesso
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            SurvicateService.invokeEvent(
+              'csatVisualizarModalPagamento1oTributoSaldoConta',
+            );
+          });
+        },
       );
     };
 

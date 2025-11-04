@@ -92,7 +92,10 @@ class NpsSurvicateRepositoryImpl implements NpsSurveyRepository {
     );
 
     return _client
-        .put(NpsRoutes.markSurveyAsViewed(surveyId))
+        .patch(
+          NpsRoutes.markSurveyAsViewed(surveyId),
+          body: {'hasViewed': true},
+        )
         .map((_) {
           LoggerService.info(
             'Pesquisa NPS marcada como visualizada com sucesso',
@@ -133,7 +136,10 @@ class NpsSurvicateRepositoryImpl implements NpsSurveyRepository {
     );
 
     return _client
-        .put(NpsRoutes.markSurveyAsAnswered(surveyId))
+        .patch(
+          NpsRoutes.markSurveyAsAnswered(surveyId),
+          body: {'hasAnswered': true},
+        )
         .map((_) {
           LoggerService.info(
             'Pesquisa NPS marcada como respondida com sucesso',

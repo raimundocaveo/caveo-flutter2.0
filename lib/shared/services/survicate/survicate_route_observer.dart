@@ -58,8 +58,21 @@ class SurvicateRouteObserver extends RouteObserver<ModalRoute<dynamic>> {
       return _formatScreenName(routeName);
     }
 
-    // Fallback: usa nome da classe do widget
-    // Ex: WelcomeScreen, HomeScreen, etc
+    // Fallback: tenta extrair o nome do widget da rota
+    if (route is PageRoute) {
+      // Usa toString() e extrai o nome do widget entre aspas
+      // Ex: "MaterialPageRoute<dynamic>(RouteSettings("invoice/review", null), animation: ...)"
+      final routeString = route.toString();
+      final settingsMatch = RegExp(r'RouteSettings\("([^"]+)"').firstMatch(routeString);
+      if (settingsMatch != null) {
+        final extractedName = settingsMatch.group(1);
+        if (extractedName != null && extractedName.isNotEmpty) {
+          return _formatScreenName(extractedName);
+        }
+      }
+    }
+
+    // Último fallback: usa nome da classe da rota
     return route.runtimeType.toString();
   }
 
