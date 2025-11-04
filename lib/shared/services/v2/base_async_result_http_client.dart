@@ -141,14 +141,13 @@ class TokenExpiredDioException {
     _isLoggingOut = true;
     _logoutCompleter ??= Completer<void>();
 
-    
     try {
       await SessionManager.instance.deleteSessionWithoutRedirect();
 
       await authStorage.deleteUser();
-      
+
       await authStorage.saveToken(token: null, refreshToken: null);
-      
+
       LoggerService.debug(
         'Sessão limpa após falha no refresh do token',
         metadata: const LoggerMetadata(
@@ -166,10 +165,9 @@ class TokenExpiredDioException {
         ),
       );
 
-      
       await SessionManager.instance.deleteSessionWithoutRedirect();
     }
-    
+
     MobileRouter.redirectToAuthentication();
 
     if (!_logoutCompleter!.isCompleted) {
@@ -302,7 +300,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
         options: Options(
           headers: headers != null ? {...headers} : null,
           contentType: 'application/json',
-          responseType: ResponseType.plain,  // ✅ Plain evita parse automático
+          responseType: ResponseType.plain, // ✅ Plain evita parse automático
           validateStatus: (status) => status != null && status < 500,
         ),
       );
@@ -310,9 +308,9 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
       // ✅ Parse manual da resposta para suportar List e Map
       if (response.statusCode != null && response.statusCode! < 400) {
         final rawData = response.data?.trim() ?? '';
-        
+
         dynamic parsedData;
-        
+
         if (rawData.isEmpty) {
           parsedData = null;
         } else {
@@ -323,10 +321,7 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
               'Resposta não é JSON válido, retornando como string',
               metadata: LoggerMetadata(
                 resource: 'BaseAsyncResultDioClient',
-                additionalData: {
-                  'endpoint': resource,
-                  'error': e.toString(),
-                },
+                additionalData: {'endpoint': resource, 'error': e.toString()},
               ),
             );
             parsedData = rawData;
@@ -413,9 +408,9 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
           if (rawResponse.statusCode != null && rawResponse.statusCode! < 400) {
             // ✅ Valida se a resposta não está vazia antes de fazer parse
             final rawData = rawResponse.data?.trim() ?? '';
-            
+
             dynamic jsonData;
-            
+
             if (rawData.isEmpty) {
               // API retornou string vazia - tratar como null
               LoggerService.warn(
@@ -441,8 +436,8 @@ base class BaseAsyncResultDioClient implements AsyncResultClient {
                     resource: 'BaseAsyncResultDioClient',
                     additionalData: {
                       'endpoint': resource,
-                      'raw_data_preview': rawData.length > 100 
-                          ? '${rawData.substring(0, 100)}...' 
+                      'raw_data_preview': rawData.length > 100
+                          ? '${rawData.substring(0, 100)}...'
                           : rawData,
                       'error': e.toString(),
                     },
