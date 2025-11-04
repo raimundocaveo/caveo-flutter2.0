@@ -5,11 +5,13 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/repositories/nps_survicate_repository.dart';
 import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/logger/logger.dart';
 import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../shared/services/survicate/nps_survicate_service.dart';
+import '../../../shared/services/survicate/survicate_service.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
@@ -560,56 +562,76 @@ class _HomeViewControllerState extends State<HomeViewController>
     );
 
     try {
-      // Obtém userId do UserProfile (injetado via Provider)
+      // Obtém dados do NPS que já vieram no UserProfile (via myself)
       LoggerService.info(
-        '📋 [NPS] Tentando obter userId do UserProfile',
+        '📋 [NPS] Obtendo dados NPS do UserProfile',
         metadata: const LoggerMetadata(
           resource: 'HomeViewController',
-          additionalData: {'action': 'nps_get_user_id'},
+          additionalData: {'action': 'nps_get_from_profile'},
         ),
       );
 
-      final userId = (widget.viewModel as HomeViewModel).userProfile.userId;
+      final userProfile = (widget.viewModel as HomeViewModel).userProfile;
+      final npsData = userProfile.nps;
 
       LoggerService.info(
-        '✅ [NPS] UserId obtido: $userId',
+        '✅ [NPS] Dados NPS obtidos do UserProfile',
         metadata: LoggerMetadata(
           resource: 'HomeViewController',
-          additionalData: {'action': 'nps_user_id_obtained', 'userId': userId},
+          additionalData: {
+            'action': 'nps_data_obtained',
+            'hasNpsData': npsData != null,
+            'npsId': npsData?.id,
+            'event': npsData?.event,
+            'show': npsData?.shouldShowSurvey,
+          },
         ),
       );
 
-      if (userId.isEmpty) {
-        LoggerService.warn(
-          '⚠️ [NPS] UserId está VAZIO',
-          metadata: const LoggerMetadata(
-            resource: 'HomeViewController',
-            additionalData: {'action': 'check_nps_survey_empty_user_id'},
-          ),
-        );
-        return;
-      }
-
-      // Converte userId para int
-      final userIdInt = int.tryParse(userId);
-      if (userIdInt == null) {
-        LoggerService.warn(
-          '⚠️ [NPS] UserId inválido para conversão: $userId',
+      // Verifica se há dados de NPS e se deve exibir
+      if (npsData == null || !npsData.shouldShowSurvey) {
+        LoggerService.info(
+          '❌ [NPS] Nenhuma pesquisa NPS pendente para exibir',
           metadata: LoggerMetadata(
             resource: 'HomeViewController',
-            userId: userId,
-            additionalData: {'action': 'check_nps_survey_invalid_user_id'},
+            userId: userProfile.userId,
+            additionalData: {
+              'action': 'check_nps_survey_no_pending',
+              'hasNpsData': npsData != null,
+              'shouldShow': npsData?.shouldShowSurvey,
+            },
           ),
         );
         return;
       }
 
+      if (npsData.event == null || npsData.event!.isEmpty) {
+        LoggerService.warn(
+          '⚠️ [NPS] Pesquisa NPS sem evento configurado',
+          metadata: LoggerMetadata(
+            resource: 'HomeViewController',
+            userId: userProfile.userId,
+            additionalData: {
+              'action': 'check_nps_survey_no_event',
+              'surveyId': npsData.id,
+              'npsData': npsData.toJson(),
+            },
+          ),
+        );
+        return;
+      }
+
+      // 🔍 LOG: Evento que será disparado
       LoggerService.info(
-        '🔍 [NPS] Iniciando verificação de pesquisa NPS para userId: $userIdInt',
+        '🎯 [NPS] Disparando evento do Survicate',
         metadata: LoggerMetadata(
           resource: 'HomeViewController',
-          userId: userId,
-          additionalData: {'action': 'check_nps_survey_start', 'userIdInt': userIdInt},
+          userId: userProfile.userId,
+          additionalData: {
+            'action': 'invoke_survicate_event',
+            'surveyId': npsData.id,
+            'event': npsData.event,
+          },
         ),
       );
 
@@ -617,26 +639,80 @@ class _HomeViewControllerState extends State<HomeViewController>
       RUMMetricsService.trackFeatureUsage(
         feature: 'nps_survey',
         action: 'check_started',
-        additionalData: {'screen': 'home_screen', 'user_id': userId},
+        additionalData: {'screen': 'home_screen', 'user_id': userProfile.userId},
       );
 
-      // 🎯 Verifica e exibe modal automaticamente
-      await NpsSurvicateService.instance.checkAndShowSurvey(userId: userIdInt);
+      // 🎯 Obtém service via Provider
+      final npsSurvicateService = context.read<NpsSurvicateService>();
+
+      // ⏱️ Aguarda 500ms para garantir que Survicate registrou a tela
+      await Future.delayed(const Duration(milliseconds: 500));
 
       LoggerService.info(
-        '✅ [NPS] Verificação de pesquisa NPS concluída com sucesso',
+        '⏱️ [NPS] Aguardou delay para Survicate registrar tela',
         metadata: LoggerMetadata(
           resource: 'HomeViewController',
-          userId: userId,
-          additionalData: {'action': 'check_nps_survey_completed'},
+          userId: userProfile.userId,
+          additionalData: {'action': 'survicate_delay_completed'},
         ),
       );
+
+      // 🔑 Identifica o usuário no Survicate (CRÍTICO!)
+      SurvicateService.setUserTrait(
+        UserTrait.userId(userProfile.userId),
+      );
+
+      LoggerService.info(
+        '👤 [SURVICATE] Usuário identificado no Survicate',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          userId: userProfile.userId,
+          additionalData: {
+            'action': 'survicate_user_identified',
+            'userId': userProfile.userId,
+          },
+        ),
+      );
+
+      // Dispara o evento do Survicate diretamente
+      SurvicateService.invokeEvent(npsData.event!);
+
+      LoggerService.info(
+        '✅ [NPS] Evento disparado com sucesso: ${npsData.event}',
+        metadata: LoggerMetadata(
+          resource: 'HomeViewController',
+          userId: userProfile.userId,
+          additionalData: {
+            'action': 'event_invoked',
+            'surveyId': npsData.id,
+            'event': npsData.event,
+          },
+        ),
+      );
+
+      // ✅ Marca como visualizada (produção)
+      if (npsData.id != null) {
+        final repository = context.read<NpsSurveyRepository>();
+        await repository.markAsViewed(npsData.id!);
+        
+        LoggerService.info(
+          '✅ [NPS] Pesquisa marcada como visualizada',
+          metadata: LoggerMetadata(
+            resource: 'HomeViewController',
+            userId: userProfile.userId,
+            additionalData: {
+              'action': 'mark_as_viewed',
+              'surveyId': npsData.id,
+            },
+          ),
+        );
+      }
 
       // Track NPS check success
       RUMMetricsService.trackFeatureUsage(
         feature: 'nps_survey',
         action: 'check_completed',
-        additionalData: {'screen': 'home_screen', 'user_id': userId},
+        additionalData: {'screen': 'home_screen', 'user_id': userProfile.userId},
       );
     } on Exception catch (e) {
       LoggerService.error(

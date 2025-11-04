@@ -1,6 +1,7 @@
 import 'package:survicate_sdk/survicate_sdk.dart';
 import 'package:survicate_sdk/user_trait.dart';
 
+import '../../../core/domain/entities/logger_metadata.dart';
 import '../logger/logger_service.dart';
 
 /// Serviço wrapper para o Survicate SDK
@@ -73,6 +74,15 @@ class SurvicateService {
   /// Notifica o Survicate que o usuário entrou em uma tela
   static void enterScreen(String screenName) {
     if (screenName.isEmpty) return;
+
+    // 🔍 LOG: Registrar tela atual
+    LoggerService.info(
+      '📱 [SURVICATE] Registrando tela: $screenName',
+      metadata: LoggerMetadata(
+        resource: 'SurvicateService',
+        additionalData: {'action': 'enter_screen', 'screenName': screenName},
+      ),
+    );
 
     _executeSafely(
       operation: () => SurvicateSdk.enterScreen(screenName),

@@ -2,6 +2,7 @@
 import '../../support/utils/constants.dart';
 import 'empresa_model.dart';
 import 'model.dart';
+import 'nps_survicate_model.dart';
 
 enum BusinessProfile {
   accountingExchange,
@@ -30,6 +31,7 @@ class Myself extends Model {
   String? viewedInformativeDate;
   BusinessProfile? businessProfile;
   bool? isFromSaoPaulo;
+  NpsSurvicateModel? nps; // ✅ Dados do NPS vindos do myself
 
   Myself({
     this.name,
@@ -77,6 +79,11 @@ class Myself extends Model {
     enterprises = List<Empresa>.from(
         json['enterprises']?.map((enterprise) => Empresa.fromJson(enterprise)));
     isFromSaoPaulo = json['isFromSaoPaulo'];
+    
+    // ✅ Parse do NPS que vem do myself
+    if (json['nps'] != null && json['nps'] is Map<String, dynamic>) {
+      nps = NpsSurvicateModel.fromJson(json['nps'] as Map<String, dynamic>);
+    }
   }
 
   @override

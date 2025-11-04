@@ -73,7 +73,7 @@ class AppModule extends StatelessWidget {
         // ✅ Repositório e Service NPS/Survicate
         Provider<NpsSurveyRepository>(
           create: (context) => NpsSurvicateRepositoryImpl(
-            client: AsyncHttpClient(authStorage: context.read<AuthStorage>()),
+            client: AsyncHttpClientPainelAdmin(authStorage: context.read<AuthStorage>()),
           ),
         ),
         Provider<NpsSurvicateService>(

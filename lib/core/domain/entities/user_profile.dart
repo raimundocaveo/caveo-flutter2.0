@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../shared/models/empresa_model.dart';
 import '../../../shared/models/myself_model.dart';
+import '../../../shared/models/nps_survicate_model.dart';
 
 class UserProfile extends ChangeNotifier {
   String id;
@@ -23,6 +24,7 @@ class UserProfile extends ChangeNotifier {
 
   BusinessProfile businessProfile;
   bool isFromSaoPaulo;
+  NpsSurvicateModel? nps; // ✅ Dados do NPS vindos do myself
 
   UserProfile({
     required this.id,
@@ -71,6 +73,7 @@ class UserProfile extends ChangeNotifier {
     hasScheduling = model.hasScheduling ?? false;
     businessProfile = model.businessProfile ?? BusinessProfile.companyOpening;
     isFromSaoPaulo = model.isFromSaoPaulo ?? false;
+    nps = model.nps; // ✅ Copia os dados do NPS
 
     notifyListeners();
   }
