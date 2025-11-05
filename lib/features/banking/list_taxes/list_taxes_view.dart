@@ -206,8 +206,9 @@ class ListTaxesView extends StatelessWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
         onPressed: () {
-          Navigator.push(
-            context,
+          // FAQ é um modal simples, mantém MaterialPageRoute
+          // pois não precisa estar no histórico de rotas do app
+          Navigator.of(context).push(
             MaterialPageRoute(
               builder: (_) => FaqPage(viewModel: TaxSimulatorViewModel()),
             ),
@@ -390,10 +391,9 @@ class AutomaticPaymentSwitch extends StatelessWidget {
     if (viewModel.isTogglingAutomaticPayment) return;
 
     if (viewModel.shouldRedirectOnToggle) {
-      // Usando Navigator.push para modal com estado
+      // Usando Navigator.of(context).push para modal com estado
       // Este é o padrão correto para fluxos com viewModel
-      Navigator.push(
-        context,
+      Navigator.of(context).push(
         MaterialPageRoute(
           builder: (context) => AutomaticPaymentIntroPage(vm: viewModel),
         ),

@@ -1,16 +1,18 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
+import '../../../../../config/router/routes/home_routes.dart';
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/tray/tray_widget.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../../../home/home/widgets/header_background_widget.dart';
 import '../../viewmodel/invoice_detail_viewmodel.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
@@ -64,18 +66,16 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
   }
 
   void navigateToErrorScreen() {
-    Navigator.of(context).pushNamed(
-      AppRoutes.error,
-      arguments: {
-        'title': 'Erro ao buscar nota fiscal',
-        'message': 'Não foi possível carregar os detalhes da nota fiscal.',
-        'onError': () {
-          Navigator.of(context).popUntil(
-            ModalRoute.withName(AppRoutes.invoice),
-          );
-        }
-      },
-    );
+    // Navega para a tela de erro com mensagem customizada
+    ErrorRoute(
+      title: 'Erro ao buscar nota fiscal',
+      message: 'Não foi possível carregar os detalhes da nota fiscal.',
+    ).push(context).then((_) {
+      // Quando voltar da tela de erro, volta para a lista de invoices
+      if (context.mounted) {
+        const InvoiceRoute().go(context);
+      }
+    });
   }
 
   void _listenerCancel() {
@@ -291,11 +291,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                             formViewModel.update =
                                 viewModel.duplicateInvoiceEntity();
                             formViewModel.formMode = FormMode.duplicate;
-                            Navigator.pushNamed(
-                              context,
-                              AppRoutes.invoiceDuplicateReview,
-                              arguments: {'invoice': viewModel.invoice},
-                            );
+                            const InvoiceDuplicateReviewRoute().push(context);
                           } on ArgumentError {
                             navigateToErrorScreen();
                           } on Exception {
@@ -317,10 +313,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                           try {
                             vm.update = viewModel.editInvoiceEntity();
                             vm.formMode = FormMode.edit;
-                            Navigator.pushNamed(
-                              context,
-                              AppRoutes.invoiceEditReview,
-                            );
+                            const InvoiceEditReviewRoute().push(context);
                           } on ArgumentError {
                             navigateToErrorScreen();
                           } on Exception {

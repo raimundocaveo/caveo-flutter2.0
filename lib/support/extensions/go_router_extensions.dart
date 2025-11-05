@@ -50,7 +50,7 @@ class AppRoute {
   /// Cria uma rota sem animação
   static Route<T> createWithoutAnimation<T>(Widget page) {
     return PageRouteBuilder<T>(
-      pageBuilder: (_, __, ___) => page,
+      pageBuilder: (_, _, _) => page,
       transitionDuration: Duration.zero,
       reverseTransitionDuration: Duration.zero,
     );
@@ -106,4 +106,3 @@ class AppRoute {
 /// Rota definida como: '/user/:id'
 /// Navegação: context.go('/user/123')
 /// Acesso na tela: state.pathParameters['id']
-

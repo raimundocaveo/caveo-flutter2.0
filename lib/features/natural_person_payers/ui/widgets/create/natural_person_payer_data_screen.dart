@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
+
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../core/domain/value_object/natural_person_tax_id_value_object.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
@@ -115,9 +117,7 @@ class _NaturalPersonPayerDataScreenState
         taxId: _taxIdController.text,
       );
 
-      Navigator.of(context).pushNamed(
-        AppRoutes.naturalPersonPayerAddress,
-      );
+      const NaturalPersonPayerAddressRoute().push(context);
     }
 
     if (viewModel.canCreatePayerCommand.value.isFailure) {

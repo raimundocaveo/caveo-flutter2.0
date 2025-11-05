@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../../domain/value-object/invoice_description.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 
@@ -117,8 +117,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
           ),
           isDisabled: !_wasEdited || _formKey.currentState?.validate() == false,
           onPressed: () {
-            final vm =
-                Provider.of<InvoiceFormViewModel>(context, listen: false);
+            final vm = Provider.of<InvoiceFormViewModel>(context, listen: false);
 
             if (vm.formMode == FormMode.edit) {
               context.pop();
@@ -126,11 +125,11 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
             }
 
             if (vm.formMode == FormMode.duplicate) {
-              Navigator.of(context).pushNamed(AppRoutes.invoiceDuplicateReview);
+              const InvoiceDuplicateReviewRoute().go(context);
               return;
             }
 
-            Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
+            const InvoiceReviewRoute().go(context);
           },
         ),
       ),

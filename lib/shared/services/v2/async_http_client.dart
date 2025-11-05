@@ -30,14 +30,24 @@ final class AsyncHttpClient extends BaseAsyncResultDioClient {
       };
 
   static BaseOptions _createBaseOptions(HttpClientType? type) {
+    final url = type == null
+        ? ApiHost.baseURL
+        : (AsyncHttpClient.baseUrl[type] ?? ApiHost.baseURL);
+    
+    // Adiciona headers do Cloudflare Access apenas para APIs internas (api.caveo)
+    final headers = <String, dynamic>{
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    };
+    
+    if (url.contains('api.caveo')) {
+      headers['CF-Access-Client-Id'] = '46149b500964f2d8f9e4f4dffd06ab80.access';
+      headers['CF-Access-Client-Secret'] = '506f2878c309daad864e23b666faba4fcd59cc196fb7c98073d82cc1f3398d3a';
+    }
+    
     return BaseOptions(
-      baseUrl: type == null
-          ? ApiHost.baseURL
-          : (AsyncHttpClient.baseUrl[type] ?? ApiHost.baseURL),
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
+      baseUrl: url,
+      headers: headers,
     );
   }
 }

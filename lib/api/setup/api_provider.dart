@@ -18,7 +18,17 @@ class ApiProvider {
   late final Dio _dio;
 
   ApiProvider({Dio? dio}) {
-    final baseOptions = BaseOptions(baseUrl: ApiHost.baseURL);
+    // Adiciona headers do Cloudflare Access apenas para APIs internas (api.caveo)
+    final headers = <String, dynamic>{};
+    if (ApiHost.baseURL.contains('api.caveo')) {
+      headers['CF-Access-Client-Id'] = '46149b500964f2d8f9e4f4dffd06ab80.access';
+      headers['CF-Access-Client-Secret'] = '506f2878c309daad864e23b666faba4fcd59cc196fb7c98073d82cc1f3398d3a';
+    }
+    
+    final baseOptions = BaseOptions(
+      baseUrl: ApiHost.baseURL,
+      headers: headers,
+    );
 
     _dio = dio ?? Dio(baseOptions);
 

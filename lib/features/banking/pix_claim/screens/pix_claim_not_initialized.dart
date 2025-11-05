@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../config/router/routes/banking_routes.dart';
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
 import '../../../../support/styles/app_fonts.dart';
 import '../../../../support/utils/constants.dart';
-import '../../banking_factory.dart';
 import '../../onboarding_banking/components/list_banking_onboarding_item.dart';
 import '../pix_claim_view_model.dart';
 
@@ -60,7 +60,7 @@ class PixClaimNotInitialized extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               RoundedButton(
-                onPressed: () => Navigator.of(context).pushReplacementNamed(BankingFactory.accountDetailsRoute),
+                onPressed: () => const AccountDetailsRoute().pushReplacement(context),
                 label: 'Não desejo usar minha chave agora',
                 flatColor: AppColors.transparent,
                 flatTextColor: AppColors.green,

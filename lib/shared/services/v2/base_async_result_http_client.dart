@@ -3,11 +3,12 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../config/router/app_router.dart';
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../features/auth/services/auth_provider_cognito.dart';
 import '../../../features/auth/services/auth_storage.dart';
 import '../../../support/extensions/async_result_exception.dart';
-import '../../../support/utils/mobile_router.dart';
 import '../../../support/utils/session_manager.dart';
 import '../logger/api_logging_interceptor.dart';
 import '../logger/logger_service.dart';
@@ -67,6 +68,12 @@ class TokenExpiredDioException {
           },
         ),
       );
+    }
+
+    // Adiciona headers do Cloudflare Access para APIs internas (api.caveo)
+    if (options.uri.toString().contains('api.caveo')) {
+      options.headers['CF-Access-Client-Id'] = '46149b500964f2d8f9e4f4dffd06ab80.access';
+      options.headers['CF-Access-Client-Secret'] = '506f2878c309daad864e23b666faba4fcd59cc196fb7c98073d82cc1f3398d3a';
     }
 
     handler.next(options);
@@ -169,8 +176,13 @@ class TokenExpiredDioException {
       
       await SessionManager.instance.deleteSessionWithoutRedirect();
     }
-    
-    MobileRouter.redirectToAuthentication();
+
+
+    final context = AppRouter.currentContext;
+
+    if (context != null) {
+      const LoginRoute().go(context);
+    }
 
     if (!_logoutCompleter!.isCompleted) {
       _logoutCompleter!.complete();

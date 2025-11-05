@@ -37,11 +37,18 @@ class ApiHost {
     final token = tokensResult.getOrNull()?.token;
 
     if (tokensResult.isError() || token == null) {
-      return <String, dynamic>{};
+      return <String, dynamic>{
+        'CF-Access-Client-Id': '46149b500964f2d8f9e4f4dffd06ab80.access',
+        'CF-Access-Client-Secret': '506f2878c309daad864e23b666faba4fcd59cc196fb7c98073d82cc1f3398d3a',
+      };
     }
 
     final accessToken = 'Bearer $token';
 
-    return <String, dynamic>{'Authorization': accessToken};
+    return <String, dynamic>{
+      'Authorization': accessToken,
+      'CF-Access-Client-Id': '46149b500964f2d8f9e4f4dffd06ab80.access',
+      'CF-Access-Client-Secret': '506f2878c309daad864e23b666faba4fcd59cc196fb7c98073d82cc1f3398d3a',
+    };
   }
 }

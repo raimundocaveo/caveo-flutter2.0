@@ -5,11 +5,11 @@ import 'package:flutter/services.dart';
 
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../config/router/routes/home_routes.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../shared/components/toast.dart';
 import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../../home/home_factory.dart';
 import '../models/bank_info.dart';
 import '../use_cases/get_bank_account_use_case.dart';
 import '../use_cases/get_pix_key_info_use_case.dart';
@@ -91,8 +91,7 @@ class AccountDetailsViewModel extends ChangeNotifier {
   Future<void> onNextPressed(BuildContext context) async {
     if (!context.mounted) return;
 
-    Navigator.of(context)
-        .popUntil((route) => HomeFactory.route == route.settings.name);
+    const HomeRoute().go(context);
   }
 
   Future<BankInfo?> getBankAccountDetails() async {

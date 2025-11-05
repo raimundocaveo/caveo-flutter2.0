@@ -1,11 +1,12 @@
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../../../../config/router/routes/service_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
-import '../../../../../features/services/di/service_factory.dart';
 import '../../../../../models/editable_form_arguments.dart';
 import '../../../../../support/components/calendar/calendar_view_model.dart';
 import '../../../../../support/components/calendar/dafault_calendar_view.dart';
@@ -183,10 +184,8 @@ class _BuilderCalendarState extends State<BuilderCalendar> {
   }
 
   void _navigateDetailsServices(Servico service) {
-    final serviceArguments =
-        EditableFormArgument<Servico>(value: service, isEditable: true);
-    Navigator.of(context).pushNamed(ServiceFactory.serviceReviewRoute,
-        arguments: serviceArguments);
+    final serviceArguments = EditableFormArgument<Servico>(value: service, isEditable: true);
+    context.push(ServiceRoutes.serviceReview, extra: serviceArguments);
   }
 }
 

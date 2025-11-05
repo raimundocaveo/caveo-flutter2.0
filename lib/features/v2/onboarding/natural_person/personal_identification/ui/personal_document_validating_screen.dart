@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../../../../config/router/routes/onboarding_routes.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../support/utils/constants.dart';
 import '../view_models/personal_identification_viewmodel.dart';
@@ -27,15 +28,11 @@ class _PersonalDocumentValidatingScreenState
 
   void _listenable() {
     if (viewModel.validatingFileCommand.value.isSuccess) {
-      Navigator.of(context).pushNamed(
-        '/onboarding/personal_document/validating/success',
-      );
+      const PersonalDocumentValidatingSuccessRoute().push(context);
     }
 
     if (viewModel.validatingFileCommand.value.isFailure) {
-      Navigator.of(context).pushNamed(
-        '/onboarding/personal_document/validating/error',
-      );
+      const PersonalDocumentValidatingErrorRoute().push(context);
     }
   }
 

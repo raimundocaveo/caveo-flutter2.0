@@ -11,8 +11,7 @@ class AutomaticPaymentIntroPage extends StatelessWidget {
   const AutomaticPaymentIntroPage({super.key, required this.vm});
 
   void _onNextPressed(BuildContext context) {
-    Navigator.push(
-      context,
+    Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => AutomaticPaymentRulesPage(vm: vm),
       ),

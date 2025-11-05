@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import '../../../../../../config/router/routes/onboarding_routes.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/utils/constants.dart';
@@ -44,9 +45,7 @@ class _DocumentValidatedSuccessScreenState
     void sendBackToPersonalDocuments() {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) {
-          Navigator.of(context).popUntil(
-            (route) => route.settings.name == '/onboarding/personal_document',
-          );
+          const PersonalDocumentRoute().go(context);
         }
       });
     }
@@ -113,9 +112,7 @@ class _DocumentValidatedSuccessScreenState
                   isLoading:
                       documentValidatedViewModel.getDocumentCommand.value.isRunning,
                   onPressed: () {
-                    Navigator.of(context).pushNamed(
-                      '/onboarding/personal_document/face_recognition',
-                    );
+                    const FaceRecognitionRoute().push(context);
                   },
                   text: 'Continuar',
                 );

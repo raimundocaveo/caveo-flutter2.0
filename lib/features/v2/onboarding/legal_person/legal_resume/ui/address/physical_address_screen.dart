@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
+import '../../../../../../../config/router/routes/onboarding_routes.dart';
 import '../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/text_input/outline_text_input.dart';
 
@@ -241,17 +242,13 @@ class _PhysicalAddressScreenState extends State<PhysicalAddressScreen> {
                       number: _numberController.text,
                       complement: _complementController.text,
                       neighborhood: _neighborhoodController.text,
-                      city: _cityController.text,
-                      state: _stateController.text,
-                      addressType: widget.enterprisePropertyType,
-                    ),
-                  );
-                  Navigator.of(context).popUntil(
-                    (route) =>
-                        route.settings.name ==
-                        '/onboarding/legal_person/legal_resume',
-                  );
-                }
+                    city: _cityController.text,
+                    state: _stateController.text,
+                    addressType: widget.enterprisePropertyType,
+                  ),
+                );
+                const LegalResumeRoute().go(context);
+              }
               },
             );
           }),

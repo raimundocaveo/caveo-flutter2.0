@@ -1,9 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../config/router/app_router.dart';
 import '../../../config/router/routes/home_routes.dart';
-import '../../home/home_factory.dart';
 import 'pay_taxes_confirmation_view.dart';
 
 abstract class PayTaxesConfirmationProtocol

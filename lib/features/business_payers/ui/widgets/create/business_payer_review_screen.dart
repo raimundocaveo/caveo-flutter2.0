@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../view_model/create_payer_viewmodel.dart';
 import 'business_payer_resume_item.dart';
 
@@ -57,9 +57,7 @@ class _BusinessPayerReviewScreenState extends State<BusinessPayerReviewScreen> {
         child: ButtonWidget(
           text: 'Confirmar',
           onPressed: () {
-            Navigator.of(context).pushNamed(
-              AppRoutes.businessPayerEmail,
-            );
+            const BusinessPayerEmailRoute().push(context);
           },
         ),
       ),

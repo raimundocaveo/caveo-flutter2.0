@@ -1,13 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../../config/router/routes/invoice_routes.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
 import '../../../../design-system/ui/tray/tray_widget.dart';
@@ -89,7 +90,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
     final viewModel = Provider.of<InvoiceFormViewModel>(context, listen: false);
     viewModel.formMode = FormMode.create;
     viewModel.resetInvoice();
-    await Navigator.of(context).pushNamed(AppRoutes.payer);
+    await const PayerRoute().push(context);
   }
 
   @override

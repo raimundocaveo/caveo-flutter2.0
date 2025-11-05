@@ -5,14 +5,12 @@ import 'package:intl/intl.dart';
 import '../../../../config/router/routes/banking_routes.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/double_formatter.dart';
-import '../../../home/home_factory.dart';
 import '../../models/taxes.dart';
 import '../list_taxes_view.dart';
 import 'loading_view.dart';
 
 void _navigateTo(BuildContext context, Widget page) {
-  Navigator.push(
-    context,
+  Navigator.of(context).push(
     MaterialPageRoute(builder: (context) => page),
   );
 }

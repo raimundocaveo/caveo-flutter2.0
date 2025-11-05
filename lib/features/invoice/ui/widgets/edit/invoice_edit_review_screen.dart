@@ -3,11 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
@@ -30,14 +30,10 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
     void handleEmissionSuccess(BuildContext context) {
-      Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.invoiceDetail,
-        ModalRoute.withName(AppRoutes.invoice),
-        arguments: {
-          'id': invoiceViewModel.invoice.id,
-          'emitSuccess': true,
-        },
-      );
+      InvoiceDetailRoute(
+        id: invoiceViewModel.invoice.id,
+        emitSuccess: true,
+      ).go(context);
 
       Future.microtask(() {
         if (!context.mounted) return;
@@ -116,9 +112,7 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
                     isFill: false,
                     text: 'Não desta vez',
                     onPressed: () {
-                      Navigator.of(context).popUntil(
-                        (route) => route.settings.name == AppRoutes.invoice,
-                      );
+                      const InvoiceRoute().go(context);
                     },
                   )
                 ],

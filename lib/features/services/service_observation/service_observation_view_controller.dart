@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/service_routes.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../di/service_factory.dart';
 import 'service_observation_view.dart';
 
 abstract class ServiceObservationProtocol extends ServiceObservationViewModelProtocol {
@@ -35,15 +36,15 @@ class _ServiceObservationViewController extends State<ServiceObservationViewCont
 
   void _bind() {
     widget.viewModel.goToServicePrice = (service) {
-      Navigator.of(context).pushNamed(ServiceFactory.servicePriceRoute, arguments: service);
+      context.push(ServiceRoutes.servicePrice, extra: service);
     };
 
     widget.viewModel.goToServiceDetails = (service) {
-      Navigator.of(context).pushNamed(ServiceFactory.serviceReviewRoute, arguments: service);
+      context.push(ServiceRoutes.serviceReview, extra: service);
     };
 
     widget.viewModel.onTapEditObservation = (observation) {
-      Navigator.of(context).pop(observation);
+      context.pop(observation);
     };
   }
 }

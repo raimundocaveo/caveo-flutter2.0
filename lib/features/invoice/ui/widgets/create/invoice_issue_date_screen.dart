@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../viewmodel/invoice_form_viewmodel.dart';
 
 class InvoiceIssueDateScreen extends StatefulWidget {
@@ -79,8 +79,7 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
                   Provider.of<InvoiceFormViewModel>(context, listen: false);
 
               if (vm.formMode == FormMode.duplicate) {
-                Navigator.of(context)
-                    .pushNamed(AppRoutes.invoiceDuplicateReview);
+                const InvoiceDuplicateReviewRoute().go(context);
                 return;
               }
 
@@ -90,9 +89,9 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
               }
 
               if (vm.formMode == FormMode.create) {
-                Navigator.of(context).pushNamed(AppRoutes.invoiceReview);
+                const InvoiceReviewRoute().go(context);
               } else {
-                Navigator.of(context).pushNamed(AppRoutes.invoiceEditReview);
+                const InvoiceEditReviewRoute().go(context);
               }
             },
             text: 'Salvar',

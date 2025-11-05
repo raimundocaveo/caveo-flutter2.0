@@ -79,7 +79,13 @@ class TermsRoute extends GoRouteData with $TermsRoute {
 @TypedGoRoute<ErrorRoute>(path: '/error')
 @immutable
 class ErrorRoute extends GoRouteData with $ErrorRoute {
-  const ErrorRoute();
+  const ErrorRoute({this.title, this.message});
+
+  /// Título da mensagem de erro
+  final String? title;
+
+  /// Mensagem de erro detalhada
+  final String? message;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

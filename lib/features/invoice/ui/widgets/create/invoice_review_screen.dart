@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../support/extensions/router_page_up_transition_extension.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../../../loading_state/ui/widgets/loading_screen.dart';
 import '../../../data/repository/create_invoice_repository.dart';
 import '../../../data/services/create_invoice_gateway_impl.dart';
@@ -30,25 +30,18 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
     final invoiceViewModel = context.watch<InvoiceFormViewModel>();
 
     void handleEmissionSuccess(BuildContext context) {
-      final output = invoiceViewModel.createInvoiceCommand.value
-          as SuccessCommand<CreateInvoiceRepositoryOutput>?;
+      final output = invoiceViewModel.createInvoiceCommand.value as SuccessCommand<CreateInvoiceRepositoryOutput>?;
 
       final id = output?.value.invoiceId;
 
       if (id == null) {
-        Navigator.of(context).popUntil(
-          (route) => route.settings.name == AppRoutes.invoice,
-        );
+        // Volta para a tela de invoice (lista de notas)
+        const InvoiceRoute().go(context);
+        return;
       }
 
-      Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.invoiceDetail,
-        ModalRoute.withName(AppRoutes.invoice),
-        arguments: {
-          'id': id.toString(),
-          'emitSuccess': true,
-        },
-      );
+      // Vai para detalhes da invoice recém-criada e remove todas as rotas até o invoice
+      InvoiceDetailRoute(id: id.toString(), emitSuccess: true).go(context);
 
       Future.microtask(() {
         if (!context.mounted) return;
@@ -128,8 +121,8 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                     isFill: false,
                     text: 'Emitir em outro momento',
                     onPressed: () {
-                      Navigator.of(context).popUntil(
-                          (route) => route.settings.name == AppRoutes.invoice);
+                      // Volta para a tela de invoice (lista de notas)
+                      const InvoiceRoute().go(context);
                     },
                   )
                 ],

@@ -214,10 +214,38 @@ RouteBase get $changePasswordRoute => GoRouteData.$route(
 
 mixin $ChangePasswordRoute on GoRouteData {
   static ChangePasswordRoute _fromState(GoRouterState state) =>
-      const ChangePasswordRoute();
+      ChangePasswordRoute(
+        email: state.uri.queryParameters['email'],
+        session: state.uri.queryParameters['session'],
+        otp:
+            _$convertMapValue(
+              'otp',
+              state.uri.queryParameters,
+              _$boolConverter,
+            ) ??
+            false,
+        isNewPasswordRequired:
+            _$convertMapValue(
+              'is-new-password-required',
+              state.uri.queryParameters,
+              _$boolConverter,
+            ) ??
+            false,
+      );
+
+  ChangePasswordRoute get _self => this as ChangePasswordRoute;
 
   @override
-  String get location => GoRouteData.$location('/change-password');
+  String get location => GoRouteData.$location(
+    '/change-password',
+    queryParams: {
+      if (_self.email != null) 'email': _self.email,
+      if (_self.session != null) 'session': _self.session,
+      if (_self.otp != false) 'otp': _self.otp.toString(),
+      if (_self.isNewPasswordRequired != false)
+        'is-new-password-required': _self.isNewPasswordRequired.toString(),
+    },
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -233,6 +261,26 @@ mixin $ChangePasswordRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+T? _$convertMapValue<T>(
+  String key,
+  Map<String, String> map,
+  T? Function(String) converter,
+) {
+  final value = map[key];
+  return value == null ? null : converter(value);
+}
+
+bool _$boolConverter(String value) {
+  switch (value) {
+    case 'true':
+      return true;
+    case 'false':
+      return false;
+    default:
+      throw UnsupportedError('Cannot convert "$value" into a bool.');
+  }
+}
+
 RouteBase get $changePasswordSuccessRoute => GoRouteData.$route(
   path: '/change-password/success',
   factory: $ChangePasswordSuccessRoute._fromState,
@@ -240,10 +288,22 @@ RouteBase get $changePasswordSuccessRoute => GoRouteData.$route(
 
 mixin $ChangePasswordSuccessRoute on GoRouteData {
   static ChangePasswordSuccessRoute _fromState(GoRouterState state) =>
-      const ChangePasswordSuccessRoute();
+      ChangePasswordSuccessRoute(
+        email: state.uri.queryParameters['email'],
+        temporaryPassword: state.uri.queryParameters['temporary-password'],
+      );
+
+  ChangePasswordSuccessRoute get _self => this as ChangePasswordSuccessRoute;
 
   @override
-  String get location => GoRouteData.$location('/change-password/success');
+  String get location => GoRouteData.$location(
+    '/change-password/success',
+    queryParams: {
+      if (_self.email != null) 'email': _self.email,
+      if (_self.temporaryPassword != null)
+        'temporary-password': _self.temporaryPassword,
+    },
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

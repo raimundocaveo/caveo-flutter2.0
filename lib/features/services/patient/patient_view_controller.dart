@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/service_routes.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../di/service_factory.dart';
 import 'patient_view.dart';
 
 abstract class PatientProtocol extends PatientViewModelProtocol {
@@ -34,12 +34,11 @@ class _PatientViewControllerState extends State<PatientViewController> {
 
   void _bind() {
     widget.viewModel.goToHealthInsurance = (service) {
-      context.push(ServiceFactory.insuranceRoute, extra: service);
+      context.push(ServiceRoutes.insurance, extra: service);
     };
 
     widget.viewModel.goToServiceObservation = (service) {
-      final serviceArgument = EditableFormArgument(value: service);
-      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: serviceArgument);
+      context.push(ServiceRoutes.serviceObservation, extra: EditableFormArgument(value: service));
     };
   }
 }

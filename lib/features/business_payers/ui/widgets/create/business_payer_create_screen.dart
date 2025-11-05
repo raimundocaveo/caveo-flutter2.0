@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/icon_button.dart';
@@ -71,7 +72,7 @@ class _BusinessPayerCreateScreenState extends State<BusinessPayerCreateScreen> {
 
   void _listenableCanCreatePayer() {
     if (_viewModel.canCreatePayerCommand.value.isSuccess) {
-      Navigator.of(context).pushNamed(AppRoutes.businessPayerResume);
+      const BusinessPayerResumeRoute().push(context);
     }
 
     if (_viewModel.canCreatePayerCommand.value.isFailure) {

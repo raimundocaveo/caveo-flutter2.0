@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/service_routes.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../di/service_factory.dart';
 import 'service_price_view.dart';
 
 abstract class ServicePriceProtocol extends ServicePriceViewModelProtocol {
@@ -34,11 +35,11 @@ class _ServicePriceViewController extends State<ServicePriceViewController> {
 
   void _bind() {
     widget.viewModel.goToColorSelection = (service) {
-      Navigator.of(context).pushNamed(ServiceFactory.selectColorRoute, arguments: service);
+      context.push(ServiceRoutes.selectColor, extra: service);
     };
 
     widget.viewModel.onTapEditPrice = (price) {
-      Navigator.of(context).pop(price);
+      context.pop(price);
     };
   }
 }

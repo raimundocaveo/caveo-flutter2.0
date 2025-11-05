@@ -3,13 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/text_input/outline_text_input.dart';
 import '../../../../../shared/services/address/address_service.dart';
 import '../../../../../support/components/default_new_scaffold.dart';
 import '../../../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../../../../support/utils/constants.dart';
 import '../../../validator/natural_person_payer_form_validator_raw.dart';
 import '../../model/natural_person_payer_form_raw.dart';
@@ -70,7 +70,7 @@ class _NaturalPersonPayerAddressScreenState
 
   void _createPersonalPayerListener() {
     if (viewModel.confirmDataCommand.value.isSuccess) {
-      Navigator.of(context).pushNamed(AppRoutes.naturalPersonPayerResume);
+      const NaturalPersonPayerResumeRoute().push(context);
     }
 
     if (viewModel.confirmDataCommand.value.isFailure) {

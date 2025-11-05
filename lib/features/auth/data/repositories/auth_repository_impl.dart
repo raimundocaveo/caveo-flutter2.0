@@ -2,13 +2,14 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 
+import '../../../../config/router/app_router.dart';
+import '../../../../config/router/routes/auth_routes.dart';
 import '../../../../core/domain/entities/logger_metadata.dart';
 import '../../../../domain/entities/user.entity.dart';
 import '../../../../shared/services/logger/logger_service.dart';
 import '../../../../shared/services/v2/async_result_client.dart';
 import '../../../../support/remote_config/remote_config_provider.dart';
 import '../../../../support/remote_config/remote_config_values.dart';
-import '../../../../support/utils/mobile_router.dart';
 import '../../../../support/utils/session_manager.dart';
 import '../../domain/dtos/credentials.dart';
 import '../../services/auth_provider.dart';
@@ -78,10 +79,13 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   void redirectToChangePassword(String email, String? session) {
-    MobileRouter.pushNamed(
-      '/change-password',
-      arguments: {'email': email, 'session': session},
-    );
+    final context = AppRouter.currentContext;
+    if (context != null) {
+      ChangePasswordRoute(
+        email: email,
+        session: session,
+      ).push(context);
+    }
   }
 
   AsyncResult<AuthResponse> _loginRequest(Credentials credentials) async {
@@ -132,23 +136,22 @@ class AuthRepositoryImpl implements AuthRepository {
             ),
           );
 
-          MobileRouter.pushNamed(
-            '/change-password/success',
-            arguments: {
-              'email': credentials.email,
-              'temporaryPassword': credentials.password,
-              'otp': false,
-            },
-          );
+          final context = AppRouter.currentContext;
+          if (context != null) {
+            ChangePasswordSuccessRoute(
+              email: credentials.email,
+              temporaryPassword: credentials.password,
+            ).push(context);
+          }
         } else {
-          MobileRouter.pushNamed(
-            '/change-password',
-            arguments: {
-              'email': credentials.email,
-              'session': exception.session,
-              'isNewPasswordRequired': true,
-            },
-          );
+          final context = AppRouter.currentContext;
+          if (context != null) {
+            ChangePasswordRoute(
+              email: credentials.email,
+              session: exception.session,
+              isNewPasswordRequired: true,
+            ).push(context);
+          }
         }
 
         return Failure(response.exceptionOrNull()!);
@@ -194,10 +197,13 @@ class AuthRepositoryImpl implements AuthRepository {
           return Failure(responseForgotPassowrd.exceptionOrNull()!);
         }
 
-        MobileRouter.pushNamed(
-          '/change-password',
-          arguments: {'email': credentials.email, 'otp': true},
-        );
+        final context = AppRouter.currentContext;
+        if (context != null) {
+          ChangePasswordRoute(
+            email: credentials.email,
+            otp: true,
+          ).push(context);
+        }
 
         return Failure(response.exceptionOrNull()!);
       }

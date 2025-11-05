@@ -2,9 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../api/routes/force_update_routes.dart';
+import '../../config/router/app_router.dart';
+import '../../config/router/routes/auth_routes.dart';
 import '../../features/force_update/use_cases/get_minimum_version_use_case.dart';
 import '../../models/minimum_version.dart';
-import 'mobile_router.dart';
 
 abstract class ForceUpdateProtocol {
   void verifyVersion({required void Function()? success, required void Function()? failure});
@@ -28,7 +29,10 @@ class ForceUpdate extends ForceUpdateProtocol {
             return;
           }
 
-          MobileRouter.forceUpdate(isRequiredVersion: true);
+          final context = AppRouter.currentContext;
+          if (context != null) {
+            const ForceUpdateRoute().go(context);
+          }
         },
         failure: (_) {
           failure?.call();

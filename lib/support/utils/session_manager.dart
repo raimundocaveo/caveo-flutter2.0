@@ -1,10 +1,11 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../../config/router/app_router.dart';
+import '../../config/router/routes/auth_routes.dart';
 import '../../core/domain/entities/logger_metadata.dart';
 import '../../models/user_session.dart';
 import '../../shared/services/logger/logger_service.dart';
 import '../../shared/services/rum/rum_user_service.dart';
-import 'mobile_router.dart';
 
 abstract class SessionManagerProtocol {
   UserSession? get user;
@@ -154,7 +155,10 @@ class SessionManager extends SessionManagerProtocol {
       ),
     );
 
-    MobileRouter.redirectToAuthentication();
+    final context = AppRouter.currentContext;
+    if (context != null) {
+      const LoginRoute().go(context);
+    }
   }
 
   @override

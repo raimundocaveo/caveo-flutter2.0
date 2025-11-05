@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/service_routes.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../di/service_factory.dart';
 import 'service_description_view.dart';
 
 abstract class ServiceDescriptionProtocol extends ServiceDescriptionViewModelProtocol {
@@ -44,12 +44,11 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
 
   void _bind() {
     widget.viewModel.goToObservation = (service) {
-      final serviceArgument = EditableFormArgument(value: service);
-      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: serviceArgument);
+      context.push(ServiceRoutes.serviceObservation, extra: EditableFormArgument(value: service));
     };
 
     widget.viewModel.goToPatient = (service) {
-      context.push(ServiceFactory.patientRoute, extra: service);
+      context.push(ServiceRoutes.patient, extra: service);
     };
 
     widget.viewModel.verifyKeyboard = () {

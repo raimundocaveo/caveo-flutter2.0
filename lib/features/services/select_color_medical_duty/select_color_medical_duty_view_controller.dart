@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/service_routes.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
-import '../di/service_factory.dart';
 import 'select_color_medical_duty_view.dart';
 
 abstract class SelectColorMedicalDutyProtocol extends SelectColorMedicalDutyViewModelProtocol {
@@ -34,11 +34,11 @@ class _SelectColorMedicalDutyViewControllerState extends State<SelectColorMedica
   void _bind() {
     widget.viewModel.onTapServiceSummary = (EditableFormArgument<Servico> service) {
       if (service.isEditable) {
-        Navigator.of(context).pop(service.value.cor);
+        context.pop(service.value.cor);
         return;
       }
 
-      context.push(ServiceFactory.serviceReviewRoute, extra: service);
+      context.push(ServiceRoutes.serviceReview, extra: service);
     };
   }
 }

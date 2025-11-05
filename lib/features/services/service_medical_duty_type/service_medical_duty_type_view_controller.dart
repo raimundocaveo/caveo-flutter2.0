@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/service_routes.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
-import '../di/service_factory.dart';
 import 'service_medical_duty_type_view.dart';
 
 abstract class ServiceDutyTypeProtocol extends ServiceDutyTypeViewModelProtocol {
@@ -55,8 +55,7 @@ class _ServiceDutyTypeViewControllerState extends State<ServiceDutyTypeViewContr
     };
 
     widget.viewModel.onTapTypeDuty = (Servico service) {
-      final serviceArgument = EditableFormArgument(value: service);
-      Navigator.of(context).pushNamed(ServiceFactory.serviceObservationRoute, arguments: serviceArgument);
+      context.push(ServiceRoutes.serviceObservation, extra: EditableFormArgument(value: service));
     };
   }
 }

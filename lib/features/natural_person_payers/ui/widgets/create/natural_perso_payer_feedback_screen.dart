@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../../../../design-system/ui/gradient_background/header_title.dart';
-import '../../../../../support/utils/app_routes.dart';
 
 class NaturalPersonPayerCreateFeedbackScreen extends StatefulWidget {
   const NaturalPersonPayerCreateFeedbackScreen({super.key});
@@ -59,9 +59,7 @@ class _State extends State<NaturalPersonPayerCreateFeedbackScreen> {
               children: [
                 ButtonWidget(
                   onPressed: () {
-                    Navigator.of(context).popUntil(
-                      (route) => route.settings.name == AppRoutes.payer,
-                    );
+                    const PayerRoute().go(context);
                   },
                   text: 'Continuar com a emissão',
                 )

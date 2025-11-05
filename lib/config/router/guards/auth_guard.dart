@@ -40,4 +40,3 @@ class AuthGuard {
     return publicRoutes.any((route) => path.startsWith(route));
   }
 }
-

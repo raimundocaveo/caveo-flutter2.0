@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../support/utils/constants.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../config/router/routes/banking_routes.dart';
 import '../../../../design-system/tokens.dart';
-import '../../../home/home_factory.dart';
 import '../list_taxes_view.dart';
 import 'loading_view.dart';
 
@@ -37,8 +37,7 @@ class BottomSheet extends StatelessWidget {
   });
 
   void _navigateTo(BuildContext context, Widget page) {
-    Navigator.push(
-      context,
+    Navigator.of(context).push(
       MaterialPageRoute(builder: (context) => page),
     );
   }
@@ -94,20 +93,14 @@ class BottomSheet extends StatelessWidget {
   }
 
   Future _handleConfirmPressed(BuildContext context) async {
-    await context.push(
-      'listTaxes',
-      extra: MaterialPageRoute(
+    await Navigator.of(context).push(
+      MaterialPageRoute(
         builder: (_) => LoadingPage(
           future: vm.toggleAutomaticPayment(true),
-          onSuccess: () => {
-            vm.loadData(),
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(
-                builder: (_) => ListTaxesView(viewModel: vm),
-              ),
-              (route) => route.settings.name == HomeFactory.route,
-            )
+          onSuccess: () {
+            vm.loadData();
+            // Volta para ListTaxes usando GoRouter
+            const ListTaxesRoute().go(context);
           },
           onError: () {
             context.pop();

@@ -11,14 +11,13 @@ import 'package:uuid/uuid.dart';
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
 import '../../../config/config_provider.dart';
+import '../../../config/router/routes/banking_routes.dart' as routes;
+import '../../../config/router/routes/home_routes.dart';
 import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/general_extensions.dart';
-import '../../../support/utils/app_routes.dart';
-import '../../home/home_factory.dart';
-import '../banking_factory.dart';
 import '../use_cases/get_bank_account_status_use_case.dart';
 import '../use_cases/get_unsigned_terms_use_case.dart';
 import '../use_cases/get_user_profile_use_case.dart';
@@ -142,8 +141,9 @@ class OnboardingBankingViewModel extends ChangeNotifier {
       return;
     }
 
-    await Navigator.of(context)
-        .pushNamedAndRemoveUntil(AppRoutes.terms, (route) => false);
+    if (context.mounted) {
+      const TermsRoute().go(context);
+    }
   }
 
   Future<void> confirmContractSign(BuildContext context) async {
@@ -303,9 +303,6 @@ class OnboardingBankingViewModel extends ChangeNotifier {
   }
 
   Future<void> onActiveAccountPressed(BuildContext context) async {
-    await Navigator.of(context).pushNamedAndRemoveUntil(
-      BankingFactory.accountDetailsRoute,
-      (route) => HomeFactory.route == route.settings.name,
-    );
+    const routes.AccountDetailsRoute().go(context);
   }
 }

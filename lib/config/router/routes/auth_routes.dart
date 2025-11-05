@@ -92,7 +92,7 @@ class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-        return ForgotPasswordScreen(email: email);
+    return ForgotPasswordScreen(email: email);
   }
 }
 
@@ -107,13 +107,12 @@ class ResetPasswordSuccessRoute extends GoRouteData with $ResetPasswordSuccessRo
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-        return ResetPasswordSuccessScreen(email: email);
+    return ResetPasswordSuccessScreen(email: email);
   }
 }
 
 /// Temporary Password Success route - Tela de sucesso com senha temporária
-@TypedGoRoute<TemporaryPasswordSuccessRoute>(
-    path: '/temporary-password/success')
+@TypedGoRoute<TemporaryPasswordSuccessRoute>(path: '/temporary-password/success')
 @immutable
 class TemporaryPasswordSuccessRoute extends GoRouteData with $TemporaryPasswordSuccessRoute {
   const TemporaryPasswordSuccessRoute({this.email});
@@ -123,49 +122,57 @@ class TemporaryPasswordSuccessRoute extends GoRouteData with $TemporaryPasswordS
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-        return TemporaryPasswordSuccessScreen(email: email);
+    return TemporaryPasswordSuccessScreen(email: email);
   }
 }
 
 /// Change Password route - Tela de alteração de senha
-/// Nota: Esta rota usa `extra` para passar dados complexos que não podem ser serializados em URL
 @TypedGoRoute<ChangePasswordRoute>(path: '/change-password')
 @immutable
 class ChangePasswordRoute extends GoRouteData with $ChangePasswordRoute {
-  const ChangePasswordRoute();
+  const ChangePasswordRoute({
+    this.email,
+    this.session,
+    this.otp = false,
+    this.isNewPasswordRequired = false,
+  });
+
+  final String? email;
+  final String? session;
+  final bool otp;
+  final bool isNewPasswordRequired;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-        final extra = state.extra as Map<String, dynamic>?;
-        return ChangePasswordScreen(
-          email: extra?['email'] as String?,
-          session: extra?['session'] as String?,
-          otp: extra?['otp'] as bool? ?? false,
-          temporaryPassword: extra?['temporaryPassword'] as String?,
-      isNewPasswordRequired: extra?['isNewPasswordRequired'] as bool? ?? false,
-        );
+    return ChangePasswordScreen(
+      email: email,
+      session: session,
+      otp: otp,
+      isNewPasswordRequired: isNewPasswordRequired,
+    );
   }
 }
 
 /// Change Password Success route - Tela de sucesso ao alterar senha
-/// Nota: Esta rota usa `extra` para passar dados complexos que não podem ser serializados em URL
 @TypedGoRoute<ChangePasswordSuccessRoute>(path: '/change-password/success')
 @immutable
 class ChangePasswordSuccessRoute extends GoRouteData with $ChangePasswordSuccessRoute {
-  const ChangePasswordSuccessRoute();
+  const ChangePasswordSuccessRoute({
+    this.email,
+    this.temporaryPassword,
+  });
+
+  final String? email;
+  final String? temporaryPassword;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-        final extra = state.extra as Map<String, dynamic>?;
-        return ChangePasswordSuccessScreen(
-          email: extra?['email'] as String?,
-          session: extra?['session'] as String?,
-          otp: extra?['otp'] as bool? ?? false,
-          temporaryPassword: extra?['temporaryPassword'] as String?,
-      isNewPasswordRequired: extra?['isNewPasswordRequired'] as bool? ?? false,
-          isForgotPasswordLegacy:
-              extra?['isForgotPasswordLegacy'] as bool? ?? false,
-        );
+    return ChangePasswordSuccessScreen(
+      email: email,
+      session: null,
+      otp: false,
+      temporaryPassword: temporaryPassword,
+    );
   }
 }
 

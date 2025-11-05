@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../design-system/ui/tray/tray_widget.dart';
@@ -35,17 +36,12 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
         .arguments as Map<String, dynamic>?)?['invoice'];
 
     void handleEmissionSuccess(BuildContext context) {
-      final output = invoiceViewModel.createInvoiceCommand.value
-          as SuccessCommand<CreateInvoiceRepositoryOutput>;
+      final output = invoiceViewModel.createInvoiceCommand.value as SuccessCommand<CreateInvoiceRepositoryOutput>;
 
-      Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRoutes.invoiceDetail,
-        ModalRoute.withName(AppRoutes.invoice),
-        arguments: {
-          'id': output.value.invoiceId.toString(),
-          'emitSuccess': true,
-        },
-      );
+      InvoiceDetailRoute(
+        id: output.value.invoiceId.toString(),
+        emitSuccess: true,
+      ).go(context);
 
       Future.microtask(() {
         if (!context.mounted) return;
@@ -158,9 +154,7 @@ class _InvoiceReviewScreenState extends State<InvoiceDuplicateReviewScreen> {
                     isFill: false,
                     text: 'Emitir em outro momento',
                     onPressed: () {
-                      Navigator.of(context).popUntil(
-                        (route) => route.settings.name == AppRoutes.invoice,
-                      );
+                      const InvoiceRoute().go(context);
                     },
                   )
                 ],

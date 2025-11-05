@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../../config/router/routes/invoice_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/icon_button.dart';
 import '../../../../../design-system/ui/text_input/underline_text_input.dart';
@@ -11,7 +13,6 @@ import '../../../../../shared/utils/currency_input_formatter.dart';
 import '../../../../../support/components/scrollable_scaffold.dart';
 import '../../../../../support/extensions/double_formatter.dart';
 import '../../../../../support/extensions/string_formatter.dart';
-import '../../../../../support/utils/app_routes.dart';
 import '../../../../net_income/ui/net_income_viewmodel.dart';
 import '../../../../net_income/ui/net_income_widget.dart';
 import '../../../domain/value-object/invoice_amout.dart';
@@ -197,12 +198,11 @@ class _InvoiceAmountScreenState extends State<InvoiceAmountScreen> {
                   }
 
                   if (vm.formMode == FormMode.duplicate) {
-                    Navigator.of(context)
-                        .pushNamed(AppRoutes.invoiceDuplicateReview);
+                    const InvoiceDuplicateReviewRoute().go(context);
                     return;
                   }
 
-                  Navigator.of(context).pushNamed(AppRoutes.invoiceDescription);
+                  const InvoiceDescriptionRoute().go(context);
                 },
               );
             },

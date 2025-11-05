@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+import '../../../../../../config/router/routes/onboarding_routes.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../support/utils/constants.dart';
@@ -37,11 +38,8 @@ class _DocumentValidatedErrorScreenState
         context.watch<DocumentValidatedViewModel>();
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          Navigator.of(context).popUntil(
-            (route) => route.settings.name == '/onboarding/personal_document',
-          );
-        });
+        if (didPop) return;
+        const PersonalDocumentRoute().go(context);
       },
       child: Scaffold(
         backgroundColor: Colors.white,
@@ -49,12 +47,7 @@ class _DocumentValidatedErrorScreenState
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.of(context).popUntil(
-                  (route) =>
-                      route.settings.name == '/onboarding/personal_document',
-                );
-              });
+              const PersonalDocumentRoute().go(context);
             },
             color: Tokens.colors.brand.s900,
           ),
@@ -97,10 +90,7 @@ class _DocumentValidatedErrorScreenState
           ),
           child: ButtonWidget(
             onPressed: () {
-              Navigator.of(context).popUntil(
-                (route) =>
-                    route.settings.name == '/onboarding/personal_document',
-              );
+              const PersonalDocumentRoute().go(context);
             },
             text: 'Fazer novamente',
           ),

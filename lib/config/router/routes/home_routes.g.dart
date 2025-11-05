@@ -120,10 +120,21 @@ RouteBase get $errorRoute =>
     GoRouteData.$route(path: '/error', factory: $ErrorRoute._fromState);
 
 mixin $ErrorRoute on GoRouteData {
-  static ErrorRoute _fromState(GoRouterState state) => const ErrorRoute();
+  static ErrorRoute _fromState(GoRouterState state) => ErrorRoute(
+    title: state.uri.queryParameters['title'],
+    message: state.uri.queryParameters['message'],
+  );
+
+  ErrorRoute get _self => this as ErrorRoute;
 
   @override
-  String get location => GoRouteData.$location('/error');
+  String get location => GoRouteData.$location(
+    '/error',
+    queryParams: {
+      if (_self.title != null) 'title': _self.title,
+      if (_self.message != null) 'message': _self.message,
+    },
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

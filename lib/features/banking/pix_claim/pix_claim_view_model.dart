@@ -3,11 +3,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../../../api/routes/banking_routes.dart';
 import '../../../api/routes/profile_routes.dart';
+import '../../../config/router/routes/banking_routes.dart' as routes;
 import '../../../core/domain/entities/logger_metadata.dart';
 import '../../../shared/services/logger/logger_service.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../../home/home_factory.dart';
-import '../banking_factory.dart';
 import '../models/pix_claim_status.dart';
 import '../use_cases/get_pix_claim_status_use_case.dart';
 import '../use_cases/get_user_profile_use_case.dart';
@@ -116,9 +115,6 @@ class PixClaimViewModel extends ChangeNotifier {
 
     if (!context.mounted) return;
 
-    await Navigator.of(context).pushNamedAndRemoveUntil(
-      BankingFactory.accountDetailsRoute,
-      (route) => HomeFactory.route == route.settings.name,
-    );
+    const routes.AccountDetailsRoute().go(context);
   }
 }

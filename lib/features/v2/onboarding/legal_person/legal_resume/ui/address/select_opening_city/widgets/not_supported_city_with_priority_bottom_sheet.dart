@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../../../../../../config/router/routes/onboarding_routes.dart';
 import '../../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../../design-system/ui/bottom_sheet.dart';
 import '../../../../../../../../../design-system/ui/button.dart';
@@ -83,17 +84,13 @@ class _NotSupportedCityWithPriorityBottomSheetState
             onPressed: () {
               legalResumeViewModel.updateEnterpriseOpeningAddress(
                 legalResumeViewModel.legalPerson.enterpriseOpeningAddress
-                    .copyWith(
-                  city: widget.priorityCity.name,
-                  state: widget.state.uf,
-                ),
-              );
-              Navigator.of(context).popUntil(
-                (route) =>
-                    route.settings.name ==
-                    '/onboarding/legal_person/legal_resume',
-              );
-            },
+                  .copyWith(
+                city: widget.priorityCity.name,
+                state: widget.state.uf,
+              ),
+            );
+            const LegalResumeRoute().go(context);
+          },
           ),
           SizedBox(height: Tokens.spacing.s16),
           Center(

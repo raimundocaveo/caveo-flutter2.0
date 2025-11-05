@@ -162,10 +162,26 @@ RouteBase get $invoiceDetailRoute => GoRouteData.$route(
 
 mixin $InvoiceDetailRoute on GoRouteData {
   static InvoiceDetailRoute _fromState(GoRouterState state) =>
-      const InvoiceDetailRoute();
+      InvoiceDetailRoute(
+        id: state.uri.queryParameters['id'],
+        emitSuccess: _$convertMapValue(
+          'emit-success',
+          state.uri.queryParameters,
+          _$boolConverter,
+        ),
+      );
+
+  InvoiceDetailRoute get _self => this as InvoiceDetailRoute;
 
   @override
-  String get location => GoRouteData.$location('/invoice/detail');
+  String get location => GoRouteData.$location(
+    '/invoice/detail',
+    queryParams: {
+      if (_self.id != null) 'id': _self.id,
+      if (_self.emitSuccess != null)
+        'emit-success': _self.emitSuccess!.toString(),
+    },
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -179,6 +195,26 @@ mixin $InvoiceDetailRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+T? _$convertMapValue<T>(
+  String key,
+  Map<String, String> map,
+  T? Function(String) converter,
+) {
+  final value = map[key];
+  return value == null ? null : converter(value);
+}
+
+bool _$boolConverter(String value) {
+  switch (value) {
+    case 'true':
+      return true;
+    case 'false':
+      return false;
+    default:
+      throw UnsupportedError('Cannot convert "$value" into a bool.');
+  }
 }
 
 RouteBase get $invoiceEditReviewRoute => GoRouteData.$route(

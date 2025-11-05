@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../config/router/routes/home_routes.dart';
 import '../../../config/router/routes/misc_routes.dart';
-import '../../../config/router/routes/onboarding_routes.dart';
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
 import '../../../shared/services/logger/logger.dart';

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../config/router/routes/service_routes.dart';
 import '../../../models/client.dart';
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/empresa_model.dart';
@@ -15,8 +16,6 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../client_flow/client_flow_factory.dart';
-import '../../home/home_factory.dart';
-import '../di/service_factory.dart';
 import 'service_review_view.dart';
 
 abstract class ServiceReviewProtocol extends ServiceReviewViewModelProtocol {
@@ -70,19 +69,13 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
     widget.viewModel.enterprise = user.enterprises?.firstOrNull;
 
     widget.viewModel.onCreationSuccess = () {
-      Navigator.of(context).popUntil((route) {
-        final routeName = route.settings.name;
-        return routeName == ServiceFactory.serviceListRoute ||
-            routeName == HomeFactory.route;
-      });
+      // Volta para a lista de serviços ou home
+      const ServiceListRoute().go(context);
     };
 
     widget.viewModel.onDeleteSuccess = () {
-      // we should go back two routes
-      Navigator.of(context).popUntil((route) {
-        final routeName = route.settings.name;
-        return routeName == ServiceFactory.serviceListRoute;
-      });
+      // Volta para a lista de serviços
+      const ServiceListRoute().go(context);
     };
 
     widget.viewModel.onFailure = (error) {
@@ -130,12 +123,11 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
       required EditableFormArgument<Servico> serviceArguments,
       required void Function(String color) onColorSelected,
     }) async {
-      final color = await Navigator.of(context).pushNamed(
-        ServiceFactory.selectColorRoute,
-        arguments: serviceArguments,
-      );
+      final color = await context.push<String>(ServiceRoutes.selectColor, extra: serviceArguments);
 
-      onColorSelected(color as String);
+      if (color != null) {
+        onColorSelected(color);
+      }
     });
 
     widget.viewModel.onChangeStatus = ({required status, required onConfirm}) {

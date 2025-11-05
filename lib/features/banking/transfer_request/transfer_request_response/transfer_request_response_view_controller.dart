@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../home/home_factory.dart';
+import '../../../../config/router/routes/home_routes.dart';
 import '../../banking_factory.dart';
 import 'transfer_request_response_view.dart';
 
@@ -52,10 +52,7 @@ class _TransferRequestResponseViewControllerState
     widget.viewModel.loadContent();
 
     widget.viewModel.didTapNext = () async {
-      await Navigator.of(context).pushNamedAndRemoveUntil(
-        HomeFactory.route,
-        (route) => false, 
-      );
+      const HomeRoute().go(context);
     };
 
     widget.viewModel.didTapViewInvoices = () {

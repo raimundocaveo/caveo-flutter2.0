@@ -114,7 +114,13 @@ class InvoiceIssueDateRoute extends GoRouteData with $InvoiceIssueDateRoute {
 @TypedGoRoute<InvoiceDetailRoute>(path: '/invoice/detail')
 @immutable
 class InvoiceDetailRoute extends GoRouteData with $InvoiceDetailRoute {
-  const InvoiceDetailRoute();
+  const InvoiceDetailRoute({this.id, this.emitSuccess});
+
+  /// ID da invoice
+  final String? id;
+
+  /// Indica se a invoice foi emitida com sucesso
+  final bool? emitSuccess;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

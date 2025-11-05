@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../config/router/app_router.dart';
+import '../../../config/router/routes/banking_routes.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
-import '../banking_factory.dart';
 import 'pay_taxes_view.dart';
 
 abstract class PayTaxesProtocol extends PayTaxesViewModelProtocol {
@@ -68,13 +68,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
 
   void _bind() {
     widget.viewModel.onTapContinue = () {
-      Navigator.pushNamed(
-        context, 
-        BankingFactory.payTaxesConfirmationRoute,
-        arguments: {
-          'IsMultiple': true,
-        },
-      );
+      const PayTaxesConfirmationRoute().push(context);
     };
 
     widget.viewModel.onPaymentsSuccessful = () {
