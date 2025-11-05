@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../shared/components/rounded_button.dart';
@@ -148,7 +149,7 @@ class OverdueTaxesView extends StatelessWidget {
                   icon: const Icon(Icons.close),
                   iconSize: 24,
                   color: AppColors.grey01,
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () => context.pop(),
                 ),
               ),
               SizedBox(
@@ -172,7 +173,7 @@ class OverdueTaxesView extends StatelessWidget {
               RoundedButton(
                 label: l10n.confirmTaxesRecalculationButton,
                 onPressed: () {
-                  Navigator.of(context).pop();
+                  context.pop();
                   viewModel.recalculateTaxes();
                 },
               ),

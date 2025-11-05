@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 
@@ -60,21 +61,16 @@ class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         forgotError.value = null;
 
         if (response == ResetPasswordResponse.changePassword) {
-          await Navigator.pushReplacementNamed(
-            context,
-            '/temporary-password/success',
-            arguments: {
-              'email': viewModel.email,
-            },
+          context.pushReplacement(
+            '/temporary-password/success?email=${viewModel.email}',
           );
           return;
         }
 
         if (response == ResetPasswordResponse.confirmForgotPassword) {
-          await Navigator.pushReplacementNamed(
-            context,
+          context.pushReplacement(
             '/change-password',
-            arguments: {
+            extra: {
               'email': viewModel.email,
               'otp': true,
             },
@@ -82,12 +78,8 @@ class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           return;
         }
 
-        await Navigator.pushReplacementNamed(
-          context,
-          '/reset-password/success',
-          arguments: {
-            'email': viewModel.email,
-          },
+        context.pushReplacement(
+          '/reset-password/success?email=${viewModel.email}',
         );
       });
     }
@@ -96,12 +88,8 @@ class ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       final response = viewModel.forgotPasswordCommand.value as FailureCommand;
 
       if (response.error is NotAuthorizedException) {
-        await Navigator.pushReplacementNamed(
-          context,
-          '/temporary-password/success',
-          arguments: {
-            'email': viewModel.email,
-          },
+        context.pushReplacement(
+          '/temporary-password/success?email=${viewModel.email}',
         );
       } else if (response.error is LimitExceededException) {
         await showLimitExceededModal(
@@ -246,7 +234,7 @@ class InstructionModalContent extends StatelessWidget {
             leading: IconButton(
               icon: const Icon(Icons.close),
               onPressed: () {
-                Navigator.pop(context);
+                context.pop();
               },
             ),
           ),
@@ -289,7 +277,7 @@ class InstructionModalContent extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: ElevatedButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => context.pop(),
                       child: const Text('Fechar'),
                     ),
                   ),

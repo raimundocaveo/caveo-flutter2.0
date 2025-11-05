@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/ui/button.dart';
@@ -98,7 +99,7 @@ class _EditPersonalSocialNumberScreenState
 
             if (isValid) {
               _viewModel.updateSocialNumber(_socialNumberController.text);
-              Navigator.pop(context);
+              context.pop();
             }
           }),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../ui/onboarding_header_widget.dart';
 
@@ -28,7 +29,7 @@ class _PersonalEditScaffoldWidgetState
       appBar: OnboardingHeaderWidget(
         leading: IconButton(
           iconSize: 32,
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => context.pop(),
           icon: Icon(
             Icons.close,
             color: Tokens.colors.brand.s800,

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../api/routes/banking_routes.dart';
-import '../../../shared/screens/auth/reset_password.dart';
+import '../../../config/router/routes/auth_routes.dart';
+import '../../../config/router/routes/home_routes.dart';
+import '../../../config/router/routes/misc_routes.dart';
 import '../../../shared/services/auth_service.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../shared/utils/input.dart';
@@ -10,14 +13,10 @@ import '../../../shared/utils/validators.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/styles/app_colors.dart';
 import '../../../support/styles/app_fonts.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
-import '../../banking/banking_factory.dart';
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
-import '../../home/home_factory.dart';
-import '../../subscription/subscription_view_controller.dart';
 import '../../terms/terms_viewmodel.dart';
 import 'sign_in_view.dart';
 
@@ -71,13 +70,11 @@ class _SignInViewControllerState extends State<SignInViewController> {
     };
 
     widget.viewModel.onTapSubscription = () {
-      Navigator.pushNamedAndRemoveUntil(
-          context, SubscriptionViewController.route, ModalRoute.withName('/'));
+      const RenewalSubscriptionRoute().go(context);
     };
 
     widget.viewModel.onTapResetPassword = () {
-      Navigator.pushNamedAndRemoveUntil(
-          context, ResetPassword.route, ModalRoute.withName('/'));
+      const ResetPasswordSuccessRoute().go(context);
     };
 
     widget.viewModel.onFailureSignIn = (message) {
@@ -88,7 +85,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
           iconPath: Constants.icError3d,
           message: message,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
@@ -110,8 +107,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
       if (hasUnsignedTerms) {
         if (!mounted) return;
 
-        await Navigator.pushNamedAndRemoveUntil(
-            context, AppRoutes.terms, (route) => false);
+        const TermsRoute().go(context);
         return;
       }
 
@@ -120,7 +116,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
       if (bankAccountStatus != BankAccountStatusEnum.pendingFaceRecognition &&
               bankAccountStatus != BankAccountStatusEnum.pendingContractSign ||
           isFirstTimeSeeingOnboardingBankingStorage == 'false') {
-        await Navigator.pushReplacementNamed(context, HomeFactory.route);
+        const HomeRoute().pushReplacement(context);
         return;
       }
 
@@ -132,8 +128,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
 
       if (!mounted) return;
 
-      await Navigator.pushReplacementNamed(
-          context, BankingFactory.onboardingBankingRoute);
+      context.pushReplacementNamed('onboardingBanking');
     };
 
     widget.viewModel.verifyKeyboard = () {
@@ -181,7 +176,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
                 child: Text(l10n.signInCancelInputTitle,
                     style: AppFonts.golosTextSemiBold(16, AppColors.grey01)),
                 onPressed: () {
-                  Navigator.of(context).pop();
+                  context.pop();
                 },
               ),
               TextButton(
@@ -197,7 +192,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
                         .passwordReset(recoveryTextController.text.trim())
                         .then((hasEmail) {
                       if (!context.mounted) return;
-                      Navigator.of(context).pop();
+                      context.pop();
 
                       if (hasEmail) {
                         showDefaultBottomSheet(
@@ -206,7 +201,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
                           message: l10n.successPasswordRecoveryError,
                           iconPath: Constants.icEmail,
                           cancelButtonLabel: l10n.closeLabel,
-                          onTapCancelButton: Navigator.of(context).pop,
+                          onTapCancelButton: context.pop,
                         );
                       } else {
                         showDefaultBottomSheet(
@@ -215,7 +210,7 @@ class _SignInViewControllerState extends State<SignInViewController> {
                           iconPath: Constants.icWarning,
                           message: l10n.failurePasswordRecoveryError,
                           cancelButtonLabel: l10n.closeLabel,
-                          onTapCancelButton: Navigator.of(context).pop,
+                          onTapCancelButton: context.pop,
                         );
                       }
                     });

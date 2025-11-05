@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../shared/caveo_app.dart';
+import '../../../config/router/app_router.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
 import '../banking_factory.dart';
@@ -38,7 +39,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    routeObserver.unsubscribe(this);
+    AppRouter.routeObserver.unsubscribe(this);
     super.dispose();
   }
 
@@ -52,7 +53,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    AppRouter.routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
   @override
@@ -83,7 +84,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Os pagamentos foram efetuados com sucesso.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -94,7 +95,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Alguns pagamentos foram efetuados com sucesso. Verifique os restantes.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -105,7 +106,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao realizar os pagamentos. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -117,7 +118,7 @@ class _PayTaxesViewControllerState extends State<PayTaxesViewController>
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };

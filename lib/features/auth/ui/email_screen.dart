@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart' as buttonwidget;
 import '../../../design-system/ui/text_input/underline_text_input.dart';
@@ -38,7 +39,7 @@ class _EmailScreenState extends State<EmailScreen> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pushReplacementNamed(context, '/welcome'),
+          onPressed: () => const WelcomeRoute().pushReplacement(context),
         ),
       ),
       resizeToAvoidBottomInset: true,
@@ -135,7 +136,7 @@ class _EmailScreenState extends State<EmailScreen> {
 
     return isEmailValid
         ? () {
-            Navigator.pushNamed(context, '/login/password');
+            const PasswordRoute().push(context);
           }
         : null;
   }

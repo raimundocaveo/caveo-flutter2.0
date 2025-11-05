@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/models/servico_model.dart';
 import '../../../shared/screens/forms/servico/plantao/calendar_view.dart';
@@ -52,7 +53,7 @@ class _ServiceTypeViewControllerState extends State<ServiceTypeViewController> {
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };

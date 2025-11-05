@@ -6,7 +6,7 @@ import 'onboarding_enums.dart';
 part 'onboarding_model.freezed.dart';
 
 @freezed
-class OnboardingModel with _$OnboardingModel {
+sealed class OnboardingModel with _$OnboardingModel {
   const factory OnboardingModel({
     required OpeningStep? currentStep,
     required OpeningQuestion currentAnswer,

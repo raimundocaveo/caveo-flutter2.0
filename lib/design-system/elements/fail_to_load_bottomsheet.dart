@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../ui/button.dart';
@@ -50,7 +51,7 @@ class FailToLoadBottomsheetWidget extends StatelessWidget {
             child: ButtonWidget(
               text: 'Tentar novamente',
               onPressed: () {
-                Navigator.of(context).pop();
+                context.pop();
                 onTapTryAgain();
               },
             ),

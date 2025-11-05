@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/utils/constants.dart';
-import '../../banking_factory.dart';
 import 'transfer_request_amount_view.dart';
 
 abstract class TransferRequestAmountProtocol
@@ -52,10 +52,9 @@ class _TransferRequestAmountViewControllerState
   Future<void> _bind() async {
     widget.viewModel.didTapNext = (num inputValue, String? pixKey, String documentNumber) async {
       if(pixKey == null) {
-        await Navigator.pushNamed(
-          context,
-          BankingFactory.transferRequestKeyRoute,
-          arguments: {
+        await context.pushNamed(
+          'transferRequestKey',
+          extra: {
             'amount': inputValue,
             'pixKey': pixKey,
             'documentNumber': documentNumber,
@@ -64,10 +63,9 @@ class _TransferRequestAmountViewControllerState
         return;
       }
 
-      await Navigator.pushNamed(
-        context,
-        BankingFactory.transferRequestConfirmationRoute,
-        arguments: {
+      await context.pushNamed(
+        'transferRequestConfirmation',
+        extra: {
           'amount': inputValue,
           'pixKey': pixKey,
           'documentNumber': documentNumber,
@@ -86,7 +84,7 @@ class _TransferRequestAmountViewControllerState
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -98,7 +96,7 @@ class _TransferRequestAmountViewControllerState
         iconPath: Constants.icRedClosePath,
         message: errorMessage,
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };

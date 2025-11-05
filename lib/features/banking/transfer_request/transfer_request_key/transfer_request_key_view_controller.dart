@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/utils/constants.dart';
-import '../../banking_factory.dart';
 import 'transfer_request_key_view.dart';
 
 abstract class TransferRequestKeyProtocol extends TransferRequestKeyViewModelProtocol {
@@ -45,10 +45,9 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
 
   Future<void> _bind() async {
     widget.viewModel.didTapNext = (num total, String pixKey, String documentNumber) async {
-      await Navigator.pushNamed(
-        context,
-        BankingFactory.transferRequestConfirmationRoute,
-        arguments: {
+      await context.pushNamed(
+        'transferRequestConfirmation',
+        extra: {
           'amount': total,
           'pixKey': pixKey,
           'documentNumber': documentNumber,
@@ -63,7 +62,7 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
         iconPath: Constants.icRedClosePath,
         message: description,
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350
       );
     };
@@ -75,13 +74,12 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
         iconPath: Constants.icRedClosePath,
         message: 'Para realizar uma transferência, é necessário cadastrar a chave PIX destino como uma conta autorizada.',
         cancelButtonLabel: 'Cancelar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         confirmButtonLabel: 'Cadastrar',
         onTapConfirmButton: () async {
-          await Navigator.pushNamed(
-            context,
-            BankingFactory.pixKeyRegistrationRoute,
-            arguments: {
+          await context.pushNamed(
+            'pixKeyRegistration',
+            extra: {
               'pixKey': pixKey,
               'documentNumber': documentNumber,
               'total': total
@@ -92,17 +90,16 @@ class _TransferRequestKeyViewControllerState extends State<TransferRequestKeyVie
             return;
           }
 
-          Navigator.of(context).pop();
+          context.pop();
         },
         height: 450
       );
     };
 
     widget.viewModel.onNavigateToRegisterNewPixKey = ({ required num total, required String pixKey, required String documentNumber }) async {
-      await Navigator.pushNamed(
-        context,
-        BankingFactory.pixKeyRegistrationRoute,
-        arguments: {
+      await context.pushNamed(
+        'pixKeyRegistration',
+        extra: {
           'pixKey': pixKey,
           'documentNumber': documentNumber,
           'total': total

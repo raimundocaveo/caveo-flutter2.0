@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
@@ -49,7 +50,7 @@ class LimitExceededBottomsheetWidget extends StatelessWidget {
             child: ButtonWidget(
               text: 'Fechar',
               onPressed: () {
-                Navigator.of(context).pop();
+                context.pop();
               },
             ),
           ),

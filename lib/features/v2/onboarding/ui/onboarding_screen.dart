@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import '../../../../../design-system/tokens.dart';
@@ -135,7 +136,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     }
@@ -160,7 +161,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     } else if (viewModel.loadCommand.value.isSuccess) {

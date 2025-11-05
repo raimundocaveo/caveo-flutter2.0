@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../design-system/tokens.dart';
@@ -84,7 +85,7 @@ class _InvoiceIssueDateScreenState extends State<InvoiceIssueDateScreen> {
               }
 
               if (vm.formMode == FormMode.edit) {
-                Navigator.of(context).pop();
+                context.pop();
                 return;
               }
 

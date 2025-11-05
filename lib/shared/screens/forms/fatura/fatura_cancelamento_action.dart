@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../models/invoice.dart';
@@ -117,7 +118,7 @@ class FaturaCancelamentoActionState extends State<FaturaCancelamentoAction> {
           Expanded(
             child: RoundedButton(
               label: 'Ok',
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => context.pop(),
             ),
           ),
         ],

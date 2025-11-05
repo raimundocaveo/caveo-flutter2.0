@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../di/scheduling_factory.dart';
 import 'scheduling_info_view.dart';
@@ -30,7 +31,7 @@ class _SchedulingInfoViewControllerState extends State<SchedulingInfoViewControl
 
   void _bind() {
     widget.viewModel.goToSchedulingDate = () {
-      Navigator.pushNamed(context, SchedulingFactory.schedulingDateRoute);
+      context.push(SchedulingFactory.schedulingDateRoute);
     };
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../support/components/custom_painter/rounded_bottom_path.dart';
 import '../../support/components/default_scroll_view.dart';
@@ -242,7 +243,7 @@ class _NpsViewState extends State<NpsView> {
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icErrorInvoicingPath,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -253,13 +254,13 @@ class _NpsViewState extends State<NpsView> {
         title: l10n.alertNpsSuccessTitleLabel,
         iconPath: Constants.icSuccessInvoicingPath,
         onTapConfirmButton: () {
-          Navigator.pop(context);
-          Navigator.pop(context);
+          context.pop();
+          context.pop();
         },
       );
     };
 
-    widget.viewModel.onBackStack = () => Navigator.pop(context);
+    widget.viewModel.onBackStack = () => context.pop();
   }
 
   void _showConfirmRefuseDialog() {
@@ -276,11 +277,11 @@ class _NpsViewState extends State<NpsView> {
       confirmButtonLabel: l10n.alertNpsRefuseEvaluateInputTitle,
       cancelButtonLabel: l10n.comeBackLabel,
       onTapConfirmButton: () {
-        Navigator.of(context).pop();
+        context.pop();
         widget.viewModel.didTapRefuse();
       },
       onTapCancelButton: () {
-        Navigator.of(context).pop();
+        context.pop();
       },
     );
   }

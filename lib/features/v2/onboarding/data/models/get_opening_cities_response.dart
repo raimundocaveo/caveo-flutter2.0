@@ -4,7 +4,7 @@ part 'get_opening_cities_response.freezed.dart';
 part 'get_opening_cities_response.g.dart';
 
 @freezed
-class GetOpeningCitiesResponse with _$GetOpeningCitiesResponse {
+sealed class GetOpeningCitiesResponse with _$GetOpeningCitiesResponse {
   const factory GetOpeningCitiesResponse.success({
     required List<OpeningCity> cities,
   }) = _GetOpeningCitiesResponse;
@@ -23,7 +23,7 @@ enum PropertyType {
 }
 
 @freezed
-class OpeningCity with _$OpeningCity {
+sealed class OpeningCity with _$OpeningCity {
   const factory OpeningCity({
     required int id,
     required String name,
@@ -37,7 +37,7 @@ class OpeningCity with _$OpeningCity {
 }
 
 @freezed
-class CapitalCity with _$CapitalCity {
+sealed class CapitalCity with _$CapitalCity {
   const factory CapitalCity({required String name}) = _CapitalCity;
 
   factory CapitalCity.fromJson(Map<String, dynamic> json) =>
@@ -45,7 +45,7 @@ class CapitalCity with _$CapitalCity {
 }
 
 @freezed
-class PriorityCity with _$PriorityCity {
+sealed class PriorityCity with _$PriorityCity {
   const factory PriorityCity({
     required int id,
     required String name,
@@ -56,7 +56,7 @@ class PriorityCity with _$PriorityCity {
 }
 
 @freezed
-class OpeningState with _$OpeningState {
+sealed class OpeningState with _$OpeningState {
   const factory OpeningState({
     required int id,
     required String name,

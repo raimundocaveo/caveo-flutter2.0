@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../localization/localization.dart';
 import '../../../../models/editable_form_arguments.dart';
@@ -59,7 +60,7 @@ class _MonthlyServices extends State<MonthlyServicesViewController> with TickerP
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };

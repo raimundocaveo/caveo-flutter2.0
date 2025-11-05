@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
@@ -161,7 +162,7 @@ class _NaturalPersonPayerDataScreenState
             ButtonWidget(
               variant: ButtonVariant.secondary,
               onPressed: () {
-                Navigator.of(context).pop();
+                context.pop();
               },
               text: 'Fechar',
             )

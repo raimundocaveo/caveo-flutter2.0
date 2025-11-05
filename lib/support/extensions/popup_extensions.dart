@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
@@ -49,7 +50,7 @@ extension PopUpExtension on State {
                           iconSize: iconBackSize,
                           color: iconColor,
                           onPressed: () {
-                            Navigator.pop(context);
+                            context.pop();
                           },
                         ),
                       ),

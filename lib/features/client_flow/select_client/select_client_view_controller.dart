@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/client.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -64,7 +65,7 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
     };
 
     widget.viewModel.onPopNavigation = (client) {
-      Navigator.pop(context, client);
+      context.pop(client);
     };
 
     widget.viewModel.onFailureGetAllClients = (error) {
@@ -75,13 +76,13 @@ class _SelectClientViewControllerState extends State<SelectClientViewController>
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
 
     widget.viewModel.onTapAddClient = (selectedRoute) {
-      Navigator.pushNamed(context, selectedRoute).then((hasNewData) {
+      context.push(selectedRoute).then((hasNewData) {
         if (hasNewData == null) return;
 
         if (hasNewData as bool) widget.viewModel.getAllClients();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../../design-system/tokens.dart';
 import '../../../ui/onboarding_help_button.dart';
@@ -30,7 +31,7 @@ class PersonalDocumentScaffoldWidget extends StatelessWidget {
               Icons.arrow_back,
               color: Tokens.colors.brand.s800,
             ),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => context.pop(),
           ),
           actions: const [
             Padding(

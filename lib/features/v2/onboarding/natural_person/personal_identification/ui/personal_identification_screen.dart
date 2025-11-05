@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
@@ -93,7 +94,7 @@ class _PersonalIdentificationScreenState
         iconPath: Constants.icRedClosePath,
         message: 'Houve um erro ao validar o documento. Tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     }
   }

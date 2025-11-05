@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../home/home_factory.dart';
 import '../list_taxes_view.dart';
@@ -18,7 +19,7 @@ class AutomaticPaymentRulesPage extends StatelessWidget {
             color: Tokens.colors.brand.s900,
           ),
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
       ),
@@ -93,9 +94,9 @@ class BottomSheet extends StatelessWidget {
   }
 
   Future _handleConfirmPressed(BuildContext context) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
+    await context.push(
+      'listTaxes',
+      extra: MaterialPageRoute(
         builder: (_) => LoadingPage(
           future: vm.toggleAutomaticPayment(true),
           onSuccess: () => {
@@ -109,7 +110,7 @@ class BottomSheet extends StatelessWidget {
             )
           },
           onError: () {
-            Navigator.pop(context);
+            context.pop();
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Erro ao ativar débito automático')),
             );

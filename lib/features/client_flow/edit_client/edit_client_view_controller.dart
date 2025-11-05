@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/components/toast.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -46,7 +47,7 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
@@ -75,7 +76,7 @@ class _EditClientViewControllerState extends State<EditClientViewController> {
   }
 
   void _cancelOnConfirmAction() {
-    Navigator.pop(context);
+    context.pop();
   }
 
   void _confirmOnConfirmAction() {

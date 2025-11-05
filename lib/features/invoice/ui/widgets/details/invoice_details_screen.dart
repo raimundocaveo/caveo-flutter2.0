@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -88,7 +89,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
         context.read<InvoiceViewModel>().pagingController.refresh();
       });
 
-      Navigator.of(context).pop();
+      context.pop();
 
       return runGetDetails();
     }
@@ -132,7 +133,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                     color: Colors.white,
                   ),
                   onPressed: () {
-                    Navigator.of(context).pop();
+                    context.pop();
                   },
                 ),
                 foregroundColor: Colors.white,
@@ -411,7 +412,7 @@ class _InvoiceDetailScreenState extends State<InvoiceDetailScreen> {
                                     variant: ButtonVariant.secondary,
                                     text: 'Voltar',
                                     onPressed: () {
-                                      Navigator.of(context).pop();
+                                      context.pop();
                                     },
                                   ),
                                 ],

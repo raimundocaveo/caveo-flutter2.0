@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/components/toast.dart';
@@ -67,7 +68,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
 
   void _bind() {
     widget.viewModel.onTapLetsbank = (idTax) {
-      Navigator.pushNamed(context, TaxesFactory.verificationRoute, arguments: idTax);
+      context.push(TaxesFactory.verificationRoute, extra: idTax);
     };
 
     widget.viewModel.onTapPayTax = () {
@@ -92,7 +93,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -104,7 +105,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -143,7 +144,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: _l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -165,7 +166,7 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: _l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -241,20 +242,20 @@ class _TaxDetailsViewControllerState extends State<TaxDetailsViewController> {
   }
 
   void _cancelPayTax() {
-    Navigator.pop(context);
+    context.pop();
   }
 
   void _confirmPayTax() {
-    Navigator.pop(context);
+    context.pop();
     widget.viewModel.didTapConfirmPayTax();
   }
 
   void _confirmReissueBillTicket() {
-    Navigator.pop(context);
+    context.pop();
     widget.viewModel.didTapConfirmReissueTaxBillTicket();
   }
 
   void _confirmAlert() {
-    Navigator.pop(context);
+    context.pop();
   }
 }

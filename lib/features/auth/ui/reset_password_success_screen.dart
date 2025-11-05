@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 
@@ -21,18 +23,14 @@ class ResetPasswordSuccessScreenState
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          Navigator.popUntil(
-            context,
-            (route) => route.settings.name == '/login',
-          );
+          const LoginRoute().go(context);
         }
       },
       child: Scaffold(
           appBar: AppBar(
             leading: IconButton(
               icon: const Icon(Icons.close),
-              onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                  context, '/login', (route) => false),
+              onPressed: () => const LoginRoute().go(context),
             ),
           ),
           body: SafeArea(
@@ -50,10 +48,9 @@ class ResetPasswordSuccessScreenState
                       const SizedBox(height: 24),
                       ButtonWidget(
                         text: 'Estou pronto para alterar minha senha',
-                        onPressed: () => Navigator.pushReplacementNamed(
-                          context,
+                        onPressed: () => context.push(
                           '/change-password',
-                          arguments: {
+                          extra: {
                             'otp': true,
                             'email': widget.email,
                           },

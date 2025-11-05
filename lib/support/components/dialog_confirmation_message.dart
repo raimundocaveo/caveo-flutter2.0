@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../design-system/ui/button.dart';
 import '../styles/app_colors.dart';
@@ -77,7 +78,7 @@ class DialogConfirmMessage extends StatelessWidget {
     if (isCancelButtonDisabled ?? false) return Container();
 
     return TextButton(
-      onPressed: () => Navigator.pop(context),
+      onPressed: () => context.pop(),
       child: Text(
         textButtonCancel ?? '',
         style: AppFonts.golosTextMedium(14, AppColors.darkGrey),

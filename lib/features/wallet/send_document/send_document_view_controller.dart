@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/components/toast.dart';
 import '../../../support/extensions/dialog_extension.dart';
@@ -55,11 +56,11 @@ class _SendDocumentViewControllerState extends State<SendDocumentViewController>
     };
 
     widget.viewModel.onTapPreviousStep = (document) {
-      Navigator.pop(context, document);
+      context.pop(document);
     };
 
     widget.viewModel.onTapPop = () {
-      Navigator.pop(context);
+      context.pop();
     };
 
     widget.viewModel.onTapSelectFile = () {

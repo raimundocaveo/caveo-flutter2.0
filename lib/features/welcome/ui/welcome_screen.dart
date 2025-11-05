@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../design-system/ui/button.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -166,7 +167,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   const SizedBox(height: 16),
                   ButtonWidget(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/login');
+                      const LoginRoute().go(context);
                     },
                     text: 'Começar',
                   ),

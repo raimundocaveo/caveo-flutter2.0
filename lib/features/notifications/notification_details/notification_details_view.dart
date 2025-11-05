@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../api/routes/notification_routes.dart';
@@ -93,7 +94,7 @@ class _NotificationDetailsViewState extends State<NotificationDetailsView> {
                                   width: double.infinity,
                                   child: RoundedButton(
                                     onPressed: () =>
-                                        Navigator.of(context).pop(),
+                                        context.pop(),
                                     label: 'Voltar',
                                   ),
                                 ),

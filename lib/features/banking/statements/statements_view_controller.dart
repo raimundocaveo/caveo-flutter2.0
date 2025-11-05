@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../shared/caveo_app.dart';
+import '../../../config/router/app_router.dart';
 import '../banking_factory.dart';
 import 'statements_view.dart';
 
@@ -32,7 +32,7 @@ class _StatementsViewControllerState extends State<StatementsViewController>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    routeObserver.unsubscribe(this);
+    AppRouter.routeObserver.unsubscribe(this);
     super.dispose();
   }
 
@@ -46,7 +46,7 @@ class _StatementsViewControllerState extends State<StatementsViewController>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    AppRouter.routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
   @override

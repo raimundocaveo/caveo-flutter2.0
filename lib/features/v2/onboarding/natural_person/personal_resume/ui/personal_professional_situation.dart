@@ -26,7 +26,7 @@ class PersonalProfessionalSituation extends StatelessWidget {
               label: 'Cargo público',
               value: viewModel.publicServant,
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   context.createPageUpTransition(
                     const EditProfessionalPublicServantScreen(),
                   ),
@@ -37,7 +37,7 @@ class PersonalProfessionalSituation extends StatelessWidget {
               label: 'MEI (Microempreendedor Individual)',
               value: viewModel.hasMEI,
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   context.createPageUpTransition(
                     const EditProfessionalDataMEIScreen(),
                   ),
@@ -48,7 +48,7 @@ class PersonalProfessionalSituation extends StatelessWidget {
               label: 'Sociedade empresarial',
               value: viewModel.isPartner,
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   context.createPageUpTransition(
                     const EditProfessionalDataPartnerScreen(),
                   ),

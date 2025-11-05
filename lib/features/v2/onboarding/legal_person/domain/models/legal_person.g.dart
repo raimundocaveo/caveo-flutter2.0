@@ -6,24 +6,28 @@ part of 'legal_person.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LegalPersonImpl _$$LegalPersonImplFromJson(Map<String, dynamic> json) =>
-    _$LegalPersonImpl(
-      enterpriseOpeningAddress: EnterpriseAddress.fromJson(
-          json['enterpriseOpeningAddress'] as Map<String, dynamic>),
-      enterpriseAddressType: $enumDecode(
-          _$EnterpriseAddressTypeEnumMap, json['enterpriseAddressType']),
-      enterprisePropertyType: $enumDecode(
-          _$EnterprisePropertyTypeEnumMap, json['enterprisePropertyType']),
-      enterpriseTradingName: json['enterpriseTradingName'] as String,
-      enterpriseLegalName: json['enterpriseLegalName'] as String,
-      hasOtherPartners: json['hasOtherPartners'] as bool,
-      hasAcceptedVirtualAddressCaveo:
-          json['hasAcceptedVirtualAddressCaveo'] as bool,
-      iptuFile: json['iptuFile'] as String,
-      rentalContractFile: json['rentalContractFile'] as String,
-    );
+_LegalPerson _$LegalPersonFromJson(Map<String, dynamic> json) => _LegalPerson(
+  enterpriseOpeningAddress: EnterpriseAddress.fromJson(
+    json['enterpriseOpeningAddress'] as Map<String, dynamic>,
+  ),
+  enterpriseAddressType: $enumDecode(
+    _$EnterpriseAddressTypeEnumMap,
+    json['enterpriseAddressType'],
+  ),
+  enterprisePropertyType: $enumDecode(
+    _$EnterprisePropertyTypeEnumMap,
+    json['enterprisePropertyType'],
+  ),
+  enterpriseTradingName: json['enterpriseTradingName'] as String,
+  enterpriseLegalName: json['enterpriseLegalName'] as String,
+  hasOtherPartners: json['hasOtherPartners'] as bool,
+  hasAcceptedVirtualAddressCaveo:
+      json['hasAcceptedVirtualAddressCaveo'] as bool,
+  iptuFile: json['iptuFile'] as String,
+  rentalContractFile: json['rentalContractFile'] as String,
+);
 
-Map<String, dynamic> _$$LegalPersonImplToJson(_$LegalPersonImpl instance) =>
+Map<String, dynamic> _$LegalPersonToJson(_LegalPerson instance) =>
     <String, dynamic>{
       'enterpriseOpeningAddress': instance.enterpriseOpeningAddress,
       'enterpriseAddressType':
@@ -49,11 +53,12 @@ const _$EnterprisePropertyTypeEnumMap = {
   EnterprisePropertyType.residential: 'RESIDENTIAL',
 };
 
-_$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
-        Map<String, dynamic> json) =>
-    _$EnterpriseAddressImpl(
-      addressType:
-          $enumDecode(_$EnterprisePropertyTypeEnumMap, json['addressType']),
+_EnterpriseAddress _$EnterpriseAddressFromJson(Map<String, dynamic> json) =>
+    _EnterpriseAddress(
+      addressType: $enumDecode(
+        _$EnterprisePropertyTypeEnumMap,
+        json['addressType'],
+      ),
       isResidentialAvailable: json['isResidentialAvailable'] as bool,
       street: json['street'] as String?,
       number: json['number'] as String?,
@@ -64,8 +69,7 @@ _$EnterpriseAddressImpl _$$EnterpriseAddressImplFromJson(
       complement: json['complement'] as String?,
     );
 
-Map<String, dynamic> _$$EnterpriseAddressImplToJson(
-        _$EnterpriseAddressImpl instance) =>
+Map<String, dynamic> _$EnterpriseAddressToJson(_EnterpriseAddress instance) =>
     <String, dynamic>{
       'addressType': _$EnterprisePropertyTypeEnumMap[instance.addressType]!,
       'isResidentialAvailable': instance.isResidentialAvailable,

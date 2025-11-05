@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -77,7 +78,7 @@ class _WalletDirectoryViewControllerState
 
     widget.viewModel.dismissLoadingFile = () {
       if (mounted && Navigator.canPop(context)) {
-        Navigator.pop(context);
+        context.pop();
       }
     };
 
@@ -88,7 +89,7 @@ class _WalletDirectoryViewControllerState
         iconPath: Constants.icRedClosePath,
         message: l10n.alertTryAgainLaterTitle,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -99,7 +100,7 @@ class _WalletDirectoryViewControllerState
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -110,7 +111,7 @@ class _WalletDirectoryViewControllerState
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -125,9 +126,9 @@ class _WalletDirectoryViewControllerState
         iconPath: Constants.icRedClosePath,
         onTapConfirmButton: () {
           widget.viewModel.deleteDocument();
-          Navigator.pop(context);
+          context.pop();
         },
-        onTapCancelButton: () => Navigator.pop(context),
+        onTapCancelButton: () => context.pop(),
       );
     };
   }

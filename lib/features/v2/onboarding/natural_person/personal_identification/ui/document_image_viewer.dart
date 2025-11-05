@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class DocumentImageViewer extends StatelessWidget {
   final String base64;
@@ -45,7 +46,7 @@ class DocumentImageViewer extends StatelessWidget {
                         color: Colors.white,
                         size: 30,
                       ),
-                      onPressed: () => Navigator.of(context).pop(),
+                      onPressed: () => context.pop(),
                     ),
                   ),
                 ),

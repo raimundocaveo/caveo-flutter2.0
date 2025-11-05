@@ -4,7 +4,7 @@ part 'required_version_response.freezed.dart';
 part 'required_version_response.g.dart';
 
 @freezed
-class RequiredVersionResponse with _$RequiredVersionResponse {
+sealed class RequiredVersionResponse with _$RequiredVersionResponse {
   const factory RequiredVersionResponse({
     required String versionNumber,
     required bool isRequired,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../../design-system/tokens.dart';
@@ -69,7 +70,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
         onTapCancelButton: () {
-          Navigator.pop(context);
+          context.pop();
         },
       );
     }
@@ -106,7 +107,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
         onTapCancelButton: () {
-          Navigator.pop(context);
+          context.pop();
         },
       );
     } else if (viewModel.loadCitiesCommand.value.isSuccess) {
@@ -136,7 +137,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
         onTapCancelButton: () {
-          Navigator.pop(context);
+          context.pop();
         },
       );
     }
@@ -179,7 +180,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
           icon: const Icon(Icons.arrow_back),
           color: Tokens.colors.lightBackground.s500,
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
         actions: [
@@ -293,7 +294,7 @@ class _LegalResumeScreenState extends State<LegalResumeScreen> {
                         EnterpriseAddressType.virtualCaveo;
 
                 if (hasPendingVirtualContract) {
-                  Navigator.of(context).push(
+                  Navigator.push(context, 
                     context.createPageUpTransition(
                       const SelectVirtualAddressConfirmationScreen(),
                     ),

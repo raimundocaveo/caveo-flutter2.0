@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/date_range.dart';
 import '../../../models/editable_form_arguments.dart';
@@ -51,7 +52,7 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
@@ -73,7 +74,7 @@ class _ServiceListViewControllerState extends State<ServiceListViewController> {
     };
 
     widget.viewModel.onTapServiceType = () {
-      Navigator.pushNamed(context, ServiceFactory.serviceTypeRoute).then((_) {
+      context.push(ServiceFactory.serviceTypeRoute).then((_) {
         widget.viewModel.loadContent();
       });
     };

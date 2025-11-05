@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import '../../../../../../config/router/routes/home_routes.dart';
+import '../../../../../../config/router/routes/onboarding_routes.dart';
 import '../../../../../../design-system/tokens.dart';
 import '../../../../../../design-system/ui/button.dart';
 import '../../../../../../design-system/ui/checkbox/checkbox.dart';
@@ -45,7 +48,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Tente novamente mais tarde',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     }
   }
@@ -58,7 +61,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Tente novamente mais tarde',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     }
 
@@ -67,11 +70,11 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
           viewModel.onboardingViewModel.onboardingModel.currentStep;
 
       if (currentStep == OpeningStep.onboardingFinished) {
-        Navigator.pushNamed(context, '/home');
+        const HomeRoute().push(context);
         return;
       }
 
-      Navigator.pushNamed(context, '/onboarding/legal_person/legal_resume');
+      const LegalResumeRoute().push(context);
     }
   }
 
@@ -94,7 +97,7 @@ class _PersonResumeScreenState extends State<PersonResumeScreen> {
           icon: const Icon(Icons.arrow_back),
           color: Tokens.colors.lightBackground.s500,
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
         actions: [

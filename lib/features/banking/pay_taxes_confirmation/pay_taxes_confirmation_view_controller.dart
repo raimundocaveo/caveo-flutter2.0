@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../shared/caveo_app.dart';
+import '../../../config/router/app_router.dart';
+import '../../../config/router/routes/home_routes.dart';
 import '../../home/home_factory.dart';
 import 'pay_taxes_confirmation_view.dart';
 
@@ -36,7 +38,7 @@ class _PayTaxesConfirmationViewControllerState
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    routeObserver.unsubscribe(this);
+    AppRouter.routeObserver.unsubscribe(this);
     super.dispose();
   }
 
@@ -50,7 +52,7 @@ class _PayTaxesConfirmationViewControllerState
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    AppRouter.routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
   @override
@@ -65,10 +67,7 @@ class _PayTaxesConfirmationViewControllerState
 
   void _bind() {
     widget.viewModel.onTapContinue = () {
-      Navigator.popUntil(
-        context,
-        ModalRoute.withName(HomeFactory.route),
-      );
+      const HomeRoute().go(context);
     };
 
     widget.viewModel.loadContent();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
@@ -67,7 +68,7 @@ class _BusinessPayerEmailScreenState extends State<BusinessPayerEmailScreen> {
                       listenable: vm.createPayerCommand,
                       command: vm.createPayerCommand,
                       onCallback: () {
-                        Navigator.of(context).pop();
+                        context.pop();
                         Future.microtask(() {
                           if (!context.mounted) return;
                           context

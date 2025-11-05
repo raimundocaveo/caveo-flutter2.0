@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/icon_button.dart';
@@ -120,7 +121,7 @@ class _InvoiceDescriptionScreenState extends State<InvoiceDescriptionScreen> {
                 Provider.of<InvoiceFormViewModel>(context, listen: false);
 
             if (vm.formMode == FormMode.edit) {
-              Navigator.of(context).pop();
+              context.pop();
               return;
             }
 

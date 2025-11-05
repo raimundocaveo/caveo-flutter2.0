@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
@@ -66,7 +67,7 @@ class _ResendInvoiceEmailState extends State<_ResendInvoiceEmail> {
 
   void _listenable() {
     if (viewModel.resendInvoiceCommand.value.isSuccess) {
-      Navigator.of(context).pop();
+      context.pop();
 
       viewModel.resendInvoiceCommand.reset();
     }
@@ -133,7 +134,7 @@ class _ResendInvoiceEmailState extends State<_ResendInvoiceEmail> {
                           ? ButtonVariant.primary
                           : ButtonVariant.secondary,
                       onPressed: () {
-                        Navigator.of(context).pop();
+                        context.pop();
 
                         viewModel.resendInvoiceCommand.reset();
                       },

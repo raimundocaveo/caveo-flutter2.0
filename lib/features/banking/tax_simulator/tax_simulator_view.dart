@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/alert/alert.dart';
@@ -86,7 +87,7 @@ class SimulatorHelper extends StatelessWidget {
             Center(
                 child: TextButton(
               onPressed: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   MaterialPageRoute(
                       builder: (_) =>
                           FaqPage(viewModel: TaxSimulatorViewModel())),
@@ -224,7 +225,7 @@ class BottomSheetHelper {
                     Icons.close,
                     size: 20,
                   ),
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () => context.pop(),
                 ),
               ),
               RichText(

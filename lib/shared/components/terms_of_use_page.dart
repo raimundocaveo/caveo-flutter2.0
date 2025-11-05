@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../support/styles/app_colors.dart';
@@ -27,7 +28,7 @@ class _TermsOfUsePageState extends State<TermsOfUsePage> {
         leading: BackButton(
           color: Colors.blueGrey,
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../support/styles/app_colors.dart';
 import '../../support/styles/app_fonts.dart';
@@ -43,7 +44,7 @@ class MainActions extends StatelessWidget {
               elevation: 0,
               backgroundColor: ApplicationColors.baseBlue01,
               onPressed: () {
-                Navigator.pop(context);
+                context.pop();
               },
               child: const Icon(
                 Icons.close,

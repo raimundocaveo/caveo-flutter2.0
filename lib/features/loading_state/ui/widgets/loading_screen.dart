@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
@@ -93,7 +94,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
                 loadingState == LoadingState.error ? Icons.close : null,
               ),
               onPressed: () {
-                Navigator.pop(context);
+                context.pop();
               },
             );
           },
@@ -219,7 +220,7 @@ class _ErrorState extends StatelessWidget {
           isFill: false,
           text: 'Tentar novamente',
           onPressed: () {
-            Navigator.of(context).pop();
+            context.pop();
           },
         ),
       ],

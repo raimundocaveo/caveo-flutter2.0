@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/company_data.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -48,20 +49,20 @@ class _SelectHospitalViewControllerState extends State<SelectHospitalViewControl
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
     widget.viewModel.onTapClient = (companyData) {
       final registerArguments = RegisterArguments(formPosition: 1, companyData: companyData);
 
-      Navigator.pushNamed(context, RegisterCompanyFactory.route, arguments: registerArguments);
+      context.push(RegisterCompanyFactory.route, extra: registerArguments);
     };
 
     widget.viewModel.onTapSkipStep = () {
       final registerArguments = RegisterArguments(formPosition: 0);
 
-      Navigator.pushNamed(context, RegisterCompanyFactory.route, arguments: registerArguments);
+      context.push(RegisterCompanyFactory.route, extra: registerArguments);
     };
   }
 }

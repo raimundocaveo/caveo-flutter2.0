@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
@@ -36,12 +37,12 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
 
   void _handleCreatingInvoice(InvoiceViewModel invoiceViewModel) {
     if (invoiceViewModel.canChangeServiceCity) {
-      Navigator.pushNamed(context, AppRoutes.serviceProvisionCity);
+      context.push(AppRoutes.serviceProvisionCity);
 
       return;
     }
 
-    Navigator.pushNamed(context, AppRoutes.invoiceValue);
+    context.push(AppRoutes.invoiceValue);
   }
 
   @override
@@ -95,7 +96,7 @@ class _NaturalPersonPayerTabState extends State<NaturalPersonPayerTab> {
                             return;
                           }
 
-                          Navigator.of(context).pop();
+                          context.pop();
                         },
                         documentNumber: item.documentNumber.formattedValue,
                         enterpriseName: item.name,

@@ -57,6 +57,8 @@ dependencies:
   firebase_remote_config: ^6.0.2
   # State management
   provider: ^6.0.3
+  # Navigation
+  go_router: ^16.0.0
   # Push notification
   flutter_local_notifications: ^19.4.2
   firebase_app_installations: ^0.4.0+2
@@ -96,6 +98,7 @@ dev_dependencies:
   freezed: ^3.2.3
   json_serializable: ^6.8.0
   faker: ^2.2.0
+  go_router_builder: ^4.1.1
 
 flutter_launcher_icons:
   android: "ic_launcher"

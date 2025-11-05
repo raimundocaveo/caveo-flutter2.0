@@ -57,7 +57,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                   description: invoiceFormViewModel.invoice.payer.name,
                   onTapChange: () {
                     invoiceFormViewModel.formMode = FormMode.edit;
-                    Navigator.of(context).push(
+                    Navigator.push(context, 
                       context.createPageUpTransitionByName(
                         AppRoutes.payer,
                       ),
@@ -77,7 +77,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                         invoiceFormViewModel.invoice.serviceCity.display,
                     onTapChange: () {
                       invoiceFormViewModel.formMode = FormMode.edit;
-                      Navigator.of(context).push(
+                      Navigator.push(context, 
                         context.createPageUpTransitionByName(
                           AppRoutes.serviceProvisionCity,
                         ),
@@ -97,7 +97,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                       invoiceFormViewModel.invoice.amount.value.toMoney(),
                   onTapChange: () {
                     invoiceFormViewModel.formMode = FormMode.edit;
-                    Navigator.of(context).push(
+                    Navigator.push(context, 
                       context.createPageUpTransitionByName(
                         AppRoutes.invoiceValue,
                       ),
@@ -116,7 +116,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                       .toFormattedString(DateFormatType.shortDisplay),
                   onTapChange: () {
                     invoiceFormViewModel.formMode = FormMode.edit;
-                    Navigator.of(context).push(
+                    Navigator.push(context, 
                       context.createPageUpTransitionByName(
                         AppRoutes.invoiceIssueDate,
                       ),
@@ -135,7 +135,7 @@ class _InvoiceFormWidgetState extends State<InvoiceFormWidget> {
                       invoiceFormViewModel.invoice.description.description,
                   onTapChange: () {
                     invoiceFormViewModel.formMode = FormMode.edit;
-                    Navigator.of(context).push(
+                    Navigator.push(context, 
                       context.createPageUpTransitionByName(
                         AppRoutes.invoiceDescription,
                       ),

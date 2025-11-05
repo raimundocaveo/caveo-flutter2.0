@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/underline_text_input.dart';
@@ -126,10 +128,9 @@ class _ForgotPassword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        Navigator.pushNamed(context, '/forgot-password', arguments: {
-          'email': context.read<LoginViewModel>().credentials.email,
-        });
+      onTap: () async {
+        final email = context.read<LoginViewModel>().credentials.email;
+        await ForgotPasswordRoute(email: email).push(context);
       },
       child: RichText(
         text: TextSpan(

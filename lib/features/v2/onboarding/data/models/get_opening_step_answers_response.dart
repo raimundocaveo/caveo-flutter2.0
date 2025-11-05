@@ -62,7 +62,7 @@ sealed class EnterpriseInformation with _$EnterpriseInformation {
 }
 
 @freezed
-class EnterpriseAddress with _$EnterpriseAddress {
+sealed class EnterpriseAddress with _$EnterpriseAddress {
   factory EnterpriseAddress({
     required EnterprisePropertyType? addressType,
     required String? street,

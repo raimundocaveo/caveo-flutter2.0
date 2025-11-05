@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/utils/launch_url.dart';
 import '../../../support/components/default_dialog.dart';
@@ -72,11 +73,11 @@ class _RegistrationStepsViewControllerState
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.goToHome = () {
-      Navigator.pushReplacementNamed(context, HomeFactory.route);
+      context.pushReplacement(HomeFactory.route);
     };
 
     widget.viewModel.goToScheduling = () {
-      Navigator.pushNamed(context, SchedulingFactory.schedulingHomeRoute);
+      context.push(SchedulingFactory.schedulingHomeRoute);
     };
 
     widget.viewModel.goToMyWallet = (enterpriseId) {
@@ -98,7 +99,7 @@ class _RegistrationStepsViewControllerState
             title: l10n.alertStepsCertificateEmittedMessage,
             description: l10n.alertStepsCertificateEmittedDescription,
             textConfirm: l10n.defaultUnderstoodInputTitle,
-            onConfirm: () => Navigator.of(context).pop(),
+            onConfirm: () => context.pop(),
           );
         },
       );
@@ -114,11 +115,11 @@ class _RegistrationStepsViewControllerState
         confirmButtonLabel: l10n.alertIAgreeInputTitle,
         cancelButtonLabel: l10n.alertMakeContactInputTitle,
         onTapConfirmButton: () {
-          Navigator.of(context).pop();
+          context.pop();
           widget.viewModel.didTapAgreeWarning();
         },
         onTapCancelButton: () {
-          Navigator.of(context).pop();
+          context.pop();
           widget.viewModel.didTapSupport();
         },
       );
@@ -134,7 +135,7 @@ class _RegistrationStepsViewControllerState
         confirmButtonLabel: l10n.alertIAgreeInputTitle,
         cancelButtonLabel: l10n.alertMakeContactInputTitle,
         onTapConfirmButton: () {
-          Navigator.of(context).pop();
+          context.pop();
           widget.viewModel.didTapAgreeWarning();
         },
         onTapCancelButton: () {
@@ -151,7 +152,7 @@ class _RegistrationStepsViewControllerState
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -163,7 +164,7 @@ class _RegistrationStepsViewControllerState
         title: l10n.alertTryAgainLaterTitle,
         iconPath: Constants.icRedClosePath,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
   }

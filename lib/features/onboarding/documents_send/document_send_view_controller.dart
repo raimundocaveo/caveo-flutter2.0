@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/models/myself_model.dart';
 import '../models/form_arguments.dart';
@@ -38,7 +39,7 @@ class _DocumentSendViewControllerState extends State<DocumentSendViewController>
     widget.viewModel.onTapForm = (form, profile) {
       final arguments = FormArguments(profile: profile, form: form);
 
-      Navigator.pushNamed(context, OnboardingFactory.formRoute, arguments: arguments).whenComplete(() {
+      context.push(OnboardingFactory.formRoute, extra: arguments).whenComplete(() {
         widget.viewModel.getForm();
       });
     };

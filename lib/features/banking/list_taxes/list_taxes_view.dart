@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../design-system/tokens.dart';
@@ -189,7 +190,7 @@ class ListTaxesView extends StatelessWidget {
           },
         ),
         onTap: () {
-          Navigator.pop(context);
+          context.pop();
         },
       ),
     );
@@ -205,7 +206,8 @@ class ListTaxesView extends StatelessWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
         onPressed: () {
-          Navigator.of(context).push(
+          Navigator.push(
+            context,
             MaterialPageRoute(
               builder: (_) => FaqPage(viewModel: TaxSimulatorViewModel()),
             ),
@@ -388,9 +390,12 @@ class AutomaticPaymentSwitch extends StatelessWidget {
     if (viewModel.isTogglingAutomaticPayment) return;
 
     if (viewModel.shouldRedirectOnToggle) {
-      Navigator.of(context).push(
+      // Usando Navigator.push para modal com estado
+      // Este é o padrão correto para fluxos com viewModel
+      Navigator.push(
+        context,
         MaterialPageRoute(
-          builder: (_) => AutomaticPaymentIntroPage(vm: viewModel),
+          builder: (context) => AutomaticPaymentIntroPage(vm: viewModel),
         ),
       );
       return;
@@ -455,7 +460,8 @@ class DeactivateAutomaticPaymentModal {
                   ButtonWidget(
                     text: 'Desativar',
                     onPressed: () => {
-                      Navigator.of(context).push(
+                      Navigator.push(
+                        context,
                         MaterialPageRoute(
                           builder: (_) =>
                               DeactivateAutomaticPaymentPage(vm: vm),
@@ -466,7 +472,7 @@ class DeactivateAutomaticPaymentModal {
                   SizedBox(height: Tokens.spacing.s12),
                   ButtonWidget(
                     text: 'Manter débito automático',
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () => context.pop(),
                     isFill: false,
                   ),
                 ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../design-system/ui/checkbox/checkbox.dart';
@@ -60,7 +61,7 @@ class _EditProfessionalPublicServantScreenState
       footer: ButtonWidget(
           text: 'Confirmar',
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           }),
     );
   }

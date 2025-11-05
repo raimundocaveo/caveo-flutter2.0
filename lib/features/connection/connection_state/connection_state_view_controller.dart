@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../config/router/routes/auth_routes.dart';
 import 'connection_state_view.dart';
 
 abstract class ConnectionStateProtocol
@@ -32,7 +33,7 @@ class _ConnectionStateViewControllerState
 
   void _bind() {
     widget.viewModel.goToSplashScreen = () {
-      Navigator.pushNamed(context, '/splash');
+      const SplashRoute().push(context);
     };
   }
 }

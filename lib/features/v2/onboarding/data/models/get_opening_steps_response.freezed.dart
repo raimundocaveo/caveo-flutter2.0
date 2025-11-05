@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,270 +9,273 @@ part of 'get_opening_steps_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 GetOpeningStepsResponse _$GetOpeningStepsResponseFromJson(
-    Map<String, dynamic> json) {
-  return GetOpeningStepsResponseSuccess.fromJson(json);
+  Map<String, dynamic> json
+) {
+    return GetOpeningStepsResponseSuccess.fromJson(
+      json
+    );
 }
 
 /// @nodoc
 mixin _$GetOpeningStepsResponse {
-  OpeningStep? get step => throw _privateConstructorUsedError;
-  OpeningQuestion get currentQuestion => throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            OpeningStep? step, OpeningQuestion currentQuestion)
-        success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(OpeningStep? step, OpeningQuestion currentQuestion)?
-        success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(OpeningStep? step, OpeningQuestion currentQuestion)?
-        success,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetOpeningStepsResponseSuccess value) success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetOpeningStepsResponseSuccess value)? success,
-  }) =>
-      throw _privateConstructorUsedError;
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetOpeningStepsResponseSuccess value)? success,
-    required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
-  $GetOpeningStepsResponseCopyWith<GetOpeningStepsResponse> get copyWith =>
-      throw _privateConstructorUsedError;
+
+ OpeningStep? get step; OpeningQuestion get currentQuestion;
+/// Create a copy of GetOpeningStepsResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GetOpeningStepsResponseCopyWith<GetOpeningStepsResponse> get copyWith => _$GetOpeningStepsResponseCopyWithImpl<GetOpeningStepsResponse>(this as GetOpeningStepsResponse, _$identity);
+
+  /// Serializes this GetOpeningStepsResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetOpeningStepsResponse&&(identical(other.step, step) || other.step == step)&&(identical(other.currentQuestion, currentQuestion) || other.currentQuestion == currentQuestion));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,step,currentQuestion);
+
+@override
+String toString() {
+  return 'GetOpeningStepsResponse(step: $step, currentQuestion: $currentQuestion)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $GetOpeningStepsResponseCopyWith<$Res> {
-  factory $GetOpeningStepsResponseCopyWith(GetOpeningStepsResponse value,
-          $Res Function(GetOpeningStepsResponse) then) =
-      _$GetOpeningStepsResponseCopyWithImpl<$Res, GetOpeningStepsResponse>;
-  @useResult
-  $Res call({OpeningStep? step, OpeningQuestion currentQuestion});
-}
+abstract mixin class $GetOpeningStepsResponseCopyWith<$Res>  {
+  factory $GetOpeningStepsResponseCopyWith(GetOpeningStepsResponse value, $Res Function(GetOpeningStepsResponse) _then) = _$GetOpeningStepsResponseCopyWithImpl;
+@useResult
+$Res call({
+ OpeningStep? step, OpeningQuestion currentQuestion
+});
 
+
+
+
+}
 /// @nodoc
-class _$GetOpeningStepsResponseCopyWithImpl<$Res,
-        $Val extends GetOpeningStepsResponse>
+class _$GetOpeningStepsResponseCopyWithImpl<$Res>
     implements $GetOpeningStepsResponseCopyWith<$Res> {
-  _$GetOpeningStepsResponseCopyWithImpl(this._value, this._then);
+  _$GetOpeningStepsResponseCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final GetOpeningStepsResponse _self;
+  final $Res Function(GetOpeningStepsResponse) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? step = freezed,
-    Object? currentQuestion = null,
-  }) {
-    return _then(_value.copyWith(
-      step: freezed == step
-          ? _value.step
-          : step // ignore: cast_nullable_to_non_nullable
-              as OpeningStep?,
-      currentQuestion: null == currentQuestion
-          ? _value.currentQuestion
-          : currentQuestion // ignore: cast_nullable_to_non_nullable
-              as OpeningQuestion,
-    ) as $Val);
-  }
+/// Create a copy of GetOpeningStepsResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? step = freezed,Object? currentQuestion = null,}) {
+  return _then(_self.copyWith(
+step: freezed == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
+as OpeningStep?,currentQuestion: null == currentQuestion ? _self.currentQuestion : currentQuestion // ignore: cast_nullable_to_non_nullable
+as OpeningQuestion,
+  ));
 }
 
-/// @nodoc
-abstract class _$$GetOpeningStepsResponseSuccessImplCopyWith<$Res>
-    implements $GetOpeningStepsResponseCopyWith<$Res> {
-  factory _$$GetOpeningStepsResponseSuccessImplCopyWith(
-          _$GetOpeningStepsResponseSuccessImpl value,
-          $Res Function(_$GetOpeningStepsResponseSuccessImpl) then) =
-      __$$GetOpeningStepsResponseSuccessImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({OpeningStep? step, OpeningQuestion currentQuestion});
 }
 
-/// @nodoc
-class __$$GetOpeningStepsResponseSuccessImplCopyWithImpl<$Res>
-    extends _$GetOpeningStepsResponseCopyWithImpl<$Res,
-        _$GetOpeningStepsResponseSuccessImpl>
-    implements _$$GetOpeningStepsResponseSuccessImplCopyWith<$Res> {
-  __$$GetOpeningStepsResponseSuccessImplCopyWithImpl(
-      _$GetOpeningStepsResponseSuccessImpl _value,
-      $Res Function(_$GetOpeningStepsResponseSuccessImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? step = freezed,
-    Object? currentQuestion = null,
-  }) {
-    return _then(_$GetOpeningStepsResponseSuccessImpl(
-      step: freezed == step
-          ? _value.step
-          : step // ignore: cast_nullable_to_non_nullable
-              as OpeningStep?,
-      currentQuestion: null == currentQuestion
-          ? _value.currentQuestion
-          : currentQuestion // ignore: cast_nullable_to_non_nullable
-              as OpeningQuestion,
-    ));
-  }
+/// Adds pattern-matching-related methods to [GetOpeningStepsResponse].
+extension GetOpeningStepsResponsePatterns on GetOpeningStepsResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( GetOpeningStepsResponseSuccess value)?  success,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case GetOpeningStepsResponseSuccess() when success != null:
+return success(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( GetOpeningStepsResponseSuccess value)  success,}){
+final _that = this;
+switch (_that) {
+case GetOpeningStepsResponseSuccess():
+return success(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( GetOpeningStepsResponseSuccess value)?  success,}){
+final _that = this;
+switch (_that) {
+case GetOpeningStepsResponseSuccess() when success != null:
+return success(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( OpeningStep? step,  OpeningQuestion currentQuestion)?  success,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case GetOpeningStepsResponseSuccess() when success != null:
+return success(_that.step,_that.currentQuestion);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( OpeningStep? step,  OpeningQuestion currentQuestion)  success,}) {final _that = this;
+switch (_that) {
+case GetOpeningStepsResponseSuccess():
+return success(_that.step,_that.currentQuestion);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( OpeningStep? step,  OpeningQuestion currentQuestion)?  success,}) {final _that = this;
+switch (_that) {
+case GetOpeningStepsResponseSuccess() when success != null:
+return success(_that.step,_that.currentQuestion);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$GetOpeningStepsResponseSuccessImpl
-    implements GetOpeningStepsResponseSuccess {
-  const _$GetOpeningStepsResponseSuccessImpl(
-      {required this.step, required this.currentQuestion});
 
-  factory _$GetOpeningStepsResponseSuccessImpl.fromJson(
-          Map<String, dynamic> json) =>
-      _$$GetOpeningStepsResponseSuccessImplFromJson(json);
+class GetOpeningStepsResponseSuccess implements GetOpeningStepsResponse {
+  const GetOpeningStepsResponseSuccess({required this.step, required this.currentQuestion});
+  factory GetOpeningStepsResponseSuccess.fromJson(Map<String, dynamic> json) => _$GetOpeningStepsResponseSuccessFromJson(json);
 
-  @override
-  final OpeningStep? step;
-  @override
-  final OpeningQuestion currentQuestion;
+@override final  OpeningStep? step;
+@override final  OpeningQuestion currentQuestion;
 
-  @override
-  String toString() {
-    return 'GetOpeningStepsResponse.success(step: $step, currentQuestion: $currentQuestion)';
-  }
+/// Create a copy of GetOpeningStepsResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GetOpeningStepsResponseSuccessCopyWith<GetOpeningStepsResponseSuccess> get copyWith => _$GetOpeningStepsResponseSuccessCopyWithImpl<GetOpeningStepsResponseSuccess>(this, _$identity);
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetOpeningStepsResponseSuccessImpl &&
-            (identical(other.step, step) || other.step == step) &&
-            (identical(other.currentQuestion, currentQuestion) ||
-                other.currentQuestion == currentQuestion));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, step, currentQuestion);
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetOpeningStepsResponseSuccessImplCopyWith<
-          _$GetOpeningStepsResponseSuccessImpl>
-      get copyWith => __$$GetOpeningStepsResponseSuccessImplCopyWithImpl<
-          _$GetOpeningStepsResponseSuccessImpl>(this, _$identity);
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(
-            OpeningStep? step, OpeningQuestion currentQuestion)
-        success,
-  }) {
-    return success(step, currentQuestion);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(OpeningStep? step, OpeningQuestion currentQuestion)?
-        success,
-  }) {
-    return success?.call(step, currentQuestion);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(OpeningStep? step, OpeningQuestion currentQuestion)?
-        success,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success(step, currentQuestion);
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(GetOpeningStepsResponseSuccess value) success,
-  }) {
-    return success(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(GetOpeningStepsResponseSuccess value)? success,
-  }) {
-    return success?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(GetOpeningStepsResponseSuccess value)? success,
-    required TResult orElse(),
-  }) {
-    if (success != null) {
-      return success(this);
-    }
-    return orElse();
-  }
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$GetOpeningStepsResponseSuccessImplToJson(
-      this,
-    );
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$GetOpeningStepsResponseSuccessToJson(this, );
 }
 
-abstract class GetOpeningStepsResponseSuccess
-    implements GetOpeningStepsResponse {
-  const factory GetOpeningStepsResponseSuccess(
-          {required final OpeningStep? step,
-          required final OpeningQuestion currentQuestion}) =
-      _$GetOpeningStepsResponseSuccessImpl;
-
-  factory GetOpeningStepsResponseSuccess.fromJson(Map<String, dynamic> json) =
-      _$GetOpeningStepsResponseSuccessImpl.fromJson;
-
-  @override
-  OpeningStep? get step;
-  @override
-  OpeningQuestion get currentQuestion;
-  @override
-  @JsonKey(ignore: true)
-  _$$GetOpeningStepsResponseSuccessImplCopyWith<
-          _$GetOpeningStepsResponseSuccessImpl>
-      get copyWith => throw _privateConstructorUsedError;
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetOpeningStepsResponseSuccess&&(identical(other.step, step) || other.step == step)&&(identical(other.currentQuestion, currentQuestion) || other.currentQuestion == currentQuestion));
 }
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,step,currentQuestion);
+
+@override
+String toString() {
+  return 'GetOpeningStepsResponse.success(step: $step, currentQuestion: $currentQuestion)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GetOpeningStepsResponseSuccessCopyWith<$Res> implements $GetOpeningStepsResponseCopyWith<$Res> {
+  factory $GetOpeningStepsResponseSuccessCopyWith(GetOpeningStepsResponseSuccess value, $Res Function(GetOpeningStepsResponseSuccess) _then) = _$GetOpeningStepsResponseSuccessCopyWithImpl;
+@override @useResult
+$Res call({
+ OpeningStep? step, OpeningQuestion currentQuestion
+});
+
+
+
+
+}
+/// @nodoc
+class _$GetOpeningStepsResponseSuccessCopyWithImpl<$Res>
+    implements $GetOpeningStepsResponseSuccessCopyWith<$Res> {
+  _$GetOpeningStepsResponseSuccessCopyWithImpl(this._self, this._then);
+
+  final GetOpeningStepsResponseSuccess _self;
+  final $Res Function(GetOpeningStepsResponseSuccess) _then;
+
+/// Create a copy of GetOpeningStepsResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? step = freezed,Object? currentQuestion = null,}) {
+  return _then(GetOpeningStepsResponseSuccess(
+step: freezed == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
+as OpeningStep?,currentQuestion: null == currentQuestion ? _self.currentQuestion : currentQuestion // ignore: cast_nullable_to_non_nullable
+as OpeningQuestion,
+  ));
+}
+
+
+}
+
+// dart format on

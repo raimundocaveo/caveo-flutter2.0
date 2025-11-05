@@ -7,7 +7,7 @@ part 'save_answers_request.freezed.dart';
 part 'save_answers_request.g.dart';
 
 @freezed
-class SaveAnswersRequest with _$SaveAnswersRequest {
+sealed class SaveAnswersRequest with _$SaveAnswersRequest {
   const factory SaveAnswersRequest({
     PersonalInformation? personalInformation,
     EnterpriseInformation? enterpriseInformation,
@@ -29,7 +29,7 @@ sealed class FaceRecon with _$FaceRecon {
 }
 
 @freezed
-class PersonalInformation with _$PersonalInformation {
+sealed class PersonalInformation with _$PersonalInformation {
   const factory PersonalInformation({
     required String rg,
     required String cpf,
@@ -60,7 +60,7 @@ sealed class PlaceOfBirth with _$PlaceOfBirth {
 }
 
 @freezed
-class EnterpriseInformation with _$EnterpriseInformation {
+sealed class EnterpriseInformation with _$EnterpriseInformation {
   const factory EnterpriseInformation({
     String? iptuFile,
     String? rentalContractFile,
@@ -75,7 +75,7 @@ class EnterpriseInformation with _$EnterpriseInformation {
 }
 
 @freezed
-class Address with _$Address {
+sealed class Address with _$Address {
   const factory Address({
     required String? city,
     required String? state,

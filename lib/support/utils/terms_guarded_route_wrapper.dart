@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../config/router/app_router.dart';
 import '../../features/auth/services/auth_storage.dart';
 import '../../features/terms/repositories/terms_repository.dart';
 import '../../features/terms/terms_viewmodel.dart';
 import '../../features/terms/ui/terms_screen.dart';
-import '../../shared/caveo_app.dart';
 
 class TermsGuardedRouteWrapper extends StatefulWidget {
   final Widget child;
@@ -39,12 +39,12 @@ class _TermsGuardedRouteWrapperState extends State<TermsGuardedRouteWrapper> wit
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    AppRouter.routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
   @override
   void dispose() {
-    routeObserver.unsubscribe(this);
+    AppRouter.routeObserver.unsubscribe(this);
     super.dispose();
   }
 
@@ -85,7 +85,7 @@ class _TermsGuardedRouteWrapperState extends State<TermsGuardedRouteWrapper> wit
       return;
     }
 
-   await Navigator.of(context).push(
+   await Navigator.push(context, 
       MaterialPageRoute(
         builder: (_) => TermsScreen(desiredRoute: route.settings),
       ),

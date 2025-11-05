@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/extensions/dialog_extension.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -90,7 +91,7 @@ class _WalletViewControllerState extends State<WalletViewController>
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -101,7 +102,7 @@ class _WalletViewControllerState extends State<WalletViewController>
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -112,7 +113,7 @@ class _WalletViewControllerState extends State<WalletViewController>
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -162,7 +163,7 @@ class _WalletViewControllerState extends State<WalletViewController>
         message: l10n.deleteFileMessage,
         iconPath: Constants.icRedClosePath,
         onTapConfirmButton: () => _confirm(),
-        onTapCancelButton: () => Navigator.pop(context),
+        onTapCancelButton: () => context.pop(),
       );
     };
 
@@ -173,7 +174,7 @@ class _WalletViewControllerState extends State<WalletViewController>
         iconPath: Constants.icRedClosePath,
         message: l10n.walletViewExclusionDocumentLabel,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -184,7 +185,7 @@ class _WalletViewControllerState extends State<WalletViewController>
         iconPath: Constants.icRedClosePath,
         message: l10n.errorToOpenDocumentLabel,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -194,13 +195,13 @@ class _WalletViewControllerState extends State<WalletViewController>
 
     widget.viewModel.dismissLoadingFile = () {
       if (mounted && Navigator.canPop(context)) {
-        Navigator.pop(context);
+        context.pop();
       }
     };
   }
 
   void _confirm() {
     widget.viewModel.deleteDocument();
-    Navigator.pop(context);
+    context.pop();
   }
 }

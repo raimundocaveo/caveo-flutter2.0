@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
@@ -30,7 +31,7 @@ class CalendarBottomSheet extends StatelessWidget {
                     flatColor: AppColors.white,
                     flatTextColor: AppColors.grey,
                     flatBorderColor: AppColors.grey,
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: () => context.pop(),
                   ),
                 ),
                 const SizedBox(width: 20),

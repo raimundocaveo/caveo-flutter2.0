@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/components/detail_row.dart';
 import '../../../support/extensions/widget_extension.dart';
@@ -50,7 +51,7 @@ class ProfileAccountView extends StatelessWidget {
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          Navigator.of(context).pop();
+          context.pop();
         }
       },
       child: Scaffold(

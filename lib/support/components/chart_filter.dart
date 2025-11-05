@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../shared/utils/datetime_util.dart';
 import '../extensions/date_time_formatter.dart';
@@ -99,7 +100,7 @@ class _ChartFilterState extends State<ChartFilter> {
               children: [
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => Navigator.pop(context),
+                    onTap: () => context.pop(),
                     child: Container(
                       height: 44,
                       margin: const EdgeInsets.all(12),

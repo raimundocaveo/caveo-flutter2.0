@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../shared/caveo_app.dart';
+import '../../../config/router/app_router.dart';
 import 'statement_details_view.dart';
 
 abstract class StatementDetailsProtocol
@@ -32,7 +32,7 @@ class _StatementsDetailsiewControllerState
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    routeObserver.unsubscribe(this);
+    AppRouter.routeObserver.unsubscribe(this);
     super.dispose();
   }
 
@@ -46,7 +46,7 @@ class _StatementsDetailsiewControllerState
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    AppRouter.routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
   @override

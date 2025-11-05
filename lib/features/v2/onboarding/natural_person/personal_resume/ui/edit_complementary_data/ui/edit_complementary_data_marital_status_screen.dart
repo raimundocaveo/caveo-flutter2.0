@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/tokens.dart';
 import '../../../../../../../../design-system/ui/button.dart';
@@ -55,7 +56,7 @@ class _EditComplementaryMaritalStatusScreenState
         isDisabled: viewModel.maritalStatus == MaritalStatus.married &&
             viewModel.marriedStatus == null,
         onPressed: () {
-          Navigator.of(context).pop();
+          context.pop();
         },
       ),
     );

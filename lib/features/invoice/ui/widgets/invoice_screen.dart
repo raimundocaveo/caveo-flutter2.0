@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:lottie/lottie.dart';
@@ -156,7 +157,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                           text: 'Fazer um novo certificado',
                           onPressed: () {
                             unawaited(HapticFeedback.lightImpact());
-                            Navigator.of(context).pop();
+                            context.pop();
                             context
                                 .read<HelpButtonViewModel>()
                                 .helpCommand
@@ -173,7 +174,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
                             ? 'Continuar mesmo assim'
                             : 'Voltar',
                         onPressed: () {
-                          Navigator.of(context).pop();
+                          context.pop();
                           if (viewModel.getInvoiceStatus() ==
                               CertificateStatus.expiringSoon) {
                             createInvoice();

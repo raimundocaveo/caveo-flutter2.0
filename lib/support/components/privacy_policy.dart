@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../shared/components/rounded_button.dart';
 import '../styles/app_colors.dart';
@@ -55,7 +56,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy> {
                   label: l10n.toAcceptLabel,
                   disabled: !_validateCheckBox(),
                   onPressed: () {
-                    Navigator.of(context).pop();
+                    context.pop();
 
                     if(!_validateCheckBox()) {
                       return;

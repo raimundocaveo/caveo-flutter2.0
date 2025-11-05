@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../config/router/routes/invoice_routes.dart';
 import '../../../design-system/tokens.dart';
 import '../../../support/extensions/widget_extension.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
@@ -69,7 +70,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                 label: 'Emitir nota fiscal',
                 iconAssetPath: Constants.invoiceIcon,
                 onPressed: () {
-                  Navigator.pushNamed(context, 'invoice');
+                  const InvoiceRoute().push(context);
                 },
               ),
               HomeActionData(
@@ -122,7 +123,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                     _ExpandedButton(
                       title: 'Simulador de tributos',
                       icon: Constants.simulatorIcon,
-                      onTap: () => Navigator.of(context).push(
+                      onTap: () => Navigator.push(context, 
                         MaterialPageRoute(
                           builder: (_) => const TaxSimulatorPage(),
                         ),
@@ -162,7 +163,7 @@ class _HomeMainContentState extends State<HomeMainContent> {
                   child: _ExpandedButton(
                     title: 'Simulador de tributos',
                     icon: Constants.simulatorIcon,
-                    onTap: () => Navigator.of(context).push(
+                    onTap: () => Navigator.push(context, 
                       MaterialPageRoute(
                         builder: (_) => const TaxSimulatorPage(),
                       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/utils/event_trigger.dart';
 import '../di/scheduling_factory.dart';
@@ -32,7 +33,7 @@ class _SchedulingHomeViewControllerState extends State<SchedulingHomeViewControl
 
   void _bind() {
     widget.viewModel.goToSchedulingInfo = () {
-      Navigator.pushNamed(context, SchedulingFactory.schedulingInfoRoute);
+      context.push(SchedulingFactory.schedulingInfoRoute);
     };
   }
 }

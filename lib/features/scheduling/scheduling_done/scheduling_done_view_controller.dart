@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/utils/event_trigger.dart';
 import '../../menu/registration_steps/registration_steps_view_controller.dart';
@@ -33,7 +34,7 @@ class _SchedulingDoneViewControllerState extends State<SchedulingDoneViewControl
     widget.viewModel.onTapRegistrationSteps = () {
       EventTrigger.triggerEvent(event: Event.visualizouProgressoSituacaoCadastro);
 
-      Navigator.pushNamed(context, RegistrationStepsViewController.route);
+      context.push(RegistrationStepsViewController.route);
     };
   }
 }

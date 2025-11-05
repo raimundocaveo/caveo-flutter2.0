@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/models/myself_model.dart';
@@ -67,14 +68,14 @@ class _MenuViewControllerState extends State<MenuViewController> {
 
     widget.viewModel.onTapBank = () {
       EventTrigger.triggerEvent(event: Event.visualizouDadosBancarios);
-      Navigator.pushNamed(context, BankDataFactory.route);
+      context.push(BankDataFactory.route);
     };
 
     widget.viewModel.onTapRegistrationSteps = () {
       EventTrigger.triggerEvent(
           event: Event.visualizouProgressoSituacaoCadastro);
 
-      Navigator.pushNamed(context, RegistrationStepsViewController.route);
+      context.push(RegistrationStepsViewController.route);
     };
 
     widget.viewModel.onTapCompanyWallet = (document) {
@@ -87,11 +88,11 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapCustomers = () {
       EventTrigger.triggerEvent(event: Event.visualizouClientes);
 
-      Navigator.pushNamed(context, AppRoutes.payer);
+      context.push(AppRoutes.payer);
     };
 
     widget.viewModel.showStatusCompany = () {
-      Navigator.pushNamed(context, RegistrationStepsViewController.route);
+      context.push(RegistrationStepsViewController.route);
     };
 
     widget.viewModel.onTapHelpMe = () {
@@ -104,7 +105,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapMyData = () {
       EventTrigger.triggerEvent(event: Event.visualizouPerfil);
 
-      Navigator.pushNamed(context, ProfileAccountFactory.route);
+      context.push(ProfileAccountFactory.route);
     };
 
     widget.viewModel.onTapMyWallet = (enterpriseId) {
@@ -117,13 +118,13 @@ class _MenuViewControllerState extends State<MenuViewController> {
     widget.viewModel.onTapSendDocuments = (user) {
       EventTrigger.triggerEvent(event: Event.visualizouColetaDocumentos);
 
-      Navigator.pushNamed(context, '/onboarding', arguments: user);
+      context.push('/onboarding', extra: user);
     };
 
     widget.viewModel.onTapSign = () {
       EventTrigger.triggerEvent(event: Event.visualizouAssinatura);
 
-      Navigator.pushNamed(context, SignatureViewController.route);
+      context.push(SignatureViewController.route);
     };
 
     widget.viewModel.onTapSignOut = () {
@@ -136,12 +137,12 @@ class _MenuViewControllerState extends State<MenuViewController> {
         onTapConfirmButton: () {
           widget.viewModel.removeSession();
         },
-        onTapCancelButton: () => Navigator.pop(context),
+        onTapCancelButton: () => context.pop(),
       );
     };
 
     widget.viewModel.onTapCompanyRegister = () {
-      Navigator.pushNamed(context, CompanyForm.route);
+      context.push(CompanyForm.route);
     };
 
     widget.viewModel.onFailureGetProfile = (error) {
@@ -152,7 +153,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
@@ -165,7 +166,7 @@ class _MenuViewControllerState extends State<MenuViewController> {
           return DialogConfirmMessage(
             isCancelButtonDisabled: true,
             textButtonConfirm: l10n.comeBackLabel,
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => context.pop(),
             title: l10n.documentsHaveNotYetBeenRegisteredMessage,
             subtitle: l10n.documentSessionUnavailableMessage,
           );

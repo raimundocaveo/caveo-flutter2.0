@@ -6,20 +6,22 @@ part of 'get_opening_steps_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GetOpeningStepsResponseSuccessImpl
-    _$$GetOpeningStepsResponseSuccessImplFromJson(Map<String, dynamic> json) =>
-        _$GetOpeningStepsResponseSuccessImpl(
-          step: $enumDecodeNullable(_$OpeningStepEnumMap, json['step']),
-          currentQuestion:
-              $enumDecode(_$OpeningQuestionEnumMap, json['currentQuestion']),
-        );
+GetOpeningStepsResponseSuccess _$GetOpeningStepsResponseSuccessFromJson(
+  Map<String, dynamic> json,
+) => GetOpeningStepsResponseSuccess(
+  step: $enumDecodeNullable(_$OpeningStepEnumMap, json['step']),
+  currentQuestion: $enumDecode(
+    _$OpeningQuestionEnumMap,
+    json['currentQuestion'],
+  ),
+);
 
-Map<String, dynamic> _$$GetOpeningStepsResponseSuccessImplToJson(
-        _$GetOpeningStepsResponseSuccessImpl instance) =>
-    <String, dynamic>{
-      'step': _$OpeningStepEnumMap[instance.step],
-      'currentQuestion': _$OpeningQuestionEnumMap[instance.currentQuestion]!,
-    };
+Map<String, dynamic> _$GetOpeningStepsResponseSuccessToJson(
+  GetOpeningStepsResponseSuccess instance,
+) => <String, dynamic>{
+  'step': _$OpeningStepEnumMap[instance.step],
+  'currentQuestion': _$OpeningQuestionEnumMap[instance.currentQuestion]!,
+};
 
 const _$OpeningStepEnumMap = {
   OpeningStep.userDocumentsCollecting: 'userDocumentsCollecting',

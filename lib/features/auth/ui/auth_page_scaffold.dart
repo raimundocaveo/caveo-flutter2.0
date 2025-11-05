@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AuthPageScaffold extends StatelessWidget {
   final Widget body;
@@ -24,7 +25,7 @@ class AuthPageScaffold extends StatelessWidget {
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: onBack ?? () => Navigator.pop(context),
+            onPressed: onBack ?? () => context.pop(),
           ),
         ),
         body: SafeArea(

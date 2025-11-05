@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../shared/components/rounded_button.dart';
 import '../../../../support/styles/app_colors.dart';
@@ -39,7 +40,7 @@ class AccountError extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(25),
           child: RoundedButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => context.pop(),
             label: 'Voltar para o início',
           ),
         ),

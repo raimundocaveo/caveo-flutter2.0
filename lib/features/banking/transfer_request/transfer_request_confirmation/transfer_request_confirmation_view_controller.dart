@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../../support/utils/constants.dart';
@@ -51,7 +52,7 @@ class _TransferRequestConfirmationViewControllerState extends State<TransferRequ
 
   Future<void> _bind() async {
     widget.viewModel.didTapNext = () {
-      Navigator.pushNamed(context, BankingFactory.transferRequestResponseRoute);
+      context.push(BankingFactory.transferRequestResponseRoute);
     };
 
     widget.viewModel.setLoadingState(true);
@@ -88,7 +89,7 @@ class _TransferRequestConfirmationViewControllerState extends State<TransferRequ
           await widget.viewModel.confirmTwoFaTransfer(accountKey, pixTransferKey, token);
 
           if (mounted) {
-            Navigator.pop(context);
+            context.pop();
             widget.viewModel.onTwoFaCompleted?.call();
           }
         },
@@ -102,7 +103,7 @@ class _TransferRequestConfirmationViewControllerState extends State<TransferRequ
         iconPath: Constants.icRedClosePath,
         message: description,
         confirmButtonLabel: 'Fechar',
-        onTapConfirmButton: Navigator.of(context).pop,
+        onTapConfirmButton: context.pop,
         actionSpacingTop: 8,
         height: 400
       );

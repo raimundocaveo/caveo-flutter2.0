@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 
@@ -27,10 +29,9 @@ class ChangePasswordScreenState extends State<ChangePasswordScreen> {
     super.initState();
     if (widget.isNewPasswordRequired == true) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        Navigator.pushReplacementNamed(
-          context,
+        context.go(
           '/change-password/success',
-          arguments: {
+          extra: {
             'otp': false,
             'email': widget.email,
             'session': widget.session,
@@ -49,18 +50,14 @@ class ChangePasswordScreenState extends State<ChangePasswordScreen> {
         canPop: false,
         onPopInvokedWithResult: (didPop, result) {
           if (didPop) {
-            Navigator.popUntil(
-              context,
-              (route) => route.settings.name == '/login',
-            );
+            const LoginRoute().go(context);
           }
         },
         child: Scaffold(
           appBar: AppBar(
             leading: IconButton(
               icon: const Icon(Icons.close),
-              onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                  context, '/login', (route) => false),
+              onPressed: () => const LoginRoute().go(context),
             ),
           ),
           body: const Center(
@@ -74,18 +71,14 @@ class ChangePasswordScreenState extends State<ChangePasswordScreen> {
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          Navigator.popUntil(
-            context,
-            (route) => route.settings.name == '/login',
-          );
+          const LoginRoute().go(context);
         }
       },
       child: Scaffold(
           appBar: AppBar(
             leading: IconButton(
               icon: const Icon(Icons.close),
-              onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                  context, '/login', (route) => false),
+              onPressed: () => const LoginRoute().go(context),
             ),
           ),
           body: SafeArea(
@@ -103,10 +96,9 @@ class ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       const SizedBox(height: 24),
                       ButtonWidget(
                         text: 'Estou pronto para alterar minha senha',
-                        onPressed: () => Navigator.pushReplacementNamed(
-                          context,
+                        onPressed: () => context.go(
                           '/change-password/success',
-                          arguments: {
+                          extra: {
                             'otp': true,
                             'email': widget.email,
                             'session': widget.session,

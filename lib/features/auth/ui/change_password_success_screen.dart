@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 
@@ -7,6 +8,7 @@ import '../../../../support/remote_config/remote_config_provider.dart';
 import '../../../../support/remote_config/remote_config_values.dart';
 import '../../../../support/styles/application_colors.dart';
 import '../../../../support/utils/constants.dart';
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 import '../../../design-system/ui/text_input/outline_text_input.dart';
@@ -92,7 +94,7 @@ class _ChangePasswordSuccessScreenState
           message:
               'Ocorreu um erro ao atualizar sua senha. Tente novamente mais tarde.',
           cancelButtonLabel: 'Fechar',
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
           height: 350,
         );
       });
@@ -123,11 +125,7 @@ class _ChangePasswordSuccessScreenState
           onPressed: () async {
             await viewModel.logout();
             if (!context.mounted) return;
-            await Navigator.pushNamedAndRemoveUntil(
-              context,
-              '/login',
-              (route) => false,
-            );
+            const LoginRoute().go(context);
           },
         ),
       ),

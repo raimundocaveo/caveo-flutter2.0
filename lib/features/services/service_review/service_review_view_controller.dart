@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../models/client.dart';
@@ -93,7 +94,7 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: widget.viewModel.l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
@@ -116,7 +117,7 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
           builder: (context) => ClientFlowFactory.selectClient(
             onSelected: (client) {
               onClientSelected(client);
-              Navigator.of(context).pop();
+              context.pop();
             },
             pageTitle: widget.viewModel.l10n.homeViewServicesLabel,
             navigation: NavClientFlow.clientSelect,
@@ -148,7 +149,7 @@ class _ServiceReviewViewController extends State<ServiceReviewViewController> {
           textButtonConfirm: widget.viewModel.l10n.confirmInputTitle,
           onPressed: () {
             onConfirm();
-            Navigator.of(context).pop();
+            context.pop();
           },
         ),
       );

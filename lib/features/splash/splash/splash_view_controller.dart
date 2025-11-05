@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../api/routes/banking_routes.dart';
+import '../../../api/routes/banking_routes.dart' as api;
+import '../../../config/router/routes/auth_routes.dart';
+import '../../../config/router/routes/banking_routes.dart';
+import '../../../config/router/routes/home_routes.dart';
+import '../../../config/router/routes/onboarding_routes.dart';
 import '../../../shared/services/logger/logger.dart';
 import '../../../support/remote_config/remote_config_provider.dart';
-import '../../../support/remote_config/remote_config_values.dart';
-import '../../banking/banking_factory.dart';
+import '../../../support/remote_config/remote_config_values.dart';    
 import '../../banking/use_cases/get_bank_account_status_use_case.dart';
-import '../../connection/di/connection_factory.dart';
-import '../../home/home_factory.dart';
-import '../../onboarding/onboarding_factory.dart';
-import '../../session/session_factory.dart';
 import 'splash_view.dart';
 
 abstract class SplashProtocol extends SplashViewModelProtocol {
@@ -67,7 +66,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         ),
       );
 
-      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
+      const ConnectionRoute().go(context);
     };
 
     widget.viewModel.onHasSession = () async {
@@ -81,7 +80,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
       try {
         final bankAccountStatus =
-            await GetBankAccountStatusUseCase(routes: BankingRoutes())
+            await GetBankAccountStatusUseCase(routes: api.BankingRoutes())
                 .getBankAccountStatus();
 
         final remoteConfig = RemoteConfigProvider.instance;
@@ -104,7 +103,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
               response: {'destination': 'terms'},
             ),
           );
-          await Navigator.pushReplacementNamed(context, '/terms');
+          const TermsRoute().go(context);
           return;
         }
 
@@ -125,10 +124,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
               },
             ),
           );
-          await Navigator.pushReplacementNamed(
-            context,
-            HomeFactory.route,
-          );
+          const HomeRoute().go(context);
 
           return;
         }
@@ -148,10 +144,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
           ),
         );
 
-        await Navigator.pushReplacementNamed(
-          context,
-          BankingFactory.onboardingBankingRoute,
-        );
+        const OnboardingBankingRoute().go(context);
       } on Exception catch (e) {
         LoggerService.error(
           'Erro durante processamento de sessão do usuário',
@@ -165,7 +158,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
 
         if (!mounted) return;
 
-        await Navigator.pushReplacementNamed(context, HomeFactory.route);
+        const HomeRoute().go(context);
       }
     };
 
@@ -183,7 +176,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         ),
       );
 
-      await Navigator.pushReplacementNamed(context, SessionFactory.signInRoute);
+      const LoginRoute().go(context);
     };
 
     widget.viewModel.goToOnboarding = () async {
@@ -200,10 +193,7 @@ class _SplashViewControllerState extends State<SplashViewController> {
         ),
       );
 
-      await Navigator.pushReplacementNamed(
-        context,
-        OnboardingFactory.onboardingRoute,
-      );
+      const OnboardingRoute().go(context);
     };
   }
 }

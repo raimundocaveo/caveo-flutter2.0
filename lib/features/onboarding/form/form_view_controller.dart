@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:provider/provider.dart';
 
@@ -12,7 +13,6 @@ import '../../../support/styles/app_colors.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/localize.dart';
 import '../models/finished_form_arguments.dart';
-import '../onboarding_factory.dart';
 import 'form_view.dart';
 
 enum FileSource { gallery, camera, documents }
@@ -59,7 +59,7 @@ class _FormViewControllerState extends State<FormViewController> {
       final arguments = FinishedFormArguments(profile: profile, message: message);
 
       storage.setSecureValue(key: 'document_collected', value: 'true');
-      Navigator.pushReplacementNamed(context, OnboardingFactory.finishedRoute, arguments: arguments);
+      context.pushReplacement('finished', extra: arguments);
     };
 
     widget.viewModel.onTapSelectFile = () {
@@ -76,13 +76,13 @@ class _FormViewControllerState extends State<FormViewController> {
           iconPath: Constants.icError3d,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
 
     widget.viewModel.onTapPreviousForm = () {
-      Navigator.pop(context);
+      context.pop();
     };
 
     widget.viewModel.onTapFullSizeImage = (imageLink) {
@@ -107,7 +107,7 @@ class _FormViewControllerState extends State<FormViewController> {
                 alignment: Alignment.topRight,
                 child: CloseButton(
                   color: AppColors.white,
-                  onPressed: Navigator.of(context).pop,
+                  onPressed: context.pop,
                 ),
               ),
             ),

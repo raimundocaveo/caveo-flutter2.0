@@ -41,7 +41,7 @@ class PersonalComplementaryData extends StatelessWidget {
             label: 'Data de nascimento',
             value: _getDate(viewModel.birthDate) ?? 'Não informado',
             onTap: () {
-              Navigator.of(context).push(
+              Navigator.push(context, 
                 context.createPageUpTransition(
                   const EditComplementaryDataDateOfBirthScreen(),
                 ),
@@ -52,7 +52,7 @@ class PersonalComplementaryData extends StatelessWidget {
             label: 'Estado civil',
             value: viewModel.maritalStatus.text,
             onTap: () {
-              Navigator.of(context).push(
+              Navigator.push(context, 
                 context.createPageUpTransition(
                   const EditComplementaryMaritalStatusScreen(),
                 ),
@@ -63,7 +63,7 @@ class PersonalComplementaryData extends StatelessWidget {
             label: 'Local de nascimento',
             value: viewModel.birthLocal,
             onTap: () {
-              Navigator.of(context).push(
+              Navigator.push(context, 
                 context.createPageUpTransition(
                   const EditComplementaryDataLocalScreen(),
                 ),
@@ -74,7 +74,7 @@ class PersonalComplementaryData extends StatelessWidget {
             label: 'Nome da mãe',
             value: viewModel.motherName,
             onTap: () {
-              Navigator.of(context).push(
+              Navigator.push(context, 
                 context.createPageUpTransition(
                   const EditComplementaryDataMotherNameScreen(),
                 ),

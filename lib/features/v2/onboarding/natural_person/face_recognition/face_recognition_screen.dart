@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 
+import '../../../../../config/router/routes/onboarding_routes.dart';
 import '../../../../../design-system/tokens.dart';
 import '../../../../../design-system/ui/button.dart';
 import '../../../../../shared/services/logger/logger.dart';
@@ -58,7 +59,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         ),
       );
 
-      Navigator.pushNamed(context, '/onboarding/personal_document/resume');
+      const PersonalResumeRoute().push(context);
     } else if (viewModel.faceRecognitionCommand.value.isFailure) {
       LoggerService.error(
         'Erro no reconhecimento facial',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
@@ -48,7 +49,7 @@ class _ServiceDescriptionViewControllerState extends State<ServiceDescriptionVie
     };
 
     widget.viewModel.goToPatient = (service) {
-      Navigator.pushNamed(context, ServiceFactory.patientRoute, arguments: service);
+      context.push(ServiceFactory.patientRoute, extra: service);
     };
 
     widget.viewModel.verifyKeyboard = () {

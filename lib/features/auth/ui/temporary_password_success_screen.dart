@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../config/router/routes/auth_routes.dart';
 import '../../../design-system/tokens.dart';
 import '../../../design-system/ui/button.dart';
 
@@ -21,21 +23,14 @@ class _TemporaryPasswordSuccessScreenState
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
-          Navigator.popUntil(
-            context,
-            (route) => route.settings.name == '/login/password',
-          );
+          const PasswordRoute().go(context);
         }
       },
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.close),
-            onPressed: () => Navigator.pushNamedAndRemoveUntil(
-              context,
-              '/login/password',
-              (route) => false,
-            ),
+            onPressed: () => const PasswordRoute().go(context),
           ),
         ),
         body: SafeArea(
@@ -54,10 +49,9 @@ class _TemporaryPasswordSuccessScreenState
                   ButtonWidget(
                     text: 'Entendi',
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
+                      context.push(
                         '/change-password/success',
-                        arguments: {
+                        extra: {
                           'email': widget.email,
                           'otp': false,
                           'isForgotPasswordLegacy': true,

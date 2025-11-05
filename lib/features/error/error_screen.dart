@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
@@ -24,7 +25,7 @@ class _ErrorScreenState extends State<ErrorScreen> {
   late final VoidCallback onError = (ModalRoute.of(context)?.settings.arguments
           as Map<String, dynamic>?)?['onError'] ??
       () {
-        Navigator.pop(context);
+        context.pop();
       };
 
   @override

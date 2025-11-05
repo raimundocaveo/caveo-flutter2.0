@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
@@ -52,7 +53,7 @@ class _RenewalSubscriptionViewModelControllerState
     widget.viewModel.onFailureGetLink = (error) {
       final l10n = Localize.instance.l10n;
 
-      Navigator.pop(context);
+      context.pop();
       showDefaultBottomSheet(
         context: context,
 
@@ -60,7 +61,7 @@ class _RenewalSubscriptionViewModelControllerState
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
   }

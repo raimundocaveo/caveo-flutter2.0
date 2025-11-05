@@ -25,7 +25,7 @@ class EnterpriseData extends StatelessWidget {
               label: 'Nome fantasia',
               value: viewModel.enterpriseTradingName,
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   context.createPageUpTransition(
                     const TradingNameScreen(),
                   ),
@@ -34,7 +34,7 @@ class EnterpriseData extends StatelessWidget {
               subText: 'Nome empresarial: ${viewModel.enterpriseLegalName}',
             ),
             _renderAddressTypeTag(viewModel.enterpriseAddressType, () {
-              Navigator.of(context).push(
+              Navigator.push(context, 
                 context.createPageUpTransition(
                   const AddressTypeScreen(),
                 ),
@@ -46,7 +46,7 @@ class EnterpriseData extends StatelessWidget {
                 viewModel.hasOtherPartners,
               ),
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   context.createPageUpTransition(
                     const PartnersScreen(),
                   ),

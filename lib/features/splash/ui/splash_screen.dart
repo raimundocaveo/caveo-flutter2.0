@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
-import '../../../domain/entities/user.entity.dart';
 
-import '../../connection/di/connection_factory.dart';
-import '../../force_update/force_update_factory.dart';
+import '../../../config/router/routes/auth_routes.dart';
+import '../../../config/router/routes/home_routes.dart';
+import '../../../domain/entities/user.entity.dart';
 import '../view_model/splash_viewmodel.dart';
 import 'splash_animation_widget.dart';
 
@@ -40,7 +39,7 @@ class SplashScreenState extends State<SplashScreen>
 
   Future<void> _listenableForceUpdate() async {
     if (viewModel.isForceUpdateCommand.value.isFailure) {
-      await Navigator.pushReplacementNamed(context, ConnectionFactory.route);
+      const ConnectionRoute().go(context);
     }
 
     if (viewModel.isForceUpdateCommand.value.isSuccess) {
@@ -54,12 +53,12 @@ class SplashScreenState extends State<SplashScreen>
     if (isValidVersion.value) {
       await viewModel.isAuthenticatedUserCommand.execute();
     } else {
-      await Navigator.pushReplacementNamed(context, ForceUpdateFactory.route);
+      const ForceUpdateRoute().go(context);
     }
   }
 
   Future<void> handleFallbackPage() async {
-    await Navigator.pushReplacementNamed(context, '/welcome');
+    const WelcomeRoute().go(context);
   }
 
   Future<void> _listenable() async {

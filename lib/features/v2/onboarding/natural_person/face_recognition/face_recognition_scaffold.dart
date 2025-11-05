@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class FaceRecognitionScaffoldWidget extends StatelessWidget {
   const FaceRecognitionScaffoldWidget({
@@ -28,7 +29,7 @@ class FaceRecognitionScaffoldWidget extends StatelessWidget {
               IconButton(
                 icon: const Icon(Icons.arrow_back),
                 onPressed: () {
-                  Navigator.pop(context);
+                  context.pop();
                 },
               ),
         ),

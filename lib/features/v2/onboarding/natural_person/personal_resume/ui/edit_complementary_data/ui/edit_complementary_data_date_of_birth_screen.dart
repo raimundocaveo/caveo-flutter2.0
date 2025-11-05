@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../../../../../design-system/ui/button.dart';
 import '../../../../../../../../design-system/ui/text_input/underline_text_input.dart';
@@ -122,7 +123,7 @@ class _EditComplementaryDataDateOfBirthScreenState
 
           if (isValid) {
             _viewModel.updateBirthDate(_controller.text);
-            Navigator.pop(context);
+            context.pop();
           }
         },
       ),

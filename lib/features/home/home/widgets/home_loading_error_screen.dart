@@ -2,9 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../../../../config/router/routes/home_routes.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/button.dart';
-import '../../home_factory.dart';
 
 class HomeLoadingErrorScreen extends StatelessWidget {
   const HomeLoadingErrorScreen({super.key});
@@ -17,11 +17,7 @@ class HomeLoadingErrorScreen extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.pushNamedAndRemoveUntil(
-            context,
-            HomeFactory.route,
-            (route) => false,
-          ),
+          onPressed: () => const HomeRoute().go(context),
         ),
       ),
       extendBody: true,
@@ -82,8 +78,7 @@ class HomeLoadingErrorScreen extends StatelessWidget {
                       variant: ButtonVariant.secondary,
                       text: 'Recarregar',
                       onPressed: () {
-                        Navigator.pushReplacementNamed(
-                            context, HomeFactory.route);
+                        const HomeRoute().go(context);
                       },
                     ),
                   ),

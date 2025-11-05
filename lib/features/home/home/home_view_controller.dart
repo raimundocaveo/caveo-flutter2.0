@@ -1,33 +1,26 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../config/router/routes/home_routes.dart';
+import '../../../config/router/routes/misc_routes.dart';
+import '../../../config/router/routes/onboarding_routes.dart';
 import '../../../shared/caveo_app.dart';
 import '../../../shared/models/myself_model.dart';
-import '../../../shared/screens/forms/empresa/empresa_form.dart';
 import '../../../shared/services/logger/logger.dart';
 import '../../../shared/services/rum/rum_metrics_service.dart';
 import '../../../shared/services/storage_service.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
-import '../../../support/utils/app_routes.dart';
 import '../../../support/utils/constants.dart';
 import '../../../support/utils/event_trigger.dart';
 import '../../../support/utils/localize.dart';
 import '../../../support/utils/push_notification.dart';
 import '../../banking/banking_factory.dart';
 import '../../banking/models/terms.dart';
-import '../../extract/extract_factory.dart';
-import '../../menu/menu_factory.dart';
-import '../../menu/registration_steps/registration_steps_view_controller.dart';
-import '../../month_closure/month_closure_factory.dart';
-import '../../monthly_report/monthly_report_factory.dart';
 import '../../notifications/notifications_factory.dart';
 import '../../nps/model/nps_arguments.dart';
-import '../../nps/nps_factory.dart';
-import '../../renewal_subscription/renewal_subscription_factory.dart';
-import '../../scheduling/di/scheduling_factory.dart';
-import '../../services/di/service_factory.dart';
 import 'home_view.dart';
 
 abstract class HomeProtocol extends HomeViewModelProtocol {
@@ -243,55 +236,53 @@ class _HomeViewControllerState extends State<HomeViewController>
     final l10n = Localize.instance.l10n;
 
     widget.viewModel.showNps = (npsArguments) {
-      Navigator.pushNamed(context, NpsFactory.route, arguments: npsArguments);
+      context.pushNamed('nps', extra: npsArguments);
     };
 
     widget.viewModel.onTapMenu = () {
-      Navigator.pushNamed(context, MenuFactory.menuRoute);
+      context.pushNamed('menu');
     };
 
     widget.viewModel.onTapMonthClosure = () {
-      Navigator.pushNamed(context, MonthClosureFactory.route);
+      const MonthClosureRoute().push(context);
     };
 
     widget.viewModel.onTapBankStatement = () {
-      Navigator.pushNamed(context, ExtractFactory.route);
+      const ExtractRoute().push(context);
     };
 
     widget.viewModel.onTapServices = () {
-      Navigator.pushNamed(context, ServiceFactory.serviceListRoute);
+      context.pushNamed('serviceList');
     };
 
     widget.viewModel.onTapInvoices = () {
-      Navigator.pushNamed(context, AppRoutes.invoice);
+      context.pushNamed('invoice');
     };
 
     widget.viewModel.onTapTaxes = () {
-      Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
+      context.pushNamed('listTaxes');
     };
 
     widget.viewModel.onTapMonthlyReport = () {
-      Navigator.pushNamed(context, MonthlyReportFactory.monthlyReportRoute);
+      const MonthlyReportRoute().push(context);
     };
 
     widget.viewModel.onTapCompanyRegister = () {
-      Navigator.pushNamed(context, CompanyForm.route);
+      const CompanyFormRoute().push(context);
     };
 
     widget.viewModel.onHomeError = () {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        Navigator.pushNamedAndRemoveUntil(
-            context, 'home/error', (route) => false);
+        const HomeErrorRoute().go(context);
       });
     };
 
     widget.viewModel.onTapTransfers = () async {
-      await Navigator.pushNamed(
-          context, BankingFactory.transferRequestAmountRoute);
+      await context.pushNamed('transferRequestAmount');
     };
 
     widget.viewModel.onTapBankAccountOpening = () {
-      Navigator.pushNamed(context, BankingFactory.onboardingBankingRoute);
+      context.pushNamed('onboardingBanking');
     };
 
     widget.viewModel.verifyIfUserHasSeenActiveAccount =
@@ -310,7 +301,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onNavigateToBankingAccountOnboarding = () {
-      Navigator.pushNamed(context, BankingFactory.onboardingBankingRoute);
+      context.pushNamed('onboardingBanking');
     };
 
     widget.viewModel.showSubscriptionModal = () {
@@ -323,36 +314,31 @@ class _HomeViewControllerState extends State<HomeViewController>
         confirmButtonLabel: l10n.homeViewRenewalConfirmInputTitle,
         onTapConfirmButton: () {
           EventTrigger.triggerEvent(event: Event.clicouEmAssinarNovamente);
-          Navigator.pushNamed(context, RenewalSubscriptionFactory.route);
+          const RenewalSubscriptionRoute().go(context);
         },
         onTapCancelButton: () {
           EventTrigger.triggerEvent(event: Event.clicouEmAssinarDepois);
-          Navigator.pop(context);
+          context.pop();
         },
       );
     };
 
     widget.viewModel.showTermsOfUse = ({required List<Term> terms}) async {
-      await Navigator.pushNamedAndRemoveUntil(
-          context, AppRoutes.terms, (route) => false);
+      const TermsRoute().go(context);
     };
 
     widget.viewModel.showDocumentCollector = (profile) {
-      Navigator.pushNamedAndRemoveUntil(
-          context, '/onboarding', (route) => false,
-          arguments: profile);
+      context.go('/onboarding', extra: profile);
     };
 
     widget.viewModel.showStatusCompany = () {
-      Navigator.pushReplacementNamed(
-              context, RegistrationStepsViewController.route)
-          .then((_) {
+      context.pushNamed('registrationSteps').then((_) {
         widget.viewModel.verifyNextNps();
       });
     };
 
     widget.viewModel.goToSheduling = () {
-      Navigator.pushNamed(context, SchedulingFactory.schedulingHomeRoute);
+      context.pushNamed('schedulingHome');
     };
 
     widget.viewModel.onCompanyIsNotReady = () {
@@ -364,8 +350,8 @@ class _HomeViewControllerState extends State<HomeViewController>
         buttonFontSize: 16,
         titleFontSize: 20,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
-      );
+        onTapCancelButton: context.pop,
+      );  
     };
 
     widget.viewModel.onDigitalCertificateExpiring = () {
@@ -399,7 +385,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     };
 
     widget.viewModel.onTapStatements = () {
-      Navigator.pushNamed(context, BankingFactory.statementsRoute);
+      context.push(BankingFactory.statementsRoute);
     };
 
     widget.viewModel.showErrorMessage = (String description) {
@@ -409,12 +395,12 @@ class _HomeViewControllerState extends State<HomeViewController>
           iconPath: Constants.icRedClosePath,
           message: description,
           cancelButtonLabel: 'Fechar',
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
           height: 370);
     };
 
     widget.viewModel.onTapNotifications = () {
-      Navigator.pushNamed(context, NotificationsFactory.notificationsListRoute);
+      context.push(NotificationsFactory.notificationsListRoute);
     };
   }
 
@@ -432,7 +418,7 @@ class _HomeViewControllerState extends State<HomeViewController>
     }
 
     if (!canLaunchWhatsapp) {
-      Navigator.of(context).pop();
+      context.pop();
 
       showDefaultBottomSheet(
         context: context,
@@ -440,13 +426,13 @@ class _HomeViewControllerState extends State<HomeViewController>
         iconPath: Constants.icRedClosePath,
         message: l10n.alertTryAgainLaterTitle,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
 
       return;
     }
 
-    Navigator.of(context).pop();
+    context.pop();
 
     await launchUrl(Uri.parse(whatsappUrl));
   }

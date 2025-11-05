@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
@@ -46,12 +47,12 @@ class _MonthlyReportViewControllerState extends State<MonthlyReportViewControlle
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
     widget.viewModel.onTapSelectMonth = () {
-      Navigator.pushNamed(context, MonthlyReportFactory.selectReportRoute).then((newDate) {
+      context.push(MonthlyReportFactory.selectReportRoute).then((newDate) {
         if (newDate != null) {
           widget.viewModel.selectDate(newDate as DateTime);
         }

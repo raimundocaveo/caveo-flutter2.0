@@ -21,7 +21,7 @@ enum EnterprisePropertyType {
 }
 
 @unfreezed
-class LegalPerson with _$LegalPerson {
+sealed class LegalPerson with _$LegalPerson {
   factory LegalPerson({
     required EnterpriseAddress enterpriseOpeningAddress,
     required EnterpriseAddressType enterpriseAddressType,
@@ -39,7 +39,7 @@ class LegalPerson with _$LegalPerson {
 }
 
 @unfreezed
-class EnterpriseAddress with _$EnterpriseAddress {
+sealed class EnterpriseAddress with _$EnterpriseAddress {
   factory EnterpriseAddress({
     required EnterprisePropertyType addressType,
     required bool isResidentialAvailable,

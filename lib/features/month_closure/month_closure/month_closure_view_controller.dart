@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/extensions/navigation_extension.dart';
@@ -49,7 +50,7 @@ class _MonthClosureViewControllerState extends State<MonthClosureViewController>
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: _l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../shared/caveo_app.dart';
+import '../../../config/router/app_router.dart';
 import '../../../shared/utils/loading_notifier.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
 import '../../../support/utils/constants.dart';
@@ -51,7 +52,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    routeObserver.unsubscribe(this);
+    AppRouter.routeObserver.unsubscribe(this);
     widget.viewModel.cancelPolling();
     super.dispose();
   }
@@ -70,7 +71,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    AppRouter.routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
   @override
@@ -87,7 +88,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
     await widget.viewModel.loadData();
 
     widget.viewModel.onTapMonthSelector = (DateTime month) async {
-      final selectedMonth = await Navigator.pushNamed(context, YearTaxesViewController.route, arguments: month);
+      final selectedMonth = await context.push(YearTaxesViewController.route, extra: month);
 
       if (selectedMonth == null) {
         return;
@@ -97,10 +98,9 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
     };
     
     widget.viewModel.onTapTax = (int taxId) {
-      Navigator.pushNamed(
-        context,
-        BankingFactory.taxDetailRoute,
-        arguments: {'taxId': taxId.toString()},
+      context.push(
+        'taxDetail',
+        extra: {'taxId': taxId.toString()},
       );
     };
 
@@ -111,7 +111,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Os pagamentos foram efetuados com sucesso.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -122,7 +122,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'Alguns pagamentos foram efetuados com sucesso. Verifique os restantes.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -133,7 +133,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao realizar os pagamentos. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -145,7 +145,7 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao tentar buscar os imposto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -160,9 +160,9 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         confirmButtonLabel: 'Recalcular',
         onTapConfirmButton: () {
           widget.viewModel.recalculateTaxes();
-          Navigator.of(context).pop();
+          context.pop();
         },
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: MediaQuery.of(context).size.height * 0.6,
       );
     };
@@ -174,13 +174,13 @@ class _ListTaxesViewControllerState extends State<ListTaxesViewController> with 
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao recalcular o imposto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
 
     widget.viewModel.onTapPayTaxes = () {
-      Navigator.pushNamed(context, BankingFactory.payTaxesRoute);
+      context.push(BankingFactory.payTaxesRoute);
     };
   }
 }

@@ -25,7 +25,7 @@ class PersonalDocuments extends StatelessWidget {
               label: 'RG',
               value: viewModel.rg,
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   context.createPageUpTransition(
                     const EditPersonalDocumentNumberScreen(),
                   ),
@@ -36,7 +36,7 @@ class PersonalDocuments extends StatelessWidget {
               label: 'CPF',
               value: viewModel.cpf,
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(context, 
                   context.createPageUpTransition(
                     const EditPersonalSocialNumberScreen(),
                   ),

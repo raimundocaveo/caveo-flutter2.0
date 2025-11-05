@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
@@ -53,7 +54,7 @@ class _InsuranceViewControllerState extends State<InsuranceViewController> {
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };

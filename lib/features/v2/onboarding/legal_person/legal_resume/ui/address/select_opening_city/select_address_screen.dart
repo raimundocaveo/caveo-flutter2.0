@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
@@ -86,7 +87,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
         zipCode: '',
         complement: '',
       ));
-      Navigator.pop(context);
+      context.pop();
     }
 
     if (viewModel.editOpeningAddressCommand.value.isFailure) {
@@ -149,7 +150,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
         iconPath: Constants.icRedClosePath,
         message: 'Por favor, tente novamente mais tarde.',
         onTapCancelButton: () {
-          Navigator.pop(context);
+          context.pop();
         },
       );
     }
@@ -186,7 +187,7 @@ class _SelectOpeningCityScreenState extends State<SelectOpeningCityScreen> {
           icon: const Icon(Icons.arrow_back),
           color: Tokens.colors.brand.s800,
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../home/home_factory.dart';
 import '../../banking_factory.dart';
@@ -58,7 +59,7 @@ class _TransferRequestResponseViewControllerState
     };
 
     widget.viewModel.didTapViewInvoices = () {
-      Navigator.pushNamed(context, BankingFactory.listTaxesRoute);
+      context.push(BankingFactory.listTaxesRoute);
     };
   }
 }

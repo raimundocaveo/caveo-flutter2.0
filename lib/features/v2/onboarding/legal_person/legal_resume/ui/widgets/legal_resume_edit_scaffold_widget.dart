@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../../../design-system/tokens.dart';
 import '../../../../ui/onboarding_header_widget.dart';
 
@@ -31,7 +32,7 @@ class _LegalResumeEditScaffoldWidgetState
       appBar: OnboardingHeaderWidget(
         leading: IconButton(
           iconSize: 32,
-          onPressed: widget.onPressed ?? () => Navigator.of(context).pop(),
+          onPressed: widget.onPressed ?? () => context.pop(),
           icon: Icon(
             Icons.close,
             color: Tokens.colors.brand.s800,

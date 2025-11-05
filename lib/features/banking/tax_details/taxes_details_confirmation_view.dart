@@ -1,5 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
@@ -536,7 +537,7 @@ class _ConfirmPaymentBottomSheetContentState
             alignment: Alignment.topRight,
             child: IconButton(
               icon: const Icon(Icons.close, size: 20),
-              onPressed: () => Navigator.of(context).pop(false),
+              onPressed: () => context.pop(false),
             ),
           ),
           const Text(
@@ -559,9 +560,9 @@ class _ConfirmPaymentBottomSheetContentState
               if (!context.mounted) return;
 
               if (wasSuccessful) {
-                Navigator.of(context).pop(true);
+                context.pop(true);
               } else {
-                Navigator.of(context).pop(false);
+                context.pop(false);
                 showDefaultBottomSheet(
                   context: context,
                   title: 'Erro ao marcar como pago',
@@ -569,7 +570,7 @@ class _ConfirmPaymentBottomSheetContentState
                   message:
                       'Ocorreu um erro ao marcar tributo como pago. Por favor, tente novamente.',
                   cancelButtonLabel: 'Fechar',
-                  onTapCancelButton: Navigator.of(context).pop,
+                  onTapCancelButton: () => context.pop(),
                   height: 350,
                 );
               }

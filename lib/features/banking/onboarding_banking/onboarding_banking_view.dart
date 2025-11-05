@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../shared/components/previous_button.dart';
@@ -47,7 +48,7 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
             canPop: false,
             onPopInvokedWithResult: (didPop, result) async {
               WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.pushReplacementNamed(context, HomeFactory.route);
+                context.pushReplacement(HomeFactory.route);
               });
             },
             child: DefaultNewScaffold(
@@ -55,7 +56,7 @@ class _OnboardingBankingViewState extends State<OnboardingBankingView> {
               goBackButton: PreviousButton(
                 onTap: () async {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
-                    Navigator.pushReplacementNamed(context, HomeFactory.route);
+                    context.pushReplacement(HomeFactory.route);
                   });
                 },
               ),

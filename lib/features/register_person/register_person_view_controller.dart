@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../support/components/custom_snack_bar.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -40,7 +41,7 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
       if (isFormComplete ?? false) {
         showSnackBar(CustomSnackBar(text: l10n.registerPersonClientCreatedMessage));
       }
-      Navigator.pop(context, isFormComplete);
+      context.pop(isFormComplete);
     };
 
     widget.viewModel.onFailureSaveClient = (error) {
@@ -50,7 +51,7 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -63,7 +64,7 @@ class _RegisterPersonViewControllerState extends State<RegisterPersonViewControl
         message: l10n.registerPersonAlertLeftRegisterWithoutSaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: _goToBackNavigator,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
 import 'package:result_dart/result_dart.dart';
@@ -78,14 +79,14 @@ class _InvoiceReviewScreenState extends State<InvoiceEditReviewScreen> {
                               'Erro ao validar',
                           iconPath: Constants.icRedClosePath,
                           cancelButtonLabel: 'Fechar',
-                          onTapCancelButton: Navigator.of(context).pop,
+                          onTapCancelButton: context.pop,
                         );
                         return;
                       }
                       invoiceViewModel.updateInvoiceCommand.execute(
                         timeout: const Duration(seconds: 10),
                       );
-                      Navigator.of(context).push(
+                      Navigator.push(context, 
                         context.createPageUpTransition(
                           AnimatedBuilder(
                             animation: invoiceViewModel.updateInvoiceCommand,

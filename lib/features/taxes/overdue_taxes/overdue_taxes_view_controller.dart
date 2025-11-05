@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/domain/entities/logger_metadata.dart';
@@ -107,7 +108,7 @@ class _OverdueTaxesViewControllerState
         confirmButtonLabel: l10n.taxesRecalculatedErrorButton,
         onTapConfirmButton: () async {
           if (!mounted) return;
-          Navigator.of(context).pop();
+          context.pop();
 
           try {
             await LaunchUrl.launchInBrowser(whatsappUrl);
@@ -139,6 +140,6 @@ class _OverdueTaxesViewControllerState
   }
 
   void _confirmAlert() {
-    Navigator.pop(context);
+    context.pop();
   }
 }

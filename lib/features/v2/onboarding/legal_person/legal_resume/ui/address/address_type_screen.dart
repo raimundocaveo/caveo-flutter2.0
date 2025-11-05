@@ -96,7 +96,7 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
           // if the virtual address is selected and has not accepted the virtual address, we push the screen to confirm the virtual address
           if (_virtualAddressSelected &&
               !_viewModel.legalPerson.hasAcceptedVirtualAddressCaveo) {
-            Navigator.of(context).push(
+            Navigator.push(context, 
               context.createPageUpTransition(
                 const SelectVirtualAddressConfirmationScreen(),
               ),
@@ -108,7 +108,7 @@ class _AddressTypeScreenState extends State<AddressTypeScreen> {
             _viewModel.updateEnterpriseAddressType(
               EnterpriseAddressType.physical,
             );
-            Navigator.of(context).push(
+            Navigator.push(context, 
               context.createPageUpTransition(
                 const SelectPhysicalAddressConfirmationScreen(),
               ),

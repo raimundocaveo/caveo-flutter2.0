@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../config/router/routes/auth_routes.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/header_backgroud.dart';
 import '../../domain/entity/permission_status_entity.dart';
@@ -78,7 +80,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
     // Check if location permission changed from false to true
     if (_isModalShowing) {
-      Navigator.of(context).pop();
+      context.pop();
       _isModalShowing = false;
     }
 
@@ -87,7 +89,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
         !_previousActivityStatus &&
         currentActivityStatus &&
         _isModalShowing) {
-      Navigator.of(context).pop();
+      context.pop();
       _isModalShowing = false;
     }
 
@@ -119,7 +121,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
   void _handlePermissionsCompleted() {
     viewModel.setHasPermissionsToTrue();
-    Navigator.pushReplacementNamed(context, '/splash');
+    const SplashRoute().pushReplacement(context);
   }
 
   Future<void> _requestPermissions() async {

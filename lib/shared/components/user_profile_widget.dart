@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -68,7 +69,7 @@ class _UserProfileWidgetState extends State<UserProfileWidget> {
     final dataUri = 'data:image/$format;base64,$base64Image';
 
     if (!mounted) return;
-    Navigator.pop(context);
+    context.pop();
 
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(

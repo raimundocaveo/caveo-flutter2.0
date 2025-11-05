@@ -100,7 +100,7 @@
 //         _currentValue = interval;
 //         serviceFilter.change(start: interval.start, end: interval.end);
 //       });
-//       Navigator.pop(context);
+//       context.pop();
 //     }
 //   }
 
@@ -155,7 +155,7 @@
 //                     style: TextButton.styleFrom(primary: Colors.black),
 //                     child: const Text('Ok'),
 //                     onPressed: () {
-//                       Navigator.of(context).pop();
+//                       context.pop();
 //                     })
 //               ],
 //             ));

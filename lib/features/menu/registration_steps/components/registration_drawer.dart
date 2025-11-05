@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../design-system/ui/gradient_background/gradient_background.dart';
@@ -36,7 +37,7 @@ class RegistrationDrawer extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: IconButton(
                       onPressed: () {
-                        Navigator.of(context).pop();
+                        context.pop();
                       },
                       style: IconButton.styleFrom(
                           backgroundColor: AppColors.transparentWhite),
@@ -49,7 +50,7 @@ class RegistrationDrawer extends StatelessWidget {
                     steps: steps,
                     onTap: (stepIndex) {
                       onTapStep.call(stepIndex);
-                      Navigator.of(context).pop();
+                      context.pop();
                     },
                   ),
                 ],

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
@@ -194,7 +195,7 @@ class LoginState extends State<ResetPassword> {
             ),
             child: const Text('OK'),
             onPressed: () {
-              Navigator.pop(context);
+              context.pop();
             },
           )
         ],

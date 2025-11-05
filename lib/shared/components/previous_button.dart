@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../design-system/tokens.dart';
 
 class PreviousButton extends StatelessWidget {
@@ -14,7 +15,7 @@ class PreviousButton extends StatelessWidget {
         icon ?? Icons.arrow_back,
         color: color ?? Tokens.colors.darkBackground.s500,
       ),
-      onPressed: onTap ?? () => Navigator.pop(context),
+      onPressed: onTap ?? () => context.pop(),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 
@@ -458,7 +459,7 @@ class CompanyFormState extends State<CompanyForm>
               style: AppFonts.golosTextSemiBold(14, AppColors.white),
             ),
             onPressed: () {
-              Navigator.pop(context);
+              context.pop();
             },
           ),
         ],

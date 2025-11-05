@@ -90,7 +90,7 @@ class SimulatorButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: Tokens.spacing.s20),
         child: GestureDetector(
           onTap: () {
-            Navigator.of(context).push(
+            Navigator.push(context, 
               MaterialPageRoute(builder: (_) => const TaxSimulatorPage()),
             );
           },

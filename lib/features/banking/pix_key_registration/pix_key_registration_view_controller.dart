@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../shared/caveo_app.dart';
+import '../../../config/router/app_router.dart';
 import '../../../shared/utils/loading_notifier.dart';
-import '../banking_factory.dart';
 import 'pix_key_registration_view.dart';
 
 abstract class PixKeyRegistrationProtocol extends PixKeyRegistrationViewModelProtocol {
@@ -36,7 +36,7 @@ class _PixKeyRegistrationViewControllerState extends State<PixKeyRegistrationVie
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     widget.viewModel.cancelPolling();
-    routeObserver.unsubscribe(this);
+    AppRouter.routeObserver.unsubscribe(this);
     super.dispose();
   }
 
@@ -53,7 +53,7 @@ class _PixKeyRegistrationViewControllerState extends State<PixKeyRegistrationVie
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    routeObserver.subscribe(this, ModalRoute.of(context)!);
+    AppRouter.routeObserver.subscribe(this, ModalRoute.of(context)!);
   }
 
   @override
@@ -70,10 +70,9 @@ class _PixKeyRegistrationViewControllerState extends State<PixKeyRegistrationVie
     widget.viewModel.loadContent();
 
     widget.viewModel.onAuthorizedPress = ({ required num total, required String pixKey, required String documentNumber }) async {
-      await Navigator.pushNamed(
-        context,
-        BankingFactory.transferRequestConfirmationRoute,
-        arguments: {
+      await context.pushNamed(
+        'pixKeyRegistration',
+        extra: {
           'amount': total,
           'pixKey': pixKey,
           'documentNumber': documentNumber,

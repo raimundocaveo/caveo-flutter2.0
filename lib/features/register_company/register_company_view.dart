@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../design-system/tokens.dart';
 import '../../localization/localization.dart';
@@ -67,7 +68,7 @@ class RegisterCompanyView extends StatelessWidget {
         child: PopScope(
           onPopInvokedWithResult: (didPop, result) {
             if (didPop) {
-              Navigator.of(context).pop();
+              context.pop();
             }
           },
           child: AnimatedBuilder(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../design-system/tokens.dart';
@@ -73,7 +74,7 @@ class _ServiceProvisionAddressAllowedScreenState
                     ),
                     onTap: () {
                       invoiceFormViewModel.updateServiceCity(city);
-                      Navigator.pop(context);
+                      context.pop();
                     },
                     trailing: selected
                         ? Icon(Icons.check, color: Tokens.colors.brand.s700)

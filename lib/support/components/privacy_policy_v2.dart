@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../features/banking/models/terms.dart';
 import '../../shared/components/rounded_button.dart';
@@ -95,7 +96,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicyV2> {
                           onPressed: () {
                             if (_validateCheckBox()) {
                               widget.onComplete?.call();
-                              Navigator.of(context).pop();
+                              context.pop();
                             }
                           },
                         ),

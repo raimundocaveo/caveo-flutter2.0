@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../models/agency_bank.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -39,7 +40,7 @@ class _SelectBankViewControllerState extends State<SelectBankViewController> {
 
   void _bind() {
     widget.viewModel.onTapAgencyBank = (agencyBank) {
-      Navigator.pop(context, agencyBank);
+      context.pop(agencyBank);
     };
 
     widget.viewModel.onFailureBanks = (error) {
@@ -51,7 +52,7 @@ class _SelectBankViewControllerState extends State<SelectBankViewController> {
         message: error,
         buttonFontSize: 16,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_svg_icons/flutter_svg_icons.dart';
 import 'package:intl/intl.dart';
 import '../../../../design-system/tokens.dart';
@@ -45,7 +46,7 @@ class BankingTaxItemState extends State<BankingTaxItem> {
             message:
                 'Ocorreu um erro ao tentar buscar os detalhes do imposto. Por favor, tente novamente.',
             cancelButtonLabel: 'Fechar',
-            onTapCancelButton: Navigator.of(context).pop,
+            onTapCancelButton: context.pop,
             height: 350,
           );
         },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../design-system/tokens.dart';
 import '../../../../support/utils/constants.dart';
@@ -10,7 +11,8 @@ class AutomaticPaymentIntroPage extends StatelessWidget {
   const AutomaticPaymentIntroPage({super.key, required this.vm});
 
   void _onNextPressed(BuildContext context) {
-    Navigator.of(context).push(
+    Navigator.push(
+      context,
       MaterialPageRoute(
         builder: (_) => AutomaticPaymentRulesPage(vm: vm),
       ),
@@ -29,7 +31,7 @@ class AutomaticPaymentIntroPage extends StatelessWidget {
             color: Colors.white,
           ),
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
       ),

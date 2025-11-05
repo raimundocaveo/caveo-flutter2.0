@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../support/components/custom_snack_bar.dart';
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -64,7 +65,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
         message: l10n.registerPersonAlertLeftRegisterWithoutSaveLabel,
         confirmButtonLabel: l10n.confirmInputTitle,
         onTapConfirmButton: widget.viewModel.onTapBackButton,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -75,7 +76,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -86,7 +87,7 @@ class _RegisterCompanyViewControllerState extends State<RegisterCompanyViewContr
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../config/router/routes/banking_routes.dart';
 import '../../../../design-system/tokens.dart';
 import '../../../../support/extensions/double_formatter.dart';
 import '../../../home/home_factory.dart';
@@ -29,7 +31,7 @@ class DeactivateAutomaticPaymentPage extends StatelessWidget {
             color: Tokens.colors.brand.s900,
           ),
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
       ),
@@ -96,20 +98,14 @@ class BottomSheet extends StatelessWidget {
   }
 
   Future _handleConfirmPressed(BuildContext context) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
+    await context.push(
+      'listTaxes',
+      extra: MaterialPageRoute(
         builder: (_) => LoadingPage(
           future: vm.toggleAutomaticPayment(false),
-          onSuccess: () => Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(
-              builder: (_) => ListTaxesView(viewModel: vm),
-            ),
-            (route) => route.settings.name == HomeFactory.route,
-          ),
+          onSuccess: () => const ListTaxesRoute().go(context),
           onError: () {
-            Navigator.pop(context);
+            context.pop();
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                   content: Text('Erro ao desativar débito automático')),

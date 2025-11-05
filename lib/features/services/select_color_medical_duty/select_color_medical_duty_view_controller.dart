@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
@@ -37,7 +38,7 @@ class _SelectColorMedicalDutyViewControllerState extends State<SelectColorMedica
         return;
       }
 
-      Navigator.pushNamed(context, ServiceFactory.serviceReviewRoute, arguments: service);
+      context.push(ServiceFactory.serviceReviewRoute, extra: service);
     };
   }
 }

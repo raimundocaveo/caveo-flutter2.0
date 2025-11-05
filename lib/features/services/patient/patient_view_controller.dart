@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/editable_form_arguments.dart';
 import '../../../shared/models/servico_model.dart';
@@ -33,7 +34,7 @@ class _PatientViewControllerState extends State<PatientViewController> {
 
   void _bind() {
     widget.viewModel.goToHealthInsurance = (service) {
-      Navigator.pushNamed(context, ServiceFactory.insuranceRoute, arguments: service);
+      context.push(ServiceFactory.insuranceRoute, extra: service);
     };
 
     widget.viewModel.goToServiceObservation = (service) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../home/home_factory.dart';
 import '../../scheduling/di/scheduling_factory.dart';
@@ -32,11 +33,11 @@ class _FinishedViewControllerState extends State<FinishedViewController> {
 
   void _bind() {
     widget.viewModel.goToSchedulingCertificate = () {
-      Navigator.pushReplacementNamed(context, SchedulingFactory.schedulingHomeRoute);
+      context.pushReplacement(SchedulingFactory.schedulingHomeRoute);
     };
 
     widget.viewModel.onTapCompletedForm = () {
-      Navigator.pushReplacementNamed(context, HomeFactory.route);
+      context.pushReplacement(HomeFactory.route);
     };
   }
 }

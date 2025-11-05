@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../../../../design-system/ui/button.dart';
@@ -84,7 +85,7 @@ class _EditPersonalDocumentNumberScreenState
 
           if (isValid) {
             _viewModel.updateRg(_rgController.text);
-            Navigator.pop(context);
+            context.pop();
           }
         },
       ),

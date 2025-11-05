@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter/services.dart';
 
 import '../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -45,7 +46,7 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350
       );
     };
@@ -58,7 +59,7 @@ class _BankDataViewControllerState extends State<BankDataViewController> {
         iconPath: Constants.icCheckPagePath,
         message: 'Os dados foram copiados para a área de transferência',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350
       );
     };

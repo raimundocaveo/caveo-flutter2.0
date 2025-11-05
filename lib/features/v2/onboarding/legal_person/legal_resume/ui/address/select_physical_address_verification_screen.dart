@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../../../design-system/tokens.dart';
@@ -148,7 +149,7 @@ class _SelectPhysicalAddressScreenVerificationState
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => context.pop(),
             child: Text(
               'OK',
               style: Tokens.typography.paragraph01Medium.copyWith(
@@ -396,7 +397,7 @@ class _SelectPhysicalAddressScreenVerificationState
                   text: 'Confirmar',
                   isDisabled: _isInvalidForm(),
                   onPressed: () {
-                    Navigator.of(context).push(
+                    Navigator.push(context, 
                       context.createPageUpTransition(
                         PhysicalAddressScreen(
                           enterprisePropertyType:

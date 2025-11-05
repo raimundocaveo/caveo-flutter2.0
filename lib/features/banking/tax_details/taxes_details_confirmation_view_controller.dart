@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/components/toast.dart';
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -70,7 +71,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao carregar os dados do imposto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -82,7 +83,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao carregar o boleto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -94,7 +95,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         iconPath: Constants.icSuccessInvoicingPath,
         message: 'O pagamento do imposto foi efetuado com sucesso!',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -108,9 +109,9 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         confirmButtonLabel: 'Recalcular',
         onTapConfirmButton: () {
           widget.viewModel.recalculateTax();
-          Navigator.of(context).pop();
+          context.pop();
         },
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: MediaQuery.of(context).size.height * 0.6,
       );
     };
@@ -122,7 +123,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao recalcular o imposto. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -137,7 +138,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
           await widget.viewModel.confirm2faCode(code: code, paymentKey: paymentKey, accountId: accountId, billCode: billCode);
 
           if(mounted) {
-            Navigator.pop(context);
+            context.pop();
             widget.viewModel.onPaymentSuccessful?.call();       
           }
         },
@@ -151,7 +152,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         iconPath: Constants.icRedClosePath,
         message: 'Saldo insuficiente para a transferência.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };
@@ -163,7 +164,7 @@ class _TaxDetailViewControllerState extends State<TaxDetailViewController> {
         iconPath: Constants.icRedClosePath,
         message: 'Ocorreu um erro ao realizar o pagamento. Por favor, tente novamente.',
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     };

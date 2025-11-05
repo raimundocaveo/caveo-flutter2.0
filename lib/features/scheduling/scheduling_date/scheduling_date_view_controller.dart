@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/utils/datetime_util.dart';
 import '../di/scheduling_factory.dart';
@@ -37,11 +38,11 @@ class _SchedulingDateViewControllerState
 
   void _bind() {
     widget.viewModel.goToSchedulingDone = () {
-      Navigator.pushNamed(context, SchedulingFactory.schedulingDoneRoute);
+      context.push(SchedulingFactory.schedulingDoneRoute);
     };
 
     widget.viewModel.onTapPreviousFormStep = () {
-      Navigator.pop(context);
+      context.pop();
     };
 
     widget.viewModel.onTapDatePicker = () async {

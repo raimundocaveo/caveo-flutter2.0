@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:provider/provider.dart';
 import 'package:result_command/result_command.dart';
@@ -80,7 +81,7 @@ class _NaturalPersonPayerAddressScreenState
         iconPath: Constants.icRedClosePath,
         message: error.error.toString(),
         cancelButtonLabel: 'Fechar',
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
         height: 350,
       );
     }

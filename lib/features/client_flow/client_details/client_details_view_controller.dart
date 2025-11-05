@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../models/client.dart';
 import '../../../shared/components/toast.dart';
@@ -55,7 +56,7 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
           iconPath: Constants.icRedClosePath,
           message: error,
           cancelButtonLabel: l10n.closeLabel,
-          onTapCancelButton: Navigator.of(context).pop,
+          onTapCancelButton: context.pop,
         );
       }
     };
@@ -81,18 +82,18 @@ class _ClientDetailsViewControllerState extends State<ClientDetailsViewControlle
     };
 
     widget.viewModel.onTapEditClient = (client) {
-      Navigator.pushNamed(context, EditClientViewController.route, arguments: client).whenComplete(() {
+      context.push(EditClientViewController.route, extra: client).whenComplete(() {
         if (mounted) setState(() {});
       });
     };
   }
 
   void _cancelDeleteClient() {
-    Navigator.pop(context);
+    context.pop();
   }
 
   void _confirmDeleteClient() {
-    Navigator.pop(context);
+    context.pop();
     widget.viewModel.didTapDeleteCliente();
   }
 }

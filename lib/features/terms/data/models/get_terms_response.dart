@@ -18,7 +18,7 @@ sealed class GetTermsResponse with _$GetTermsResponse {
 }
 
 @freezed
-class Term with _$Term {
+sealed class Term with _$Term {
   const factory Term({
     required int id,
     required String rawText,

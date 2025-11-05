@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../../../../design-system/tokens.dart';
@@ -46,7 +47,7 @@ class _EditComplementaryDataLocalScreenState
           icon: const Icon(Icons.arrow_back),
           color: Tokens.colors.brand.s800,
           onPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
       ),
@@ -130,7 +131,7 @@ class _EditComplementaryDataLocalScreenState
                   selectedCity.name,
                   selectedCity.state,
                 );
-                Navigator.of(context).pop();
+                context.pop();
               },
             );
           },

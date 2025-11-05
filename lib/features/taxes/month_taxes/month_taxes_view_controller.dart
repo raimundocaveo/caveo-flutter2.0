@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../support/extensions/modal_bottom_sheet_extensions.dart';
@@ -65,13 +66,13 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
 
   void _bind() {
     widget.viewModel.onTapTax = (id) {
-      Navigator.pushNamed(context, TaxDetailsViewController.route, arguments: id).then((haveChanged) {
+      context.push(TaxDetailsViewController.route, extra: id).then((haveChanged) {
         widget.viewModel.getMonthTaxes();
       });
     };
 
     widget.viewModel.onTapMonthSelector = (month) {
-      Navigator.pushNamed(context, YearTaxesViewController.route, arguments: month).then((month) {
+      context.push(YearTaxesViewController.route, extra: month).then((month) {
         if (month != null) widget.viewModel.updateMonth(month as DateTime);
       });
     };
@@ -87,7 +88,7 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -102,7 +103,7 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
         iconPath: Constants.icRedClosePath,
         message: error,
         cancelButtonLabel: l10n.closeLabel,
-        onTapCancelButton: Navigator.of(context).pop,
+        onTapCancelButton: context.pop,
       );
     };
 
@@ -125,17 +126,17 @@ class _MonthTaxesViewControllerState extends State<MonthTaxesViewController> {
     };
 
     widget.viewModel.onTapExpiredTaxes  = () {
-      Navigator.pushNamed(context, OverdueTaxesViewController.route);
+      context.push(OverdueTaxesViewController.route);
     };
   }
 
   void _cancelStatusUpdate() {
-    Navigator.pop(context);
+    context.pop();
     widget.viewModel.didTapUpdateStatus();
   }
 
   void _confirmStatusUpdate() {
-    Navigator.pop(context);
+    context.pop();
     widget.viewModel.updateTaxesStatus();
   }
 }

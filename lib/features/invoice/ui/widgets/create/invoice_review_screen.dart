@@ -97,7 +97,7 @@ class _InvoiceReviewScreenState extends State<InvoiceReviewScreen> {
                       invoiceViewModel.createInvoiceCommand.execute(
                         timeout: const Duration(seconds: 10),
                       );
-                      Navigator.of(context).push(
+                      Navigator.push(context, 
                         context.createPageUpTransition(
                           AnimatedBuilder(
                             animation: invoiceViewModel.createInvoiceCommand,

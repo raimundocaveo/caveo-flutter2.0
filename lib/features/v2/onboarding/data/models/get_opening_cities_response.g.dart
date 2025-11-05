@@ -6,31 +6,27 @@ part of 'get_opening_cities_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$GetOpeningCitiesResponseImpl _$$GetOpeningCitiesResponseImplFromJson(
-        Map<String, dynamic> json) =>
-    _$GetOpeningCitiesResponseImpl(
-      cities: (json['cities'] as List<dynamic>)
-          .map((e) => OpeningCity.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+_GetOpeningCitiesResponse _$GetOpeningCitiesResponseFromJson(
+  Map<String, dynamic> json,
+) => _GetOpeningCitiesResponse(
+  cities: (json['cities'] as List<dynamic>)
+      .map((e) => OpeningCity.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
 
-Map<String, dynamic> _$$GetOpeningCitiesResponseImplToJson(
-        _$GetOpeningCitiesResponseImpl instance) =>
-    <String, dynamic>{
-      'cities': instance.cities,
-    };
+Map<String, dynamic> _$GetOpeningCitiesResponseToJson(
+  _GetOpeningCitiesResponse instance,
+) => <String, dynamic>{'cities': instance.cities};
 
-_$OpeningCityImpl _$$OpeningCityImplFromJson(Map<String, dynamic> json) =>
-    _$OpeningCityImpl(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
-      isSupported: json['isSupported'] as bool,
-      state: OpeningState.fromJson(json['state'] as Map<String, dynamic>),
-      addressType:
-          $enumDecodeNullable(_$PropertyTypeEnumMap, json['addressType']),
-    );
+_OpeningCity _$OpeningCityFromJson(Map<String, dynamic> json) => _OpeningCity(
+  id: (json['id'] as num).toInt(),
+  name: json['name'] as String,
+  isSupported: json['isSupported'] as bool,
+  state: OpeningState.fromJson(json['state'] as Map<String, dynamic>),
+  addressType: $enumDecodeNullable(_$PropertyTypeEnumMap, json['addressType']),
+);
 
-Map<String, dynamic> _$$OpeningCityImplToJson(_$OpeningCityImpl instance) =>
+Map<String, dynamic> _$OpeningCityToJson(_OpeningCity instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
@@ -45,43 +41,37 @@ const _$PropertyTypeEnumMap = {
   PropertyType.both: 'BOTH',
 };
 
-_$CapitalCityImpl _$$CapitalCityImplFromJson(Map<String, dynamic> json) =>
-    _$CapitalCityImpl(
-      name: json['name'] as String,
-    );
+_CapitalCity _$CapitalCityFromJson(Map<String, dynamic> json) =>
+    _CapitalCity(name: json['name'] as String);
 
-Map<String, dynamic> _$$CapitalCityImplToJson(_$CapitalCityImpl instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-    };
+Map<String, dynamic> _$CapitalCityToJson(_CapitalCity instance) =>
+    <String, dynamic>{'name': instance.name};
 
-_$PriorityCityImpl _$$PriorityCityImplFromJson(Map<String, dynamic> json) =>
-    _$PriorityCityImpl(
+_PriorityCity _$PriorityCityFromJson(Map<String, dynamic> json) =>
+    _PriorityCity(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
     );
 
-Map<String, dynamic> _$$PriorityCityImplToJson(_$PriorityCityImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-    };
+Map<String, dynamic> _$PriorityCityToJson(_PriorityCity instance) =>
+    <String, dynamic>{'id': instance.id, 'name': instance.name};
 
-_$OpeningStateImpl _$$OpeningStateImplFromJson(Map<String, dynamic> json) =>
-    _$OpeningStateImpl(
+_OpeningState _$OpeningStateFromJson(Map<String, dynamic> json) =>
+    _OpeningState(
       id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       uf: json['uf'] as String,
       isoCode: json['isoCode'] as String,
       isSupported: json['isSupported'] as bool,
-      capitalCity:
-          CapitalCity.fromJson(json['capitalCity'] as Map<String, dynamic>),
+      capitalCity: CapitalCity.fromJson(
+        json['capitalCity'] as Map<String, dynamic>,
+      ),
       priorityCity: json['priorityCity'] == null
           ? null
           : PriorityCity.fromJson(json['priorityCity'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$$OpeningStateImplToJson(_$OpeningStateImpl instance) =>
+Map<String, dynamic> _$OpeningStateToJson(_OpeningState instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
